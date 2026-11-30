@@ -233,7 +233,7 @@ public class LexicalAnalyzerImpl extends AntlrLexicalAnalyzer {
 }
 ```
 
-The `net.emustudio.emulib.plugins.compiler.antlr` package provides further ANTLR helpers. `CharArrayCharStream` reads
+The `net.emustudio.emulib.plugin.compiler.antlr` package provides further ANTLR helpers. `CharArrayCharStream` reads
 the specified slice without copying it, so keep that array unchanged while lexing. `ParserErrorListener(fileName)`
 turns syntax errors into a `CompileException` with the source position. `ParsingUtils` provides number parsing
 (`parseNumber`, using `Numbers.parseRadix` syntax), quoted-string parsing, label extraction, and identifier
@@ -244,41 +244,29 @@ generated cell coverage and source provenance; debugger memory inspection reads 
 
 ### Generic editing metadata
 
-The desktop editor consumes generic token categories and optional `LexicalAnalyzer` operations. Keep assembler keywords,
-grammar rules, symbol scopes, and extraction logic inside the compiler plugin. Existing implementations work through
-default methods and need not support semantic editing.
+The editor and debugger use token categories and metadata from `LexicalAnalyzer`. Keep assembler syntax and declaration
+analysis inside the compiler plugin. The default methods support lexers that provide only lexical tokens.
 
 | Contract | Meaning |
 | --- | --- |
-| `Token.BLOCK_START`, `Token.BLOCK_END` | Properly nested block boundaries used by folding and reindentation. |
-| `Token.SYMBOL_DEFINITION`, `Token.SYMBOL_REFERENCE` | Declaration and use of a named symbol in a source-analysis snapshot. |
+| `Token.BLOCK_START`, `Token.BLOCK_END` | Properly nested block boundaries used by reindentation. |
+| `Token.SYMBOL_DEFINITION`, `getSymbolName()` | Declaration and its name for debugger source navigation. A label name omits the trailing colon. |
 | `Token.INCLUDE_PATH`, `getReferencedFile()` | A token identifying another source file, resolved relative to the containing file. |
-| `getSymbolName()` | Spelling beginning at the token offset, without punctuation such as a label's trailing colon. |
-| `getSymbolScope()` | Stable lexical scope identity; empty string is the source/include global scope; `null` means unknown. |
-| `getReferenceScope()` | Scope in which a reference is resolved, followed by the global scope. Defaults to its lexical scope. |
 | `getLineCommentStartAndEnd()` | Opening delimiter and optional closing delimiter, or `null` if comment toggling is unsupported. |
-| `analyze(String)` | Immutable tokens for a whole source snapshot, optionally enriched with semantic metadata. |
-| `isValidSymbolName(String)`, `normalizeSymbolName(String)` | Language-specific name validation and canonical comparison. |
-| `getExtractionKinds()`, `extract(...)` | Optional compiler-owned extraction operations returning edited source for preview. |
+| `analyze(String)` | Immutable tokens for a whole source snapshot, with optional declaration names and include paths. |
 
-Offsets use UTF-16 code units, matching Java String and Swing document indices. `SourceToken` is an immutable carrier for
-these fields. The default `analyze` copies lexical tokens into immutable snapshots; semantic implementations must validate
-their source before emitting declarations/references. Return unknown metadata instead of guessing a binding.
+Offsets use UTF-16 code units, matching Java String and Swing document indices. The default `analyze` copies lexer tokens
+into immutable `SourceToken` snapshots. Compiler analysis works on source text alone and validates it before identifying
+declarations.
 
-The editor resolves definitions and references by scope and normalized spelling, traverses include paths, previews edits,
-and checks source snapshots again before applying them. It rejects ambiguous declarations, name conflicts, repeated/cyclic
-includes, and local-scope includes. Symbols whose scope is unknown cannot be renamed safely. Compiler analysis must not
-compile into memory, write output files, or depend on the desktop GUI.
-
-The 8080 and Z80 plugins supply macro/global/local symbol metadata and macro/subroutine extraction. RAM and RASP supply
-global labels. Brainc supplies loop block markers. Folding also supports generic indentation, multiline comments, and
-explicit editor regions, independent of compiler keywords.
+The 8080 and Z80 plugins identify labels, constants, macros, macro parameters, and include paths. RAM and RASP identify labels.
+Brainc supplies loop block markers.
 
 
-[compiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugins/compiler/Compiler.html
-[abstractCompiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugins/compiler/AbstractCompiler.html
-[intelhex]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/runtime/io/IntelHEX.html
+[compiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.html
+[abstractCompiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/AbstractCompiler.html
+[intelhex]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/io/IntelHEX.html
 [antlr]: https://www.antlr.org/
 [antlr-tutorial]: https://tomassetti.me/antlr-mega-tutorial/
 [visitor]: https://refactoring.guru/design-patterns/visitor
-[pluginRoot]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugins/annotations/PluginRoot.html
+[pluginRoot]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/annotations/PluginRoot.html
