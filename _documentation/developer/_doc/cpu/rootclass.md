@@ -158,6 +158,8 @@ obtained in plugin root class constructor (the registration must be performed in
 Therefore, a CPU context is often a pair of interface and implementation, for example context for 8080 CPU looks as follows:
 
 ```java
+import java.util.function.IntPredicate;
+
 /**
  * Extended CPU context for 8080 processor.
  */
@@ -172,12 +174,20 @@ public interface Context8080 extends CPUContext {
      */
     boolean attachDevice(int port, CpuPortDevice device);
 
+    default boolean attachDevice(int port, CpuPortDevice device, IntPredicate reads, IntPredicate writes) {
+        return attachDevice(port, device);
+    }
+
     /**
      * Detach a device from the CPU.
      *
      * @param port the CPU port number which will be freed.
      */
     void detachDevice(int port);
+
+    default void detachDevice(int port, CpuPortDevice device) {
+        detachDevice(port);
+    }
 
     /**
      * Set CPU frequency in kHZ
@@ -194,8 +204,10 @@ public interface Context8080 extends CPUContext {
 }
 ```
 
-`CpuPortDevice` receives the full port address; the low eight bits select the attached port. This lets devices decode
-address lines used by machines such as the ZX Spectrum.
+`CpuPortDevice` receives the full I/O address. Attach it to each low-byte slot that its decoder can reach.
+Use the predicate overload to register the full-address match rules for reads and writes. The ZX Spectrum bus
+checks each predicate before dispatching and uses the device argument to detach just that attachment.
+Direct CPU contexts use their normal low-byte attachment and let the device decode the address in `read` and `write`.
 
 ## Cycle listeners
 

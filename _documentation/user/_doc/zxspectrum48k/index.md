@@ -76,9 +76,9 @@ The abstract schema for emuStudio:
 4. In **Emulator → Peripheral devices**, select `zxspectrum-ula` and click **Show device** to open its display and
    keyboard. Click **Run** to boot BASIC. To load cassette software, open `audiotape-player` and select a TAP or TZX file.
 
-The bundled configuration includes AY sound and opens a host audio output during initialization. If initialization
-reports **AY-3-8910 tone output is unavailable**, remove this optional device in the
-[schema editor]({{ site.baseurl }}/application/computer-schema), or provide a working host audio output.
+The bundled configuration uses Sinclair 128K-style AY wiring. Use
+[AY settings]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip#configure-ay-ports) to choose another preset or
+enter custom ports. If the host audio output is unavailable, the computer runs with silent AY playback.
 If the ROM does not load, check that `imageName0` names your own readable 16 KB file. Relative image paths are resolved
 from the working directory; start emuStudio from the installation directory when using the default `48.rom` path.
 

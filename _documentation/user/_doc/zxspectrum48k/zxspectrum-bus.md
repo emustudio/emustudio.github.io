@@ -58,6 +58,15 @@ Cycle #    Delay
 ...
 ```
 
+## I/O port dispatch
+
+The bus passes the full 16-bit I/O address to its devices. The ULA handles even addresses. The AY responds
+according to its [configured port addresses and mask]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip#configure-ay-ports).
+
+When both devices respond, the bus delivers writes to both and combines reads with bitwise AND. For example,
+`0xC000` matches both the ULA and the default Sinclair AY register-select/read port. If both respond with
+`0xBF` and `0xE5` respectively, the CPU reads `0xA5`.
+
 ## I/O port contention
 
 I/O accesses are also subject to contention. The contention pattern depends on two factors:
@@ -79,7 +88,7 @@ T-state.
 
 ## Floating bus
 
-When the CPU reads from an I/O port that has no device attached, the ZX Spectrum returns whatever value the ULA
+When the CPU reads from an I/O address that no device claims, the ZX Spectrum returns whatever value the ULA
 happens to be driving on the data bus at that moment. During active ULA screen fetches, this is either a screen byte
 or an attribute byte. Outside the fetch window, the bus is undriven and returns `0xFF`.
 
