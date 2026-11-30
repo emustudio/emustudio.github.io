@@ -20,7 +20,7 @@ Commands act on the focused source view.
 {: .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Text**. Duplicate, reorder, or transform source lines. |
+| <span class="circle">1</span> | **Reindent**. Reindent source using the compiler's block markers. |
 | <span class="circle">2</span> | **Column Selection Mode**. Toggle rectangular selection in the active view. |
 | <span class="circle">3</span> | **Go to line...**. Move the caret to a source position. |
 | <span class="circle">4</span> | **Indentation...**. Set **Tab size** and choose tabs or spaces. |
@@ -62,8 +62,8 @@ Use the inline search bar to find or replace text in the active source view. See
 
 ## Text and indentation
 
-**Edit → Text → Toggle comment** uses the active syntax's comment delimiter. In **Edit → Indentation...**, set
-**Tab size** and choose whether to insert tabs or spaces. **Edit → Text → Reindent** uses block markers supplied by the compiler.
+**Edit → Toggle comment** uses the active syntax's comment delimiter. In **Edit → Indentation...**, set
+**Tab size** and choose whether to insert tabs or spaces. **Edit → Reindent** uses block markers supplied by the compiler.
 
 ## Navigation
 

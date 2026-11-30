@@ -14,7 +14,9 @@ emuStudio is a Java Swing application with a virtual computer editor, source cod
 the user selects a computer configuration. The application loads and connects plugin instances according to that
 configuration, then controls their execution through the debugger.
 
-Each plugin is a JAR file. Bundle its dependencies except for the libraries supplied by emuStudio on the classpath:
+Each plugin is a JAR file. Bundle private libraries in that JAR and declare
+[dependencies on other plugins]({{ site.baseurl }}/plugin_basics/#plugin-dependencies) in its manifest.
+emuStudio supplies these shared libraries on the classpath.
 
 - [emuLib][emulib-github]{:target="_blank"} (Maven [here][emulib-maven]{:target="_blank"})
 - [ANTLR4 runtime][antlr-runtime]{:target="_blank"}

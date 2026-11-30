@@ -165,11 +165,7 @@ The emuStudio repository's `resources/icons/manifest.json` maps each module's pa
 
 ## Third-party dependencies
 
-Each plugin can depend on third-party libraries (or other plugins). In this case, the dependencies should be either
-bundled with the plugin, or the location should be present in the `Class-Path` attribute in the plugin's `Manifest`
-file.
-
-Some libraries are preloaded by emuStudio and those shouldn't be included in plugin JAR file:
+Bundle private third-party libraries in the plugin JAR. emuStudio supplies these shared libraries.
 
 - [emuLib][emulib]{:target="_blank"}
 - [ANTLR4 runtime][antlr-runtime]{:target="_blank"}
@@ -179,6 +175,16 @@ Some libraries are preloaded by emuStudio and those shouldn't be included in plu
 Plugins that want to use the dependencies above should specify them as "provided" in the project.
 The current emuStudio build uses `net.emustudio:emulib:12.1.0-SNAPSHOT`, ANTLR runtime `4.13.2`, SLF4J `2.0.17`, and
 Picocli `4.7.7`. Use the versions declared in emuStudio's `build.gradle` when building a plugin for that checkout.
+
+## Plugin dependencies
+
+Gradle writes direct dependencies on other emuStudio plugins to the `Plugin-Dependencies` field in
+`META-INF/MANIFEST.MF`. For example, the Z80 CPU declares `cpuLib project(":plugins:cpu:8080-cpu")` in Gradle, so its
+manifest contains `Plugin-Dependencies: cpu:8080-cpu`.
+
+For manually packaged plugins, list each dependency as `type:artifact`, separated by spaces. Use the JAR filename
+without `.jar` as the artifact name. emuStudio resolves `cpu:8080-cpu` to `cpu/8080-cpu.jar` under the configured
+plugin root. The loader rejects plugin JARs containing a manifest `Class-Path` field or a `META-INF/INDEX.LIST` file.
 
 ## Incorporating a plugin in emuStudio
 

@@ -16,13 +16,14 @@ The application and emuLib APIs are provided by the parent classloader.
 
 ## Plugin instantiation
 
-The loader reads the plugin JARs and their manifest `Class-Path` entries and collects their URLs, removing duplicates.
-It scans each plugin JAR for a concrete class implementing `Plugin` and annotated with `@PluginRoot`, then instantiates
-that root with the plugin ID, application API, and settings. Manifest dependency paths are resolved from the working
-directory. Keep the distribution's directory layout when launching emuStudio.
+The loader starts with the plugin JARs selected in the machine TOML. It follows their `Plugin-Dependencies` entries
+transitively from the configured plugin root and adds each JAR to the classpath once, including when dependencies form
+a cycle. If a dependency is missing, loading stops before any plugin is constructed. The error names the requesting
+plugin and the expected JAR path.
 
-This process happens just once in the beginning, so adding another plugin at run-time is not possible. The result of
-this phase is that all plugin classes are loaded in memory and all plugin roots are instantiated.
+emuStudio instantiates only the plugin roots selected in the machine TOML. For example, a Z80 machine can use
+`Context8080` from `8080-cpu.jar` while instantiating only the Z80 CPU. Each selected JAR supplies one concrete
+`Plugin` class annotated with `@PluginRoot`.
 
 ### What should plugin do in the constructor
 
