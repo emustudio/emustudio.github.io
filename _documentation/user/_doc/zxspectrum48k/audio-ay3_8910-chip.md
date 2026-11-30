@@ -10,7 +10,8 @@ permalink: /zxspectrum48k/audio-ay3_8910-chip
 
 # AY-3-8910 Programmable Sound Generator
 
-Use the AY-3-8910 plugin for three-channel programmable sound in the **ZX Spectrum 48K + AY** configuration. Check the port and register reference before programming a channel.
+Use the AY-3-8910 plugin for three-channel programmable sound in **ZX Spectrum 48K + AY**. Use the Sinclair
+default or choose port wiring for the software you want to run.
 
 ## Introduction
 
@@ -43,23 +44,55 @@ The plugin provides:
 [General Instrument AY-3-8910/8912/8913 datasheet (PDF)][datasheet]{:target="_blank"} covers the chip's pins,
 registers, sound generation, and electrical characteristics.
 
+## Configure AY ports
+
+1. In **Emulator → Peripheral devices**, select **Audio AY-3-8910 Chip** and click **Show settings…**.
+2. Choose a **Preset** and click **Load**, or edit the fields in **Ports**. Enter 16-bit hexadecimal values,
+   with an optional `0x` prefix. Separate multiple readback ports with commas.
+3. Click **Save**, then reopen the computer to apply the wiring. Press **Esc** to discard unsaved edits.
+
+![AY-3-8910 Settings with the Sinclair preset selected]({{ site.baseurl }}/assets/zxspectrum48k/ay-settings.png){: style="max-width: 430px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Preset** and **Load** fill the port fields. Saved values that match a preset select it when the dialog opens. |
+| <span class="circle">2</span> | **Ports** sets the register-select, data-write, and readback addresses. The mask selects which address bits must match. |
+| <span class="circle">3</span> | **Save** stores the wiring in the computer configuration. |
+
+Custom wiring leaves the preset choice blank. Sinclair and Melodik have identical settings, so the dialog shows
+the Sinclair preset when reopening that wiring.
+
+### Presets
+
+Presets configure the AY port decoder on the current computer.
+
+| Preset | Select register (write) | Write data | Read selected register | Mask |
+|---|---|---|---|---|
+| Sinclair ZX Spectrum 128K / grey +2 (default) | `0xFFFD` | `0xBFFD` | `0xFFFD` | `0xC002` |
+| ZX Spectrum 48K + Didaktik Melodik | `0xFFFD` | `0xBFFD` | `0xFFFD` | `0xC002` |
+| Amstrad ZX Spectrum +2A / +3 | `0xFFFD` | `0xBFFD` | `0xFFFD`, `0xBFFD` | `0xC002` |
+| Timex Sinclair TS2068 | `0x00F5` | `0x00F6` | `0x00F6` | `0x00FF` |
+
 ## I/O ports
 
-The AY chip is accessed through two I/O ports using the ZX Spectrum 128K style wiring:
+Write a register number from 0 to 15 to the select port, then write the register value to the data port.
+Reading from a readback port returns the selected register's value. These are the Sinclair preset addresses.
 
 |---
 | Port | Address | Description
 |-|-|-
 | Register select/read | `0xFFFD` | Write a register number (0–15); read the selected register's data
-| Data write | `0xBFFD` | Write data to the currently selected register; reads return `FFh`
+| Data write | `0xBFFD` | Write data to the currently selected register
 |---
 
-{: .info}
-> Only the low byte of the port address (`0xFD`) is decoded by the CPU for device dispatch. The full 16-bit address
-> is passed to the chip, which decodes address bits A15, A14, and A1. On the attached `FDh` port, `port & C002h`
-> equal to `C000h` selects or reads a register, and `8000h` writes register data. Other address bits are ignored.
-> For example, `FDFDh` selects or reads a register and `BDFDh` writes its data. Addresses with a different low byte
-> are not dispatched to this device by the bundled CPU wiring.
+The Spectrum bus routes the full 16-bit I/O address. An address matches when `(port & mask) == (address & mask)`,
+where `address` is the configured address for that operation. With the Sinclair mask `0xC002`, address bits
+A15, A14, and A1 determine the match. For example, `0xC001` selects or reads a register and `0x8001` writes it.
+
+Use distinct register-select and data-write addresses after masking. With the Sinclair preset, a read at
+`0xBFFD` is unclaimed by the AY. The [Spectrum bus]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus#io-port-dispatch)
+handles overlapping devices and floating-bus reads.
 
 ## Registers
 
@@ -139,8 +172,7 @@ Bit:  3      2         1         0
 
 ## GUI
 
-The AY-3-8910 plugin provides a waveform monitor window that can be opened from the device list. It displays a live
-PCM trace of the generated chip output.
+Select **Audio AY-3-8910 Chip** in **Peripheral devices** and click **Show device…** to open the waveform monitor.
 
 ![AY-3-8910 waveform monitor showing generated chip output]({{ site.baseurl }}/assets/zxspectrum48k/ay-waveform.png){: style="max-width: 720px; width: 100%; height: auto;" }
 
@@ -161,14 +193,11 @@ model the real chip's non-linear DAC behavior.
 The audio is driven by CPU T-state timing — the chip receives cycle notifications from the CPU and advances its
 internal generators accordingly. This ensures accurate pitch regardless of emulation speed.
 
-The AY device opens a host audio output during initialization, including in `--no-gui` mode. If that output is
-unavailable, initialization reports **AY-3-8910 tone output is unavailable**. For a silent headless run or a host without
-audio output, omit this optional device from the computer configuration.
+The AY device opens a host audio output during initialization, including in `--no-gui` mode. If the host cannot
+open audio, emuStudio logs a warning and continues emulating the chip with silent playback.
 
 Tone, noise, and envelope generators use the CPU clock in hertz and keep their divider state between audio buffers.
-Register reads return data through the register-select address (`FFFDh`) and its decoded aliases; reads of the
-data-write address return `FFh`. Writing R13 restarts all envelope shapes with their documented continue, attack,
-alternate, and hold behavior.
+Writing R13 restarts all envelope shapes with their documented continue, attack, alternate, and hold behavior.
 
 ## Configuration file
 
@@ -192,12 +221,19 @@ to = "c16f6ea4-c26f-4dbf-972b-893c22a0d92c"
 points = ["500,320", "320,320"]
 ```
 
-Leave `settings` empty. Use **AY output volume** in the waveform monitor to adjust playback for the current session.
+Use `settings = {}` for the Sinclair default. To set the wiring in TOML, enter the register-select address,
+data-write address, comma-separated readback ports, and mask as four strings in `portWiring`. The Amstrad
+preset uses the following setting in the AY device entry.
+
+```toml
+settings = { portWiring = ["0xFFFD", "0xBFFD", "0xFFFD, 0xBFFD", "0xC002"] }
+```
 
 ## Programming example
 
-Play a short note on channel A. The program combines R0 and R1 into a tone period of 249, which gives about 439 Hz
-at the bundled 3.5 MHz CPU clock. R7 enables channel A's tone and disables the other tone and noise sources.
+Play a short note on channel A with the default Sinclair wiring. The program combines R0 and R1 into a tone period
+of 249, which gives about 439 Hz at the bundled 3.5 MHz CPU clock. R7 enables channel A's tone and disables the other
+tone and noise sources.
 
 ```asm
 org 8000h
