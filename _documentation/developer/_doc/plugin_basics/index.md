@@ -87,6 +87,9 @@ public class SamplePlugin extends AbstractPlugin implements Device {
 If more classes implement some plugin interface, just one of them has to be annotated with `PluginRoot`.
 If there are more classes like this, the plugin might not work correctly.
 
+Set `documentationUrl` on `@PluginRoot` to add a **User documentation** button below the plugin description in Computer Information.
+`Plugin.getDocumentationUrl()` reads this optional value. Keep the description in `description` or override `getDescription()`
+when the text depends on plugin settings.
 
 ### Version and copyright metadata
 
