@@ -70,7 +70,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a> - Class in <a href="net/emustudio/emulib/plugin/cpu/package-summary.html">net.emustudio.emulib.plugin.cpu</a></dt>
 <dd>
-<div class="block">Plugin conveniences; execution and lifecycle ordering belong to the host.</div>
+<div class="block">Publishes CPU context state for synchronous operations scheduled by the host.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#%3Cinit%3E(long,net.emustudio.emulib.application.ApplicationApi,net.emustudio.emulib.application.settings.PluginSettings)" class="member-name-link">AbstractCPU(long, ApplicationApi, PluginSettings)</a> - Constructor for class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
 <dd>
@@ -359,6 +359,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Shows file chooser.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#classifyExecutionFailure(java.lang.Throwable)" class="member-name-link">classifyExecutionFailure(Throwable)</a> - Static method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
+<dd>
+<div class="block">Classifies a thrown execution failure, including an address error wrapped by a CPU engine.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/memory/MemoryContext.html#clear()" class="member-name-link">clear()</a> - Method in interface net.emustudio.emulib.plugin.memory.<a href="net/emustudio/emulib/plugin/memory/MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a></dt>
 <dd>
 <div class="block">Clears the memory content.</div>
@@ -476,6 +480,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/plugin/cpu/CPU.RunState.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a> - Enum Class in <a href="net/emustudio/emulib/plugin/cpu/package-summary.html">net.emustudio.emulib.plugin.cpu</a></dt>
 <dd>
 <div class="block">The run state of the CPU.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#cpuContext()" class="member-name-link">cpuContext()</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
+<dd>
+<div class="block">Returns the same context instance the plugin registers for the host.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/CPUContext.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext</a> - Interface in <a href="net/emustudio/emulib/plugin/cpu/package-summary.html">net.emustudio.emulib.plugin.cpu</a></dt>
 <dd>
@@ -623,6 +631,8 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Token is of unknown type.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#execute()" class="member-name-link">execute()</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/CPU.html#execute()" class="member-name-link">execute()</a> - Method in interface net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></dt>
 <dd>
 <div class="block">Runs the instruction loop synchronously until natural completion or cooperative interruption.</div>
@@ -637,6 +647,8 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">An explicitly observed transition; neither endpoint is required to be a fall-through address.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#executeInternal()" class="member-name-link">executeInternal()</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ExpressionParser.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">ExpressionParser</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
 <dd>
 <div class="block">Common syntax only.</div>
@@ -1692,10 +1704,14 @@ plugin class's package.</div>
 <dd>
 <div class="block">Reset this lexical analyzer with new input.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#reset(int)" class="member-name-link">reset(int)</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/CPU.html#reset(int)" class="member-name-link">reset(int)</a> - Method in interface net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></dt>
 <dd>
 <div class="block">Resets the CPU synchronously after the host has acknowledged actual execution exit.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#resetInternal(int)" class="member-name-link">resetInternal(int)</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/Numbers.Strategy.html#REVERSE_BITS" class="member-name-link">REVERSE_BITS</a> - Static variable in class net.emustudio.emulib.<a href="net/emustudio/emulib/Numbers.Strategy.html" title="class in net.emustudio.emulib">Numbers.Strategy</a></dt>
 <dd>
 <div class="block">Bits in particular bytes are reversed</div>
@@ -1775,10 +1791,14 @@ plugin class's package.</div>
 <dd>
 <div class="block">Sets or removes a setting.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#setInstructionLocation(int)" class="member-name-link">setInstructionLocation(int)</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/CPU.html#setInstructionLocation(int)" class="member-name-link">setInstructionLocation(int)</a> - Method in interface net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></dt>
 <dd>
 <div class="block">Set memory location of an instruction which will be emulated as next.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#setInstructionLocationInternal(int)" class="member-name-link">setInstructionLocationInternal(int)</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/memory/AbstractMemoryContext.html#setMemoryNotificationsEnabled(boolean)" class="member-name-link">setMemoryNotificationsEnabled(boolean)</a> - Method in class net.emustudio.emulib.plugin.memory.<a href="net/emustudio/emulib/plugin/memory/AbstractMemoryContext.html" title="class in net.emustudio.emulib.plugin.memory">AbstractMemoryContext</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/memory/MemoryContext.html#setMemoryNotificationsEnabled(boolean)" class="member-name-link">setMemoryNotificationsEnabled(boolean)</a> - Method in interface net.emustudio.emulib.plugin.memory.<a href="net/emustudio/emulib/plugin/memory/MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a></dt>
@@ -1917,10 +1937,14 @@ plugin class's package.</div>
 <dd>
 <div class="block">CPU is stopped (naturally or by user) and should not be run until it is reset.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#step()" class="member-name-link">step()</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/CPU.html#step()" class="member-name-link">step()</a> - Method in interface net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></dt>
 <dd>
 <div class="block">Executes one instruction synchronously on the host's CPU worker and returns its result.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#stepInternal()" class="member-name-link">stepInternal()</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/StepView.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">StepView</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
 <dd>
 <div class="block">Immutable capture; contains no machine objects and can be rendered without the plugin.</div>

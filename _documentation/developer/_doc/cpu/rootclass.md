@@ -13,21 +13,17 @@ permalink: /cpu/rootclass
 A CPU plugin root class must implement either a [CPU][cpu]{:target="_blank"} interface, or
 extend [AbstractCPU][abstractCPU]{:target="_blank"} class.
 
-[AbstractCPU][abstractCPU]{:target="_blank"} extends `AbstractPlugin`. It supplies plugin metadata, `reset()` to the
-program location and idempotent destruction, which calls `destroyInternal()`.
-The host owns command scheduling and CPU-worker execution. `execute()` and `step()` run
-synchronously on that worker; they return their actual `RunState`. Continuous execution responds to thread interruption.
-Views read run state, instruction location and measured frequency directly from `CPUContext` and register
-`CPUContext.CPUListener` notifications.
-Remove listeners when their views are disposed. State publication belongs to the CPU plugin implementation.
-The plugin implements `reset(int)` on the same worker; execution never runs on Swing's
-[event-dispatch thread][swingthread]{:target="_blank"}.
+[AbstractCPU][abstractCPU]{:target="_blank"} wraps Run, Step, Reset, and instruction-location changes and publishes
+their state through the plugin's `AbstractCPUContext`. Implement the protected hooks in the example and return the
+registered context from `cpuContext()`. The no-argument `reset()` uses the application's program location, and
+`destroy()` invokes `destroyInternal()` once.
 
-The host schedules commands, supplies the execution worker, and handles cancellation. CPU plugins publish execution
-notifications through their contexts. GUI, automation, and scripts share the same execution module. Do not create a
-second executor or watcher in the plugin. See [Run states]({{ '/cpu/runstate' | relative_url }}).
+The host schedules commands, runs the hooks synchronously on its CPU worker, and handles cancellation. Continuous
+execution responds to thread interruption. Views observe run state, instruction location, and measured frequency
+through `CPUContext` and dispatch UI updates onto Swing's [event-dispatch thread][swingthread]{:target="_blank"}.
+See [Run states]({{ '/cpu/runstate' | relative_url }}).
 
-Sample implementation follows (only core methods are implemented):
+## Sample implementation
 
 {:.code-example}
 ```java
@@ -50,6 +46,11 @@ public class CpuImpl extends AbstractCPU {
     }
 
     @Override
+    protected ContextImpl cpuContext() {
+        return context;
+    }
+
+    @Override
     public void initialize() throws PluginInitializationException {
         MemoryContext<Byte> memory = applicationApi.getContextPool().getMemory(pluginID, Byte.class);
 
@@ -63,12 +64,12 @@ public class CpuImpl extends AbstractCPU {
     }
 
     @Override
-    public void reset(int location) {
+    protected void resetInternal(int location) {
         engine.reset(location);
     }
 
     @Override
-    public RunState step() throws Exception {
+    protected RunState stepInternal() throws Exception {
         return engine.step();
     }
 
@@ -81,7 +82,7 @@ public class CpuImpl extends AbstractCPU {
     }
 
     @Override
-    public RunState execute() {
+    protected RunState executeInternal() {
         return engine.run();
     }
 
@@ -91,7 +92,7 @@ public class CpuImpl extends AbstractCPU {
     }
 
     @Override
-    public boolean setInstructionLocation(int position) {
+    protected boolean setInstructionLocationInternal(int position) {
         if (position < 0) {
             return false;
         }
@@ -106,10 +107,8 @@ public class CpuImpl extends AbstractCPU {
 }
 ```
 
-What can be noticed here is:
-
-- this CPU register custom context in constructor. The context is custom, because it will allow attaching devices to
-  specific CPU "ports".
+- `ContextImpl` extends `AbstractCPUContext` and implements `MyCpuContext`. The plugin registers the same instance under
+  `CPUContext` for the host and under `MyCpuContext` for devices that attach to CPU ports.
 - obtaining [MemoryContext][memoryContext]{:target="_blank"} is vital. If the memory is missing or its cells are not
   `Byte`, `ContextNotFoundException` (a [PluginInitializationException][initializationException]{:target="_blank"})
   is propagated to the caller.

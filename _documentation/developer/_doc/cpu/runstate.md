@@ -49,6 +49,10 @@ The engine reports `STATE_STOPPED_ADDR_FALLOUT` for an invalid memory address an
 invalid instruction. A halt may report `STATE_STOPPED_NORMAL`, or remain running while waiting for an interrupt if
 that is how the emulated processor works. An actual halt or failure wins a race with a pause or stop request.
 
+When Run or Step throws, `AbstractCPU` publishes `STATE_STOPPED_ADDR_FALLOUT` if the exception or its immediate cause
+is an `IndexOutOfBoundsException`. It publishes `STATE_STOPPED_BAD_INSTR` for other failures. CPU context and host
+execution listeners receive the same stop reason, and the command future completes with the original exception.
+
 ## Thread ownership and completion
 
 Each machine has one command scheduler and one CPU worker. Continuous `CPU.execute()` runs on the worker and returns
@@ -64,10 +68,14 @@ rejects new start, step, and reset requests. GUI commands are asynchronous, so w
 
 `CPUContext` exposes `getRunState()`, `getInstructionLocation()` and `getCpuFrequencyKhz()` directly.
 Register a `CPUContext.CPUListener` using
-`addCPUListener` to receive `runStateChanged` and `internalStateChanged` notifications. Call `removeCPUListener` when
-the view or plugin is disposed. CPU plugins emit notifications internally; the public context has no state setter or
-notification methods. Callbacks may run outside Swing's event-dispatch thread; dispatch GUI updates onto Swing and
-never block a callback waiting for an execution command.
+`addCPUListener`. `AbstractCPU` publishes `STATE_RUNNING` before Run or Step and publishes the resulting state
+afterward. If the operation returns `STATE_RUNNING`, the context publishes `STATE_STOPPED_BREAK` and the host
+resolves any pending pause or stop request. A successful reset publishes `STATE_STOPPED_BREAK`. A successful
+instruction-location change publishes an internal-state notification while keeping the current run state.
+
+`runStateChanged` fires only when the run state changes. `internalStateChanged` also fires when a publication keeps
+the current run state. Remove listeners when the view or plugin is disposed. Dispatch GUI updates onto Swing's
+event-dispatch thread and keep callbacks from waiting for execution commands.
 
 Register and memory editors write directly, including from Swing callbacks while the CPU runs. The host does not
 queue these changes, pause execution, or coordinate edits with instruction steps. Host commands that require a paused
