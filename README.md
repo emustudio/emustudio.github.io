@@ -59,9 +59,10 @@ bundle exec rake -T
 | `rake lint:link_spaces` | Detect accidental spaces before `{:target="_blank"}` |
 | `rake lint:baseurl_slash` | Ensure `site.baseurl` usage is followed by `/` |
 | `rake lint:imagepath` | Detect unreplaced `{imagepath}` in generated HTML |
+| `rake lint:rendered_fragments` | Check internal fragment links in the built site, including template links |
 | `rake lint:broken_links` | Detect broken internal markdown links (files that don't exist) |
 | `rake clean` | Delete generated sites and Jekyll caches |
-| `rake serve` | Start a local dev server with live-reload at http://localhost:4000/ |
+| `rake serve` | Build both guides, then serve the website with live reload at http://localhost:4000/ |
 
 ### Quick start
 
@@ -70,12 +71,15 @@ bundle exec rake -T
 bundle exec rake build
 
 
-# Development: start local server
+# Development: build the guides and start the local server
 bundle exec rake serve
 
 # Run just the lint checks (no build)
 bundle exec rake lint
 ```
+
+While the server runs, rebuild the guides with `bundle exec rake build:docs` after editing files under
+`_documentation/`. The root server watches the rendered copies under `documentation/`.
 
 ## Tools
 

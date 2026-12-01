@@ -50,47 +50,45 @@ public class CompilerImpl extends AbstractCompiler {
     @Override
     protected void compile(Path inputPath, Path outputPath) throws Exception {
         String fileName = inputPath.toString();
-        try (Reader reader = Files.newBufferedReader(inputPath, StandardCharsets.UTF_8)) {
-            SampleLexer lexer = createLexer(CharStreams.fromReader(reader));
-            lexer.addErrorListener(new ParserErrorListener(fileName));
-            CommonTokenStream tokens = new CommonTokenStream(lexer);
+        SampleLexer lexer = createLexer(CharStreams.fromString(readSource(inputPath), fileName));
+        lexer.addErrorListener(new ParserErrorListener(fileName));
+        CommonTokenStream tokens = new CommonTokenStream(lexer);
 
-            SampleParser parser = createParser(tokens);
-            parser.addErrorListener(new ParserErrorListener(fileName));
+        SampleParser parser = createParser(tokens);
+        parser.addErrorListener(new ParserErrorListener(fileName));
 
-            Program program = new Program(); // TODO: Create your AST
-            program.setFileName(fileName);
-            new CreateProgramVisitor(program).visit(parser.rStart()); // TODO: Create AST creator visitor
+        Program program = new Program(); // TODO: Create your AST
+        program.setFileName(fileName);
+        new CreateProgramVisitor(program).visit(parser.rStart()); // TODO: Create AST creator visitor
 
-            IntelHEX hex = new IntelHEX();
-            NodeVisitor[] visitors = new NodeVisitor[]{
-                    // TODO: create your semantic analysis and code generating visitors
-            };
-            for (NodeVisitor visitor : visitors) {
-                visitor.visit(program);
+        IntelHEX hex = new IntelHEX();
+        NodeVisitor[] visitors = new NodeVisitor[]{
+                // TODO: create your semantic analysis and code generating visitors
+        };
+        for (NodeVisitor visitor : visitors) {
+            visitor.visit(program);
+        }
+
+        if (!program.env().hasNoErrors()) {
+            for (CompileError error : program.env().getErrors()) {
+                error(error.position, error.msg);
             }
+            return;
+        }
 
-            if (!program.env().hasNoErrors()) {
-                for (CompileError error : program.env().getErrors()) {
-                    error(error.position, error.msg);
-                }
-                return;
-            }
+        hex.generate(outputPath);
+        int programLocation = hex.findProgramLocation();
+        applicationApi.setProgramLocation(programLocation);
+        info(String.format(
+                "Compile was successful.\n\tOutput: %s\n\tProgram starts at 0x%s",
+                outputPath, Numbers.formatHex(programLocation, 4)
+        ));
 
-            hex.generate(outputPath);
-            int programLocation = hex.findProgramLocation();
-            applicationApi.setProgramLocation(programLocation);
-            info(String.format(
-                    "Compile was successful.\n\tOutput: %s\n\tProgram starts at 0x%s",
-                    outputPath, Numbers.formatHex(programLocation, 4)
-            ));
-
-            if (memory != null) {
-                hex.loadIntoMemory(memory);
-                info("Compiled file was loaded into memory.");
-            } else {
-                warning("Memory is not available.");
-            }
+        if (memory != null) {
+            hex.loadIntoMemory(memory);
+            info("Compiled file was loaded into memory.");
+        } else {
+            warning("Memory is not available.");
         }
     }
 
@@ -142,13 +140,25 @@ Inside `compile`, report messages with `error(...)`, `warning(...)` and `info(..
 `AbstractCompiler` reads version and copyright from the plugin's `version.properties` resource as described in
 [plugin metadata]({{ site.baseurl }}/plugin_basics/#version-and-copyright-metadata).
 
-After successfully loading generated code, publish all source positions through the live engine returned by
-`applicationApi.getAnnotations()`. The bundled 8080 and Z80 assemblers replace their plugin-owned entries in one
-`replaceOwner` call, including mappings for included files. Failed compilation leaves previous mappings intact, and
-replacement preserves user annotations and other owners' entries. See
+After successfully loading generated code, publish address annotations through `applicationApi.getAnnotations()`.
+The 8080 and Z80 assemblers use one `replaceOwner` call for their own entries, including source positions from
+includes. Replacement preserves entries from other owners, including user annotations. See
 [annotations]({{ site.baseurl }}/memory/#cell-type-size-and-annotations) for the API and address semantics.
 
-## Source-position coordinates
+## Source reads and debugger mappings
+
+Read each root and included file through
+[`AbstractCompiler.readSource(Path)`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#readSource%28java.nio.file.Path%29).
+It reads UTF-8 and sends the exact text, including line endings, to
+[`CompilerListener.onSourceRead(Path, String)`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/CompilerListener.html#onSourceRead%28java.nio.file.Path%2Cjava.lang.String%29).
+Keep these reads in the compiler's normal parse path. A compiler that implements the interface directly can report
+the same event to its listeners.
+
+The host validates address annotations against the reported text and publishes debugger source mappings after the
+compilation and CPU reset both succeed. A successful build without reported source inputs leaves source navigation
+unavailable. A failed build that changed the program revision clears the previous bindings.
+
+### Source-position coordinates
 
 Compilers that emit source annotations declare their column unit through `getSourcePositionColumnUnit()`:
 
@@ -251,7 +261,7 @@ analysis inside the compiler plugin. The default methods support lexers that pro
 | --- | --- |
 | `Token.BLOCK_START`, `Token.BLOCK_END` | Properly nested block boundaries used by reindentation. |
 | `Token.SYMBOL_DEFINITION`, `getSymbolName()` | Declaration and its name for debugger source navigation. A label name omits the trailing colon. |
-| `Token.INCLUDE_PATH`, `getReferencedFile()` | A token identifying another source file, resolved relative to the containing file. |
+| `Token.INCLUDE_PATH`, `getReferencedFile()` | Lexical metadata identifying the include filename. |
 | `getLineCommentStartAndEnd()` | Opening delimiter and optional closing delimiter, or `null` if comment toggling is unsupported. |
 | `analyze(String)` | Immutable tokens for a whole source snapshot, with optional declaration names and include paths. |
 
@@ -261,6 +271,14 @@ declarations.
 
 The 8080 and Z80 plugins identify labels, constants, macros, macro parameters, and include paths. RAM and RASP identify labels.
 Brainc supplies loop block markers.
+
+For editor links, implement
+[`Compiler.findIncludes(Path, String)`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.html#findIncludes%28java.nio.file.Path%2Cjava.lang.String%29).
+Return an
+[`IncludeReference`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.IncludeReference.html)
+for each include, with the half-open UTF-16 span of the filename and its resolved target. Resolve targets by the
+same rules as compilation. The bundled assemblers share those rules between editor navigation and include expansion.
+The default implementation returns an empty list.
 
 
 [compiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.html

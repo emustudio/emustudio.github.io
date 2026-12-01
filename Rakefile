@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 require 'fileutils'
+require 'cgi'
+require 'set'
+require 'uri'
 
 # Reference-style link names that intentionally don't need {:target="_blank"}
 # (internal anchors / kramdown reference definitions)
@@ -74,6 +77,50 @@ namespace :lint do
 
     report_problems('imagepath', problems)
     abort 'Lint imagepath failed' unless problems.empty?
+  end
+
+  desc 'Check internal links with fragments in generated HTML'
+  task :rendered_fragments do
+    puts 'Lint: checking rendered link fragments …'
+
+    site_root = '_site'
+    site_url = 'https://www.emustudio.net'
+    hosts = %w[www.emustudio.net emustudio.net emustudio.github.io]
+    pages = find_files(site_root, 'html').to_h { |file| [file, File.read(file, encoding: 'utf-8')] }
+    abort 'Build the root site before checking rendered links' if pages.empty?
+
+    id_pattern = /<[a-z][^>]*?\sid\s*=\s*["']([^"']+)["']/i
+    name_pattern = /<a\b[^>]*?\sname\s*=\s*["']([^"']+)["']/i
+    link_pattern = /<a\b[^>]*?\shref\s*=\s*["']([^"']*#[^"']+)["']/i
+    anchors = pages.transform_values do |html|
+      (html.scan(id_pattern) + html.scan(name_pattern)).flatten.map { |value| CGI.unescapeHTML(value) }.to_set
+    end
+
+    problems = []
+    pages.each do |file, html|
+      source_url = "#{site_url}/#{file.delete_prefix("#{site_root}/")}"
+      html.scan(link_pattern).flatten.uniq.each do |href|
+        begin
+          url = URI.join(source_url, CGI.unescapeHTML(href))
+        rescue URI::InvalidURIError
+          problems << "#{file}: invalid link '#{href}'"
+          next
+        end
+        next unless url.is_a?(URI::HTTP) && hosts.include?(url.host)
+
+        fragment = URI::RFC2396_PARSER.unescape(url.fragment)
+        next if fragment.start_with?(':~:text=')
+
+        path = File.join(site_root, URI::RFC2396_PARSER.unescape(url.path))
+        target = [path, File.join(path, 'index.html'), "#{path}.html"].find { |candidate| File.file?(candidate) }
+        if target.nil? || (anchors.key?(target) && !anchors[target].include?(fragment))
+          problems << "#{file}: missing target for '#{href}'"
+        end
+      end
+    end
+
+    report_problems('rendered_fragments', problems)
+    abort 'Lint rendered_fragments failed' unless problems.empty?
   end
 
   desc 'Check that site.baseurl usage is always followed by /'
@@ -173,7 +220,7 @@ desc 'Run all pre-build lint checks'
 task lint: %w[lint:target_blank lint:link_spaces lint:baseurl_slash lint:broken_links]
 
 desc 'Run all post-build lint checks'
-task 'lint:post_build': %w[lint:imagepath]
+task 'lint:post_build': %w[lint:imagepath lint:rendered_fragments]
 
 # ---------------------------------------------------------------------------
 # Build tasks  (namespace :build)
@@ -184,7 +231,7 @@ namespace :build do
   task :api, [:emulib_dir] do |_task, args|
     emulib_dir = File.expand_path(args[:emulib_dir] || '../emuLib')
     destination = File.expand_path('_documentation/developer/emulib_javadoc')
-    Dir.chdir(emulib_dir) { run_or_fail './gradlew javadoc' }
+    Dir.chdir(emulib_dir) { run_or_fail 'sh gradlew javadoc' }
     generated = File.join(emulib_dir, 'build/docs/javadoc')
     abort "Missing generated API reference: #{generated}" unless File.file?(File.join(generated, 'index.html'))
 
@@ -246,7 +293,7 @@ task :clean do
 end
 
 desc 'Start the local Jekyll dev server (http://localhost:4000/)'
-task :serve do
+task serve: 'build:docs' do
   puts 'Starting development server …'
   exec 'bundle exec jekyll serve --livereload'
 end

@@ -8,20 +8,19 @@ permalink: /download/
 {% include analytics.html category="root" %}
 
 <div class="jumbotron">
-  <h1>Download</h1>
+  <h1>Download emuStudio</h1>
   <p>
-    All versions of emuStudio are available at
-     <a href="https://github.com/emustudio/emuStudio/releases" target="_blank">GitHub</a>.
-    The distributed launchers support Linux and Windows.
+    The latest stable release is {{ site.data.roadmap.current_version }}. The launchers support Linux and Windows.
+    For the latest editor and debugger, ZX Spectrum 48K or Space Invaders, use the
+    <a href="#build-the-development-version">development build</a>.
   </p>
   {% include download.html %}
 </div>
 
 # Installation & run
 
-Unpack <code>emuStudio-[version].tar</code> (or <code>emuStudio-[version].zip</code>) file into location where you want
-to have emuStudio installed. The archive file contains the whole emuStudio with all official computer emulators and
-examples.
+Unpack the TAR or ZIP archive into a directory you can write to. It contains the computers, plugins, and examples
+for that release.
 
 Install Java 11 or later, then run the launcher from the unpacked directory:
 
@@ -31,7 +30,11 @@ Install Java 11 or later, then run the launcher from the unpacked directory:
 - On Windows:
   <code>emuStudio.bat</code>
 
-For more information, please see the [documentation]({{ site.baseurl }}/documentation/user/application/).
+## Build the development version
+
+The user and developer guides describe the **{{ site.data.roadmap.next_milestone }} development build**.
+Follow [Build a development distribution]({{ site.baseurl }}/documentation/developer/getting_started/#build-a-development-distribution)
+to build it from source, then launch it from the generated installation directory or unpack one of its archives.
 
 # Software for emulated computers
 
@@ -40,10 +43,9 @@ ROM images, magnetic tapes in a digitalized form, and there are probably even mo
 the specific emulator, how it loads the software in.
 
 The computer guides explain how to obtain and load software, or provide examples for the abstract machines.
-Features documented for the current development version may be newer than the latest published release.
 
 - [MITS Altair8800]({{ site.baseurl }}/documentation/user/altair8800/software)
-- [ZX Spectrum 48K]({{ site.baseurl }}/documentation/user/zxspectrum48k/software)
-- [Space Invaders]({{ site.baseurl }}/documentation/user/spaceinvaders/)
+- [ZX Spectrum 48K]({{ site.baseurl }}/documentation/user/zxspectrum48k/software) (development build)
+- [Space Invaders]({{ site.baseurl }}/documentation/user/spaceinvaders/) (development build)
 - [BrainDuck]({{ site.baseurl }}/documentation/user/brainduck/examples)
 - [SSEM]({{ site.baseurl }}/documentation/user/ssem/software)

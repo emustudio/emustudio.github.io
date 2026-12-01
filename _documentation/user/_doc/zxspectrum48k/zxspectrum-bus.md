@@ -29,6 +29,11 @@ The bus has no device window or settings dialog. Configure its hardware model in
 
 Only the 48K model is implemented.
 
+## Tape input
+
+The tape player drives the ULA's EAR input through the bus. When the player releases it via
+`ZxSpectrumBus.releaseTapeEarLine()`, the EAR bit reads low until the tape player drives it again.
+
 ## Memory contention
 
 On the 48K ZX Spectrum, memory addresses `0x4000`–`0x7FFF` are shared between the CPU and the ULA. The ULA periodically
@@ -117,7 +122,8 @@ The ZX Spectrum 48K produces exactly 312 lines per frame, each taking 224 T-stat
 | **Total frame** | **312** | **69,888**
 |---
 
-At 3.5 MHz, this gives a frame rate of approximately **50.08 Hz**.
+The bundled configuration sets `frequency_khz = 3500`. The live clock comes from the CPU context.
+At 3.5 MHz, the frame rate is approximately **50.08 Hz**.
 
 ## Interrupts
 

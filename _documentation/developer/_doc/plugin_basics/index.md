@@ -87,8 +87,10 @@ public class SamplePlugin extends AbstractPlugin implements Device {
 If more classes implement some plugin interface, just one of them has to be annotated with `PluginRoot`.
 If there are more classes like this, the plugin might not work correctly.
 
-Set `documentationUrl` on `@PluginRoot` to add a **User documentation** button below the plugin description in Computer Information.
-`Plugin.getDocumentationUrl()` reads this optional value. Keep the description in `description` or override `getDescription()`
+Set [`documentationUrl`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/annotations/PluginRoot.html#documentationUrl%28%29)
+on `@PluginRoot` to add a **User documentation** button below the plugin description in Computer Information.
+[`Plugin.getDocumentationUrl()`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#getDocumentationUrl%28%29)
+reads this optional value. Keep the description in `description` or override `getDescription()`
 when the text depends on plugin settings.
 
 ### Version and copyright metadata
@@ -191,40 +193,29 @@ plugin root. The loader rejects plugin JARs containing a manifest `Class-Path` f
 
 ## Incorporating a plugin in emuStudio
 
-A new plugin is another Gradle submodule, which should be "registered" in `settings.gradle` file.
+Add the plugin module under `plugins/<type>/<name>` and register it in `settings.gradle`. The application distribution
+collects the plugin JAR automatically under its type directory, such as `compiler/`.
 
 If a plugin is part of a new computer, the new configuration should be created (in [TOML][toml]{:target="_blank"} format)
 and put in `application/src/main/files/config` directory.
 
-To distribute a plugin's example files, copy them into its `build/libs/examples` directory, for example
-`plugins/compiler/as-8080/build/libs/examples`. Add the compiler's module name to the `// Examples` collection in
-`application/build.gradle`:
+Declare extra files using a `distributionFiles` copy spec in the plugin's build. The shared ANTLR compiler convention
+already packages `src/main/examples` under `examples/<plugin-name>/`. The application includes each plugin's copy spec
+alongside its JAR.
+
+Set `moduleMainClass` in the plugin's build to generate launchers named after the module. For example, `as-z80` declares:
 
 {:.code-example}
 ```groovy
-// Examples
-["as-8080", "as-z80", "as-ssem", "brainc-brainduck", "ramc-ram", "raspc-rasp"].collect { compiler ->
-    from(examples(":plugins:compiler:$compiler")) {
-        into "examples/$compiler"
-    }
+ext {
+    moduleMainClass = 'net.emustudio.plugins.compiler.asZ80.Runner'
 }
-
 ```
 
-Command-line tools use the `launchers` map in the same build file. Each entry supplies a launcher name, main class,
-JAR paths relative to the distribution root, and an optional JVM-options environment variable. For example:
-
-{:.code-example}
-```groovy
-// Entry in the existing launchers map:
-'as-z80': ['net.emustudio.plugins.compiler.asZ80.Runner',
-           ['compiler/as-z80.jar', 'compiler/as-8080.jar']]
-```
-
-`generateLaunchers` expands the shared templates in `application/src/main/launchers/` into Unix and Windows launchers;
-the distribution copies them into `bin/`. Without an explicit options-variable name, the task uppercases the launcher
-name, replaces hyphens with underscores, and appends `_OPTS` (for example, `AS_Z80_OPTS`). Keep the JAR list complete
-when a tool depends on another plugin. Application libraries under `lib/` are added automatically.
+The build puts both launchers in `bin/` with the plugin JAR and application libraries on their classpath. If the tool
+also needs another plugin, declare that project in `toolPluginLib`, as the RAM compiler does for `ram-mem`.
+The JVM options variable defaults to the uppercased launcher name with hyphens replaced by underscores and `_OPTS`
+appended, for example `AS_Z80_OPTS`. Set `moduleJvmOptions` to choose another variable name.
 
 [emulib]: https://central.sonatype.com/artifact/net.emustudio/emulib
 [antlr-runtime]: https://www.antlr.org/

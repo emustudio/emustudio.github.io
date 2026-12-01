@@ -69,6 +69,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#compile(java.nio.file.Path,java.util.Optional)" tabindex="0">compile(Path, Optional)</a></li>
 <li><a href="#addCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" tabindex="0">addCompilerListener(CompilerListener)</a></li>
 <li><a href="#removeCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" tabindex="0">removeCompilerListener(CompilerListener)</a></li>
+<li><a href="#readSource(java.nio.file.Path)" tabindex="0">readSource(Path)</a></li>
 <li><a href="#error(java.lang.String)" tabindex="0">error(String)</a></li>
 <li><a href="#error(net.emustudio.emulib.plugin.compiler.SourceCodePosition,java.lang.String)" tabindex="0">error(SourceCodePosition, String)</a></li>
 <li><a href="#warning(java.lang.String)" tabindex="0">warning(String)</a></li>
@@ -125,6 +126,9 @@ implements <a href="Compiler.html" title="interface in net.emustudio.emulib.plug
 <div class="block">Compiler plugin constructor.</div>
 </div>
 </div>
+<div class="inherited-list">
+<h3 id="nested-classes-inherited-from-class-net.emustudio.emulib.plugin.compiler.Compiler">Nested classes/interfaces inherited from interface&nbsp;<a href="Compiler.html#nested-class-summary" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></h3>
+<code><a href="Compiler.IncludeReference.html" title="class in net.emustudio.emulib.plugin.compiler">Compiler.IncludeReference</a></code></div>
 </section>
 </li>
 <!-- =========== FIELD SUMMARY =========== -->
@@ -196,21 +200,26 @@ implements <a href="Compiler.html" title="interface in net.emustudio.emulib.plug
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#info(java.lang.String)" class="member-name-link">info</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" class="member-name-link">removeCompilerListener</a><wbr>(<a href="CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a>&nbsp;listener)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readSource(java.nio.file.Path)" class="member-name-link">readSource</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;path)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Reads UTF-8 source and reports the exact text to the compilation listeners.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" class="member-name-link">removeCompilerListener</a><wbr>(<a href="CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a>&nbsp;listener)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Removes compiler listener.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#runCommandLine(java.lang.String,java.lang.String%5B%5D,net.emustudio.emulib.plugin.compiler.AbstractCompiler.Factory)" class="member-name-link">runCommandLine</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;jarName,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#runCommandLine(java.lang.String,java.lang.String%5B%5D,net.emustudio.emulib.plugin.compiler.AbstractCompiler.Factory)" class="member-name-link">runCommandLine</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;jarName,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;args,
  <a href="AbstractCompiler.Factory.html" title="interface in net.emustudio.emulib.plugin.compiler">AbstractCompiler.Factory</a>&nbsp;factory)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Command-line runner for compilers.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#warning(java.lang.String)" class="member-name-link">warning</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#warning(java.lang.String)" class="member-name-link">warning</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -219,10 +228,10 @@ implements <a href="Compiler.html" title="interface in net.emustudio.emulib.plug
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.emustudio.emulib.plugin.compiler.Compiler">Methods inherited from interface&nbsp;<a href="Compiler.html#method-summary" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></h3>
-<code><a href="Compiler.html#createLexer()" title="createLexer()">createLexer</a>, <a href="Compiler.html#getSourceFileTypes()" title="getSourceFileTypes()">getSourceFileTypes</a>, <a href="Compiler.html#getSourcePositionColumnUnit()" title="getSourcePositionColumnUnit()">getSourcePositionColumnUnit</a>, <a href="Compiler.html#isAutomationSupported()" title="isAutomationSupported()">isAutomationSupported</a></code></div>
+<code><a href="Compiler.html#createLexer()" title="createLexer()">createLexer</a>, <a href="Compiler.html#findIncludes(java.nio.file.Path,java.lang.String)" title="findIncludes(Path, String)">findIncludes</a>, <a href="Compiler.html#getSourceFileTypes()" title="getSourceFileTypes()">getSourceFileTypes</a>, <a href="Compiler.html#getSourcePositionColumnUnit()" title="getSourcePositionColumnUnit()">getSourcePositionColumnUnit</a>, <a href="Compiler.html#isAutomationSupported()" title="isAutomationSupported()">isAutomationSupported</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.emustudio.emulib.plugin.Plugin">Methods inherited from interface&nbsp;<a href="../Plugin.html#method-summary" title="interface in net.emustudio.emulib.plugin">Plugin</a></h3>
-<code><a href="../Plugin.html#destroy()" title="destroy()">destroy</a>, <a href="../Plugin.html#getCopyright()" title="getCopyright()">getCopyright</a>, <a href="../Plugin.html#getDescription()" title="getDescription()">getDescription</a>, <a href="../Plugin.html#getTitle()" title="getTitle()">getTitle</a>, <a href="../Plugin.html#getVersion()" title="getVersion()">getVersion</a>, <a href="../Plugin.html#initialize()" title="initialize()">initialize</a>, <a href="../Plugin.html#isShowSettingsSupported()" title="isShowSettingsSupported()">isShowSettingsSupported</a>, <a href="../Plugin.html#reset()" title="reset()">reset</a>, <a href="../Plugin.html#showSettings(javax.swing.JFrame)" title="showSettings(JFrame)">showSettings</a>, <a href="../Plugin.html#startAutomation()" title="startAutomation()">startAutomation</a>, <a href="../Plugin.html#stopAutomation()" title="stopAutomation()">stopAutomation</a></code></div>
+<code><a href="../Plugin.html#destroy()" title="destroy()">destroy</a>, <a href="../Plugin.html#getCopyright()" title="getCopyright()">getCopyright</a>, <a href="../Plugin.html#getDescription()" title="getDescription()">getDescription</a>, <a href="../Plugin.html#getDocumentationUrl()" title="getDocumentationUrl()">getDocumentationUrl</a>, <a href="../Plugin.html#getTitle()" title="getTitle()">getTitle</a>, <a href="../Plugin.html#getVersion()" title="getVersion()">getVersion</a>, <a href="../Plugin.html#initialize()" title="initialize()">initialize</a>, <a href="../Plugin.html#isShowSettingsSupported()" title="isShowSettingsSupported()">isShowSettingsSupported</a>, <a href="../Plugin.html#reset()" title="reset()">reset</a>, <a href="../Plugin.html#showSettings(javax.swing.JFrame)" title="showSettings(JFrame)">showSettings</a>, <a href="../Plugin.html#startAutomation()" title="startAutomation()">startAutomation</a>, <a href="../Plugin.html#stopAutomation()" title="stopAutomation()">stopAutomation</a></code></div>
 </section>
 </li>
 </ul>
@@ -341,6 +350,20 @@ Usually a successfully compiled program is loaded in memory.</div>
 <dd><code><a href="Compiler.html#removeCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)">removeCompilerListener</a></code>&nbsp;in interface&nbsp;<code><a href="Compiler.html" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></code></dd>
 <dt>Parameters:</dt>
 <dd><code>listener</code> - compiler listener</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="readSource(java.nio.file.Path)">
+<h3>readSource</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">readSource</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;path)</span>
+                           throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<div class="block">Reads UTF-8 source and reports the exact text to the compilation listeners.</div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
 </dl>
 </div>
 </section>

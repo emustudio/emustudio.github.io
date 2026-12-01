@@ -18,8 +18,11 @@ Already installed emuStudio? [Start with opening the Altair](#2-open-the-altair)
 
 ## 1. Install and launch
 
-1. [Download emuStudio](/download/) and unpack the full distribution into a folder you can write to.
-2. Install Java.
+The screenshots, control names, and debugger steps below use the development version.
+
+1. [Build a development distribution](/download/#build-the-development-version) and unpack its archive into a folder
+   you can write to.
+2. Install Java 11 or later if it is missing.
 3. Start emuStudio from the extracted folder. Run `./emuStudio` on Linux or `emuStudio.bat` on Windows.
 
 When the **Open virtual computer** dialog appears, continue to the next step. If the launcher does not start, check the Java installation and

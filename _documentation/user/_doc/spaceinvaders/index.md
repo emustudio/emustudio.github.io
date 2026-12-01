@@ -34,7 +34,8 @@ The arrows show bidirectional connections: assembler–memory, CPU–memory, dis
 
 ## Getting started
 
-Use an emuStudio installation containing `config/SpaceInvaders.toml` and `spaceinvaders-display.jar`.
+Use an [emuStudio development build](/download/#build-the-development-version) containing `config/SpaceInvaders.toml`
+and `device/spaceinvaders-display.jar`.
 emuStudio does not distribute the copyrighted arcade ROMs. Supply legally obtained copies of the four binary images:
 
 | ROM file | Load address | Size |

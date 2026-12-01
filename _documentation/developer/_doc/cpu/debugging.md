@@ -50,7 +50,8 @@ covering the syntax, names, and functions that `compile()` accepts.
 emuStudio shows this reference in the Watches panel. Plugins using the shared parser can include
 `ExpressionParser.syntaxHelp()` for the common syntax.
 
-Byte-memory CPUs can use `ByteMemoryExpressions.resolve()` with their CPU-visible memory view and address resolver.
+Byte-memory CPUs can use [`ByteMemoryExpressions`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/debugger/ByteMemoryExpressions.html)
+with their CPU-visible memory view and address resolver.
 The helper reads bytes through `MemoryContext.peek()`. Include `ByteMemoryExpressions.help()` in the plugin's
 expression help alongside its register names and examples.
 
@@ -67,6 +68,10 @@ Plugin editors apply register and memory changes directly, including while the C
 edits or coordinate them with execution steps. Keep Swing work on its event thread. `Debugging` adds no update protocol.
 
 ## Engine integration
+
+The host uses the `CPUContext` registered by the configured CPU. For memory inspection, it first follows that CPU's
+configured `MemoryContext` connection, which points to the bus on Spectrum. It falls back to the configured memory
+plugin's context when the CPU has no memory connection. See [Plugin contexts]({{ site.baseurl }}/plugin_basics/context).
 
 The host supplies the execution worker; do not create another execution controller. CPU engines do not drain a host
 edit queue before executing instructions.

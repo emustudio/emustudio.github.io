@@ -38,8 +38,8 @@ bundle exec rake build
 The build renders both documentation sites into `documentation/`, builds the root website, and checks the generated
 output. Commit the source pages; generated site output is ignored by Git.
 
-The emuLib API reference is generated under `_documentation/developer/emulib_javadoc/`. With emuLib checked out beside
-this repository, select a build JDK supported by its wrapper (JDK 21 or 25 for the current checkout), then run:
+The emuLib API reference is generated under `_documentation/developer/emulib_javadoc/`. Check out emuLib beside
+this repository and use JDK 25 to match the committed reference format. Then run:
 
 {:.code-example}
 ```sh
@@ -48,7 +48,7 @@ bundle exec rake build:api
 bundle exec rake 'build:api[/path/to/emuLib]'
 ```
 
-This runs `./gradlew javadoc` in emuLib, replaces the bundled reference with `build/docs/javadoc/`, and removes trailing
+This runs `sh gradlew javadoc` in emuLib, replaces the bundled reference with `build/docs/javadoc/`, and removes trailing
 whitespace emitted by Javadoc during import. Include that generated tree when public APIs change; do not hand-edit its
 HTML. The normal site build uses the committed reference and does not regenerate it.
 

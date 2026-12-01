@@ -92,8 +92,12 @@ session.stop(outputPath);                 // save MP4; call off the UI thread
 Dimensions must be positive and even. The third and fourth constructor arguments define the rational frame rate
 as `videoRate / videoScale`; Spectrum can use its frame T-states and CPU frequency without rounding to 50 fps.
 Capture returns false when stopped or failed; `getFailure()` supplies the failure. Queue overload fails recording
-instead of blocking emulation. `stop(null)` or `close()` discards the recording. Record controls, file selection,
-error dialogs, frame pacing and audio generation remain in the plugin.
+instead of blocking emulation. `stop(null)` or `close()` discards the recording.
+
+For Swing displays, [`RecordingControls`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/components/RecordingControls.html)
+handles the record button, save chooser, and background completion. After creating the session, call
+`recordingStarted()`. On stop, detach the frame and audio inputs, then call `stop(session, true)` to prompt for a file
+or `stop(session, false)` to discard. The plugin supplies frame pacing and audio.
 
 ## Bits utilities
 

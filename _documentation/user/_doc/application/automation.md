@@ -95,13 +95,14 @@ The arguments work as follows:
 
 - `-cf` (or `--computer-file`) loads the computer configuration instead of asking the user to open a computer.
 - `--input-file` supplies the source file to compile and load.
-- `auto` starts automation. Select a computer with `-cf`, `-cn`, or `-ci`. In interactive mode, you can omit these options and use the chooser.
+- `auto` starts automation. Select one computer with `-cf`, `-cn`, or `-ci`. In interactive mode, you can omit these options and use the chooser.
 - `--no-gui` selects non-interactive mode. Without it, automation opens the device GUIs and starts the CPU.
 - `--waitmax 5000` limits how long the session waits for the CPU, as described below.
 
 ## Controlling the run
 
-Options placed after `auto` control where the CPU starts and how long it runs.
+Computer selection, `--input-file`, `--config-dir`, and `--plugins-dir` may go before or after `auto`.
+Specify each option once. Put the automation-specific options below after `auto`.
 
 `-p ADDRESS` (or `--program-location ADDRESS`) overrides the starting instruction address. Addresses can use decimal or
 a radix prefix such as `0x8000`. Without it, the CPU uses its reset or compiled-program location.
