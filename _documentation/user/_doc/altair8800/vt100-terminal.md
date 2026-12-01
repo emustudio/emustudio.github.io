@@ -12,65 +12,19 @@ permalink: /altair8800/vt100-terminal
 
 Add a VT100 when an Altair program expects ANSI cursor and screen commands. The terminal connects through 88-SIO. Use it for screen-oriented CP/M applications or to test escape sequences.
 
-Besides the [LSI ADM-3A terminal]({{ site.baseurl }}/altair8800/adm3a-terminal), it is also possible to use the
-**VT100 terminal** (`vt100-terminal`) with the Altair8800 computer. The VT100 terminal offers a richer set of features
-compared to the ADM-3A, most notably ANSI color support, text attributes (bold, italic, underline, and more), and
-additional cursor and screen manipulation sequences. This makes it a better choice for running software that relies on
-ANSI escape codes, such as some CP/M programs or custom applications.
-
-The VT100 terminal connects to the Altair8800 through the [88-SIO serial board]({{ site.baseurl }}/altair8800/88-sio)
-in exactly the same way as the ADM-3A terminal. In the abstract schema, simply use `vt100-terminal` instead of
-`adm3A-terminal` as the device connected to `88-sio`.
+The VT100 terminal offers a richer set of features compared to the ADM-3A, most notably ANSI color support, text attributes (bold, italic, underline, and more), and additional cursor and screen manipulation sequences. This makes it a better choice for running software that relies on ANSI escape codes, such as some CP/M programs or custom applications.
 
 For the full reference of all supported VT100 control codes, escape sequences, SGR attributes, and color palette, please
-see the [VT100 terminal documentation]({{ site.baseurl }}/brainduck/terminal).
+see the [VT100 terminal guide]({{ site.baseurl }}/brainduck/terminal).
 
-Abstract schema for emuStudio (with VT100 terminal):
+## Connect to an Altair8800
 
-![Abstract schema of MITS Altair8800 (with VT100 terminal)]({{ site.baseurl }}/assets/altair8800/altair-vt100-schema.png)
+Connect `vt100-terminal` to the [88-SIO serial board]({{ site.baseurl }}/altair8800/88-sio). In a computer configuration
+that uses an ADM-3A, replace `adm3A-terminal` with `vt100-terminal` and connect it to `88-sio`.
 
-## Open and use the device
+![Abstract schema of MITS Altair8800 with a VT100 terminal connected to 88-SIO]({{ site.baseurl }}/assets/altair8800/altair-vt100-schema.png)
 
-On the **Emulator** tab, double-click `vt100-terminal` in the device list:
-
-![Altair VT100 terminal with numbered display, input indicator and ASCII input button]({{ site.baseurl }}/assets/altair8800/vt100-terminal-gui.png){: style="max-width: 900px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Terminal display**. Read the emulated computer’s output and type input when the computer requests it. |
-| <span class="circle">2</span> | **Input indicator**. A red indicator means the emulated computer is waiting for input. |
-| <span class="circle">3</span> | **ASCII input**. Enter space-separated byte values instead of typing characters. |
-
-## Settings dialog
-
-Select `vt100-terminal` in the device list and click **Show settings...**:
-
-![VT100 settings with numbered terminal size, input file, output file, input delay and Save]({{ site.baseurl }}/assets/altair8800/vt100-terminal-settings.png){: style="max-width: 394px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Columns**. Set the number of character columns. |
-| <span class="circle">2</span> | **Default columns**. Restore the standard width. |
-| <span class="circle">3</span> | **Rows**. Set the number of character rows. |
-| <span class="circle">4</span> | **Default rows**. Restore the standard height. |
-| <span class="circle">5</span> | **Input file**. Supply input for headless automation. |
-| <span class="circle">6</span> | **Browse input**. Choose the input file. |
-| <span class="circle">7</span> | **Output file**. Save output during headless automation. |
-| <span class="circle">8</span> | **Browse output**. Choose the output file. |
-| <span class="circle">9</span> | **Input delay**. Set the delay between bytes read from the input file. |
-| <span class="circle">10</span> | **Save**. Apply and save the terminal settings. |
-
-The file redirection settings are used in headless mode. See the [shared terminal configuration reference]({{ site.baseurl }}/brainduck/terminal#configuration-file) for the corresponding keys.
-
-## Original manual
-
-[Digital Equipment Corporation VT100 User Guide (EK-VT100-UG-001, August 1978, PDF)][manual]{:target="_blank"}
-describes keyboard operation, setup, and host control sequences. Chapter 3 contains the programmer's reference.
-The supported sequences and extensions of the plugin are listed in the emuStudio terminal guide linked above.
-
-## Programming with ANSI escape sequences
+## Altair8800 programming examples
 
 When using the VT100 terminal with Altair8800, ANSI escape sequences are sent as raw bytes through the 88-SIO data
 port (default `0x11`). An escape sequence typically starts with the ESC character (ASCII `0x1B`, decimal `27`), followed
@@ -80,7 +34,7 @@ The following examples are written in the `as-8080` assembler.
 
 ### Utility: print procedure
 
-All examples below use the following procedure for printing a null-terminated string:
+Each example includes this procedure for printing a null-terminated string.
 
 {:.code-example}
 ```
@@ -260,43 +214,3 @@ print:
     out 11h
     jmp print
 ```
-
-## ANSI escape sequence quick reference
-
-For convenience, here is a quick reference of the most useful sequences when programming for the VT100 terminal with
-the Altair8800. The full reference is available in the [VT100 terminal documentation]({{ site.baseurl }}/brainduck/terminal).
-
-|---
-| Sequence | Description
-|-|-
-| `ESC[0m`  | Reset all attributes
-| `ESC[1m`  | Bold
-| `ESC[4m`  | Underline
-| `ESC[7m`  | Inverse video
-| `ESC[30m`–`ESC[37m` | Set foreground color (black, red, green, yellow, blue, magenta, cyan, white)
-| `ESC[40m`–`ESC[47m` | Set background color
-| `ESC[90m`–`ESC[97m` | Set bright foreground color
-| `ESC[2J`  | Clear entire screen
-| `ESC[H`   | Move cursor to home (top-left)
-| `ESC[row;colH` | Move cursor to specific position
-| `ESC[Pt;Pbr` | Set scrolling region (DECSTBM) from row `Pt` to row `Pb` (1-based; cursor moves to home)
-|---
-
-Escape character (ESC) has ASCII code `27` (decimal) or `1Bh` (hexadecimal).
-
-## Configuration file
-
-Set these keys in the existing `[DEVICE.settings]` table for `vt100-terminal` in the computer's TOML file.
-
-| Key | Default | Values | Meaning |
-|---|---|---|---|
-| `inputFileName` | `"vt100-terminal.in"` | Path to an existing file | Input read in headless mode |
-| `outputFileName` | `"vt100-terminal.out"` | Writable file path | Terminal output in headless mode |
-| `inputReadDelayMillis` | `0` | Nonnegative integer | Delay between input characters, in milliseconds |
-| `columns` | `80` | Positive integer | Terminal width in characters |
-| `rows` | `24` | Positive integer | Terminal height in characters |
-
-Input and output paths must differ. Relative paths resolve against emuStudio's working directory.
-Close and reopen the computer to apply changes made directly to the file.
-
-[manual]: https://bitsavers.org/pdf/dec/terminal/vt100/EK-VT100-UG-001_VT100_User_Guide_Aug78.pdf

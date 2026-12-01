@@ -10,7 +10,8 @@ permalink: /brainduck/terminal
 
 # Terminal `vt100-terminal`
 
-Open the VT100 peripheral to enter text, read a program's output, or examine control sequences. Its settings also let BrainDuck read input and write output through host files.
+The VT100 terminal provides keyboard input and screen output. It supports ANSI escape
+sequences and can read input and write output through host files in headless mode.
 
 DEC introduced the VT100 terminal in 1978. Its cursor movement, screen controls and other functions use ASCII control
 sequences, many of which are also supported by modern terminals.
@@ -33,9 +34,6 @@ VT100-terminal plugin for emuStudio implements a substantial portion of the VT10
 - Keyboard input; binary codes can be entered with special dialog
 - Automation support (file-based I/O for headless mode)
 
-NOTE: The plugin can also be used with MITS Altair8800. See [VT100 terminal for Altair8800]({{ site.baseurl }}/altair8800/vt100-terminal) for details.
-{: .info}
-
 ## Original manual
 
 [Digital Equipment Corporation VT100 User Guide (EK-VT100-UG-001, August 1978, PDF)][manual]{:target="_blank"}
@@ -44,7 +42,7 @@ The tables below describe the sequences and extensions supported by the emuStudi
 
 ## Open the display
 
-In the following screenshot, VT100-terminal window is shown:
+On the **Emulator** tab, double-click `vt100-terminal` in the device list.
 
 ![VT100-terminal window]({{ site.baseurl }}/assets/brainduck/vt100-terminal.png){: style="max-width: 900px; width: 100%; height: auto;" }
 
@@ -282,6 +280,34 @@ The following 16 colors are available:
 | 15 | Bright white | (255, 255, 255)
 |---
 
+## Brainfuck examples
+
+Save each block as a separate `.b` file, then [compile and run it]({{ site.baseurl }}/brainduck/examples#run-a-bundled-example)
+with the VT100 window open. Each `.` sends one byte to the terminal. The byte values 27 and 91 send `ESC` and `[`,
+which begin the control sequences in these examples.
+
+### Print in red
+
+```text
++++++++++[>+++>++++++++++>+++++>++++++++++++>++++++++<<<<<-]
+>.>+.>++++++.--.>+.
+>.+.
+<<<<.>.>-.>.
+```
+
+The program sends `ESC[31m`, prints `HI` in red, then sends `ESC[0m` to restore the default text style.
+
+### Clear the screen and position the cursor
+
+```text
++++++++++[>+++>++++++++++>+++++>++++++++>++++++>++++++++++<<<<<<-]
+>.>+.>+++++.>++.
+<<<.>.>+.>>+++++.<<++.>--.
+>>--.
+```
+
+The program sends `ESC[2J` to clear the display and `ESC[3;5H` to move the cursor to row 3, column 5. It then prints `X`.
+
 ## Keyboard
 
 The terminal captures key events from the terminal window and sends ASCII bytes to the connected CPU or device.
@@ -293,7 +319,7 @@ that are not easily typed on the host keyboard.
 
 ## VT100-terminal Settings
 
-The following screenshot shows settings dialog of the terminal:
+Select `vt100-terminal` in the device list and click **Show settings…**.
 
 ![VT100-terminal settings]({{ site.baseurl }}/assets/brainduck/vt100-terminal-settings.png){: style="max-width: 394px; width: 100%; height: auto;" }
 
@@ -326,7 +352,8 @@ configurable in the settings. Input and output file names are not allowed to poi
 
 ## Configuration file
 
-The following table shows all the possible settings of VT100-terminal plugin:
+Set these keys in the existing `[DEVICE.settings]` table for `vt100-terminal` in the computer's TOML file.
+Relative file paths resolve against emuStudio's working directory. Reopen the computer to apply edits made to the file.
 
 |---
 |Name | Default value | Valid values | Description
