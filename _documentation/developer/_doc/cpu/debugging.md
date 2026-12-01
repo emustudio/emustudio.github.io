@@ -50,6 +50,10 @@ covering the syntax, names, and functions that `compile()` accepts.
 emuStudio shows this reference in the Watches panel. Plugins using the shared parser can include
 `ExpressionParser.syntaxHelp()` for the common syntax.
 
+Byte-memory CPUs can use `ByteMemoryExpressions.resolve()` with their CPU-visible memory view and address resolver.
+The helper reads bytes through `MemoryContext.peek()`. Include `ByteMemoryExpressions.help()` in the plugin's
+expression help alongside its register names and examples.
+
 | Capture mode | Requested work |
 |---|---|
 | `INSTRUCTION` | Captured instruction and actual next address; no guest-access tracking or full presentation |
