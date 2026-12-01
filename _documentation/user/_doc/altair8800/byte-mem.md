@@ -135,8 +135,7 @@ storage those addresses refer to.
 
 In `byte-mem`, `size` is the size of **each bank**. Below `commonBoundary`, accesses use the selected bank;
 at or above it, accesses always use bank 0. With the default boundary of 0, the entire address space is common.
-Set the boundary to `size` for completely separate banks. For an Altair guest, the
-[SIMH pseudo-device]({{ site.baseurl }}/altair8800/simh-pseudo) provides bank selection commands.
+Set the boundary to `size` for completely separate banks.
 
 ## Configuration file
 
@@ -296,11 +295,3 @@ public interface ByteMemoryContext extends MemoryContext<Byte> {
 [pluginInitialize]: /documentation/developer/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#initialize()
 [developerDoc]: /documentation/developer/introduction/
 [memoryBanks]: {{ site.baseurl }}/altair8800/byte-mem#memory-bank-switching
-
-## SIMH memory control
-
-Command 11 reads the active bank index, command 12 selects the bank given by its next output byte, command 13 reads
-the two-byte common boundary, and command 18 reads the bank count. Bank indices start at 0. Select only banks below
-`banksCount`; one bank is the normal unbanked configuration. Configure banks and the common region in
-[byte-mem]({{ site.baseurl }}/altair8800/byte-mem#memory-bank-switching). Commands 11, 13, and 18 do not select a bank.
-The count is returned in one byte, so configurations of 256 or more banks cannot report their full count this way.
