@@ -99,7 +99,7 @@ extension; use the `88-hdsk` plugin for that interface.
 
 In **Emulator → Peripheral devices**, select `88-mds` and choose **Show device…**:
 
-![88-MDS minidisk window with numbered drive, image and position, attach and detach controls]({{ site.baseurl }}/assets/altair8800/88-mds-gui.png){: style="max-width: 214px; width: 100%; height: auto;" }
+![88-MDS minidisk window with numbered drive, image and position, attach and detach controls]({{ site.baseurl }}/assets/altair8800/88-mds-gui.png){: style="max-width: 550px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |

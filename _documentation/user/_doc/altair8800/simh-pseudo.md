@@ -55,10 +55,14 @@ Command | Parameters | Return value | Description
 8       | 2 bytes (address of a 6-byte block in memory representing ZSDOS time in format YY MM DD HH MM SS) | N/A          | set the current time in ZSDOS format: reads the time from given address
 9       | N/A        | 5 bytes      | get the current time in CP/M 3 format: bytes 0-1: days since 31 Dec 1977 (16-bit little endian), bytes 2-4: BCD values for hour, minute, second
 10      | 2 bytes (address of a 5-byte block in memory representing CP/M 3 time in format: 0-1: days since 31 Dec 77, 2: HH, 3: MM, 4: SS)    | N/A | set the current time in CP/M 3 format: reads the time from given address
+11      | N/A        | 1 byte       | read the active memory bank index
+12      | 1 byte (bank index) | N/A | select the active memory bank
+13      | N/A        | 2 bytes      | read the common boundary (first shared address), low byte first
 14      | N/A        | N/A          | clear the current command, timer stack, and host filenames list
 15      | N/A        | N/A          | show time difference to timer on top of stack on stdout, in milliseconds (does not pop the timer)
 16      | N/A        | 1 byte       | attach the PTP to the file named at the beginning of the CP/M command line; returns `0` on success or `1` on failure
 17      | N/A        | N/A          | detach the PTP file
+18      | N/A        | 1 byte       | read the configured memory bank count
 19      | N/A        | N/A          | set the CPU to a Z80 (NOT IMPLEMENTED)
 20      | N/A        | N/A          | set the CPU to an 8080 (NOT IMPLEMENTED)
 21      | N/A        | N/A          | start timer interrupts
@@ -94,7 +98,14 @@ calculate their offset against host local time, so on a host outside UTC their s
 host timezone offset. The CP/M 3 setter also interprets its day bytes as signed Java bytes; values with a high bit set
 in either byte do not round-trip correctly.
 
-Memory-control commands 11–13 and 18 are described with [byte-mem]({{ site.baseurl }}/altair8800/byte-mem#simh-memory-control).
+#### SIMH memory control
+
+Configure the banks and shared region in [byte-mem]({{ site.baseurl }}/altair8800/byte-mem#memory-bank-switching).
+Bank indices run from 0 to `banksCount - 1`. With one bank, all memory is in bank 0.
+
+To switch banks, write command 12 to port `FEh`, then write the bank index to the same port. Commands 11, 13, and 18
+only read the current selection or configuration. Command 18 returns the low byte of the bank count. For example,
+a count of 256 returns `0`.
 
 #### Paper tape commands (3-5, 16, 17)
 
