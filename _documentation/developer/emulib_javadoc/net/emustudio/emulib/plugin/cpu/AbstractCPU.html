@@ -65,6 +65,16 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#reset()" tabindex="0">reset()</a></li>
+<li><a href="#reset(int)" tabindex="0">reset(int)</a></li>
+<li><a href="#setInstructionLocation(int)" tabindex="0">setInstructionLocation(int)</a></li>
+<li><a href="#execute()" tabindex="0">execute()</a></li>
+<li><a href="#step()" tabindex="0">step()</a></li>
+<li><a href="#classifyExecutionFailure(java.lang.Throwable)" tabindex="0">classifyExecutionFailure(Throwable)</a></li>
+<li><a href="#cpuContext()" tabindex="0">cpuContext()</a></li>
+<li><a href="#executeInternal()" tabindex="0">executeInternal()</a></li>
+<li><a href="#stepInternal()" tabindex="0">stepInternal()</a></li>
+<li><a href="#resetInternal(int)" tabindex="0">resetInternal(int)</a></li>
+<li><a href="#setInstructionLocationInternal(int)" tabindex="0">setInstructionLocationInternal(int)</a></li>
 <li><a href="#destroy()" tabindex="0">destroy()</a></li>
 <li><a href="#destroyInternal()" tabindex="0">destroyInternal()</a></li>
 </ol>
@@ -91,7 +101,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name type-name-label">AbstractCPU</span>
 <span class="extends-implements">extends <a href="../AbstractPlugin.html" title="class in net.emustudio.emulib.plugin">AbstractPlugin</a>
 implements <a href="CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></span></div>
-<div class="block">Plugin conveniences; execution and lifecycle ordering belong to the host.</div>
+<div class="block">Publishes CPU context state for synchronous operations scheduled by the host.</div>
 </div>
 </section>
 <section class="summary">
@@ -136,12 +146,22 @@ implements <a href="CPU.html" title="interface in net.emustudio.emulib.plugin.cp
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#classifyExecutionFailure(java.lang.Throwable)" class="member-name-link">classifyExecutionFailure</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;failure)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Classifies a thrown execution failure, including an address error wrapped by a CPU engine.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract <a href="AbstractCPUContext.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPUContext</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#cpuContext()" class="member-name-link">cpuContext</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Returns the same context instance the plugin registers for the host.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#destroy()" class="member-name-link">destroy</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -150,11 +170,43 @@ implements <a href="CPU.html" title="interface in net.emustudio.emulib.plugin.cp
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#destroyInternal()" class="member-name-link">destroyInternal</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#execute()" class="member-name-link">execute</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Runs the instruction loop synchronously until natural completion or cooperative interruption.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract <a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#executeInternal()" class="member-name-link">executeInternal</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reset()" class="member-name-link">reset</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Reset plugin to its "initial state", as it was after calling <a href="../Plugin.html#initialize()"><code>Plugin.initialize()</code></a>.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reset(int)" class="member-name-link">reset</a><wbr>(int&nbsp;location)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Resets the CPU synchronously after the host has acknowledged actual execution exit.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#resetInternal(int)" class="member-name-link">resetInternal</a><wbr>(int&nbsp;location)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setInstructionLocation(int)" class="member-name-link">setInstructionLocation</a><wbr>(int&nbsp;location)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Set memory location of an instruction which will be emulated as next.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#setInstructionLocationInternal(int)" class="member-name-link">setInstructionLocationInternal</a><wbr>(int&nbsp;location)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#step()" class="member-name-link">step</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Executes one instruction synchronously on the host's CPU worker and returns its result.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract <a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#stepInternal()" class="member-name-link">stepInternal</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -163,7 +215,7 @@ implements <a href="CPU.html" title="interface in net.emustudio.emulib.plugin.cp
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.emustudio.emulib.plugin.cpu.CPU">Methods inherited from interface&nbsp;<a href="CPU.html#method-summary" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></h3>
-<code><a href="CPU.html#execute()" title="execute()">execute</a>, <a href="CPU.html#getAddressSpaceSize()" title="getAddressSpaceSize()">getAddressSpaceSize</a>, <a href="CPU.html#getDebuggerColumns(net.emustudio.emulib.plugin.cpu.Decoder)" title="getDebuggerColumns(Decoder)">getDebuggerColumns</a>, <a href="CPU.html#getDecoder()" title="getDecoder()">getDecoder</a>, <a href="CPU.html#getStatusPanel()" title="getStatusPanel()">getStatusPanel</a>, <a href="CPU.html#isAutomationSupported()" title="isAutomationSupported()">isAutomationSupported</a>, <a href="CPU.html#reset(int)" title="reset(int)">reset</a>, <a href="CPU.html#setInstructionLocation(int)" title="setInstructionLocation(int)">setInstructionLocation</a>, <a href="CPU.html#step()" title="step()">step</a></code></div>
+<code><a href="CPU.html#getAddressSpaceSize()" title="getAddressSpaceSize()">getAddressSpaceSize</a>, <a href="CPU.html#getDebuggerColumns(net.emustudio.emulib.plugin.cpu.Decoder)" title="getDebuggerColumns(Decoder)">getDebuggerColumns</a>, <a href="CPU.html#getDecoder()" title="getDecoder()">getDecoder</a>, <a href="CPU.html#getStatusPanel()" title="getStatusPanel()">getStatusPanel</a>, <a href="CPU.html#isAutomationSupported()" title="isAutomationSupported()">isAutomationSupported</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.emustudio.emulib.plugin.Plugin">Methods inherited from interface&nbsp;<a href="../Plugin.html#method-summary" title="interface in net.emustudio.emulib.plugin">Plugin</a></h3>
 <code><a href="../Plugin.html#getCopyright()" title="getCopyright()">getCopyright</a>, <a href="../Plugin.html#getDescription()" title="getDescription()">getDescription</a>, <a href="../Plugin.html#getTitle()" title="getTitle()">getTitle</a>, <a href="../Plugin.html#getVersion()" title="getVersion()">getVersion</a>, <a href="../Plugin.html#initialize()" title="initialize()">initialize</a>, <a href="../Plugin.html#isShowSettingsSupported()" title="isShowSettingsSupported()">isShowSettingsSupported</a>, <a href="../Plugin.html#showSettings(javax.swing.JFrame)" title="showSettings(JFrame)">showSettings</a>, <a href="../Plugin.html#startAutomation()" title="startAutomation()">startAutomation</a>, <a href="../Plugin.html#stopAutomation()" title="stopAutomation()">stopAutomation</a></code></div>
@@ -214,6 +266,141 @@ implements <a href="CPU.html" title="interface in net.emustudio.emulib.plugin.cp
 <dt>Specified by:</dt>
 <dd><code><a href="../Plugin.html#reset()">reset</a></code>&nbsp;in interface&nbsp;<code><a href="../Plugin.html" title="interface in net.emustudio.emulib.plugin">Plugin</a></code></dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="reset(int)">
+<h3>reset</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">reset</span><wbr><span class="parameters">(int&nbsp;location)</span></div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="CPU.html#reset(int)">CPU</a></code></span></div>
+<div class="block">Resets the CPU synchronously after the host has acknowledged actual execution exit.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="CPU.html#reset(int)">reset</a></code>&nbsp;in interface&nbsp;<code><a href="CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>location</code> - Program location in memory</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setInstructionLocation(int)">
+<h3>setInstructionLocation</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">setInstructionLocation</span><wbr><span class="parameters">(int&nbsp;location)</span></div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="CPU.html#setInstructionLocation(int)">CPU</a></code></span></div>
+<div class="block">Set memory location of an instruction which will be emulated as next.
+<p>
+Instruction position is more "abstract" name for "program counter", which is mostly used in 8-bit architectures.
+<p>
+This method is called by emuStudio application when a user perform "jump to address" operation.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="CPU.html#setInstructionLocation(int)">setInstructionLocation</a></code>&nbsp;in interface&nbsp;<code><a href="CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>location</code> - new address of actual instruction</dd>
+<dt>Returns:</dt>
+<dd>true if operation was successful, false otherwise</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="execute()">
+<h3>execute</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></span>&nbsp;<span class="element-name">execute</span>()
+                           throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="CPU.html#execute()">CPU</a></code></span></div>
+<div class="block">Runs the instruction loop synchronously until natural completion or cooperative interruption.
+The host supplies the worker thread, serializes CPU mutations, and publishes lifecycle events.
+Return STATE_RUNNING when interrupted without another terminal reason; the host applies the requested
+pause/stop state. Natural halt, breakpoint, and failures must retain their actual result.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="CPU.html#execute()">execute</a></code>&nbsp;in interface&nbsp;<code><a href="CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></code></dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="step()">
+<h3>step</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></span>&nbsp;<span class="element-name">step</span>()
+                        throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="CPU.html#step()">CPU</a></code></span></div>
+<div class="block">Executes one instruction synchronously on the host's CPU worker and returns its result.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="CPU.html#step()">step</a></code>&nbsp;in interface&nbsp;<code><a href="CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></code></dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="classifyExecutionFailure(java.lang.Throwable)">
+<h3>classifyExecutionFailure</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></span>&nbsp;<span class="element-name">classifyExecutionFailure</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;failure)</span></div>
+<div class="block">Classifies a thrown execution failure, including an address error wrapped by a CPU engine.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="cpuContext()">
+<h3>cpuContext</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type"><a href="AbstractCPUContext.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPUContext</a></span>&nbsp;<span class="element-name">cpuContext</span>()</div>
+<div class="block">Returns the same context instance the plugin registers for the host.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="executeInternal()">
+<h3>executeInternal</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type"><a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></span>&nbsp;<span class="element-name">executeInternal</span>()
+                                         throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="stepInternal()">
+<h3>stepInternal</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type"><a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></span>&nbsp;<span class="element-name">stepInternal</span>()
+                                      throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="resetInternal(int)">
+<h3>resetInternal</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">resetInternal</span><wbr><span class="parameters">(int&nbsp;location)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setInstructionLocationInternal(int)">
+<h3>setInstructionLocationInternal</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">setInstructionLocationInternal</span><wbr><span class="parameters">(int&nbsp;location)</span></div>
 </div>
 </section>
 </li>

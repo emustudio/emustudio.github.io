@@ -48,15 +48,14 @@ This is illustrative; the plugin owns `MachineDebugging`, its values, inspection
 Plugin editors apply live changes directly, including while execution is running. The adapter may use emuLib's
 model-neutral `DebuggingSupport` for observation.
 
-The root plugin implements `Debugging` alongside `CPU`; its `execute()` calls the engine's `run()`, and `step()`
-calls the engine's `step()`. The host supplies execution threads and interruption. Preserve cycle accounting and
-actual terminal states. See [Optional machine debugging]({{ '/cpu/debugging' | relative_url }}) for expression,
-presentation and failure contracts.
+The root plugin implements `Debugging` alongside its CPU hooks. With `AbstractCPU`, `executeInternal()` calls the
+engine's `run()` and `stepInternal()` calls the engine's `step()`. Preserve cycle accounting and actual terminal
+states. See [Optional machine debugging]({{ '/cpu/debugging' | relative_url }}) for expression, presentation and
+failure contracts.
 
 Continuous execution must respond to thread interruption so the host can request pause, stop, reset, or close.
-The engine's `run()` is called directly by the plugin's synchronous `execute()` method on the host-owned CPU worker.
-Neither the plugin nor `AbstractCPU` creates a worker or watcher. Returning from `execute()` acknowledges actual loop
-exit; the host waits for that acknowledgement before resetting or destroying machine resources.
+The host calls `execute()` on its CPU worker and waits for it to return before resetting or destroying machine
+resources.
 
 ## Data-driven opcode dispatch
 

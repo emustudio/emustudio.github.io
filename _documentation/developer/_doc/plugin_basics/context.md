@@ -50,7 +50,7 @@ And the context class might look as follows:
 
 {:.code-example}
 ```java
-public class SampleContextImpl implements SampleContext {
+public class SampleContextImpl extends AbstractCPUContext implements SampleContext {
 
     // implementation ...
 }
@@ -62,19 +62,23 @@ Registration of this context might look as follows:
 ```java
 @PluginRoot(type = PLUGIN_TYPE.CPU, title = "Sample CPU emulator")
 public class SamplePlugin extends AbstractCPU {
+    private final SampleContextImpl context = new SampleContextImpl();
 
     public SamplePlugin(long pluginID, ApplicationApi emustudio, PluginSettings settings) {
         super(pluginID, emustudio, settings);
         ContextPool contextPool = emustudio.getContextPool();
 
-        SampleContext context = new SampleContextImpl();
-
-        // We will register the same context two times, but by different context interfaces
+        // Register the same context under both interfaces.
         contextPool.register(pluginID, context, CPUContext.class);
         contextPool.register(pluginID, context, SampleContext.class);
     }
 
-    ...
+    @Override
+    protected SampleContextImpl cpuContext() {
+        return context;
+    }
+
+    // Other CPU hooks...
 }
 ```
 
