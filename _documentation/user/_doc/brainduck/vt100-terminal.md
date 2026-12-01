@@ -23,7 +23,7 @@ VT100-terminal plugin for emuStudio implements a substantial portion of the VT10
 [DEC ANSI parser model][dec-parser]{:target="_blank"}. Supported features include:
 
 - Full VT100/ANSI state-machine parser for escape sequences
-- 16-color ANSI palette (8 standard + 8 bright colors) for foreground and background
+- 256 indexed foreground and background colors, including 8 standard and 8 bright ANSI colors
 - Text attributes: bold, dim/faint, italic, underline, blink, inverse, hidden, strikethrough
 - Cursor movement (up, down, forward, backward, absolute positioning)
 - Erase operations (display, line, character)
@@ -142,6 +142,8 @@ The following escape sequences are recognized (triggered by `ESC` followed by a 
 | `ESC 8` | DECRC (Restore Cursor) | Restores previously saved cursor position and graphic rendition
 |---
 
+**Reset emulation** clears the screen and discards any pending escape sequence.
+
 ## CSI (Control Sequence Introducer) sequences
 
 CSI sequences are introduced by `ESC [` (or the 8-bit code `0x9B`), followed by optional parameters separated by
@@ -159,6 +161,8 @@ semicolons, and a final character that identifies the function.
 | `CSI row ; col H` | CUP (Cursor Position) | Moves cursor to row and column (default 1;1 = top-left)
 | `CSI row ; col f` | HVP (Horizontal and Vertical Position) | Same as CUP
 |---
+
+CUP and HVP count rows and columns from 1. An omitted or zero row or column defaults to 1.
 
 ### Erase operations
 
@@ -250,14 +254,13 @@ semicolons, and terminated by `m`. Multiple parameters can be combined in a sing
 
 #### Extended colors
 
-The terminal supports extended color selection using the `38;5;n` (foreground) and `48;5;n` (background) sequences,
-where `n` is a color index. Only the first 16 color indices (0–15) are supported, mapping to the standard and bright
-ANSI colors listed above. Color indices 16–255 are silently ignored. Truecolor sequences (`38;2;r;g;b` and
-`48;2;r;g;b`) are parsed but not rendered.
+Use `38;5;n` for the foreground and `48;5;n` for the background, with `n` from 0 to 255. You can set both in one
+sequence. For example, `CSI 38;5;123;48;5;201 m` selects foreground 123 and background 201.
 
 ### Color palette
 
-The following 16 colors are available:
+Indices 0–15 are the standard and bright ANSI colors below. Indices 16–231 form the xterm color cube, and
+indices 232–255 form its grayscale ramp.
 
 |---
 | Index | Name | RGB
@@ -339,15 +342,15 @@ Select `vt100-terminal` in the device list and click **Show settings…**.
 
 ## Automation / headless mode
 
-Terminal behaves differently when emuStudio is run in automatic "No GUI" mode. At that moment, input is redirected
-to be read from a file (instead of keyboard), and output is redirected to be written to a file. File names are
-configurable in the settings. Input and output file names are not allowed to point to the same file.
+In headless automation, the terminal reads bytes from the input file and writes guest bytes to the output file in
+order, including control bytes and `80h`–`FFh`. emuStudio closes both files on shutdown. Set distinct input and
+output paths in the terminal settings.
 
 ## Known limitations
 
 - DCS, OSC, SOS, PM, and APC string payloads are parsed or discarded but have no effect.
 - Bell (`BEL`) does not produce audible sound.
-- Truecolor and 256-color palette indices above 15 are not supported.
+- Truecolor requests (`38;2;r;g;b` and `48;2;r;g;b`) leave colors unchanged.
 - Shift Out / Shift In do not switch character sets.
 
 ## Configuration file

@@ -147,7 +147,7 @@ The following table shows all the possible settings of byte-mem plugin:
 |-|-|-|-
 |`banksCount`      | 1 | > 0 | Number of memory banks
 |`commonBoundary`  | 0 | >= 0 and <= mem size | First common address; the bank size means no common region
-|`size`            | 65536 | Non-negative integer or quoted size | Size of each bank in bytes; strings can use `K` (1024) or `M` (1048576)
+|`size`            | 65536 | Positive integer or quoted positive size | Size of each bank in bytes. Strings can use `K` (1024) or `M` (1048576).
 |`ROMfrom`(i)      | N/A | >= 0 and < mem size | Start of the i-th ROM area
 |`ROMto`(i)        | N/A | >= `ROMfrom`(i) and < mem size | End of the i-th ROM area
 |`imageName`(i)    | N/A | file path | The i-th memory image file name; format is selected by extension
@@ -155,7 +155,8 @@ The following table shows all the possible settings of byte-mem plugin:
 |`imageBank`(i)    | 0 | 0 to `banksCount - 1` | Bank into which the i-th image is loaded
 |---
 
-`size` is the preferred bank-size key. `memorySize` is also accepted; if both are present, `size` takes precedence.
+`size` is the preferred bank-size key. The legacy `memorySize` key accepts the same positive values. If both keys
+are present, `size` takes precedence.
 
 Use concrete keys such as `imageName0`, `imageAddress0`, and `imageBank0`. Number image entries and ROM ranges
 consecutively from 0: loading stops at the first missing name/address pair or ROM endpoint pair. ROM endpoints are
@@ -166,10 +167,11 @@ For example, `size = "64K"` allocates 65,536 bytes per bank and `size = "1M"` al
 Suffixes are case-insensitive; unsuffixed strings use decimal or hexadecimal notation such as `"65536"` or `"0x10000"`.
 
 Intel HEX images carry their own addresses; binary images use `imageAddressN`. Extensions `.bin`, `.com`, `.out`, and
-`.rom`, as well as unknown extensions, select the binary loader. TAP and TZX loaders can extract Spectrum
-memory blocks, but do not run BASIC loaders or reproduce tape timing. The memory TZX loader accepts only standard-speed
-(`10h`) and turbo-speed (`11h`) data blocks. For a Spectrum ROM loader or other tape formats, use the
-[audio tape player]({{ site.baseurl }}/zxspectrum48k/audiotape-player).
+`.rom`, as well as unknown extensions, select the binary loader. TAP and TZX loaders copy data paired with a CODE
+header to its declared address. The TZX memory loader accepts standard-speed (`10h`) and turbo-speed (`11h`) data
+blocks. Loading succeeds with the target bank active. If loading fails, emuStudio restores the previous bank and keeps
+bytes written by any earlier complete blocks. To run a Spectrum ROM loader with tape timing, use the
+[Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player).
 
 ## Using memory in custom computers
 

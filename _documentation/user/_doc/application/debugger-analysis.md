@@ -32,14 +32,17 @@ opcode bytes, and labels. The CPU plugin determines the columns.
 2. Use **Go to the current page** to return to the PC. Use **Jump to address** in the execution toolbar to change the PC.
 3. When source mappings are available, double-click an instruction or right-click and choose **Go to source**.
 
-The 8080 and Z80 assemblers can map compiled instructions to source lines, including lines in included files. Recompile
-if the source or loaded code has changed. A raw binary image provides disassembly without compiler source mappings.
+After a successful compile, move the source caret to a mapped line to inspect its instruction. The listing can open
+mapped source from the 8080, Z80, RAM, RASP, SSEM, and BrainDuck compilers, including 8080 and Z80 include files.
+Source navigation requires the source files and instruction bytes to match the compilation. Recompile after changing
+the source. A raw binary image provides disassembly without compiler source mappings.
 
 The live instruction listing hides its values during continuous **Run**. Pause or stop execution to inspect it again.
 
 Use **Fold identical repeats** to collapse consecutive identical instructions. Expand a folded row to inspect its
-individual addresses. Labels and breakpoints help preserve boundaries in the listing. Follow observed branch arrows to
-explore execution paths as they appear.
+individual addresses. Labels and breakpoints help preserve boundaries in the listing. Undecodable addresses,
+including CPU addresses outside mapped memory, appear as separate `[incomplete]` rows. Follow incoming and outgoing
+branch arrows to inspect observed execution paths. Reset clears the observed paths and keeps user annotations.
 
 See [the memory window]({{ '/altair8800/byte-mem' | relative_url }}) for byte-memory search, bank selection, and editing.
 
@@ -98,6 +101,12 @@ and its memory mapping.
 | `(mem[0x8000] & 1) != 0` | Test whether bit 0 is set. |
 
 Watches refresh on steps and stops, or when you refresh a paused CPU. An invalid expression shows **Inactive** with a reason.
+Drag watch rows to reorder them. The insertion line shows where the row will land. Each watch keeps its format, and
+the order is saved with the computer.
+
+On SSEM, `line[n]` reads a signed 32-bit word from store line `n` (0–31). `operand[n]` reads the operand line encoded in
+the instruction at line `n`. For example, `line[operand[PC / 4]]` reads the word referenced by the next instruction.
+Choose **CRT order** to display bit 0 first, matching the store display. Hexadecimal and binary formats show all 32 bits.
 
 ### Keep debugger settings with the computer
 
@@ -124,7 +133,8 @@ or write the capture to a file.
 
 In **New recording**, choose **First** to stop capture at the limit, **Last** to keep the most recent instructions,
 or **Until stopped (to file)** to stream to an `.emutrace` file. Enable **Specific address range** to capture instructions
-within an inclusive range. **Pause recording** suspends capture while leaving the CPU controls available.
+within an inclusive range. **Pause recording** suspends capture while leaving the CPU controls available. Choose
+**Continue recording** to resume the same capture.
 
 ### Inspect recorded state
 
@@ -140,10 +150,12 @@ within an inclusive range. **Pause recording** suspends capture while leaving th
 | <span class="circle">5</span> | **Recorded state**. Read captured values and follow memory navigation links. |
 
 1. Select a recording, then select an instruction in its table.
-2. Read the recorded state and memory accesses below the table. Use **Show unchanged values** to include unchanged
-   registers when the recording provides them.
+2. Read the recorded state and memory accesses below the table. Turn off **Fold identical repeats** to inspect each
+   event in a folded group. Use **Show unchanged values** to include unchanged registers when the recording provides them.
 3. Select a memory navigation link and use **Find previous write** to trace an earlier write to that address.
 
 Viewing a recording leaves the live emulator state in place. CPU and memory details vary by computer.
+When a capture has a valid header and ends early, **Open recording** shows an incomplete status and lets you inspect
+the complete events it recovered.
 **Edit recording** changes the selected entry's display name. **Delete recording** removes the entry from the list
 and keeps any saved file on disk.

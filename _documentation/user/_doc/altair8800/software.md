@@ -287,8 +287,23 @@ bin/88-dcdd -f cpm3-simh -i /path/to/cpm2-work.dsk cpmfs copy /path/to/HELLO.BAS
 ```
 
 Use **`cpm3-simh` for Schorn's `cpm2.dsk` and most application disks**, `cpm2-simh` for `altcpm.dsk`, and
-`cpm1-simh` for the CP/M 1.4 system disk. Wrong formats can list directories but corrupt file access; check
-`cpmfs ls`, consult the format file for DeRamp/ZSDOS variants, then remount and verify with guest `DIR`.
+`cpm1-simh` for the CP/M 1.4 system disk. Match the profile to the image before writing. A directory listing alone
+can look valid with the wrong profile.
+
+- For a DeRamp 5.25-inch CP/M 2.2 minidisk such as `CPM56K-1.DSK`, use `cpm2-altair-minidisk-deramp` in the CLI,
+  then mount the image with [88-MDS]({{ site.baseurl }}/altair8800/88-mds).
+- For a DeRamp 8-inch CP/M 3 image such as `cpm3_v1.0_56K_disk1.dsk`, use `cpm3-altair8-deramp`. Mount the image
+  in 88-DCDD drive 0, load the bundled `dbl.bin` at `FF00h`, and run from `FF00h`. At `A>`, use `DIR` to see the
+  imported files or `PIP` to copy them within CP/M.
+
+For example, copy a host text file to an unmounted working copy of the 8-inch CP/M 3 disk:
+
+```sh
+bin/88-dcdd -f cpm3-altair8-deramp -i /path/to/cpm3-work.dsk cpm copy /path/to/HELLO.TXT cpm://HELLO.TXT
+```
+
+The 88-DCDD boot steps also work for the 8-inch DeRamp CP/M 2.2B system disk `cpm22b23-56k.dsk`. Mount a writable
+copy to save files from the guest.
 
 Run `HELLO.BAS` with `MBASIC HELLO` from a disk containing `MBASIC.COM`; start `TST8080.COM` with `TST8080`.
 CP/M filenames allow up to eight characters, plus a three-character extension.

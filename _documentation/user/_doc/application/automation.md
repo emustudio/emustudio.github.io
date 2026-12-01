@@ -133,7 +133,7 @@ For example, these bundled devices write the following files in non-interactive 
 | Device | Output | Default file
 |-|-|-
 | [ADM-3A terminal]({{ site.baseurl }}/altair8800/adm3a-terminal) | Terminal output | `adm3A-terminal.out`, configurable with `outputFileName`
-| [VT100 terminal]({{ site.baseurl }}/brainduck/terminal#configuration-file) | Terminal output | `vt100-terminal.out`, configurable with `outputFileName`
+| [VT100 terminal]({{ site.baseurl }}/brainduck/terminal#configuration-file) | Raw guest bytes, including control bytes and `80h`–`FFh` | `vt100-terminal.out`, configurable with `outputFileName`
 | [Abstract tape]({{ site.baseurl }}/ram/abstract-tape) | Log of symbol writes, one file per tape | Derived from the tape title, with the `.out` extension
 | [SSEM CPU]({{ site.baseurl }}/ssem/automation) | Final memory dump and register values | `ssem.out`
 |---

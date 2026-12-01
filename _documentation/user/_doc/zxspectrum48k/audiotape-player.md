@@ -221,10 +221,10 @@ events can automate tape loading without manual interaction — useful for testi
 | <span class="circle">2</span> | **Event type**. Choose the kind of event to add. |
 | <span class="circle">3</span> | **Add event**. Add an event to the timeline. |
 | <span class="circle">4</span> | **Remove event**. Delete the selected event. |
-| <span class="circle">5</span> | **Move up**. Move the selected event earlier. |
-| <span class="circle">6</span> | **Move down**. Move the selected event later. |
+| <span class="circle">5</span> | **Move up**. Move the selected event earlier and keep it selected. |
+| <span class="circle">6</span> | **Move down**. Move the selected event later and keep it selected. |
 | <span class="circle">7</span> | **Play**. Execute the timeline. |
-| <span class="circle">8</span> | **Stop**. Pause timeline execution. |
+| <span class="circle">8</span> | **Stop**. Cancel the running sequence. |
 | <span class="circle">9</span> | **Reset**. Return the timeline to its initial position. |
 
 ### Available automation events
@@ -252,9 +252,9 @@ The Events tab toolbar provides controls for managing and running automation eve
 - **Stop** — cancel the running automation
 - **Reset** — stop automation and reset the timeline
 
-Events are saved to the plugin settings and persist across sessions. Start them with **Play** in the **Events** tab.
-The current implementation does not start stored events in headless mode; see
-[Automation]({{ site.baseurl }}/zxspectrum48k/automation) for details.
+Events are saved to the plugin settings and persist across sessions. During regular emulation, start them with
+**Play** in the **Events** tab. The `auto` command starts stored events in both windowed and headless runs.
+See [Automation]({{ site.baseurl }}/zxspectrum48k/automation) for command-line examples.
 
 ## Settings
 

@@ -12,8 +12,8 @@ permalink: /zxspectrum48k/automation
 
 Run the ZX Spectrum with device windows for an interactive session or use headless automation for a configured tape or assembly program. Provide the ROM and any tape images before starting.
 
-In the interactive mode, the ZX Spectrum display window and audio tape player are shown automatically, allowing the
-user to interact with the emulated computer. Start tape automation from the tape player's **Events** tab.
+Interactive automation can show the ZX Spectrum display and tape player windows. During regular emulation, start
+configured tape events from the tape player's **Events** tab.
 
 In the non-interactive mode (`--no-gui` flag set in the command line), no GUI windows are shown. The emulation runs
 headless, without a display window or keyboard input, and the ULA beeper is silent. The optional
@@ -47,9 +47,9 @@ section:
 
 ## Tape automation
 
-The [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player) supports automation events that can
-load and play a sequence of tape files from the GUI's **Events** tab. The current implementation does not start
-stored tape events in `auto --no-gui` mode.
+The [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player) loads and plays tapes using configured
+events. The `auto` command starts the sequence in both windowed and headless runs. During regular emulation,
+choose **Play** in the tape player's **Events** tab to start the sequence.
 
 ### Configuring tape automation events
 
@@ -82,8 +82,6 @@ automationEvents = [
 ]
 ```
 
-The `auto` command starts the configured sequence in both windowed and headless runs. In a regular emulation session,
-start the sequence with the **Play** button in the tape player's **Events** tab.
 The `PLAY` event waits until tape playback finishes before the
 next event runs. The CPU must be running for tape pulses to advance; loading a tape does not type `LOAD ""` into BASIC.
 
