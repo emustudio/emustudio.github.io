@@ -35,6 +35,8 @@ opcode bytes, and labels. The CPU plugin determines the columns.
 The 8080 and Z80 assemblers can map compiled instructions to source lines, including lines in included files. Recompile
 if the source or loaded code has changed. A raw binary image provides disassembly without compiler source mappings.
 
+The live instruction listing hides its values during continuous **Run**. Pause or stop execution to inspect it again.
+
 Use **Fold identical repeats** to collapse consecutive identical instructions. Expand a folded row to inspect its
 individual addresses. Labels and breakpoints help preserve boundaries in the listing. Follow observed branch arrows to
 explore execution paths as they appear.
@@ -65,6 +67,7 @@ marks bytes to treat as data in the listing.
 Use **Edit selected annotation** or **Delete selected annotation** to update a range. **Open annotations** imports
 a properties file and skips duplicates. **Save annotations** exports ranges, labels, and types for sharing.
 Export files use `annotation.N.address`, `annotation.N.end`, `annotation.N.label`, and `annotation.N.kind`.
+In the byte-memory window, the label appears in the tooltip of any cell inside the annotated range.
 
 ## Watch registers and memory
 

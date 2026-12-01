@@ -36,7 +36,21 @@ Use **File** and **Edit** for the full command lists, and **Project** to view th
 The 8080 and Z80 assemblers write the addresses they generate. The BrainDuck, RAM, RASP and SSEM compilers clear
 their program memory before loading successful output. The compiler may also produce a file on disk.
 
-See [Source editing]({{ '/application/source-editing' | relative_url }}) for tabs, shortcuts and refactoring.
+See [Source editing]({{ '/application/source-editing' | relative_url }}) for tabs, selections, and shortcuts.
+
+## View computer and plugin information
+
+Choose **Project → View computer…** to open **Computer information preview**. Use the toolbar to select the
+compiler, CPU, memory, or devices. For devices, choose a plugin from the list.
+
+![Computer information preview showing Intel 8080 CPU details and the User documentation button]({{ site.baseurl }}/assets/application/computer-information.png)
+
+{: .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin toolbar**. Select the compiler, CPU, memory, or devices. |
+| <span class="circle">2</span> | **Plugin details**. Read the name, version, JAR path, copyright, and description. |
+| <span class="circle">3</span> | **User documentation**. Open the guide when the plugin provides one. |
 
 ## Run and inspect the computer
 

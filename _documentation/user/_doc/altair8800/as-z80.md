@@ -252,8 +252,9 @@ program. The pseudo-instruction is defined as follows:
 INCLUDE "[filename]"
 ```
 
-where `[filename]` is a relative or absolute path to the file which will be included, enclosed in double-quotes.
-The file can include other files, but there must not be defined circular includes (the compiler will complain).
+Use a relative or absolute path in single or double quotes. A relative path starts in the directory of the file containing the
+`INCLUDE` directive. For example, if `main.asm` includes `lib/io.asm` and `lib/io.asm` includes `ports.asm`, the
+assembler reads `lib/ports.asm`. The assembler rejects circular includes.
 
 The current address (denoted by `$` variable) below the `include` pseudo-instruction will be updated by the binary size
 of the included file.

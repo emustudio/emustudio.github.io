@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Screenshots
-description: "Screenshots of emuStudio in action — emulating MITS Altair 8800, ZX Spectrum 48K, SSEM Manchester Baby, and abstract machines."
+description: "emuStudio screenshots showing computer setup, the source editor, debugger, Altair terminal, and automation."
 permalink: /screenshots/
 ---
 
@@ -10,7 +10,7 @@ permalink: /screenshots/
 # Screenshots
 
 These screenshots show computer selection, programming, debugging, device interaction, and automation.
-The application screenshots use emuStudio's default theme. Open a preview to see numbered dialog controls and their
+The application screenshots show the development build in the default theme. Open a preview to see numbered controls and their
 explanations. The terminal automation recording shows release 0.41.
 
 {% include screenshots.html %}

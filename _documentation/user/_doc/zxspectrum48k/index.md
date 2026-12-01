@@ -66,7 +66,7 @@ The abstract schema for emuStudio:
 
 ### Getting started
 
-1. Use `config/ZxSpectrum48K.toml` from the emuStudio installation directory.
+1. Use `config/ZxSpectrum48K.toml` from an [emuStudio development build](/download/#build-the-development-version).
    The supplied configuration is named **ZX Spectrum 48K + AY** in the computer selector.
 2. Place a legal 16 KB ZX Spectrum ROM image named `48.rom` in the installation directory, or set `imageName0`
    in `[MEMORY.settings]` to its path. The configuration loads the image at address `0x0000`,

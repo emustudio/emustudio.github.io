@@ -39,38 +39,55 @@ Each plugin implements the emuLib API and is installed in the corresponding emuS
 
 ## Building the application and plugins
 
-Use each repository's wrapper. emuStudio uses Gradle 8.14.4 and requires an installed **JDK 11 compilation toolchain**.
-emuLib uses Gradle 9.0, which needs **JDK 17 or later to run**; JDK 21 is a suitable build JDK. emuLib still targets
-Java 11 bytecode. Installing only JDK 21 does not supply emuStudio's requested JDK 11 compiler.
-
-For emuStudio alone, set `JAVA_HOME` to JDK 11. To run both wrappers with JDK 21, install JDK 11 as well and make it
-discoverable by Gradle. For example, after replacing these paths with your installed JDK locations:
+emuStudio's Gradle 8.14.4 wrapper runs on **JDK 11** and compiles the application and plugins with JDK 11.
+Use Eclipse Temurin 11 for the Swing tests. From the emuStudio checkout, run:
 
 {:.code-example}
 ```sh
-export JAVA_HOME=/path/to/jdk-21
-./gradlew -Porg.gradle.java.installations.paths=/path/to/jdk-11 build
+export JAVA_HOME=/path/to/temurin-11
+./gradlew build
 ```
 
-In the emuStudio checkout, `./gradlew build` builds and tests the application and bundled plugins;
-`./gradlew :application:distZip :application:distTar` creates distributions. `./gradlew doc` renders the repository's
-architecture documentation.
+The build compiles and tests the application and plugins using the published dependencies, as CI does.
+`./gradlew doc` renders the repository's architecture documentation.
 
 If Gradle reports that no Java 11 toolchain matches, check that the configured path points to a JDK containing `bin/javac`.
 Run `./gradlew -q javaToolchains` to inspect discovered installations. This build does not configure automatic toolchain
 downloads.
 
-emuStudio uses `net.emustudio:emulib:12.1.0-SNAPSHOT`. For local development against a sibling emuLib checkout, run
-the following from emuStudio with JDK 21 and the Java 11 toolchain available:
+emuStudio uses `net.emustudio:emulib:12.1.0-SNAPSHOT`. Building emuLib itself uses Gradle 9.0 and requires
+**JDK 17 or later** to run Gradle. Including emuLib source in an emuStudio build also requires JDK 17 or later
+because of emuLib's publishing plugin. For example, use JDK 21 to run this command with JDK 11 still available
+for compilation and tests:
 
 {:.code-example}
 ```sh
 ./gradlew -PemuLibPath=../emuLib build
 ```
 
-This composite build substitutes the local emuLib project for the Maven dependency. Alternatively, run
-`./gradlew publishToMavenLocal` in emuLib before building emuStudio; emuStudio checks Maven Local first.
+The composite build substitutes the sibling sources for the published emuLib artifact. The normal build resolves
+snapshots from the Central Portal snapshot repository and releases from Maven Central.
+Use `-PcpuTestSuitePath=../cpu-testsuite` when developing against local CPU test helpers.
 For public API details, use the [emuLib reference][emulib-javadoc]{:target="_blank"}.
+
+## Build a development distribution
+
+With JDK 11 selected, clone emuStudio and build the installation:
+
+{:.code-example}
+```sh
+git clone --branch develop https://github.com/emustudio/emuStudio.git
+cd emuStudio
+./gradlew :application:installDist :application:distZip :application:distTar
+```
+
+On Windows, run `gradlew.bat` with the same tasks. If Gradle cannot find JDK 11, add
+`-Porg.gradle.java.installations.paths=/path/to/jdk-11` with the installed JDK path.
+
+Open `application/build/install/emuStudio/`, or unpack one of the archives in
+`application/build/distributions/`. From the resulting emuStudio directory, run `./emuStudio` on Linux or
+`emuStudio.bat` on Windows. The installation includes bundled configurations and examples. Supply the ROMs required
+by the [Spectrum](/documentation/user/zxspectrum48k/) and [Space Invaders](/documentation/user/spaceinvaders/) guides.
 
 ## GitHub repositories
 

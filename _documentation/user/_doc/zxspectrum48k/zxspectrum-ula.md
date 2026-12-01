@@ -35,7 +35,7 @@ screen with border, an on-screen keyboard overlay, and a toolbar with controls.
 | <span class="circle">1</span> | **Display**. The running Spectrum ROM writes its screen through the ULA. |
 | <span class="circle">2</span> | **Keyboard opacity**. Show the slider for the on-screen keyboard overlay. |
 | <span class="circle">3</span> | **Beeper volume**. Adjust the Spectrum beeper volume. |
-| <span class="circle">4</span> | **Video recording**. Choose a file and record the display and supported audio. |
+| <span class="circle">4</span> | **Video recording**. Start recording, then stop and choose the output file. |
 
 ### Toolbar
 
@@ -205,14 +205,13 @@ set to 100%.
 
 ## Video recording
 
-The display window supports recording the emulation to an MP4 video file with audio. To start recording:
+The display window records video and beeper audio to an MP4 file.
 
-1. Click the **Record** button (red circle icon) in the toolbar
-2. The button changes to a **Stop** icon while recording
-3. Click the button again to stop recording
-4. A file save dialog appears to choose the output MP4 file location
+1. Click **Start video recording** (red circle icon).
+2. Click **Stop recording and save video** (square icon).
+3. Choose the output file. Saving finishes the MP4 in the background.
 
-The recording captures both the video frames and the beeper audio in sync.
+Canceling the file dialog or closing the display with a recording in progress discards the capture.
 
 Video records the native screen and border at the emulated frame rate. Window resizing and the keyboard overlay
 do not affect the recording. Encoding runs while recording, so Save only finishes the MP4 and adds the audio.

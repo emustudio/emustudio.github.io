@@ -73,8 +73,8 @@ bottom-left corner:
 Next to the icon, there is a blue "ASC" button. This button can be used for entering binary values as input. A special
 little dialog will appear asking the user to enter space-separated numbers, representing ASCII codes of the input.
 
-The display renders at approximately 60 Hz with double-buffering to avoid flicker. A block cursor tracks the current
-write position.
+While its window is visible, the display repaints at approximately 60 Hz with double-buffering to avoid flicker.
+A block cursor tracks the current write position.
 
 ## Display
 

@@ -59,6 +59,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#title()" tabindex="0">title</a></li>
 <li><a href="#description()" tabindex="0">description</a></li>
+<li><a href="#documentationUrl()" tabindex="0">documentationUrl</a></li>
 <li><a href="#type()" tabindex="0">type</a></li>
 </ol>
 </li>
@@ -121,6 +122,11 @@ first occurrence is used (in non-deterministic order).</div>
 <div class="col-last even-row-color">
 <div class="block">Short description of the plugin.</div>
 </div>
+<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#documentationUrl()" class="member-name-link">documentationUrl</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">URL of the plugin's user documentation.</div>
+</div>
 </div>
 </section>
 </li>
@@ -155,6 +161,23 @@ first occurrence is used (in non-deterministic order).</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>plugin description</dd>
+</dl>
+<dl class="notes">
+<dt>Default:</dt>
+<dd><code>""</code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="documentationUrl()">
+<h3>documentationUrl</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">documentationUrl</span></div>
+<div class="block">URL of the plugin's user documentation.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>documentation URL, or an empty string if none is available</dd>
 </dl>
 <dl class="notes">
 <dt>Default:</dt>
