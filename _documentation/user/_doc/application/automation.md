@@ -61,7 +61,7 @@ The bundled devices support these inputs.
 | Device | Input | Source | Mode
 |-|-|-|-
 | [ADM-3A terminal]({{ site.baseurl }}/altair8800/adm3a-terminal) | Keyboard input | `adm3A-terminal.in`, configurable with `inputFileName` | Non-interactive
-| [VT100 terminal]({{ site.baseurl }}/altair8800/vt100-terminal) | Keyboard input | `vt100-terminal.in`, configurable with `inputFileName` | Non-interactive
+| [VT100 terminal]({{ site.baseurl }}/brainduck/terminal#configuration-file) | Keyboard input | `vt100-terminal.in`, configurable with `inputFileName` | Non-interactive
 | [Byte memory]({{ site.baseurl }}/altair8800/byte-mem) | Memory images | `imageNameN` and `imageAddressN`. Optional `imageBankN` defaults to `0`. | Both
 | [88-DCDD]({{ site.baseurl }}/altair8800/88-dcdd) | Floppy disk images | `image0` … `image15` with `imageMounted0` … `imageMounted15` | Both
 | [88-MDS]({{ site.baseurl }}/altair8800/88-mds) | Raw minidisk images | `image0` … `image15`, attached at startup | Both
@@ -133,7 +133,7 @@ For example, these bundled devices write the following files in non-interactive 
 | Device | Output | Default file
 |-|-|-
 | [ADM-3A terminal]({{ site.baseurl }}/altair8800/adm3a-terminal) | Terminal output | `adm3A-terminal.out`, configurable with `outputFileName`
-| [VT100 terminal]({{ site.baseurl }}/altair8800/vt100-terminal) | Terminal output | `vt100-terminal.out`, configurable with `outputFileName`
+| [VT100 terminal]({{ site.baseurl }}/brainduck/terminal#configuration-file) | Terminal output | `vt100-terminal.out`, configurable with `outputFileName`
 | [Abstract tape]({{ site.baseurl }}/ram/abstract-tape) | Log of symbol writes, one file per tape | Derived from the tape title, with the `.out` extension
 | [SSEM CPU]({{ site.baseurl }}/ssem/automation) | Final memory dump and register values | `ssem.out`
 |---
