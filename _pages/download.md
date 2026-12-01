@@ -3,6 +3,7 @@ layout: default
 title: Download
 description: "Download emuStudio — free, cross-platform vintage computer emulation platform. Available for Windows and Linux."
 permalink: /download/
+reading_page: true
 ---
 
 {% include analytics.html category="root" %}
@@ -17,26 +18,24 @@ permalink: /download/
   {% include download.html %}
 </div>
 
-# Installation & run
+## Installation & run
 
 Unpack the TAR or ZIP archive into a directory you can write to. It contains the computers, plugins, and examples
 for that release.
 
 Install Java 11 or later, then run the launcher from the unpacked directory:
 
-- On Linux
-  <code>./emuStudio</code>
+- On Linux, run <code class="download-launcher">./emuStudio</code>.
 
-- On Windows:
-  <code>emuStudio.bat</code>
+- On Windows, run <code class="download-launcher">emuStudio.bat</code>.
 
-## Build the development version
+### Build the development version
 
 The user and developer guides describe the **{{ site.data.roadmap.next_milestone }} development build**.
 Follow [Build a development distribution]({{ site.baseurl }}/documentation/developer/getting_started/#build-a-development-distribution)
 to build it from source, then launch it from the generated installation directory or unpack one of its archives.
 
-# Software for emulated computers
+## Software for emulated computers
 
 Software is essential for emulators as it is for computers. For emulators, software is usually preserved in disk images,
 ROM images, magnetic tapes in a digitalized form, and there are probably even more options. It then depends solely on

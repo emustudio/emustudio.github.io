@@ -3,7 +3,7 @@
 
 {% unless page.homepage %}<div class="title-group"></div>{% endunless %}
 
-<div class="container{% if page.homepage %} home-page{% endif %}">
+<div class="container{% if page.homepage %} home-page{% endif %}{% if page.reading_page %} reading-page{% endif %}">
     {{ content }}
 </div>
 

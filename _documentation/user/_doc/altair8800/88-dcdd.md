@@ -413,6 +413,9 @@ Commands:
 In order to be able to work with a disk image, the tool needs to know disk image format. The disk format is selected
 using `-f` argument, followed by format ID.
 
+`cpm copy` handles files that span multiple directory extents. It checks free allocation blocks and directory entries
+before writing. A failed copy, including insufficient space, returns a nonzero exit status.
+
 ### Example files reading/writing
 
 In order to work with a disk image the image file and disk format must be selected, followed by a CP/M command:
@@ -566,11 +569,16 @@ The main section supports the following parameters:
 |`id`        | | any string without spaces | Disk format ID
 |`sectorSize`        | | > 0 | Raw sector size in bytes
 |`sectorSkew`        | 1 | optional; > 0 | Sector interleave factor, not a byte offset. Omit when supplying a nonempty `sectorSkewTable`.
-|`sectorSkewTable`   | | optional; array of sectors-per-track items (see `driveSpt` below) | Explicit sector order. Supplying both a nonempty table and `sectorSkew` is an error.
+|`sectorSkewTable`   | | optional; one zero-based entry per `driveSpt` sector | Translates each logical sector number. The sector layout may apply further track-specific skew. Supplying both a nonempty table and `sectorSkew` is an error.
 |`sectorOps`         | `dummy` | `altair-floppy-mits`, `altair-floppy-deramp`, `altair-minidisk-deramp`, `dummy` | Sector operations - how to extract data from raw sector when reading, or how to encode data to raw sector when writing. See below for more information.
 |`bcInterpretsAsUnused`| false | true/false | `BC` is a value in a CP/M file record saying number of used bytes in the last data record for the file (`false`) or number of unused bytes in the record (`true`).
 |`dateFormat`        | `NOT_USED` | `NOT_USED`, `NATIVE`, `NATIVE2`, `DATE_STAMPER` | What type of date format this CP/M filesystem uses. See a description below.
 |---
+
+In `[format.dpb]`, `exm` optionally sets the CP/M extent mask. The default derives from `bsh` and `dsm`.
+The mask must be zero or a contiguous run of low bits within the derived maximum. A directory entry covers
+`(exm + 1) × 16 KiB`. For example, `cpm3-altair8-deramp` sets `exm = 0`, so each directory entry covers up to
+16 KiB using eight 2 KiB blocks.
 
 ### Sector operations (`sectorOps`)
 
@@ -606,7 +614,7 @@ follows:
 |Byte | Description
 |-|-
 |0| Track number + 0x80
-|1| Skewed sector = `(Sector number * 17) MOD 32`  (the `sectorSkew` from the settings is overriden to 17, `driveSpt` overriden to 32)
+|1| Header sector number `(logical sector × 17) mod 32`. The configured translation determines the slot in the image.
 |2| 0
 |3 - 130| Data (128 bytes)
 |131| 0xFF ("stop byte")
@@ -621,83 +629,28 @@ follows:
 
 Value: `altair-floppy-deramp`
 
-This sector ops is described in DeRamp CP/M BIOS, assuming standard 8" Altair diskette. The sector size is hardcoded
-to 137 bytes, regardless of what is in the settings.
-
-The sector arrangement is different based on a track number. For tracks 0-5, the arrangement is:
-
-|---
-|Byte | Description
-|-|-
-|0| 0
-|1| 1
-|2 - 129| Data (128 bytes)
-|130| 0xFF ("stop byte")
-|131| Data checksum (sum of bytes 2-129)
-|132| 0
-|133| 0
-|134| 0
-|135| 0
-|136| 0
-|---
-
-For tracks 6-76, the arrangement is:
-
-|---
-|Byte | Description
-|-|-
-|0| Sector number (not skewed)
-|1| 0
-|2| 0
-|3| 0
-|4| 0
-|5| 0
-|6 - 133| Data (128 bytes)
-|134| 0xFF ("stop byte")
-|135| Data checksum (sum of bytes 6-133)
-|136| 0
-|---
+Use the packaged `cpm3-altair8-deramp` profile for DeRamp's 8-inch CP/M 3 images. Its BIOS translation table maps
+logical sectors to translated sectors. On tracks 0–5, including the directory, the translated sector is the slot
+in the image. On tracks 6–76, the slot is `(translated sector × 17) mod 32`. Byte 1 on those tracks stores the
+translated sector before that multiplication.
 
 **Altair Minidisk: DeRamp**
 
 Value: `altair-minidisk-deramp`
 
-This sector ops is described in DeRamp CP/M BIOS, assuming 5.25" Altair Minidisk. The sector size is hardcoded to 137
-bytes, regardless of what is in the settings.
+Use `cpm2-altair-minidisk-deramp` for DeRamp's 5.25-inch CP/M 2.2 images, such as `CPM56K-1.DSK`. The profile uses
+35 tracks, 16 sectors per track, and a sector interleave of 2. Byte 1 on data tracks stores the physical sector
+number after interleave.
 
-The sector arrangement is different based on a track number. For tracks 0-3, the arrangement is:
+Both DeRamp layouts use 137-byte sectors. Byte 0 stores the track number with bit 7 set. The checksum is the low
+byte of the sum of the 128 payload bytes. Byte offsets start at zero.
 
-|---
-|Byte | Description
-|-|-
-|0| 0
-|1| 1
-|2 - 129| Data (128 bytes)
-|130| 0xFF ("stop byte")
-|131| Data checksum (sum of bytes 2-129)
-|132| 0
-|133| 0
-|134| 0
-|135| 0
-|136| 0
-|---
-
-For tracks 4-34, the arrangement is:
-
-|---
-|Byte | Description
-|-|-
-|0| Sector number (not skewed)
-|1| 0
-|2| 0
-|3| 0
-|4| 0
-|5| 0
-|6 - 133| Data (128 bytes)
-|134| 0xFF ("stop byte")
-|135| Data checksum (sum of bytes 6-133)
-|136| 0
-|---
+| Layout | Tracks | Bytes 1–2 | Payload | Stop byte `FFh` | Checksum |
+|:--|:--|:--|:--|--:|--:|
+| 8-inch system | 0–5 | `00h 01h` | 3–130 | 131 | 132 |
+| 8-inch data | 6–76 | Translated sector, `00h` | 7–134 | 135 | 4 |
+| Minidisk system | 0–3 | `00h 01h` | 3–130 | 131 | 132 |
+| Minidisk data | 4–34 | Physical sector, `00h` | 7–134 | 135 | 4 |
 
 ### Date formats (`dateFormat`)
 

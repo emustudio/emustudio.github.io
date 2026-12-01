@@ -14,34 +14,26 @@ Search the active source view with **Ctrl+F** (**Cmd+F** on macOS). Open replace
 (**Cmd+R** on macOS). The toolbar starts with selected text when you open it from a selection.
 Click **Find** on the source editor toolbar to show or hide Find and Replace.
 
-![Find and Replace toolbar with numbered controls]({{ site.baseurl }}/assets/application/find-replace-current.png)
+![Find and Replace toolbar showing three matches for COUNT and TOTAL in the replacement field]({{ site.baseurl }}/assets/application/find-replace-current.png)
 
-{: .list .control-list .screenshot-controls .screenshot-key}
-| Mark | Control |
-|:--:|:--|
-| <span class="circle">1</span> | Show or hide replacement controls. |
-| <span class="circle">2</span> | **Find**: enter text or a regular expression. |
-| <span class="circle">3</span> | **Match case**: distinguish uppercase and lowercase letters. |
-| <span class="circle">4</span> | **Whole word**: exclude matches adjacent to a letter, digit, or underscore. |
-| <span class="circle">5</span> | **Regex**: interpret the query as a regular expression. |
-| <span class="circle">6</span> | **Selection**: limit the search to the captured selection in this view. |
-| <span class="circle">7</span> | Result count, or an error for an invalid search or replacement. |
-| <span class="circle">8</span> | Previous and next match. |
-| <span class="circle">9</span> | Close the search bar. |
-| <span class="circle">10</span> | **Replace with**: enter replacement text. Leave empty to delete matches. |
-| <span class="circle">11</span> | **Preserve case**: adapt replacement capitalization to each match. |
-| <span class="circle">12</span> | **Replace**: replace the selected match and move to the next one. |
-| <span class="circle">13</span> | **Replace All**: replace all matches within the search boundary. |
+Use **Match case** to distinguish uppercase and lowercase letters. **Whole word** excludes matches next to a letter,
+digit, or underscore. **Regex** interprets the query as a regular expression.
 
 ## Find text
 
 Type a query to see the number of matches in the active view. The count is a total, not the position of the selected match. Select the arrows, press **F3** for the next match or **Shift+F3** for the previous match, or use **Edit → Find next / Find previous**. Navigation wraps at the end of the search boundary. Pressing Enter in the find field also selects the next match.
 
-To search only part of a file, select text in the editor, open the bar, and enable **Selection**. The button captures the selection when enabled; moving between matches does not change that boundary. Disable and re-enable it to capture a different selection. Switching to another source view clears the restriction. With **Selection** off, search covers the active view's entire document, including unsaved edits.
+Select text in the editor to limit search and replacement to that selection. With a column or multiple selection, the
+search covers each selected range and skips the gaps. Moving between matches keeps the same search boundary. Select
+different text to change the boundary, or click in the editor to clear the selection and search the entire document,
+including unsaved edits.
 
 ## Replace text
 
-Enter a query and replacement, then select a match. **Replace** changes the selected match and moves to the next one. If no match is selected, it selects the next match without changing text. **Replace All** changes all matches within the search boundary in one undo step. Review the query and options before using it; use Undo to reverse the operation.
+Enter a query and replacement. Leave **Replace with** empty to delete matching text. **Replace** changes the selected
+match and moves to the next one. If no match is selected, it selects the next match. **Replace All** changes all
+matches within the search boundary in one undo step. The status shows `N replaced` until you use another search
+action or switch source views.
 
 **Preserve case** changes the replacement to follow each match. For example, replacing `cat` with `dog` changes `cat` to `dog`, `CAT` to `DOG`, and `Cat` to `Dog`. Other mixed capitalization is left as entered. This option controls replacement; **Match case** controls which text is found.
 

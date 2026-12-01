@@ -3,6 +3,7 @@ layout: default
 title: Screenshots
 description: "emuStudio screenshots showing computer setup, the source editor, debugger, Altair terminal, and automation."
 permalink: /screenshots/
+reading_page: true
 ---
 
 {% include analytics.html category="root" %}

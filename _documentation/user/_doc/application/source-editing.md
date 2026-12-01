@@ -93,7 +93,7 @@ source view. Closing a file or opening another file also restores the tab views.
 | Next / previous match | **F3** / **Shift+F3** | **F3** / **Shift+F3** |
 | Redo | **Ctrl+Shift+Z** | **Cmd+Shift+Z** |
 | Delete current line | **Ctrl+Y** | **Cmd+Backspace** |
-| Toggle comment | **Ctrl+/** | **Cmd+/** |
+| Toggle comment | **Ctrl+/** or **Ctrl+NumPad /** | **Cmd+/** |
 | Toggle Column Selection Mode | **Alt+Shift+Insert** | **Cmd+Shift+8** |
 | Go to line / column | **Ctrl+G** | **Cmd+L** |
 

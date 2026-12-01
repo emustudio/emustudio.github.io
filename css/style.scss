@@ -58,7 +58,39 @@ h1, h2, h3, h4, h5, h6 { @extend %oswald; }
     background: #086AFF;
     color: #fff;
 }
-.jumbotron h1 { color: $scotch-primary; }
+.jumbotron h1 {
+    color: $scotch-secondary;
+    font-size: 2.5rem;
+}
+
+.download-launcher { color: $scotch-secondary; }
+
+.reading-page p { max-width: 62ch; }
+
+.reading-page h2,
+#latest-activity { font-size: 2rem; }
+
+.download-archives .btn-primary {
+    background-color: #0062cc;
+    border-color: #0062cc;
+    color: #fff;
+
+    &:hover, &:active {
+        background-color: #0056b3;
+        border-color: #0056b3;
+        color: #fff;
+    }
+}
+
+#feed.gha-feed,
+#feed .gha-feed { font-family: inherit; }
+
+#feed a {
+    color: $scotch-secondary;
+    text-decoration: underline;
+
+    &:hover { color: #8f202b; }
+}
 
 .home-layout {
     padding-top: 0;

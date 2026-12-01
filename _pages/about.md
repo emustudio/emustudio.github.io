@@ -3,6 +3,7 @@ layout: default
 title: About
 description: "Learn about emuStudio — an open-source computer emulation platform for education and retro computing enthusiasts. Started in 2006 at Technical University of Košice."
 permalink: /about/
+reading_page: true
 ---
 
 {% include analytics.html category="root" %}
@@ -25,7 +26,7 @@ first "product owner". I remember the times with nostalgia. Lots of good ideas c
 
 emuStudio supports teaching and experimentation.
 
-### Support academic process
+## Support academic process
 
 Teachers can use emuStudio to present vintage computers and demonstrate programs running on them.
 
@@ -34,7 +35,7 @@ automatically using emulation automation.
 
 Students can also implement a computer emulator or extend an existing one as a school project.
 
-### Support enthusiasts
+## Support enthusiasts
 
 I know some guys who know how to program Z80, and they are missing it! Wouldn't it be wonderful if they had a platform
 which allowed them to enjoy their guilty pleasure? It is one of goals of emuStudio - be able to realize a desire to
