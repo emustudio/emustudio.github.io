@@ -10,8 +10,8 @@ permalink: /zxspectrum48k/z80-cpu
 
 # Zilog Z80 CPU emulator
 
-Follow [Z80 test suites]({{ site.baseurl }}/zxspectrum48k/software#z80-test-suites) in **Software and examples**
-to run CPU tests on the ZX Spectrum 48K. See the [Z80 CPU]({{ site.baseurl }}/altair8800/z80-cpu) documentation in "Altair 8800" computer for CPU behavior, debugger controls, and settings.
+ZX Spectrum uses [Z80 CPU]({{ site.baseurl }}/altair8800/z80-cpu). Follow [Z80 test suites]({{ site.baseurl }}/zxspectrum48k/software#z80-test-suites) in **Software and examples**
+to run CPU tests on the ZX Spectrum 48K.
 
 ## Clock and bus timing
 
