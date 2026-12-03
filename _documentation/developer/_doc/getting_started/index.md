@@ -14,27 +14,12 @@ emuStudio is a Java Swing application with a virtual computer editor, source cod
 the user selects a computer configuration. The application loads and connects plugin instances according to that
 configuration, then controls their execution through the debugger.
 
-Each plugin is a JAR file. Bundle private libraries in that JAR and declare
-[dependencies on other plugins]({{ site.baseurl }}/plugin_basics/#plugin-dependencies) in its manifest.
-emuStudio supplies these shared libraries on the classpath.
+A virtual computer can have at most one compiler, one CPU, and one memory plugin, plus any number of device plugins.
+Its design is inspired by the [von Neumann model][vonNeumann]{:target="_blank"}.
 
-- [emuLib][emulib-github]{:target="_blank"} (Maven [here][emulib-maven]{:target="_blank"})
-- [ANTLR4 runtime][antlr-runtime]{:target="_blank"}
-- [SLF4J logging][slf4j]{:target="_blank"}
-- [Picocli][picoli]{:target="_blank"} for command-line parsing
-
-Plugins use these application services.
-
-- plugin configuration management through [PluginSettings][pluginSettings]{:target="_blank"}
-- context registration and lookup through `ApplicationApi.getContextPool()`
-- communication with emuStudio through [ApplicationApi][applicationApi]{:target="_blank"}
-
-Plugin constructors receive a plugin ID, `ApplicationApi`, and `PluginSettings`. emuStudio supports a **compiler** that
-produces code for emulated memory, a **CPU** emulator, **memory**, and **devices**. A computer can have at most one compiler,
-CPU, and memory plugin, and any number of devices. Its basic model is inspired by the
-[von Neumann model][vonNeumann]{:target="_blank"}.
-
-Each plugin implements the emuLib API and is installed in the corresponding emuStudio subdirectory.
+For plugin development, see [Plugin structure]({{ site.baseurl }}/plugin_basics/#plugin-structure),
+[Third-party dependencies]({{ site.baseurl }}/plugin_basics/#third-party-dependencies), and
+[Plugin dependencies]({{ site.baseurl }}/plugin_basics/#plugin-dependencies).
 
 ## Building the application and plugins
 
@@ -54,8 +39,8 @@ If Gradle reports that no Java 11 toolchain matches, check that the configured p
 Run `./gradlew -q javaToolchains` to inspect discovered installations. This build does not configure automatic toolchain
 downloads.
 
-emuStudio 0.50 uses `net.emustudio:emulib:12.1.0`. emuLib's Gradle 9.0 wrapper and local sibling builds require
-**JDK 17 or later** to run Gradle. This example uses JDK 21. Keep JDK 11 available for emuStudio's compilation and tests.
+To build against a local emuLib checkout, use **JDK 17 or later** to run Gradle 9.0. This example uses JDK 21.
+Keep JDK 11 available for emuStudio's compilation and tests.
 
 {:.code-example}
 ```sh
@@ -100,14 +85,8 @@ combination of multiple sister projects:
 - [emuStudio website][website-github]{:target="_blank"}
 
 
-[antlr-runtime]: https://www.antlr.org/
-[slf4j]: https://www.slf4j.org/
-[picoli]: https://picocli.info/
-[pluginSettings]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/settings/PluginSettings.html
-[applicationApi]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/ApplicationApi.html
 [vonNeumann]: https://en.wikipedia.org/wiki/Von_Neumann_architecture
 
-[emulib-maven]: https://central.sonatype.com/artifact/net.emustudio/emulib
 [emulib-github]: https://github.com/emustudio/emuLib
 [emulib-javadoc]: {{ site.baseurl }}/emulib_javadoc/
 [emustudio-github-all]: https://github.com/orgs/emustudio/repositories
