@@ -55,48 +55,48 @@ Use the actual filename when setting the plugin's `path` in a computer configura
 A plugin must contain a public class which is considered as _plugin root_. The plugin root is automatically found, then
 instantiated by emuStudio, then assigned into a virtual computer and used.
 
-A class which is to be plugin root, must:
+- The root class must implement [CPU][cpu]{:target="_blank"}, [Device][device]{:target="_blank"},
+  [Memory][memory]{:target="_blank"}, or [Compiler][compiler]{:target="_blank"}.
+- Annotate that class with [@PluginRoot][pluginRoot]{:target="_blank"}. Set `type` to match the interface and supply a `title`. Each plugin JAR must have exactly one annotated root class.
+- Provide a public constructor with parameters `long`, [ApplicationApi][applicationApi]{:target="_blank"}, and [PluginSettings][pluginSettings]{:target="_blank"}, in that order. emuStudio passes these values when it creates the plugin.
 
-- implement some plugin interface (i.e. [CPU][cpu]{:target="_blank"}, [Device][device]{:target="_blank"}, [Memory][memory]{:target="_blank"} or [Compiler][compiler]{:target="_blank"})
-- annotate the class with [PluginRoot][pluginRoot]{:target="_blank"} annotation
-- implement a public constructor with three arguments of types (`long`, [ApplicationApi][applicationApi]{:target="_blank"}, [PluginSettings][pluginSettings]{:target="_blank"})
-
-A sample plugin root class might look like this:
+This device example uses `AbstractPlugin` to keep the constructor arguments available to its lifecycle methods.
 
 {:.code-example}
 ```java
-@PluginRoot(type = PLUGIN_TYPE.DEVICE, title = "Sample device", description = "Does nothing useful")
+@PluginRoot(type = PLUGIN_TYPE.DEVICE, title = "Sample terminal", description = "Displays guest output")
 public class SamplePlugin extends AbstractPlugin implements Device {
 
-    public SamplePlugin(long pluginId, ApplicationApi emustudio, PluginSettings settings) {
-        super(pluginId, emustudio, settings);
+    public SamplePlugin(long pluginId, ApplicationApi applicationApi, PluginSettings settings) {
+        super(pluginId, applicationApi, settings);
     }
 
-    ...
+    // Implement the Device methods here.
 }
 ```
 
-[AbstractPlugin][abstractPlugin]{:target="_blank"} stores the constructor arguments in the protected fields
-`pluginID`, `applicationApi` and `settings`. They have the following meaning:
+[AbstractPlugin][abstractPlugin]{:target="_blank"} stores the constructor arguments in three protected fields.
 
-- `pluginID` is a unique plugin identification, assigned by emuStudio. Some operations require it as an input argument.
-- `applicationApi` is a runtime API implementation, provided by emuStudio application, to be used by plugins.
-- `settings` are plugin's settings. A plugin can use it for reading/writing its custom or emuStudio settings.
-  Updated settings are saved immediately in the configuration file, in the same thread.
+- Pass the assigned `pluginID` to operations that identify the caller, such as registering or looking up a context.
+- Use `applicationApi` to access host services such as the context pool, dialogs, and shared Swing controls.
+- Use `settings` to read plugin configuration and save user choices.
 
-If more classes implement some plugin interface, just one of them has to be annotated with `PluginRoot`.
-If there are more classes like this, the plugin might not work correctly.
+Register your own [plugin contexts]({{ site.baseurl }}/plugin_basics/context) in the constructor so other plugins can
+find them. Look up connected plugins' contexts in `initialize()`, after emuStudio has constructed all the plugins.
+See [Loading and initialization]({{ site.baseurl }}/plugin_basics/loading) for the full lifecycle.
 
-Set [`documentationUrl`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/annotations/PluginRoot.html#documentationUrl%28%29)
-on `@PluginRoot` to add a **User documentation** button below the plugin description in Computer Information.
+Set `description` on `@PluginRoot` so users can see what the plugin does in Computer Information. Override
+`getDescription()` when the text depends on plugin settings. Set
+[`documentationUrl`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/annotations/PluginRoot.html#documentationUrl%28%29)
+to link to your user guide from the **User documentation** button below the description.
 [`Plugin.getDocumentationUrl()`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#getDocumentationUrl%28%29)
-reads this optional value. Keep the description in `description` or override `getDescription()`
-when the text depends on plugin settings.
+reads this optional value.
 
 ### Version and copyright metadata
 
-`Plugin` provides default `getVersion()` and `getCopyright()` methods, inherited by all plugin types and their abstract
-base classes. Put a `version.properties` resource in the concrete plugin root class package:
+Package `version.properties` in the same package as the concrete plugin root class so users can identify the installed
+version and see the copyright. In a Gradle module, put the file under `src/main/resources` in the subdirectory that
+matches the class's package.
 
 {:.code-example}
 ```properties
@@ -104,106 +104,122 @@ version=1.2.3
 copyright=Copyright 2026 Example Author
 ```
 
-The default methods load `<plugin package>.version` through the concrete plugin's classloader, so resources are found in
-the plugin JAR. A missing bundle or key returns `(unknown)`. Override the methods only when metadata cannot be represented by
-that bundle; duplicating the standard resource lookup in every plugin is unnecessary.
+The default `getVersion()` and `getCopyright()` methods load `<plugin package>.version` through the concrete plugin's
+classloader. A missing bundle or key returns `(unknown)`. Override the methods only if the metadata needs to come from
+another source.
 
 ### Settings
 
-`PluginSettings` provides typed getters returning `Optional`, a single `set(key, value)` method, arrays, and nested
-settings. Unprefixed keys belong to the plugin's TOML settings table. `set` persists changes immediately; setting
-`null` removes the key.
+Use `PluginSettings` for options users set per computer, such as a display scale or input file. Store them under
+unprefixed keys in the plugin's TOML settings table. Use typed getters and supply defaults for missing `Optional`
+values so the plugin can start with an empty settings table. Use `getArray()` for lists of strings and
+`getSubSettings()` for groups of related options.
 
-Keys beginning with `emustudio.` read application settings and are read-only to plugins.
-`PluginSettings.EMUSTUDIO_NO_GUI` is true during `auto --no-gui`, which enables AWT headless mode before plugin
-construction. Create Swing windows only in GUI mode, and close plugin resources during destruction.
+Call `set(key, value)` after validating and accepting a change. It saves immediately on the calling thread.
+Pass `null` to remove a setting and let the next read use the default.
 
 ```java
-boolean headless = settings.getBoolean(PluginSettings.EMUSTUDIO_NO_GUI).orElse(false);
 int scale = settings.getInt("scale").orElse(2);
-settings.set("scale", scale);
+// After the user applies a valid new scale:
+settings.set("scale", selectedScale);
 ```
+
+Read `emustudio.*` keys to adapt to application settings. These keys are read-only to plugins.
+Check `settings.getBoolean(PluginSettings.EMUSTUDIO_NO_GUI).orElse(false)` before creating Swing windows. During
+`auto --no-gui`, emuStudio sets this flag and enables AWT headless mode before constructing plugins. Keep machine logic
+usable without a window and release plugin resources in `destroy()`.
 
 ### Automatic emulation
 
 During automatic emulation, emuStudio calls
 [`Plugin.startAutomation()`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#startAutomation%28%29)
-after reset in both windowed and headless runs.
-Complete its future when the plugin is ready for the first guest instruction. At the end of the run, emuStudio calls
+after reset in both windowed and headless runs. Use this hook to prepare the configured work for the run, such as loading
+tape input, opening an output log, or starting a background worker. Keep this setup independent of `showGUI()`. Complete
+the future once the plugin is ready for the first guest instruction. If setup fails, complete the future exceptionally.
+
+At the end of the run, emuStudio calls
 [`Plugin.stopAutomation()`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#stopAutomation%28%29)
-and waits for its future before destroying the machine. Return promptly from this hook and
-complete the future after the plugin's workers have stopped accessing the machine. The stop hook can also be called
-after failed or skipped startup. Both default implementations complete immediately.
+and waits for its future before destroying the machine. Cancel pending automation events and signal any automation workers
+to stop. Return promptly, then complete the future once those workers have stopped accessing the machine. Handle cleanup
+even if startup failed partway through or was skipped.
+
+Both default implementations complete immediately.
 
 ### Shared Swing helpers
 
-`applicationApi.getGUI()` returns a factory of host-styled Swing components: labels, buttons, text fields, toolbars,
-split and scroll panes, MigLayout panels and titled sections. `gui.styleTable(table)` applies the host's table style;
-applying it repeatedly does not keep increasing row height. Keep long-running file operations off Swing's
-event-dispatch thread (EDT), e.g. with a `SwingWorker`.
+Get the [GUI][gui]{:target="_blank"} factory from `applicationApi.getGUI()` to build controls that match emuStudio,
+such as buttons, text fields, toolbars, and titled panels. Call `gui.styleTable(table)` to apply the host's style to
+a `JTable`. Reapplying it preserves the styled row height. Create and update Swing controls on the event-dispatch
+thread (EDT). For a button that loads a large file, do the file work in a `SwingWorker` so the window stays responsive.
 
-`DialogBase` refreshes its layout against actual native window insets whenever it is shown, including modal dialogs
-and dialogs reopened after disposal. For other Swing windows, call `GUI.relayoutOnShow(window)`
-once on the EDT before the first show. The helper prevents temporary decoration gaps
-without changing the window size or repacking its contents.
+Use [DialogBase][dialogBase]{:target="_blank"} for plugin dialogs. It refreshes their layout against the native window
+insets each time they appear, including modal dialogs and dialogs reopened after disposal. For other Swing windows,
+call `GUI.relayoutOnShow(window)` once on the EDT before showing the window for the first time. The helper prevents
+temporary gaps around the contents while preserving the window size.
 
-For paths and other long labels, `GUI.shortenToFit(text, component, width)` measures the component's font and inserts a
-middle ellipsis, keeping Unicode characters intact. Call it again after the value, font, or width changes. Zero or
-negative widths produce empty text; very narrow widths show only the dots that fit. Keep the full value available
-through a tooltip or another appropriate control.
+Use `GUI.shortenToFit(text, component, width)` when a long file path must fit in a label. It measures the component's
+font and inserts a middle ellipsis, so users can still recognize the start of the path and the filename. Recalculate
+the text when the value, font, or available width changes. At very narrow widths, it returns only the dots that fit,
+or an empty string. Keep the full path in a tooltip or another control.
 
 ### GUI icons
 
-Use `GUI.loadIcon("icons/clear.png", MyPanel.class)` to load an icon from the plugin JAR; relative paths are resolved
-against the given class. For sharper rendering on high-resolution displays, include `icons/clear@2x.png` at twice the
-base image's width and height. The loader combines both images in a `BaseMultiResolutionImage` wrapped in an
-`ImageIcon`, keeping the base icon's logical size. If the `@2x` resource is absent, it uses the base image; if the base
-resource is absent, it returns `null`.
+Package the icon in each module that uses it so it is available from that module's JAR. For example, put `clear.png`
+in the `icons` resource directory relative to `MyPanel`'s package and load it with
+`GUI.loadIcon("icons/clear.png", MyPanel.class)`. Look up the SVG source for bundled artwork in the emuStudio
+repository's `resources/icons/manifest.json`.
 
-Package icons in the application or plugin that uses them, including artwork used by several modules.
-Reference the owning module's resources directly, for example `GUI.loadIcon("icons/open-file.png", MyPanel.class)`.
-emuLib provides icon loading and high-resolution support; it contains no application or plugin artwork.
-The emuStudio repository's `resources/icons/manifest.json` maps each module's packaged resources to SVG sources.
+Include `clear@2x.png` next to `clear.png` at twice the width and height for sharper rendering on high-resolution
+displays. When both files are present, `loadIcon()` returns an `ImageIcon` backed by a `BaseMultiResolutionImage`,
+which preserves the base icon's logical size. The base image works on its own. If it is missing, `loadIcon()` returns
+`null`.
 
-`gui.toolbarButton(action)` takes its icon from the action's `SMALL_ICON`, and its tooltip and accessible name from
-`SHORT_DESCRIPTION`. Supply a descriptive short description for icon-only buttons.
+When using `gui.toolbarButton(action)` for an icon-only button, put the icon in `Action.SMALL_ICON` and the operation
+name, such as `Clear output`, in `Action.SHORT_DESCRIPTION`. The factory uses the description for the tooltip and
+accessible name so users can identify the button without interpreting the icon.
 
 ## Third-party dependencies
 
-Bundle private third-party libraries in the plugin JAR. emuStudio supplies these shared libraries.
+Bundle private third-party libraries in the plugin JAR so users can install it as a single file. Mark the libraries
+emuStudio provides as compile-time dependencies, such as Gradle `compileOnly`, so the plugin uses the host's copies
+at runtime. emuStudio 0.50 provides the following versions.
 
-- [emuLib][emulib]{:target="_blank"}
-- [ANTLR4 runtime][antlr-runtime]{:target="_blank"}
-- [SLF4J logging][slf4j]{:target="_blank"}
-- [Picocli][picoli]{:target="_blank"} for command-line parsing
+- [emuLib][emulib]{:target="_blank"} `net.emustudio:emulib:12.1.0` for the plugin API
+- [ANTLR4 runtime][antlr-runtime]{:target="_blank"} `4.13.2` for generated parsers
+- [SLF4J][slf4j]{:target="_blank"} `2.0.17` for logging
+- [Picocli][picoli]{:target="_blank"} `4.7.7` for command-line parsing
 
-Plugins that want to use the dependencies above should specify them as "provided" in the project.
-emuStudio 0.50 uses `net.emustudio:emulib:12.1.0`, ANTLR runtime `4.13.2`, SLF4J `2.0.17`, and
-Picocli `4.7.7`. Use the versions declared in emuStudio's `build.gradle` when building a plugin for that checkout.
+Use the versions declared in the target emuStudio checkout's `build.gradle` when building for that checkout.
 
 ## Plugin dependencies
 
-Gradle writes direct dependencies on other emuStudio plugins to the `Plugin-Dependencies` field in
-`META-INF/MANIFEST.MF`. For example, the Z80 CPU declares `cpuLib project(":plugins:cpu:8080-cpu")` in Gradle, so its
-manifest contains `Plugin-Dependencies: cpu:8080-cpu`.
+Declare a plugin dependency when your plugin uses classes from another plugin JAR. For example, the Z80 CPU uses
+`Context8080` from the 8080 CPU. In the emuStudio build, it declares `cpuLib project(":plugins:cpu:8080-cpu")`.
+Gradle writes the direct dependency to `META-INF/MANIFEST.MF` as `Plugin-Dependencies: cpu:8080-cpu` so the loader
+can make those classes available to the Z80 CPU. To add a plugin instance to the machine, select it separately in the
+computer configuration.
 
-For manually packaged plugins, list each dependency as `type:artifact`, separated by spaces. Use the JAR filename
-without `.jar` as the artifact name. emuStudio resolves `cpu:8080-cpu` to `cpu/8080-cpu.jar` under the configured
-plugin root. The loader rejects plugin JARs containing a manifest `Class-Path` field or a `META-INF/INDEX.LIST` file.
+If you package the JAR yourself, write the `Plugin-Dependencies` entry in its manifest. List each dependency as
+`type:artifact`, separated by spaces, with the JAR's base name as the artifact. Install each dependency JAR at the
+corresponding location under the configured plugin root. For example, emuStudio looks for `cpu:8080-cpu` at
+`cpu/8080-cpu.jar`. The loader rejects plugin JARs containing a manifest `Class-Path` field or a `META-INF/INDEX.LIST`
+file.
 
 ## Incorporating a plugin in emuStudio
 
-Add the plugin module under `plugins/<type>/<name>` and register it in `settings.gradle`. The application distribution
-collects the plugin JAR automatically under its type directory, such as `compiler/`.
+To ship a plugin with emuStudio, add its module under `plugins/<type>/<name>` and register it in `settings.gradle`.
+The application build then installs the plugin JAR under its type directory, such as `compiler/`.
 
-If a plugin is part of a new computer, the new configuration should be created (in [TOML][toml]{:target="_blank"} format)
-and put in `application/src/main/files/config` directory.
+When the plugin is part of a new bundled computer, add its [TOML][toml]{:target="_blank"} configuration to
+`application/src/main/files/config` so users can select the computer with its plugins and settings in place.
 
-Declare extra files using a `distributionFiles` copy spec in the plugin's build. The shared ANTLR compiler convention
-already packages `src/main/examples` under `examples/<plugin-name>/`. The application includes each plugin's copy spec
-alongside its JAR.
+Use a `distributionFiles` copy spec to install files users open directly from the distribution, such as sample source.
+The application includes each plugin's copy spec alongside its JAR. If the plugin uses the shared ANTLR compiler
+convention, put sample programs in `src/main/examples` and the build installs them under `examples/<plugin-name>/`.
 
-Set `moduleMainClass` in the plugin's build to generate launchers named after the module. For example, `as-z80` declares:
+If users should be able to run the plugin's tool directly from the command line, set `moduleMainClass` to the class
+with its `main` method. The build generates Unix and Windows launchers named after the module. For example, `as-z80`
+uses this entry point for its assembler.
 
 {:.code-example}
 ```groovy
@@ -212,10 +228,11 @@ ext {
 }
 ```
 
-The build puts both launchers in `bin/` with the plugin JAR and application libraries on their classpath. If the tool
-also needs another plugin, declare that project in `toolPluginLib`, as the RAM compiler does for `ram-mem`.
-The JVM options variable defaults to the uppercased launcher name with hyphens replaced by underscores and `_OPTS`
-appended, for example `AS_Z80_OPTS`. Set `moduleJvmOptions` to choose another variable name.
+The launchers in `bin/` put the plugin JAR and application libraries on the classpath. If the tool calls code from
+another plugin, add that project to `toolPluginLib` so the launcher includes its JAR. The RAM compiler uses this for
+`ram-mem`. To pass JVM flags, users can set the launcher's options variable. Its default name is the uppercased
+launcher name with hyphens replaced by underscores and `_OPTS` appended, as in `AS_Z80_OPTS`. Set `moduleJvmOptions`
+if the launcher needs a different variable name.
 
 [emulib]: https://central.sonatype.com/artifact/net.emustudio/emulib
 [antlr-runtime]: https://www.antlr.org/
@@ -230,4 +247,6 @@ appended, for example `AS_Z80_OPTS`. Set `moduleJvmOptions` to choose another va
 [compiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.html
 [pluginRoot]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/annotations/PluginRoot.html
 [abstractPlugin]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/AbstractPlugin.html
+[gui]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/ui/GUI.html
+[dialogBase]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/components/DialogBase.html
 [toml]: https://toml.io/en/v0.5.0
