@@ -102,7 +102,7 @@ The arguments work as follows:
 ## Controlling the run
 
 Computer selection, `--input-file`, `--config-dir`, and `--plugins-dir` may go before or after `auto`.
-Specify each option once. Put the automation-specific options below after `auto`.
+Specify each of those options once. Put automation-specific options after `auto` or `automation`.
 
 `-p ADDRESS` (or `--program-location ADDRESS`) overrides the starting instruction address. Addresses can use decimal or
 a radix prefix such as `0x8000`. Without it, the CPU uses its reset or compiled-program location.
@@ -113,6 +113,24 @@ to wait indefinitely.
 
 In interactive mode, click **Stop** once the progress dialog reaches **Running emulation…**. The button is disabled
 during compilation and reset. In non-interactive mode, press **Ctrl+C**.
+
+### Override plugin settings
+
+Repeat `--set TARGET.KEY=VALUE` to override settings for one run. Targets are `compiler`, `cpu`, `memory`, or
+`device:SELECTOR`. Use a unique device name, its TOML ID, or its zero-based position among `[[DEVICE]]` entries.
+Values use TOML literals. The last occurrence of a key wins. File paths resolve from the working directory.
+
+```sh
+./emuStudio automation --no-gui --computer-name BrainDuck \
+  --input-file echo.b \
+  --set 'device:VT100-terminal.inputFileName="input.bin"' \
+  --set 'device:VT100-terminal.outputFileName="echo.bin"'
+```
+
+Set `device:88-ptr-ptp.readerFileName` and `punchFileName` on the same device for raw paper tape files.
+For RAM and RASP tapes, `inputFileName` reads one symbol per UTF-8 line after reset, and `outputFileName` sets
+the tape log path. RAM uses devices 1 and 2 for input and output, and RASP uses 0 and 1.
+Set `cpu.snapshotFileName` to save the SSEM text snapshot to an explicit path.
 
 ## Results
 
