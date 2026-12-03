@@ -39,7 +39,7 @@ address-to-byte view and `findProgramLocation()` returns the lowest address.
 
 ## Audio playback
 
-`net.emustudio.emulib.audio` provides two small playback utilities in emuLib 12.1.0-SNAPSHOT.
+In emuLib 12.2, `net.emustudio.emulib.io.audio` provides two playback utilities.
 Plugins own their output resources and close them when the device is destroyed.
 
 `AudioSink` accepts interleaved signed 16-bit little-endian PCM, with a configurable sample rate and channel count:
