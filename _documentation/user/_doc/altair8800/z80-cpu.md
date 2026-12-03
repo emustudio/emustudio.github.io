@@ -14,15 +14,17 @@ Use the Z80 status panel to inspect main and alternate registers, flags, interru
 
 The `z80-cpu` plugin emulates an 8-bit Zilog Z80 with a 16-bit address space (64 KiB). Its features include:
 
-- Documented and undocumented instructions, including DD/FD prefix chains.
-- Instruction timing in T-states and memory contention through the connected bus.
-- Maskable interrupts, non-maskable interrupts and the interrupt delay after `EI`.
+- Documented and undocumented instructions. Each extra `DD` or `FD` prefix in a chain adds four T-states before
+  the instruction executes.
+- Instruction timing in T-states. The connected bus can add delays during memory and I/O accesses.
+- Maskable interrupts in modes 0, 1, and 2, and non-maskable interrupts. A device can hold the active-low
+  `/INT` line asserted for a specified number of T-states. After `EI`, the CPU finishes the following
+  instruction before accepting a maskable interrupt.
 - Disassembly, single stepping, breakpoints and shared debugger recording.
 - Main and alternate register sets, flags and measured execution frequency in the CPU status panel.
 
-I/O devices are selected by the low eight bits of the port address (`00h`–`FFh`). The CPU passes the full
-16-bit port address to the selected device, which allows Spectrum devices to decode its high byte.
-Reading an unattached port returns `FFh`.
+The plugin selects an attached I/O device by the low eight bits of the port address (`00h`–`FFh`) and passes
+it the full 16-bit address. Reading a port with no attached device returns `FFh`.
 
 NOTE: This CPU plugin is shared across multiple virtual computers, for example in 
 [MITS Altair8800]({{ site.baseurl }}/altair8800/) and
@@ -46,7 +48,7 @@ contains `settings = { }`, remove that inline table before adding `[CPU.settings
 |---
 | Name | Default value | Valid values | Description
 |-|-|-|-
-| `frequency_khz` | `4000` | Positive integer | Target CPU clock in kHz. The bundled Spectrum computer sets this to `3500`.
+| `frequency_khz` | `4000` | Positive integer | Target CPU clock in kHz.
 |---
 
 ## Recording executed instructions
@@ -58,59 +60,8 @@ alternate registers. See [Instruction recording]({{ site.baseurl }}/application/
 
 ## Testing the CPU
 
-Choose a computer that provides the environment required by the test program:
-
-|---
-| Test suite | Computer setup
-|-|-
-| Patrik Rak's z80test | ZX Spectrum 48K with its ROM, bus, ULA, display and Audio Tape Player.
-| ZXSpectrumNextTests, classic Spectrum tests | ZX Spectrum 48K; use the compatible tests listed below.
-| ZEXALL / ZEXDOC | Altair with Z80 and CP/M, or the standalone Altair setup below.
-|---
-
-### Patrik Rak's Z80 Test
-
-[Patrik Rak's z80test][z80test-raxoft]{:target="_blank"} compares instruction results with a real Zilog Z80.
-`z80doc` tests registers and documented flags; `z80full` includes undocumented flags.
-The suite also provides `z80flags`, `z80docflags`, `z80ccf`, `z80memptr` and the visual `z80ccfscr` test.
-
-1. Obtain the suite's TAP files. To build them from source, install [Sjasm][sjasm]{:target="_blank"},
-   [mktap][mktap]{:target="_blank"} and Make, then run `make` in the repository's `src` directory.
-   Its [Makefile][z80test-makefile]{:target="_blank"} creates `z80doc.tap`, `z80full.tap` and the other variants.
-2. Open the **ZX Spectrum 48K** computer with the 48K ROM loaded and start emulation.
-3. Open its **Audio Tape Player** and load `z80doc.tap`.
-4. In the Spectrum display, enter `LOAD ""`, press ENTER, then click **Play** in the tape player.
-5. Wait for the BASIC loader to start the test and read the results on the Spectrum display.
-   Reset the computer and repeat with `z80full.tap` or another variant.
-
-These TAP files use the Spectrum ROM and display routines. Run them on the Spectrum computer without Altair
-serial-port patches. See [Loading software from tape]({{ site.baseurl }}/zxspectrum48k/software#loading-software-from-tape)
-for the loader workflow.
-
-### ZXSpectrumNextTests
-
-[ZXSpectrumNextTests][ZXSpectrumNextTests]{:target="_blank"} contains both Next-specific tests and classic Spectrum
-tests. For the emulated 48K computer, use these programs from `Tests/ZX48_ZX128`:
-
-|---
-| Directory | TAP file | Purpose
-|-|-|-
-| [Z80BlockInstructionFlags][nexttest-block]{:target="_blank"} | `z80bltst.tap` | Flags when repeating block instructions are interrupted.
-| [Z80CcfScfOutcomeStability][nexttest-ccfscf]{:target="_blank"} | `ccffrm.tap` | CCF/SCF flag stability across frame timing.
-| [Z80IntSkip][nexttest-intskip]{:target="_blank"} | `int_skip.tap` | Interrupt inhibition after EI and DD/FD prefixes.
-|---
-
-1. Download a TAP file from its directory using GitHub's raw-file download.
-2. Start the **ZX Spectrum 48K** computer with its ROM loaded.
-3. Load the TAP in **Audio Tape Player**, enter `LOAD ""` on the Spectrum display, press ENTER and click **Play**.
-4. Compare the display with the test's README and reference results. These include visual and timing tests,
-   so the expected output depends on the selected program.
-
-For example, to build the block-flags test yourself, install [sjasmplus][sjasmplus]{:target="_blank"},
-then run `sjasmplus z80_block_flags_test.asm` from its directory. Load the resulting `z80bltst.tap` through
-the tape player as described above.
-
-The ZX Spectrum Next's Z80N instructions and additional hardware are outside this plugin's Z80/48K setup.
+Use the ZEXALL and ZEXDOC executables below on the Altair. For Spectrum tape tests, see
+[Z80 test suites]({{ site.baseurl }}/zxspectrum48k/software#z80-test-suites) in the ZX Spectrum 48K guide.
 
 ### ZEXALL tests
 
@@ -178,13 +129,4 @@ jp 0100h
 The standalone launcher writes directly to Altair port `11h`. Use the CP/M route for a complete operating-system
 environment.
 
-[z80test-raxoft]: https://github.com/raxoft/z80test
-[z80test-makefile]: https://github.com/raxoft/z80test/blob/master/src/Makefile
-[sjasm]: https://github.com/Konamiman/Sjasm/releases/tag/v0.42c
-[mktap]: https://torinak.com/~jb/zx/mktap-16.tar.gz
-[ZXSpectrumNextTests]: https://github.com/MrKWatkins/ZXSpectrumNextTests
-[nexttest-block]: https://github.com/MrKWatkins/ZXSpectrumNextTests/tree/develop/Tests/ZX48_ZX128/Z80BlockInstructionFlags
-[nexttest-ccfscf]: https://github.com/MrKWatkins/ZXSpectrumNextTests/tree/develop/Tests/ZX48_ZX128/Z80CcfScfOutcomeStability
-[nexttest-intskip]: https://github.com/MrKWatkins/ZXSpectrumNextTests/tree/develop/Tests/ZX48_ZX128/Z80IntSkip
-[sjasmplus]: https://github.com/z00m128/sjasmplus
 [zexall]: https://github.com/agn453/ZEXALL

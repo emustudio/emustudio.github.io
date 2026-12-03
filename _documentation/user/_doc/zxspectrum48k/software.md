@@ -136,10 +136,21 @@ ZX Spectrum software can be found at:
 
 ## Z80 test suites
 
-For testing the Z80 CPU accuracy, see the [Z80 CPU documentation]({{ site.baseurl }}/altair8800/z80-cpu#testing-the-cpu)
-which describes how to run various Z80 test suites (Patrik Rak's z80test, ZXSpectrumNextTests, ZEXALL) in emuStudio.
+Use these tape images to test the Z80 and its interaction with the Spectrum bus, memory, and ULA.
 
-The following suites exercise CPU behavior, interrupts, memory protection, floating bus, and Spectrum timing.
+### Run a test
+
+1. Download a 48K-compatible test tape using the links below. Extract the `.tap` or `.tzx` file if the download is an archive.
+2. Provide the 48K ROM as `48.rom` in the installation directory, or set `imageName0` to its path in
+   `config/ZxSpectrum48K.toml`. Open **ZX Spectrum 48K + AY**.
+3. In **Emulator → Peripheral devices**, select `zxspectrum-ula` and click **Show device**. Click **Run** to boot Sinclair BASIC.
+4. Open `audiotape-player` from the same menu, select the test tape, and click **Load**.
+5. In Sinclair BASIC, enter `LOAD ""` and press **Enter**. In the tape player, click **Play**.
+6. Follow the test's on-screen prompts and compare its output with the expected results below or the linked upstream
+   reference screens. Reset the Spectrum to BASIC before loading another test.
+
+### Reference results
+
 The results below were measured on **2026-10-11** after the [test-suite fixes][suite-fixes]{:target="_blank"}.
 The setup used the 48K ROM, a 3.5 MHz Z80, a 69,888 T-state frame, and AY sound. The harness had no Kempston joystick.
 
@@ -152,6 +163,9 @@ For continuously running diagnostics, the notes identify the sampled output. **S
 
 See the [upstream test descriptions][z80test]{:target="_blank"}. Download the [v1.2a ZIP][z80test-download]{:target="_blank"}
 and extract the TAP files. The NEC/ST-specific SCF/CCF cases are expected skips for the Zilog CPU model.
+
+To build the tapes from source, install Make, [Sjasm][sjasm]{:target="_blank"}, and [mktap][mktap]{:target="_blank"}, then run
+`make` in the upstream `src` directory. The [Makefile][z80test-makefile]{:target="_blank"} lists the generated TAP files.
 
 |---
 | Test file | Description | PASS / FAIL | Observed result
@@ -210,7 +224,9 @@ in the [Spectrum test catalog][spectrum-tests]{:target="_blank"}.
 ### ZXSpectrumNextTests
 
 These [block flag][nexttest-block]{:target="_blank"}, [CCF/SCF stability][nexttest-ccfscf]{:target="_blank"}, and
-[interrupt prefix][nexttest-intskip]{:target="_blank"} tests run on the 48K model.
+[interrupt prefix][nexttest-intskip]{:target="_blank"} tests come from `Tests/ZX48_ZX128` and run on the 48K model.
+Download the TAP files in the table. To build the block flag test, run `sjasmplus z80_block_flags_test.asm` with
+[sjasmplus][sjasmplus]{:target="_blank"} from its source directory, then load the generated `z80bltst.tap`.
 
 |---
 | Test file | Description | PASS / FAIL | Observed result
@@ -224,6 +240,9 @@ These [block flag][nexttest-block]{:target="_blank"}, [CCF/SCF stability][nextte
 The block flag suite's `unexpected IN 1F,FE,FF` messages identify skipped Kempston-dependent cases.
 
 ### Additional CPU, interrupt, and memory tests
+
+Load the Spectrum TAP editions of ZEXALL or ZEXDOC using the steps above. Wait for the instruction groups to finish
+and report their results on screen. These exercisers can take a long time.
 
 |---
 | Test file | Description / download | PASS / FAIL | Observed result
@@ -269,6 +288,10 @@ tests need their corresponding devices. Downloaded local filenames may be shorte
 [nexttest-intskip]: https://github.com/MrKWatkins/ZXSpectrumNextTests/tree/develop/Tests/ZX48_ZX128/Z80IntSkip
 
 [z80test]: https://github.com/raxoft/z80test
+[z80test-makefile]: https://github.com/raxoft/z80test/blob/master/src/Makefile
+[sjasm]: https://github.com/Konamiman/Sjasm/releases/tag/v0.42c
+[mktap]: https://torinak.com/~jb/zx/mktap-16.tar.gz
+[sjasmplus]: https://github.com/z00m128/sjasmplus
 [cpd-test]: https://github.com/redcode/Z80/wiki/CPD-Test
 [cpd-test-tzx]: https://zxe.io/depot/software/ZX%20Spectrum/CPD-Test%20v0.7b%20%282025-04-29%29%28Sapach,%20Michael%29%28TZX%29%5B%21%5D.zip
 

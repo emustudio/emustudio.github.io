@@ -29,11 +29,6 @@ The bus has no device window or settings dialog. Configure its hardware model in
 
 Only the 48K model is implemented.
 
-## Tape input
-
-The tape player drives the ULA's EAR input through the bus. When the player releases it via
-`ZxSpectrumBus.releaseTapeEarLine()`, the EAR bit reads low until the tape player drives it again.
-
 ## Memory contention
 
 On the 48K ZX Spectrum, memory addresses `0x4000`–`0x7FFF` are shared between the CPU and the ULA. The ULA periodically
