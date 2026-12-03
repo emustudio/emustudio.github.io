@@ -79,9 +79,11 @@ To open the tape settings, select the tape in the peripheral device list on the 
 
 ## Automatic emulation
 
-In headless automatic emulation (`auto --no-gui`), symbol writes are logged to a file as `position symbol`, one per line.
-The file is overwritten after reset; GUI automation does not enable this logging. These files record writes, rather than
-complete snapshots of the tapes. The file name is derived from the tape title:
+In automation, `inputFileName` reads one symbol per UTF-8 line after CPU reset. Set `outputFileName` to write the
+current symbols and subsequent writes as `position symbol` lines. Use
+[`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings) to select an individual tape.
+
+Headless tapes without a file input or output setting derive their log name from the tape title.
 
 - Leading and trailing whitespace is removed
 - Remaining whitespace is replaced with an underscore (`_`)

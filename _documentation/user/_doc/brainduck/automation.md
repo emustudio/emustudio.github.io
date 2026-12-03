@@ -16,14 +16,14 @@ Run BrainDuck interactively to use the VT100 window, or run it headlessly with t
 
 If a `--no-gui` flag is set, the input and output will be redirected to files, instead of terminal GUI.
 
-Default input file is called `vt100-terminal.in` and must be placed in the directory from which emuStudio was executed.
-A missing input file produces a warning. Output-only programs can still run; programs requesting more input than the
-file supplies wait for input and need a timeout or a manual stop.
+Headless runs look for `vt100-terminal.in` in the working directory. Output-only programs can run with the default
+input absent. Programs requesting more input than the file supplies need a timeout or a manual stop.
 
 Default output file is called `vt100-terminal.out` and it will be created automatically or overwritten when it exists in
 the location from which emuStudio was executed.
 
-The input/output file names are configurable, please refer to [VT100 terminal documentation]({{ site.baseurl }}/brainduck/terminal#configuration-file).
+Set `device:VT100-terminal.inputFileName` and `device:VT100-terminal.outputFileName` with
+[`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings) to choose paths for one run.
 
 ## Be careful of EOLs
 
@@ -46,7 +46,6 @@ additional information about the emulation progress:
 
 {:.code-example}
 ```
-[WARN] Input file vt100-terminal.in does not exist
 [INFO] Starting emulation automation...
 [INFO] Emulating computer: BrainDuck
 [INFO] Compiling input file: examples/brainc-brainduck/mandelbrot.b
