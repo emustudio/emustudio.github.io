@@ -157,12 +157,6 @@ overlay and stereo sound from the active samples. Display scaling does not chang
 during capture; saving finishes the file in the background. Keep the display open until you stop and save:
 closing it discards an active recording.
 
-## Headless automation
-
-Supply ROM images to byte memory and set `device:spaceinvaders-display.controlsFileName` to hold cabinet controls
-from a file. Set `screenFileName` on that device for the final PNG or `audioFileName` for PCM capture from user-supplied
-WAV samples. See [device files]({{ site.baseurl }}/application/automation#device-output) for settings and formats.
-
 ## Troubleshooting
 
 | Symptom | What to check |

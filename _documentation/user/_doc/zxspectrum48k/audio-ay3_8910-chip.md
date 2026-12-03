@@ -193,9 +193,8 @@ model the real chip's non-linear DAC behavior.
 The audio is driven by CPU T-state timing — the chip receives cycle notifications from the CPU and advances its
 internal generators accordingly. This ensures accurate pitch regardless of emulation speed.
 
-During windowed emulation, the AY device opens host audio by default. In headless automation, set
-`device:audio-ay3_8910-chip.audioFileName` with [`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings)
-to save signed 16-bit little-endian stereo PCM.
+The AY device opens a host audio output during initialization, including in `--no-gui` mode. If the host cannot
+open audio, emuStudio logs a warning and continues emulating the chip with silent playback.
 
 Tone, noise, and envelope generators use the CPU clock in hertz and keep their divider state between audio buffers.
 Writing R13 restarts all envelope shapes with their documented continue, attack, alternate, and hold behavior.

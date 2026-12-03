@@ -15,9 +15,9 @@ Run the ZX Spectrum with device windows for an interactive session or use headle
 Interactive automation can show the ZX Spectrum display and tape player windows. During regular emulation, start
 configured tape events from the tape player's **Events** tab.
 
-With `--no-gui`, set `device:zxspectrum-ula.screenFileName` to save a `.scr` screen. Set
-`device:zxspectrum-ula.audioFileName` or `device:audio-ay3_8910-chip.audioFileName` to capture
-beeper or AY PCM, respectively. Headless audio capture works without host audio playback.
+With `--no-gui`, the emulator runs without device windows or keyboard input. The ULA beeper and the optional
+[AY sound device]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip#audio-output) still try to open host audio.
+If either device cannot open audio, it logs a warning and continues silently.
 
 ## Configuration file
 
@@ -44,9 +44,6 @@ section:
 |---
 
 ## Tape automation
-
-Set `device:audiotape-player.inputFileName` with [`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings)
-to play one TAP or TZX file at startup. Use `automationEvents` for a sequence.
 
 The [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player) loads and plays tapes using configured
 events. The `auto` command starts the sequence in both windowed and headless runs. During regular emulation,

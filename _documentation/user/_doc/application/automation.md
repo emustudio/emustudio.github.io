@@ -25,9 +25,9 @@ Automation runs in one of two modes: interactive and non-interactive. They diffe
 In **interactive mode** (default), emuStudio shows device GUIs automatically when the devices support them. You can interact with
 them, but the source editor and debugger are unavailable.
 
-In **non-interactive mode** (`--no-gui`), emuStudio runs without a display server. File-backed devices use the inputs and
-outputs described in [Device input](#device-input) and [Device output](#device-output). Screen and audio capture work
-with the file outputs listed below.
+In **non-interactive mode** (`--no-gui` option), emuStudio opens no GUI windows. Supported devices use the inputs and
+outputs described in [Device input](#device-input) and [Device output](#device-output). Some devices still require
+host resources, such as audio output.
 
 {: .note}
 Non-interactive runs ignore breakpoints and log this in `logs/automation.log` when the CPU starts. Saved breakpoints
@@ -45,21 +45,7 @@ The CPU runs either a source file you supply or code already loaded by the compu
 With `--input-file` option, emuStudio compiles the source file and loads it into memory before the CPU runs. The file is
 compiled only when automation runs.
 
-Omit `--input-file` to boot from a memory image or device media. Device media boot requires the guest's bootstrap code
-in ROM or RAM.
-
-### Initial memory
-
-| Memory | Settings and format |
-|---|---|
-| Byte memory | Use consecutive `imageNameN` entries starting at 0. Set `imageAddressN` for raw binaries and ROMs. Intel HEX and Spectrum TAP/TZX CODE blocks carry addresses. `imageBankN` defaults to 0. Addresses at or above `commonBoundary` use shared memory. |
-| RAM | Load a compiler-generated `.bram` image with `imageName0`. |
-| RASP | Load a compiler-generated `.brasp` image with `imageName0`. Use `dataFileName` and `dataAddress` for a UTF-8 data file with one integer per line. |
-| SSEM | Load a compiler-generated `.bssem` image with `imageName0`. Use `dataFileName` and `dataAddress` for raw four-byte words in SSEM memory order. The address is a byte offset aligned to four bytes. |
-
-Memory images load before the initial machine reset and optional compilation. Compilation can replace their contents.
-RASP and SSEM data files overlay memory after compilation and CPU reset, before guest execution. `dataAddress` defaults
-to 0. The compiler's entry point takes precedence over an image entry point. `--program-location` takes precedence over both.
+Without `--input-file` option, the CPU runs code loaded by the computer configuration, such as a ROM image.
 
 ### Device input
 
@@ -76,13 +62,12 @@ The bundled devices support these inputs.
 |-|-|-|-
 | [ADM-3A terminal]({{ site.baseurl }}/altair8800/adm3a-terminal) | Keyboard input | `adm3A-terminal.in`, configurable with `inputFileName` | Non-interactive
 | [VT100 terminal]({{ site.baseurl }}/brainduck/terminal#configuration-file) | Keyboard input | `vt100-terminal.in`, configurable with `inputFileName` | Non-interactive
-| [88-PTR/PTP]({{ site.baseurl }}/altair8800/88-ptr-ptp) | Raw paper tape | `readerFileName` | Both
-| [88-DCDD]({{ site.baseurl }}/altair8800/88-dcdd) | Floppy disk images | `image0` … `image15`, mounted at startup | Both
+| [Byte memory]({{ site.baseurl }}/altair8800/byte-mem) | Memory images | `imageNameN` and `imageAddressN`. Optional `imageBankN` defaults to `0`. | Both
+| [88-DCDD]({{ site.baseurl }}/altair8800/88-dcdd) | Floppy disk images | `image0` … `image15` with `imageMounted0` … `imageMounted15` | Both
 | [88-MDS]({{ site.baseurl }}/altair8800/88-mds) | Raw minidisk images | `image0` … `image15`, attached at startup | Both
 | [88-HDSK]({{ site.baseurl }}/altair8800/88-hdsk) | Hard disk images | `image0` … `image7` in MITS mode, `image0` … `image15` in SIMH mode | Both
-| [ZX Spectrum Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | TAP and TZX images | `inputFileName` starts playback. Use `automationEvents` for a sequence. | Both
-| Abstract tape ([RAM]({{ site.baseurl }}/ram/ramc-ram), [RASP]({{ site.baseurl }}/rasp/raspc-rasp)) | Tape symbols | `inputFileName` reads one symbol per UTF-8 line and replaces the tape contents after CPU reset. RAM accepts numbers and strings. RASP accepts integers. | Both
-| [Space Invaders]({{ site.baseurl }}/spaceinvaders/) | Held cabinet controls | `controlsFileName` reads one control per UTF-8 line. Use `COIN`, `START_1`, `START_2`, `FIRE`, `LEFT`, `RIGHT`, or `TILT`. | Both
+| [ZX Spectrum Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Tape images | `automationEvents` in the `audiotape-player` device settings | Both
+| Abstract tape ([RAM]({{ site.baseurl }}/ram/ramc-ram), [RASP]({{ site.baseurl }}/rasp/raspc-rasp)) | Input tape content | `<input>` lines in the source file | Both
 |---
 
 #### Host data requested by the guest
@@ -117,7 +102,7 @@ The arguments work as follows:
 ## Controlling the run
 
 Computer selection, `--input-file`, `--config-dir`, and `--plugins-dir` may go before or after `auto`.
-Specify each of those options once. Put the automation-specific options after `auto` or `automation`.
+Specify each of those options once. Put automation-specific options after `auto` or `automation`.
 
 `-p ADDRESS` (or `--program-location ADDRESS`) overrides the starting instruction address. Addresses can use decimal or
 a radix prefix such as `0x8000`. Without it, the CPU uses its reset or compiled-program location.
@@ -131,14 +116,9 @@ during compilation and reset. In non-interactive mode, press **Ctrl+C**.
 
 ### Override plugin settings
 
-Repeat `--set TARGET.KEY=VALUE` after `automation`. Use `compiler`, `cpu`, `memory`, or `device:SELECTOR` as the target.
-The selector can be the device's unique TOML name, its ID, or its zero-based position among `[[DEVICE]]` entries.
-The bundled RAM configuration uses device 0 for storage, 1 for input, and 2 for output. RASP uses 0 for input and 1 for output.
-
-Use TOML literals for values. Quote strings inside the assignment. If you repeat a key, the last value wins.
-Overrides take precedence over the computer TOML before plugins initialize and apply to the current run.
-
-For a three-byte echo, save `,.,.,.` as `echo.b` and put three bytes in `input.bin`.
+Repeat `--set TARGET.KEY=VALUE` to override settings for one run. Targets are `compiler`, `cpu`, `memory`, or
+`device:SELECTOR`. Use a unique device name, its TOML ID, or its zero-based position among `[[DEVICE]]` entries.
+Values use TOML literals. The last occurrence of a key wins. File paths resolve from the working directory.
 
 ```sh
 ./emuStudio automation --no-gui --computer-name BrainDuck \
@@ -146,6 +126,11 @@ For a three-byte echo, save `,.,.,.` as `echo.b` and put three bytes in `input.b
   --set 'device:VT100-terminal.inputFileName="input.bin"' \
   --set 'device:VT100-terminal.outputFileName="echo.bin"'
 ```
+
+Set `device:88-ptr-ptp.readerFileName` and `punchFileName` on the same device for raw paper tape files.
+For RAM and RASP tapes, `inputFileName` reads one symbol per UTF-8 line after reset, and `outputFileName` sets
+the tape log path. RAM uses devices 1 and 2 for input and output, and RASP uses 0 and 1.
+Set `cpu.snapshotFileName` to save the SSEM text snapshot to an explicit path.
 
 ## Results
 
@@ -157,33 +142,25 @@ plugins to finish their shutdown work before closing the computer.
 Where device output goes depends on the mode. In interactive mode, devices show output in their windows. In
 non-interactive mode, devices write output to files.
 
-Relative file names resolve against the directory where you start emuStudio. Create output parent directories first.
-Each run replaces existing capture files. Writable disk images change in place. A failed run can leave empty or partial
-captures.
+Relative file names resolve against the current working directory: the directory from which you start emuStudio, not
+the installation directory. Each run overwrites existing output files.
 
 For example, these bundled devices write the following files in non-interactive mode:
 
 |---
 | Device | Output | Default file
 |-|-|-
-| [ADM-3A terminal]({{ site.baseurl }}/altair8800/adm3a-terminal) | Raw terminal bytes | `adm3A-terminal.out`, configurable with `outputFileName`
+| [ADM-3A terminal]({{ site.baseurl }}/altair8800/adm3a-terminal) | Terminal output | `adm3A-terminal.out`, configurable with `outputFileName`
 | [VT100 terminal]({{ site.baseurl }}/brainduck/terminal#configuration-file) | Raw guest bytes, including control bytes and `80h`–`FFh` | `vt100-terminal.out`, configurable with `outputFileName`
-| [88-PTR/PTP]({{ site.baseurl }}/altair8800/88-ptr-ptp) | Raw punch bytes | Set `punchFileName`
-| [Abstract tape]({{ site.baseurl }}/ram/abstract-tape) | UTF-8 lines in `position value` format | Set `outputFileName`. Tapes without file input default to a file named from the tape title.
-| [SSEM CPU]({{ site.baseurl }}/ssem/automation) | Final memory dump and register values | `ssem.out`, configurable with `snapshotFileName`
-| [Space Invaders]({{ site.baseurl }}/spaceinvaders/) | Final 224 × 256 PNG and game audio | Set `screenFileName` and `audioFileName`. Audio capture uses numbered WAV samples in `soundSamplesDirectory`.
-| [ZX Spectrum ULA]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Final 6,912-byte `.scr` screen and beeper audio | Set `screenFileName` and `audioFileName`.
-| [ZX Spectrum AY]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | AY audio | Set `audioFileName`.
+| [Abstract tape]({{ site.baseurl }}/ram/abstract-tape) | Log of symbol writes, one file per tape | Derived from the tape title, with the `.out` extension
+| [SSEM CPU]({{ site.baseurl }}/ssem/automation) | Final memory dump and register values | `ssem.out`
 |---
 
-Audio captures are 48 kHz stereo signed 16-bit little-endian PCM. The launcher flushes and closes captures during
-shutdown. For files that devices read, see [Device input](#device-input).
+Devices not listed here write no automation output. For files that devices read, see [Device input](#device-input).
 
 ### Exit status and log
 
-Exit status `0` covers `NORMAL_STOP`, `BREAKPOINT`, and `TIMED_OUT` when cleanup succeeds. Setup, compilation, guest,
-capture, and cleanup failures return `1`. Command-line parser errors return `2`. On Unix, SIGINT and SIGTERM cancel
-a running session and exit with `130` and `143`, respectively.
-
-Scripts that require a normal stop should check the `Run result:` entry in `logs/automation.log`, relative to the
-current working directory.
+Exit status `0` covers `NORMAL_STOP`, an interactive `BREAKPOINT`, and `TIMED_OUT` when cleanup succeeds.
+Execution or cleanup failures return a nonzero status. Scripts that require a normal stop should also check the
+`Run result:` entry in `logs/automation.log`, relative to the current working directory. The log records cleanup
+failures as well.

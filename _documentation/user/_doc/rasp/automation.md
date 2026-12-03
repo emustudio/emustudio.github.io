@@ -10,9 +10,7 @@ permalink: /rasp/automation
 
 # Automation
 
-Run a RASP program from source or boot a compiler-generated `.brasp` image. Set `device:0.inputFileName` to read
-one integer per line and `device:1.outputFileName` to choose the tape log. To initialize guest data words, use
-`memory.dataFileName` and `memory.dataAddress`. See [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings).
+Run a RASP program from the launcher and supply its input tape through the computer configuration. In headless runs, each abstract tape writes its output symbols to a file.
 
 ## Example
 

@@ -97,9 +97,7 @@ After the guest consumes the last file byte, status bit 0 stays set until the ne
 If the reader is already at the end, writing `03h` to `12h` makes the next data read return `1Ah` again.
 Rewind or reset the computer to return to the first byte.
 
-For automation, set `device:88-ptr-ptp.readerFileName` and `device:88-ptr-ptp.punchFileName` with
-[`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings) to attach raw byte files at startup.
-For guest-controlled attachment, connect `simh-pseudo` to the reader and punch, CPU, and memory.
-See [SIMH paper tape commands]({{ site.baseurl }}/altair8800/simh-pseudo#paper-tape-commands-3-5-16-17)
+For guest-controlled attachment or headless runs, connect `simh-pseudo` to the reader and punch as well as to
+the CPU and memory. See [SIMH paper tape commands]({{ site.baseurl }}/altair8800/simh-pseudo#paper-tape-commands-3-5-16-17)
 for the attach, detach, and rewind operations. The [Original software guide]({{ site.baseurl }}/altair8800/software)
 explains how CP/M programs use them to transfer files.
