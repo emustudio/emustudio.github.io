@@ -234,9 +234,13 @@ namespace :build do
     Dir.chdir(emulib_dir) { run_or_fail 'sh gradlew javadoc' }
     generated = File.join(emulib_dir, 'build/docs/javadoc')
     abort "Missing generated API reference: #{generated}" unless File.file?(File.join(generated, 'index.html'))
+    stylesheet = 'resource-files/stylesheet.css'
+    abort "Missing Javadoc stylesheet: #{stylesheet}" unless File.file?(File.join(generated, stylesheet))
+    overrides = File.binread('_documentation/developer/_includes/emulib-javadoc.css')
 
     FileUtils.rm_rf(destination)
     FileUtils.cp_r(generated, destination)
+    File.open(File.join(destination, stylesheet), 'ab') { |file| file.write("\n" + overrides) }
     # Javadoc emits trailing whitespace in HTML and bundled license notices.
     # Normalize it during import so the generated tree passes git diff --check.
     text_files = find_files(destination, 'html') +

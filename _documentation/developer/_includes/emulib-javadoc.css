@@ -1,0 +1,62 @@
+/* emuStudio accessibility overrides for the generated API reference. */
+:root {
+    --link-color: #28566e;
+    --subnav-link-color: #28566e;
+    --link-color-active: #5d300d;
+    --search-input-placeholder-color: #5d6570;
+}
+
+.top-nav .nav-list a:hover,
+.top-nav .nav-list a:focus-visible {
+    color: var(--navbar-text-color);
+    text-decoration: underline;
+}
+
+.top-nav .skip-nav:focus-within {
+    top: 0.375rem;
+    left: 0.5rem;
+    z-index: 1;
+}
+
+.top-nav .skip-nav a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: var(--navbar-text-color);
+    background-color: #253441;
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
+
+main :is(h1, h2, h3, h4, h5) {
+    overflow-wrap: anywhere;
+}
+
+main h1 {
+    font-size: 1.8em;
+}
+
+main h2 {
+    font-size: 1.4em;
+}
+
+main h3,
+body.class-declaration-page .details h3 {
+    font-size: 1.2em;
+}
+
+main h4 {
+    font-size: 1.1em;
+}
+
+section.serialized-class-details {
+    padding: 0.75rem;
+}
+
+section.serialized-class-details .detail {
+    padding: 0.5rem;
+}
+
+.serialized-class-details > h3,
+.serialized-class-details .detail > h4 {
+    margin-top: 0;
+}
