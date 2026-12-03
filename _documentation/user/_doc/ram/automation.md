@@ -10,7 +10,9 @@ permalink: /ram/automation
 
 # Automation
 
-Run a RAM program from the launcher and supply its input tape through the computer configuration. In headless runs, each abstract tape writes its output symbols to a file.
+Run a RAM program from source or boot a compiler-generated `.bram` image. Supply input in a source `<input>` line or
+set `device:1.inputFileName` to a file with one symbol per line. Set `device:2.outputFileName` to choose where to
+record output symbols. See [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings).
 
 ## Example
 
