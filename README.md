@@ -6,13 +6,20 @@
 The website is built using GitHub Pages with the [Jekyll](https://jekyllrb.com/) static-site generator.
 The project is organized as **three separate Jekyll sites** that are combined at build time:
 
-| Site | Source | Jekyll version | Theme |
-|---|---|---|---|
-| Root website | `/` (this repo root) | 4.4.1 | custom (scotch-io) |
-| User documentation | `_documentation/user/` | 4.4.1 | [just-the-docs](https://github.com/pmarsceill/just-the-docs) |
-| Developer documentation | `_documentation/developer/` | 4.4.1 | [just-the-docs](https://github.com/pmarsceill/just-the-docs) |
+| Site | Source | Theme |
+|---|---|---|
+| Root website | Repository root | Custom (scotch-io) |
+| User documentation | `_documentation/user/` | [just-the-docs](https://github.com/pmarsceill/just-the-docs) |
+| Developer documentation | `_documentation/developer/` | [just-the-docs](https://github.com/pmarsceill/just-the-docs) |
 
-Documentation sub-sites are pre-built into the `documentation/` directory and served as static files by the root site.
+The build generates both documentation sites under `documentation/` and copies them into `_site/` with the root website.
+
+## Branches and publishing
+
+- `develop` is the default branch and holds unreleased website and documentation changes. Open feature and documentation pull requests against `develop`.
+- `main` holds the published website. GitHub Pages builds the root site from `main` and serves the generated guides committed under `documentation/`. [Live site](https://www.emustudio.net/)
+
+Both branches are protected from deletion.
 
 ## License
 
@@ -24,19 +31,13 @@ templates which might be released under different licenses:
 
 ## Prerequisites
 
-- **Ruby** ≥ 3.2 (required by the Bundler 4 version in the root lockfile)
-- **Bundler** (`gem install bundler`)
-
-Install dependencies for each Jekyll site:
+Install Ruby and Bundler (`gem install bundler`). From the repository root, install the site's dependencies.
 
 ```bash
-# Root site
 bundle install
-
-# Documentation sub-sites
-cd _documentation/user    && bundle install && cd ../..
-cd _documentation/developer && bundle install && cd ../..
 ```
+
+The documentation build installs each guide's dependencies from its own `Gemfile`.
 
 ## Rake tasks
 
@@ -69,7 +70,6 @@ bundle exec rake -T
 ```bash
 # Full production build (lint + build + validate)
 bundle exec rake build
-
 
 # Development: build the guides and start the local server
 bundle exec rake serve
