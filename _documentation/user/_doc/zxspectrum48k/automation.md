@@ -15,11 +15,9 @@ Run the ZX Spectrum with device windows for an interactive session or use headle
 Interactive automation can show the ZX Spectrum display and tape player windows. During regular emulation, start
 configured tape events from the tape player's **Events** tab.
 
-In the non-interactive mode (`--no-gui` flag set in the command line), no GUI windows are shown. The emulation runs
-headless, without a display window or keyboard input, and the ULA beeper is silent. The optional
-[AY sound device]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip#audio-output) still opens a host audio output;
-omit it from the computer configuration for a silent run or a host without audio output. Headless mode is useful for
-automated testing or batch processing.
+With `--no-gui`, the emulator runs without device windows or keyboard input. The ULA beeper and the optional
+[AY sound device]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip#audio-output) still try to open host audio.
+If either device cannot open audio, it logs a warning and continues silently.
 
 ## Configuration file
 
@@ -100,5 +98,4 @@ For a bounded non-interactive run:
     ./emuStudio -cf config/ZxSpectrum48K.toml --input-file examples/zx-spectrum/twinkle_beeper.asm auto --no-gui --waitmax 5000
 
 The deadline bounds execution if the program keeps running. With interrupts disabled, the example’s `HALT` stops
-the CPU; with interrupts enabled, interrupts can resume its loop. Headless ULA output is silent, so this command
-checks execution rather than audible beeper output. Remove AY first if the host has no audio output.
+the CPU; with interrupts enabled, interrupts can resume its loop.
