@@ -16,7 +16,6 @@ state. The following sketch uses a plugin-local `MachineDebugging` adapter:
 
 ```java
 CPU.RunState step() {
-    debugger.boundary(); // drains host updates even when observation is inactive
     boolean active = debugger.isActive();
     if (active && !debugger.begin(currentInstruction)) {
         debugStopped = true;
