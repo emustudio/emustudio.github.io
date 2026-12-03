@@ -13,19 +13,7 @@ permalink: /zxspectrum48k/as-z80
 Use the shared Z80 assembler to write programs for the Spectrum. Place code in RAM and use the example below to write to the screen or ULA ports.
 
 The ZX Spectrum 48K uses the same Z80 assembler plugin as the [MITS Altair8800]({{ site.baseurl }}/altair8800/as-z80).
-Please refer to the [as-z80 documentation]({{ site.baseurl }}/altair8800/as-z80) for the complete assembler reference,
-including:
-
-- Lexical symbols and constants
-- Instruction syntax and address modes
-- Expressions and operators
-- Data definition (`DB`, `DW`, `DS`)
-- Including other source files
-- Origin address (`ORG`)
-- Constants (`EQU`) and variables (`VAR`)
-- Conditional assembly (`IF`/`ENDIF`)
-- Macros (`MACRO`/`ENDM`)
-- `END` pseudo-instruction
+Please refer to the [as-z80 documentation]({{ site.baseurl }}/altair8800/as-z80) for the complete assembler reference.
 
 ## Compile from the command line
 
