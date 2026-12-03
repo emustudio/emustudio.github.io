@@ -23,15 +23,14 @@ emuStudio supplies these shared libraries on the classpath.
 - [SLF4J logging][slf4j]{:target="_blank"}
 - [Picocli][picoli]{:target="_blank"} for command-line parsing
 
-The application also provides:
+Plugins use these application services.
 
 - plugin configuration management through [PluginSettings][pluginSettings]{:target="_blank"}
 - context registration and lookup through `ApplicationApi.getContextPool()`
-- runtime API for the communication between plugins and emuStudio application - implementation
-  of [ApplicationApi][applicationApi]{:target="_blank"}
+- communication with emuStudio through [ApplicationApi][applicationApi]{:target="_blank"}
 
-Plugins receive these objects through their constructor. There are four plugin types: a **compiler** that produces
-code for emulated memory, a **CPU** emulator, **memory**, and **devices**. A computer can have at most one compiler,
+Plugin constructors receive a plugin ID, `ApplicationApi`, and `PluginSettings`. emuStudio supports a **compiler** that
+produces code for emulated memory, a **CPU** emulator, **memory**, and **devices**. A computer can have at most one compiler,
 CPU, and memory plugin, and any number of devices. Its basic model is inspired by the
 [von Neumann model][vonNeumann]{:target="_blank"}.
 
@@ -39,8 +38,8 @@ Each plugin implements the emuLib API and is installed in the corresponding emuS
 
 ## Building the application and plugins
 
-emuStudio's Gradle 8.14.4 wrapper runs on **JDK 11**. The build uses an installed Java 11 toolchain for compilation
-and tests. From the emuStudio checkout, run:
+For a standard build, run emuStudio's Gradle 8.14.4 wrapper on **JDK 11**. Gradle uses a Java 11 toolchain for
+compilation and tests. Run these commands from the emuStudio checkout.
 
 {:.code-example}
 ```sh
@@ -55,14 +54,12 @@ If Gradle reports that no Java 11 toolchain matches, check that the configured p
 Run `./gradlew -q javaToolchains` to inspect discovered installations. This build does not configure automatic toolchain
 downloads.
 
-emuStudio 0.50 uses `net.emustudio:emulib:12.1.0`. Building emuLib itself uses Gradle 9.0 and requires
-**JDK 17 or later** to run Gradle. Including emuLib source in an emuStudio build also requires JDK 17 or later
-because of emuLib's publishing plugin. For example, use JDK 21 to run this command with JDK 11 still available
-for compilation and tests:
+emuStudio 0.50 uses `net.emustudio:emulib:12.1.0`. emuLib's Gradle 9.0 wrapper and local sibling builds require
+**JDK 17 or later** to run Gradle. This example uses JDK 21. Keep JDK 11 available for emuStudio's compilation and tests.
 
 {:.code-example}
 ```sh
-./gradlew -PemuLibPath=../emuLib build
+JAVA_HOME=/path/to/jdk-21 ./gradlew -PemuLibPath=../emuLib build
 ```
 
 The composite build substitutes the sibling sources for the published emuLib artifact. The normal build resolves
