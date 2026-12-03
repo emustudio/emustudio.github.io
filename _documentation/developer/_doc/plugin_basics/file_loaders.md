@@ -11,7 +11,7 @@ permalink: /plugin_basics/file_loaders
 # File loaders
 
 emuLib's [FileLoader][fileloader]{:target="_blank"} (`net.emustudio.emulib.io.FileLoader`) decodes BIN, Intel HEX (I8HEX), TAP and TZX
-through one synchronous `FileLoader.Listener` contract in emuLib 12.1.0-SNAPSHOT.
+through one synchronous `FileLoader.Listener` contract in emuLib 12.1.0.
 The loader emits immutable blocks. The caller decides how to use them.
 
 ## Reading blocks

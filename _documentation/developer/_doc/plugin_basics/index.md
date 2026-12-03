@@ -178,7 +178,7 @@ Bundle private third-party libraries in the plugin JAR. emuStudio supplies these
 - [Picocli][picoli]{:target="_blank"} for command-line parsing
 
 Plugins that want to use the dependencies above should specify them as "provided" in the project.
-The current emuStudio build uses `net.emustudio:emulib:12.1.0-SNAPSHOT`, ANTLR runtime `4.13.2`, SLF4J `2.0.17`, and
+emuStudio 0.50 uses `net.emustudio:emulib:12.1.0`, ANTLR runtime `4.13.2`, SLF4J `2.0.17`, and
 Picocli `4.7.7`. Use the versions declared in emuStudio's `build.gradle` when building a plugin for that checkout.
 
 ## Plugin dependencies

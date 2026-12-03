@@ -44,7 +44,7 @@ Use the artifact matching your emuLib major version. The current emuStudio check
 {:.code-example}
 ```groovy
 dependencies {
-    testImplementation 'net.emustudio:cpu-testsuite_12:1.2.1-SNAPSHOT'
+    testImplementation 'net.emustudio:cpu-testsuite_12:1.2.1'
 }
 ```
 

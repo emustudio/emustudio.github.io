@@ -55,7 +55,7 @@ If Gradle reports that no Java 11 toolchain matches, check that the configured p
 Run `./gradlew -q javaToolchains` to inspect discovered installations. This build does not configure automatic toolchain
 downloads.
 
-emuStudio uses `net.emustudio:emulib:12.1.0-SNAPSHOT`. Building emuLib itself uses Gradle 9.0 and requires
+emuStudio 0.50 uses `net.emustudio:emulib:12.1.0`. Building emuLib itself uses Gradle 9.0 and requires
 **JDK 17 or later** to run Gradle. Including emuLib source in an emuStudio build also requires JDK 17 or later
 because of emuLib's publishing plugin. For example, use JDK 21 to run this command with JDK 11 still available
 for compilation and tests:

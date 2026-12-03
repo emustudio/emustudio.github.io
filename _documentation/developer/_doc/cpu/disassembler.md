@@ -184,7 +184,7 @@ The current emuStudio CPU plugins use `edigen-gradle-plugin` to generate sources
 {:.code-example}
 ```groovy
 plugins {
-    id 'net.emustudio.edigen-gradle-plugin' version '1.6.0-SNAPSHOT'
+    id 'net.emustudio.edigen-gradle-plugin' version '1.6.0'
 }
 
 edigen {

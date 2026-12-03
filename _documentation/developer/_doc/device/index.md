@@ -75,7 +75,7 @@ public class DeviceImpl extends AbstractPlugin implements Device {
 
 ## Audio and recording resources
 
-With emuLib 12.2, use `net.emustudio.emulib.io.audio.AudioSink` for generated PCM and `SamplePlayer<K>` for WAV effects. Use
+With emuLib 12.1.0, use `net.emustudio.emulib.audio.AudioSink` for generated PCM and `SamplePlayer<K>` for WAV effects. Use
 `net.emustudio.emulib.recording.RecordingSession` to encode video with stereo audio. The
 [utility guide]({{ site.baseurl }}/plugin_basics/utility_classes#audio-playback) describes formats, queues, and lifecycle.
 
