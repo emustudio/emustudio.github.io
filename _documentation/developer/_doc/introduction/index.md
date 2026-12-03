@@ -16,23 +16,10 @@ so you can concentrate on emulating a real computer or an abstract model.
 
 ## Project references
 
-emuStudio spans several repositories. The application and plugins share emuLib; CPU plugins can use Edigen to generate
-disassemblers and cpu-testsuite to test instructions.
-
-|---
-|Project reference | Purpose
-|-|-
-| [emuLib][emulib]{:target="_blank"} | Shared runtime library. Mandatory use.
-|---
-| [Edigen][edigen]{:target="_blank"} | CPU instruction decoder and disassembler generator. Optional use for CPU plugins.
-|---
-| [CPU testing suite][cputestsuite]{:target="_blank"} | General unit-testing framework for testing CPU plug-ins. Optional use for CPU plugins.
-|===
+See [GitHub repositories]({{ site.baseurl }}/getting_started/#github-repositories) for the application, plugin API,
+and tools. Use [Plugin basics]({{ site.baseurl }}/plugin_basics/) when you are ready to write a plugin.
 
 ## Publications
-
-There have been a few published papers about emuStudio, which could be helpful in getting additional context and some
-philosophical aspects for developers. 
 
 |---
 | emuStudio version | Year | Reference
@@ -53,9 +40,6 @@ philosophical aspects for developers.
 |===
 
 
-[emulib]: {{ site.baseurl }}/emulib_javadoc/
-[edigen]: https://github.com/emustudio/edigen
-[cputestsuite]: https://github.com/emustudio/cpu-testsuite
 [atmega-2020]: https://www.researchgate.net/publication/349929732_Development_of_ATmega_328P_micro-controller_emulator_for_educational_purposes
 [rasp-2017]: https://www.researchgate.net/publication/320277321_RASP_ABSTRACT_MACHINE_EMULATOR_-_EXTENDING_THE_EMUSTUDIO_PLATFORM
 [edigen-2012]: https://dusan.medved.website.tuke.sk/APVV/APVV-0385-07/clanky/Bena4.pdf

@@ -39,26 +39,16 @@ and merge it when ready. The ticket prefix links the commit to its issue.
 
 ## Code style
 
-Code should be "clean", in terms of sticking to various good practices and principles (e.g. [SOLID][solid]{:target="_blank"},
-[GRASP][grasp]{:target="_blank"}, [YAGNI][yagni]{:target="_blank"}, [KISS][kiss]{:target="_blank"},
-[DRY][dry]{:target="_blank"}, etc.).
-
 Use the repository's [.editorconfig][editorconfig]{:target="_blank"} settings in your IDE.
 
-## Definition of DONE
+## Before opening a pull request
 
-Before a contribution can be accepted or released:
-
-- Verify that the code works.
-- Follow the repository's code style.
-- Add appropriate unit tests where applicable.
-- Update affected documentation.
+Run the checks for the code or docs you changed. See
+[Building the application and plugins]({{ site.baseurl }}/getting_started/#building-the-application-and-plugins)
+and [Documenting]({{ site.baseurl }}/getting_started/documenting). Add tests for changed behavior where applicable
+and update any affected documentation.
 
 [pull-requests]: https://help.github.com/articles/using-pull-requests/
-[solid]: https://en.wikipedia.org/wiki/SOLID
-[grasp]: https://en.wikipedia.org/wiki/GRASP_(object-oriented_design)
-[yagni]: https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it
-[kiss]: https://en.wikipedia.org/wiki/KISS_principle
-[dry]: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself
+
 [foss]: https://en.wikipedia.org/wiki/Free_and_open-source_software
 [editorconfig]: https://editorconfig.org/

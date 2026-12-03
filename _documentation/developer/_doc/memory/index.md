@@ -13,30 +13,22 @@ A memory plugin root usually extends [AbstractPlugin][abstractPlugin]{:target="_
 [Memory][memory]{:target="_blank"}. Register the memory context in the constructor under `MemoryContext` (and any
 custom interface), so that other plugins can obtain it with `contextPool.getMemory(pluginID, cellType)`.
 
-Memory is often stored as an array whose indices are addresses and whose elements are cell values. emuStudio exposes
-it through [MemoryContext][memoryContext]{:target="_blank"}; cells can have any Java type, not just `Byte`.
-[AbstractMemoryContext][abstractMemoryContext]{:target="_blank"} provides listener management for implementations.
-
-A [MemoryContext.MemoryListener][memoryListener]{:target="_blank"} observes changes across the address space when
-notifications are enabled. CPU plugins can disable notifications during execution. BrainDuck does this during Run and
-re-enables them when Run ends.
+Choose the cell type that matches the computer. Byte-addressed memory uses `Byte`. A computer that executes typed
+instructions can store those objects directly. Extend [AbstractMemoryContext][abstractMemoryContext]{:target="_blank"}
+to use its listener support. Notify listeners when memory changes so views can refresh.
 
 ## Cell type, size, and annotations
 
-`MemoryContext<CellType>.getCellTypeClass()` identifies the cell type. Byte-oriented consumers obtain the memory
-with `contextPool.getMemory(pluginID, Byte.class)` during initialization, which checks the cell type. Addresses and ranges count cells, including for word and typed-instruction memory.
-`CPU.getAddressSpaceSize()` reports the debugger's exclusive upper bound of valid CPU addresses.
-`MemoryContext.getSize()` reports the provider-defined size of its current storage. RAM/RASP retain their loaded
-occupancy/high-water behavior; their CPU plugins expose the logical instruction domain even before a program is loaded.
+Count addresses and ranges in cells. Implement `getCellTypeClass()` so consumers can check the type when they
+look up the context. Implement `getSize()` for the provider's storage. The debugger uses `CPU.getAddressSpaceSize()`
+to validate CPU-visible addresses, which can differ from the current storage size.
 
-`MemoryContext.peek(address)` reads through the provider's current CPU mapping without guest timing, device effects or
-access events. Pure memory can use its ordinary read; providers with execution side effects override this operation.
-CPU plugins wire inspection decoders through this view while execution continues through the normal memory interface.
+Override `MemoryContext.peek(address)` when ordinary reads trigger timing, device effects, or access events.
+Use the same address mapping as an ordinary CPU read. The debugger can then inspect the current value without
+changing the emulated machine.
 
-`AbstractMemoryContext` supplies listener management; concrete contexts supply memory storage. Annotations are
-independent of memory contexts: the application owns a live annotation engine for the loaded computer and exposes it
-through `ApplicationApi.getAnnotations()`. Its entries use CPU-visible addresses and half-open cell ranges. Plugins
-sharing the application API see the same annotations; physical banks do not own separate annotations.
+Read labels and source mappings through `ApplicationApi.getAnnotations()`. Annotations use CPU-visible addresses and
+ranges whose end address is excluded. All plugins for the computer see the same annotations.
 
 An annotation has an owner ID and an entry ID. After a successful compilation and load, a compiler can atomically
 replace its own source mappings, preserving annotations from other owners:
@@ -49,42 +41,25 @@ MemoryAnnotations.Entry mapping = new MemoryAnnotations.Entry(
 annotations.replaceOwner(pluginID, List.of(mapping));
 ```
 
-Publish all mappings for the compiler in the same replacement, not one replacement per address. Failed compilation
-must leave existing compiler mappings intact. The debugger uses source positions to open source files; user-created
-annotations are managed and persisted by the application independently of compiler mappings.
-
-Declare compiler column units as described in [source-position coordinates]({{ site.baseurl }}/compiler/#source-position-coordinates).
-The application's `ProgramIndex` uses the live engine alongside execution-breakpoint presence and indexed instruction
-flow for one image/layout. Plugins use emuLib contracts; they do not import application index classes.
+This example replaces the compiler's entries with one mapping. Supply the entire set in a real compilation.
+See [source-position coordinates]({{ site.baseurl }}/compiler/#source-position-coordinates) for line and column rules.
 
 ## Guest accesses
 
-Memory-change listeners serve UI refresh. Guest read/write watchpoints use the CPU's execution probe, so they still work
-when those notifications are disabled. Instruction fetches count as reads and write events describe attempts, including
-writes rejected by ROM. Inspectors and disassemblers retain the original context and do not emit guest access events.
+Use memory-change listeners to refresh a view. For the instruction address, read `CPUContext.getInstructionLocation()`
+and treat `-1` as unavailable. Remove listeners when the view closes and send Swing updates to the event-dispatch
+thread.
 
-`ApplicationApi.getAnnotations()` provides live labels and source mappings. `CPUContext.getInstructionLocation()`
-returns -1 when unavailable. Register a `CPUContext.CPUListener` for
-run-state and internal-state changes, and remove it when the view is disposed. Callbacks may occur outside the Swing
-event thread. A plugin displaying physical memory decides whether its displayed cells belong
-to the current CPU mapping. See
-[Optional debugging ports]({{ '/cpu/debugging' | relative_url }}) for hook integration.
-
-Debugger searches and string scans inspect paused live memory. Flow analysis uses the CPU's disassembler and its
-plugin-provided memory wiring. These operations retain derived
-addresses, strings or instruction metadata and reject results when session or memory revisions change.
-User annotation identity derives from the CPU, normalized configuration URI and layout; it does not hash or copy memory cells.
-Annotation import rejects the former memory-content identities and snapshot exports.
+Guest access watchpoints use the CPU's [execution callbacks]({{ site.baseurl }}/cpu/debugging#engine-integration).
+Instruction fetches count as reads. Write events record attempts, including writes rejected by ROM. Reading memory
+from a debugger view should produce no guest access events.
 
 ## Shared GUI actions
 
 Memory plugins with Swing interfaces should run file and other blocking work outside the event-dispatch thread
 (e.g. with a `SwingWorker`), disabling the triggering action until the work and its result handling finish.
 
-Each memory plugin keeps its own clear-and-refresh (erase memory) action and format-specific program-image loader.
-
 [memory]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/memory/Memory.html
 [memoryContext]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/memory/MemoryContext.html
 [abstractPlugin]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/AbstractPlugin.html
 [abstractMemoryContext]: {{ site.baseurl}}/emulib_javadoc/net/emustudio/emulib/plugin/memory/AbstractMemoryContext.html
-[memoryListener]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/memory/MemoryContext.MemoryListener.html

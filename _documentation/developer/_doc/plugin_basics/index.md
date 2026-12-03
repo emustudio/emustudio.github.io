@@ -10,28 +10,14 @@ permalink: /plugin_basics/
 
 # Plugin basics
 
-Each plugin is a separate Java module (source code can be written in any JVM language), compiled into a single JAR file.
-The JAR file is then placed in the proper directory (e.g. `compiler/`, `cpu/`, `memory/`, and `device/`) in emuStudio
-installation.
-
-In the source code, plugins are located in `plugins/` subdirectory, then branched further by plugin type.
+Package each plugin as a JAR and put it in the matching `compiler/`, `cpu/`, `memory/`, or `device/` directory
+of the emuStudio installation. Bundled plugin sources are grouped by type under `plugins/` in the emuStudio
+repository.
 
 ## Naming conventions
 
-Plugin names are derived from JAR file names. A naming convention defines how the name should be picked. Each plugin
-type has a different naming convention. General idea is that the JAR file name should say clearly what the plugin is
-about.
-
-A plugin JAR file name should be in the form of:
-
-{:.code-example}
-```
-[specific abbreviation]-[plugin type].jar
-```
-
-where `[specific abbreviation]` means some custom abbreviation of the real world "device" the plugin emulates or is part of,
-optionally preceded with the manufacturer (e.g. `intel-8080`, `adm-3A`, etc.).
-Then `[plugin type]` follows, but in a form, as it is shown in the following table:
+Use the naming convention for your plugin type and append `.jar`. Include the model, computer, or language the
+plugin supports. Add the manufacturer when it helps identify the model.
 
 {:.table-responsive}
 {:.table .table-stripped}
@@ -52,8 +38,7 @@ Use the actual filename when setting the plugin's `path` in a computer configura
 
 ## Plugin structure
 
-A plugin must contain a public class which is considered as _plugin root_. The plugin root is automatically found, then
-instantiated by emuStudio, then assigned into a virtual computer and used.
+emuStudio finds and instantiates the public class marked with `@PluginRoot`.
 
 - The root class must implement [CPU][cpu]{:target="_blank"}, [Device][device]{:target="_blank"},
   [Memory][memory]{:target="_blank"}, or [Compiler][compiler]{:target="_blank"}.
@@ -81,9 +66,8 @@ public class SamplePlugin extends AbstractPlugin implements Device {
 - Use `applicationApi` to access host services such as the context pool, dialogs, and shared Swing controls.
 - Use `settings` to read plugin configuration and save user choices.
 
-Register your own [plugin contexts]({{ site.baseurl }}/plugin_basics/context) in the constructor so other plugins can
-find them. Look up connected plugins' contexts in `initialize()`, after emuStudio has constructed all the plugins.
-See [Loading and initialization]({{ site.baseurl }}/plugin_basics/loading) for the full lifecycle.
+See [Loading and initialization]({{ site.baseurl }}/plugin_basics/loading) for when to set up the plugin and
+register or look up [plugin contexts]({{ site.baseurl }}/plugin_basics/context).
 
 Set `description` on `@PluginRoot` so users can see what the plugin does in Computer Information. Override
 `getDescription()` when the text depends on plugin settings. Set
@@ -133,9 +117,9 @@ usable without a window and release plugin resources in `destroy()`.
 
 During automatic emulation, emuStudio calls
 [`Plugin.startAutomation()`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#startAutomation%28%29)
-after reset in both windowed and headless runs. Use this hook to prepare the configured work for the run, such as loading
-tape input, opening an output log, or starting a background worker. Keep this setup independent of `showGUI()`. Complete
-the future once the plugin is ready for the first guest instruction. If setup fails, complete the future exceptionally.
+after reset in both windowed and headless runs. Load configured input, open output logs, or start workers here.
+Keep this work independent of `showGUI()`. Complete the future once the plugin is ready for the first guest instruction.
+Complete it exceptionally if setup fails.
 
 At the end of the run, emuStudio calls
 [`Plugin.stopAutomation()`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#stopAutomation%28%29)
@@ -147,10 +131,9 @@ Both default implementations complete immediately.
 
 ### Shared Swing helpers
 
-Get the [GUI][gui]{:target="_blank"} factory from `applicationApi.getGUI()` to build controls that match emuStudio,
-such as buttons, text fields, toolbars, and titled panels. Call `gui.styleTable(table)` to apply the host's style to
-a `JTable`. Reapplying it preserves the styled row height. Create and update Swing controls on the event-dispatch
-thread (EDT). For a button that loads a large file, do the file work in a `SwingWorker` so the window stays responsive.
+Use the [GUI][gui]{:target="_blank"} factory from `applicationApi.getGUI()` to build Swing controls that match
+emuStudio. If the factory is unavailable, skip window creation. Use `gui.styleTable(table)` for an existing `JTable`.
+Create and update controls on the event-dispatch thread. Use a `SwingWorker` for tasks such as loading a large file.
 
 Use [DialogBase][dialogBase]{:target="_blank"} for plugin dialogs. It refreshes their layout against the native window
 insets each time they appear, including modal dialogs and dialogs reopened after disposal. For other Swing windows,

@@ -10,9 +10,9 @@ permalink: /plugin_basics/file_loaders
 
 # File loaders
 
-emuLib's [FileLoader][fileloader]{:target="_blank"} (`net.emustudio.emulib.io.FileLoader`) decodes BIN, Intel HEX (I8HEX), TAP and TZX
-through one synchronous `FileLoader.Listener` contract in emuLib 12.1.0.
-The loader emits immutable blocks. The caller decides how to use them.
+Use emuLib's [FileLoader][fileloader]{:target="_blank"} to read BIN, Intel HEX (I8HEX), TAP, or TZX files.
+The loader calls your listener as it reads each block. Use the same block interface to load program bytes into
+memory or pass tape blocks to a playback device.
 
 ## Reading blocks
 
@@ -24,18 +24,12 @@ FileLoader.load(path, format, block -> {
 });
 ```
 
-BIN produces one block with the whole file and no address. HEX produces one addressed block per contiguous address
-range. TAP blocks have ID `0x10`; TZX blocks keep their IDs. For TAP blocks and TZX IDs `0x10` and `0x11`, `getData()`
-returns the Spectrum packet, including flag and checksum. It throws `IOException` for other TZX blocks.
-`getSpectrumHeader()` exposes header metadata, and `hasValidChecksum()` reports packet validity.
+BIN provides the file's bytes in a single block without an address. Intel HEX provides one block per contiguous
+address range. Use `Format.fromPath()` to choose the format from the extension. Fall back to BIN only if your
+tool accepts raw bytes for unknown extensions.
 
-`Format.fromPath` recognizes the extension case-insensitively; `.com`, `.out` and `.rom` identify BIN.
-Unknown extensions return an empty Optional; the caller chooses whether to fall back to BIN.
-`Listener.onFileStart()` and `onFileEnd()` have empty defaults; `onFileEnd()` is called only after successful loading.
-
-The separate `IntelHEX` class generates and parses Intel HEX files. Its `getCode()` returns an unmodifiable map that
-iterates in ascending address order. Parsing ignores checksums; malformed input reports an `IOException` with a line
-number.
+Use `IntelHEX.parse(path)` when you need an address-to-byte map. It ignores checksums and reports malformed input
+with its line number.
 
 ## Loading into memory
 
@@ -63,14 +57,11 @@ FileLoader.Format format = FileLoader.Format.fromPath(path)
 FileLoader.load(path, format, tapeListener);
 ```
 
-`TapeListener` extends `FileLoader.Listener`. Its default `onBlock` method decodes each block into signal callbacks:
-`onStandardData(packet)`, `onPulses(pulseLengths)`, `onPureData(...)`, `onDirectRecording(...)`, `onPause(ms)` and
-`onSetSignalLevel(level)`. Pulse lengths are in Z80 T-states. `onInfo(type, details)` reports headers, informational
-blocks and unsupported blocks (CSW and generalized data); it does nothing by default.
-The loader delivers blocks in playback order, following TZX jumps, loops and call sequences.
-The plugin owns CPU scheduling, device output and cassette state.
+Use [TapeListener][tapelistener]{:target="_blank"} when you need playback signals such as pulses and pauses.
+Pulse lengths are in Z80 T-states. The loader follows TZX jumps, loops, and calls. The device schedules the
+resulting signals against guest time.
 
-Interrupting the loading thread cancels loading with an `InterruptedIOException`. Create separate stateful listeners
-for concurrent loads.
+Interrupt the loading thread to cancel loading. Use a separate stateful listener for each concurrent load.
 
 [fileloader]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/io/FileLoader.html
+[tapelistener]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/io/TapeListener.html

@@ -85,8 +85,9 @@ Use `nav_order` in front matter to control this order. Keep troubleshooting guid
 
 ## Developer's documentation
 
-The developer guide introduces emuStudio internals and plugin development. Explain technical contracts and design
-rationale, with enough examples to help contributors implement them. Avoid inventories of the plugin's code structure.
+Write the developer pages as a guide to building and maintaining plugins. Explain what to do, when to do it,
+and why it matters. Use a short example when it makes a step easier to follow. Link to the
+[emuLib Javadoc]({{ site.baseurl }}/emulib_javadoc/) for full API details.
 
-A separate developer page for each plugin is optional; plugin documentation is published as part of the computer's
-documentation rather than as a standalone manual.
+Add a developer page for an individual plugin when it needs implementation guidance. Explain how users configure
+and use the plugin in its computer's user documentation.

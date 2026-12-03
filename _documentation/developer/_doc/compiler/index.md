@@ -9,282 +9,69 @@ permalink: /compiler/
 
 # Writing a compiler
 
-A compiler plugin implements [Compiler][compiler]{:target="_blank"}, usually by extending
-[AbstractCompiler][abstractCompiler]{:target="_blank"}. The bundled compilers use the
-[ANTLR][antlr]{:target="_blank"} parser generator; emuStudio supplies its runtime.
+A compiler plugin reads source text, writes a program file, and can load the result into the virtual computer.
+Implement [Compiler][compiler]{:target="_blank"} on a [plugin root]({{ site.baseurl }}/plugin_basics/#plugin-structure).
+Extend [AbstractCompiler][abstractCompiler]{:target="_blank"} to use the standard output-path handling
+and compiler messages.
 
-Like every plugin root class, the compiler class must have the [PluginRoot][pluginRoot]{:target="_blank"} annotation.
+1. Return the accepted source file types from `getSourceFileTypes()` and the default output extension from
+   `getOutputExtension()`.
+2. In `compile(Path input, Path output)`, read the source, parse it, and check errors before writing output.
+   Report errors with a filename, line, and column so the editor can take users to the problem.
+3. If the compiler can load programs, look up the memory context in `initialize()`. For byte output, use
+   `getMemory(pluginID, Byte.class)`. If memory is optional, catch `ContextNotFoundException` and still write
+   the program file.
 
-Sample implementation of a compiler might look as follows (just some methods are implemented):
+The [Z80 assembler][z80-assembler]{:target="_blank"} uses ANTLR to parse the source. Its passes expand includes and
+macros, resolve labels, check operands, and generate bytes. It writes the resulting
+[`IntelHEX`]({{ site.baseurl }}/plugin_basics/utility_classes#intel-hex-file-generator) to a file, sets the program start
+address, and loads the bytes when it has a memory context.
 
-{:.code-example}
-```java
-@PluginRoot(
-        type = PLUGIN_TYPE.COMPILER,
-        title = "Sample compiler",
-        description = "Sample compiler"
-)
-public class CompilerImpl extends AbstractCompiler {
-    private final static Logger LOGGER = LoggerFactory.getLogger(CompilerImpl.class);
-    private final static List<FileType> SOURCE_FILE_TYPES = List.of(
-            new FileType("Assembler source file", "asm")
-    );
-
-    private MemoryContext<Byte> memory;
-
-    public CompilerImpl(long pluginID, ApplicationApi applicationApi, PluginSettings settings) {
-        super(pluginID, applicationApi, settings);
-    }
-
-    @Override
-    public void initialize() {
-        Optional.ofNullable(applicationApi.getContextPool()).ifPresent(pool -> {
-            try {
-                memory = pool.getMemory(pluginID, Byte.class);
-            } catch (ContextNotFoundException e) {
-                LOGGER.warn("Memory is not available", e);
-            }
-        });
-    }
-
-    @Override
-    protected void compile(Path inputPath, Path outputPath) throws Exception {
-        String fileName = inputPath.toString();
-        SampleLexer lexer = createLexer(CharStreams.fromString(readSource(inputPath), fileName));
-        lexer.addErrorListener(new ParserErrorListener(fileName));
-        CommonTokenStream tokens = new CommonTokenStream(lexer);
-
-        SampleParser parser = createParser(tokens);
-        parser.addErrorListener(new ParserErrorListener(fileName));
-
-        Program program = new Program(); // TODO: Create your AST
-        program.setFileName(fileName);
-        new CreateProgramVisitor(program).visit(parser.rStart()); // TODO: Create AST creator visitor
-
-        IntelHEX hex = new IntelHEX();
-        NodeVisitor[] visitors = new NodeVisitor[]{
-                // TODO: create your semantic analysis and code generating visitors
-        };
-        for (NodeVisitor visitor : visitors) {
-            visitor.visit(program);
-        }
-
-        if (!program.env().hasNoErrors()) {
-            for (CompileError error : program.env().getErrors()) {
-                error(error.position, error.msg);
-            }
-            return;
-        }
-
-        hex.generate(outputPath);
-        int programLocation = hex.findProgramLocation();
-        applicationApi.setProgramLocation(programLocation);
-        info(String.format(
-                "Compile was successful.\n\tOutput: %s\n\tProgram starts at 0x%s",
-                outputPath, Numbers.formatHex(programLocation, 4)
-        ));
-
-        if (memory != null) {
-            hex.loadIntoMemory(memory);
-            info("Compiled file was loaded into memory.");
-        } else {
-            warning("Memory is not available.");
-        }
-    }
-
-    @Override
-    protected String getOutputExtension() {
-        return "hex";
-    }
-
-    @Override
-    public LexicalAnalyzer createLexer() {
-        return new LexicalAnalyzerImpl(createLexer(null));
-    }
-
-    @Override
-    public List<FileType> getSourceFileTypes() {
-        return SOURCE_FILE_TYPES;
-    }
-
-    private SampleLexer createLexer(CharStream input) {
-        return null; // TODO: create your lexer
-    }
-
-    private SampleParser createParser(TokenStream tokenStream) {
-        return null; // TODO: create your parser
-    }
-}
-```
-
-The sample uses ANTLR to generate a lexer and parser from the plugin author's grammar. It writes Intel HEX output and
-loads it into memory when a compatible context is available. The plugin author supplies the abstract syntax tree
-(AST), semantic-analysis visitors, and code generation.
-
-The compiler does not register any plugin context, but when initialized, it obtains optional memory context (in this example,
-memory must have cells of `Byte` type). If the memory is available, after compilation the program will be
-loaded in the memory.
-
-`AbstractCompiler` implements the public `compile(Path inputPath, Optional<Path> outputPath)` as a template method. It
-notifies listeners about the start, reports the compiler title and version, and derives a missing output path from the
-input by replacing a source extension with `getOutputExtension()` (or appending it). Then it calls the plugin's
-`compile(Path input, Path output)` and notifies listeners about the finish, even on failure. A thrown
-`CompileException` is reported as an error at its position; any other exception is reported as a compilation error.
-Inside `compile`, report messages with `error(...)`, `warning(...)` and `info(...)`. Error positions are
-`SourceCodePosition` objects containing the source filename, line, and column, including for errors in included files.
-
-`AbstractCompiler.runCommandLine(jarName, args, CompilerImpl::new)` implements a command-line interface
-(`[-o outputFile] inputFile`, `--version`, `--help`) and returns the exit code, so a launcher class only needs
-`System.exit(AbstractCompiler.runCommandLine("as-sample", args, CompilerImpl::new))`.
-
-`AbstractCompiler` reads version and copyright from the plugin's `version.properties` resource as described in
-[plugin metadata]({{ site.baseurl }}/plugin_basics/#version-and-copyright-metadata).
-
-After successfully loading generated code, publish address annotations through `applicationApi.getAnnotations()`.
-The 8080 and Z80 assemblers use one `replaceOwner` call for their own entries, including source positions from
-includes. Replacement preserves entries from other owners, including user annotations. See
-[annotations]({{ site.baseurl }}/memory/#cell-type-size-and-annotations) for the API and address semantics.
+Use `AbstractCompiler.runCommandLine(...)` if the compiler also runs as a standalone tool. See
+[Incorporating a plugin in emuStudio]({{ site.baseurl }}/plugin_basics/#incorporating-a-plugin-in-emustudio) to package a
+launcher.
 
 ## Source reads and debugger mappings
 
-Read each root and included file through
-[`AbstractCompiler.readSource(Path)`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#readSource%28java.nio.file.Path%29).
-It reads UTF-8 and sends the exact text, including line endings, to
-[`CompilerListener.onSourceRead(Path, String)`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/CompilerListener.html#onSourceRead%28java.nio.file.Path%2Cjava.lang.String%29).
-Keep these reads in the compiler's normal parse path. A compiler that implements the interface directly can report
-the same event to its listeners.
+Read the main source file and each include through [`AbstractCompiler.readSource(Path)`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#readSource%28java.nio.file.Path%29).
+It reads UTF-8 and reports the exact text to the application, including line endings. If you implement `Compiler`
+directly, send the same text through `CompilerListener.onSourceRead()`.
 
-The host validates address annotations against the reported text and publishes debugger source mappings after the
-compilation and CPU reset both succeed. A successful build without reported source inputs leaves source navigation
-unavailable. A failed build that changed the program revision clears the previous bindings.
+After loading the compiled program, publish its source positions through `applicationApi.getAnnotations()`. Use one
+`replaceOwner(pluginID, entries)` call for the full set of mappings. This replaces only your compiler's annotations.
+Keep the previous mappings if compilation fails. The application uses the reported text and new mappings for source
+navigation after a successful compilation and CPU reset.
 
 ### Source-position coordinates
 
-Compilers that emit source annotations declare their column unit through `getSourcePositionColumnUnit()`:
+Override `getSourcePositionColumnUnit()` when you publish source positions. Use `CODE_POINT` if the parser counts
+Unicode code points, as the bundled ANTLR assemblers do. Use `UTF16` if it counts Java `String` code units. Use
+one-based line numbers and zero-based columns, with each tab counting as one column.
 
-```java
-@Override
-public SourceCodePosition.ColumnUnit getSourcePositionColumnUnit() {
-    return SourceCodePosition.ColumnUnit.CODE_POINT;
-}
-```
-
-`CODE_POINT` matches the bundled 8080/Z80 assemblers, whose ANTLR `CharStreams` count Unicode code points.
-Use `UTF16` when columns count Java `String` code units. Either declaration requires one-based lines, zero-based
-columns, and tabs counting as one column. The default is `UNKNOWN`: the host reports a diagnostic and excludes these
-positions from current source bindings. Lexical `Token` offsets always use UTF-16, independently of compiler columns.
-
-The host resolves positions against the exact captured source text, retaining file identity, source revision, and CRLF
-offsets. Included files need their own captured text; equal basenames do not identify the same document. Invalid or EOF
-coordinates produce diagnostics instead of clamped bindings. A point annotation covers one generated cell; it does not
-prove an instruction's full extent. Its source span is the exact resolved token, or one valid UTF-16 code unit when no
-token extent is available. Gaps remain unmapped.
-
-Lexer and parser are not shown here, but they are created using mentioned [ANTLR][antlr]{:target="_blank"}
-parser generator. Please check out this nice [ANTLR tutorial][antlr-tutorial]{:target="_blank"}.
-
-The compiler utilizes a helper class [IntelHEX][intelhex]{:target="_blank"} from emuLib for generating output files.
-
-Build an abstract syntax tree (AST) from the parse tree, then transform it through passes. Semantic analysis resolves labels, checks types and operands,
-and transforms nodes into a form suitable for code generation. The AST can omit grammar-only details; it does not
-need to have the parse tree’s structure. Later passes may replace, move or remove nodes before producing binary code
-or the compiler’s other output.
-
-Visitors can separate AST transformations into independently testable passes (see the
-[Visitor pattern][visitor]{:target="_blank"}). Each visitor handles selected node types and transforms those nodes
-or the whole tree.
-
-For more information, see the code of some existing compilers.
+Use the path of the file that contains the source position, including for errors and annotations in included files.
+A point annotation covers one generated cell. Mark a range if the mapping covers more cells. The application checks
+coordinates against the reported text and skips positions it cannot resolve. Lexical token offsets always use UTF-16.
 
 ## Lexical analyzer
 
-emuStudio application uses standardized token types in order to support syntax highlighting in general, for any compiler
-kind. It is thus required to provide a lexer which returns emuStudio-like token types:
-
-```java
-public interface LexicalAnalyzer {
-    Token next();
-
-    boolean hasNext();
-
-    void reset(char[] array, int offset, int length);
-
-    // ... optional default methods for editing metadata (see below)
-}
-```
-
-For ANTLR lexers, extend `AntlrLexicalAnalyzer` and supply a map converting ANTLR token types into the standardized
-`Token` types, plus the line comment opening text (or `null`):
-
-```java
-public class LexicalAnalyzerImpl extends AntlrLexicalAnalyzer {
-    public static final int[] tokenMap = new int[SampleLexer.EOL + 1]; // EOL has the highest number in this case
-
-    static { // TODO: not complete
-        tokenMap[COMMENT] = Token.COMMENT;
-        tokenMap[EOL] = Token.WHITESPACE;
-        tokenMap[WS] = Token.WHITESPACE;
-
-        tokenMap[OPCODE_ADC] = Token.RESERVED;
-        tokenMap[PREP_ORG] = Token.PREPROCESSOR;
-        tokenMap[REG_A] = Token.REGISTER;
-        tokenMap[SEP_COMMA] = Token.SEPARATOR;
-        tokenMap[OP_ADD] = Token.OPERATOR;
-        tokenMap[LIT_NUMBER] = Token.LITERAL;
-        tokenMap[LIT_STRING] = Token.LITERAL;
-        tokenMap[ID_IDENTIFIER] = Token.IDENTIFIER;
-        tokenMap[ID_LABEL] = Token.LABEL;
-        tokenMap[ERROR] = Token.ERROR;
-    }
-
-    public LexicalAnalyzerImpl(SampleLexer lexer) {
-        super(lexer, tokenMap, ";");
-    }
-}
-```
-
-The `net.emustudio.emulib.plugin.compiler.antlr` package provides further ANTLR helpers. `CharArrayCharStream` reads
-the specified slice without copying it, so keep that array unchanged while lexing. `ParserErrorListener(fileName)`
-turns syntax errors into a `CompileException` with the source position. `ParsingUtils` provides number parsing
-(`parseNumber`, using `Numbers.parseRadix` syntax), quoted-string parsing, label extraction, and identifier
-normalization. Grammar, AST, semantic analysis, and code generation remain the compiler plugin's responsibility.
-
-The host retains exact compiler input text and source revisions to validate source mappings. These mappings describe
-generated cell coverage and source provenance; debugger memory inspection reads current cells.
+Return a [LexicalAnalyzer][lexical-analyzer]{:target="_blank"} from `createLexer()` so the editor can highlight source
+text. For ANTLR, extend [AntlrLexicalAnalyzer][antlr-lexical-analyzer]{:target="_blank"} and map your grammar's tokens to
+emuLib token types. For example, the Z80 assembler maps register names to `Token.REGISTER` and comments to
+`Token.COMMENT`. Use the same grammar for the editor and compiler.
 
 ### Generic editing metadata
 
-The editor and debugger use token categories and metadata from `LexicalAnalyzer`. Keep assembler syntax and declaration
-analysis inside the compiler plugin. The default methods support lexers that provide only lexical tokens.
+Add token metadata when your language supports these editor features.
 
-| Contract | Meaning |
-| --- | --- |
-| `Token.BLOCK_START`, `Token.BLOCK_END` | Properly nested block boundaries used by reindentation. |
-| `Token.SYMBOL_DEFINITION`, `getSymbolName()` | Declaration and its name for debugger source navigation. A label name omits the trailing colon. |
-| `Token.INCLUDE_PATH`, `getReferencedFile()` | Lexical metadata identifying the include filename. |
-| `getLineCommentStartAndEnd()` | Opening delimiter and optional closing delimiter, or `null` if comment toggling is unsupported. |
-| `analyze(String)` | Immutable tokens for a whole source snapshot, with optional declaration names and include paths. |
-
-Offsets use UTF-16 code units, matching Java String and Swing document indices. The default `analyze` copies lexer tokens
-into immutable `SourceToken` snapshots. Compiler analysis works on source text alone and validates it before identifying
-declarations.
-
-The 8080 and Z80 plugins identify labels, constants, macros, macro parameters, and include paths. RAM and RASP identify labels.
-Brainc supplies loop block markers.
-
-For editor links, implement
-[`Compiler.findIncludes(Path, String)`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.html#findIncludes%28java.nio.file.Path%2Cjava.lang.String%29).
-Return an
-[`IncludeReference`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.IncludeReference.html)
-for each include, with the half-open UTF-16 span of the filename and its resolved target. Resolve targets by the
-same rules as compilation. The bundled assemblers share those rules between editor navigation and include expansion.
-The default implementation returns an empty list.
-
+| Editor feature | What to provide |
+|---|---|
+| Indent a block | Mark its boundaries with `Token.BLOCK_START` and `Token.BLOCK_END`. |
+| Navigate to a declaration | Mark it with `Token.SYMBOL_DEFINITION` and return its name without the trailing colon. |
+| Toggle comments | Return the opening delimiter and any closing delimiter from `getLineCommentStartAndEnd()`. |
+| Open an included file | Return an `IncludeReference` from `Compiler.findIncludes(Path, String)`. Give the filename's UTF-16 range and resolve it using the same rules as compilation. |
 
 [compiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.html
 [abstractCompiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/AbstractCompiler.html
-[intelhex]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/io/IntelHEX.html
-[antlr]: https://www.antlr.org/
-[antlr-tutorial]: https://tomassetti.me/antlr-mega-tutorial/
-[visitor]: https://refactoring.guru/design-patterns/visitor
-[pluginRoot]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/annotations/PluginRoot.html
+[lexical-analyzer]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/LexicalAnalyzer.html
+[antlr-lexical-analyzer]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/antlr/AntlrLexicalAnalyzer.html
+[z80-assembler]: https://github.com/emustudio/emuStudio/blob/develop/plugins/compiler/as-z80/src/main/java/net/emustudio/plugins/compiler/asZ80/AssemblerZ80.java

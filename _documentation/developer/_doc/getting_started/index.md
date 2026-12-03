@@ -73,9 +73,6 @@ by the [Spectrum](/documentation/user/zxspectrum48k/) and [Space Invaders](/docu
 
 ## GitHub repositories
 
-From architecture perspective, emuStudio is a family of [GitHub repositories][emustudio-github-all]{:target="_blank"}, a
-combination of multiple sister projects:
-
 - [emuStudio][emustudio-github]{:target="_blank"} - application and plugins
 - [emuLib][emulib-github]{:target="_blank"} - a shared run-time library used by emuStudio and plugins. Javadoc is [here][emulib-javadoc]{:target="_blank"}.
 - [Edigen][edigen-github]{:target="_blank"} - CPU instruction decoder and disassembler generator based on a specification file.
@@ -89,7 +86,6 @@ combination of multiple sister projects:
 
 [emulib-github]: https://github.com/emustudio/emuLib
 [emulib-javadoc]: {{ site.baseurl }}/emulib_javadoc/
-[emustudio-github-all]: https://github.com/orgs/emustudio/repositories
 [emustudio-github]: https://github.com/emustudio/emuStudio
 [edigen-github]: https://github.com/emustudio/edigen
 [edigen-github-gradle]: https://github.com/emustudio/edigen-gradle-plugin

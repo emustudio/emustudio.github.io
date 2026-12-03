@@ -25,31 +25,26 @@ emuStudio instantiates only the plugin roots selected in the machine TOML. For e
 `Context8080` from `8080-cpu.jar` while instantiating only the Z80 CPU. Each selected JAR supplies one concrete
 `Plugin` class annotated with `@PluginRoot`.
 
-### What should plugin do in the constructor
+### Constructor
 
-Plugin constructor has three arguments - plugin ID, emuStudio API and plugin settings. Here, plugin can for example read
-its settings, or instantiate some final objects used later. But the most important operation here is to register
-so-called "plugin contexts" (if a plugin has some) into [ContextPool][contextPool]{:target="_blank"}, obtainable from
-emuStudio API. Note that plugin contexts of connected plugins must NOT be obtained here - in constructor.
-
-Another chapter talks about plugin contexts in more detail.
+Read the plugin's settings, create objects the plugin will reuse, and register any
+[contexts]({{ site.baseurl }}/plugin_basics/context) it provides. Registering them now lets other plugins find them
+during initialization.
 
 ## Plugin initialization
 
-After plugins are instantiated, they are being "initialized". It means just that emuStudio will
-call [Plugin.initialize()][pluginInitialize]{:target="_blank"} method on each plugin. The plugin initializations are
-ordered by plugin type:
+After constructing every plugin, emuStudio calls [`Plugin.initialize()`][pluginInitialize]{:target="_blank"} in
+this order.
 
 1. Compiler
 2. Memory
 3. CPU
 4. Devices in the order as they are defined in the virtual computer configuration
 
-### What should plugin do here
+### Initialize the plugin
 
-The most important operation what a plugin should do in the [Plugin.initialize()][pluginInitialize]{:target="_blank"}
-method is to obtain "plugin contexts" of another connected plugins. Plugin contexts can be obtained from already
-mentioned [ContextPool][contextPool]{:target="_blank"} class, obtainable from emuStudio API.
+Look up the contexts your plugin needs from connected plugins and use them to finish setup. For example, a CPU
+obtains the memory it will execute from. If a required context is missing, let initialization fail.
 
 ## Destruction
 
@@ -58,5 +53,4 @@ It closes the shared plugin classloader and computer configuration after plugin 
 release its listeners, worker threads, audio resources, and windows. Plugins must leave closing the shared classloader
 to the application. Loading or construction failures also close the loader.
 
-[contextPool]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/ContextPool.html
 [pluginInitialize]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#initialize()
