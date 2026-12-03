@@ -38,8 +38,9 @@ bundle exec rake build
 The build renders both documentation sites into `documentation/`, builds the root website, and checks the generated
 output. Commit the source pages; generated site output is ignored by Git.
 
-The emuLib API reference is generated under `_documentation/developer/emulib_javadoc/`. Check out emuLib beside
-this repository and use JDK 25 to match the committed reference format. Then run:
+The emuLib API reference is generated under `_documentation/developer/emulib_javadoc/`. Use the emuLib version
+pinned in emuStudio's `build.gradle` and JDK 25 to match the committed reference format. With emuLib beside this
+repository, run the following command.
 
 {:.code-example}
 ```sh

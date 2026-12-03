@@ -115,8 +115,8 @@ settings. Unprefixed keys belong to the plugin's TOML settings table. `set` pers
 `null` removes the key.
 
 Keys beginning with `emustudio.` read application settings and are read-only to plugins.
-`PluginSettings.EMUSTUDIO_NO_GUI` reports whether the running application is headless. Create Swing windows only when
-GUI mode is enabled, and close resources acquired by the plugin during destruction.
+`PluginSettings.EMUSTUDIO_NO_GUI` is true during `auto --no-gui`, which enables AWT headless mode before plugin
+construction. Create Swing windows only in GUI mode, and close plugin resources during destruction.
 
 ```java
 boolean headless = settings.getBoolean(PluginSettings.EMUSTUDIO_NO_GUI).orElse(false);

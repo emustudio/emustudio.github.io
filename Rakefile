@@ -242,8 +242,8 @@ namespace :build do
     text_files = find_files(destination, 'html') +
                  Dir.glob(File.join(destination, 'legal', '*')).select { |file| File.file?(file) }
     text_files.each do |file|
-      text = File.read(file, encoding: 'utf-8')
-      File.write(file, text.gsub(/[ \t]+$/, ''))
+      text = File.binread(file)
+      File.binwrite(file, text.gsub(/[ \t]+$/, ''))
     end
   end
 

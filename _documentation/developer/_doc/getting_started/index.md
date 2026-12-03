@@ -62,7 +62,7 @@ emuStudio 0.50 uses `net.emustudio:emulib:12.1.0`. emuLib's Gradle 9.0 wrapper a
 JAVA_HOME=/path/to/jdk-21 ./gradlew -PemuLibPath=../emuLib build
 ```
 
-The composite build substitutes the sibling sources for the published emuLib artifact. The normal build resolves
+The composite build substitutes compatible sibling sources for the published emuLib artifact. The normal build resolves
 snapshots from the Central Portal snapshot repository and releases from Maven Central.
 Use `-PcpuTestSuitePath=../cpu-testsuite` when developing against local CPU test helpers.
 For public API details, use the [emuLib reference][emulib-javadoc]{:target="_blank"}.

@@ -36,12 +36,14 @@ device resources during destruction:
 )
 public class DeviceImpl extends AbstractPlugin implements Device {
     private final DeviceContext<Byte> deviceEngine = new DeviceEngine();
+    private final boolean guiSupported;
 
     private MainWindow mainWindow;
     private SettingsWindow settingsWindow;
 
     public DeviceImpl(long pluginID, ApplicationApi applicationApi, PluginSettings settings) {
         super(pluginID, applicationApi, settings);
+        guiSupported = !settings.getBoolean(PluginSettings.EMUSTUDIO_NO_GUI).orElse(false);
         applicationApi.getContextPool().register(pluginID, deviceEngine, DeviceContext.class);
     }
 
@@ -55,7 +57,7 @@ public class DeviceImpl extends AbstractPlugin implements Device {
 
     @Override
     public boolean isGuiSupported() {
-        return true;
+        return guiSupported;
     }
 
     @Override
@@ -68,7 +70,7 @@ public class DeviceImpl extends AbstractPlugin implements Device {
 
     @Override
     public boolean isShowSettingsSupported() {
-        return true;
+        return guiSupported;
     }
 }
 ```

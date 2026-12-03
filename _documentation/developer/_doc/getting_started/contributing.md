@@ -16,10 +16,8 @@ by spreading the word or providing financial support.
 
 Track each contribution in a separate ticket in the owning GitHub repository.
 
-Fork the owning repository and check its contribution instructions and development branch before branching. The
-emuStudio application uses `develop`; the Edigen repositories have a `development` branch rather than `develop`.
-Confirm the intended
-pull-request base in the owning ticket if the repository does not specify it.
+Fork the owning repository and check its contribution instructions before branching. emuStudio, Edigen, and the
+Edigen Gradle plugin use `develop`. Confirm the pull-request base in the owning ticket if the repository does not specify it.
 
 Name your feature or bugfix branch:
 

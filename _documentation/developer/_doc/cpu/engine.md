@@ -79,9 +79,8 @@ static assignment block. This is an implementation convention for the bundled en
 Accurate timing in the emulation is sometimes necessary to achieve "intended" (real) response times: visual, audio,
 or network speed of the emulated computer. 
 
-Often times computer components work in sync together, i.e. the speed of each component is usually derived from one
-crystal clock. For example, a Zilog Z80 CPU runs on 3.5MHz, and the video chip runs on 7MHz. In this case, the video
-chip generates [two pixels per one CPU cycle][zxdesign]{:target="_blank"}.
+The 48K ZX Spectrum derives its 3.5 MHz CPU clock and 7 MHz pixel clock from the same crystal. Two pixel periods
+fit in one CPU T-state. [ZX Spectrum timing][spectrum-timing]{:target="_blank"}
 
 Timing of computer components in emulators is usually also derived from one "clock", but there are more ways how to 
 achieve target speed in the emulator. For example, video redraw speed can be derived from the number of executed CPU
@@ -155,5 +154,5 @@ public class EmulatorEngine {
 
 
 
-[zxdesign]: http://www.zxdesign.info/cpu1.shtml
+[spectrum-timing]: https://www.mdpi.com/2079-9292/13/2/450
 [interpreter]: https://en.wikipedia.org/wiki/Interpreter_(computing)

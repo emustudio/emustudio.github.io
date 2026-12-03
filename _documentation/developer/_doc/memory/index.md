@@ -17,9 +17,9 @@ Memory is often stored as an array whose indices are addresses and whose element
 it through [MemoryContext][memoryContext]{:target="_blank"}; cells can have any Java type, not just `Byte`.
 [AbstractMemoryContext][abstractMemoryContext]{:target="_blank"} provides listener management for implementations.
 
-A memory listener (implementing [MemoryContext.MemoryListener][memoryListener]{:target="_blank"} interface) can observe memory
-value changes on all address range. But when the emulation is in running state, emuStudio turns off the memory
-notifications to speed up the emulation.
+A [MemoryContext.MemoryListener][memoryListener]{:target="_blank"} observes changes across the address space when
+notifications are enabled. CPU plugins can disable notifications during execution. BrainDuck does this during Run and
+re-enables them when Run ends.
 
 ## Cell type, size, and annotations
 

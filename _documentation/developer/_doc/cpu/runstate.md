@@ -14,9 +14,7 @@ CPU execution is represented by a run state owned by emuStudio's execution modul
 `STATE_STOPPED_BREAK`, ready to execute or single-step. CPU plugins return instruction outcomes; they do not own the
 host's lifecycle state or start execution threads.
 
-The state machine, how it should work, can be seen in the following diagram:
-
-![runstate]({{ site.baseurl }}/assets/runstate.svg)
+![Common run, step, pause, stop, and reset transitions]({{ site.baseurl }}/assets/runstate.svg)
 
 The states of the state machine are encoded into an enum [CPU.RunState][runstate]{:target="_blank"} in emuLib:
 

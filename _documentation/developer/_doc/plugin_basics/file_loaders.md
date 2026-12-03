@@ -25,9 +25,9 @@ FileLoader.load(path, format, block -> {
 ```
 
 BIN produces one block with the whole file and no address. HEX produces one addressed block per contiguous address
-range. TAP blocks have ID `0x10`; TZX blocks keep their IDs. For tape blocks, `getData()` returns the standard/turbo
-Spectrum packet, including flag and checksum. `getSpectrumHeader()` exposes header metadata; `hasValidChecksum()`
-reports packet validity. These methods do not write to memory or require a destination.
+range. TAP blocks have ID `0x10`; TZX blocks keep their IDs. For TAP blocks and TZX IDs `0x10` and `0x11`, `getData()`
+returns the Spectrum packet, including flag and checksum. It throws `IOException` for other TZX blocks.
+`getSpectrumHeader()` exposes header metadata, and `hasValidChecksum()` reports packet validity.
 
 `Format.fromPath` recognizes the extension case-insensitively; `.com`, `.out` and `.rom` identify BIN.
 Unknown extensions return an empty Optional; the caller chooses whether to fall back to BIN.

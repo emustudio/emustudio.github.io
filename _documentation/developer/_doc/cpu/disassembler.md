@@ -194,8 +194,7 @@ edigen {
 
 Put the specification in `src/main/edigen/cpu.eds`, or set `specification` in the `edigen` block. `generateSources`
 writes the decoder Java file under `build/generated-sources/edigen/` by default and registers that directory with the Java
-source set. A separate `compileJava.dependsOn` declaration is unnecessary. In emuStudio, the snapshot plugin resolves
-through the repositories already declared in `settings.gradle`.
+source set. A separate `compileJava.dependsOn` declaration is unnecessary.
 
 Keep generated output separate from handwritten sources. The task tracks its files with ownership metadata; it refuses
 to overwrite an unowned destination file and removes obsolete owned files after a class rename. When upgrading from a
@@ -265,7 +264,7 @@ for `%X` just do `%%X`.
 
 
 [edigen]: https://github.com/emustudio/edigen
-[eds-language]: https://github.com/emustudio/edigen/blob/development/docs/_eds-language.adoc
+[eds-language]: https://github.com/emustudio/edigen/blob/1.6.0/docs/_eds-language.adoc
 [edigen-gradle]: https://github.com/emustudio/edigen-gradle-plugin
 [ssem]: https://en.wikipedia.org/wiki/Manchester_Baby
 [decoder]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/Decoder.html
