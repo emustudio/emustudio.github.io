@@ -387,9 +387,9 @@ org 200h
 readdata: db 0
 ```
 
-## Experimental CP/M support
+## CP/M support {#experimental-cpm-support}
 
-88-dcdd plugin adds **highly experimental** support of handling files on a CP/M filesystem. It is now possible to create
+88-dcdd plugin adds support of handling files on a CP/M filesystem. It is now possible to create
 disk images,
 and read/write files from/to a disk image using CP/M filesystem.
 

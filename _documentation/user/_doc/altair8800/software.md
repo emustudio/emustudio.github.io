@@ -270,7 +270,7 @@ emuStudio's source editor syntax. `R` and `W` depend on the connected SIMH pseud
 
 Use any of these to manipulate CP/M images:
 
-- the bundled `88-dcdd` command-line tool, described in [Experimental CP/M support][88-dcdd-cpm]{:target="_blank"};
+- the bundled `88-dcdd` command-line tool, described in [CP/M support][88-dcdd-cpm]{:target="_blank"};
 - [cpmtools][cpmtools]{:target="_blank"}, with a disk definition matching the actual image;
 - the guest `R.COM` and `W.COM` utilities with emuStudio's SIMH pseudo device and PTR/PTP.
 
