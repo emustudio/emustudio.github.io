@@ -16,7 +16,7 @@ The file is overwritten after each emulation "stop".
 
 ## Example
 
-Run the bundled addition example from the emuStudio installation directory:
+Run the bundled addition example from the emuStudio installation directory. This command works without a display.
 
     ./emuStudio -cf config/SSEMBaby.toml --input-file examples/as-ssem/addition.ssem auto --no-gui
 
@@ -51,12 +51,3 @@ CI=0x18
 ```
 
 The result is also stored in memory line 31. `CI=0x18` corresponds to line 6, containing the stop instruction.
-
-## Running without a display
-
-On a Linux host without a graphical display, startup can fail with a display-related `java.awt.AWTError` even when
-`--no-gui` is set. Force Java's headless mode for this command:
-
-```sh
-JAVA_OPTS="-Djava.awt.headless=true" ./emuStudio -cf config/SSEMBaby.toml --input-file examples/as-ssem/addition.ssem auto --no-gui
-```

@@ -103,33 +103,44 @@ the changes described in the next section.
 
 ## Adapt programs for emuStudio
 
-Use the [as-ssem syntax]({{ site.baseurl }}/ssem/as-ssem#language-syntax) when transcribing an external listing:
+Use the [as-ssem syntax]({{ site.baseurl }}/ssem/as-ssem#language-syntax) when transcribing an external listing.
 
-- Give each instruction or data word a line number from **0 to 31**. Remove punctuation after the number:
-  `01: LDN 29` becomes `01 LDN 29`.
-- Remove a leading standalone word count, such as the `22` in the Manchester HCF listing. It counts stored words;
-  it is not a starting address or an instruction.
+- Give each instruction or data word a line number from **0 to 31**. Drop the colon after a snapshot row's line number
+  ([Brendan Campbell's integer division][division-snapshot]{:target="_blank"},
+  [Yasuaki Watanabe's noodle timer][noodle-snapshot]{:target="_blank"}).
+- Drop the standalone word count when converting a snapshot. For example, the leading `22` counts the rows that follow
+  ([Manchester's highest-common-factor snapshot][hcf-snapshot]{:target="_blank"}).
 - Use `STP` or `HLT` for a halt. Replace `STOP` if the source uses that spelling. `CMP` and `SKN` are accepted names
-  for the conditional skip.
-- Set the initial control line with `line START`. With `00 START`, execution begins on line **1**, because the CPU
-  increments the control line before fetching. `JMP n` reads its destination from memory line `n`; that stored value
-  must be one less than the intended destination line.
+  for the conditional skip ([Programmer's Reference Manual, Appendix A1.1, lines 7 and 9][jump-example]{:target="_blank"}).
+- Execution begins on line **1** by default. Use `line START` to set a different initial control line. `JMP n` reads
+  the control line from memory line `n`, so store one less than the next line to execute
+  ([Manchester's highest-common-factor assembly listing, lines 0 and 15][hcf-assembly]{:target="_blank"}).
 - Use `NUM` for decimal constants and `BNUM` for complete binary words. SSEM listings show the least significant bit
-  on the **left**; preserve that written order when copying a snapshot row. For example,
-  `0031:10000000000000000000000000000000` becomes `31 BNUM 10000000000000000000000000000000` (the value 1).
+  on the **left**. Keep that order when copying a snapshot row. For example, `0028:10000000000000000000000000000000`
+  becomes `28 BNUM 10000000000000000000000000000000` and stores the value 1
+  ([John Deane's Medieval Analog Clock, line 28][clock-snapshot]{:target="_blank"},
+  [amended 1948 highest-factor snapshot, Figure 10][factor-snapshot]{:target="_blank"}).
 - Preserve all 32 bits in graphical or self-modifying programs. Spare instruction bits can hold pictures, counters,
-  or data, so replacing a whole word with a mnemonic can change the program.
+  or data, so replacing a whole word with a mnemonic can change the program
+  ([Frank Hurley's Tom Kilburn's Nightmare][nightmare-snapshot]{:target="_blank"}).
 
 Compile the adapted `.ssem` source to produce an emuStudio `.bssem` image. A snapshot from another simulator, such as
-a text `.snp` file, needs conversion; changing its extension does not convert its contents. For raw listings that use
-the historical alternate subtraction opcode `101`, use an ordinary `SUB` instruction where appropriate: the current
-emuStudio CPU does not execute that alternate opcode.
+a text `.snp` file, needs conversion. If a listing executes the historical subtraction opcode `101`, use the ordinary
+`SUB` opcode `001` on those instruction words ([Programmer's Reference Manual, §2.6][reference]{:target="_blank"}).
 
 [examples]: https://github.com/emustudio/emuStudio/tree/develop/plugins/compiler/as-ssem/src/main/examples
 [ssem-ssem]: https://github.com/emustudio/emuStudio/blob/develop/plugins/compiler/as-ssem/src/main/examples/ssem.ssem
 [prizewinners]: https://www.curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/prizewinners.html
 [introduction]: https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/intro.html
 [tutorial]: https://www.davidsharp.com/baby/NeilCroft-TechnicalIntroductionToProgrammingTheBabyv4.0.pdf
+[hcf-assembly]: https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/intro.html#AssPro
+[hcf-snapshot]: https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/intro.html#run
+[jump-example]: https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/ssemref.html#A1
+[division-snapshot]: https://www.curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/prizewinners.html#uksw
+[clock-snapshot]: https://www.curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/prizewinners.html#clock
+[nightmare-snapshot]: https://www.curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/prizewinners.html#nightmare
+[noodle-snapshot]: https://www.curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/prizewinners.html#win
+[factor-snapshot]: https://www.davidsharp.com/baby/NeilCroft-TechnicalIntroductionToProgrammingTheBabyv4.0.pdf#page=19
 [gobaby]: https://github.com/jcla1/gobaby/tree/master/examples
 [reference]: https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/ssemref.html
 [ccs]: https://www.computerconservationsociety.org/software/ssem/base.htm

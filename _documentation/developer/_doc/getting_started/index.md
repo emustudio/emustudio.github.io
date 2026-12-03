@@ -39,12 +39,12 @@ Each plugin implements the emuLib API and is installed in the corresponding emuS
 
 ## Building the application and plugins
 
-emuStudio's Gradle 8.14.4 wrapper runs on **JDK 11** and compiles the application and plugins with JDK 11.
-Use Eclipse Temurin 11 for the Swing tests. From the emuStudio checkout, run:
+emuStudio's Gradle 8.14.4 wrapper runs on **JDK 11**. The build uses an installed Java 11 toolchain for compilation
+and tests. From the emuStudio checkout, run:
 
 {:.code-example}
 ```sh
-export JAVA_HOME=/path/to/temurin-11
+export JAVA_HOME=/path/to/jdk-11
 ./gradlew build
 ```
 
