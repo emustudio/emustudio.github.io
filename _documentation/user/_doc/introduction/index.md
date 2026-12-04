@@ -34,9 +34,7 @@ Already installed emuStudio? [Start with opening the Altair](#2-open-the-altair)
 
 ### 1. Install and launch
 
-The screenshots, control names, and debugger steps below use the development version.
-
-1. [Build a development distribution](/download/#build-the-development-version) and unpack its archive into a folder
+1. [Download emuStudio 0.50 or later](/download/) and unpack its archive into a folder
    you can write to.
 2. Install Java 11 or later if it is missing.
 3. Start emuStudio from the extracted folder. Run `./emuStudio` on Linux or `emuStudio.bat` on Windows.

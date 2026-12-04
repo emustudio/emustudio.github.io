@@ -12,8 +12,6 @@ reading_page: true
   <h1>Download emuStudio</h1>
   <p>
     The latest stable release is {{ site.data.roadmap.current_version }}. The launchers support Linux and Windows.
-    For the latest editor and debugger, ZX Spectrum 48K or Space Invaders, use the
-    <a href="#build-the-development-version">development build</a>.
   </p>
   {% include download.html %}
 </div>
@@ -31,7 +29,6 @@ Install Java 11 or later, then run the launcher from the unpacked directory:
 
 ### Build the development version
 
-The user and developer guides describe the **{{ site.data.roadmap.next_milestone }} development build**.
 Follow [Build a development distribution]({{ site.baseurl }}/documentation/developer/getting_started/#build-a-development-distribution)
 to build it from source, then launch it from the generated installation directory or unpack one of its archives.
 
