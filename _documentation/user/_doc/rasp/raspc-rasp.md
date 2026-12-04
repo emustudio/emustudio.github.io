@@ -12,124 +12,116 @@ permalink: /rasp/raspc-rasp
 
 Write RASP programs with direct register access, tape input and output, and conditional jumps. Compile them in emuStudio or run the compiler from the command line.
 
-Source code files end with `.rasp` extension; compiler output uses extension `.brasp`.
+Save source files with the `.rasp` extension. The compiler writes a `.brasp` memory image containing the program
+words, labels, entry point, and input values.
 
 ## Compile from the command line
 
-Run the compiler from the emuStudio installation directory:
+Run this command from the emuStudio installation directory.
 
 ```
 java -cp "compiler/*:memory/*:lib/*" net.emustudio.plugins.compiler.rasp.Runner --output program.brasp program.rasp
 ```
 
 On Windows, replace the classpath separators `:` with `;`. Options are `--output`/`-o`, `--help`/`-h`, and `--version`/`-v`. Put options before the input filename.
-Without `--output`, the compiler uses the input filename with the `.brasp` extension. This compiles a file;
-it does not start a virtual computer. Use [automation]({{ site.baseurl }}/application/automation) to compile and run.
+Without `--output`, the compiler writes the image beside the source file with the same base name. See
+[RASP automation]({{ site.baseurl }}/rasp/automation) to run from source or boot a compiled image.
 
 ## Numeric limits
 
-This implementation uses signed 32-bit integers (`-2147483648` through `2147483647`) for numeric values. Arithmetic
-can overflow this range; it does not provide the unbounded integers of the theoretical machine. Integer division
-truncates toward zero. Avoid dividing by zero, which stops execution with an error. Register indices must be
-non-negative.
+RASP uses signed 32-bit integers (`-2147483648` through `2147483647`). The compiler rejects literals outside this
+range. Arithmetic wraps on overflow, and integer division truncates toward zero. Division by zero stops execution
+with `BAD_INSTRUCTION`. Register indices must be non-negative.
+
+Integer literals accept an optional `+` or `-` sign. Use decimal (optional `d` suffix), hexadecimal (`0x` prefix or
+`h` suffix), octal (`o` or `q` suffix), or binary (`b` suffix).
 
 ## Language syntax
 
-A program written for RASP is composed of three sections, which can be intermixed and repeated in any order, but
-the preferred order is as follows:
-
-{:.code-example}
-```
-INPUT section
-ORG section
-INSTRUCTIONS section
-```
+A RASP program contains instructions and optional `<input>` and `ORG` directives. Place directives on their own
+lines, including between instructions. For a small program, put the input values first, then the origin, then
+the instructions. Mnemonics, directives, and label names are case-insensitive.
 
 ### Input section
 
-The `INPUT` section defines the input tape with one or more lines of the form:
-
-{:.code-example}
-```
-<input> ITEMS
-```
-
-where `ITEMS` is a space-separated list of signed integers. Decimal, hexadecimal (`0x` prefix or `h` suffix),
-octal (`o`/`q` suffix), and binary (`b` suffix) forms are supported. Unlike RAM, RASP does not accept string inputs.
+Use `<input>` followed by one or more whitespace-separated integers to supply input tape values.
+Multiple directives append values in source order.
 
 ```
 <input> 1 2 3 -4 0x10
 ```
 
-These are five input values. Floating-point values are not supported.
+CPU reset reloads the supplied values from the beginning of the tape. Each `READ` takes the value at the current
+position and advances the tape. A blank position yields `0`.
 
 ### ORG section
 
-The `ORG` pseudo-instruction sets the address of the following instruction to a specified value.
-For example:
+`ORG` sets the address of the next instruction. The example places the `read` opcode at address 5 and its operand
+at address 6.
 
 {:.code-example}
 ```
-org 5   ; sets next address to 5
+org 5
 read 0
 ```
 
-Without an initial `ORG`, instructions start at address 20. This leaves addresses 0–19 available for registers, including
-the accumulator at address 0. Registers and program share memory; writing a register that overlaps the program changes
-its instructions or operands.
+The assembler starts placing instructions at address 20 by default, leaving addresses 0–19 for registers, including
+the accumulator at address 0. Instructions with an operand occupy two words. `HALT` occupies one word.
+
+Execution starts at the lowest address emitted by the compiler. If `ORG` blocks overlap, later words overwrite
+earlier ones. A label on the same line as `ORG` keeps the address from before the directive. Put a label after
+`ORG` to name the new address.
+
+Registers and instructions share memory. Writing to a register that overlaps the program changes the opcode
+or operand stored there.
 
 ### Instructions section
 
-There exist many variations of RASP instructions, unfortunately, the syntax is not very unified. The reason might be
-that RASP is not a real machine.
-
-Each instruction must be on a separate line, in the following form:
+Write one instruction per line. Use a space or tab to separate the mnemonic and operand where needed.
 
 {:.code-example}
 ```
-    [LABEL:] INSTRUCTION [; optional comment]
+[LABEL:] MNEMONIC [OPERAND] [; optional comment]
 ```
 
-Each instruction position can be optionally labeled with some identifier (`LABEL` field), followed by a colon (`:`)
-character. The labels can be then referred to in other instructions.
+Define a label with a name followed by `:`, on its own line or before an instruction. Start the name with a letter
+(`A`–`Z`), `_`, `?`, or `@`. Later characters may also be digits. Choose a name distinct from mnemonics and
+numeric literals. Jumps can refer to labels defined later in the file. The compiler rejects duplicate and undefined labels.
 
-Comments can be one-line or multi-line. One-line comments begin with a semicolon (`;`), hash sign (`#`),
-double-dash (`--`) or double-slash (`//`). A one-line comment continues to the end of the line. Multi-line comments
-start with `/*` characters and end with `*/` characters. In-between there can be multiple lines of text, all treated
-as comment.
+Start a line comment with `;`, `#`, `--`, or `//`. It runs to the end of the line. Put a block comment
+(`/* … */`) on its own line or after a complete statement. The block may span multiple lines.
 
-An instruction consists of an operation code and, where required, an operand. Separate them with spaces or tabs on the
-same line.
-
-The operation code abbreviates the operation (for example, `SUB` for subtraction). An operand can be a constant (`=i`),
-a direct register address (`i`), or a label naming a memory address. Jump instructions require labels.
-
-The following table describes all possible instructions, usable in the RASP simulator:
+The table shows which instructions take a constant (`=i`), a direct register address (`i`), or a label.
+`HALT` takes no operand and stops execution normally.
 
 |---
 | Instruction | Constant (`=i`)        | Direct (`i`)              | Label
 |-|-|-|-
 | `READ`      |                        | _R<sub>i</sub>_ &larr; next input |
-| `WRITE`     | output &larr; _i_      | output &larr; _R<sub>i</sub>_          | 
-| `LOAD`      | _R<sub>0</sub>_ &larr; _i_    | _R<sub>0</sub>_ &larr; _R<sub>i</sub>_          | 
-| `STORE`     | | _R<sub>i</sub>_ &larr; _R<sub>0</sub>_          | 
+| `WRITE`     | output &larr; _i_      | output &larr; _R<sub>i</sub>_          |
+| `LOAD`      | _R<sub>0</sub>_ &larr; _i_    | _R<sub>0</sub>_ &larr; _R<sub>i</sub>_          |
+| `STORE`     | | _R<sub>i</sub>_ &larr; _R<sub>0</sub>_          |
 |---
-| `ADD`       | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ + _i_ | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ + _R<sub>i</sub>_ | 
-| `SUB`       | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ - _i_ | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ - _R<sub>i</sub>_ | 
-| `MUL`       | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ * _i_ | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ * _R<sub>i</sub>_ | 
-| `DIV`       | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ / _i_ | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ / _R<sub>i</sub>_ | 
+| `ADD`       | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ + _i_ | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ + _R<sub>i</sub>_ |
+| `SUB`       | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ - _i_ | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ - _R<sub>i</sub>_ |
+| `MUL`       | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ * _i_ | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ * _R<sub>i</sub>_ |
+| `DIV`       | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ / _i_ | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ / _R<sub>i</sub>_ |
 |---
 | `JMP`       | | | _IP_ &larr; _label_
 | `JZ`        | | | *if* _R<sub>0</sub>_ == 0 *then* _IP_ &larr; _label_ |
-| `JGTZ`      | | | *if* _R<sub>0</sub>_ > 0 *then* _IP_ &larr; _label_  |
-|---
-| `HALT`      | | halts the simulation |
+| `JGTZ`      | | | *if* _R<sub>0</sub>_ > 0 *then* _IP_ &larr; _label_ |
 |---
 
 
 ### Code example
 
-For example, this is a valid program:
+This example reads `5` from the input tape and writes its factorial, `120`, to the output tape.
+
+1. Open the **Random-Access Stored Program (RASP)** computer in emuStudio and save the example as `factorial.rasp`
+   in the source editor.
+2. Choose **Save & Compile source file**. On success, the compiler replaces the contents of RASP memory, writes
+   `factorial.brasp`, and emuStudio resets the CPU to the entry point.
+3. Switch to **Emulator** and choose **Run**. When the program halts, check for `120` at position 0 of the output tape.
 
 {:.code-example}
 ```
@@ -139,7 +131,7 @@ For example, this is a valid program:
 
 <input> 5
 
-org 5 ; reserve 5 registers
+org 5 ; place the program after registers 0–4
 
 ;saves the constant 1 into R2 and R3 registers
 load =1

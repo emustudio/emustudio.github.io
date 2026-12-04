@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Terminal "vt100-terminal"
+title: Device "vt100-terminal"
 nav_order: 6
 parent: BrainDuck
 permalink: /brainduck/terminal
@@ -8,7 +8,7 @@ permalink: /brainduck/terminal
 
 {% include analytics.html category="BrainDuck" %}
 
-# Terminal `vt100-terminal`
+# Device `vt100-terminal` {#terminal-vt100-terminal}
 
 The VT100 terminal provides keyboard input and screen output. It supports ANSI escape
 sequences and can read input and write output through host files in headless mode.
