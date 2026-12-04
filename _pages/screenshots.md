@@ -10,8 +10,7 @@ reading_page: true
 
 # Screenshots
 
-These screenshots show computer selection, programming, debugging, device interaction, and automation.
-The application screenshots show the development build in the default theme. Open a preview to see numbered controls and their
-explanations. The terminal automation recording shows release 0.41.
+What can you do with emuStudio? See for yourself: pick a computer, write a program, debug it, play with devices, and automate it all.
+Open any screenshot to see its controls explained.
 
 {% include screenshots.html %}

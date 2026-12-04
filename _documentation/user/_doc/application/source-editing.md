@@ -15,7 +15,7 @@ Use **File** to manage source tabs and **Edit** to work in the focused source vi
 The **Edit** menu provides column selection, text transformation, go-to-line, display, and split-view commands.
 Commands act on the focused source view.
 
-![Edit menu with numbered controls for text editing, column selection, navigation, and editor views]({{ site.baseurl }}/assets/application/source-edit-menu.png){: style="max-width: 1100px; width: 100%;" }
+![Edit menu with numbered controls for text editing, column selection, navigation, and editor views]({{ site.baseurl }}/assets/application/source-edit-menu.png){: style="max-width: 350px; width: 100%; height: auto;" }
 
 {: .control-list .screenshot-controls}
 | Mark | Explanation |

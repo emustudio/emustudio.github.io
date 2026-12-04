@@ -65,7 +65,7 @@ h1, h2, h3, h4, h5, h6 { @extend %oswald; }
 
 .download-launcher { color: $scotch-secondary; }
 
-.reading-page p { max-width: 62ch; }
+.container.reading-page { max-width: 100ch; }
 
 .reading-page h2,
 #latest-activity { font-size: 2rem; }
