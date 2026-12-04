@@ -26,7 +26,7 @@ the computer. Reset before loading a bootloader or applying a memory patch. Sele
 
 ## Z80 CP/M 2.2 with 88-DCDD
 
-![Computer schema for Z80 CP/M 2.2 CP/M with 88-DCDD, SIMH pseudo, PTR/PTP and VT100]({{ site.baseurl }}/assets/altair8800/software-schema-cpm22.png){:style="max-width:564px; width:100%"}
+![Computer schema for Z80 CP/M 2.2 CP/M with 88-DCDD, SIMH pseudo, PTR/PTP and VT100]({{ site.baseurl }}/assets/altair8800/software-schema-cpm22.png?capture=2){:style="max-width:564px; width:100%"}
 
 Use this setup for CP/M 2.2, related CP/M systems and the applications in this section:
 
@@ -324,7 +324,7 @@ packages that include it. See the [SIMH pseudo-device page][simh-device]{:target
 
 ## Z80 CP/M 3 with 88-DCDD
 
-![Computer schema for Z80 CP/M 3 with 88-DCDD, SIMH pseudo, PTR/PTP and ADM-3A]({{ site.baseurl }}/assets/altair8800/software-schema-cpm3.png){:style="max-width:569px; width:100%"}
+![Computer schema for Z80 CP/M 3 with 88-DCDD, SIMH pseudo, PTR/PTP and ADM-3A]({{ site.baseurl }}/assets/altair8800/software-schema-cpm3.png?capture=2){:style="max-width:569px; width:100%"}
 
 Use this setup for CP/M 3, Z3PLUS and the RCL Z3PLUS collection:
 
@@ -374,7 +374,7 @@ CPU and byte-memory in both directions, and reopen the computer. Mount the image
 
 ## 8080 with 88-DCDD
 
-![Computer schema for 8080 floppy software with 88-DCDD and ADM-3A]({{ site.baseurl }}/assets/altair8800/software-schema-8080-floppy.png){:style="max-width:569px; width:100%"}
+![Computer schema for 8080 floppy software with 88-DCDD and ADM-3A]({{ site.baseurl }}/assets/altair8800/software-schema-8080-floppy.png?capture=3){:style="max-width:569px; width:100%"}
 
 Use this setup for Altair DOS, native floppy Disk BASIC, Programming System II and 8080 CP/M diagnostics:
 
@@ -511,7 +511,7 @@ does not prove a CPU defect. See the [test notes][cpu-test-notes]{:target="_blan
 
 ## 8080 with serial console
 
-![Computer schema for standalone 8080 software with 88-SIO and ADM-3A]({{ site.baseurl }}/assets/altair8800/software-schema-8080-serial.png){:style="max-width:569px; width:100%"}
+![Computer schema for standalone 8080 software with 88-SIO and ADM-3A]({{ site.baseurl }}/assets/altair8800/software-schema-8080-serial.png?capture=3){:style="max-width:569px; width:100%"}
 
 Use this setup for standalone BASIC, MINOL, VTL-2, FOCAL and serial monitors:
 
@@ -565,7 +565,7 @@ before starting; the patch offsets differ from those of the BASIC images above.
 
 ## 8080 with 88-MDS minidisks
 
-![Computer schema for 8080 Minidisk BASIC with 88-MDS and ADM-3A]({{ site.baseurl }}/assets/altair8800/software-schema-minidisk.png){:style="max-width:569px; width:100%"}
+![Computer schema for 8080 Minidisk BASIC with 88-MDS and ADM-3A]({{ site.baseurl }}/assets/altair8800/software-schema-minidisk.png?capture=3){:style="max-width:569px; width:100%"}
 
 ### Minidisk BASIC
 
@@ -596,7 +596,7 @@ for its disk layout.
 
 ## 8080 with MITS hard disks
 
-![Computer schema for 8080 Hard Disk BASIC with 88-4PIO, MITS 88-HDSK and ADM-3A]({{ site.baseurl }}/assets/altair8800/software-schema-mits-hard-disk.png){:style="max-width:569px; width:100%"}
+![Computer schema for 8080 Hard Disk BASIC with 88-4PIO, MITS 88-HDSK and ADM-3A]({{ site.baseurl }}/assets/altair8800/software-schema-mits-hard-disk.png?capture=3){:style="max-width:569px; width:100%"}
 
 ### Hard Disk BASIC and accounting software
 

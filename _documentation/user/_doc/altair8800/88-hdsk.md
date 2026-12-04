@@ -10,8 +10,6 @@ permalink: /altair8800/88-hdsk
 
 # Altair hard-disk controllers
 
-Choose SIMH HDSK for the SIMH block-device interface or MITS 88-HDSK for the controller connected through an 88-4PIO. The controller determines the wiring, image layout, and commands.
-
 The `88-hdsk` plugin supports the SIMH Altair HDSK extension (default) and a MITS controller behind 88-4PIO.
 The following port protocol describes SIMH mode. HDSK is a synthetic host-backed block device for SIMH
 software, not a physical MITS multi-port controller. It uses port `FDh` and transfers sector data directly between a

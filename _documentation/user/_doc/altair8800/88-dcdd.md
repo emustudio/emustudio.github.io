@@ -9,8 +9,6 @@ permalink: /altair8800/88-dcdd
 
 # Altair Floppy Disk (88-DCDD)
 
-Use the 88-DCDD to boot Altair DOS, Disk BASIC, or CP/M from floppy images. This guide covers mounting, drive geometry, and the controller's CPU-port protocol.
-
 [Altair floppy disk][disk]{:target="_blank"} (88-DCDD) offered the advantage of permanent store including relatively
 fast access to data. The speed of data transfer was 250 Kbit/s (The plugin does not emulate this). Data transfer was
 serial, byte after byte.
@@ -98,7 +96,7 @@ details.
 
 Select `88-dcdd` in the device list and click **Show settings...**. Open the **Drive settings** tab:
 
-![88-DCDD drive settings with numbered drive selection, image path, browse and unmount actions, geometry, defaults and Save]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-drive-settings.png){: style="max-width: 643px; width: 100%; height: auto;" }
+![88-DCDD drive settings with numbered drive selection, image path, browse and unmount actions, geometry, defaults and Save]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-drive-settings.png?capture=2){: style="max-width: 643px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |

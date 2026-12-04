@@ -221,191 +221,191 @@
     "url": "https://www.emustudio.net/documentation/developer/getting_started/gitflow",
     "relUrl": "/getting_started/gitflow"
   },"37": {
-    "doc": "Plugin basics",
-    "title": "Plugin basics",
-    "content": "Package each plugin as a JAR and put it in the matching compiler/, cpu/, memory/, or device/ directory of the emuStudio installation. Bundled plugin sources are grouped by type under plugins/ in the emuStudio repository. ",
-    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/#plugin-basics",
-    "relUrl": "/plugin_basics/#plugin-basics"
-  },"38": {
-    "doc": "Plugin basics",
-    "title": "Naming conventions",
-    "content": "Use the naming convention for your plugin type and append .jar. Include the model, computer, or language the plugin supports. Add the manufacturer when it helps identify the model. | Plugin type | Naming convention | Examples | . | Compiler | as-[cpu type] for assemblers, or a language/computer abbreviation | as-8080, as-z80, brainc-brainduck, ramc-ram, raspc-rasp | . | CPU | [cpu model]-cpu, or [computer type]-cpu | 8080-cpu, z80-cpu, ram-cpu, brainduck-cpu | . | Memory | [some feature]-mem, or [computer type]-mem | byte-mem, ram-mem, rasp-mem | . | Device | [device model]-[device type] | 88-dcdd, 88-sio, adm3a-terminal, simh-pseudo, vt100-terminal | . Plugin JAR names use letters, digits, hyphens and underscores, as in z80-cpu.jar and audio-ay3_8910-chip.jar. Use the actual filename when setting the plugin’s path in a computer configuration; filenames can be case-sensitive. ",
-    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/#naming-conventions",
-    "relUrl": "/plugin_basics/#naming-conventions"
-  },"39": {
-    "doc": "Plugin basics",
-    "title": "Plugin structure",
-    "content": "emuStudio finds and instantiates the public class marked with @PluginRoot. | The root class must implement CPU, Device, Memory, or Compiler. | Annotate that class with @PluginRoot. Set type to match the interface and supply a title. Each plugin JAR must have exactly one annotated root class. | Provide a public constructor with parameters long, ApplicationApi, and PluginSettings, in that order. emuStudio passes these values when it creates the plugin. | . This device example uses AbstractPlugin to keep the constructor arguments available to its lifecycle methods. @PluginRoot(type = PLUGIN_TYPE.DEVICE, title = \"Sample terminal\", description = \"Displays guest output\") public class SamplePlugin extends AbstractPlugin implements Device { public SamplePlugin(long pluginId, ApplicationApi applicationApi, PluginSettings settings) { super(pluginId, applicationApi, settings); } // Implement the Device methods here. } . AbstractPlugin stores the constructor arguments in three protected fields. | Pass the assigned pluginID to operations that identify the caller, such as registering or looking up a context. | Use applicationApi to access host services such as the context pool, dialogs, and shared Swing controls. | Use settings to read plugin configuration and save user choices. | . See Loading and initialization for when to set up the plugin and register or look up plugin contexts. Set description on @PluginRoot so users can see what the plugin does in Computer Information. Override getDescription() when the text depends on plugin settings. Set documentationUrl to link to your user guide from the User documentation button below the description. Plugin.getDocumentationUrl() reads this optional value. Version and copyright metadata . Package version.properties in the same package as the concrete plugin root class so users can identify the installed version and see the copyright. In a Gradle module, put the file under src/main/resources in the subdirectory that matches the class’s package. version=1.2.3 copyright=Copyright 2026 Example Author . The default getVersion() and getCopyright() methods load &lt;plugin package&gt;.version through the concrete plugin’s classloader. A missing bundle or key returns (unknown). Override the methods only if the metadata needs to come from another source. Settings . Use PluginSettings for options users set per computer, such as a display scale or input file. Store them under unprefixed keys in the plugin’s TOML settings table. Use typed getters and supply defaults for missing Optional values so the plugin can start with an empty settings table. Use getArray() for lists of strings and getSubSettings() for groups of related options. Call set(key, value) after validating and accepting a change. It saves immediately on the calling thread. Pass null to remove a setting and let the next read use the default. int scale = settings.getInt(\"scale\").orElse(2); // After the user applies a valid new scale: settings.set(\"scale\", selectedScale); . Read emustudio.* keys to adapt to application settings. These keys are read-only to plugins. Check settings.getBoolean(PluginSettings.EMUSTUDIO_NO_GUI).orElse(false) before creating Swing windows. During auto --no-gui, emuStudio sets this flag and enables AWT headless mode before constructing plugins. Keep machine logic usable without a window and release plugin resources in destroy(). Automatic emulation . During automatic emulation, emuStudio calls Plugin.startAutomation() after reset in both windowed and headless runs. Load configured input, open output logs, or start workers here. Keep this work independent of showGUI(). Complete the future once the plugin is ready for the first guest instruction. Complete it exceptionally if setup fails. At the end of the run, emuStudio calls Plugin.stopAutomation() and waits for its future before destroying the machine. Cancel pending automation events and signal any automation workers to stop. Return promptly, then complete the future once those workers have stopped accessing the machine. Handle cleanup even if startup failed partway through or was skipped. Both default implementations complete immediately. Shared Swing helpers . Use the GUI factory from applicationApi.getGUI() to build Swing controls that match emuStudio. If the factory is unavailable, skip window creation. Use gui.styleTable(table) for an existing JTable. Create and update controls on the event-dispatch thread. Use a SwingWorker for tasks such as loading a large file. Use DialogBase for plugin dialogs. It refreshes their layout against the native window insets each time they appear, including modal dialogs and dialogs reopened after disposal. For other Swing windows, call GUI.relayoutOnShow(window) once on the EDT before showing the window for the first time. The helper prevents temporary gaps around the contents while preserving the window size. Use GUI.shortenToFit(text, component, width) when a long file path must fit in a label. It measures the component’s font and inserts a middle ellipsis, so users can still recognize the start of the path and the filename. Recalculate the text when the value, font, or available width changes. At very narrow widths, it returns only the dots that fit, or an empty string. Keep the full path in a tooltip or another control. GUI icons . Package the icon in each module that uses it so it is available from that module’s JAR. For example, put clear.png in the icons resource directory relative to MyPanel’s package and load it with GUI.loadIcon(\"icons/clear.png\", MyPanel.class). Look up the SVG source for bundled artwork in the emuStudio repository’s resources/icons/manifest.json. Include clear@2x.png next to clear.png at twice the width and height for sharper rendering on high-resolution displays. When both files are present, loadIcon() returns an ImageIcon backed by a BaseMultiResolutionImage, which preserves the base icon’s logical size. The base image works on its own. If it is missing, loadIcon() returns null. When using gui.toolbarButton(action) for an icon-only button, put the icon in Action.SMALL_ICON and the operation name, such as Clear output, in Action.SHORT_DESCRIPTION. The factory uses the description for the tooltip and accessible name so users can identify the button without interpreting the icon. ",
-    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/#plugin-structure",
-    "relUrl": "/plugin_basics/#plugin-structure"
-  },"40": {
-    "doc": "Plugin basics",
-    "title": "Third-party dependencies",
-    "content": "Bundle private third-party libraries in the plugin JAR so users can install it as a single file. Mark the libraries emuStudio provides as compile-time dependencies, such as Gradle compileOnly, so the plugin uses the host’s copies at runtime. emuStudio bundles the following libraries. | emuLib net.emustudio:emulib:12.1.0 for the plugin API | ANTLR4 runtime 4.13.2 for generated parsers | SLF4J 2.0.17 for logging | Picocli 4.7.7 for command-line parsing | . Use the versions declared in the target emuStudio checkout’s build.gradle when building for that checkout. ",
-    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/#third-party-dependencies",
-    "relUrl": "/plugin_basics/#third-party-dependencies"
-  },"41": {
-    "doc": "Plugin basics",
-    "title": "Plugin dependencies",
-    "content": "Declare a plugin dependency when your plugin uses classes from another plugin JAR. For example, the Z80 CPU uses Context8080 from the 8080 CPU. In the emuStudio build, it declares cpuLib project(\":plugins:cpu:8080-cpu\"). Gradle writes the direct dependency to META-INF/MANIFEST.MF as Plugin-Dependencies: cpu:8080-cpu so the loader can make those classes available to the Z80 CPU. To add a plugin instance to the machine, select it separately in the computer configuration. If you package the JAR yourself, write the Plugin-Dependencies entry in its manifest. List each dependency as type:artifact, separated by spaces, with the JAR’s base name as the artifact. Install each dependency JAR at the corresponding location under the configured plugin root. For example, emuStudio looks for cpu:8080-cpu at cpu/8080-cpu.jar. The loader rejects plugin JARs containing a manifest Class-Path field or a META-INF/INDEX.LIST file. ",
-    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/#plugin-dependencies",
-    "relUrl": "/plugin_basics/#plugin-dependencies"
-  },"42": {
-    "doc": "Plugin basics",
-    "title": "Incorporating a plugin in emuStudio",
-    "content": "To ship a plugin with emuStudio, add its module under plugins/&lt;type&gt;/&lt;name&gt; and register it in settings.gradle. The application build then installs the plugin JAR under its type directory, such as compiler/. When the plugin is part of a new bundled computer, add its TOML configuration to application/src/main/files/config so users can select the computer with its plugins and settings in place. Use a distributionFiles copy spec to install files users open directly from the distribution, such as sample source. The application includes each plugin’s copy spec alongside its JAR. If the plugin uses the shared ANTLR compiler convention, put sample programs in src/main/examples and the build installs them under examples/&lt;plugin-name&gt;/. If users should be able to run the plugin’s tool directly from the command line, set moduleMainClass to the class with its main method. The build generates Unix and Windows launchers named after the module. For example, as-z80 uses this entry point for its assembler. ext { moduleMainClass = 'net.emustudio.plugins.compiler.asZ80.Runner' } . The launchers in bin/ put the plugin JAR and application libraries on the classpath. If the tool calls code from another plugin, add that project to toolPluginLib so the launcher includes its JAR. The RAM compiler uses this for ram-mem. To pass JVM flags, users can set the launcher’s options variable. Its default name is the uppercased launcher name with hyphens replaced by underscores and _OPTS appended, as in AS_Z80_OPTS. Set moduleJvmOptions if the launcher needs a different variable name. ",
-    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/#incorporating-a-plugin-in-emustudio",
-    "relUrl": "/plugin_basics/#incorporating-a-plugin-in-emustudio"
-  },"43": {
-    "doc": "Plugin basics",
-    "title": "Plugin basics",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/",
-    "relUrl": "/plugin_basics/"
-  },"44": {
-    "doc": "Writing a memory",
-    "title": "Writing a memory",
-    "content": "A memory plugin root usually extends AbstractPlugin and implements Memory. Register the memory context in the constructor under MemoryContext (and any custom interface), so that other plugins can obtain it with contextPool.getMemory(pluginID, cellType). Choose the cell type that matches the computer. Byte-addressed memory uses Byte. A computer that executes typed instructions can store those objects directly. Extend AbstractMemoryContext to use its listener support. Notify listeners when memory changes so views can refresh. ",
-    "url": "https://www.emustudio.net/documentation/developer/memory/#writing-a-memory",
-    "relUrl": "/memory/#writing-a-memory"
-  },"45": {
-    "doc": "Writing a memory",
-    "title": "Cell type, size, and annotations",
-    "content": "Count addresses and ranges in cells. Implement getCellTypeClass() so consumers can check the type when they look up the context. Implement getSize() for the provider’s storage. The debugger uses CPU.getAddressSpaceSize() to validate CPU-visible addresses, which can differ from the current storage size. Override MemoryContext.peek(address) when ordinary reads trigger timing, device effects, or access events. Use the same address mapping as an ordinary CPU read. The debugger can then inspect the current value without changing the emulated machine. Read labels and source mappings through ApplicationApi.getAnnotations(). Annotations use CPU-visible addresses and ranges whose end address is excluded. All plugins for the computer see the same annotations. An annotation has an owner ID and an entry ID. After a successful compilation and load, a compiler can atomically replace its own source mappings, preserving annotations from other owners: . MemoryAnnotations annotations = applicationApi.getAnnotations(); MemoryAnnotations.Entry mapping = new MemoryAnnotations.Entry( pluginID, entryId, address, address + 1, \"source\", \"\", SourceCodePosition.of(line, column, sourcePath.toString())); annotations.replaceOwner(pluginID, List.of(mapping)); . This example replaces the compiler’s entries with one mapping. Supply the entire set in a real compilation. See source-position coordinates for line and column rules. ",
-    "url": "https://www.emustudio.net/documentation/developer/memory/#cell-type-size-and-annotations",
-    "relUrl": "/memory/#cell-type-size-and-annotations"
-  },"46": {
-    "doc": "Writing a memory",
-    "title": "Guest accesses",
-    "content": "Use memory-change listeners to refresh a view. For the instruction address, read CPUContext.getInstructionLocation() and treat -1 as unavailable. Remove listeners when the view closes and send Swing updates to the event-dispatch thread. Guest access watchpoints use the CPU’s execution callbacks. Instruction fetches count as reads. Write events record attempts, including writes rejected by ROM. Reading memory from a debugger view should produce no guest access events. ",
-    "url": "https://www.emustudio.net/documentation/developer/memory/#guest-accesses",
-    "relUrl": "/memory/#guest-accesses"
-  },"47": {
-    "doc": "Writing a memory",
-    "title": "Shared GUI actions",
-    "content": "Memory plugins with Swing interfaces should run file and other blocking work outside the event-dispatch thread (e.g. with a SwingWorker), disabling the triggering action until the work and its result handling finish. ",
-    "url": "https://www.emustudio.net/documentation/developer/memory/#shared-gui-actions",
-    "relUrl": "/memory/#shared-gui-actions"
-  },"48": {
-    "doc": "Writing a memory",
-    "title": "Writing a memory",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/developer/memory/",
-    "relUrl": "/memory/"
-  },"49": {
-    "doc": "Introduction",
-    "title": "Introduction",
-    "content": "This guide explains how to develop virtual computers for emuStudio. The plugin API supplies common runtime services so you can concentrate on emulating a real computer or an abstract model. ",
-    "url": "https://www.emustudio.net/documentation/developer/introduction/#introduction",
-    "relUrl": "/introduction/#introduction"
-  },"50": {
-    "doc": "Introduction",
-    "title": "Project references",
-    "content": "See GitHub repositories for the application, plugin API, and tools. Use Plugin basics when you are ready to write a plugin. ",
-    "url": "https://www.emustudio.net/documentation/developer/introduction/#project-references",
-    "relUrl": "/introduction/#project-references"
-  },"51": {
-    "doc": "Introduction",
-    "title": "Publications",
-    "content": "| emuStudio version | Year | Reference | . | 0.40 | 2020 | Development of ATmega 328P micro-controller emulator for educational purposes | . | 0.39 | 2017 | RASP Abstract Machine Emulator — Extending the emuStudio Platform | . | 0.38 | 2012 | An instruction decoder and disassembler generator for EmuStudio platform - Proceeding of the Faculty of Electrical Engineering and Informatics of the Technical University of Košice. Page 660-663. ISBN 978-80-553-0890-6 | . | 0.36-rc1 | 2010 | Preserving host independent emulation speed | . | 0.36-rc1 | 2010 | Standardization of computer emulation | . | 0.36-rc1 | 2010 | Communication model of emuStudio emulation platform | . | 3.6b1 | 2008 | Software-based CPU emulation | . ",
-    "url": "https://www.emustudio.net/documentation/developer/introduction/#publications",
-    "relUrl": "/introduction/#publications"
-  },"52": {
-    "doc": "Introduction",
-    "title": "Introduction",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/developer/introduction/",
-    "relUrl": "/introduction/"
-  },"53": {
-    "doc": "Getting started",
-    "title": "Getting started",
-    "content": "emuStudio is a Java Swing application with a virtual computer editor, source code editor, and debugger. At startup, the user selects a computer configuration. The application loads and connects plugin instances according to that configuration, then controls their execution through the debugger. A virtual computer can have at most one compiler, one CPU, and one memory plugin, plus any number of device plugins. Its design is inspired by the von Neumann model. For plugin development, see Plugin structure, Third-party dependencies, and Plugin dependencies. ",
-    "url": "https://www.emustudio.net/documentation/developer/getting_started/#getting-started",
-    "relUrl": "/getting_started/#getting-started"
-  },"54": {
-    "doc": "Getting started",
-    "title": "Building the application and plugins",
-    "content": "For a standard build, run emuStudio’s Gradle 8.14.4 wrapper on JDK 11. Gradle uses a Java 11 toolchain for compilation and tests. Run these commands from the emuStudio checkout. export JAVA_HOME=/path/to/jdk-11 ./gradlew build . The build compiles and tests the application and plugins using the published dependencies, as CI does./gradlew doc renders the repository’s architecture documentation. If Gradle reports that no Java 11 toolchain matches, check that the configured path points to a JDK containing bin/javac. Run ./gradlew -q javaToolchains to inspect discovered installations. This build does not configure automatic toolchain downloads. To build against a local emuLib checkout, use JDK 17 or later to run Gradle 9.0. This example uses JDK 21. Keep JDK 11 available for emuStudio’s compilation and tests. JAVA_HOME=/path/to/jdk-21 ./gradlew -PemuLibPath=../emuLib build . The composite build substitutes compatible sibling sources for the emuLib artifact from Maven Central. Use -PcpuTestSuitePath=../cpu-testsuite when developing against local CPU test helpers. For public API details, use the emuLib reference. ",
-    "url": "https://www.emustudio.net/documentation/developer/getting_started/#building-the-application-and-plugins",
-    "relUrl": "/getting_started/#building-the-application-and-plugins"
-  },"55": {
-    "doc": "Getting started",
-    "title": "Build emuStudio from source",
-    "content": "Find the release tag in the release notes on the download page. With JDK 11 selected, replace RELEASE-XXX with that tag to build the installation and archives. git clone --branch RELEASE-XXX https://github.com/emustudio/emuStudio.git cd emuStudio ./gradlew :application:installDist :application:releaseDist . On Windows, run gradlew.bat with the same tasks. If Gradle cannot find JDK 11, add -Porg.gradle.java.installations.paths=/path/to/jdk-11 with the installed JDK path. Open application/build/install/emuStudio/, or unpack one of the archives in application/build/distributions/. From the resulting emuStudio directory, run ./emuStudio on Linux or emuStudio.bat on Windows. The installation includes bundled configurations and examples. Supply the ROMs required by the Spectrum and Space Invaders guides. ",
-    "url": "https://www.emustudio.net/documentation/developer/getting_started/#build-emustudio-from-source",
-    "relUrl": "/getting_started/#build-emustudio-from-source"
-  },"56": {
-    "doc": "Getting started",
-    "title": "GitHub repositories",
-    "content": ". | emuStudio - application and plugins | emuLib - a shared run-time library used by emuStudio and plugins. Javadoc is here. | Edigen - CPU instruction decoder and disassembler generator based on a specification file. | Edigen Gradle plugin | CPU testing suite - a general unit-testing framework for testing CPU plug-ins. Tests are specified in a declarative way. | emuStudio website | . ",
-    "url": "https://www.emustudio.net/documentation/developer/getting_started/#github-repositories",
-    "relUrl": "/getting_started/#github-repositories"
-  },"57": {
-    "doc": "Getting started",
-    "title": "Getting started",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/developer/getting_started/",
-    "relUrl": "/getting_started/"
-  },"58": {
-    "doc": "Writing a device",
-    "title": "Writing a device",
-    "content": "Implement Device on a plugin root. Keep device behavior separate from its windows so it can also work in headless mode. | If other plugins need to read from or write to the device, provide a DeviceContext and register it in the constructor. Look up any CPU or memory context the device needs in initialize(). | If the device has a main window, implement showGUI() and isGuiSupported(). For a separate settings window, implement showSettings() and isShowSettingsSupported(). Check PluginSettings.EMUSTUDIO_NO_GUI and create windows only when the GUI is available. | In destroy(), dispose any windows, remove listeners, and close resources the device opened. | . The SSEM display is a small example. It looks up memory in initialize(), opens its display only in GUI mode, and disposes it in destroy(). ",
-    "url": "https://www.emustudio.net/documentation/developer/device/#writing-a-device",
-    "relUrl": "/device/#writing-a-device"
-  },"59": {
-    "doc": "Writing a device",
-    "title": "Audio and recording resources",
-    "content": "Choose an audio utility based on the input. Use AudioSink for PCM samples the device generates and SamplePlayer for prerecorded effects. Use RecordingSession to record frames and audio. Time frames and samples with CPU cycle listeners. Use worker threads for blocking playback, encoding, and saving. On reset, flush pending audio so it does not play in the next run. On destruction, remove the cycle listener and close the audio and recording resources. ",
-    "url": "https://www.emustudio.net/documentation/developer/device/#audio-and-recording-resources",
-    "relUrl": "/device/#audio-and-recording-resources"
-  },"60": {
-    "doc": "Writing a device",
-    "title": "Writing a device",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/developer/device/",
-    "relUrl": "/device/"
-  },"61": {
-    "doc": "Writing a CPU",
-    "title": "Writing a CPU",
-    "content": "A CPU plugin executes instructions and lets emuStudio show and control the machine’s state. | Set up the CPU root class. It connects the CPU to memory and exposes the operations the host calls for Run, Step, and Reset. | Write an execution loop that updates the machine and returns a stop reason. | Supply an instruction decoder for the debugger listing. You can write it yourself or generate it with Edigen. | Implement getStatusPanel() to show CPU state, such as registers and flags. Create and cache the panel on its first call. The debugger calls it on Swing’s event-dispatch thread. | . Use Optional machine debugging to add watches, guest-access recording, or observed instruction flow. ",
-    "url": "https://www.emustudio.net/documentation/developer/cpu/#writing-a-cpu",
-    "relUrl": "/cpu/#writing-a-cpu"
-  },"62": {
-    "doc": "Writing a CPU",
-    "title": "Testing instructions",
-    "content": "The optional CPU testing suite executes instruction tests with generated operands. Use the artifact matching your emuLib major version. The emuStudio build uses the following test dependency. dependencies { testImplementation 'net.emustudio:cpu-testsuite_12:1.2.1' } . The suite needs JUnit 4 and a linearly addressed Byte or Short memory context. Supply a CpuRunner adapter for registers, flags, PC and SP, a CpuVerifier adapter for assertions, and a concrete generic TestBuilder. Names such as ByteTestBuilder are CPU-specific consumer helpers, not library classes. The consumer setup shows how to build those adapters and generate test cases. Configure the test memory’s byte order to match the CPU. The suite sets up each operand pair, steps the CPU once, and checks the result with your verifier. ",
-    "url": "https://www.emustudio.net/documentation/developer/cpu/#testing-instructions",
-    "relUrl": "/cpu/#testing-instructions"
-  },"63": {
-    "doc": "Writing a CPU",
-    "title": "Writing a CPU",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/developer/cpu/",
-    "relUrl": "/cpu/"
-  },"64": {
     "doc": "Writing a compiler",
     "title": "Writing a compiler",
     "content": "A compiler plugin reads source text, writes a program file, and can load the result into the virtual computer. Implement Compiler on a plugin root. Extend AbstractCompiler to use the standard output-path handling and compiler messages. | Return the accepted source file types from getSourceFileTypes() and the default output extension from getOutputExtension(). | In compile(Path input, Path output), read the source, parse it, and check errors before writing output. Report errors with a filename, line, and column so the editor can take users to the problem. | If the compiler can load programs, look up the memory context in initialize(). For byte output, use getMemory(pluginID, Byte.class). If memory is optional, catch ContextNotFoundException and still write the program file. | . The Z80 assembler uses ANTLR to parse the source. Its passes expand includes and macros, resolve labels, check operands, and generate bytes. It writes the resulting IntelHEX to a file, sets the program start address, and loads the bytes when it has a memory context. Use AbstractCompiler.runCommandLine(...) if the compiler also runs as a standalone tool. See Incorporating a plugin in emuStudio to package a launcher. ",
     "url": "https://www.emustudio.net/documentation/developer/compiler/#writing-a-compiler",
     "relUrl": "/compiler/#writing-a-compiler"
-  },"65": {
+  },"38": {
     "doc": "Writing a compiler",
     "title": "Source reads and debugger mappings",
     "content": "Read the main source file and each include through AbstractCompiler.readSource(Path). It reads UTF-8 and reports the exact text to the application, including line endings. If you implement Compiler directly, send the same text through CompilerListener.onSourceRead(). After loading the compiled program, publish its source positions through applicationApi.getAnnotations(). Use one replaceOwner(pluginID, entries) call for the full set of mappings. This replaces only your compiler’s annotations. Keep the previous mappings if compilation fails. The application uses the reported text and new mappings for source navigation after a successful compilation and CPU reset. Source-position coordinates . Override getSourcePositionColumnUnit() when you publish source positions. Use CODE_POINT if the parser counts Unicode code points, as the bundled ANTLR assemblers do. Use UTF16 if it counts Java String code units. Use one-based line numbers and zero-based columns, with each tab counting as one column. Use the path of the file that contains the source position, including for errors and annotations in included files. A point annotation covers one generated cell. Mark a range if the mapping covers more cells. The application checks coordinates against the reported text and skips positions it cannot resolve. Lexical token offsets always use UTF-16. ",
     "url": "https://www.emustudio.net/documentation/developer/compiler/#source-reads-and-debugger-mappings",
     "relUrl": "/compiler/#source-reads-and-debugger-mappings"
-  },"66": {
+  },"39": {
     "doc": "Writing a compiler",
     "title": "Lexical analyzer",
     "content": "Return a LexicalAnalyzer from createLexer() so the editor can highlight source text. For ANTLR, extend AntlrLexicalAnalyzer and map your grammar’s tokens to emuLib token types. For example, the Z80 assembler maps register names to Token.REGISTER and comments to Token.COMMENT. Use the same grammar for the editor and compiler. Generic editing metadata . Add token metadata when your language supports these editor features. | Editor feature | What to provide | . | Indent a block | Mark its boundaries with Token.BLOCK_START and Token.BLOCK_END. | . | Navigate to a declaration | Mark it with Token.SYMBOL_DEFINITION and return its name without the trailing colon. | . | Toggle comments | Return the opening delimiter and any closing delimiter from getLineCommentStartAndEnd(). | . | Open an included file | Return an IncludeReference from Compiler.findIncludes(Path, String). Give the filename’s UTF-16 range and resolve it using the same rules as compilation. | . ",
     "url": "https://www.emustudio.net/documentation/developer/compiler/#lexical-analyzer",
     "relUrl": "/compiler/#lexical-analyzer"
-  },"67": {
+  },"40": {
     "doc": "Writing a compiler",
     "title": "Writing a compiler",
     "content": " ",
     "url": "https://www.emustudio.net/documentation/developer/compiler/",
     "relUrl": "/compiler/"
+  },"41": {
+    "doc": "Writing a CPU",
+    "title": "Writing a CPU",
+    "content": "A CPU plugin executes instructions and lets emuStudio show and control the machine’s state. | Set up the CPU root class. It connects the CPU to memory and exposes the operations the host calls for Run, Step, and Reset. | Write an execution loop that updates the machine and returns a stop reason. | Supply an instruction decoder for the debugger listing. You can write it yourself or generate it with Edigen. | Implement getStatusPanel() to show CPU state, such as registers and flags. Create and cache the panel on its first call. The debugger calls it on Swing’s event-dispatch thread. | . Use Optional machine debugging to add watches, guest-access recording, or observed instruction flow. ",
+    "url": "https://www.emustudio.net/documentation/developer/cpu/#writing-a-cpu",
+    "relUrl": "/cpu/#writing-a-cpu"
+  },"42": {
+    "doc": "Writing a CPU",
+    "title": "Testing instructions",
+    "content": "The optional CPU testing suite executes instruction tests with generated operands. Use the artifact matching your emuLib major version. The emuStudio build uses the following test dependency. dependencies { testImplementation 'net.emustudio:cpu-testsuite_12:1.2.1' } . The suite needs JUnit 4 and a linearly addressed Byte or Short memory context. Supply a CpuRunner adapter for registers, flags, PC and SP, a CpuVerifier adapter for assertions, and a concrete generic TestBuilder. Names such as ByteTestBuilder are CPU-specific consumer helpers, not library classes. The consumer setup shows how to build those adapters and generate test cases. Configure the test memory’s byte order to match the CPU. The suite sets up each operand pair, steps the CPU once, and checks the result with your verifier. ",
+    "url": "https://www.emustudio.net/documentation/developer/cpu/#testing-instructions",
+    "relUrl": "/cpu/#testing-instructions"
+  },"43": {
+    "doc": "Writing a CPU",
+    "title": "Writing a CPU",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/developer/cpu/",
+    "relUrl": "/cpu/"
+  },"44": {
+    "doc": "Writing a device",
+    "title": "Writing a device",
+    "content": "Implement Device on a plugin root. Keep device behavior separate from its windows so it can also work in headless mode. | If other plugins need to read from or write to the device, provide a DeviceContext and register it in the constructor. Look up any CPU or memory context the device needs in initialize(). | If the device has a main window, implement showGUI() and isGuiSupported(). For a separate settings window, implement showSettings() and isShowSettingsSupported(). Check PluginSettings.EMUSTUDIO_NO_GUI and create windows only when the GUI is available. | In destroy(), dispose any windows, remove listeners, and close resources the device opened. | . The SSEM display is a small example. It looks up memory in initialize(), opens its display only in GUI mode, and disposes it in destroy(). ",
+    "url": "https://www.emustudio.net/documentation/developer/device/#writing-a-device",
+    "relUrl": "/device/#writing-a-device"
+  },"45": {
+    "doc": "Writing a device",
+    "title": "Audio and recording resources",
+    "content": "Choose an audio utility based on the input. Use AudioSink for PCM samples the device generates and SamplePlayer for prerecorded effects. Use RecordingSession to record frames and audio. Time frames and samples with CPU cycle listeners. Use worker threads for blocking playback, encoding, and saving. On reset, flush pending audio so it does not play in the next run. On destruction, remove the cycle listener and close the audio and recording resources. ",
+    "url": "https://www.emustudio.net/documentation/developer/device/#audio-and-recording-resources",
+    "relUrl": "/device/#audio-and-recording-resources"
+  },"46": {
+    "doc": "Writing a device",
+    "title": "Writing a device",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/developer/device/",
+    "relUrl": "/device/"
+  },"47": {
+    "doc": "Getting started",
+    "title": "Getting started",
+    "content": "emuStudio is a Java Swing application with a virtual computer editor, source code editor, and debugger. At startup, the user selects a computer configuration. The application loads and connects plugin instances according to that configuration, then controls their execution through the debugger. A virtual computer can have at most one compiler, one CPU, and one memory plugin, plus any number of device plugins. Its design is inspired by the von Neumann model. For plugin development, see Plugin structure, Third-party dependencies, and Plugin dependencies. ",
+    "url": "https://www.emustudio.net/documentation/developer/getting_started/#getting-started",
+    "relUrl": "/getting_started/#getting-started"
+  },"48": {
+    "doc": "Getting started",
+    "title": "Building the application and plugins",
+    "content": "For a standard build, run emuStudio’s Gradle 8.14.4 wrapper on JDK 11. Gradle uses a Java 11 toolchain for compilation and tests. Run these commands from the emuStudio checkout. export JAVA_HOME=/path/to/jdk-11 ./gradlew build . The build compiles and tests the application and plugins using the published dependencies, as CI does./gradlew doc renders the repository’s architecture documentation. If Gradle reports that no Java 11 toolchain matches, check that the configured path points to a JDK containing bin/javac. Run ./gradlew -q javaToolchains to inspect discovered installations. This build does not configure automatic toolchain downloads. To build against a local emuLib checkout, use JDK 17 or later to run Gradle 9.0. This example uses JDK 21. Keep JDK 11 available for emuStudio’s compilation and tests. JAVA_HOME=/path/to/jdk-21 ./gradlew -PemuLibPath=../emuLib build . The composite build substitutes compatible sibling sources for the emuLib artifact from Maven Central. Use -PcpuTestSuitePath=../cpu-testsuite when developing against local CPU test helpers. For public API details, use the emuLib reference. ",
+    "url": "https://www.emustudio.net/documentation/developer/getting_started/#building-the-application-and-plugins",
+    "relUrl": "/getting_started/#building-the-application-and-plugins"
+  },"49": {
+    "doc": "Getting started",
+    "title": "Build emuStudio from source",
+    "content": "Find the release tag in the release notes on the download page. With JDK 11 selected, replace RELEASE-XXX with that tag to build the installation and archives. git clone --branch RELEASE-XXX https://github.com/emustudio/emuStudio.git cd emuStudio ./gradlew :application:installDist :application:releaseDist . On Windows, run gradlew.bat with the same tasks. If Gradle cannot find JDK 11, add -Porg.gradle.java.installations.paths=/path/to/jdk-11 with the installed JDK path. Open application/build/install/emuStudio/, or unpack one of the archives in application/build/distributions/. From the resulting emuStudio directory, run ./emuStudio on Linux or emuStudio.bat on Windows. The installation includes bundled configurations and examples. Supply the ROMs required by the Spectrum and Space Invaders guides. ",
+    "url": "https://www.emustudio.net/documentation/developer/getting_started/#build-emustudio-from-source",
+    "relUrl": "/getting_started/#build-emustudio-from-source"
+  },"50": {
+    "doc": "Getting started",
+    "title": "GitHub repositories",
+    "content": ". | emuStudio - application and plugins | emuLib - a shared run-time library used by emuStudio and plugins. Javadoc is here. | Edigen - CPU instruction decoder and disassembler generator based on a specification file. | Edigen Gradle plugin | CPU testing suite - a general unit-testing framework for testing CPU plug-ins. Tests are specified in a declarative way. | emuStudio website | . ",
+    "url": "https://www.emustudio.net/documentation/developer/getting_started/#github-repositories",
+    "relUrl": "/getting_started/#github-repositories"
+  },"51": {
+    "doc": "Getting started",
+    "title": "Getting started",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/developer/getting_started/",
+    "relUrl": "/getting_started/"
+  },"52": {
+    "doc": "Introduction",
+    "title": "Introduction",
+    "content": "This guide explains how to develop virtual computers for emuStudio. The plugin API supplies common runtime services so you can concentrate on emulating a real computer or an abstract model. ",
+    "url": "https://www.emustudio.net/documentation/developer/introduction/#introduction",
+    "relUrl": "/introduction/#introduction"
+  },"53": {
+    "doc": "Introduction",
+    "title": "Project references",
+    "content": "See GitHub repositories for the application, plugin API, and tools. Use Plugin basics when you are ready to write a plugin. ",
+    "url": "https://www.emustudio.net/documentation/developer/introduction/#project-references",
+    "relUrl": "/introduction/#project-references"
+  },"54": {
+    "doc": "Introduction",
+    "title": "Publications",
+    "content": "| emuStudio version | Year | Reference | . | 0.40 | 2020 | Development of ATmega 328P micro-controller emulator for educational purposes | . | 0.39 | 2017 | RASP Abstract Machine Emulator — Extending the emuStudio Platform | . | 0.38 | 2012 | An instruction decoder and disassembler generator for EmuStudio platform - Proceeding of the Faculty of Electrical Engineering and Informatics of the Technical University of Košice. Page 660-663. ISBN 978-80-553-0890-6 | . | 0.36-rc1 | 2010 | Preserving host independent emulation speed | . | 0.36-rc1 | 2010 | Standardization of computer emulation | . | 0.36-rc1 | 2010 | Communication model of emuStudio emulation platform | . | 3.6b1 | 2008 | Software-based CPU emulation | . ",
+    "url": "https://www.emustudio.net/documentation/developer/introduction/#publications",
+    "relUrl": "/introduction/#publications"
+  },"55": {
+    "doc": "Introduction",
+    "title": "Introduction",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/developer/introduction/",
+    "relUrl": "/introduction/"
+  },"56": {
+    "doc": "Writing a memory",
+    "title": "Writing a memory",
+    "content": "A memory plugin root usually extends AbstractPlugin and implements Memory. Register the memory context in the constructor under MemoryContext (and any custom interface), so that other plugins can obtain it with contextPool.getMemory(pluginID, cellType). Choose the cell type that matches the computer. Byte-addressed memory uses Byte. A computer that executes typed instructions can store those objects directly. Extend AbstractMemoryContext to use its listener support. Notify listeners when memory changes so views can refresh. ",
+    "url": "https://www.emustudio.net/documentation/developer/memory/#writing-a-memory",
+    "relUrl": "/memory/#writing-a-memory"
+  },"57": {
+    "doc": "Writing a memory",
+    "title": "Cell type, size, and annotations",
+    "content": "Count addresses and ranges in cells. Implement getCellTypeClass() so consumers can check the type when they look up the context. Implement getSize() for the provider’s storage. The debugger uses CPU.getAddressSpaceSize() to validate CPU-visible addresses, which can differ from the current storage size. Override MemoryContext.peek(address) when ordinary reads trigger timing, device effects, or access events. Use the same address mapping as an ordinary CPU read. The debugger can then inspect the current value without changing the emulated machine. Read labels and source mappings through ApplicationApi.getAnnotations(). Annotations use CPU-visible addresses and ranges whose end address is excluded. All plugins for the computer see the same annotations. An annotation has an owner ID and an entry ID. After a successful compilation and load, a compiler can atomically replace its own source mappings, preserving annotations from other owners: . MemoryAnnotations annotations = applicationApi.getAnnotations(); MemoryAnnotations.Entry mapping = new MemoryAnnotations.Entry( pluginID, entryId, address, address + 1, \"source\", \"\", SourceCodePosition.of(line, column, sourcePath.toString())); annotations.replaceOwner(pluginID, List.of(mapping)); . This example replaces the compiler’s entries with one mapping. Supply the entire set in a real compilation. See source-position coordinates for line and column rules. ",
+    "url": "https://www.emustudio.net/documentation/developer/memory/#cell-type-size-and-annotations",
+    "relUrl": "/memory/#cell-type-size-and-annotations"
+  },"58": {
+    "doc": "Writing a memory",
+    "title": "Guest accesses",
+    "content": "Use memory-change listeners to refresh a view. For the instruction address, read CPUContext.getInstructionLocation() and treat -1 as unavailable. Remove listeners when the view closes and send Swing updates to the event-dispatch thread. Guest access watchpoints use the CPU’s execution callbacks. Instruction fetches count as reads. Write events record attempts, including writes rejected by ROM. Reading memory from a debugger view should produce no guest access events. ",
+    "url": "https://www.emustudio.net/documentation/developer/memory/#guest-accesses",
+    "relUrl": "/memory/#guest-accesses"
+  },"59": {
+    "doc": "Writing a memory",
+    "title": "Shared GUI actions",
+    "content": "Memory plugins with Swing interfaces should run file and other blocking work outside the event-dispatch thread (e.g. with a SwingWorker), disabling the triggering action until the work and its result handling finish. ",
+    "url": "https://www.emustudio.net/documentation/developer/memory/#shared-gui-actions",
+    "relUrl": "/memory/#shared-gui-actions"
+  },"60": {
+    "doc": "Writing a memory",
+    "title": "Writing a memory",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/developer/memory/",
+    "relUrl": "/memory/"
+  },"61": {
+    "doc": "Plugin basics",
+    "title": "Plugin basics",
+    "content": "Package each plugin as a JAR and put it in the matching compiler/, cpu/, memory/, or device/ directory of the emuStudio installation. Bundled plugin sources are grouped by type under plugins/ in the emuStudio repository. ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/#plugin-basics",
+    "relUrl": "/plugin_basics/#plugin-basics"
+  },"62": {
+    "doc": "Plugin basics",
+    "title": "Naming conventions",
+    "content": "Use the naming convention for your plugin type and append .jar. Include the model, computer, or language the plugin supports. Add the manufacturer when it helps identify the model. | Plugin type | Naming convention | Examples | . | Compiler | as-[cpu type] for assemblers, or a language/computer abbreviation | as-8080, as-z80, brainc-brainduck, ramc-ram, raspc-rasp | . | CPU | [cpu model]-cpu, or [computer type]-cpu | 8080-cpu, z80-cpu, ram-cpu, brainduck-cpu | . | Memory | [some feature]-mem, or [computer type]-mem | byte-mem, ram-mem, rasp-mem | . | Device | [device model]-[device type] | 88-dcdd, 88-sio, adm3a-terminal, simh-pseudo, vt100-terminal | . Plugin JAR names use letters, digits, hyphens and underscores, as in z80-cpu.jar and audio-ay3_8910-chip.jar. Use the actual filename when setting the plugin’s path in a computer configuration; filenames can be case-sensitive. ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/#naming-conventions",
+    "relUrl": "/plugin_basics/#naming-conventions"
+  },"63": {
+    "doc": "Plugin basics",
+    "title": "Plugin structure",
+    "content": "emuStudio finds and instantiates the public class marked with @PluginRoot. | The root class must implement CPU, Device, Memory, or Compiler. | Annotate that class with @PluginRoot. Set type to match the interface and supply a title. Each plugin JAR must have exactly one annotated root class. | Provide a public constructor with parameters long, ApplicationApi, and PluginSettings, in that order. emuStudio passes these values when it creates the plugin. | . This device example uses AbstractPlugin to keep the constructor arguments available to its lifecycle methods. @PluginRoot(type = PLUGIN_TYPE.DEVICE, title = \"Sample terminal\", description = \"Displays guest output\") public class SamplePlugin extends AbstractPlugin implements Device { public SamplePlugin(long pluginId, ApplicationApi applicationApi, PluginSettings settings) { super(pluginId, applicationApi, settings); } // Implement the Device methods here. } . AbstractPlugin stores the constructor arguments in three protected fields. | Pass the assigned pluginID to operations that identify the caller, such as registering or looking up a context. | Use applicationApi to access host services such as the context pool, dialogs, and shared Swing controls. | Use settings to read plugin configuration and save user choices. | . See Loading and initialization for when to set up the plugin and register or look up plugin contexts. Set description on @PluginRoot so users can see what the plugin does in Computer Information. Override getDescription() when the text depends on plugin settings. Set documentationUrl to link to your user guide from the User documentation button below the description. Plugin.getDocumentationUrl() reads this optional value. Version and copyright metadata . Package version.properties in the same package as the concrete plugin root class so users can identify the installed version and see the copyright. In a Gradle module, put the file under src/main/resources in the subdirectory that matches the class’s package. version=1.2.3 copyright=Copyright 2026 Example Author . The default getVersion() and getCopyright() methods load &lt;plugin package&gt;.version through the concrete plugin’s classloader. A missing bundle or key returns (unknown). Override the methods only if the metadata needs to come from another source. Settings . Use PluginSettings for options users set per computer, such as a display scale or input file. Store them under unprefixed keys in the plugin’s TOML settings table. Use typed getters and supply defaults for missing Optional values so the plugin can start with an empty settings table. Use getArray() for lists of strings and getSubSettings() for groups of related options. Call set(key, value) after validating and accepting a change. It saves immediately on the calling thread. Pass null to remove a setting and let the next read use the default. int scale = settings.getInt(\"scale\").orElse(2); // After the user applies a valid new scale: settings.set(\"scale\", selectedScale); . Read emustudio.* keys to adapt to application settings. These keys are read-only to plugins. Check settings.getBoolean(PluginSettings.EMUSTUDIO_NO_GUI).orElse(false) before creating Swing windows. During auto --no-gui, emuStudio sets this flag and enables AWT headless mode before constructing plugins. Keep machine logic usable without a window and release plugin resources in destroy(). Automatic emulation . During automatic emulation, emuStudio calls Plugin.startAutomation() after reset in both windowed and headless runs. Load configured input, open output logs, or start workers here. Keep this work independent of showGUI(). Complete the future once the plugin is ready for the first guest instruction. Complete it exceptionally if setup fails. At the end of the run, emuStudio calls Plugin.stopAutomation() and waits for its future before destroying the machine. Cancel pending automation events and signal any automation workers to stop. Return promptly, then complete the future once those workers have stopped accessing the machine. Handle cleanup even if startup failed partway through or was skipped. Both default implementations complete immediately. Shared Swing helpers . Use the GUI factory from applicationApi.getGUI() to build Swing controls that match emuStudio. If the factory is unavailable, skip window creation. Use gui.styleTable(table) for an existing JTable. Create and update controls on the event-dispatch thread. Use a SwingWorker for tasks such as loading a large file. Use DialogBase for plugin dialogs. It refreshes their layout against the native window insets each time they appear, including modal dialogs and dialogs reopened after disposal. For other Swing windows, call GUI.relayoutOnShow(window) once on the EDT before showing the window for the first time. The helper prevents temporary gaps around the contents while preserving the window size. Use GUI.shortenToFit(text, component, width) when a long file path must fit in a label. It measures the component’s font and inserts a middle ellipsis, so users can still recognize the start of the path and the filename. Recalculate the text when the value, font, or available width changes. At very narrow widths, it returns only the dots that fit, or an empty string. Keep the full path in a tooltip or another control. GUI icons . Package the icon in each module that uses it so it is available from that module’s JAR. For example, put clear.png in the icons resource directory relative to MyPanel’s package and load it with GUI.loadIcon(\"icons/clear.png\", MyPanel.class). Look up the SVG source for bundled artwork in the emuStudio repository’s resources/icons/manifest.json. Include clear@2x.png next to clear.png at twice the width and height for sharper rendering on high-resolution displays. When both files are present, loadIcon() returns an ImageIcon backed by a BaseMultiResolutionImage, which preserves the base icon’s logical size. The base image works on its own. If it is missing, loadIcon() returns null. When using gui.toolbarButton(action) for an icon-only button, put the icon in Action.SMALL_ICON and the operation name, such as Clear output, in Action.SHORT_DESCRIPTION. The factory uses the description for the tooltip and accessible name so users can identify the button without interpreting the icon. ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/#plugin-structure",
+    "relUrl": "/plugin_basics/#plugin-structure"
+  },"64": {
+    "doc": "Plugin basics",
+    "title": "Third-party dependencies",
+    "content": "Bundle private third-party libraries in the plugin JAR so users can install it as a single file. Mark the libraries emuStudio provides as compile-time dependencies, such as Gradle compileOnly, so the plugin uses the host’s copies at runtime. emuStudio bundles the following libraries. | emuLib net.emustudio:emulib:12.1.0 for the plugin API | ANTLR4 runtime 4.13.2 for generated parsers | SLF4J 2.0.17 for logging | Picocli 4.7.7 for command-line parsing | . Use the versions declared in the target emuStudio checkout’s build.gradle when building for that checkout. ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/#third-party-dependencies",
+    "relUrl": "/plugin_basics/#third-party-dependencies"
+  },"65": {
+    "doc": "Plugin basics",
+    "title": "Plugin dependencies",
+    "content": "Declare a plugin dependency when your plugin uses classes from another plugin JAR. For example, the Z80 CPU uses Context8080 from the 8080 CPU. In the emuStudio build, it declares cpuLib project(\":plugins:cpu:8080-cpu\"). Gradle writes the direct dependency to META-INF/MANIFEST.MF as Plugin-Dependencies: cpu:8080-cpu so the loader can make those classes available to the Z80 CPU. To add a plugin instance to the machine, select it separately in the computer configuration. If you package the JAR yourself, write the Plugin-Dependencies entry in its manifest. List each dependency as type:artifact, separated by spaces, with the JAR’s base name as the artifact. Install each dependency JAR at the corresponding location under the configured plugin root. For example, emuStudio looks for cpu:8080-cpu at cpu/8080-cpu.jar. The loader rejects plugin JARs containing a manifest Class-Path field or a META-INF/INDEX.LIST file. ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/#plugin-dependencies",
+    "relUrl": "/plugin_basics/#plugin-dependencies"
+  },"66": {
+    "doc": "Plugin basics",
+    "title": "Incorporating a plugin in emuStudio",
+    "content": "To ship a plugin with emuStudio, add its module under plugins/&lt;type&gt;/&lt;name&gt; and register it in settings.gradle. The application build then installs the plugin JAR under its type directory, such as compiler/. When the plugin is part of a new bundled computer, add its TOML configuration to application/src/main/files/config so users can select the computer with its plugins and settings in place. Use a distributionFiles copy spec to install files users open directly from the distribution, such as sample source. The application includes each plugin’s copy spec alongside its JAR. If the plugin uses the shared ANTLR compiler convention, put sample programs in src/main/examples and the build installs them under examples/&lt;plugin-name&gt;/. If users should be able to run the plugin’s tool directly from the command line, set moduleMainClass to the class with its main method. The build generates Unix and Windows launchers named after the module. For example, as-z80 uses this entry point for its assembler. ext { moduleMainClass = 'net.emustudio.plugins.compiler.asZ80.Runner' } . The launchers in bin/ put the plugin JAR and application libraries on the classpath. If the tool calls code from another plugin, add that project to toolPluginLib so the launcher includes its JAR. The RAM compiler uses this for ram-mem. To pass JVM flags, users can set the launcher’s options variable. Its default name is the uppercased launcher name with hyphens replaced by underscores and _OPTS appended, as in AS_Z80_OPTS. Set moduleJvmOptions if the launcher needs a different variable name. ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/#incorporating-a-plugin-in-emustudio",
+    "relUrl": "/plugin_basics/#incorporating-a-plugin-in-emustudio"
+  },"67": {
+    "doc": "Plugin basics",
+    "title": "Plugin basics",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/",
+    "relUrl": "/plugin_basics/"
   },"68": {
     "doc": "Loading and initialization",
     "title": "Loading and initialization",

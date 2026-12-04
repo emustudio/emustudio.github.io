@@ -10,22 +10,17 @@ permalink: /altair8800/adm3a-terminal
 
 # Terminal LSI ADM-3A
 
-The ADM-3A is the display and keyboard in the bundled Altair configurations. Open it from the peripheral list to type into Altair software, read output, and try the terminal's control codes.
-
-This device emulates the Lear Siegler ADM-3A, introduced in 1976 and marketed as the "Dumb Terminal". Its low price
+The ADM-3A device emulates the Lear Siegler ADM-3A - a display with keyboard, introduced in 1976 and marketed as the "Dumb Terminal". Its low price
 made it popular with universities and early microcomputer users, including owners of the MITS Altair 8800.
 It provided a keyboard and text display connected to a host computer over a serial link; the host ran the programs.
 
 The ADM-3A also has a lasting connection with Unix: Bill Joy used it at the University of California, Berkeley,
-when he developed the vi text editor around 1976. In his
-[1984 interview](https://archive.org/details/interview-with-bill-joy){:target="_blank"}, Joy recalled that obtaining
+when he developed the vi text editor around 1976. In his [1984 interview](https://archive.org/details/interview-with-bill-joy){:target="_blank"}, Joy recalled that obtaining
 ADM-3A terminals prompted work on screen editing.
 
-Its keyboard explains one of vi's most recognizable features. With no separate arrow keys, the ADM-3A had arrows
-printed on **H (left), J (down), K (up), and L (right)**. The terminal's corresponding control codes were
-`Ctrl+H`, `Ctrl+J`, `Ctrl+K`, and `Ctrl+L`; vi adopted the plain letters `h`, `j`, `k`, and `l` for movement in
-command mode, a convention retained by Vim. The `Esc` key sat where `Tab` sits on modern keyboards, within easy
-reach for returning to command mode. These details of a 1970s keyboard still shape how people edit code today.
+Its keyboard explains vi's famous movement keys. The ADM-3A had no separate arrow keys; instead, arrows were printed
+on **H (left), J (down), K (up), and L (right)**. Vi used these letters for movement, and Vim still does. The `Esc`
+key sat where `Tab` is today, making it easy to reach.
 
 ![LSI ADM-3A terminal]({{ site.baseurl }}/assets/altair8800/adm3a.jpg)
 (Image borrowed from [Wikipedia][gui]{:target="_blank"})
