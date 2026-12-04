@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Assembler "as-ssem"
-nav_order: 1
+nav_order: 3
 parent: SSEM
 permalink: /ssem/as-ssem
 ---
@@ -10,10 +10,12 @@ permalink: /ssem/as-ssem
 
 # Assembler "as-ssem"
 
-Assembler "as-ssem" is a simple language that compiles SSEM instructions into binary output and SSEM memory.
-Source code has `.ssem` file extension, and binary form has a `.bin` file extension.
+Assemble a `.ssem` source file in emuStudio to load it into SSEM, or use the command-line assembler to produce a `.bssem` binary. Use the opcode and directive reference to place instructions and data.
 
-The instructions table follows (modified from [Wikipedia][programming]{:target="_blank"}):
+The `as-ssem` assembler compiles SSEM source into binary files and, when used in emuStudio, loads the result into memory.
+Source files use the `.ssem` extension; compiled files use `.bssem`.
+
+The implemented instructions follow the [SSEM instruction set][programming]{:target="_blank"}:
 
 |---
 |Binary code |Mnemonic |Action |Operation
@@ -22,10 +24,13 @@ The instructions table follows (modified from [Wikipedia][programming]{:target="
 |100 |JRP / JPR / JMR S | CI + S(L) -> CI |Jump to the instruction at the program counter (`CI`) plus the relative value obtained from the specified memory address `S(L)` (relative unconditional jump)
 |010 |LDN S |-S(L) -> A |Take the number from the specified memory address `S(L)`, negate it, and load it into the accumulator
 |110 |STO S |A -> S(L)        |Store the number in the accumulator to the specified memory address `S(L)`
-|001 or 101 |SUB S |A - S(L) -> A |Subtract the number at the specified memory address `S(L)` from the value in accumulator, and store the result in the accumulator
+|001 |SUB S |A - S(L) -> A |Subtract the number at the specified memory address `S(L)` from the value in accumulator, and store the result in the accumulator
 |011 |CMP / SKN |if A<0 then CI+1->CI |Skip next instruction if the accumulator contains a negative value
 |111 |STP / HLT |Stop |
 |---
+
+The [original machine][ssem-reference]{:target="_blank"} also used opcode `101` for subtraction. The emuStudio assembler emits `001`; the current CPU
+does not execute `101`.
 
 The instructions are stored in a memory, which had 32 cells. Each cell was 32 bits long, and each instruction fit into
 exactly one cell. So each instruction has 32 bits. The bit representation was reversed, so the most and the least
@@ -34,19 +39,31 @@ was in SSEM represented as `110`.
 
 The instruction format is as follows:
 
-| *Bit:*  | 00 | 01 | 02 | 03 | 04 | ... | 13 | 14 | 15 | ... | 31
-| *Use:*  | L | L | L | L | L | 0 | I | I | I | 0 | 0
-| *Value:*| 2^0 | | | | | | | | | | 2^31
+| Bits | 0–4 | 5–12 | 13–15 | 16–31 |
+|:-----|:----|:-----|:------|:------|
+| Use | Line (`LLLLL`) | Unused | Opcode (`III`) | Unused |
 
 where bits `LLLLL` denote a "line", which is basically the memory address - index of a memory cell. It can be understood
 as an instruction operand. Bits `III` specify the instruction opcode (3 bits are enough for 7 instructions).
+
+## Compile from the command line
+
+Run the supplied launcher from the emuStudio installation directory:
+
+```
+bin/as-ssem --output program.bssem program.ssem
+```
+
+On Windows, use `bin\as-ssem.bat` instead. Options are `--output`/`-o`, `--help`/`-h`, and `--version`/`-v`. Put options before the input filename.
+Without `--output`, the compiler uses the input filename with the `.bssem` extension. This compiles a file;
+it does not start a virtual computer. Use [automation]({{ site.baseurl }}/application/automation) to compile and run.
 
 ## Language syntax
 
 ### New-lines
 
-New-line character (LF, CR, or CRLF) are delimiters of instructions and the last character of the program.
-Successive empty new-line characters will be ignored.
+Separate source lines with LF or CRLF. The final newline is optional, and blank lines are ignored. A lone CR is not a
+line separator.
 
 ### Instructions
 
@@ -56,6 +73,23 @@ Assembler supports all forms of instructions. All instructions must start with a
 ```
     01 LDN 20
 ```
+
+### Starting line
+
+Use `line START` to set the initial control line (default **0**). It does not occupy a memory word, so an instruction
+can have the same line number. The CPU increments the control line **before fetching**, so the first instruction
+executed after reset is on the following line:
+
+```
+04 START
+05 LDN 20
+06 STP
+20 NUM -8
+```
+
+The compiler supplies `4 * line` as the reset control address. Line numbers in this language refer to 32-bit words;
+the debugger's byte address for line `n` is `4 * n`. With no `START` directive, put the first executed instruction
+on line 1.
 
 ### Literals / constants
 
@@ -80,7 +114,9 @@ It means that the number will be stored untouched to the memory in the format as
 
 There exists also a third keyword, `BINS xxx`, with the exact meaning as `BNUM`.
 
-For all constants, the following rules hold. Only integral constants are supported, and the allowed range is from 0-31 (maximum is 2^5).
+Line numbers and instruction address operands range from **0 to 31**. `NUM` and `BNUM` define the contents of a
+**32-bit word**, rather than a five-bit address. `NUM` accepts signed decimal and hexadecimal values; `BNUM`/`BINS`
+accept binary digits and preserve their written bit order.
 
 ### Comments
 
@@ -90,6 +126,7 @@ the end of the line. Comment prefixes are:
 - Double-slash (`//`)
 - Semi-colon (`;`)
 - Double-dash (`--`)
+- Hash (`#`)
 
 ## Example
 
@@ -97,12 +134,13 @@ For example, simple `5+3` addition can be implemented as follows:
 
 {:.code-example}
 ```
-0 LDN 7 // load negative X into the accumulator
-1 SUB 8 // subtract Y from the value in the accumulator
-2 STO 9 // store the sum at address 7
-3 LDN 9 // A = -(-Sum)
-4 STO 9 // store sum
-5 HLT
+0 START
+1 LDN 7 // load negative X into the accumulator
+2 SUB 8 // subtract Y from the value in the accumulator
+3 STO 9 // store the negative sum at address 9
+4 LDN 9 // A = -(-Sum)
+5 STO 9 // store sum
+6 HLT
 
 7 NUM 3 // X
 8 NUM 5 // Y
@@ -113,3 +151,4 @@ The accumulator should now contain value `8`, as well as memory cell at index 9.
 
 
 [programming]: https://en.wikipedia.org/wiki/Manchester_Small-Scale_Experimental_Machine#Programming
+[ssem-reference]: https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/ssemref.html

@@ -10,83 +10,89 @@ permalink: /ram/abstract-tape
 
 # Abstract tape
 
-Abstract tapes, in general, are used in various abstract machines. Probably the best known are Turing machine, RAM
-machine, and RASP machine. The plugin of the abstract tape for emuStudio is called `abstract-tape`.
+Use the input tape to supply a sequence of symbols, the output tape to read the program's results, and the storage tape to inspect registers on the RAM machine.
 
 There are several properties which an abstract tape might have:
 
 - Bounded, one-side bounded or unbounded
-- Random access (allowing to move the head in both directions) or linear access (allowing to move head only in one
-  direction)
+- Random access to cells or sequential access by moving a head
 - Specific or any cell content type (e.g. cells are integers, or strings, or can be any value?)
-- Read-only, or read-write cells
+- Read-only, write-only, or read/write access
 - Purpose of the tape (title)
 
-This plugin allows us to set up such properties, but those are set up by the virtual computer which uses it, not by
-the user. For more information, please see the programming section.
+The virtual computer's CPU plugin sets these properties at startup. They are not user settings. Plugin developers can
+use the context API described in [Using abstract tapes in your emulator](#using-abstract-tapes-in-your-emulator).
 
 Currently, there are just two virtual computers utilizing this plugin:
 
 - RAM machine
 - RASP machine
 
-After emuStudio is run, RAM CPU (or RASP CPU) sets up properties for all used tapes. So the tape "purpose" and behavior
-is set in run time.
+RAM assigns three tapes to storage, input, and output; RASP assigns two tapes to input and output. All are left-bounded.
+The input tape is editable in the GUI, while the output tape is controlled by the CPU. RAM's storage tape is also editable.
 
-## Graphical user interface (GUI)
+## Load and edit tape symbols
 
-The graphical user interface of the abstract tape is very simple. To open it, select the tape in the peripheral devices
-list in the Emulator panel. Then, click on the "Show" button.
+To open a tape, select it in the peripheral device list on the **Emulator** tab and click **Show device...**.
 
-![Abstract tape window (Input tape of the RAM machine)]({{ site.baseurl }}/assets/ram/ram-input.png)
+![Abstract tape window (Input tape of the RAM machine)]({{ site.baseurl }}/assets/ram/ram-input.png){: style="max-width: 172px; width: 100%; height: auto;" }
 
-The symbol, highlighted with the red color is the current head position, in this case. To manipulate with particular
-symbols, one must click on the symbol, which appears _selected_ (blue background in this case), as in the following image:
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Prepend**. Add a symbol before the first cell; disabled for left-bounded RAM and RASP tapes. |
+| <span class="circle">2</span> | **Symbols**. The red entry marks the tape head; click an entry to select it. |
+| <span class="circle">3</span> | **Append**. Add a symbol after the last cell. |
+| <span class="circle">4</span> | **Remove symbol**. Remove the selected symbol. |
+| <span class="circle">5</span> | **Edit symbol**. Change the selected symbol. |
+| <span class="circle">6</span> | **Clear tape**. Remove all tape symbols. |
 
-![Selected symbol in the abstract tape]({{ site.baseurl }}/assets/ram/ram-input-selection.png)
+1. Choose the lower **Add symbol** button and enter a symbol to append.
+2. Click an entry to select it. The blue selection identifies the symbol that **Edit symbol** or **Remove symbol** targets.
+3. Edit or remove the selected entry. The red entry still identifies the tape head.
 
-{: .list}
-| <span class="circle">1</span> | If the tape allows it, one can add a new symbol before the selected one in the tape. In the image, the tape does not allow it.
-| <span class="circle">2</span> | The tape content area. Usually, each row consists of the symbol "index" or position within the tape, followed by the symbol itself.
-| <span class="circle">3</span> | If the tape allows it, one can add a new symbol after the last one in the tape. In the image, the tape allows it.
-| <span class="circle">4</span> | Removes the selected symbol from the tape.
-| <span class="circle">5</span> | Edits the tape symbol. The symbol must be selected.
-| <span class="circle">6</span> | Clears the tape content
+![Selected symbol in the abstract tape]({{ site.baseurl }}/assets/ram/ram-input-selection.png){: style="max-width: 172px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Prepend**. Add a symbol before the first cell; disabled for left-bounded RAM and RASP tapes. |
+| <span class="circle">2</span> | **Symbols**. The red entry marks the tape head; click an entry to select it. |
+| <span class="circle">3</span> | **Append**. Add a symbol after the last cell. |
+| <span class="circle">4</span> | **Remove symbol**. Remove the selected symbol. |
+| <span class="circle">5</span> | **Edit symbol**. Change the selected symbol. |
+| <span class="circle">6</span> | **Clear tape**. Remove all tape symbols. |
 
 ## Settings
 
-The tape allows us to edit some settings from the graphical mode; to open the settings window click on the "Settings"
-button below the peripheral devices list in the Emulator panel. The window can be seen in the following image:
+To open the tape settings, select the tape in the peripheral device list on the **Emulator** tab and click
+**Show settings...**:
 
-![Abstract tape settings]({{ site.baseurl }}/assets/ram/ram-input-settings.png)
+![Abstract tape settings]({{ site.baseurl }}/assets/ram/ram-input-settings.png){: style="max-width: 170px; width: 100%; height: auto;" }
 
-{: .list}
-| <span class="circle">1</span> | Do not allow the tape to fall behind another window
-| <span class="circle">2</span> | Show the tape right after emuStudio start
-
-## Configuration file
-
-The following table shows all the possible settings of Abstract tape plugin:
-
-|---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`showAtStartup`   | false | true, false | If the tape should be shown automatically after emuStudio is started
-|`alwaysOnTop`     | false | true, false | Whether the tape GUI should not allow to fall behind other windows
-|---
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Always on top**. Keep the tape window above other windows. |
+| <span class="circle">2</span> | **Show GUI at startup**. Open this tape when the computer opens. |
+| <span class="circle">3</span> | **Save**. Save the tape-window preferences. |
 
 ## Automatic emulation
 
-The abstract tape supports automatic emulation. It means, that every change to it is being written to a file. The file
-name is devised from the title of the tape, by the following algorithm:
+In automation, `inputFileName` reads one symbol per UTF-8 line after CPU reset. Set `outputFileName` to write the
+current symbols and subsequent writes as `position symbol` lines. Use
+[`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings) to select an individual tape.
 
-- At first, all spaces in the title are replaced with an underscore (`_`)
+Headless tapes without a file input or output setting derive their log name from the tape title.
+
+- Leading and trailing whitespace is removed
+- Remaining whitespace is replaced with an underscore (`_`)
 - Then, all invalid characters are replaced with an underscore
 - Every character is converted to lower-case
 - Finally, the `.out` extension is added at the end.
 
 Invalid characters are the following: `*`, `.`, `#`, `%`, `&`, `+`, `!`, `~`, `/`, `?`, `<`, `>`, `,`, `|`, `{`, `}`
-, `[`, `]`, `"`, ```, `=`
+, `[`, `]`, `\`, `"`, `'`, backtick, `=`
 
 ## Using abstract tapes in your emulator
 
@@ -123,6 +129,11 @@ package net.emustudio.plugins.device.abstracttape.api;
 
 import net.emustudio.emulib.plugins.annotations.PluginContext;
 import net.emustudio.emulib.plugins.device.DeviceContext;
+import net.jcip.annotations.ThreadSafe;
+
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 
 /**
  * Public API of the abstract tape.
@@ -295,6 +306,18 @@ public interface AbstractTapeContext extends DeviceContext<TapeSymbol> {
      * @throws IllegalArgumentException if the symbol type is not among accepted ones
      */
     void writeData(TapeSymbol value);
+}
 ```
 
-[pluginInitialize]: /documentation/developer/emulib_javadoc/net/emustudio/emulib/plugins/Plugin.html#initialize()
+## Configuration file
+
+The following table shows all the possible settings of Abstract tape plugin:
+
+|---
+|Name | Default value | Valid values | Description
+|-|-|-|-
+|`showAtStartup`   | false | true, false | If the tape should be shown automatically after emuStudio is started
+|`alwaysOnTop`     | false | true, false | Whether the tape GUI should not allow to fall behind other windows
+|---
+
+[pluginInitialize]: /documentation/developer/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#initialize()

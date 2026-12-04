@@ -10,163 +10,57 @@ permalink: /cpu/rootclass
 
 # Plugin root class
 
-A CPU plugin root class must implement either a [CPU][cpu]{:target="_blank"} interface, or
-extend [AbstractCPU][abstractCPU]{:target="_blank"} class.
+Implement [CPU][cpu]{:target="_blank"} on a [plugin root]({{ site.baseurl }}/plugin_basics/#plugin-structure).
+Extend [AbstractCPU][abstractCPU]{:target="_blank"} to use the standard handling for Run, Step, Reset, and
+CPU state notifications.
 
-[AbstractCPU][abstractCPU]{:target="_blank"} implements several mechanisms which save developer time, like:
+## Sample implementation
 
-- emulation control methods (run, step, stop, pause, reset) are queued for execution in the same thread, and implements
-  run state notification. It means that it is possible to call them from any other thread (e.g. also from
-  Swing [Event dispatch thread][swingthread]{:target="_blank"})
-- implements notification of run states (see next chapter)
-- implements breakpoints management
+Follow the [8080 CPU plugin][cpu-8080]{:target="_blank"} for a complete example.
 
-Sample implementation follows (only core methods are implemented):
+1. Register your context under `CPUContext` in the constructor and return the same object from `cpuContext()`.
+2. In `initialize()`, look up the memory context and connect it to your engine and decoder. If the CPU needs byte
+   memory, request `Byte.class` so the lookup checks the cell type.
+3. Have `stepInternal()` execute one instruction and `executeInternal()` run the engine until it stops.
+   Set up the CPU state and instruction address in `resetInternal(location)`.
+4. Return the number of addressable cells from `getAddressSpaceSize()`. For a 16-bit address bus, return `0x10000`,
+   even when the connected memory has a different storage size.
+5. In `destroyInternal()`, release resources owned by the CPU. See [Run states]({{ site.baseurl }}/cpu/runstate)
+   for the host's execution and stop behavior.
 
-{:.code-example}
-```java
-@PluginRoot(
-        type = PLUGIN_TYPE.CPU,
-        title = "Sample CPU emulator"
-)
-@SuppressWarnings("unused")
-public class MyCpuImpl extends AbstractCPU {
-    private final ContextImpl context = new ContextImpl();
+## Optional debugger support
 
-    private EmulatorEngine engine;
-    private Disassembler disassembler;
-    private StatusPanel statusPanel;
+The debugger shows address, mnemonic, and encoding columns using the CPU decoder. Override
+`getDebuggerColumns(Decoder)` if your CPU needs a different display. For example, use `DebuggerColumn.text()`
+to add a read-only column based on the instruction address. See [DebuggerColumn][debugger-column]{:target="_blank"}
+for custom values and editing.
 
-    public CpuImpl(long pluginID, ApplicationApi applicationApi, PluginSettings settings) {
-        super(pluginID, applicationApi, settings);
-
-        try {
-            applicationApi.getContextPool().register(pluginID, context, MyCpuContext.class);
-        } catch (InvalidContextException | ContextAlreadyRegisteredException e) {
-            LOGGER.error("Could not register CPU context", e);
-            applicationApi.getDialogs().showError(
-                    "Could not register CPU Context. Please see log file for details.", super.getTitle()
-            );
-        }
-    }
-
-    @Override
-    public void initialize() throws PluginInitializationException {
-        MemoryContext<Byte> memory = contextPool.getMemoryContext(pluginId, MemoryContext.class);
-        if (memory.getDataType() != Byte.class) {
-            throw new InvalidContextException(
-                    "Unexpected memory cell type. Expected Byte but was: " + memory.getDataType()
-            );
-        }
-
-        // create disassembler and debug columns
-        this.disassembler = new DisassemblerImpl(memory, new DecoderImpl(memory));
-        this.engine = new EmulatorEngine(memory, context);
-    }
-
-    @Override
-    protected void destroyInternal() {
-        context.clearDevices();
-    }
-
-    @Override
-    public void resetInternal(int location) {
-        engine.reset(location);
-    }
-
-    @Override
-    protected RunState stepInternal() throws Exception {
-        return engine.step();
-    }
-
-    @Override
-    public JPanel getStatusPanel() {
-        if (statusPanel == null) {
-            statusPanel = new StatusPanel(engine, context);
-        }
-        return statusPanel;
-    }
-
-    @Override
-    public RunState call() {
-        return engine.run(this);
-    }
-
-    @Override
-    public Disassembler getDisassembler() {
-        return disassembler;
-    }
-
-    @Override
-    public int getInstructionLocation() {
-        return engine.PC;
-    }
-
-    @Override
-    public boolean setInstructionLocation(int position) {
-        if (position < 0) {
-            return false;
-        }
-        engine.PC = position & 0xFFFF;
-        return true;
-    }
-}
-```
-
-What can be noticed here is:
-
-- this CPU register custom context in constructor. The context is custom, because it will allow attaching devices to
-  specific CPU "ports".
-- obtaining [MemoryContext][memoryContext]{:target="_blank"} is vital. If it is not successful,
-  the [PluginInitializationException][initializationException]{:target="_blank"} will be propagated to the caller.
-- actual CPU emulation is implemented in `EmulatorEngine` class, which requires a memory and CPU context.
-- classes `DisassemblerImpl` and `DecoderImpl` are generated by [Edigen][edigen]{:target="_blank"}
+Use [Optional machine debugging]({{ site.baseurl }}/cpu/debugging) to add watches or report what the CPU executed.
 
 ## CPU Context
 
-A CPU context is a way how to bring CPU-specific features to other plugins. Remember, plugins communicate only using
-contexts. A CPU context must extend from `net.emustudio.emulib.plugins.cpu.CPUContext` and must be annotated with
-`@PluginContext` annotation. In order a CPU context could be used by another plugins, it must be registered in a context pool
-obtained in plugin root class constructor (the registration must be performed in the same constructor).
+Extend `CPUContext` when a device needs CPU-specific operations. For example, the
+[8080 context][context-8080]{:target="_blank"} lets devices attach to I/O ports. Register the object under
+`CPUContext` for the host and under your custom interface for devices. See
+[Plugin contexts]({{ site.baseurl }}/plugin_basics/context).
 
-Therefore, a CPU context is often a pair of interface and implementation, for example context for 8080 CPU looks as follows:
+8080-style devices receive the full I/O address. Attach the device to each low-byte port slot it responds to.
+The ZX Spectrum bus also supports read and write predicates for matching the full address.
 
-```java
-/**
- * Extended CPU context for 8080 processor.
- */
-@PluginContext
-public interface Context8080 extends CPUContext {
+## Cycle listeners
 
-    /**
-     * Attach a device into the CPU.
-     *
-     * @param device the device
-     * @param port   CPU port where the device should be attached
-     * @return true on success, false otherwise
-     */
-    boolean attachDevice(DeviceContext<Byte> device, int port);
+`CPUContext.isPassedCyclesSupported()` tells a device whether it can subscribe to CPU timing. Register a
+`CPUContext.PassedCyclesListener` with `addPassedCyclesListener()` during initialization and remove it during
+destruction. `passedCycles(long cyclesDelta)` advances device time by the elapsed cycles. The overload
+`passedCycles(int address, int cycles)` also identifies the address driven during passive memory-bus cycles, allowing
+machine-specific contention handling. The CPU already accounts for the base cycles.
 
-    /**
-     * Detach a device from the CPU.
-     *
-     * @param port the CPU port number which will be freed.
-     */
-    void detachDevice(int port);
-
-    /**
-     * Set CPU frequency in kHZ
-     *
-     * @param freq new frequency in kHZ
-     */
-    void setCPUFrequency(int freq);
-}
-```
+`getCPUFrequency()` returns kHz; multiply by `1000` when a device requires hertz. Listeners run with CPU execution,
+so audio playback, file encoding, and Swing updates must not block that thread.
 
 
-[cpu]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugins/cpu/CPU.html
-[abstractCPU]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugins/cpu/AbstractCPU.html
-[memoryContext]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugins/memory/MemoryContext.html
-[edigen]: https://github.com/emustudio/edigen
-[initializationException]: {{ site.baseurl}}/emulib_javadoc/net/emustudio/emulib/plugins/PluginInitializationException.html
-[swingthread]: https://docs.oracle.com/javase/tutorial/uiswing/concurrency/dispatch.html
+[cpu]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/CPU.html
+[abstractCPU]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/AbstractCPU.html
+[debugger-column]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/ui/debugger/DebuggerColumn.html
+[cpu-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/CpuImpl.java
+[context-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/api/Context8080.java

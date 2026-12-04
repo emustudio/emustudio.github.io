@@ -1,118 +1,110 @@
 ---
 layout: default
+homepage: true
+description: "Write, run, and debug programs on vintage and teaching computers with emuStudio. Run an Intel 8080 Hello world! program on a MITS Altair 8800."
 ---
 
 {% include analytics.html category="root" %}
 
-<div class="jumbotron">
-    <div class="row">
-        <div class="col-lg-4">
-            <img alt="emuStudio-logo" class="img-responsive" src="{{ base }}files/images/logo-1.svg"/>
-        </div>
-        <div class="col-lg-8">
-            <h1>emuStudio</h1>
-            <p class="lead">
-                Free, cross-platform toy-computer emulation platform and framework. It targets the
-                "academic" sphere to help students or enthusiasts gaining the "know-how" and experiment with how
-                computers work.
-            </p>
-            <p>
-                <strong>Platform</strong>, because it supports full computer emulation "life-cycle".
-                From writing and compiling programs for the emulated machine, to running and debugging.
-                Examples of real computer emulators are <a href="{{ base }}documentation/user/altair8800">MITS
-                Altair8800</a>,
-                <a href="{{ base }}documentation/user/ssem">SSEM (a.k.a. "Baby")</a>. Abstract computers include:
-                <a href="{{ base }}documentation/user/ram">RAM</a>, <a href="{{ base }}documentation/user/rasp">RASP</a>,
-                and
-                <a href="{{ base }}documentation/user/brainduck">Brainfuck "emulator"</a>.
-            </p>
-            <p>
-                <strong>Framework</strong>, because it includes API and supporting back-end enabling developing new
-                computer emulators.
-                Good <a href="{{ base }}/documentation/developer/introduction">developer documentation</a> is a matter
-                of course.
-                As in real computers, emuStudio allows reusing existing components resulting in different computer
-                configurations.
-            </p>
+{% assign quickstart = '/documentation/user/first-experiment/' | relative_url %}
 
-            <a aria-label="Follow @{{ site.repository }} on GitHub"
-               class="github-button"
-               data-count-api="/users/{{ site.repository }}#followers"
-               data-count-aria-label="# followers on GitHub"
-               data-count-href="/{{ site.repository }}/followers"
-               data-style="mega"
-               href="https://github.com/{{ site.repository }}">Follow @emuStudio</a>
-            <a aria-label="Sponsor"
-               class="github-button"
-               data-style="mega"
-               href="https://github.com/sponsors/vbmacher">Sponsor</a>
+<section class="jumbotron home-intro" aria-labelledby="home-title">
+    <div class="row align-items-center">
+        <div class="col-lg-6">
+            <img class="home-logo" src="{{ base }}files/images/logo-1.svg" alt="emuStudio logo"
+                 width="295" height="287"/>
+            <h1 id="home-title">emuStudio</h1>
+            <p class="lead">Write, run, and debug programs on vintage computers with emuStudio.</p>
+            <div class="home-actions">
+                <a class="btn btn-primary" href="{{ base }}download/">Download emuStudio {{ site.data.roadmap.current_version }}</a>
+                <a class="btn btn-outline-primary" href="{{ quickstart }}">Quickstart</a>
+            </div>
         </div>
+        <figure class="col-lg-6 home-preview">
+            <div class="home-terminal">
+                <img src="{{ site.baseurl }}/documentation/user/assets/altair8800/quickstart/hello-world.png"
+                     alt="ADM-3A terminal displaying Hello world! in a message box" width="1024" height="836"/>
+            </div>
+            <figcaption>MITS Altair 8800 with an ADM-3A terminal in emuStudio {{ site.data.roadmap.current_version }}</figcaption>
+        </figure>
     </div>
-</div>
+</section>
 
-<h1>Getting started</h1>
+<section class="home-section" aria-labelledby="getting-started-title">
+    <h2 id="getting-started-title">Getting started</h2>
+    <ul class="home-workflows list-unstyled">
+        <li>
+            <a href="{{ base }}documentation/user/application/computer-schema" aria-labelledby="workflow-build">
+                <div class="home-workflow-image">
+                    <img src="{{ site.baseurl }}/documentation/user/assets/brainduck/brainduck-schema.png"
+                         alt="BrainDuck schema connecting a compiler, CPU, memory, and terminal" width="426" height="308"
+                         loading="lazy"/>
+                </div>
+                <h3 id="workflow-build">Build a virtual computer</h3>
+            </a>
+        </li>
+        <li>
+            <a href="{{ base }}documentation/user/application/main-window#write-and-compile-a-program" aria-labelledby="workflow-write">
+                <div class="home-workflow-image home-workflow-source">
+                    <img src="{{ site.baseurl }}/documentation/user/assets/application/source-code-editor.png"
+                         alt="Intel 8080 assembly code in the source editor" width="1280" height="900" loading="lazy"/>
+                </div>
+                <h3 id="workflow-write">Write and assemble programs</h3>
+            </a>
+        </li>
+        <li>
+            <a href="{{ base }}documentation/user/application/debugger-analysis" aria-labelledby="workflow-step">
+                <div class="home-workflow-image home-workflow-instructions">
+                    <img src="{{ site.baseurl }}/documentation/user/assets/application/debugger-demo-instructions.png"
+                         alt="Highlighted Intel 8080 instruction in the debugger" width="1280" height="900" loading="lazy"/>
+                </div>
+                <h3 id="workflow-step">Step through instructions</h3>
+            </a>
+        </li>
+        <li>
+            <a href="{{ base }}documentation/user/altair8800/software" aria-labelledby="workflow-software">
+                <div class="home-workflow-image home-workflow-terminal">
+                    <img src="{{ site.baseurl }}/documentation/user/assets/altair8800/software-cpm3.png"
+                         alt="CP/M 3 directory listing at the Altair terminal" width="900" height="728" loading="lazy"/>
+                </div>
+                <h3 id="workflow-software">Run real software</h3>
+            </a>
+        </li>
+        <li>
+            <a href="{{ base }}documentation/user/ssem/software#store-display-example" aria-labelledby="workflow-memory">
+                <div class="home-workflow-image home-workflow-display">
+                    <img src="{{ site.baseurl }}/documentation/user/assets/ssem/ssem-display.png"
+                         alt="Manchester Baby’s display showing an animation drawn in memory" width="456" height="440"
+                         loading="lazy"/>
+                </div>
+                <h3 id="workflow-memory">See memory in action</h3>
+            </a>
+        </li>
+        <li>
+            <a href="{{ base }}documentation/user/application/automation" aria-labelledby="workflow-automate">
+                <div class="home-workflow-image">
+                    <img src="{{ base }}files/images/automation-preview.png"
+                         alt="Headless emulation command and its compiler log" width="660" height="348" loading="lazy"/>
+                </div>
+                <h3 id="workflow-automate">Automate emulation</h3>
+            </a>
+        </li>
+    </ul>
+</section>
 
-<p>The following options might help you to get started with emuStudio.</p>
-
-<div class="card mb-3">
-    <div class="card-body">
-        <div class="row no-gutters">
-            <div class="col-md-2">
-                <i class="far fa-image fa-5x"></i>
-            </div>
-            <div class="col-md-8">
-                <h5 class="card-title">I want to see something first</h5>
-                <p class="card-text">If you are curious how emuStudio looks before installing it, we have some
-                    screenshots prepared.</p>
-                <a class="btn btn-primary" href="{{ base }}screenshots/">See Screenshots</a>
-            </div>
-        </div>
+<section class="home-section" aria-labelledby="support-title">
+    <h2 id="support-title">Support emuStudio</h2>
+    <div class="home-support">
+        <a aria-label="Follow @{{ site.repository }} on GitHub"
+           class="github-button"
+           data-count-api="/users/{{ site.repository }}#followers"
+           data-count-aria-label="# followers on GitHub"
+           data-count-href="/{{ site.repository }}/followers"
+           data-style="mega"
+           href="https://github.com/{{ site.repository }}">Follow @emuStudio</a>
+        <a aria-label="Sponsor"
+           class="github-button"
+           data-style="mega"
+           href="https://github.com/sponsors/vbmacher">Sponsor</a>
     </div>
-</div>
-
-<div class="card mb-3">
-    <div class="card-body">
-        <div class="row no-gutters">
-            <div class="col-md-2">
-                <i class="far fa-file-archive fa-5x"></i>
-            </div>
-            <div class="col-md-8">
-                <h5 class="card-title">Installation & run</h5>
-                <p class="card-text">The first step is to install emuStudio.</p>
-                <a class="btn btn-primary" href="{{ base }}download/">Go to Download page</a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="card mb-3">
-    <div class="card-body">
-        <div class="row no-gutters">
-            <div class="col-md-2">
-                <i class="far fa-list-alt fa-5x"></i>
-            </div>
-            <div class="col-md-8">
-                <h5 class="card-title">What can I do as a user?</h5>
-                <p class="card-text">emuStudio is easy to use. Still, a guidance to advanced user experience might be
-                    interesting.</p>
-                <a class="btn btn-primary" href="{{ base }}documentation/user/introduction">See User documentation</a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="card mb-3">
-    <div class="card-body">
-        <div class="row no-gutters">
-            <div class="col-md-2">
-                <i class="far fa-list-alt fa-5x"></i>
-            </div>
-            <div class="col-md-8">
-                <h5 class="card-title">I'm a developer</h5>
-                <p class="card-text">Developers and enthusiasts might try writing a custom emulator.</p>
-                <a class="btn btn-primary" href="{{ base }}documentation/developer/introduction">See Developer
-                    documentation</a>
-            </div>
-        </div>
-    </div>
-</div>
+</section>

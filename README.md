@@ -1,8 +1,25 @@
 # Welcome to emuStudio website!
 
 [![](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/vbmacher)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%20License%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)
 
-The website is built using GitHub pages, using Jekyll static site generator.
+The website is built using GitHub Pages with the [Jekyll](https://jekyllrb.com/) static-site generator.
+The project is organized as **three separate Jekyll sites** that are combined at build time:
+
+| Site | Source | Theme |
+|---|---|---|
+| Root website | Repository root | Custom (scotch-io) |
+| User documentation | `_documentation/user/` | [just-the-docs](https://github.com/pmarsceill/just-the-docs) |
+| Developer documentation | `_documentation/developer/` | [just-the-docs](https://github.com/pmarsceill/just-the-docs) |
+
+The build generates both documentation sites under `documentation/` and copies them into `_site/` with the root website.
+
+## Branches and publishing
+
+- `develop` is the default branch and holds unreleased website and documentation changes. Open feature and documentation pull requests against `develop`.
+- `main` holds the published website. GitHub Pages builds the root site from `main` and serves the generated guides committed under `documentation/`. [Live site](https://www.emustudio.net/)
+
+Both branches are protected from deletion.
 
 ## License
 
@@ -12,46 +29,57 @@ templates which might be released under different licenses:
 - [just-the-docs](https://github.com/pmarsceill/just-the-docs)
 - [scotch-io](https://github.com/scotch-io/scotch-io.github.io)
 
-## Setting up the environment
+## Prerequisites
 
-The website, user documentation and developer documentation are separate Jekyll sites. Dependencies of all three
-are maintained separately, in files:
-
-- Root `Gemfile` for the website,
-- `_documentation/user/Gemfile`
-- `_documentation/developer/Gemfile`
-
-It is good to have installed `bundle` application on your machine. Then, run the following command in each location
-where `Gemfile` is present:
+Install Ruby and Bundler (`gem install bundler`). From the repository root, install the site's dependencies.
 
 ```bash
 bundle install
 ```
 
-After successful execution, the website can be served locally with command:
+The documentation build installs each guide's dependencies from its own `Gemfile`.
+
+## Rake tasks
+
+The project uses a `Rakefile` as the single entry-point for all build and quality-assurance tasks.
+List every available task with:
 
 ```bash
-bundle exec jekyll s
-``` 
-
-Then, navigate the browser to http://localhost:4000/.
-
-## Building the website
-
-In order to build a production version of the site, run the build script:
-
-```bash
-build.sh
+bundle exec rake -T
 ```
 
-This will generate `_site` directory where you can find production version of the website along with the documentation.
-If you like to generate just user/developer documentation, run separate build scripts:
+| Task | Description |
+|---|---|
+| `rake build` | **Full production build** — lint → clean → build docs → build site → post-build lint |
+| `rake build:api` | Regenerate the bundled emuLib Javadoc from the sibling checkout; requires its build JDK |
+| `rake build:docs` | Build the user & developer documentation sub-sites |
+| `rake build:site` | Build the root Jekyll site |
+| `rake lint` | Run all **pre-build** lint checks |
+| `rake lint:post_build` | Run all **post-build** lint checks |
+| `rake lint:target_blank` | Verify reference-style links have `{:target="_blank"}` |
+| `rake lint:link_spaces` | Detect accidental spaces before `{:target="_blank"}` |
+| `rake lint:baseurl_slash` | Ensure `site.baseurl` usage is followed by `/` |
+| `rake lint:imagepath` | Detect unreplaced `{imagepath}` in generated HTML |
+| `rake lint:rendered_fragments` | Check internal fragment links in the built site, including template links |
+| `rake lint:broken_links` | Detect broken internal markdown links (files that don't exist) |
+| `rake clean` | Delete generated sites and Jekyll caches |
+| `rake serve` | Build both guides, then serve the website with live reload at http://localhost:4000/ |
 
-- `_documentation/user/build.sh` to generate user documentation
-- `_documentation/developer/build.sh` to generate developer documentation
+### Quick start
 
-Both documentations are generated into `documentation` directory. This directory must be committed to git, since
-the documentation won't be processed by GitHub pages, just the website.
+```bash
+# Full production build (lint + build + validate)
+bundle exec rake build
+
+# Development: build the guides and start the local server
+bundle exec rake serve
+
+# Run just the lint checks (no build)
+bundle exec rake lint
+```
+
+While the server runs, rebuild the guides with `bundle exec rake build:docs` after editing files under
+`_documentation/`. The root server watches the rendered copies under `documentation/`.
 
 ## Tools
 

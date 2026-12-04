@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Automation
-nav_order: 11
+nav_order: 2
 parent: MITS Altair8800
 permalink: /altair8800/automation
 ---
@@ -10,8 +10,7 @@ permalink: /altair8800/automation
 
 # Automation
 
-MITS Altair8800 computer is capable of running automatic emulation. Automation can operate in the
-interactive or non-interactive mode.
+Automate the Altair to compile and run a program from the launcher. Choose interactive mode for a terminal window or headless mode to supply input and collect output through files.
 
 In case of the non-interactive mode (`--no-gui` flag set in the command line), the input and output of the terminal
 ADM-3A will be redirected to files, instead of terminal GUI. The input/output file names are configurable, please refer
@@ -36,7 +35,7 @@ The following command will emulate the computer and run "reverse text" program o
 
 - computer configuration "MITS Altair8800" (file `config/MITSAltair8800.toml`) will be loaded
 - input file for compiler is one of the examples
-- (`--auto`) automatic emulation will be executed
+- (`auto`) automatic emulation will be executed
 - (`--no-gui`) non-interactive mode will be set
 
 After the program finishes, emuStudio is closed. The program output will be in the file `adm3A-terminal.out`:
@@ -44,35 +43,24 @@ After the program finishes, emuStudio is closed. The program output will be in t
 {:.code-example}
 ```
 Reversed text ...
+
 Enter text: Hello, world!
+
 !dlrow ,olleH
 ```
 
-Console will contain additional information about the emulation progress:
+The console reports emulation progress. Logging prefixes and plugin details depend on the logging configuration:
 
 {:.code-example}
 ```
 [INFO] [88-SIO, device=LSI ADM-3A terminal] Device was attached
 [INFO] Starting emulation automation...
 [INFO] Emulating computer: MITS Altair8800
-[INFO] Compiler: Intel 8080 Assembler, version 0.41
-[INFO] CPU: Intel 8080 CPU, version 0.41
-[INFO] Memory: Byte-cell based operating memory, version 0.41
-[INFO] Memory size: 65536
-[INFO] Device: MITS 88-DCDD, version 0.41
-[INFO] Device: MITS 88-SIO, version 0.41
-[INFO] Device: LSI ADM-3A terminal, version 0.41
 [INFO] Compiling input file: examples/as-8080/reverse.asm
 [INFO] Compiler started working.
-[INFO] [INFO   ] Intel 8080 Assembler, version 0.41
-[INFO] [INFO   ] Compile was successful.
-	Output: /home/emuStudio/examples/as-8080/reverse.hex
-	Program starts at 0x03E8
-[INFO] [INFO   ] Compiled file was loaded into memory.
 [INFO] Compilation finished.
 [INFO] Resetting CPU...
 [INFO] Running emulation...
 [INFO] Normal stop
-[INFO] Instruction location = 0x41C
 [INFO] Emulation completed
 ```

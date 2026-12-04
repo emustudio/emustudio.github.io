@@ -1,7 +1,7 @@
 ---
 layout: default
 title: CPU "brainduck-cpu"
-nav_order: 3
+nav_order: 4
 parent: BrainDuck
 permalink: /brainduck/cpu
 ---
@@ -10,25 +10,32 @@ permalink: /brainduck/cpu
 
 # CPU "brainduck-cpu"
 
-BrainDuck CPU is used as a part of BrainDuck computer, which acts as the interpreter of BrainDuck instructions. Those
-instructions correspond with brainfuck language.
+Use the CPU status panel to follow BrainDuck's instruction pointer, data pointer, and active cell. Step through a short program to see how each instruction changes the tape.
 
 The program which is going to be executed is read from the operating memory, so the CPU must be connected with
 memory (`byte-mem`) to work properly.
 
-Also, optionally (but commonly) it should be connected with I/O device (`vt100-terminal`), so input/output can be
-received/send from/to the device. Only one device can be used.
+Connect one I/O device, normally `vt100-terminal`, to run programs that read input or write output.
 
-The CPU provides a basic user interface in the form of the status panel, which is visible in the emulator panel in the
-main window.
+The CPU status panel appears on the **Emulator** tab in the main window.
 
-Breakpoints are supported, so as "jump" to a specific location (which might be dangerous to use).
+The CPU supports breakpoints and jumping to a specific address. Jumping into the middle of a program can leave its
+data pointer and loop state inconsistent.
 
 ## Status panel
 
 In the following image, you can see the status panel of `brainduck-cpu`.
 
-![BrainDuck CPU status panel]({{ site.baseurl }}/assets/brainduck/status-panel.png)
+![BrainDuck CPU status panel]({{ site.baseurl }}/assets/brainduck/status-panel.png){: style="max-width: 520px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **IP**. Inspect the next program instruction address. |
+| <span class="circle">2</span> | **P**. Inspect the data pointer. |
+| <span class="circle">3</span> | **Pointee**. Inspect the byte at the data pointer. |
+| <span class="circle">4</span> | **Runtime status**. Inspect measured execution time and the current loop nesting level. |
+| <span class="circle">5</span> | **Memory preview**. Inspect nearby data cells. |
 
 It is split into three parts. Within the 'Internal status' part, there is shown content of registers `IP` and `P`.
 Register `IP` does not have a counterpart in brainfuck. IP stands for "instruction pointer". The content is pointing at
@@ -42,9 +49,9 @@ the middle of the program `[[-]]`, to the `-` instruction, the loop level is 2.
 
 ## Running brainfuck programs
 
-It is very important to reset the CPU after each source code compilation. The reason is that after compilation
-register `P` is not changed. It therefore might point somewhere into compiled code in the memory. If the program was
-executed, changes in data would corrupt the program itself.
+**Save & Compile source file** resets the CPU automatically after compilation. If you load a compiled memory image
+directly or invoke a compiler outside this workflow, reset the CPU before running it. Otherwise, register `P` can
+still point into the new program, and data writes can overwrite its instructions.
 
-Resetting CPU would move the `P` register after the first occurrence of a memory cell with value `0`. The value `0` in
-BrainDuck CPU represents halt instruction, which corresponds to EOF in brainfuck.
+Reset scans from the program's start address for the first memory cell containing `0`, then places `P` immediately
+after it. In BrainDuck machine code, `0` is the halt instruction that terminates a compiled program.

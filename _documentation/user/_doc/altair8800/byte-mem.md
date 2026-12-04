@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Memory "byte-mem"
-nav_order: 5
+nav_order: 7
 parent: MITS Altair8800
 permalink: /altair8800/byte-mem
 ---
@@ -9,6 +9,8 @@ permalink: /altair8800/byte-mem
 {% include analytics.html category="Altair8800" %}
 
 # Operating memory "byte-mem"
+
+Use byte memory to inspect and edit bytes, load images, and configure banks or ROM ranges. The debugger shows CPU-visible instructions, and the memory window lets you select which bank to inspect.
 
 This plugin emulates an operating memory with various features. It can be used for any virtual computer which can
 benefit from the following basic properties:
@@ -26,49 +28,69 @@ Besides, the memory supports these additional features:
 
 There are also some "interactive" features:
 
-- Manual loading/saving memory images in either binary or Intel HEX format
+- Manual loading of program images in either binary or Intel HEX format
 - Ability to automatically load a memory image at startup
 - Intuitive control using keystrokes, and nice visual presentation of the data
 
-This operating memory is (for now) used only in an 8-bit emulator of MITS Altair8800. However, it is possible to develop
-an emulator that can benefit from it.
+This operating memory is used in the [MITS Altair8800]({{ site.baseurl }}/altair8800/) and
+[ZX Spectrum 48K]({{ site.baseurl }}/zxspectrum48k/) emulators. However, it is possible to develop
+other emulators that can benefit from it.
 
-## GUI overview
+## Open and use the device
 
-To open the memory GUI (graphical user interface), click at the right-most icon in the debug toolbar, on the Emulator
-panel. The window is shown, as in the following image:
+Open **Emulator → Show memory…** to browse bytes, inspect banks, and load images.
 
-![Byte operating memory]({{ site.baseurl }}/assets/altair8800/byte-mem.png)
+![Byte memory window with the toolbar, byte table, page and bank controls, and selected value]({{ site.baseurl }}/assets/altair8800/byte-mem.png)
 
-{: .list}
-| <span class="circle">1</span> | Open a memory image. Current memory content which does not overlap with the loaded data will be kept.
-| <span class="circle">2</span> | Dump (save) whole memory content into a file.
-| <span class="circle">3</span> | Go to address. The address can be either in decimal, hexadecimal (prefix `0x`) or octal (prefix `0`) format.
-| <span class="circle">4</span> | Find a sequence. A dialog shows up where user can find either a plain text or sequence of bytes in the memory.
-| <span class="circle">5</span> | Toggle ASCII mode (ASCII mode means to render characters instead of character codes)
-| <span class="circle">6</span> | Erases all memory content.
-| <span class="circle">7</span> | Shows memory settings
-| <span class="circle">8</span> | By double-clicking on a memory cell it is possible to edit it and change its value. The value can be either in decimal, hexadecimal (prefix `0x`) or octal (prefix `0`) format.
-| <span class="circle">9</span> | Page of the memory view. The whole memory cannot be shown in single window, because it can be quite large, so it is split into pages. This split is just visual.
-| <span class="circle">10</span> | If the memory has set up [memory banks][memoryBanks], it is possible to change the view to different bank. Switching in here has no effect on the emulator and on the active bank.
-| <span class="circle">11</span> | Displays the data of the selected cell in various formats.
+{: .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Toolbar**. Load an image, go to an address, find data, switch to ASCII, erase memory, or open settings. |
+| <span class="circle">2</span> | **Byte table**. Select an address or edit a writable byte. |
+| <span class="circle">3</span> | **Page and bank controls**. Browse memory or inspect a different physical bank. |
+| <span class="circle">4</span> | **Selected byte**. Read the address, numeric values, symbol, and label for the selected cell. |
 
-Generally, it is possible to move around the cells using keystrokes (arrows). If the user presses some other
-letter/number key, a small text field appears allowing to edit the current value. When editing
-is finished, the user can press <kbd>ENTER</kbd> key to confirm it, or <kbd>ESC</kbd> key to discard the editing.
+Use **Load image file...** to load binary or Intel HEX data, **Go to address** to select a cell, and **Find sequence**
+to search for text or bytes. **Find next** and **Find previous** move between matches. **ASCII mode** switches between
+characters and byte values. **Erase memory** clears the content, and **Settings** opens bank, ROM and startup-image
+settings.
+
+The memory table supports page navigation and shows the selected cell's address, byte value and character.
+The **Bank** selector changes the inspection bank without switching the CPU's active bank.
+
+1. Select a cell or move to it with the arrow keys.
+2. Type the new value to begin editing.
+3. Press <kbd>Enter</kbd> to apply the change or <kbd>Esc</kbd> to cancel.
+
+### Finding repeated matches
+
+The Find dialog accepts either text or a byte sequence. After the first match, press <kbd>F3</kbd> to select the next
+match or <kbd>Shift</kbd>+<kbd>F3</kbd> to select the previous one. Search wraps at both ends of memory. The status text
+shows the current match number and total count, making repeated data easy to navigate without reopening the dialog.
+
+Loading can take place in the background. The selected action stays disabled until both the file operation
+and its completion callback finish, preventing an accidental second request while the GUI is still updating.
 
 ## Memory settings
 
 Settings window can be opened by clicking on "settings" icon in the main GUI window:
 
-![Memory settings]({{ site.baseurl }}/assets/altair8800/byte-mem-settings.png)
+![Memory settings]({{ site.baseurl }}/assets/altair8800/byte-mem-settings.png){: style="max-width: 854px; width: 100%; height: auto;" }
 
-{: .list}
-| <span class="circle">1</span> | Settings for memory bank-switching
-| <span class="circle">2</span> | Settings for ROM areas
-| <span class="circle">3</span> | If checked, settings for ROM areas will be saved to the configuration file
-| <span class="circle">4</span> | List of memory images which will be loaded at startup
-| <span class="circle">5</span> | The button will save and apply the settings
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Banks count**. Set the number of memory banks. |
+| <span class="circle">2</span> | **Common boundary**. Set the first address shared through bank 0. |
+| <span class="circle">3</span> | **ROM ranges**. Review read-only address ranges. |
+| <span class="circle">4</span> | **Remove ROM range**. Remove the selected read-only range. |
+| <span class="circle">5</span> | **Add ROM range**. Enter the first and last protected addresses. |
+| <span class="circle">6</span> | **Apply at startup**. Save ROM ranges in the configuration for the next start. |
+| <span class="circle">7</span> | **Startup images**. Review each image’s path, load address, and bank. |
+| <span class="circle">8</span> | **Add image**. Add an image to the startup list. |
+| <span class="circle">9</span> | **Remove image**. Remove the selected startup image. |
+| <span class="circle">10</span> | **Load now**. Load the selected image immediately. |
+| <span class="circle">11</span> | **Save**. Save the memory settings. Bank changes take effect after reopening the computer. |
 
 ### ROM areas
 
@@ -106,14 +128,14 @@ Also, it was very common that some part of the address space still kept some com
 out. This part is called a "common" part. In emuStudio, common part starts with the `Common` address (as it can be seen
 in the Settings dialog image above) and ends till the rest of the CPU address space (or memory end).
 
-To summarize, let's consider an example. If a CPU is 8-bit, it means it has address space of size 2^8 - i.e. it can
-access memory from address 0 to (2^8 - 1). If the memory was larger, CPU just doesn't allow to access higher memory
-cells. So memory bank-switching is coming for the rescue. If the memory has 2 MB, we require `2^log2(2MB) = 2^21`
-addresses. So, if we won't have any common address space, we require `ceil(21 / 8) = 3` banks:
+An 8-bit CPU need not have an 8-bit address bus. The Intel 8080 and Z80 use **16-bit addresses**, so they can address
+64 KiB (`0000h`–`FFFFh`) at a time. To expose 2 MiB through that address space without a common region requires
+`2 MiB / 64 KiB = 32` equal-sized banks. Each bank appears at the same guest addresses; selecting a bank changes which
+storage those addresses refer to.
 
-- bank 0: maps from 0 - (2^8 - 1)
-- bank 1: maps from 2^8 - (2^16 - 1)
-- bank 2: maps from 2^16 - (2^21 - 1)
+In `byte-mem`, `size` is the size of **each bank**. Below `commonBoundary`, accesses use the selected bank;
+at or above it, accesses always use bank 0. With the default boundary of 0, the entire address space is common.
+Set the boundary to `size` for completely separate banks.
 
 ## Configuration file
 
@@ -122,14 +144,33 @@ The following table shows all the possible settings of byte-mem plugin:
 |---
 |Name | Default value | Valid values | Description
 |-|-|-|-
-|`banksCount`      | 0 | >= 0 | Number of memory banks
-|`commonBoundary`  | 0 | >= 0 and < mem size | Address from which the banks are shared
-|`memorySize`      | 65536 | > 0 | Memory size in bytes
+|`banksCount`      | 1 | > 0 | Number of memory banks
+|`commonBoundary`  | 0 | >= 0 and <= mem size | First common address; the bank size means no common region
+|`size`            | 65536 | Positive integer or quoted positive size | Size of each bank in bytes. Strings can use `K` (1024) or `M` (1048576).
 |`ROMfrom`(i)      | N/A | >= 0 and < mem size | Start of the i-th ROM area
 |`ROMto`(i)        | N/A | >= `ROMfrom`(i) and < mem size | End of the i-th ROM area
-|`imageName`(i)    | N/A | file path | The i-th memory image file name. If it ends with `.hex` suffix, it will be loaded as Intel HEX format, otherwise as binary
+|`imageName`(i)    | N/A | file path | The i-th memory image file name; format is selected by extension
 |`imageAddress`(i) | N/A | >= 0 and < mem size | The i-th memory image load address
+|`imageBank`(i)    | 0 | 0 to `banksCount - 1` | Bank into which the i-th image is loaded
 |---
+
+`size` is the preferred bank-size key. The legacy `memorySize` key accepts the same positive values. If both keys
+are present, `size` takes precedence.
+
+Use concrete keys such as `imageName0`, `imageAddress0`, and `imageBank0`. Number image entries and ROM ranges
+consecutively from 0: loading stops at the first missing name/address pair or ROM endpoint pair. ROM endpoints are
+inclusive. Images are loaded before the startup ROM protections are applied. Relative image paths use the host working
+directory.
+
+For example, `size = "64K"` allocates 65,536 bytes per bank and `size = "1M"` allocates 1,048,576 bytes.
+Suffixes are case-insensitive; unsuffixed strings use decimal or hexadecimal notation such as `"65536"` or `"0x10000"`.
+
+Intel HEX images carry their own addresses; binary images use `imageAddressN`. Extensions `.bin`, `.com`, `.out`, and
+`.rom`, as well as unknown extensions, select the binary loader. TAP and TZX loaders copy data paired with a CODE
+header to its declared address. The TZX memory loader accepts standard-speed (`10h`) and turbo-speed (`11h`) data
+blocks. Loading succeeds with the target bank active. If loading fails, emuStudio restores the previous bank and keeps
+bytes written by any earlier complete blocks. To run a Spectrum ROM loader with tape timing, use the
+[Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player).
 
 ## Using memory in custom computers
 
@@ -148,10 +189,10 @@ named `net.emustudio.plugins.memory.bytemem.api.ByteMemoryContext`:
 ```java
 ...
 
-public void initialize(SettingsManager settings){
-        ByteMemoryContext mem=contextPoolImpl.getMemoryContext(pluginID,ByteMemoryContext.class);
-        ...
-        }
+public void initialize() throws PluginInitializationException {
+    ByteMemoryContext mem = applicationApi.getContextPool().getMemoryContext(pluginID, ByteMemoryContext.class);
+    ...
+}
 ```
 
 The memory context has the following content:
@@ -253,6 +294,6 @@ public interface ByteMemoryContext extends MemoryContext<Byte> {
 }
 ```
 
-[pluginInitialize]: /documentation/developer/emulib_javadoc/net/emustudio/emulib/plugins/Plugin.html#initialize()
+[pluginInitialize]: /documentation/developer/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#initialize()
 [developerDoc]: /documentation/developer/introduction/
 [memoryBanks]: {{ site.baseurl }}/altair8800/byte-mem#memory-bank-switching

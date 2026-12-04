@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Compiler "raspc-rasp"
-nav_order: 1
+nav_order: 2
 parent: RASP
 permalink: /rasp/raspc-rasp
 ---
@@ -10,11 +10,28 @@ permalink: /rasp/raspc-rasp
 
 # Compiler "raspc-rasp"
 
-RASP compiler has a very simple assembler-like language, consisting of direct reading/writing from/to registers or
-input/output tape. Also, there are three control-flow instructions. Syntax is very similar to RAM machine, just RASP 
-doesn't support indirect addressing.
+Write RASP programs with direct register access, tape input and output, and conditional jumps. Compile them in emuStudio or run the compiler from the command line.
 
 Source code files end with `.rasp` extension; compiler output uses extension `.brasp`.
+
+## Compile from the command line
+
+Run the compiler from the emuStudio installation directory:
+
+```
+java -cp "compiler/*:memory/*:lib/*" net.emustudio.plugins.compiler.rasp.Runner --output program.brasp program.rasp
+```
+
+On Windows, replace the classpath separators `:` with `;`. Options are `--output`/`-o`, `--help`/`-h`, and `--version`/`-v`. Put options before the input filename.
+Without `--output`, the compiler uses the input filename with the `.brasp` extension. This compiles a file;
+it does not start a virtual computer. Use [automation]({{ site.baseurl }}/application/automation) to compile and run.
+
+## Numeric limits
+
+This implementation uses signed 32-bit integers (`-2147483648` through `2147483647`) for numeric values. Arithmetic
+can overflow this range; it does not provide the unbounded integers of the theoretical machine. Integer division
+truncates toward zero. Avoid dividing by zero, which stops execution with an error. Register indices must be
+non-negative.
 
 ## Language syntax
 
@@ -30,25 +47,21 @@ INSTRUCTIONS section
 
 ### Input section
 
-The `INPUT` section contains definitions the content of input tape - one or more lines in the form:
+The `INPUT` section defines the input tape with one or more lines of the form:
 
 {:.code-example}
 ```
 <input> ITEMS
 ```
 
-where `ITEMS` is a space-separated list of inputs. Each input is one word - it might be any number or string. Strings
-must be in quotes - single (`'`) or double (`"`).
+where `ITEMS` is a space-separated list of signed integers. Decimal, hexadecimal (`0x` prefix or `h` suffix),
+octal (`o`/`q` suffix), and binary (`b` suffix) forms are supported. Unlike RAM, RASP does not accept string inputs.
 
-For example, the input section might be:
-
-{:.code-example}
 ```
-    <input> 1 2 3 'hello' 'world!'
+<input> 1 2 3 -4 0x10
 ```
 
-In this case, there are five inputs: numbers 1,2,3, then word "hello" and the last one is "world!". Note floating-point
-numeric values are not supported.
+These are five input values. Floating-point values are not supported.
 
 ### ORG section
 
@@ -61,8 +74,9 @@ org 5   ; sets next address to 5
 read 0
 ```
 
-By default, if ORG is not specified in the beginning of the program, it is added implicitly as `ORG 20`. It is because
-registers in RASP are stored in memory (R0 at address 0, etc.), so this implicit ORG pre-allocates 20 registers.
+Without an initial `ORG`, instructions start at address 20. This leaves addresses 0–19 available for registers, including
+the accumulator at address 0. Registers and program share memory; writing a register that overlaps the program changes
+its instructions or operands.
 
 ### Instructions section
 
@@ -84,12 +98,11 @@ double-dash (`--`) or double-slash (`//`). A one-line comment continues to the e
 start with `/*` characters and end with `*/` characters. In-between there can be multiple lines of text, all treated
 as comment.
 
-An instructions consists of the operation code, optionally followed by an operand separated with at least one
-space (` `), but not with a newline.
+An instruction consists of an operation code and, where required, an operand. Separate them with spaces or tabs on the
+same line.
 
-Operation code is expressed as an abbreviation of corresponding operation (e.g. `SUB` for SUBtraction). An operand can
-be one of three types: constant (`=i`), direct operand (`i`), where `i` specifies the register index on tape and
-label, pointing to the address in memory.
+The operation code abbreviates the operation (for example, `SUB` for subtraction). An operand can be a constant (`=i`),
+a direct register address (`i`), or a label naming a memory address. Jump instructions require labels.
 
 The following table describes all possible instructions, usable in the RASP simulator:
 
@@ -123,6 +136,8 @@ For example, this is a valid program:
 ; N! (factorial)
 ; Program reads an integer number from the input tape, calculates its factorial and prints the result
 ; onto the output tape.
+
+<input> 5
 
 org 5 ; reserve 5 registers
 

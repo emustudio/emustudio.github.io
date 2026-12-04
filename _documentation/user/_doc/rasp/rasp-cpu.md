@@ -1,7 +1,7 @@
 ---
 layout: default
 title: CPU "rasp-cpu"
-nav_order: 2
+nav_order: 3
 parent: RASP
 permalink: /rasp/rasp-cpu
 ---
@@ -10,27 +10,33 @@ permalink: /rasp/rasp-cpu
 
 # CPU "rasp-cpu"
 
-This plugin is the core of the emulation/simulation. Even if we're supposed to talk about the RASP simulator, because
-emulation is connected more with imitation of real hardware than the abstract machine, there is a plugin that calls
-itself a RASP CPU. It is really not accurate, but CPU nowadays means something as the
-main or core engine of the computation which the machine does. So the name got stuck rather with this convention.
+Use the CPU status panel to follow the next instruction while you step through a RASP program. Inspect the memory window for the numeric words that hold both code and data.
 
-The plugin strictly requires a `rasp-mem`, and two instances of `abstract-tape` plugins, representing the input and 
-output tapes. After boot, the CPU assigns the specific meaning to each tape.
+The `rasp-cpu` plugin executes RASP instructions. Although RASP is an abstract machine, emuStudio uses the same CPU plugin
+interface as it does for physical processors.
 
+The plugin requires `rasp-mem` and two instances of `abstract-tape`. At startup, the CPU assigns them to input and output,
+in the order of the `[[DEVICE]]` entries in the computer configuration.
+The bundled RASP configuration supplies these connections. Both tapes accept integer symbols only.
 
 ## Status panel
 
 In the following image, you can see the status panel of `rasp-cpu`.
 
-![RAM CPU status panel]({{ site.baseurl }}/assets/rasp/rasp-cpu-status.png)
+![RASP CPU status panel]({{ site.baseurl }}/assets/rasp/rasp-cpu-status.png){: style="max-width: 214px; width: 100%; height: auto;" }
 
-It is split into three parts. Within the 'Internal status' part, there is shown the content of registers `R0`
-(accumulator) and `IP`. Register `IP` is the position of the program memory head. It stands for "instruction pointer". It
-is pointing at the next instruction being executed.
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **R0**. Inspect the accumulator. |
+| <span class="circle">2</span> | **IP**. Inspect the next instruction address. |
+| <span class="circle">3</span> | **Next input**. Preview the next input symbol. |
+| <span class="circle">4</span> | **Last output**. Inspect the most recently written output symbol. |
 
-The input/output part shows the next unread symbol ("next input"), and the last symbol written to the output tape ("last
-output"). This is just for convenience; it is possible to see the same values in particular tape devices.
+**Internal status** shows `R0` (the accumulator) and `IP` (the instruction pointer). `IP` is the memory address of the next
+instruction.
 
-The last part, "Run state", shows in which state the whole emulation is, and it is common to all emulators in emuStudio.
-The state "breakpoint" means that the emulation is paused.
+The input/output section shows the next unread symbol ("next input") and the last symbol written to the output tape
+("last output"). The tape windows show the same values.
+
+**Run state** shows the emulation state, as in other emuStudio CPU plugins. The state "breakpoint" means execution is paused.

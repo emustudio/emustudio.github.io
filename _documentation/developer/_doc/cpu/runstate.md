@@ -10,58 +10,28 @@ permalink: /cpu/runstate
 
 # Run states
 
-Emulator "life" is a state machine. A state machine reacts on asynchronous events, which make the machine to transition
-the current state to another state. In emuStudio, whole emulation "state" depends on CPU run state. The run state is a
-name for the following states: `breakpoint` (starting state), `running`, `stopped` (more variants).
+Return a [CPU.RunState][runstate]{:target="_blank"} from the plugin's execution methods. emuStudio uses the
+result to update the debugger and decide which commands are available.
 
-The state machine, how it should work, can be seen in the following diagram:
+![Common run, step, pause, stop, and reset transitions]({{ site.baseurl }}/assets/runstate.svg)
 
-![runstate]({{ site.baseurl }}/assets/runstate.svg)
+- A successful reset leaves the machine ready to run or step (`STATE_STOPPED_BREAK`).
+- When an instruction completes normally, return `STATE_RUNNING`. Run continues. After a single step,
+  emuStudio puts the machine back into `STATE_STOPPED_BREAK`.
+- Return `STATE_STOPPED_NORMAL` when the guest stops. A processor that halts until the next interrupt may keep running.
+- Report `STATE_STOPPED_ADDR_FALLOUT` for an invalid address or `STATE_STOPPED_BAD_INSTR` for an invalid instruction.
+  `AbstractCPU` also turns exceptions into a stop state and reports the original exception.
 
-The states of the state machine are encoded into an enum [CPU.RunState][runstate]{:target="_blank"} in emuLib:
+## Thread ownership and completion
 
-{:.code-example}
-```java
-public static enum RunState {
-    STATE_STOPPED_NORMAL("stopped"),
-    STATE_STOPPED_BREAK("breakpoint"),
-    STATE_STOPPED_ADDR_FALLOUT("stopped (address fallout)"),
-    STATE_STOPPED_BAD_INSTR("stopped (instruction fallout)"),
-    STATE_RUNNING("running");
+emuStudio calls the CPU on its own worker. Run `execute()` on that thread and return when its instruction loop exits.
+Check for interruption in the loop and preserve it when handling interrupted waits. Pause, stop, reset, and close
+wait for execution to exit before proceeding. Pause returns to a resumable state and Stop ends the run, unless the
+engine already reported a guest stop or error.
 
-    ...
-}
-```
+Use `CPUContext.CPUListener` if a view needs to update when execution or the current instruction changes. Remove the
+listener when the view closes and send Swing updates to the event-dispatch thread.
 
-Implementation of the state machine is a sole responsibility of CPU plugin. emuStudio has some expectations of it, like:
-
-- initial run state should be `STATE_STOPPED_BREAK`
-- calling `reset()` should set the run state to `STATE_STOPPED_BREAK`
-- calling `pause()` if the current state is not one of `STATE_STOPPED_(how)` variant, it should set the run state
-  to `STATE_STOPPED_BREAK`. Otherwise, do nothing.
-- calling `step()` if the current state is one of `STATE_STOPPED_(how)` (except `STATE_STOPPED_BREAK`), it should do
-  nothing. Otherwise, it should set the run state to:
-    - `STATE_STOPPED_BREAK`, if the execution of the current instruction did not cause error, or it wasn't a "halt"
-      instruction.
-    - `STATE_STOPPED_(how)` state, where `(how)` should be replaced by:
-        - `BAD_INSTR` - if unknown instruction was encountered
-        - `ADDR_FALLOUT` - if instruction pointed to unknown or forbidden memory location
-        - `NORMAL` - if the instruction was "halt" causing CPU to "halt"
-- calling `run()` should set the state to `STATE_RUNNING` and run instructions "infinitely", upon external event or some
-  error, in which case it should set the state to:
-    - `STATE_STOPPED_BREAK` - if external call `pause()` method
-    - `STATE_STOPPED_(how)` state, where `(how)` should be replaced by:
-        - `BAD_INSTR` - if unknown instruction was encountered
-        - `ADDR_FALLOUT` - if instruction pointed to unknown or forbidden memory location
-        - `NORMAL` - if the instruction was "halt" causing CPU to "halt"
-- calling `stop()` if the current state is one of `STATE_STOPPED_(how)` (except `STATE_STOPPED_BREAK`), it should do
-  nothing. Otherwise, it should set the state to `STATE_STOPPED_NORMAL`.
-
-If the CPU plugin root class implements [CPU][cpu]{:target="_blank"} interface, it is its responsibility to notify CPU
-run state changes and manage run state "listeners". But if the plugin root class extends 
-[AbstractCPU][abstractCPU]{:target="_blank"}, it does not have care about listeners and run state notifications,
-because the class implements it.
-
-[runstate]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugins/cpu/CPU.RunState.html
-[cpu]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugins/cpu/CPU.html
-[abstractCPU]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugins/cpu/AbstractCPU.html
+[runstate]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/CPU.RunState.html
+[cpu]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/CPU.html
+[abstractCPU]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/AbstractCPU.html

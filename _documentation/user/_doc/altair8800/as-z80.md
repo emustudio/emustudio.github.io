@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Assembler "as-z80"
-nav_order: 2
+nav_order: 4
 parent: MITS Altair8800
 permalink: /altair8800/as-z80
 ---
@@ -10,8 +10,15 @@ permalink: /altair8800/as-z80
 
 # Assembler "as-z80"
 
-The assembler syntax is similar to `as-8080` assembler. Z80 instructions described [here][asz80]{:target="_blank"}.
-Assembler supports the following features:
+Assemble Z80 source in emuStudio or from the command line. The same syntax and directives apply to the Altair and ZX Spectrum configurations.
+
+NOTE: This assembler plugin is shared across multiple virtual computers. It is used in both
+[MITS Altair8800]({{ site.baseurl }}/altair8800/) (with Z80 CPU) and
+[ZX Spectrum 48K]({{ site.baseurl }}/zxspectrum48k/) computers.
+{: .info}
+
+The assembler uses syntax similar to `as-8080`. The [Z80 manual][asz80]{:target="_blank"} describes the CPU's
+instructions. The assembler supports:
 
 - macros (unlimited nesting)
 - include other files support
@@ -21,10 +28,10 @@ Assembler supports the following features:
 - literals and expressions in various radixes (bin, dec, hex, oct)
 - output is in [Intel HEX][intelhex]{:target="_blank"} format
 
-## Running from the command line
+## Compile from the command line
 
-The assembler is provided as part of emuStudio, and usually it is run from GUI. But it can be run also from the command
-line, as follows:
+The assembler runs from the source editor or the command line. Run these commands from the emuStudio installation
+directory:
 
 - on Linux:
 ```
@@ -54,11 +61,11 @@ as follows:
 |Type | Description
 |-|-
 | Keywords | instruction names; preprocessor directives (`org`, `equ`, `var`, `macro`, `endm`, `include`, `if`, `endif`); data definitions (`db`, `dw`, `ds`); CPU registers
-| Identifiers | `([a-zA-Z_\?@])[a-zA-Z_\?@0-9]*` except keywords
-| Labels |
+| Identifiers | `[a-zA-Z_?@.][a-zA-Z_?@.0-9]*` except keywords
+| Labels | An identifier followed by `:` |
 | Constants | strings or integers
-| Operators | `+`, `-`, `*`, `/`, `=`, `%`, `&`, `\|`, `!`, `~`, `<<`, `>>`, `>`, `<`, `>=`, `<=`
-| Comments | semi-colon (`;`) with text after it until the end of the line
+| Operators | `+`, `-`, `*`, `/`, `=`, `%`, `&`, `\|`, `^`, `~`, `<<`, `>>`, `>`, `<`, `>=`, `<=`
+| Comments | `;`, `#`, `--`, or `//` through the end of the line; `/* … */` for block comments
 |---
 
 ### Constants
@@ -71,12 +78,13 @@ using regexes:
 - octal numbers: `[0-7]+[oOqQ]`
 - hexadecimal numbers: `[0-9][0-9a-fA-F]*[hH]` or `0[xX][0-9a-fA-F]+`
 
-Characters or strings must be enclosed in double-quotes, e,g,: `LD E, "*"`
+Characters or strings can be enclosed in single or double quotes, e.g. `LD E, "*"`.
 
 ### Identifiers
 
-Identifiers must fit to the following regex: `([a-zA-Z_\?@])[a-zA-Z_\?@0-9]*`. It means, that it has to start with a
-letter a-z (or A-Z) or the at-sign (`@`). Then, it can be followed by letters, at-sign, or numbers.
+Identifiers must fit to the following regex: `[a-zA-Z_?@.][a-zA-Z_?@.0-9]*`. It means, that it has to start with a
+letter a-z (or A-Z), underscore (`_`), question mark (`?`), at-sign (`@`), or dot (`.`). Subsequent
+characters can also be digits.
 
 However, they must not equal to any keyword.
 
@@ -85,16 +93,14 @@ of another kind. For example, the following code is not valid
 
 ```
 label:
-label set 1
+label var 1
 ```
 
-At first the identified `label` is used for definition of a label, and on the second row the same identifier is used
-for definition of a variable. This is not allowed and will produce an error.
+The first line defines `label` as a label; the second tries to reuse it as a variable, which produces an error.
 
 ## Instructions syntax
 
-The program is basically a sequence of instructions. The instructions are separated by a new line. The instruction have
-optional and mandatory parts, e.g.:
+Write each instruction on a separate line. An instruction has these optional and required parts:
 
 {:.code-example}
 ```
@@ -169,12 +175,12 @@ There exist several operators, such as:
 |`/`  | Integer division.
 |`=`  | Comparison for equality. Returns 1 if operands equal, 0 otherwise. Example: `DB 2 = 2`; evaluates to `DB 1`.
 |`%`  | Remainder after integer division. Example `DB 4 mod 3`; evaluates to `DB 1`.
-|`&`  | Logical and.
-|`\|` | Logical or.
-|`~`  | Logical xor.
-|`!`  | Logical not.
-|`<<` | Shift left by 1 bit. Example: `DB 1 SHL 3`; evaluates to `DB 8`
-|`>>` | Shift right by 1 bit.
+|`&`  | Bitwise AND.
+|`\|` | Bitwise OR.
+|`^`  | Bitwise XOR.
+|`~`  | Bitwise complement (also written `NOT`).
+|`<<` | Shift left by the number of bits in the right operand. Example: `DB 1 SHL 3`; evaluates to `DB 8`
+|`>>` | Shift right by the number of bits in the right operand.
 |`>`  | Greater than. Example: `DB 3 > 2`; evaluates to `DB 1`
 |`<`  | Less than.
 |`>=` | Greater or equal than.
@@ -186,23 +192,26 @@ Operator priorities are as follows:
 |---
 |Priority | Operator | Type
 |-|-|-
-| 1 | `( )`       | Unary
-| 2 | `*`, `/`, `%`, `<<`, `>>`, `>`, `<`, `>=`, `<=` | Binary
-| 3 | `+`, `-`    | Unary and binary
-| 4 | `=`         | Binary
-| 5 | `!`         | Unary
-| 6 | `&`         | Binary
-| 7 | `\|`, `~`   | Binary
+| 1 | `( )` | Grouping
+| 2 | `+`, `-`, `NOT`, `~` | Unary
+| 3 | `*`, `/`, `MOD`, `%` | Binary
+| 4 | `+`, `-` | Binary
+| 5 | `SHL`, `<<`, `SHR`, `>>` | Binary
+| 6 | `>`, `<`, `>=`, `<=` | Binary
+| 7 | `=` | Binary
+| 8 | `&` | Binary
+| 9 | `^` | Binary
+| 10 | `\|` | Binary
 |---
 
-All operators work with their arguments as if they were 16-bit. Their results are always 16-bit numbers.
-If there is expected an 8-bit number, the result is automatically "cut" using operation `result AND 0FFh`. This may be
-unwanted behavior and might lead to bugs, but it is often useful so the programmer must ensure the correctness.
+Expressions use signed 32-bit integer arithmetic. The assembler checks the final value against the size required by
+the instruction or data directive; oversized values can produce a compilation error. Use an explicit mask such as
+`value & 0FFh` when the low byte is intended. Right shifts (`SHR` / `>>`) shift in zeros.
 
 ## Defining data
 
-Data can be defined using special pseudo-instructions. These accept constants. Negative integers are
-using [two's complement][twocompl]{:target="_blank"}.
+Data-definition pseudo-instructions accept constants. Negative integers use
+[two's complement][twocompl]{:target="_blank"}.
 
 The following table describes all possible data definition pseudo-instructions:
 
@@ -221,7 +230,7 @@ The following table describes all possible data definition pseudo-instructions:
 HERE:  DB 0A3H          ; A3
 W0RD1: DB 5*2, 2FH-0AH  ; 0A25
 W0RD2: DB 5ABCH SHR 8   ; 5A
-STR:   DB "STRINGSpl"   ; 535452494E472031
+STR:   DB "STRINGSpl"   ; 535452494E4753706C
 MINUS: DB -03H          ; FD
 
 ADD1: dw COMP          ; 1C3B  (assume COMP is 3B1CH)
@@ -243,8 +252,9 @@ program. The pseudo-instruction is defined as follows:
 INCLUDE "[filename]"
 ```
 
-where `[filename]` is a relative or absolute path to the file which will be included, enclosed in double-quotes.
-The file can include other files, but there must not be defined circular includes (the compiler will complain).
+Use a relative or absolute path in single or double quotes. A relative path starts in the directory of the file containing the
+`INCLUDE` directive. For example, if `main.asm` includes `lib/io.asm` and `lib/io.asm` includes `ports.asm`, the
+assembler reads `lib/ports.asm`. The assembler rejects circular includes.
 
 The current address (denoted by `$` variable) below the `include` pseudo-instruction will be updated by the binary size
 of the included file.
@@ -255,14 +265,14 @@ as it was its part.
 
 ### Example
 
-Let `a.asm` contains:
+Let `a.asm` contain:
 
 {:.code-example}
 ```
 ld b, 80h
 ```
 
-Let `b.asm` contains:
+Let `b.asm` contain:
 
 {:.code-example}
 ```
@@ -301,7 +311,7 @@ Syntax: `[identifier] EQU [expression]`
 
 Define a constant. The `[identifier]` is a mandatory name of the constant.
 
-`[expression]` is the 16-bit expression.
+`[expression]` is evaluated as a signed 32-bit integer; its use in an instruction or data directive determines the required output size.
 
 The pseudo-instruction will define a constant - assign a name to the given expression. The name of the constant then can
 be used anywhere where the constant is expected and the compiler will replace it with the expression.
@@ -312,9 +322,9 @@ It is not possible to redefine a constant.
 
 Syntax: `[identifier] VAR [expression]`
 
-Define or re-define a variable. The `[identifier]` is a mandatory name of the constant.
+Define or re-define a variable. The `[identifier]` is the variable name.
 
-`[expression]` is the 16-bit expression.
+`[expression]` is evaluated as a signed 32-bit integer; its use in an instruction or data directive determines the required output size.
 
 The pseudo-instruction will define a variable - assign a name to the given expression. Then, the name of the variable
 can be used anywhere where the constant is expected.
@@ -344,7 +354,7 @@ code yields an error (`Label already defined`):
 if 0
   label1: ld (bc), a
 endif
-label1: hlt 
+label1: halt
 ```
 
 Evaluation of the expression in the `if` statement must not use forward references. For example, the following code is
@@ -354,7 +364,7 @@ not valid (will produce an error):
 if variable
   ld (bc), a
 endif
-variable set $
+variable var $
 ```
 
 In this case, variable is about to be set to current address, which would be 0 if the `if` statement evaluates to `false`.
@@ -438,9 +448,9 @@ SHV 5
 LD (TEMP), A
 ```
 
-Which has the same effect as the previous example.
+This version performs five rotations; the previous example performs three.
 
-## END psudo-instruction
+## END pseudo-instruction
 
 On encountering `END` pseudo-instruction, the compiler will allow only comments below this pseudo-instruction.
 It's a marker of "program end".

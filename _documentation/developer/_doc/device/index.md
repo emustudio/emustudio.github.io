@@ -9,69 +9,30 @@ permalink: /device/
 
 # Writing a device
 
-In emuStudio, plugin root class must either implement [Device][device]{:target="_blank"} interface, or can extend more
-bloat-free [AbstractDevice][abstractDevice]{:target="_blank"} class.
+Implement [Device][device]{:target="_blank"} on a [plugin root]({{ site.baseurl }}/plugin_basics/#plugin-structure).
+Keep device behavior separate from its windows so it can also work in headless mode.
 
-A device in emuStudio has three components:
+- If other plugins need to read from or write to the device, provide a [DeviceContext][deviceContext]{:target="_blank"}
+  and register it in the constructor. Look up any CPU or memory context the device needs in `initialize()`.
+- If the device has a main window, implement `showGUI()` and `isGuiSupported()`. For a separate settings window,
+  implement `showSettings()` and `isShowSettingsSupported()`. Check `PluginSettings.EMUSTUDIO_NO_GUI` and create
+  windows only when the GUI is available.
+- In `destroy()`, dispose any windows, remove listeners, and close resources the device opened.
 
-- a device "engine" (device functionality)
-- optional main GUI window
-- optional settings GUI window
+The [SSEM display][ssem-display]{:target="_blank"} is a small example. It looks up memory in `initialize()`, opens
+its display only in GUI mode, and disposes it in `destroy()`.
 
-Communication between devices is realized using device contexts. A device, as any other plugin, can have none, one or
-more contexts, which should be registered in plugin root class constructor. Device context should implement
-a [DeviceContext][deviceContext]{:target="_blank"} interface.
+## Audio and recording resources
 
-Sample implementation of a device root class might look as follows:
+Choose an [audio utility]({{ site.baseurl }}/plugin_basics/utility_classes#audio-playback) based on the input.
+Use `AudioSink` for PCM samples the device generates and `SamplePlayer` for prerecorded effects.
+Use [RecordingSession]({{ site.baseurl }}/plugin_basics/utility_classes#video-and-audio-recording) to record
+frames and audio.
 
-{:.code-example}
-```java
+Time frames and samples with [CPU cycle listeners]({{ site.baseurl }}/cpu/rootclass#cycle-listeners).
+Use worker threads for blocking playback, encoding, and saving. On reset, flush pending audio so it does not play in
+the next run. On destruction, remove the cycle listener and close the audio and recording resources.
 
-@PluginRoot(
-        type = PLUGIN_TYPE.DEVICE,
-        title = "Sample device"
-)
-public class DeviceImpl extends AbstractDevice {
-    private final DeviceContext deviceEngine = new DeviceEngine();
-
-    private MainWindow mainWindow;
-    private SettingsWindow settingsWindow;
-
-    public DeviceImpl(long pluginID, ApplicationApi applicationApi, PluginSettings settings) {
-        super(pluginID, applicationApi, settings);
-
-        try {
-            applicationApi.getContextPool().register(pluginID, deviceEngine, DeviceContext.class);
-        } catch (InvalidContextException | ContextAlreadyRegisteredException e) {
-            applicationApi.getDialogs().showError(
-                    "Could not register Sample Device.", getTitle()
-            );
-        }
-    }
-
-    @Override
-    public void showGUI(JFrame parent) {
-        if (mainWindow == null) {
-            mainWindow = new MainWindow(parent);
-        }
-        mainWindow.setVisible(true);
-    }
-
-    @Override
-    public void showSettings(JFrame parent) {
-        if (settingsWindow == null) {
-            settingsWindow = new SettingsWindow(parent);
-        }
-        settingsWindow.setVisible(true);
-    }
-
-    @Override
-    public boolean isShowSettingsSupported() {
-        return true;
-    }
-}
-```
-
-[device]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugins/device/Device.html
-[deviceContext]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugins/device/DeviceContext.html
-[abstractDevice]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugins/device/AbstractDevice.html
+[device]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/device/Device.html
+[deviceContext]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/device/DeviceContext.html
+[ssem-display]: https://github.com/emustudio/emuStudio/blob/develop/plugins/device/ssem-display/src/main/java/net/emustudio/plugins/device/ssem/display/DeviceImpl.java

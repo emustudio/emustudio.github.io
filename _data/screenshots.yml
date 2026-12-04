@@ -3,8 +3,8 @@ screenshots:
     title: 'Open a computer',
     id: 'OpenComputer',
     alt: 'Open a computer',
-    thumbnail: '/files/images/open-computer.png',
-    image: '/files/images/open-computer.png',
+    thumbnail: '/documentation/user/assets/application/open-virtual-computer.png',
+    image: '/documentation/user/assets/application/open-virtual-computer.png',
     html: '<p class="lead">
       On startup, the default action is to select a computer, which will be emulated. Users can either select
       a predefined computer, or they can "build" a new one (see below).
@@ -14,42 +14,39 @@ screenshots:
     title: 'Building a computer',
     id: 'EditComputer',
     alt: 'Edit a computer',
-    thumbnail: '/files/images/edit-computer.png',
-    image: '/files/images/edit-computer.png',
+    thumbnail: '/documentation/user/assets/application/computer-schema-editor.png',
+    image: '/documentation/user/assets/application/computer-schema-editor.png',
     html: '
       <p class="lead">
-      Computers used in emuStudio must be "built" before they can be used. It means a user must select computer components
-      and connect them together in a <a href="/documentation/user/application/computer-schema">schema</a>.
-      Computer components are plugins placed in appropriate location in emuStudio
-      installation. A computer then consists of the schema and configuration, specific for this computer.
+      Bundled computers already have configurations and can be opened directly. To create or customize a computer, select
+      plugins and connect them in a <a href="/documentation/user/application/computer-schema">schema</a>.
+      The configuration stores the schema, plugin paths, and settings for that computer.
       </p>'
   }
   - {
     title: 'Programming in emuStudio',
     id: 'SourceCode',
     alt: 'Source code editor',
-    thumbnail: '/files/images/source-code.png',
-    image: '/files/images/source-code.png',
+    thumbnail: '/documentation/user/assets/application/source-code-editor.png',
+    image: '/documentation/user/assets/application/source-code-editor.png',
     html: '
       <p class="lead">
-      When a computer is opened, emuStudio becomes an IDE for developing and running programs.
-      The source code editor supports syntax highlighting and other tools that provide some writing comfort.
-      A compiler, if provided by the computer, will translate the source code into a binary form which is
-      automatically loaded in the operating memory of the computer.
+      Write a program in <a href="/documentation/user/application/source-editing">Source code editor</a>.
+      When the computer has a compiler, use <strong>Save &amp; Compile source file</strong> to assemble
+      it and load the output into memory.
       </p>'
   }
   - {
     title: 'Debugger',
     id: 'Debugger',
-    alt: 'Emulator panel',
-    thumbnail: '/files/images/emulator.png',
-    image: '/files/images/emulator.png',
+    alt: 'Debugger with Instructions, CPU status, watches, and peripheral devices',
+    thumbnail: '/documentation/user/assets/application/debugger-workspace.png',
+    image: '/documentation/user/assets/application/debugger-workspace.png',
     html: '
       <p class="lead">
-      When the program is compiled, it can be emulated. Debugger, in the emulator panel, is to help with
-      controlling the emulation life-cycle. It shows the internals of emulated components. CPU emulation can be
-      run, paused, or stopped. Users can execute just a single step or run the emulation in timed-steps.
-      All provided computers support breakpoints capability.
+      After compilation, use the Emulator toolbar to run, pause, stop, or step through the program.
+      Instructions and inspection tools share the left workspace; CPU status, watches, and peripheral devices appear
+      on the right. The toolbar supports single steps, timed execution, and breakpoints.
       </p>'
   }
   - {
@@ -80,5 +77,5 @@ screenshots:
       a program being emulated instead of having to manually interact with emuStudio. Or if we want to run our
       favourite vintage operating system without boring manual setup.
       </p>
-      <p class="lead">If the GUI is disabled, inputs and outputs are redirected to files.</p>'
+      <p class="lead">In headless automation, terminal and abstract-tape plugins use files for input or output; other devices determine their own headless behavior.</p>'
   }

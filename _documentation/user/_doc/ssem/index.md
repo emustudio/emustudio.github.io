@@ -1,7 +1,8 @@
 ---
 layout: default
 title: SSEM
-nav_order: 7
+description: "SSEM Manchester Baby emulator in emuStudio — emulate the world's first stored-program computer with CRT display and 7-instruction set."
+nav_order: 6
 has_children: true
 permalink: /ssem/
 ---
@@ -9,6 +10,8 @@ permalink: /ssem/
 {% include analytics.html category="SSEM" %}
 
 # Small Scale Experimental Machine (SSEM)
+
+Open **SSEM (Baby)** to explore the Manchester Baby's stored-program design. Compile a bundled example, then inspect the 32-word store and open the CRT to watch its bit patterns.
 
 Small Scale Experimental Machine, also known as [SSEM][ssem]{:target="_blank"}, was the world's very first
 stored-program computer, nicknamed "Baby". It was a predecessor of [Manchester Mark 1][mark1]{:target="_blank"} which
@@ -18,13 +21,13 @@ The following image shows the [SSEM CRT display][wikis]{:target="_blank"}:
 
 ![SSEM CRT]({{ site.baseurl }}/assets/ssem/ssem.jpg)
 
-It is very simple computer, which can run only 7 instructions.
+The computer has seven instructions.
 
 ## SSEM for emuStudio
 
 In emuStudio, SSEM computer is composed of a compiler, memory, CRT display and CPU. Abstract schema follows:
 
-![Abstract schema of SSEM]({{ site.baseurl }}/assets/ssem/ssem-schema.png){:style="max-width:261"}
+![Abstract schema of SSEM]({{ site.baseurl }}/assets/ssem/ssem-schema.png){:style="max-width:379px; width:100%"}
 
 
 [ssem]: https://en.wikipedia.org/wiki/Manchester_Small-Scale_Experimental_Machine

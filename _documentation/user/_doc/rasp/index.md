@@ -1,7 +1,8 @@
 ---
 layout: default
 title: RASP
-nav_order: 6
+description: "Random Access Stored Program (RASP) machine emulator in emuStudio — study von Neumann architecture with this abstract computer simulator."
+nav_order: 9
 has_children: true
 permalink: /rasp/
 ---
@@ -10,23 +11,24 @@ permalink: /rasp/
 
 # Random-Access Stored Program (RASP)
 
-Random Access Stored Program machine (RASP) is an abstract von-Neumann computer. It means it does not represent a
-physical device, but rather it is intended to work as a model to study [von-Neumann architecture][von-neumann]{:target="_blank"},
-without the need to care about specific manufacturer's hardware details.
+Open **Random-Access Stored Program (RASP)** to study programs that share memory with their data. Step through an example and compare the memory changes with the input and output tapes.
 
-Firstly, it is useful to present Random Access Stored Program (RASP) machine's architecture -- it is schematically
-depicted in the following figure.
+A Random Access Stored Program machine (RASP) is an abstract computer used to study
+[von Neumann architecture][von-neumann]{:target="_blank"} without the details of a particular manufacturer's hardware.
+
+The following figure shows its architecture:
 
 ![RASP machine]({{ site.baseurl }}/assets/rasp/rasp-machine.svg){: width="65%"}
 
-As we can see, the control unit, i.e. processor, reads data from the input tape and writes results of executed
-operations onto the output tape. The tapes serve as a form of I/O devices. The two heads -- reading (R) and writing (W),
-are pointers to the current reading/writing position.
+The control unit reads data from the input tape and writes results to the output tape. The reading (R) and writing (W)
+heads point to the current positions on these I/O tapes.
 
-As already stated, the RASP machine represents a von Neumann computer. This implies that the operating memory exists as
-a single unit in which both program and data can reside. The segment containing the program is organized in the way that
-two adjacent cells contain instruction/operand alternately.
-The memory can be read as well as written to by the control unit.
+Program and data share the same memory. Instructions with operands occupy two adjacent cells: the opcode, followed by
+the operand. `HALT` occupies one cell. The control unit can read and write this memory, so a program can modify its own
+instructions.
+
+Unlike the theoretical model, this implementation uses signed 32-bit integers. See the compiler's
+[numeric limits]({{ site.baseurl }}/rasp/raspc-rasp#numeric-limits) before using large values.
 
 ## RASP for emuStudio
 
@@ -34,7 +36,7 @@ Each virtual computer in emuStudio is defined by the so-called "abstract schema"
 architecture (what it consists of) and inner communication (how architecture components are interconnected). The
 following figure presents the RASP abstract schema:
 
-![RASP abstract schema]({{ site.baseurl }}/assets/rasp/rasp-schema.png){:style="max-width:433"}
+![RASP abstract schema]({{ site.baseurl }}/assets/rasp/rasp-schema.png){:style="max-width:561px; width:100%"}
 
 
 [von-neumann]: https://en.wikipedia.org/wiki/Von_Neumann_architecture

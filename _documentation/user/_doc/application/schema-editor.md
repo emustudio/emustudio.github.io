@@ -10,52 +10,61 @@ permalink: /application/computer-schema
 
 # Computer schema
 
-Computer schema represents a real configuration of the emulated computer. They are "drawn" in a computer schema editor.
-Users pick plugins that appear as "boxes" or elements on the screen. Then using connection lines those elements can be
-connected together to express a relation (that they can "see" each other).
+Use the schema editor to choose a computer's compiler, CPU, memory, and devices. Connect the plugins that need to exchange data or access each other's contexts.
 
-![Computer schema editor]({{ site.baseurl }}/assets/application/schema-editor.png){:style="max-width:669"}
+A computer schema describes the plugins in a virtual computer and the connections between them. Each box represents
+a compiler, CPU, memory, or device plugin. Arrows show which plugins can access each other's contexts.
 
-Description of the control panel follows.
+In the [Open virtual computer dialog]({{ site.baseurl }}/application/opening-computer), select a computer and click
+**Edit computer**, or click **Create new computer** to start a new configuration.
 
-![Control panel in the computer schema editor]({{ site.baseurl }}/assets/application/schema-editor-panel.png)
+![Computer schema editor showing the MITS Altair8800 configuration and its grid spacing slider]({{ site.baseurl }}/assets/application/computer-schema-editor.png){: style="max-width: 1000px; width: 100%; height: auto;" }
 
-{: .list}
-| <span class="circle">1</span> | Save the virtual computer.
-| <span class="circle">2</span> | Select a compiler.
-| <span class="circle">3</span> | Select a CPU.
-| <span class="circle">4</span> | Select a memory.
-| <span class="circle">5</span> | Select a device.
-| <span class="circle">6</span> | Use a connection line. The line is bidirectional by default.
-| <span class="circle">7</span> | Set or unset the connection line to be bidirectional. If the line is not bidirectional, the source direction is the first clicked element and the target direction is the second clicked element.
-| <span class="circle">8</span> | Remove an element from the schema.
-| <span class="circle">9</span> | This drop-down list is used for selecting a specific plugin (element) in the computer schema. See icons `2`, `3`, `4`, and `5`. The names are actually plugin JAR file names.
-| <span class="circle">10</span> | Use / do not use a grid in the editor. Elements are "snapped" to the grid if it is used, and it's easier to draw the schema which looks good. The slider on the right then controls the density of the grid. The density is saved in the configuration file of the edited computer.
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Save & Close**. Save the configuration and close the editor. |
+| <span class="circle">2</span> | **Set compiler**. Choose a compiler, then click the canvas to place it. |
+| <span class="circle">3</span> | **Set CPU**. Choose a CPU, then click the canvas to place it. |
+| <span class="circle">4</span> | **Set operating memory**. Choose a memory plugin, then click the canvas to place it. |
+| <span class="circle">5</span> | **Add device**. Choose a device plugin, then click the canvas to add it. |
+| <span class="circle">6</span> | **Add connection**. Click the source, optional intermediate points, and the destination. |
+| <span class="circle">7</span> | **Bidirectional connection**. Toggle whether new connections carry data in both directions. |
+| <span class="circle">8</span> | **Delete component or connection**. Select this tool, then click the item to remove. |
+| <span class="circle">9</span> | **Plugin selector**. Select the plugin to place with the active component tool. |
+| <span class="circle">10</span> | **Grid**. Show the grid and snap components to it. |
+| <span class="circle">11</span> | **Grid spacing**. Adjust the distance between grid points. |
+| <span class="circle">12</span> | **Canvas**. Place, move, and connect the computer’s plugins. |
 
-Virtual computers in emuStudio are following the von-Neumann model of computers. It means that each computer must have
-a CPU and memory. Optionally one or more devices, and optionally a compiler.
+## Place and move plugins
 
-## Connection lines
+A computer can have one compiler, one CPU, one memory plugin, and multiple devices. The configurations supplied with
+emuStudio combine a CPU and memory with the compiler and devices required by that computer.
 
-The connection line represents a virtual "connection" between computer components. For the computer schema, it's not
-important how the connection is realized. It's safe to say that the connection is similar
-as if we say that a component "sees" the other component, in the direction of the arrow:
+Placing another compiler, CPU, or memory replaces the existing box of that type at the clicked location and reconnects
+its lines to the new box. Configure the replacement plugin's settings after opening the computer.
 
-![CPU "sees" operating memory, but not vice-versa]({{ site.baseurl }}/assets/application/connection.png)
+With no drawing tool active, drag boxes to move them, or drag their borders to resize them. Drag across an empty area
+to select several boxes and lines. Hold <kbd>Ctrl</kbd> or <kbd>Shift</kbd> and click boxes to extend a selection. Press <kbd>Delete</kbd>
+to remove selected items. Press <kbd>Esc</kbd> to cancel the current drawing operation and clear the selection.
 
-In the previous image, a CPU "sees" the memory, but not vice-versa. It means, CPU can read/write from/to memory, but
-memory is not seeing it, it can just answer to CPU requests. This connection makes
-sense in real-world computers.
+Use **Save & Close** to keep schema changes. Closing the editor with the window's close button discards unsaved schema
+changes; grid preferences are application settings and take effect immediately.
 
-Drawing connection lines is very easy. The connection line always connects exactly two elements in the schema.
-At first, the user must click on an already existing element in the schema. It's just a click, not
-a drag.
+## Connect plugins
 
-Then a grey temporary line is being drawn having its end at the mouse position and moving with the mouse move. If the
-element is not really close, the user can make a "path" by clicking somewhere in the
-schema. At those locations, fixed-points are created.
+A connection grants the source plugin access to contexts published by the destination plugin. The arrow points from
+the plugin requesting access to the plugin providing it. A bidirectional connection permits access in both directions.
 
-When a user clicks at the second element, the temporary line disappears, and a real connection line is created.
+![A bidirectional connection between the 8080 CPU and byte memory]({{ site.baseurl }}/assets/application/cpu-memory-connection.png)
 
-The user can find the fixed-points later and move them by dragging. They can be removed by clicking at them with the
-right mouse button.
+The two arrowheads show that either plugin can request the other's context. The CPU uses the memory context to read
+and write bytes. Check each plugin's documentation for the connections it requires.
+
+1. Choose **Add connection**. Turn on **Bidirectional connection** if both plugins need access.
+2. Click the first plugin. A temporary line follows the pointer.
+3. Click any intermediate points, then click the destination plugin. The connection appears in the schema.
+4. Choose **Save & Close** to keep the connection. Press <kbd>Esc</kbd> to cancel an unfinished line.
+
+With no drawing tool active, drag an intermediate point to move it. Drag a line segment to add another point, or
+right-click an existing point to remove it.

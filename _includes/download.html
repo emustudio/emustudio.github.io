@@ -1,10 +1,10 @@
-<div id="accordion">
+<div class="download-archives" id="accordion">
     {% for emustudio in site.data.downloads.downloads %}
 
     <div class="collapse {% if forloop.first == true %}show{% endif %}" data-parent="#accordion"
          id="version{{ emustudio.versionid }}">
         {% for download in emustudio.downloads %}
-        <a class="btn btn-info btn-lg mr-3" href="{{ download.href }}"
+        <a class="btn btn-primary btn-lg mr-3" href="{{ download.href }}"
            onclick="gtag('event', 'download', { event_category: '{{ emustudio.version }}', event_action: '{{ download.filename }}'});">
             {% for glyph in download.glyphs %}
             <i class="fab {{ glyph }}"></i>
@@ -12,12 +12,13 @@
             {{ download.filename }}
         </a>
         {% endfor %}
-        <p>
+        <div>
         <ul class="list-group list-group-flush">
+            {% if emustudio.release.date %}
             <li class="list-group-item">Released {{ emustudio.release.date }}</li>
-            <li class="list-group-item"><i class="fab fa-java fa-2x mr-2"></i><a href="{{ emustudio.java.href }}"
-                                                                                 target="_blank">{{ emustudio.java.name
-                }}</a></li>
+            {% endif %}
+            <li class="list-group-item"><i class="fab fa-java fa-2x mr-2"></i>{% if emustudio.java.href != '' %}<a href="{{ emustudio.java.href }}"
+                                                                                 target="_blank">{{ emustudio.java.name }}</a>{% else %}{{ emustudio.java.name }}{% endif %}</li>
 
             {% if emustudio.release.href != '' %}
             <li class="list-group-item">See the <a href="{{ emustudio.release.href }}" onclick="gtag('event', 'release_notes', { event_category: '{{ emustudio.version }}', event_action: ''});"
@@ -25,7 +26,7 @@
                 notes</a></li>
             {% endif %}
         </ul>
-        </p>
+        </div>
     </div>
     {% endfor %}
 </div>

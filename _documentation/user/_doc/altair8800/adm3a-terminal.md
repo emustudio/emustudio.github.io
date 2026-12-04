@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Device "adm3a-terminal"
-nav_order: 8
+nav_order: 14
 parent: MITS Altair8800
 permalink: /altair8800/adm3a-terminal
 ---
@@ -10,15 +10,31 @@ permalink: /altair8800/adm3a-terminal
 
 # Terminal LSI ADM-3A
 
-Emulation of famous terminal from Lear Siegler, Inc. - ADM-3A. It had a nickname 'Dumb Terminal'. In the time (1974),
-due to its cheapness and speed capabilities required in that time, it became de facto standard in the industry.
-Often it was used in connection with MITS Altair 8800 computer, so the decision of which terminal to emulate was clear.
+The ADM-3A is the display and keyboard in the bundled Altair configurations. Open it from the peripheral list to type into Altair software, read output, and try the terminal's control codes.
 
-Maintenance manual can be downloaded at [this link][manual1]{:target="_blank"}, operator's manual
-[here][manual2]{:target="_blank"}.
+This device emulates the Lear Siegler ADM-3A, introduced in 1976 and marketed as the "Dumb Terminal". Its low price
+made it popular with universities and early microcomputer users, including owners of the MITS Altair 8800.
+It provided a keyboard and text display connected to a host computer over a serial link; the host ran the programs.
+
+The ADM-3A also has a lasting connection with Unix: Bill Joy used it at the University of California, Berkeley,
+when he developed the vi text editor around 1976. In his
+[1984 interview](https://archive.org/details/interview-with-bill-joy){:target="_blank"}, Joy recalled that obtaining
+ADM-3A terminals prompted work on screen editing.
+
+Its keyboard explains one of vi's most recognizable features. With no separate arrow keys, the ADM-3A had arrows
+printed on **H (left), J (down), K (up), and L (right)**. The terminal's corresponding control codes were
+`Ctrl+H`, `Ctrl+J`, `Ctrl+K`, and `Ctrl+L`; vi adopted the plain letters `h`, `j`, `k`, and `l` for movement in
+command mode, a convention retained by Vim. The `Esc` key sat where `Tab` sits on modern keyboards, within easy
+reach for returning to command mode. These details of a 1970s keyboard still shape how people edit code today.
 
 ![LSI ADM-3A terminal]({{ site.baseurl }}/assets/altair8800/adm3a.jpg)
 (Image borrowed from [Wikipedia][gui]{:target="_blank"})
+
+## Original manuals
+
+- [Lear Siegler ADM-3A User's Reference Manual (DP2880486F, April 1986, PDF)][manual2]{:target="_blank"} — keyboard,
+  setup, and control codes.
+- [Lear Siegler ADM-3A Maintenance Manual (PDF)][manual1]{:target="_blank"} — operation, circuitry, and schematics.
 
 ## Display
 
@@ -32,26 +48,28 @@ display frequency 60Hz.
 
 GUI can be seen here:
 
-![GUI of adm3a-terminal]({{ site.baseurl }}/assets/altair8800/adm3a-gui.png)
+![ADM-3A terminal with the original font, message box, and numbered display and scrolling controls]({{ site.baseurl }}/assets/altair8800/adm3a-gui.png){: style="max-width: 1024px; width: 100%; height: auto;" }
 
-{: .list}
-| <span class="circle">1</span> | Clear screen
-| <span class="circle">2</span> | Roll one line down
-
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Terminal display**. Read the output sent by the emulated computer and type input when requested. |
+| <span class="circle">2</span> | **Clear**. Clear the terminal display. |
+| <span class="circle">3</span> | **Roll Up**. Scroll the display upward. |
 
 ## Keyboard
 
 Terminal could generate 128 ASCII characters (upper-case, lower-case, punctuation and numbers). Besides, it could
 generate special control characters which affected current position of the cursor and were not sent to CPU.
 
-Emulated device allows to generate almost everything what you can get from your host keyboard. It is only the font
-which characters it can display. Original font contains only 255 characters, modern font contains all unicode
-characters.
+The emulator interprets output bytes 128–255 as IBM code page 437 (CP437). The original font includes all of these
+extended characters, including single- and double-line box borders, shading, and blocks. This is an emuStudio
+extension; the original ADM-3A hardware used a 7-bit character set.
 
 The terminal can capture control codes (holding `CTRL` plus some key), and special control
-codes (`ESC + '=' + [X] + [Y]`).
-The special code (`ESC=XY`) sets the new cursor position, where `[X]` is a key translated to X position and `[Y]` a key
-translated into Y position of a cursor. The following subsection lists all possible control and special control key
+codes (`ESC + '=' + [Y] + [X]`).
+The special code (`ESC=YX`) sets the cursor position: send the row first, then the column, each encoded as its
+zero-based coordinate plus 32. The following subsection lists all possible control and special control key
 combinations.
 
 ### Control codes
@@ -78,8 +96,8 @@ The emulator is following it.
 |`CTRL+M`  | `CR`    | Return
 |`CTRL+N`  | `SO`    | Unlock keyboard
 |`CTRL+O`  | `SI`    | Lock keyboard
-|`CTRL+P`  | `OLE`   |
-|`CTRL+Q`  | `DCI`   |
+|`CTRL+P`  | `DLE`   |
+|`CTRL+Q`  | `DC1`   |
 |`CTRL+R`  | `DC2`   |
 |`CTRL+S`  | `DC3`   |
 |`CTRL+T`  | `DC4`   |
@@ -90,7 +108,7 @@ The emulator is following it.
 |`CTRL+Y`  | `EM`    |
 |`CTRL+Z`  | `SUB`   | Clear screen
 |`CTRL+[`  | `ESC`   | Initiate load cursor
-|`CTRL+x`  | `FS`    |
+|`CTRL+\`  | `FS`    |
 |`CTRL+]`  | `GS`    |
 |`CTRL+^`  | `RS`    | Home cursor
 |---
@@ -101,7 +119,7 @@ Terminal allows to set the absolute cursor position, when in "Cursor control Mod
 Emulated terminal does not support the "Cursor control Mode", but "load cursor" is supported.
 
 The "load cursor" operation can be activated by pressing `ESC` key followed by `=` key. Then the terminal expects
-another two key presses, one representing X, and the other one the Y position of the cursor.
+another two key presses, one representing the row (Y), and the other the column (X) of the cursor.
 
 X and Y coordinates are translated from the key presses. The following table shows the key-to-coordinate translation
 table.
@@ -140,7 +158,7 @@ table.
 
 ## Drawing message boxes
 
-Using some ASCII characters from [code page 437][cp437]{:target="_blank"}, it is possible to draw various kinds of forms, for example:
+Use [code page 437][cp437]{:target="_blank"} character codes to draw boxes, for example:
 
 ```
 message:
@@ -150,30 +168,42 @@ db 200, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 188
 db 0
 ```
 
-shown as:
+The example displays:
 
-![Hello in a message box]({{ site.baseurl }}/assets/altair8800/hello.png)
+![Hello in a message box]({{ site.baseurl }}/assets/altair8800/hello.png){: style="max-width: 1024px; width: 100%; height: auto;" }
 
-This is supported only by the "original" font, even though these symbols were not really present in original
-terminal.
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Terminal display**. Read the output sent by the emulated computer and type input when requested. |
+| <span class="circle">2</span> | **Clear**. Clear the terminal display. |
+| <span class="circle">3</span> | **Roll Up**. Scroll the display upward. |
+
+Box borders join across character cells in the original font. When using the 88-SIO serial interface, keep
+`clearOutputBit8 = false` so it passes extended character codes to the terminal.
 
 ## Terminal Settings
 
-It is possible to configure the terminal either from GUI or manually modifying configuration settings. Modification of
-settings requires restarting emuStudio.
+Select `adm3A-terminal` in the device list and click **Show settings...** to open the dialog.
+Click **Save** to persist the settings; press **Esc** to discard edits. After editing the configuration file directly,
+close and reopen the computer.
 
 The "settings" window is shown in the following image:
 
-![Settings window of ADM-3A terminal]({{ site.baseurl }}/assets/altair8800/adm3a-settings.png)
+![ADM-3A terminal settings with numbered input and output files, input delay, font, half duplex, always on top, and Save controls]({{ site.baseurl }}/assets/altair8800/adm3a-settings.png){: style="max-width: 433px; width: 100%; height: auto;" }
 
-{: .list}
-| <span class="circle">1</span> | File name used for reading input (when redirected - in "no GUI" mode)
-| <span class="circle">2</span> | File name used for writing output (when redirected - in "no GUI" mode)
-| <span class="circle">3</span> | In automatic mode, how long the terminal should wait until it reads next input character from the file (in milliseconds)
-| <span class="circle">4</span> | Set terminal font. Original font has reduced character range to 256 characters; modern one supports full unicode.
-| <span class="circle">5</span> | Whether every keystroke will also cause to display it. Programs don't always "echo" the characters back to the screen.
-| <span class="circle">6</span> | Whether terminal GUI should be always-on-top of other windows
-| <span class="circle">7</span> | Save settings and dispose the dialog
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Input file**. Read terminal input from this file in headless automation. |
+| <span class="circle">2</span> | **Browse input**. Choose the input file. |
+| <span class="circle">3</span> | **Output file**. Write terminal output to this file in headless automation. |
+| <span class="circle">4</span> | **Browse output**. Choose the output file. |
+| <span class="circle">5</span> | **Input delay**. Set the delay between bytes read from the input file. |
+| <span class="circle">6</span> | **Font**. Choose the terminal’s display font. |
+| <span class="circle">7</span> | **Half duplex**. Echo locally typed characters in the terminal. |
+| <span class="circle">8</span> | **Always on top**. Keep the display above other windows. |
+| <span class="circle">9</span> | **Save**. Apply and save the terminal settings. |
 
 Terminal behaves differently when emuStudio is run in automatic with "no GUI" mode. At that moment, input is redirected
 to be read from a file (instead of keyboard), and also output is redirected to be written to a file. File names are
@@ -188,16 +218,15 @@ The following table shows all the possible settings of ADM-3A plugin:
 |Name | Default value | Valid values | Description
 |-|-|-|-
 |`inputFileName`   | `adm3A-terminal.in`  | Path to existing file | File for reading input (when redirected)
-|`outputFileName`  | `adm3A-terminal.out` | Path to existing file | File for writing output (when redirected)
-|`inputReadDelay`  | 0                    | >= 0 | How long the terminal should wait until it reads next input character from the file (in milliseconds)
+|`outputFileName`  | `adm3A-terminal.out` | Path to writable file | File for writing output (when redirected)
+|`inputReadDelayMillis`  | 0                    | >= 0 | How long the terminal should wait until it reads next input character from the file (in milliseconds)
 |`halfDuplex`      | false                | true / false | Whether every keystroke will also cause to display it
 |`alwaysOnTop`     | false                | true / false | Whether terminal GUI should be always-on-top of other windows
 |`deviceIndex`     | 0                    | >= 0 | Index of connected device, if this terminal is connected to multiple devices in the schema (nonstandard, advanced use)
 |`font`            | `original`           | `original`, `modern` | Terminal font
 |---
 
-
-[manual1]: http://www.mirrorservice.org/sites/www.bitsavers.org/pdf/learSiegler/ADM3A_Maint.pdf
-[manual2]: http://maben.homeip.net/static/s100/learSiegler/terminal/Lear%20Siegler%20ADM3A%20operators%20manual.pdf
+[manual1]: https://bitsavers.org/pdf/learSiegler/ADM_3/ADM3A_Maint.pdf
+[manual2]: https://bitsavers.org/pdf/learSiegler/ADM_3/DP2880486F_ADM3A_UM_Apr86.pdf
 [gui]: https://en.wikipedia.org/wiki/ADM-3A#/media/File:Adm3aimage.jpg
 [cp437]: https://en.wikipedia.org/wiki/Code_page_437

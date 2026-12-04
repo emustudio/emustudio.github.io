@@ -1,13 +1,15 @@
 ---
 layout: default
 title: Device "88-dcdd"
-nav_order: 6
+nav_order: 8
 parent: MITS Altair8800
 permalink: /altair8800/88-dcdd
 ---
 {% include analytics.html category="Altair8800" %}
 
 # Altair Floppy Disk (88-DCDD)
+
+Use the 88-DCDD to boot Altair DOS, Disk BASIC, or CP/M from floppy images. This guide covers mounting, drive geometry, and the controller's CPU-port protocol.
 
 [Altair floppy disk][disk]{:target="_blank"} (88-DCDD) offered the advantage of permanent store including relatively
 fast access to data. The speed of data transfer was 250 Kbit/s (The plugin does not emulate this). Data transfer was
@@ -24,8 +26,10 @@ The 88-DCDD hardware contained three parts:
     - the first one performed communication operations between the bus and CPU
     - the second one performed communication with the disk drives
 
-Original manual can be found at [deramp.com][manual]{:target="_blank"} or 
-[www.virtualaltair.com][manual2]{:target="_blank"}.
+## Original manual
+
+[MITS Altair Floppy Disk Documentation (88-DCDD, PDF)][manual]{:target="_blank"} covers drive operation,
+installation, controller programming, and schematics.
 
 ## Diskette formats
 
@@ -61,9 +65,19 @@ Feature highlights are:
 - [x] GUI showing disk activity in runtime
 - [x] Interrupts are supported
 
-GUI can be seen in the following image:
+## Open and use the device
 
-![GUI of 88-DCDD]({{ site.baseurl }}/assets/altair8800/88-dcdd.png)
+In **Emulator → Peripheral devices**, select `88-dcdd` and choose **Show device…**:
+
+![88-DCDD runtime window with numbered drive selection, flags, position and mounted image]({{ site.baseurl }}/assets/altair8800/88-dcdd-gui.png){: style="max-width: 604px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Drives A–P**. Select the drive whose state appears below. |
+| <span class="circle">2</span> | **Flags**. Inspect the selected drive’s status bits. |
+| <span class="circle">3</span> | **Position**. Read the current track, sector, and byte position. |
+| <span class="circle">4</span> | **Mounted image**. Read the path of the selected drive’s disk image. |
 
 The window shows runtime status of virtual disk drives. By clicking on a drive button, its details are revealed below.
 Port1 is showing 88-dcdd status, ordered from the MSB to LSB, and instead of showing 1 and 0s, every bit is mapped
@@ -82,16 +96,22 @@ details.
 
 ## Mounting disk images
 
-In order to mount disk images to the device, please open device settings:
+Select `88-dcdd` in the device list and click **Show settings...**. Open the **Drive settings** tab:
 
-![Settings window of 88-DCDD]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings1.png)
+![88-DCDD drive settings with numbered drive selection, image path, browse and unmount actions, geometry, defaults and Save]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-drive-settings.png){: style="max-width: 643px; width: 100%; height: auto;" }
 
-{: .list}
-| <span class="circle">1</span> | Select drive (A - P)
-| <span class="circle">2</span> | Choose the image file and click on "Mount". If there is a disk mounted already, it will be re-mounted with the new file.
-| <span class="circle">3</span> | If you want to un-mount all disk drives, click on "Umount all" button
-| <span class="circle">4</span> | Set sectors per track and sector size for the current drive. (NOTE: Be cautious with the settings. Incorrect values can result in disk image file damage. Existing default values were chosen from disk image files used by [simh][simh]{:target="_blank"} emulator).
-| <span class="circle">5</span> | Set default values for sectors per track and sector size for the current drive.
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Drive selector**. Choose which of the sixteen drives to configure. |
+| <span class="circle">2</span> | **Image**. Enter the selected drive’s disk-image path. |
+| <span class="circle">3</span> | **Browse**. Choose a disk image. |
+| <span class="circle">4</span> | **Mount**. Set whether the selected image is mounted. |
+| <span class="circle">5</span> | **Unmount all**. Unmount every drive. |
+| <span class="circle">6</span> | **Sectors per track**. Set the image’s track geometry. |
+| <span class="circle">7</span> | **Sector size**. Set the number of bytes in each sector. |
+| <span class="circle">8</span> | **Set default**. Restore the standard geometry. |
+| <span class="circle">9</span> | **Save**. Apply and save the drive settings. |
 
 ## CPU Ports settings
 
@@ -104,25 +124,30 @@ different function. By default, the port mapping to CPU port numbers is as follo
 
 Port mapping can be changed in the Settings window, tab "CPU Ports":
 
-![Setting CPU ports]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings2.png)
+![88-DCDD CPU connection settings with numbered CPU ports, interrupt support, vector, default mapping and Save]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-connection-with-cpu.png){: style="max-width: 643px; width: 100%; height: auto;" }
 
-{: .list}
-| <span class="circle">1</span> | Set CPU port number value for the three 88-dcdd ports
-| <span class="circle">2</span> | Set used CPU interrupt vector and whether interrupts are actually supported by 88-dcdd. Interrupt vector is used when interrupt is signalled to the CPU which is implemented as equivalent to executing an instruction `RST`. When interrupts are globally disabled here, enabling them in runtime won't work.
-| <span class="circle">3</span> | Setting default interrupt vector (which is 7)
-
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Port 1**. Set the drive-selection and status port. |
+| <span class="circle">2</span> | **Port 2**. Set the control port. |
+| <span class="circle">3</span> | **Port 3**. Set the data port. |
+| <span class="circle">4</span> | **Interrupts supported**. Enable disk interrupts. |
+| <span class="circle">5</span> | **Interrupt vector**. Choose the RST vector sent to the CPU. |
+| <span class="circle">6</span> | **Set default**. Restore the standard port mapping and interrupt vector. |
+| <span class="circle">7</span> | **Save**. Apply and save the CPU connection settings. |
 
 ## Programming
 
 The basic idea is to programmatically select a drive, then set a "position". After that data can be either read or
 written. For nice introduction with historical context see [this nice blog post][programming-history]{:target="_blank"}.
 
-The "position" in the floppy disk is determined by a track number, sector number and the offset within the sector.
-It is rudimentary to know how many tracks are available, so as how many sectors per track and the sector size.
+The position on a floppy disk consists of a track number, sector number and byte offset within the sector.
+Match the track count, sectors per track and sector size to the mounted image.
 
 In Altair8800, drive `Pertec FD400` used 8" diskettes. Each had 77 tracks. A track had 32 sectors with 137 bytes long.
 The capacity of a diskette was therefore `77 * 32 * 137 = 337568 B = 330 kB`. Software used less capacity, because
-9 bytes of each sector were used for the integrity checksum.
+9 bytes of each sector were used for headers, a stop byte, a checksum, and padding, leaving 128 bytes of payload.
 
 ### Setting the position
 
@@ -132,12 +157,10 @@ the CPU and when the position matched the requested one, data could be read or w
 
 emuStudio plugin does this in a more predictable way. Instead of automatic changing the position asynchronously,
 it is changed in time when a programmer actually performs the probing. For example, to set the sector number to - say -
-5, the programmer must probe the sector 5 times.
+5, poll port 2 until its sector field is 5. The emulator advances the sector on every other poll.
 
-Setting the offset within a sector is more challenging.
-After the track and sector are set, programmer must - again - probe the status port telling if current disk position
-is actually set at the beginning of the sector. If so, then a programmer must read the data until which increments
-the position, until the position is as requested.
+To reach a byte offset, select the track and sector, then poll the status port for available data. Read and discard
+bytes until the desired offset is reached; each data read advances the byte position.
 
 ### CPU Ports
 
@@ -195,16 +218,8 @@ Initial values of the bits are: `11100111`.
 
 Control the disk head, and other settings if a disk drive is selected.
 
-- `D7` : _Write Enable_. Initializes write sequence (enables writing to the disk; value=1). The plugin sets the sector
-  number to 0 and also value 0 to bit `D0` of Port 1 (_Enter new write data_). According to the manual, a writing
-  sequence
-  holds only for short time, maximally until the end of sector is reached. The plugin does not limit the sequence
-  period, it is deactivated only when the end of the sector is reached. In addition, each first byte and the last byte
-  of
-  a sector should have set its MSB (7th bit) to 1. It was called the "sync bit" for easier identification of start or
-  end of a sector. However, the plugin does not require it.
-- `D7` : _Write Enable_. Initializes write sequence (enables writing to the disk; value=1). The plugin sets the sector
-  number to 0 and also value 0 to bit `D0` of Port 1 (_Enter new write data_). According to the manual, a writing
+- `D7` : _Write Enable_. Initializes write sequence (enables writing to the disk; value=1). The plugin sets the byte offset within the current sector
+  to 0 and also value 0 to bit `D0` of Port 1 (_Enter new write data_). According to the manual, a writing
   sequence
   holds only for short time, maximally until the end of sector is reached. The plugin does not limit the sequence
   period, it is deactivated only when the end of the sector is reached. In addition, each first byte and the last byte
@@ -212,7 +227,7 @@ Control the disk head, and other settings if a disk drive is selected.
   a sector should have set its MSB (7th bit) to 1. It was called the "sync bit" for easier identification of start or
   end of a sector. However, the plugin does not require it.
 - `D6` : _Head Current Switch_. On real disks the bit should be set to 1 when a program is writing data to tracks from
-  43-76. The plugin the bit is ignored.
+  43-76. The plugin ignores this bit.
 - `D5` : _Interrupt Disable_. If set to 1, interrupts support will be disabled.
 - `D4` : _Interrupt Enable_. If set to 1, interrupts support will be enabled. Interrupt will be signalled to CPU on
   "sector true" event. This effectively means on every other position reading (see *READ* part below). The device will
@@ -237,7 +252,7 @@ at the disk surface (by setting the bit `D2`).
 - `D0` : _Sector True_. If the value is 0, the offset in sector is 0. According to manual, the bit is set for maximum 30
   microseconds. Programs could detect the bit set and quickly start writing data until the _Sector true_ came back
   again. It could be made in time easily, because CPU was much faster than disk itself. plugin does not limit the
-  period. The value is 0 practically all the time, until first byte is written.
+  period. During sector polling, the plugin alternates this bit on successive reads and advances the sector on every other read.
 
 ### Port 3 (default address: 0x0A)
 
@@ -270,15 +285,15 @@ sector equ 18   ; sector number
 offset equ 20   ; offset within the sector
 data   equ 'A'  ; data for writing
 
-dcx sp          ; set stack register to 0xFFFF
+lxi sp, 0FF00h  ; initialize stack in writable RAM
 
 mvi a, disk0    ; select disk
 out 08h
 
 call ltrack     ; set track number
 
-call we         ; set 'write enable' sequence
 call lsector    ; set sector number
+call we         ; set 'write enable' sequence after sector selection
 call loffset    ; set sector offset
 call write      ; write data
 
@@ -299,7 +314,7 @@ mvi a, 1000b    ; head unload
 out 09h
 call movetrk    ; wait until the disk head can be moved
 mvi a, 10b      ; step out, decrement track number
-out 08h
+out 09h
 jmp ltrack0
 
 ltrack:         ; procedure sets a track number
@@ -372,9 +387,9 @@ org 200h
 readdata: db 0
 ```
 
-## Experimental CP/M support
+## CP/M support {#experimental-cpm-support}
 
-88-dcdd plugin adds **highly experimental** support of handling files on a CP/M filesystem. It is now possible to create
+88-dcdd plugin adds support of handling files on a CP/M filesystem. It is now possible to create
 disk images,
 and read/write files from/to a disk image using CP/M filesystem.
 
@@ -397,6 +412,9 @@ Commands:
 
 In order to be able to work with a disk image, the tool needs to know disk image format. The disk format is selected
 using `-f` argument, followed by format ID.
+
+`cpm copy` handles files that span multiple directory extents. It checks free allocation blocks and directory entries
+before writing. A failed copy, including insufficient space, returns a nonzero exit status.
 
 ### Example files reading/writing
 
@@ -550,18 +568,17 @@ The main section supports the following parameters:
 |-|-|-|-
 |`id`        | | any string without spaces | Disk format ID
 |`sectorSize`        | | > 0 | Raw sector size in bytes
-|`sectorSkew`        | 1 | optional; > 0 | Sector skew in bytes. It is not required to provide, if a sector skew table is provided. Used if `sectorSkewTable` is not provided.
-|`sectorSkewTable`   | | optional; array of sectors-per-track items (see `driveSpt` below) | Sector skew table. Used if `sectorSkew` is not provided.
+|`sectorSkew`        | 1 | optional; > 0 | Sector interleave factor, not a byte offset. Omit when supplying a nonempty `sectorSkewTable`.
+|`sectorSkewTable`   | | optional; one zero-based entry per `driveSpt` sector | Translates each logical sector number. The sector layout may apply further track-specific skew. Supplying both a nonempty table and `sectorSkew` is an error.
 |`sectorOps`         | `dummy` | `altair-floppy-mits`, `altair-floppy-deramp`, `altair-minidisk-deramp`, `dummy` | Sector operations - how to extract data from raw sector when reading, or how to encode data to raw sector when writing. See below for more information.
 |`bcInterpretsAsUnused`| false | true/false | `BC` is a value in a CP/M file record saying number of used bytes in the last data record for the file (`false`) or number of unused bytes in the record (`true`).
 |`dateFormat`        | `NOT_USED` | `NOT_USED`, `NATIVE`, `NATIVE2`, `DATE_STAMPER` | What type of date format this CP/M filesystem uses. See a description below.
-|`sectorsPerTrack0` ... `sectorsPerTrack15` | 32 | > 0 | Count of sectors in a disk image, on disk A (0) up to P (15)
-|`sectorSize0` ... `sectorSize15`           | 137 | > 0 | Size of one sector in bytes on disk A (0) up to P (15)
-|`image0` ... `image15`                     | N/A | Path to existing file| File name to mount on disk A (0) up to P (15)
-|`imageMounted0` ... `imageMounted15`       | false | true/false | Whether disk image is mounted on start
-|`interruptVector`                          | 7 | 0 to 7 | Interrupt vector to be used when an interrupt is signalled to CPU
-|`interruptsSupported`                      | true | true/false | Whether interrupts are supported (independent on Port 2 runtime settings)
 |---
+
+In `[format.dpb]`, `exm` optionally sets the CP/M extent mask. The default derives from `bsh` and `dsm`.
+The mask must be zero or a contiguous run of low bits within the derived maximum. A directory entry covers
+`(exm + 1) × 16 KiB`. For example, `cpm3-altair8-deramp` sets `exm = 0`, so each directory entry covers up to
+16 KiB using eight 2 KiB blocks.
 
 ### Sector operations (`sectorOps`)
 
@@ -597,11 +614,12 @@ follows:
 |Byte | Description
 |-|-
 |0| Track number + 0x80
-|1| Skewed sector = `(Sector number * 17) MOD 32`  (the `sectorSkew` from the settings is overriden to 17, `driveSpt` overriden to 32)
+|1| Header sector number `(logical sector × 17) mod 32`. The configured translation determines the slot in the image.
 |2| 0
-|3 - 131| Data
-|132| 0xFF ("stop byte")
-|133| Data checksum (sum of bytes 3-131)
+|3 - 130| Data (128 bytes)
+|131| 0xFF ("stop byte")
+|132| Data checksum (sum of bytes 3-130)
+|133| 0
 |134| 0
 |135| 0
 |136| 0
@@ -611,79 +629,28 @@ follows:
 
 Value: `altair-floppy-deramp`
 
-This sector ops is described in DeRamp CP/M BIOS, assuming standard 8" Altair diskette. The sector size is hardcoded
-to 137 bytes, regardless of what is in the settings.
-
-The sector arrangement is different based on a track number. For tracks 0-5, the arrangement is:
-
-|---
-|Byte | Description
-|-|-
-|0| 0
-|1| 1
-|2 - 130| Data
-|131| 0xFF ("stop byte")
-|132| Data checksum (sum of bytes 2-130)
-|133| 0
-|134| 0
-|135| 0
-|136| 0
-|---
-
-For tracks 5-76, the arrangement is:
-
-|---
-|Byte | Description
-|-|-
-|0| Sector number (not skewed)
-|1| 0
-|2| 0
-|3| 0
-|4| 0
-|5| 0
-|6 - 134| Data
-|135| 0xFF ("stop byte")
-|136| data checksum (sum of bytes 6-134)
-|---
+Use the packaged `cpm3-altair8-deramp` profile for DeRamp's 8-inch CP/M 3 images. Its BIOS translation table maps
+logical sectors to translated sectors. On tracks 0–5, including the directory, the translated sector is the slot
+in the image. On tracks 6–76, the slot is `(translated sector × 17) mod 32`. Byte 1 on those tracks stores the
+translated sector before that multiplication.
 
 **Altair Minidisk: DeRamp**
 
 Value: `altair-minidisk-deramp`
 
-This sector ops is described in DeRamp CP/M BIOS, assuming 5.25" Altair Minidisk. The sector size is hardcoded to 137
-bytes, regardless of what is in the settings.
+Use `cpm2-altair-minidisk-deramp` for DeRamp's 5.25-inch CP/M 2.2 images, such as `CPM56K-1.DSK`. The profile uses
+35 tracks, 16 sectors per track, and a sector interleave of 2. Byte 1 on data tracks stores the physical sector
+number after interleave.
 
-The sector arrangement is different based on a track number. For tracks 0-3, the arrangement is:
+Both DeRamp layouts use 137-byte sectors. Byte 0 stores the track number with bit 7 set. The checksum is the low
+byte of the sum of the 128 payload bytes. Byte offsets start at zero.
 
-|---
-|Byte | Description
-|-|-
-|0| 0
-|1| 1
-|2 - 130| Data
-|131| 0xFF ("stop byte")
-|132| Data checksum (sum of bytes 2-130)
-|133| 0
-|134| 0
-|135| 0
-|136| 0
-|---
-
-For tracks 4-34, the arrangement is:
-
-|---
-|Byte | Description
-|-|-
-|0| Sector number (not skewed)
-|1| 0
-|2| 0
-|3| 0
-|4| 0
-|5| 0
-|6 - 134| Data
-|135| 0xFF ("stop byte")
-|136| data checksum (sum of bytes 6-134)
-|---
+| Layout | Tracks | Bytes 1–2 | Payload | Stop byte `FFh` | Checksum |
+|:--|:--|:--|:--|--:|--:|
+| 8-inch system | 0–5 | `00h 01h` | 3–130 | 131 | 132 |
+| 8-inch data | 6–76 | Translated sector, `00h` | 7–134 | 135 | 4 |
+| Minidisk system | 0–3 | `00h 01h` | 3–130 | 131 | 132 |
+| Minidisk data | 4–34 | Physical sector, `00h` | 7–134 | 135 | 4 |
 
 ### Date formats (`dateFormat`)
 
@@ -692,7 +659,7 @@ Date formats are partially described in various manuals: [CP/M tools manual][cpm
 [CP/M 2.2 file format][cpm-2.2]{:target="_blank"},
 [CP/M 3.1 file format][cpm-3.1]{:target="_blank"} and [CP/M 4.1 file format][cpm-4.1]{:target="_blank"}.
 
-**Naive 1**
+**Native 1**
 
 Value: `NATIVE`
 
@@ -761,9 +728,9 @@ The following table shows all the possible file configurations of the plugin:
 |---
 |Name | Default value | Valid values | Description
 |-|-|-|-
-|`port1CPU`        | 0x08 | > 0 and < 256 | Number of Port 1
-|`port2CPU`        | 0x09 | > 0 and < 256 | Number of Port 2
-|`port3CPU`        | 0x0A | > 0 and < 256 | Number of Port 3
+|`port1CPU`        | 0x08 | 0–255 | Number of Port 1
+|`port2CPU`        | 0x09 | 0–255 | Number of Port 2
+|`port3CPU`        | 0x0A | 0–255 | Number of Port 3
 |`sectorsPerTrack0` ... `sectorsPerTrack15` | 32 | > 0 | Count of sectors in a disk image, on disk A (0) up to P (15)
 |`sectorSize0` ... `sectorSize15`           | 137 | > 0 | Size of one sector in bytes on disk A (0) up to P (15)
 |`image0` ... `image15`                     | N/A | Path to existing file| File name to mount on disk A (0) up to P (15)
@@ -772,9 +739,7 @@ The following table shows all the possible file configurations of the plugin:
 |`interruptsSupported`                      | true | true/false | Whether interrupts are supported (independent on Port 2 runtime settings)
 |---
 
-
-[manual]: https://deramp.com/downloads/mfe_archive/010-S100%20Computers%20and%20Boards/00-MITS/30-Disk%20Storage%20Devices/20-88-DCDD%208%20inch%20Floppy%20System/Other%20Manual%20Scans/Altair%2088-DCDD%20Disk%20Drive%20System.pdf
-[manual2]: http://www.virtualaltair.com/virtualaltair.com/PDF/88dsk%20manual%20v2.pdf
+[manual]: https://deramp.com/downloads/altair/hardware/8_inch_floppy/Altair%20Floppy%20(88-DCDD)%20Manual.pdf
 [pertec]: http://cini.classiccmp.org/pdf/iCOM/FD400-5x0-5x1_Mar77.pdf
 [simh]: http://simh.trailing-edge.com/
 [altair-schorn]: https://schorn.ch/altair_3.php
@@ -792,4 +757,4 @@ The following table shows all the possible file configurations of the plugin:
 [cpm-4.1]: https://www.seasip.info/Cpm/format41.html
 [zsdos]: https://github.com/wwarthen/RomWBW/tree/master/Source/ZSDOS
 [cpm-filesystem]: https://deramp.com/downloads/digital_research/Manuals/CPM%20File%20System.pdf
-[zsdos-pdf]: https://661.org/p112/files/zsdos.pdf
+[zsdos-pdf]: https://github.com/wwarthen/RomWBW/blob/master/Source/ZSDOS/zsdos.pdf

@@ -10,16 +10,12 @@ permalink: /ram/ram-mem
 
 # Program memory ("ram-mem")
 
-RAM memory is a part of RAM simulator and acts as the "program memory" (it holds just the program, no data).
+RAM program memory holds instructions, and the storage tape holds data registers. Open the memory window to inspect the compiled program, its labels, and instruction addresses.
 
-RAM CPU reads instructions from this memory, data are read from abstract tapes. Instructions are written into this
-memory only through compiling the source code or loading an already compiled binary image.
+![RAM program memory with compiled addresses, labels, and instructions]({{ site.baseurl }}/assets/ram/ram-memory.png)
 
-The memory plugin contains a simple graphical window, which can be seen in the following image:
+1. Compile your source file or choose **Load image file…** in the memory window to load a compiled program.
+2. Open **Emulator → Show memory…** to inspect program addresses, labels, and decoded instructions.
+3. Use **Erase memory** to clear the program. To change an instruction, edit the source and compile again.
 
-![RAM memory window]({{ site.baseurl }}/assets/ram/ram-memory.png){:style="max-width:728"}
-
-{: .list}
-| <span class="circle">1</span> | Open already compiled program into memory. The previous program will be dismissed. RAM binary files has extension `.bram`.
-| <span class="circle">2</span> | Dump memory content into a file (either human-readable or `.bram`).
-| <span class="circle">3</span> | Clears memory.
+See [Abstract tapes]({{ '/ram/abstract-tape' | relative_url }}) for the storage, input, and output tapes.

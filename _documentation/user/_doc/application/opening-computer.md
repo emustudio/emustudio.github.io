@@ -10,26 +10,41 @@ permalink: /application/opening-computer
 
 # Opening a computer
 
-The first action that emuStudio does is loading a computer to be emulated. Virtual computers are described in abstract
-schemas, which are stored in configuration files.
+Choose a bundled computer or open a configuration you created. Each computer's TOML identifies its plugins, settings, and connections. The chooser previews its schema before you open it.
 
-Computers can be loaded either from the command line or manually in GUI (by default).
-The "open dialog" is the first thing which appears to a user.
+Available virtual computers include [MITS Altair8800]({{ site.baseurl }}/altair8800/),
+[ZX Spectrum 48K]({{ site.baseurl }}/zxspectrum48k/),
+[Space Invaders]({{ site.baseurl }}/spaceinvaders/),
+[BrainDuck]({{ site.baseurl }}/brainduck/),
+[RAM]({{ site.baseurl }}/ram/),
+[RASP]({{ site.baseurl }}/rasp/), and
+[SSEM]({{ site.baseurl }}/ssem/).
 
-!["Open a computer" dialog]({{ site.baseurl}}/assets/application/open-computer.png){:style="max-width:780"}
+Running emuStudio without a computer selection opens the **Open virtual computer** dialog. To select a computer from
+the command line, use `-cn NAME`, `-cf FILE`, or `-ci INDEX`; `-cl` lists the available names and indexes.
 
-The left part contains a control panel and a list of all available virtual computers. When a user clicks at a computer,
-it's abstract schema is displayed on the right. Double-clicking or clicking
-on the `Open` button loads selected computer.
+![Open virtual computer dialog with the MITS Altair8800 configuration selected]({{ site.baseurl }}/assets/application/open-virtual-computer.png){: style="max-width: 900px; width: 100%; height: auto;" }
 
-## Managing virtual computers
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Create new computer**. Enter a name, then place and connect plugins in the schema editor. |
+| <span class="circle">2</span> | **Delete computer**. Delete the selected configuration after confirmation. |
+| <span class="circle">3</span> | **Edit computer**. Change the selected computer’s plugins, connections, and layout. |
+| <span class="circle">4</span> | **Rename computer**. Change the selected configuration’s name. |
+| <span class="circle">5</span> | **Save schema image**. Export the selected computer’s schema as a PNG image. |
+| <span class="circle">6</span> | **Virtual computers**. Select a configuration to preview it; double-click it or press Enter to open it. |
+| <span class="circle">7</span> | **Plugin configuration**. Review plugin paths and settings below the schema preview. |
+| <span class="circle">8</span> | **Open computer**. Load the selected virtual computer. |
+| <span class="circle">9</span> | **Exit**. Close the chooser. |
 
-![Managing virtual computers]({{ site.baseurl}}/assets/application/open-computer-panel.png)
+The **Virtual computers** list on the left contains the configurations in the selected
+[configuration root]({{ site.baseurl }}/application/configuration-file#configuration-and-plugin-roots).
+Select a computer to preview its schema on the right. Drag the divider to change the space available to the list and
+preview.
 
-{: .list}
-| <span class="circle">1</span> | Adds new computer. The abstract schema editor will be opened.
-| <span class="circle">2</span> | Deletes selected computer. Be aware of what you are doing - the action cannot be undone.
-| <span class="circle">3</span> | Edits selected computer. The abstract schema editor will be opened.
-| <span class="circle">4</span> | Renames computer.
-| <span class="circle">5</span> | Saves the displayed abstract schema into image file.
+The panel below the schema shows the selected computer's plugin names, JAR paths, and configured settings. Its
+divider adjusts the space shared with the schema preview. Use **Edit computer** to change the configuration.
 
+Click **Open computer**, double-click the selected entry, or press <kbd>Enter</kbd> to load it. **Exit** closes the dialog
+without opening a computer.

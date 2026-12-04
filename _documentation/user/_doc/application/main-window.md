@@ -10,136 +10,96 @@ permalink: /application/main-window
 
 # Main window
 
-The main window is the core part of the emuStudio application. Users usually spend there most of the time while working
-with emuStudio.
+Use **Source code editor** to write and compile a program. Use **Emulator** to run it, inspect the CPU and memory, or
+open the computer's peripheral devices.
 
-The content of the window is split into two panels or tabs, placeholders for two actions users can do in emuStudio. The
-first tab is "Source code editor", second is "Emulator", used during computer
-emulation.
+## Write and compile a program
 
-## Source code editor
+The editor keeps each open file in its own tab. The toolbar provides file, undo, search, and compilation commands.
+Use **File** and **Edit** for the full command lists, and **Project** to view the computer schema or compiler settings.
 
-![Source code tab]({{ site.baseurl }}/assets/application/source-code.png){:style="max-width:760px"}
+![Source editor with a compiled 8080 program and its compiler output]({{ site.baseurl }}/assets/application/source-code-editor.png)
 
-In the source code editor, users can write programs for the emulated computer. However, the most important tool which
-allows translation of the source code into a binary program readable by emulated CPU is a compiler. Therefore, users
-must use the right compiler.
+{: .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Editor toolbar**. Open and save files, find text, compile the active file, and adjust font zoom. |
+| <span class="circle">2</span> | **File tabs**. Switch between open files. An asterisk marks an unsaved change. |
+| <span class="circle">3</span> | **Source view**. Edit the active file with syntax highlighting and line numbers. |
+| <span class="circle">4</span> | **Compiler output**. Check messages after compilation. Drag the divider to resize this pane, or click a divider arrow to collapse or restore it. |
 
-The input language of a compiler is not limited, it can be either a kind of assembler or even C or Pascal language. It
-depends on the compiler implementation, there can be many. The only restriction
-is that compiler must have an output that is compatible with CPU which is currently being emulated. This cannot be
-checked automatically, users must take care of this.
+1. Open a file that the selected computer's compiler supports.
+2. Save modified include files so the compiler reads their current contents from disk. Stop the emulator if it is running.
+3. Choose **Save & Compile source file**. Check the output pane for the result and any reported source locations.
+4. On success, switch to **Emulator**. The compiler has loaded its output and emuStudio has reset the CPU.
 
-The source code editor supports the following features:
+The 8080 and Z80 assemblers write the addresses they generate. The BrainDuck, RAM, RASP and SSEM compilers clear
+their program memory before loading successful output. The compiler may also produce a file on disk.
 
-- fixed font: [Fira Code regular][fira-code]{:target="_blank"} (cannot be changed at the moment)
-- line numbering & syntax highlighting
-- undo/redo capability
-- search/replace text
-- cut/copy/paste text
-- `CTRL+{mouse wheel}` changes font size
+See [Source editing]({{ '/application/source-editing' | relative_url }}) for tabs, selections, and shortcuts.
 
-The compilation must be run manually. The compiler output window shows all messages which compiler produces. The content
-is dependent on the used compiler, but most likely it will contain compilation success or
-error messages.
+## View computer and plugin information
 
-Compiled source code can produce an output binary file (for example a HEX file), and it's automatically loaded into the
-operating memory. If the emulation is
-running, the user must stop it first manually.
+Choose **Project → View computer…** to open **Computer information preview**. Use the toolbar to select the
+compiler, CPU, memory, or devices. For devices, choose a plugin from the list.
 
-If another program is loaded in memory, it is not removed before loading the currently compiled program, but the memory
-is overwritten at only those locations relevant to the compiled program. All the other
-content is left unchanged.
+![Computer information preview showing Intel 8080 CPU details and the User documentation button]({{ site.baseurl }}/assets/application/computer-information.png)
 
-## Emulator tab
+{: .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin toolbar**. Select the compiler, CPU, memory, or devices. |
+| <span class="circle">2</span> | **Plugin details**. Read the name, version, JAR path, copyright, and description. |
+| <span class="circle">3</span> | **User documentation**. Open the guide when the plugin provides one. |
 
-*Emulator tab* is shown in the following image. It is currently open with MITS Altair8800 computer with Intel 8080 CPU,
-and several devices:
+## Run and inspect the computer
 
-![Emulator tab]({{ site.baseurl}}/assets/application/emulator.png){:style="max-width:760px"}
+The **Emulator** tab puts execution controls above the workspace. **Debugger** shows live instructions and
+**Recording** shows captured execution. CPU status, **Watches**, and **Peripheral devices** sit to the right.
 
-The tab contains three main parts. The first one is very useful - listing of operating memory disassembled into
-instructions.
-This part is called a debugger window, or "debugger". The other part, below the debugger window, is a list of all
-computer
-devices used ("peripheral devices"). With a double click, the user can open the GUI window of that particular device, if
-it supports it.
+![Emulator workspace with the execution toolbar, instruction listing, status, watches, and devices]({{ site.baseurl }}/assets/application/debugger-workspace.png)
 
-The right part shows the status of the CPU used in this computer. Each CPU has its own implementation of how the status
-window look and what it displays.
+{: .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Execution toolbar**. Reset, run, pause, step, set the PC or a breakpoint, and open operating memory. |
+| <span class="circle">2</span> | **Debugger and Recording**. Switch between live disassembly and captured execution. |
+| <span class="circle">3</span> | **Instruction listing**. Inspect instructions, breakpoints, labels, and observed branches. |
+| <span class="circle">4</span> | **CPU status**. Read registers, flags, and execution state. Each CPU supplies its own panel. |
+| <span class="circle">5</span> | **Watches**. Evaluate expressions when execution stops or pauses. |
+| <span class="circle">6</span> | **Peripheral devices**. Select a device, then choose **Show device…** or **Show settings…** when available. |
 
-### Debugger window
+Drag a divider to resize the panels on either side. Click a divider arrow to collapse the panel it points toward.
+Click the remaining arrow to restore the panel. See [Debugger inspection]({{ '/application/debugger-analysis' | relative_url }})
+for breakpoints, annotations, watches, and recordings.
 
-Debugging is a process in which a programmer tries to analyze a program, usually with the intent to find bugs. The
-adverb "to debug" has a deep history.
-Very early computers were having so-called vacuum tubes, which were core elements acting as electrically controlled
-switches.
-From time to time a computer stopped working, and the most usual reason was that a bug (a real one) came in a vacuum
-tube.
-Maintainers of the computer had to go there and manually remove the bug. It happened that often so that the process of
-removing bugs got a name - "to de-bug".] Debugger in emuStudio contains
-a debugger toolbar and list of few disassembled instructions from memory. In combination with the CPU status panel, it's
-the most powerful tool for seeing (and checking) all internal behavior of the emulated computer.
+### Use the execution toolbar
 
-#### Debugger toolbar
+Choose **Run** for continuous execution, **Run timed…** to advance at a set interval, or **Step** to execute one
+instruction. Pause execution to inspect the next instruction and the current CPU state.
 
-Debugger toolbar contains buttons (icons) for controlling the emulation and accessing memory content. Most of these
-buttons are self-explanatory.
-If you hover over those icons, a help text is displayed on how to use the icon.
+![Execution toolbar with numbered controls]({{ site.baseurl }}/assets/application/emulator-debugger-toolbar.png)
 
-![Debugger toolbar]({{ site.baseurl}}/assets/application/debugger-toolbar.png)
+{: .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Reset**. Reset the CPU, memory, and devices. |
+| <span class="circle">2</span> | **Jump to beginning**. Set the program counter to address zero. |
+| <span class="circle">3</span> | **Move program counter backward**. Set the PC to the debugger's estimated previous instruction. Registers and memory retain their current values. |
+| <span class="circle">4</span> | **Stop**. End the current run. |
+| <span class="circle">5</span> | **Pause**. Suspend a continuous or timed run. |
+| <span class="circle">6</span> | **Run**. Start or resume execution from the current PC. |
+| <span class="circle">7</span> | **Run timed…**. Enter the interval between instructions in milliseconds. |
+| <span class="circle">8</span> | **Step**. Execute one instruction. |
+| <span class="circle">9</span> | **Jump to address**. Enter the address of the next instruction to execute. |
+| <span class="circle">10</span> | **Set breakpoint…**. Set or unset a breakpoint at an address. |
+| <span class="circle">11</span> | **Show operating memory**. Open the memory plugin's window. |
 
-{: .list}
-| <span class="circle">1</span> | Reset emulation.
-| <span class="circle">2</span> | Set the next instruction position to 0. CPU will perform the next instruction from there.
-| <span class="circle">3</span> | Set the next instruction position to the `(current - 1)`. This action can completely change the displaying of instructions since the new instruction position does not have to be correct in terms of executing the current program.
-| <span class="circle">4</span> | Stop emulation (which was either running or paused).
-| <span class="circle">5</span> | Pause emulation (which was running).
-| <span class="circle">6</span> | Run emulation (which was paused).
-| <span class="circle">7</span> | Run emulation with a timer (which was paused). Instructions are executed after elapsing specified time interval. A dialog will appear to enter the time interval.
-| <span class="circle">8</span> | Step emulation (which was paused). CPU will execute only one - the very next - instruction.
-| <span class="circle">9</span> | Jump to location. The user will manually specify a location (address in memory) for the next instruction to execute.
-| <span class="circle">10</span> | Set/unset breakpoint. The user can set or unset a breakpoint on a specific memory location. When the CPU reaches the breakpoint, it will pause there, waiting for the next user action.
-| <span class="circle">11</span> | Show operating memory. If the memory plugin does not have a GUI, the icon is disabled.
+{: .warning}
+Load boot images and apply memory patches after **Reset**. A subsequent reset can replace memory contents according to
+the computer configuration.
 
-#### List of instructions
+## Change the theme
 
-The largest part of the debugger window a list of few disassembled instructions, so-called *instructions window*. About
-15 instructions are shown, but it depends on the CPU. They are arranged in a table. The first column is usually
-interactive, allowing the user to set breakpoints. The red strip is pointing to the very next instruction being
-executed.
-
-The size of disassembled memory (resulting in the number of disassembled instructions) is not configurable. Also, the
-user cannot change instructions in this place.
-
-Sometimes the instructions shown in the debugger do not have to be disassembled correctly. There are two reasons for
-that:
-
-- first, instructions can have various binary sizes (e.g. one byte, two bytes, etc.)
-- second, memory can contain programs on various locations, and emuStudio doesn't know where. Well, if it's just a
-  program compiled from the source code editor, it knows.
-
-The implication is that if emuStudio starts to disassemble instructions at the wrong location, the instructions will be
-disassembled incorrectly, or they can appear as invalid.
-
-However, emuStudio is trying hard to find the nearest program start location at which it's safe to start disassembling.
-Usually, it's just a few instructions back, so it is a fast process.
-
-#### Controlling of displaying the instructions
-
-By default, instructions window points to the next instruction with a few instructions before and after the current
-one. This set of instructions is called an "instructions window". The instruction window has it's starting and ending
-offset in memory. It is possible to move the window to forwards or backward, in a per-page fashion. A toolbar below
-the instructions list contains controls to control the instruction window pages.
-
-![Controlling instructions window]({{ site.baseurl }}/assets/application/pages.png)
-
-{: .list}
-| <span class="circle">1</span> | Go to the first page. The very first row corresponds to instruction position 0.
-| <span class="circle">2</span> | Go backward. The user will specify the number of pages for going back.
-| <span class="circle">3</span> | Go to the previous page.
-| <span class="circle">4</span> | Go to the page where the current instruction position is.
-| <span class="circle">5</span> | Go to the next page.
-| <span class="circle">6</span> | Go forwards. The user will specify the number of pages for going forward.
-
-[fira-code]: https://github.com/tonsky/FiraCode
+Choose **View → Theme**, then select **Light** or **Dark**. The main window and source editor update immediately.
+emuStudio saves your choice in `emuStudio.toml` and uses it the next time it starts.

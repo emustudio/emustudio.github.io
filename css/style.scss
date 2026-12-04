@@ -1,10 +1,19 @@
 ---
 ---
-@import '../_sass/syntax-highlighting';
+@use '../_sass/syntax-highlighting';
+
+.gha-activity-icon .fas {
+  color: #bbb;
+  float: left;
+  font-size: 24px;
+  margin: 6px auto;
+  text-align: center;
+  width: 50px;
+}
 @import 'asciidoc.css';
 
 $scotch-primary: rgb(255, 69, 69);
-$scotch-secondary: #FF7B7B;
+$scotch-secondary: #b52b39;
 
 %oswald { font-family: 'Oswald', sans-serif; }
 %roboto { font-family: 'Roboto Condensed', sans-serif; }
@@ -21,12 +30,23 @@ p {
 }
 section, header, footer, main, article, nav, aside { position: relative; }
 a {
-    outline: none !important;
-    text-decoration: none !important;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
     transition: all 225ms ease;
     color: $scotch-secondary;
 
-    &:hover { color: #6165FF; }
+    &:hover { color: #8f202b; }
+}
+a:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+.btn:focus-visible {
+    outline-color: $scotch-secondary;
+}
+.btn, .dropdown-item {
+    text-decoration: none;
 }
 .btn {
     text-transform: uppercase;
@@ -38,7 +58,193 @@ h1, h2, h3, h4, h5, h6 { @extend %oswald; }
     background: #086AFF;
     color: #fff;
 }
-.jumbotron h1 { color: $scotch-primary; }
+.jumbotron h1 {
+    color: $scotch-secondary;
+    font-size: 2.5rem;
+}
+
+.download-launcher { color: $scotch-secondary; }
+
+.container.reading-page { max-width: 100ch; }
+
+.reading-page h2,
+#latest-activity { font-size: 2rem; }
+
+.download-archives .btn-primary {
+    background-color: #0062cc;
+    border-color: #0062cc;
+    color: #fff;
+
+    &:hover, &:active {
+        background-color: #0056b3;
+        border-color: #0056b3;
+        color: #fff;
+    }
+}
+
+#feed.gha-feed,
+#feed .gha-feed { font-family: inherit; }
+
+#feed a {
+    color: $scotch-secondary;
+    text-decoration: underline;
+
+    &:hover { color: #8f202b; }
+}
+
+.home-layout {
+    padding-top: 0;
+
+    > .navbar { position: sticky; }
+}
+
+.home-page {
+    padding-top: 2rem;
+
+    .home-intro {
+        padding-block: clamp(1.5rem, 4vw, 3rem);
+
+        h1 {
+            color: $scotch-secondary;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-wrap: balance;
+        }
+
+        p { margin-bottom: 1.25rem; }
+    }
+
+    .home-logo {
+        display: block;
+        width: clamp(3rem, 6vw, 4.5rem);
+        max-width: 100%;
+        height: auto;
+        margin-bottom: 1rem;
+    }
+
+    .home-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.625rem;
+
+        .btn { padding: 0.625rem 0.875rem; }
+
+        .btn-primary {
+            background-color: #0062cc;
+            border-color: #0062cc;
+
+            &:hover, &:active { background-color: #0056b3; }
+        }
+
+        .btn-outline-primary {
+            color: #0056b3;
+            border-color: currentColor;
+
+            &:hover, &:active {
+                color: #fff;
+                background-color: #0056b3;
+                border-color: #0056b3;
+            }
+        }
+    }
+
+    .home-preview {
+        min-width: 0;
+        margin: 1.5rem 0 0;
+
+        figcaption {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+    }
+
+    .home-terminal {
+        aspect-ratio: 2.35;
+        overflow: hidden;
+        border-radius: 0.25rem;
+        background: #000;
+
+        // Keep the terminal bezel and the output box in view at narrow widths.
+        img {
+            display: block;
+            width: 320%;
+            max-width: none;
+            height: auto;
+            transform: translate(-4%, -13.5%);
+        }
+    }
+
+    .home-section { margin: 0 0 2.75rem; }
+
+    .home-workflows {
+        display: grid;
+        gap: 1.375rem;
+        margin: 0.875rem 0 0;
+
+        a { display: block; }
+        h3 { margin: 0.625rem 0 0; font-size: 1.25rem; }
+    }
+
+    .home-workflow-image {
+        aspect-ratio: 1.9;
+        overflow: hidden;
+        border: 1px solid #ced4da;
+        border-radius: 0.25rem;
+        background: #fff;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    .home-workflow-instructions img,
+    .home-workflow-terminal img,
+    .home-workflow-source img {
+        max-width: none;
+        height: auto;
+    }
+
+    // The sample instructions start halfway down the debugger capture.
+    .home-workflow-instructions img {
+        width: 165%;
+        transform: translateY(-57%);
+    }
+
+    // Frame the terminal text without the documentation callout.
+    .home-workflow-terminal img { width: 122%; }
+
+    .home-workflow-source img { width: 165%; }
+
+    .home-workflow-display img {
+        object-fit: cover;
+        object-position: center bottom;
+    }
+
+    .home-support {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 479px) {
+    .home-page { padding-top: 1rem; }
+}
+
+@media (min-width: 576px) {
+    .home-page .home-workflows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 768px) {
+    .home-page .home-workflows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 992px) {
+    .home-page .home-preview { margin-top: 0; }
+}
 
 nav.navbar {
     margin: 0;
@@ -46,6 +252,7 @@ nav.navbar {
     a {
         text-transform: uppercase;
         font-size: 16px;
+        text-decoration: none;
     }
 
     .navbar-brand {
@@ -247,8 +454,11 @@ aside {
 
     a {
         color: #fff;
+        text-decoration: none;
     }
 }
+
+.home-page + .site-footer { margin-top: 4rem; }
 
 .pagination-wrap {
     text-align: center;
@@ -301,7 +511,7 @@ aside {
     }
 }
 
-img #doccontent {
+#doccontent img {
   text-align: center;
 }
 
@@ -311,6 +521,28 @@ img #doccontent {
 
 .thumbnail {
     border: none;
+    text-decoration: none;
+
+    &:hover { text-decoration: none; }
+}
+
+.screenshot-key .circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 26px;
+    height: 26px;
+    border: 2px solid #000;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    font: normal 14px/1 sans-serif;
+}
+
+.screenshot-key {
+    td:first-child { width: 52px; }
+    p { margin: 0; }
 }
 
 .borderless tbody tr td,

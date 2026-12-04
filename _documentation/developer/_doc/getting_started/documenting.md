@@ -10,71 +10,84 @@ permalink: /getting_started/documenting
 
 # Documenting
 
-There are two types of documentation - user and developer. Only the current version of the documentation is maintained.
-Older versions can be accessed from git. Both types of documentation use separate Jekyll static
-site project. The structure of the documentation is as follows:
+The website repository contains separate Jekyll sites for user and developer documentation. Both describe the current
+application and plugin APIs. Their source pages are under:
 
 {:.code-example}
 ```
 _documentation
   |
   + developer
-  |  + ... jekyll static site ...
+  |  + _doc/ ... developer pages ...
   + user
-     + ... jekyll static site ...
+     + _doc/ ... user pages ...
 ```
 
-Based on the type of documentation, you can navigate to the right place where to contribute. The documentation
-is built manually, not by GitHub pages. The reason for having separate Jekyll projects is that the documentation
-uses a different template than the main website, and those cannot be combined easily.
+Edit the site that matches your audience. Document the current workflow and API directly, with working examples and
+exact configuration keys. Keep user instructions about controls and results; put implementation contracts in the
+developer guide.
 
-When you update the documentation, please run script:
+From the website repository root, run:
 
 {:.code-example}
 ```
-_documentation/build.sh
+bundle exec rake lint
+bundle exec rake build
 ```
 
-which will generate the sites in the correct place, where the main website will recognize it. Commits should include
-rendered documentation as well.
+The build renders both documentation sites into `documentation/`, builds the root website, and checks the generated
+output. Commit the source pages; generated site output is ignored by Git.
+
+The emuLib API reference is generated under `_documentation/developer/emulib_javadoc/`. Use the emuLib version
+pinned in emuStudio's `build.gradle` and JDK 25 to match the committed reference format. With emuLib beside this
+repository, run the following command.
+
+{:.code-example}
+```sh
+bundle exec rake build:api
+# Or select another emuLib checkout:
+bundle exec rake 'build:api[/path/to/emuLib]'
+```
+
+This runs `sh gradlew javadoc` in emuLib, replaces the bundled reference with `build/docs/javadoc/`, and removes trailing
+whitespace emitted by Javadoc during import. Include that generated tree when public APIs change; do not hand-edit its
+HTML. The normal site build uses the committed reference and does not regenerate it.
 
 ## User documentation
 
-Plugins are usually part of virtual computers. Therefore, virtual computers are "chapters" in the documentation in a
-separate directory (e.g. `_documentation/user/0.41/altair8800`, and plugins are described there, in a separate file 
-(e.g. `byte-mem.md`). The documentation of virtual computer should document all possible configurations, and all possible
-plugins, even if their use is optional (which should be documented as well).
+Organize user documentation by virtual computer, with a directory such as `_documentation/user/_doc/altair8800` and
+separate plugin pages such as `byte-mem.md`. Cover supported configurations and plugins, and identify optional components.
 
-User documentation should focus on the interaction part with the user of emuStudio, and should not go in details
-of what's going under the hood. Keep the information useful. Do not bloat text with obvious.
+Focus on user interactions and results. Explain prerequisites, exact controls, configuration keys, and practical limits;
+put implementation details in the developer guide.
 
 ### Structure
 
 Virtual computer documentation should start with a short introduction:
 
-- How the computer is related to computer history?
-- Is it abstract or real?
-- The purpose of the computer
-- Possible computer configurations
-- Comparison of features which are supported vs. features of real computer
+- Historical context
+- Whether it is an abstract model or a real computer
+- Its purpose
+- Supported configurations
+- Supported features and differences from the original computer
 
-Then, every plug-in should be described, in a separate file, in the following order:
+Order each computer's pages as follows, omitting categories that do not apply:
 
-- compiler ("programming language" tutorial)
+- introduction (the computer's parent page)
+- software and examples
+- automation
+- assemblers and compilers
 - CPU
 - memory
-- devices
+- devices, alphabetically
 
-The last chapters should be devoted to emulation automation and debugging problems (e.g. how to do some analysis when
-something doesn't work).
+Use `nav_order` in front matter to control this order. Keep troubleshooting guidance beside the workflow it explains.
 
 ## Developer's documentation
 
-Developer documentation (as you read this one) focuses on introducing new contributors to emuStudio internals and plugin
-development. You can contribute by fixing or extending the existing plugin.
+Write the developer pages as a guide to building and maintaining plugins. Explain what to do, when to do it,
+and why it matters. Use a short example when it makes a step easier to follow. Link to the
+[emuLib Javadoc]({{ site.baseurl }}/emulib_javadoc/) for full API details.
 
-Developer documentation of a particular plugin is optional. The reason is that plugin documentation will not be
-published separately, just as part of the documentation of the whole computer.
-
-In the developer documentation, only technical details should be explained, not the structure of the plugin code.
-Majority of things which the documentation should include are the "why"s instead of "how"s.
+Add a developer page for an individual plugin when it needs implementation guidance. Explain how users configure
+and use the plugin in its computer's user documentation.

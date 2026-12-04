@@ -10,38 +10,37 @@ permalink: /cpu/
 
 # Writing a CPU
 
-CPU plugins in emuStudio are not just plain emulators. They must cooperate with emuStudio and provide capabilities
-allowing debugging and some interaction.
+A CPU plugin executes instructions and lets emuStudio show and control the machine's state.
 
-A CPU plugin must implement:
+1. Set up the [CPU root class]({{ site.baseurl }}/cpu/rootclass). It connects the CPU to memory and exposes the
+   operations the host calls for Run, Step, and Reset.
+2. Write an [execution loop]({{ site.baseurl }}/cpu/engine) that updates the machine and returns a stop reason.
+3. Supply an [instruction decoder]({{ site.baseurl }}/cpu/disassembler) for the debugger listing. You can write it
+   yourself or generate it with Edigen.
+4. Implement `getStatusPanel()` to show CPU state, such as registers and flags. Create and cache the panel on its first
+   call. The debugger calls it on Swing's event-dispatch thread.
 
-Emulation "engine"
-: It is the CPU emulator itself, and it should be implemented using some emulation technique. In Java there are not many
-options, so usually either interpretation or threaded dispatch are used, both described e.g.
-[here][interpretation]{:target="_blank"} or [here][bario]{:target="_blank"}.
+Use [Optional machine debugging]({{ site.baseurl }}/cpu/debugging) to add watches, guest-access recording, or
+observed instruction flow.
 
-Disassembler
-: It will be used by emuStudio for creating the list of instructions in the debugger panel.
+## Testing instructions
 
-Java Swing GUI panel
-: It should implement the visualization of CPU registers, possibly current frequency and CPU run state.
+The optional [CPU testing suite][cpu-testsuite]{:target="_blank"} executes instruction tests with generated operands.
+Use the artifact matching your emuLib major version. The current emuStudio checkout uses:
 
-Both disassembler and GUI panel should be instantiated just once. It is good practice to instantiate disassembler during
-plugin [instantiation][instantiation] or [initialization][initialization], and GUI in
-the [CPU.getStatusPanel()][getStatusPanel]{:target="_blank"} method call. emuStudio application will call the method
-just once from Swing [Event dispatch thread][swingthread]{:target="_blank"}.
+{:.code-example}
+```groovy
+dependencies {
+    testImplementation 'net.emustudio:cpu-testsuite_12:1.2.1'
+}
+```
 
-Programming a disassembler might be tedious and error-prone. That's why we encourage to use a tool which can generate
-the disassembler from a specification file. The tool is called [Edigen][edigen]{:target="_blank"}, an abbreviation
-for _Emulator DIsassembler GENerator_. It can be nicely incorporated into Gradle build
-using [edigen-gradle-plugin][edigen-gradle]{:target="_blank"}.
+The suite needs JUnit 4 and a linearly addressed `Byte` or `Short` memory context. Supply a `CpuRunner` adapter for
+registers, flags, PC and SP, a `CpuVerifier` adapter for assertions, and a concrete generic `TestBuilder`. Names such
+as `ByteTestBuilder` are CPU-specific consumer helpers, not library classes. The [consumer setup][cpu-testsuite]{:target="_blank"}
+shows how to build those adapters and generate test cases.
 
+Configure the test memory's byte order to match the CPU. The suite sets up each operand pair, steps the CPU once,
+and checks the result with your verifier.
 
-[bario]: http://www.xsim.com/papers/Bario.2001.emubook.pdf
-[interpretation]: http://cse.unl.edu/~witty/class/embedded/material/note/emulation.pdf
-[instantiation]: {{ site.baseurl }}/plugin_basics/loading.html#plugin-instantiation
-[initialization]: {{ site.baseurl }}/plugin_basics/loading.html#plugin-initialization
-[getStatusPanel]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugins/cpu/CPU.html#getStatusPanel()
-[swingthread]: https://docs.oracle.com/javase/tutorial/uiswing/concurrency/dispatch.html
-[edigen]: https://github.com/emustudio/edigen
-[edigen-gradle]: https://github.com/emustudio/edigen-gradle-plugin
+[cpu-testsuite]: https://github.com/emustudio/cpu-testsuite#consumer-setup

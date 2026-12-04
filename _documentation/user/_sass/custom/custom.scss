@@ -13,12 +13,75 @@ table.list, table.list th, table.list tr, table.list td, table.list caption, tab
 }
 
 *.circle {
-    display: inline;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
-    padding: 1px 7px 1px 7px;
+    padding: 0;
     margin-right: 10px;
     background: #fff;
     border: 2px solid #000;
     color: #000;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1;
     text-align: center;
+}
+
+.control-icon {
+    display: inline-block;
+    width: 32px;
+    height: 30px;
+    background-repeat: no-repeat;
+    vertical-align: middle;
+}
+
+table.control-list {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+
+    td {
+        vertical-align: top;
+    }
+
+    td:first-child {
+        width: 92px;
+        white-space: nowrap;
+    }
+
+    .circle {
+        display: inline-block;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        line-height: 22px;
+        vertical-align: middle;
+    }
+}
+
+table.control-list.screenshot-controls {
+    width: 100%;
+    table-layout: fixed;
+
+    th,
+    td {
+        overflow-wrap: anywhere;
+    }
+
+    th:first-child,
+    td:first-child {
+        width: 4.5rem;
+        min-width: 4.5rem;
+        text-align: center;
+        white-space: nowrap;
+        overflow-wrap: normal;
+    }
+
+    .circle {
+        margin-right: 0;
+    }
 }

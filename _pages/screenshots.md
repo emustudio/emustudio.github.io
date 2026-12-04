@@ -1,13 +1,16 @@
 ---
 layout: default
 title: Screenshots
+description: "emuStudio screenshots showing computer setup, the source editor, debugger, Altair terminal, and automation."
 permalink: /screenshots/
+reading_page: true
 ---
 
 {% include analytics.html category="root" %}
 
 # Screenshots
 
-What you can do with emuStudio? Is it interesting for you? This section shows some answers.
+What can you do with emuStudio? See for yourself: pick a computer, write a program, debug it, play with devices, and automate it all.
+Open any screenshot to see its controls explained.
 
 {% include screenshots.html %}

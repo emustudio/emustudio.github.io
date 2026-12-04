@@ -11,30 +11,15 @@ permalink: /introduction/
 
 # Introduction
 
-This guide shall help you, the developer, to write your virtual computer for emuStudio. API is designed for simplicity
-and tries to save the developer from solving the most common problems. Created emulators can mimic either real or
-abstract computers. I hope you will have fun!
+This guide explains how to develop virtual computers for emuStudio. The plugin API supplies common runtime services
+so you can concentrate on emulating a real computer or an abstract model.
 
 ## Project references
 
-emuStudio is a collection of repositories. Plugins and the application share a runtime library, CPU disassembler might
-be generated using a sister project edigen, and instructions tested using cpu-testsuite framework. Here you can find
-documentation references for these sister projects.
-
-|---
-|Project reference | Purpose
-|-|-
-| [emuLib][emulib]{:target="_blank"} | Shared runtime library. Mandatory use.
-|---
-| [Edigen][edigen]{:target="_blank"} | CPU instruction decoder and disassembler generator. Optional use for CPU plugins.
-|---
-| [CPU testing suite][cputestsuite]{:target="_blank"} | General unit-testing framework for testing CPU plug-ins. Optional use for CPU plugins.
-|===
+See [GitHub repositories]({{ site.baseurl }}/getting_started/#github-repositories) for the application, plugin API,
+and tools. Use [Plugin basics]({{ site.baseurl }}/plugin_basics/) when you are ready to write a plugin.
 
 ## Publications
-
-There have been a few published papers about emuStudio, which could be helpful in getting additional context and some
-philosophical aspects for developers. 
 
 |---
 | emuStudio version | Year | Reference
@@ -55,9 +40,6 @@ philosophical aspects for developers.
 |===
 
 
-[emulib]: {{ site.baseurl }}/emulib_javadoc/
-[edigen]: https://github.com/emustudio/edigen
-[cputestsuite]: https://github.com/emustudio/cpu-testsuite
 [atmega-2020]: https://www.researchgate.net/publication/349929732_Development_of_ATmega_328P_micro-controller_emulator_for_educational_purposes
 [rasp-2017]: https://www.researchgate.net/publication/320277321_RASP_ABSTRACT_MACHINE_EMULATOR_-_EXTENDING_THE_EMUSTUDIO_PLATFORM
 [edigen-2012]: https://dusan.medved.website.tuke.sk/APVV/APVV-0385-07/clanky/Bena4.pdf

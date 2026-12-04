@@ -10,60 +10,35 @@ permalink: /cpu/engine
 
 # Emulator engine
 
-Emulator engine is the core of the emulator. It interprets binary-encoded instructions stored in a memory (emuStudio
-assumes it's a von-Neumann-like CPU). Execution of one instruction involves four basic steps: fetch, decode and execute,
-and store, executed in order. Those steps can overlap in the implementation.
+The engine reads and executes instructions. A CPU might fetch bytes from memory, while an abstract machine
+might read instruction objects. In both cases, a step executes one instruction and updates the program counter,
+registers, memory, or devices as required by that instruction.
 
-A pseudo-algorithm for emulator engine can look as follows:
+Use the same instruction logic for Run and Step. During Run, check for thread interruption between instructions so
+the host can pause, stop, reset, or close the machine. Return the engine's stop reason. See
+[Run states]({{ site.baseurl }}/cpu/runstate) for the host's behavior and
+[Optional machine debugging]({{ site.baseurl }}/cpu/debugging#engine-integration) for reporting instructions
+and memory accesses.
 
-{:.code-example}
-```java
-public class EmulatorEngine {
-    private final CPU cpu;
-    private final MemoryContext<Byte> memory;
+## Data-driven opcode dispatch
 
-    // internal CPU registers
-    private int currentInstruction;
+When adding an opcode to the bundled 8080 or Z80, update the CPU's `dispatch-tables.txt` alongside the engine
+handler. The file maps hexadecimal opcodes to method names. The loader checks the resource and resolves the methods
+at startup, so a missing handler prevents the engine from loading.
 
-    EmulatorEngine(MemoryContext<Byte> memory, CPU cpu) {
-        this.memory = Objects.requireNonNull(memory);
-        this.cpu = Objects.requireNonNull(cpu);
-    }
+## Emulating accurate timing
 
-    CPU.RunState step(CPU.RunState currentRunState) {
-        int instruction = memory.read(currentInstruction);
-        currentInstruction = currentInstruction + 1;
+To run at the emulated CPU's clock rate, divide the number of executed cycles by the CPU frequency in hertz.
+For example, four cycles at 3.5 MHz represent about 1.14 microseconds of guest time. Pace groups of instructions
+against elapsed host time so timing does not depend on how quickly the host runs each instruction.
 
-        switch (instruction) {
-            case 0: // ADD
-                ...
-                return CPU.RunState.STATE_STOPPED_BREAK;
-            case 4: // JMP
-                ...
-                return CPU.RunState.STATE_STOPPED_BREAK;
-            case 99: // HLT
-                return CPU.RunState.STATE_STOPPED_NORMAL;
-        }
-    }
+Use [AccurateFrequencyRunner][frequency-runner]{:target="_blank"} to do this in the Run loop. Pass the configured
+frequency in kHz and a callback that executes an instruction. Call `addExecutedCycles()` with the cycle count.
+The runner groups cycles into time slots and waits if execution gets ahead of the target rate. Report elapsed
+cycles to any [device cycle listeners]({{ site.baseurl }}/cpu/rootclass#cycle-listeners) so they can time audio,
+video, or other activity.
 
-    CPU.RunState run(CPU.RunState currentRunState) {
-        while (currentRunState == CPU.RunState.STATE_STOPPED_BREAK) {
-            try {
-                if (cpu.isBreakpointSet(currentInstruction)) {
-                    return currentRunState;
-                }
-                currentRunState = step();
-            } catch (...){
-                currentRunState = CPU.RunState.STATE_STOPPED_XXX;
-                break;
-            }
-        }
-        return currentRunState;
-    }
+See the [8080 engine][engine-8080]{:target="_blank"} for the loop, cycle accounting, and stop handling.
 
-    ...
-}
-```
-
-It uses interpretation emulation technique (the simplest one). Note that breakpoints must be manually handled - after
-execution of each instruction it should be checked if the current instruction hasn't a breakpoint, and if yes, return. 
+[frequency-runner]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/AccurateFrequencyRunner.html
+[engine-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/EmulatorEngine.java
