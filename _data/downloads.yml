@@ -1,5 +1,28 @@
 downloads:
   - {
+    versionid: '050',
+    version: '0.50',
+    java: {
+      href: 'https://adoptium.net/temurin/releases/?version=11',
+      name: 'Java 11 or later'
+    },
+    release: {
+      href: 'https://github.com/emustudio/emuStudio/releases/tag/RELEASE-0.50'
+    },
+    downloads: [
+      {
+        filename: 'emuStudio.zip',
+        href: 'https://github.com/emustudio/emuStudio/releases/download/RELEASE-0.50/emuStudio.zip',
+        glyphs: [ 'fa-windows' ]
+      },
+      {
+        filename: 'emuStudio.tar',
+        href: 'https://github.com/emustudio/emuStudio/releases/download/RELEASE-0.50/emuStudio.tar',
+        glyphs: [ 'fa-linux' ]
+      }
+    ]
+  }
+  - {
     versionid: '041',
     version: '0.41',
     java: {

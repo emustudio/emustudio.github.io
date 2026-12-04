@@ -18,8 +18,7 @@ See [Logging]({{ '/application/logging' | relative_url }}) for startup and plugi
 
 ## Install and launch emuStudio
 
-1. [Build the development version](/download/#build-the-development-version) to follow this guide, or
-   [download a stable release](/download/). Prefer TAR on Linux to preserve execution permissions.
+1. [Download emuStudio 0.50 or later](/download/). Prefer TAR on Linux to preserve execution permissions.
 2. Install Java 11 or later.
 3. Run the launcher from the unpacked directory. Run `./emuStudio` on Linux or `emuStudio.bat` on Windows.
 4. Select a computer when the chooser opens. The [first experiment]({{ '/first-experiment/' | relative_url }}) walks

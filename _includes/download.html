@@ -14,7 +14,9 @@
         {% endfor %}
         <div>
         <ul class="list-group list-group-flush">
+            {% if emustudio.release.date %}
             <li class="list-group-item">Released {{ emustudio.release.date }}</li>
+            {% endif %}
             <li class="list-group-item"><i class="fab fa-java fa-2x mr-2"></i>{% if emustudio.java.href != '' %}<a href="{{ emustudio.java.href }}"
                                                                                  target="_blank">{{ emustudio.java.name }}</a>{% else %}{{ emustudio.java.name }}{% endif %}</li>
 
