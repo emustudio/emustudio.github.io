@@ -90,6 +90,28 @@ Many original ZX Spectrum games and programs are available as TAP or TZX files. 
 7. Click **Play** in the tape player
 8. Wait for the program to load (you will see the characteristic loading stripes on screen)
 
+## Classic 48K games
+
+These gameplay screenshots come from emuStudio running the ZX Spectrum 48K. The archive pages provide tape images and instructions.
+
+### Manic Miner
+
+Matthew Smith's 1983 platform game sends Miner Willy through underground caverns to collect keys before his air runs out. [Manic Miner archive][manic-miner]{:target="_blank"}
+
+![Willy and a yellow guardian in Manic Miner's Central Cavern]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-manic-miner.png){: style="width: 100%; max-width: 512px; height: auto; image-rendering: pixelated;" }
+
+### Jet Set Willy
+
+In the 1984 sequel, Willy explores his mansion to clear up after a party. Use the archive's color code sheet if your tape asks for a code. [Jet Set Willy archive][jet-set-willy]{:target="_blank"}
+
+![Willy dodging a blue enemy on the Top Landing in Jet Set Willy]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-jet-set-willy.png){: style="width: 100%; max-width: 512px; height: auto; image-rendering: pixelated;" }
+
+### Head over Heels
+
+Ocean's 1987 isometric adventure lets you switch between two characters with different abilities to solve room puzzles. [Head over Heels archive][head-over-heels]{:target="_blank"}
+
+![Head near an arched doorway in a yellow isometric room in Head over Heels]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-head-over-heels.png){: style="width: 100%; max-width: 512px; height: auto; image-rendering: pixelated;" }
+
 ## Czech and Slovak scene
 
 The Czech and Slovak Spectrum scene includes text adventures, arcade and puzzle games, demos, music, utilities,
@@ -102,15 +124,26 @@ releases distributed by **Proxima Software** and the Slovak publisher **Ultrasof
 These downloads from the [Czech and Slovak archive][cs-games]{:target="_blank"} are **ZIP archives containing both TAP
 and TZX files**. Extract the archive, then select a `.tap` or `.tzx` file in the Audio Tape Player.
 
-|---
-| Game | Author / publisher | Description | Download
-|-|-|-|-
-| Belegost | Cybexlab | Czech fantasy text adventure | [TAP + TZX (ZIP)][belegost]{:target="_blank"}
-| Podraz 3 | Fuxoft | Czech text adventure | [TAP + TZX (ZIP)][podraz3]{:target="_blank"}
-| Tetris 2 | Fuxoft / Ultrasoft | Falling-block puzzle game | [TAP + TZX (ZIP)][tetris2]{:target="_blank"}
-| Quadrax | David Durčák, Marián Ferko / Ultrasoft | Puzzle game with two cooperating characters | [TAP + TZX (ZIP)][quadrax]{:target="_blank"}
-| Towdie | DSA Computer Graphics / Ultrasoft | Slovak arcade adventure | [TAP + TZX (ZIP)][towdie]{:target="_blank"}
-|---
+- **Belegost**, a Czech fantasy text adventure by Cybexlab. [Download ZIP][belegost]{:target="_blank"}
+- **Podraz 3**, a Czech text adventure by Fuxoft. [Download ZIP][podraz3]{:target="_blank"}
+
+#### Tetris 2
+
+Fuxoft's falling-block puzzle from Ultrasoft lets two players share the screen. [Download ZIP][tetris2]{:target="_blank"}
+
+![Falling blocks and separate scores on both players' boards in Tetris 2]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-tetris2.png){: style="width: 100%; max-width: 512px; height: auto; image-rendering: pixelated;" }
+
+#### Quadrax
+
+Guide two explorers through rooms full of switches and platforms in this puzzle game by David Durčák and Marián Ferko, published by Ultrasoft. [Download ZIP][quadrax]{:target="_blank"}
+
+![A Quadrax puzzle room with platforms and machinery]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-quadrax.png){: style="width: 100%; max-width: 512px; height: auto; image-rendering: pixelated;" }
+
+#### Towdie
+
+Explore a storybook kingdom in this Slovak arcade adventure by DSA Computer Graphics, published by Ultrasoft. [Download ZIP][towdie]{:target="_blank"}
+
+![Towdie beside a wooden platform and brightly colored rocks]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-towdie.png){: style="width: 100%; max-width: 512px; height: auto; image-rendering: pixelated;" }
 
 ### More software and scene resources
 
@@ -266,6 +299,9 @@ tests need their corresponding devices. Downloaded local filenames may be shorte
 
 [speccy]: https://cs.speccy.cz/
 [wos]: https://worldofspectrum.org/
+[manic-miner]: https://worldofspectrum.net/item/0003012/
+[jet-set-willy]: https://worldofspectrum.net/item/0002589/
+[head-over-heels]: https://worldofspectrum.net/item/0002259/
 [planetemu]: https://www.planetemu.net/roms/sinclair-zx-spectrum-demos-tap
 [fuxoft]: https://www.fuxoft.cz/tvorba.htm
 [cs-games]: https://cs.speccy.cz/?scn=1

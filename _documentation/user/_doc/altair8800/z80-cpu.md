@@ -10,8 +10,6 @@ permalink: /altair8800/z80-cpu
 
 # Zilog Z80 CPU emulator
 
-Use the Z80 status panel to inspect main and alternate registers, flags, interrupts, and execution state. Set the clock in the computer configuration and read the recording for earlier instructions.
-
 The `z80-cpu` plugin emulates an 8-bit Zilog Z80 with a 16-bit address space (64 KiB). Its features include:
 
 - Documented and undocumented instructions. Each extra `DD` or `FD` prefix in a chain adds four T-states before
@@ -26,10 +24,10 @@ The `z80-cpu` plugin emulates an 8-bit Zilog Z80 with a 16-bit address space (64
 The plugin selects an attached I/O device by the low eight bits of the port address (`00h`–`FFh`) and passes
 it the full 16-bit address. Reading a port with no attached device returns `FFh`.
 
-NOTE: This CPU plugin is shared across multiple virtual computers, for example in 
-[MITS Altair8800]({{ site.baseurl }}/altair8800/) and
-[ZX Spectrum 48K]({{ site.baseurl }}/zxspectrum48k/).
-{: .info}
+{: .note }
+> This CPU plugin is shared across multiple virtual computers, for example in 
+> [MITS Altair8800]({{ site.baseurl }}/altair8800/) and
+> [ZX Spectrum 48K]({{ site.baseurl }}/zxspectrum48k/).
 
 ## CPU status panel
 
