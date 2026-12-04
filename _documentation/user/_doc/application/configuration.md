@@ -44,7 +44,7 @@ to learn which controls update them.
 |---|---|---|---|
 | `useSchemaGrid` | `true` / `false` | `true` | Show the grid and snap placement and movement to it in the schema editor. |
 | `schemaGridGap` | positive integer | `20` | Grid spacing in pixels; the editor's slider offers values from `5` to `100`. |
-| `theme` | `"LIGHT"`, `"DARK"` | `"LIGHT"` | Window and control appearance. Unsupported values use `"LIGHT"`.   |
+| `theme` | `"LIGHT"`, `"DARK"` | `"LIGHT"` | Set from [**View → Theme**]({{ '/application/main-window#change-the-theme' | relative_url }}). Unsupported values use `"LIGHT"`. |
 
 ### Source editor preferences
 
@@ -62,9 +62,10 @@ See [Source editing]({{ site.baseurl }}/application/source-editing) for the full
 #### Token colors
 
 **Edit → Token colors...** saves changed colors to top-level keys in `emuStudio.toml` when you choose
-**OK**. Values are signed 32-bit ARGB integers. Omit a key to use the default color shown in the table as RGB hex.
+**OK**. Values are signed 32-bit ARGB integers. Custom colors apply in both themes. Omit a key to use the active
+theme's default color. The table shows the Light defaults in RGB hex.
 
-| Token category | Configuration key | Default color |
+| Token category | Configuration key | Light default |
 |---|---|---|
 | Reserved words | `tokenColorReserved` | <span aria-hidden="true" style="display: inline-block; width: 1em; height: 1em; box-sizing: border-box; border: 1px solid currentColor; vertical-align: middle; background-color: #000000">&nbsp;</span> (`#000000`) |
 | Identifiers | `tokenColorIdentifier` | <span aria-hidden="true" style="display: inline-block; width: 1em; height: 1em; box-sizing: border-box; border: 1px solid currentColor; vertical-align: middle; background-color: #000000">&nbsp;</span> (`#000000`) |

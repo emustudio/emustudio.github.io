@@ -98,3 +98,8 @@ instruction. Pause execution to inspect the next instruction and the current CPU
 {: .warning}
 Load boot images and apply memory patches after **Reset**. A subsequent reset can replace memory contents according to
 the computer configuration.
+
+## Change the theme
+
+Choose **View → Theme**, then select **Light** or **Dark**. The main window and source editor update immediately.
+emuStudio saves your choice in `emuStudio.toml` and uses it the next time it starts.
