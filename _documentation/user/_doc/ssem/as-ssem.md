@@ -10,24 +10,25 @@ permalink: /ssem/as-ssem
 
 # Assembler "as-ssem"
 
-Assemble a `.ssem` source file in emuStudio to load it into SSEM, or use the command-line assembler to produce a `.bssem` binary. Use the opcode and directive reference to place instructions and data.
-
-The `as-ssem` assembler compiles SSEM source into binary files and, when used in emuStudio, loads the result into memory.
-Source files use the `.ssem` extension; compiled files use `.bssem`.
+Assemble a `.ssem` source file to produce a `.bssem` memory image. When you compile in emuStudio, the assembler also
+loads the image into SSEM memory.
 
 The implemented instructions follow the [SSEM instruction set][programming]{:target="_blank"}:
 
-|---
-|Binary code |Mnemonic |Action |Operation
-|-|-|-|-
-|000 |JMP S | S(L) -> CI |Jump to the instruction at the address obtained from the specified memory address `S(L)` (absolute unconditional jump)
-|100 |JRP / JPR / JMR S | CI + S(L) -> CI |Jump to the instruction at the program counter (`CI`) plus the relative value obtained from the specified memory address `S(L)` (relative unconditional jump)
-|010 |LDN S |-S(L) -> A |Take the number from the specified memory address `S(L)`, negate it, and load it into the accumulator
-|110 |STO S |A -> S(L)        |Store the number in the accumulator to the specified memory address `S(L)`
-|001 |SUB S |A - S(L) -> A |Subtract the number at the specified memory address `S(L)` from the value in accumulator, and store the result in the accumulator
-|011 |CMP / SKN |if A<0 then CI+1->CI |Skip next instruction if the accumulator contains a negative value
-|111 |STP / HLT |Stop |
-|---
+`M[S]` is the word at store line `S`, `A` is the accumulator, and `CI` is the control line. The table uses line numbers for `CI`.
+
+| Binary code | Mnemonic | Operation |
+|:--|:--|:--|
+| `000` | `JMP S` | Set `CI` to the low five bits of `M[S]`. |
+| `100` | `JRP S`, `JPR S`, `JMR S` | Add the signed value in `M[S]` to `CI`. |
+| `010` | `LDN S` | Load `-M[S]` into `A`. |
+| `110` | `STO S` | Store `A` in `M[S]`. |
+| `001` | `SUB S` | Subtract `M[S]` from `A`. |
+| `011` | `CMP`, `SKN` | Skip the next instruction if `A` is negative. |
+| `111` | `STP`, `HLT` | Stop execution. |
+
+The CPU increments `CI` before each fetch. To reach line 10 with `JMP`, put `NUM 9` on the operand line.
+To reach line 10 with `JRP` executed on line 6, put `NUM 3` on the operand line.
 
 The [original machine][ssem-reference]{:target="_blank"} also used opcode `101` for subtraction. The emuStudio assembler emits `001`; the current CPU
 does not execute `101`.
@@ -54,9 +55,11 @@ Run the supplied launcher from the emuStudio installation directory:
 bin/as-ssem --output program.bssem program.ssem
 ```
 
-On Windows, use `bin\as-ssem.bat` instead. Options are `--output`/`-o`, `--help`/`-h`, and `--version`/`-v`. Put options before the input filename.
-Without `--output`, the compiler uses the input filename with the `.bssem` extension. This compiles a file;
-it does not start a virtual computer. Use [automation]({{ site.baseurl }}/application/automation) to compile and run.
+On Windows, use `bin\as-ssem.bat`. Options are `--output`/`-o`, `--help`/`-h`, and `--version`/`-v`. Put options before
+the input filename. Without `--output`, the compiler uses the input filename with the `.bssem` extension.
+
+Open the image with **Emulator → Show memory… → Load image file…**. See [Load and edit store words]({{ site.baseurl }}/ssem/ssem-mem#load-and-edit-store-words).
+To compile and run in one command, use [SSEM automation]({{ site.baseurl }}/ssem/automation).
 
 ## Language syntax
 
@@ -67,18 +70,20 @@ line separator.
 
 ### Instructions
 
-Assembler supports all forms of instructions. All instructions must start with a line number. For example:
+Begin each instruction or directive with a store line number. Line numbers and address operands are **0 to 31** and
+accept decimal or `0x` hexadecimal. Use numeric addresses for both. Mnemonics and directives are case-insensitive.
 
 {:.code-example}
 ```
-    01 LDN 20
+01 LDN 20
 ```
+
+Define each store word only once. The image fills unspecified words with zeros.
 
 ### Starting line
 
-Use `line START` to set the initial control line (default **0**). It does not occupy a memory word, so an instruction
-can have the same line number. The CPU increments the control line **before fetching**, so the first instruction
-executed after reset is on the following line:
+Use `line START` once to set the initial control line. The same line can also hold an instruction or data word.
+After reset, execution begins on the following line. For example, `04 START` begins execution at line 5.
 
 ```
 04 START
@@ -87,15 +92,12 @@ executed after reset is on the following line:
 20 NUM -8
 ```
 
-The compiler supplies `4 * line` as the reset control address. Line numbers in this language refer to 32-bit words;
-the debugger's byte address for line `n` is `4 * n`. With no `START` directive, put the first executed instruction
-on line 1.
+Without `START`, execution begins on line 1. Use `START` values from 0 to 30. `31 START` assembles, but the first fetch
+tries line 32 and stops with an address error. The debugger shows byte addresses, so line `n` appears at `4 * n`.
 
 ### Literals / constants
 
-Raw number constants can be defined in separate lines using special preprocessor keywords. The first one is `NUM xxx`,
-where `xxx` is a number in either decimal or hexadecimal form. The hexadecimal format must start with prefix `0x`. For
-example:
+Use `NUM` to store a decimal or `0x` hexadecimal value in a 32-bit word. Both forms accept a leading `-`.
 
 {:.code-example}
 ```
@@ -103,20 +105,14 @@ example:
 01 NUM 1207943145
 ```
 
-Another keyword is `BNUM xxx`, where `xxx` can be only a binary number. For example:
+Use `BNUM` or `BINS` to enter bits in store display order, with the least significant bit on the left. When copying a
+store word, write all 32 digits. Short patterns are padded with zeros on the left, so `BNUM 1` produces `000…001` in
+the store display, while `NUM 1` produces `100…000`.
 
 {:.code-example}
 ```
 01 BNUM 10011011111000101111110000111111
 ```
-
-It means that the number will be stored untouched to the memory in the format as it appears in the binary form.
-
-There exists also a third keyword, `BINS xxx`, with the exact meaning as `BNUM`.
-
-Line numbers and instruction address operands range from **0 to 31**. `NUM` and `BNUM` define the contents of a
-**32-bit word**, rather than a five-bit address. `NUM` accepts signed decimal and hexadecimal values; `BNUM`/`BINS`
-accept binary digits and preserve their written bit order.
 
 ### Comments
 
@@ -147,7 +143,7 @@ For example, simple `5+3` addition can be implemented as follows:
 9       // here will be the result
 ```
 
-The accumulator should now contain value `8`, as well as memory cell at index 9.
+When execution stops, the accumulator and memory line `9` both contain `8`.
 
 
 [programming]: https://en.wikipedia.org/wiki/Manchester_Small-Scale_Experimental_Machine#Programming

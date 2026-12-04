@@ -23,7 +23,7 @@ The bundled RAM configuration supplies these connections.
 
 In the following image, you can see the status panel of `ram-cpu`.
 
-![RAM CPU status panel]({{ site.baseurl }}/assets/ram/ram-cpu-status.png){: style="max-width: 214px; width: 100%; height: auto;" }
+![RAM CPU status panel]({{ site.baseurl }}/assets/ram/ram-cpu-status.png?capture=2){: style="max-width: 380px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
