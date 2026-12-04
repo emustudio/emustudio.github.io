@@ -22,8 +22,8 @@ See [Logging]({{ '/application/logging' | relative_url }}) for startup and plugi
    [download a stable release](/download/). Prefer TAR on Linux to preserve execution permissions.
 2. Install Java 11 or later.
 3. Run the launcher from the unpacked directory. Run `./emuStudio` on Linux or `emuStudio.bat` on Windows.
-4. Select a computer when the chooser opens. The [first experiment]({{ '/first-experiment/' | relative_url }}) walks
-   through compiling and running a program.
+4. Select a computer when the chooser opens. [Run your first program]({{ '/introduction/#run-your-first-program' | relative_url }})
+   walks through compiling and running a program.
 
 ## Command-line arguments
 
