@@ -82,7 +82,7 @@ The bundled devices support these inputs.
 | [88-HDSK]({{ site.baseurl }}/altair8800/88-hdsk) | Hard disk images | `image0` … `image7` in MITS mode, `image0` … `image15` in SIMH mode | Both
 | [ZX Spectrum Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | TAP and TZX images | `inputFileName` starts playback. Use `automationEvents` for a sequence. | Both
 | Abstract tape ([RAM]({{ site.baseurl }}/ram/ramc-ram), [RASP]({{ site.baseurl }}/rasp/raspc-rasp)) | Tape symbols | `inputFileName` reads one symbol per UTF-8 line and replaces the tape contents after CPU reset. RAM accepts numbers and strings. RASP accepts integers. | Both
-| [Space Invaders]({{ site.baseurl }}/spaceinvaders/) | Held cabinet controls | `controlsFileName` reads one control per UTF-8 line. Use `COIN`, `START_1`, `START_2`, `FIRE`, `LEFT`, `RIGHT`, or `TILT`. | Both
+| [Space Invaders]({{ site.baseurl }}/spaceinvaders/automation) | Held cabinet controls | `controlsFileName` reads one control per UTF-8 line. Use `COIN`, `START_1`, `START_2`, `FIRE`, `LEFT`, `RIGHT`, or `TILT`. | Both
 |---
 
 The terminals allow their default input files to be absent. A custom input path must point to a readable file.
@@ -174,7 +174,7 @@ For example, these bundled devices write the following files in non-interactive 
 | [88-PTR/PTP]({{ site.baseurl }}/altair8800/88-ptr-ptp) | Raw punch bytes | Set `punchFileName`
 | [Abstract tape]({{ site.baseurl }}/ram/abstract-tape) | UTF-8 lines in `position value` format | Set `outputFileName`. Tapes without file input default to a file named from the tape title.
 | [SSEM CPU]({{ site.baseurl }}/ssem/automation) | Final memory dump and register values | `ssem.out`, configurable with `snapshotFileName`
-| [Space Invaders]({{ site.baseurl }}/spaceinvaders/) | Final 224 × 256 PNG and game audio | Set `screenFileName` and `audioFileName`. Audio capture uses numbered WAV samples in `soundSamplesDirectory`.
+| [Space Invaders]({{ site.baseurl }}/spaceinvaders/automation) | Final 224 × 256 PNG and game audio | Set `screenFileName` and `audioFileName`. Audio capture uses numbered WAV samples in `soundSamplesDirectory`.
 | [ZX Spectrum ULA]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Final 6,912-byte `.scr` screen and beeper audio | Set `screenFileName` and `audioFileName`.
 | [ZX Spectrum AY]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | AY audio | Set `audioFileName`.
 |---

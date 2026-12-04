@@ -44,7 +44,7 @@ the specific emulator, how it loads the software in.
 The computer guides explain how to obtain and load software, or provide examples for the abstract machines.
 
 - [MITS Altair8800]({{ site.baseurl }}/documentation/user/altair8800/software)
-- [ZX Spectrum 48K]({{ site.baseurl }}/documentation/user/zxspectrum48k/software) (development build)
-- [Space Invaders]({{ site.baseurl }}/documentation/user/spaceinvaders/) (development build)
+- [ZX Spectrum 48K]({{ site.baseurl }}/documentation/user/zxspectrum48k/software)
+- [Space Invaders]({{ site.baseurl }}/documentation/user/spaceinvaders/)
 - [BrainDuck]({{ site.baseurl }}/documentation/user/brainduck/examples)
 - [SSEM]({{ site.baseurl }}/documentation/user/ssem/software)
