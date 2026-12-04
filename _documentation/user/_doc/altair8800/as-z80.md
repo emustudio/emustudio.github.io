@@ -12,10 +12,10 @@ permalink: /altair8800/as-z80
 
 Assemble Z80 source in emuStudio or from the command line. The same syntax and directives apply to the Altair and ZX Spectrum configurations.
 
-NOTE: This assembler plugin is shared across multiple virtual computers. It is used in both
-[MITS Altair8800]({{ site.baseurl }}/altair8800/) (with Z80 CPU) and
-[ZX Spectrum 48K]({{ site.baseurl }}/zxspectrum48k/) computers.
-{: .info}
+{: .note}
+> This assembler plugin is shared across multiple virtual computers. It is used in both
+> [MITS Altair8800]({{ site.baseurl }}/altair8800/) (with Z80 CPU) and
+> [ZX Spectrum 48K]({{ site.baseurl }}/zxspectrum48k/) computers.
 
 The assembler uses syntax similar to `as-8080`. The [Z80 manual][asz80]{:target="_blank"} describes the CPU's
 documented instructions. Use this guide for the assembler's operand syntax, expressions, directives, and

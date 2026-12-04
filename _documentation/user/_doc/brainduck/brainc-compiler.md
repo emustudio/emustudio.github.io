@@ -40,9 +40,10 @@ The eight brainfuck instructions are supported, plus `;` as an explicit halt ins
 equivalent. Brainfuck uses only a single data pointer called `P`, pointing to bounded memory. The boundary is specified
 in the shared `byte-mem` plugin.
 
-NOTE: BrainDuck architecture conforms to the true von-Neumann model, instead of classic Harvard-style interpreters. It
-means that program memory and data memory are not separated. The data pointer is therefore not initialized to 0 as
-programmers might expect and potentially there can be written brainfuck programs with self-modifications.
+{: .note}
+> BrainDuck architecture conforms to the true von-Neumann model, instead of classic Harvard-style interpreters. It
+> means that program memory and data memory are not separated. The data pointer is therefore not initialized to 0 as
+> programmers might expect and potentially there can be written brainfuck programs with self-modifications.
 
 |---
 |Brainfuck instruction | C language equivalent
