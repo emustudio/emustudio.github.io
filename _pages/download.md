@@ -7,11 +7,12 @@ reading_page: true
 ---
 
 {% include analytics.html category="root" %}
+{% assign release = site.data.downloads.downloads | first %}
 
 <div class="jumbotron">
   <h1>Download emuStudio</h1>
   <p>
-    The latest stable release is {{ site.data.roadmap.current_version }}. The launchers support Linux and Windows.
+    emuStudio {{ release.version }} is the latest release. The launchers support Linux and Windows.
   </p>
   {% include download.html %}
 </div>
@@ -26,11 +27,6 @@ Install Java 11 or later, then run the launcher from the unpacked directory:
 - On Linux, run <code class="download-launcher">./emuStudio</code>.
 
 - On Windows, run <code class="download-launcher">emuStudio.bat</code>.
-
-### Build the development version
-
-Follow [Build a development distribution]({{ site.baseurl }}/documentation/developer/getting_started/#build-a-development-distribution)
-to build it from source, then launch it from the generated installation directory or unpack one of its archives.
 
 ## Software for emulated computers
 

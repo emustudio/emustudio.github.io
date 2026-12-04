@@ -7,6 +7,7 @@ description: "Write, run, and debug programs on vintage and teaching computers w
 {% include analytics.html category="root" %}
 
 {% assign quickstart = '/documentation/user/introduction/#run-your-first-program' | relative_url %}
+{% assign release = site.data.downloads.downloads | first %}
 
 <section class="jumbotron home-intro" aria-labelledby="home-title">
     <div class="row align-items-center">
@@ -16,7 +17,7 @@ description: "Write, run, and debug programs on vintage and teaching computers w
             <h1 id="home-title">emuStudio</h1>
             <p class="lead">Write, run, and debug programs on vintage computers with emuStudio.</p>
             <div class="home-actions">
-                <a class="btn btn-primary" href="{{ base }}download/">Download emuStudio {{ site.data.roadmap.current_version }}</a>
+                <a class="btn btn-primary" href="{{ base }}download/">Download emuStudio {{ release.version }}</a>
                 <a class="btn btn-outline-primary" href="{{ quickstart }}">Quickstart</a>
             </div>
         </div>
@@ -25,7 +26,7 @@ description: "Write, run, and debug programs on vintage and teaching computers w
                 <img src="{{ site.baseurl }}/documentation/user/assets/altair8800/quickstart/hello-world.png"
                      alt="ADM-3A terminal displaying Hello world! in a message box" width="1024" height="836"/>
             </div>
-            <figcaption>MITS Altair 8800 with an ADM-3A terminal in emuStudio {{ site.data.roadmap.current_version }}</figcaption>
+            <figcaption>MITS Altair 8800 with an ADM-3A terminal in emuStudio {{ release.version }}</figcaption>
         </figure>
     </div>
 </section>

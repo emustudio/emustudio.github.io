@@ -47,20 +47,20 @@ Keep JDK 11 available for emuStudio's compilation and tests.
 JAVA_HOME=/path/to/jdk-21 ./gradlew -PemuLibPath=../emuLib build
 ```
 
-The composite build substitutes compatible sibling sources for the published emuLib artifact. The normal build resolves
-snapshots from the Central Portal snapshot repository and releases from Maven Central.
+The composite build substitutes compatible sibling sources for the emuLib artifact from Maven Central.
 Use `-PcpuTestSuitePath=../cpu-testsuite` when developing against local CPU test helpers.
 For public API details, use the [emuLib reference][emulib-javadoc]{:target="_blank"}.
 
-## Build a development distribution
+## Build emuStudio from source
 
-With JDK 11 selected, clone emuStudio and build the installation:
+Find the release tag in the release notes on the [download page](/download/). With JDK 11 selected,
+replace `RELEASE-XXX` with that tag to build the installation and archives.
 
 {:.code-example}
 ```sh
-git clone --branch develop https://github.com/emustudio/emuStudio.git
+git clone --branch RELEASE-XXX https://github.com/emustudio/emuStudio.git
 cd emuStudio
-./gradlew :application:installDist :application:distZip :application:distTar
+./gradlew :application:installDist :application:releaseDist
 ```
 
 On Windows, run `gradlew.bat` with the same tasks. If Gradle cannot find JDK 11, add

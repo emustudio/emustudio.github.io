@@ -165,7 +165,7 @@ accessible name so users can identify the button without interpreting the icon.
 
 Bundle private third-party libraries in the plugin JAR so users can install it as a single file. Mark the libraries
 emuStudio provides as compile-time dependencies, such as Gradle `compileOnly`, so the plugin uses the host's copies
-at runtime. emuStudio 0.50 provides the following versions.
+at runtime. emuStudio bundles the following libraries.
 
 - [emuLib][emulib]{:target="_blank"} `net.emustudio:emulib:12.1.0` for the plugin API
 - [ANTLR4 runtime][antlr-runtime]{:target="_blank"} `4.13.2` for generated parsers

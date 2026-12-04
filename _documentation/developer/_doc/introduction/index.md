@@ -22,21 +22,21 @@ and tools. Use [Plugin basics]({{ site.baseurl }}/plugin_basics/) when you are r
 ## Publications
 
 |---
-| emuStudio version | Year | Reference
-|-|-|-
-| 0.40 | 2020 | [Development of ATmega 328P micro-controller emulator for educational purposes][atmega-2020]{:target="_blank"}
+| Year | Reference
+|-|-
+| 2020 | [Development of ATmega 328P micro-controller emulator for educational purposes][atmega-2020]{:target="_blank"}
 |---
-| 0.39 | 2017 | [RASP Abstract Machine Emulator — Extending the emuStudio Platform][rasp-2017]{:target="_blank"}
+| 2017 | [RASP Abstract Machine Emulator — Extending the emuStudio Platform][rasp-2017]{:target="_blank"}
 |---
-| 0.38 | 2012 | [An instruction decoder and disassembler generator for EmuStudio platform][edigen-2012]{:target="_blank"} - Proceeding of the Faculty of Electrical Engineering and Informatics of the Technical University of Košice. Page 660-663. ISBN 978-80-553-0890-6
+| 2012 | [An instruction decoder and disassembler generator for EmuStudio platform][edigen-2012]{:target="_blank"} - Proceeding of the Faculty of Electrical Engineering and Informatics of the Technical University of Košice. Page 660-663. ISBN 978-80-553-0890-6
 |---
-| 0.36-rc1 | 2010 | [Preserving host independent emulation speed][cse-2010]{:target="_blank"}
+| 2010 | [Preserving host independent emulation speed][cse-2010]{:target="_blank"}
 |---
-| 0.36-rc1 | 2010 | [Standardization of computer emulation][standard-2010]{:target="_blank"}
+| 2010 | [Standardization of computer emulation][standard-2010]{:target="_blank"}
 |---
-| 0.36-rc1 | 2010 | [Communication model of emuStudio emulation platform][model-2010]{:target="_blank"}
+| 2010 | [Communication model of emuStudio emulation platform][model-2010]{:target="_blank"}
 |---
-| 3.6b1 | 2008 | [Software-based CPU emulation][emulation-2008]{:target="_blank"}
+| 2008 | [Software-based CPU emulation][emulation-2008]{:target="_blank"}
 |===
 
 

@@ -26,7 +26,7 @@ observed instruction flow.
 ## Testing instructions
 
 The optional [CPU testing suite][cpu-testsuite]{:target="_blank"} executes instruction tests with generated operands.
-Use the artifact matching your emuLib major version. The current emuStudio checkout uses:
+Use the artifact matching your emuLib major version. The emuStudio build uses the following test dependency.
 
 {:.code-example}
 ```groovy

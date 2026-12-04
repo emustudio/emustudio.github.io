@@ -68,14 +68,13 @@ screenshots:
   - {
     title: 'Emulation automation',
     id: 'Automation',
-    alt: 'Automation',
-    thumbnail: '/files/images/automation.gif',
+    alt: 'Headless emuStudio 0.50 session compiling and running an Altair program',
+    thumbnail: '/files/images/automation-preview.png',
     image: '/files/images/automation.gif',
     html: '
       <p class="lead">
-      emuStudio can be run also from command line. This can be useful when we want to see just the output of
-      a program being emulated instead of having to manually interact with emuStudio. Or if we want to run our
-      favourite vintage operating system without boring manual setup.
-      </p>
-      <p class="lead">In headless automation, terminal and abstract-tape plugins use files for input or output; other devices determine their own headless behavior.</p>'
+      <a href="/documentation/user/application/automation">Run emuStudio from the command line</a> to compile and
+      run a program. This Altair example uses headless mode. The terminal reads the input from a file and writes
+      the reversed text to <code>adm3A-terminal.out</code>.
+      </p>'
   }

@@ -33,7 +33,7 @@ emuStudio emphasizes learning and experimentation through a complete write–com
 - This repository owns the public website, user and developer documentation, screenshots, and release-facing content. The emulator runs as a desktop application; this website does not provide a browser-based emulator.
 - The existing stack is Jekyll on GitHub Pages. The root website and the user and developer documentation are three separate Jekyll sites combined at build time. Documentation uses the just-the-docs theme.
 - Documented computers include MITS Altair 8800, ZX Spectrum 48K, Space Invaders, SSEM, RAM, RASP, and BrainDuck. Keep capability claims aligned with the owning implementation and current documentation.
-- User documentation may describe development features newer than the latest published release. Preserve this distinction when describing downloads or feature availability.
+- The public user and developer guides describe the current emuStudio release.
 - Documentation and product behavior must agree. Changes to application behavior or shared API contracts belong in their owning sibling repositories as well as the documentation when applicable.
 - Every repository change requires an existing GitHub ticket. Commit subjects use the `[#123] Short summary` format; related changes across emuStudio repositories share the ticket prefix.
 - Keep the website's Apache 2.0 license distinct from the desktop application's GPL licensing; do not generalize one license across all project assets or dependencies.
@@ -47,7 +47,7 @@ Use the existing emuStudio name and project identity. Preserve factual terminolo
 
 - `index.html`: platform and framework explanation, supported-computer links, and entry points to screenshots, downloads, and documentation.
 - `_pages/about.md`: educational origins, teaching and enthusiast use cases, contribution paths, and application licensing notice.
-- `_pages/download.md`: distribution links, installation instructions, and the distinction between development documentation and published releases.
+- `_pages/download.md`: current and archived release downloads and installation instructions.
 - `_pages/screenshots.md` and `files/images/`: existing screenshots and logo assets. `artwork/` contains asset sources and production notes.
 - `_documentation/user/`: application workflows, virtual-computer guides, software examples, and automation documentation.
 - `_documentation/developer/`: plugin and API guides, related-project references, and publication references.
