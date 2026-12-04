@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Display "spaceinvaders-display"
+title: 'Device: "spaceinvaders-display"'
 nav_order: 3
 parent: Space Invaders
 permalink: /spaceinvaders/spaceinvaders-display

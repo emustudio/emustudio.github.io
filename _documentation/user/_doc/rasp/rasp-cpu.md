@@ -23,7 +23,7 @@ The bundled RASP configuration supplies these connections. Both tapes accept int
 
 In the following image, you can see the status panel of `rasp-cpu`.
 
-![RASP CPU status panel]({{ site.baseurl }}/assets/rasp/rasp-cpu-status.png){: style="max-width: 214px; width: 100%; height: auto;" }
+![RASP CPU status panel]({{ site.baseurl }}/assets/rasp/rasp-cpu-status.png?capture=2){: style="max-width: 380px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |

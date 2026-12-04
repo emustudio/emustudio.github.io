@@ -11,52 +11,61 @@ permalink: /ram/
 
 # Random Access Machine (RAM)
 
-Open **Random Access Machine (RAM)** to study a program and its registers separately. Use the input and output tapes to follow how an algorithm consumes data and produces results.
+Open **Random Access Machine (RAM)** to study algorithms on an abstract register machine. The program lives in its own
+memory, apart from the data, so you can watch registers and tapes change while the program stays fixed.
 
-A Random Access Machine (RAM) is an abstract machine used to study the algorithmic complexity of programs on
-register-based computers. It is equivalent to a Turing machine. Like
-[Harvard computer architecture][harvard]{:target="_blank"}, it separates program storage from data storage. Instructions
-cannot modify the program.
+This page first explains the RAM model and its parts. It then shows how emuStudio builds the machine from plugins.
 
-RAM machine consists of several parts: input tape (read-only), output tape (write-only), program memory,
-data memory or registers (read/write) and a control unit ("engine"), as can be seen in the following image:
+A Random Access Machine (RAM) is an abstract machine for studying the time and space complexity of algorithms on
+register-based computers. It has the same computational power as a Turing machine, but its directly addressable
+registers make programs resemble assembly code. Like the [Harvard architecture][harvard]{:target="_blank"}, RAM stores
+the program separately from data, so a program cannot modify its own instructions. Compare it with
+[RASP]({{ site.baseurl }}/rasp/), which keeps program and data in the same memory.
+
+## How RAM works
+
+A RAM consists of five parts: an input tape, an output tape, registers, program memory, and a control unit. The
+following figure shows how they connect:
 
 ![RAM machine]({{ site.baseurl }}/assets/ram/ram-machine.svg){: width="85%"}
 
-Reading an input symbol advances the input head to the next unread symbol. The head cannot return to a previously read
-symbol.
+- **Input tape** (read-only): Holds the input symbols. Each read advances the head to the next symbol; the head never
+  moves back.
+- **Output tape** (write-only): Collects the results. Each write advances the head to the next empty cell; the head
+  never moves back.
+- **Registers** (read/write): Form the data memory. Registers are numbered from _R<sub>0</sub>_ upward, and this number
+  is the register's _address_. The head can jump to any register. The tape starts at _R<sub>0</sub>_ and is unbounded
+  above.
+- **Program memory** (read-only): Holds a finite, numbered sequence of instructions. The number is the instruction's
+  address.
+- **Control unit**: Fetches instructions from program memory and executes them, reading and writing the tapes and
+  registers.
 
-Writing an output symbol advances the output head to the next empty position. The head cannot return to a previously
-written symbol.
+Register _R<sub>0</sub>_ is the **accumulator**. Most instructions use it as an implicit operand or as the destination
+for their result. For example, `ADD 3` adds _R<sub>3</sub>_ to the accumulator, and `JZ` jumps only when the
+accumulator is zero.
 
-Data memory - registers tape - represents the random-access memory. It consists of so-called registers, abstract cells
-with arbitrary size. These registers are ordered - each one has assigned the index - its position within the tape called
-the _address_. The tape head can move arbitrarily up and down - but it has its minimum position. It is the first
-register, _R<sub>0</sub>_, called the accumulator. Below there is an unlimited number of higher-positioned registers.
+Because RAM is abstract, it ignores the limits of real hardware. The model assumes that:
 
-The role of the accumulator is kind of special - it often acts as an implicit operand for many instructions, or implicit
-place for storing the result of such instructions.
+- every problem fits in memory, and
+- every value fits in a single register, regardless of its size.
 
-Program memory is a bounded ordered sequence of registers; each of them is identified by its index within the tape,
-called address. Data memory is also ordered sequence of registers, but like the I/O tapes - bounded just from one side.
+{: .note }
+emuStudio limits register values to signed 32-bit integers. Check the compiler's
+[numeric limits]({{ site.baseurl }}/ram/ramc-ram#numeric-limits) before using large values.
 
-Since RAM machine is somewhat abstract, it frees the user from thinking about some issues and just assumes that:
-
-- The size of the problem is always small enough to fit in the RAM memory,
-- Data used within the computation are always small enough to fit in one register.
-
-The RAM virtual machine in emuStudio consists of the following plugins:
-
-- `ramc-ram`: Compiler of the RAM language, very simple "assembler"-like language
-- `ram-cpu`: RAM simulator engine
-- `ram-mem`: Program memory
-- `abstract-tape`: Device which represents the "tape" used in RAM, other than program memory. The abstract schema
-  must define three instances of this device, representing register, input, and output tapes.
-
-Unlike the theoretical model, numeric values in this implementation are limited to signed 32-bit integers. See the
-compiler's [numeric limits]({{ site.baseurl }}/ram/ramc-ram#numeric-limits) before using large values.
+In short, RAM lets you count the steps of an algorithm without modelling hardware details. The next section maps each
+part of the model to an emuStudio plugin.
 
 ## RAM in emuStudio
+
+The RAM virtual computer in emuStudio consists of the following plugins:
+
+- `ramc-ram`: [Compiler]({{ site.baseurl }}/ram/ramc-ram) of the RAM language, a simple assembly-like language
+- `ram-cpu`: [Control unit]({{ site.baseurl }}/ram/ram-cpu) that executes the program
+- `ram-mem`: [Program memory]({{ site.baseurl }}/ram/ram-mem)
+- `abstract-tape`: [Tape device]({{ site.baseurl }}/ram/abstract-tape) used for the registers, input, and output.
+  The abstract schema defines three instances of it, one for each tape.
 
 Open the bundled `RandomAccessMachineRAM.toml` configuration to use RAM. Its abstract schema defines the plugins and
 their connections. You can inspect or change it in the [schema editor]({{ site.baseurl }}/application/computer-schema):
@@ -70,4 +79,3 @@ The RAM CPU assigns each tape its role at startup.
 
 
 [harvard]: https://en.wikipedia.org/wiki/Harvard_architecture
-[vonneumann]: https://en.wikipedia.org/wiki/Von_Neumann_architecture

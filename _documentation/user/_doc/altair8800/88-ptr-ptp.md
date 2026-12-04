@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Paper tape reader and punch
+title: Device "88-ptr-ptp"
 nav_order: 12
 parent: MITS Altair8800
 permalink: /altair8800/88-ptr-ptp
@@ -10,18 +10,51 @@ permalink: /altair8800/88-ptr-ptp
 
 # Paper tape reader and punch
 
-Use **Reader** to feed a file from your computer to an Altair program. Use **Punch** to save bytes that the program
-writes. Both tabs are in the **Altair PTR/PTP** window. Open it from **Emulator → Peripheral devices** by selecting
-**Altair PTR/PTP** and choosing **Show device…**.
+Real Altair 8800 computers used punched paper tape to load software such as Altair BASIC and to save programs.
+A device such as the Teletype ASR-33 made a tape by punching a row of holes for each byte sent to it.
+Each row had eight positions for data holes and a smaller feed hole used to advance the tape. A reader turned
+the pattern of holes back into bytes. See the [MITS BASIC manual][mits-basic]{:target="_blank"} and the
+[ASR-33 tape diagram][asr33-tape]{:target="_blank"}.
 
-The `88-ptr-ptp` plugin transfers bytes as stored. A `.hex` file reaches the guest as Intel HEX text, ready for a
-guest program that understands that format.
+<figure style="max-width: 13rem; margin: 1rem 0;">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-ptr-ptp-teletype-asr33.jpg" width="500" height="667"
+       style="width: 100%; height: auto;" alt="Teletype ASR-33 with pink paper tape threaded through the reader and punch">
+  <figcaption class="fs-2">Teletype ASR-33. Photo by
+    <a href="https://commons.wikimedia.org/wiki/File:Teletype_33_ASR.jpg">TedColes</a>,
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>.
+  </figcaption>
+</figure>
+
+The `88-ptr-ptp` plugin uses files in place of paper. The **Reader** gives the Altair program the file’s bytes
+in order. The **Punch** saves the bytes the program sends to it.
+
+To open the window, go to **Emulator → Peripheral devices**, select **Altair PTR/PTP**, and choose **Show device…**.
+
+## Make a tape file
+
+The reader lists `.pt`, `.bin`, and `.hex` files and passes their contents through byte for byte. Choose the file
+contents based on what the Altair program or loader expects.
+
+| What the program expects | How to make the tape file |
+|---|---|
+| Plain text | Save the text as `.pt` using the character encoding and line endings the program expects. |
+| Binary bytes | Use a hex editor to write the bytes to a `.bin` or `.pt` file, or use the [Punch tab](#capture-a-file-with-the-punch) to capture output from an Altair program. |
+| Intel HEX records | Assemble your source with [as-8080]({{ site.baseurl }}/altair8800/as-8080) or [as-z80]({{ site.baseurl }}/altair8800/as-z80) and load the resulting `.hex` file. The loader inside the Altair reads the text records and uses their addresses and checksums. |
+
+For a quick plain-text tape on Linux or macOS, run `printf 'HELLO\r\n' > hello.pt`.
+This writes `HELLO` followed by a carriage return and line feed. Load `hello.pt` in the **Reader** tab and run
+an Altair program that reads text from the tape device.
+
+If you have a raw dump of an original tape with a different filename extension, give a copy the `.pt` extension
+so it appears in the reader. Some original tapes include leader bytes or a program-specific record format.
+Use the loader specified for that tape. See [software requiring other hardware]({{ site.baseurl }}/altair8800/software#software-requiring-other-hardware)
+for the requirements of archived Altair BASIC tapes.
 
 ## Feed a file to the reader
 
 Load the tape before starting the guest program that reads it. The reader tracks how many bytes the guest has consumed.
 
-![Reader tab with numbered file selection, status, and tape controls]({{ site.baseurl }}/assets/altair8800/88-ptr-ptp-gui-reader.png)
+![Reader tab with numbered file selection, status, and tape controls]({{ site.baseurl }}/assets/altair8800/88-ptr-ptp-gui-reader.png?v=9a7c07db)
 
 {: .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -50,7 +83,7 @@ Choose the output file before running the guest program. The punch writes each b
 {: .warning}
 Choosing an existing file in **Save tape** erases its contents immediately. Use a new filename for each capture.
 
-![Punch tab with numbered output status and file controls]({{ site.baseurl }}/assets/altair8800/88-ptr-ptp-gui-punch.png)
+![Punch tab with numbered output status and file controls]({{ site.baseurl }}/assets/altair8800/88-ptr-ptp-gui-punch.png?v=4dfadfe6)
 
 {: .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -67,39 +100,60 @@ Choosing an existing file in **Save tape** erases its contents immediately. Use 
 Resetting the virtual computer rewinds the reader and leaves the punch file open. Close the output before starting a
 new capture if you want each run in its own file.
 
-## Open the window at startup
+## Settings
 
-In **Emulator → Peripheral devices**, select **Altair PTR/PTP** and choose **Show settings…**. Enable
-**Show GUI at startup**, then choose **Save**. The window opens the next time the computer starts with a GUI.
+In **Emulator → Peripheral devices**, select **Altair PTR/PTP**. Choose **Show settings…** to set the CPU
+port addresses and decide whether the device window opens at startup.
 
-![Paper tape settings with numbered startup preference, fixed CPU ports, and Save button]({{ site.baseurl }}/assets/altair8800/88-ptr-ptp-settings.png)
+![Paper tape settings with numbered startup preference, status and data port fields, and Save button]({{ site.baseurl }}/assets/altair8800/88-ptr-ptp-settings.png?v=887438c7){: style="width: 100%; max-width: 265px; height: auto;" }
 
 {: .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
 | <span class="circle">1</span> | **Show GUI at startup**. Open the reader and punch window when the computer starts with a GUI. |
-| <span class="circle">2</span> | **CPU ports**. Shows the fixed status and data port addresses. |
-| <span class="circle">3</span> | **Save**. Apply the startup preference. |
+| <span class="circle">2</span> | **Status port**. Defaults to `0x12`. |
+| <span class="circle">3</span> | **Data port**. Defaults to `0x13`. |
+| <span class="circle">4</span> | **Save**. Save the settings for the next time you open the computer. |
 
-The corresponding TOML setting is `showGuiAtStartup`. It defaults to `false`.
+Use two different addresses between `0x00` and `0xFF` that are free on the CPU. Reopen the virtual computer
+after saving. Use the default addresses for software that expects the SIMH port layout.
+
+To configure the device in the computer's TOML file, set these keys in its `[DEVICE.settings]` table.
+
+```toml
+[DEVICE.settings]
+showGuiAtStartup = false
+statusPort = 0x12
+dataPort = 0x13
+readerFileName = "input.pt"
+punchFileName = "output.pt"
+```
+
+Each key is optional. The example shows the default startup preference and ports. During automation,
+`readerFileName` opens an existing tape for input, and `punchFileName` creates or replaces the output file.
+Use different paths for the two files. Relative paths start from the working directory where you run emuStudio.
 
 ## Program the CPU ports
 
-The reader and punch share a fixed port pair. On a custom Altair, connect `88-ptr-ptp` to the CPU and reserve both ports.
+The reader and punch share the configured status and data ports. On a custom Altair, connect `88-ptr-ptp` to the CPU.
 
-| Port | Read with `IN` | Write with `OUT` |
+| Port (default address) | Read with `IN` | Write with `OUT` |
 |:--|:--|:--|
-| `12h` | Bit 0 indicates an attached reader whose end-of-tape state is clear. Bit 1 is always set. | Write `03h` to clear the reader's end-of-tape state while keeping its current position. |
-| `13h` | Read the next reader byte. | Write one byte to the attached punch file. With no output file attached, the byte is discarded. |
+| Status (`12h`) | Bit 0 indicates an attached reader whose end-of-tape state is clear. Bit 1 is always set. | Write `03h` to clear the reader's end-of-tape state while keeping its current position. |
+| Data (`13h`) | Read the next reader byte. | Write one byte to the attached punch file. With no output file attached, the byte is discarded. |
 
-After the guest consumes the last file byte, status bit 0 stays set until the next read from `13h`. That read returns
+After the guest consumes the last file byte, status bit 0 stays set until the next read from the data port. That read returns
 `1Ah` and clears bit 0. Later reads return `00h`. A reader with no tape attached also returns `00h`.
-If the reader is already at the end, writing `03h` to `12h` makes the next data read return `1Ah` again.
+If the reader is already at the end, writing `03h` to the status port makes the next data read return `1Ah` again.
 Rewind or reset the computer to return to the first byte.
 
-For automation, set `device:88-ptr-ptp.readerFileName` and `device:88-ptr-ptp.punchFileName` with
-[`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings) to attach raw byte files at startup.
+To override the configured tape paths for one automation run, use
+[`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings) with
+`device:88-ptr-ptp.readerFileName` and `device:88-ptr-ptp.punchFileName`.
 For guest-controlled attachment, connect `simh-pseudo` to the reader and punch, CPU, and memory.
 See [SIMH paper tape commands]({{ site.baseurl }}/altair8800/simh-pseudo#paper-tape-commands-3-5-16-17)
 for the attach, detach, and rewind operations. The [Original software guide]({{ site.baseurl }}/altair8800/software)
 explains how CP/M programs use them to transfer files.
+
+[mits-basic]: https://deramp.com/downloads/altair/software/manuals/BASIC%20Manual%2077%20%284.0%29.pdf#page=106
+[asr33-tape]: https://www.bitsavers.org/pdf/dec/pdp12/DEC-12-SRZC-D_PDP-12_System_Reference_Manual_Dec72.pdf#page=161

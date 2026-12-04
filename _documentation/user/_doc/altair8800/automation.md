@@ -27,7 +27,8 @@ Hello, world!
 
 ```
 
-NOTE: Do not forget to keep the last EOL character!
+{: .note}
+> Do not forget to keep the last EOL character!
 
 The following command will emulate the computer and run "reverse text" program on it:
 

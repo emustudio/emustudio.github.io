@@ -39,7 +39,7 @@ which include:
 Open the bundled **BrainDuck** computer to use the configuration below. To create a custom variant, draw and save its
 connections in the [schema editor]({{ site.baseurl }}/application/computer-schema):
 
-![BrainDuck abstract schema]({{ site.baseurl}}/assets/brainduck/brainduck-schema.png){:style="max-width:426px; width:100%"}
+![BrainDuck computer schema]({{ site.baseurl }}/assets/brainduck/brainduck-schema.png?capture=2){:style="max-width:426px; width:100%"}
 
 Arrows are in a direction of dependency. So for example `brainc-brainduck` depends on `byte-mem`, because
 compiled programs are directly loaded into memory.

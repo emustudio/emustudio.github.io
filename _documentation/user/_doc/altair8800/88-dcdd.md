@@ -9,8 +9,6 @@ permalink: /altair8800/88-dcdd
 
 # Altair Floppy Disk (88-DCDD)
 
-Use the 88-DCDD to boot Altair DOS, Disk BASIC, or CP/M from floppy images. This guide covers mounting, drive geometry, and the controller's CPU-port protocol.
-
 [Altair floppy disk][disk]{:target="_blank"} (88-DCDD) offered the advantage of permanent store including relatively
 fast access to data. The speed of data transfer was 250 Kbit/s (The plugin does not emulate this). Data transfer was
 serial, byte after byte.
@@ -21,7 +19,7 @@ serial, byte after byte.
 
 The 88-DCDD hardware contained three parts:
 
-- disk drive (initially [Pertec FD400][pertec]{:target="_blank"}), able to store ~330 kB of data on 8" diskette
+- a [Pertec FD400][pertec]{:target="_blank"} drive for 8-inch hard-sectored diskettes
 - two boards connected to S-100 bus
     - the first one performed communication operations between the bus and CPU
     - the second one performed communication with the disk drives
@@ -44,11 +42,12 @@ Standard Altair 8" diskette had the following parameters:
 {:.table .table-stripped}
 | Description | Value |
 |--------------------|-------------------------------------------|
-| Maximum capacity | 330 kB |
+| Raw sector capacity | 337,568 bytes (about 330 KiB) |
+| Sector payload capacity before filesystem overhead | 315,392 bytes (308 KiB) |
 | Recording density | 6331 bits per radian (3268 bits per inch) |
 | Tracks | 77 |
 | Sectors per track | 32 |
-| Sector size | 137 bytes |
+| Sector size | 137 raw bytes, including 128 payload bytes |
 
 (info from [Pertec FD400][pertec]{:target="_blank"} manual, [this blogpost][programming-history]{:target="_blank"} and
 [simh][simh-disk]{:target="_blank"} emulator)
@@ -79,26 +78,31 @@ In **Emulator → Peripheral devices**, select `88-dcdd` and choose **Show devic
 | <span class="circle">3</span> | **Position**. Read the current track, sector, and byte position. |
 | <span class="circle">4</span> | **Mounted image**. Read the path of the selected drive’s disk image. |
 
-The window shows runtime status of virtual disk drives. By clicking on a drive button, its details are revealed below.
-Port1 is showing 88-dcdd status, ordered from the MSB to LSB, and instead of showing 1 and 0s, every bit is mapped
-to a letter:
+Choose a drive button to inspect that drive. Green indicates that the guest selected the drive. Red indicates an
+unselected drive. The **Port 1** display shows a letter when its corresponding status bit is 0:
 
-- `R` (bit 7): "New read data" available - indicates that one byte of data is available to be read from port 2
-- `Z` (bit 6): Indicates when head is on outermost track (track 0)
-- `I` (bit 5): Indicates interrupts enabled (value=0) or disabled (value=1)
-- `H` (bit 2): Head status (loaded: value=0, unloaded: value=1)
-- `M` (bit 1): Indicates head movement allowed (allowed: value=0, disallowed: value=1)
-- `W` (bit 0): "Enter new write data" - indicates new byte of data can be written to port 2
+- `R` (bit 7) means data is available to read from Port 3.
+- `Z` (bit 6) means the head is at track 0.
+- `I` (bit 5) is the hardware's interrupt-enabled indicator. The emulator leaves this bit at 1.
+- `H` (bit 2) means the head is loaded.
+- `M` (bit 1) means head movement is allowed.
+- `W` (bit 0) means the drive is ready for write data on Port 3.
 
-You might notice on "true" condition the bit value of Port 1 is 0. Also, the drive button icon color reflects the head
-status: green means head is loaded, red means head is unloaded. See [88-dcdd manual][manual]{:target="_blank"} for more
-details.
+**Port 2** displays the current sector number and shows `(SR0)` when the sector-true bit is 0.
 
 ## Mounting disk images
 
-Select `88-dcdd` in the device list and click **Show settings...**. Open the **Drive settings** tab:
+1. Make a writable copy of the disk image. The plugin opens the image for reading and writing.
+2. Select `88-dcdd` in the device list, choose **Show settings…**, and open **Drive settings**.
+3. Select drive **A** for a boot disk. Browse to the image and set **32 sectors per track** and **137 bytes per sector**
+   for a standard 8-inch image.
+4. Choose **Mount**, then **Save**. Follow the [Altair software guide]({{ site.baseurl }}/altair8800/software) for
+   the boot procedure for your system.
 
-![88-DCDD drive settings with numbered drive selection, image path, browse and unmount actions, geometry, defaults and Save]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-drive-settings.png){: style="max-width: 643px; width: 100%; height: auto;" }
+Use the [88-MDS]({{ site.baseurl }}/altair8800/88-mds) for 5.25-inch Altair minidisks. The two controllers
+share the default ports `08h`–`0Ah`.
+
+![88-DCDD drive settings with numbered drive selection, image path, browse and unmount actions, geometry, defaults and Save]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-drive-settings.png?capture=2){: style="max-width: 643px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -106,14 +110,14 @@ Select `88-dcdd` in the device list and click **Show settings...**. Open the **D
 | <span class="circle">1</span> | **Drive selector**. Choose which of the sixteen drives to configure. |
 | <span class="circle">2</span> | **Image**. Enter the selected drive’s disk-image path. |
 | <span class="circle">3</span> | **Browse**. Choose a disk image. |
-| <span class="circle">4</span> | **Mount**. Set whether the selected image is mounted. |
+| <span class="circle">4</span> | **Mount / Unmount**. Insert or eject the selected drive's image. |
 | <span class="circle">5</span> | **Unmount all**. Unmount every drive. |
 | <span class="circle">6</span> | **Sectors per track**. Set the image’s track geometry. |
 | <span class="circle">7</span> | **Sector size**. Set the number of bytes in each sector. |
 | <span class="circle">8</span> | **Set default**. Restore the standard geometry. |
 | <span class="circle">9</span> | **Save**. Apply and save the drive settings. |
 
-## CPU Ports settings
+## CPU port settings {#cpu-ports-settings}
 
 A control board of Altair disk communicates with CPU through its ports. There are three ports overall, each for
 different function. By default, the port mapping to CPU port numbers is as follows:
@@ -122,7 +126,9 @@ different function. By default, the port mapping to CPU port numbers is as follo
 - Port 2: `0x09` - in: get number of sector, out: disk settings
 - Port 3: `0x0A` - in: read data, out: write data
 
-Port mapping can be changed in the Settings window, tab "CPU Ports":
+Open **Connection with CPU** in the settings window to change the port mapping. Choose distinct addresses that are
+free on the CPU and match the guest software. After changing the interrupt vector, close and reopen the computer
+so the device uses the new vector.
 
 ![88-DCDD CPU connection settings with numbered CPU ports, interrupt support, vector, default mapping and Save]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-connection-with-cpu.png){: style="max-width: 643px; width: 100%; height: auto;" }
 
@@ -132,40 +138,32 @@ Port mapping can be changed in the Settings window, tab "CPU Ports":
 | <span class="circle">1</span> | **Port 1**. Set the drive-selection and status port. |
 | <span class="circle">2</span> | **Port 2**. Set the control port. |
 | <span class="circle">3</span> | **Port 3**. Set the data port. |
-| <span class="circle">4</span> | **Interrupts supported**. Enable disk interrupts. |
+| <span class="circle">4</span> | **Interrupts supported**. Allow the device to send interrupts when the guest enables them. |
 | <span class="circle">5</span> | **Interrupt vector**. Choose the RST vector sent to the CPU. |
 | <span class="circle">6</span> | **Set default**. Restore the standard port mapping and interrupt vector. |
 | <span class="circle">7</span> | **Save**. Apply and save the CPU connection settings. |
 
 ## Programming
 
-The basic idea is to programmatically select a drive, then set a "position". After that data can be either read or
-written. For nice introduction with historical context see [this nice blog post][programming-history]{:target="_blank"}.
-
-The position on a floppy disk consists of a track number, sector number and byte offset within the sector.
-Match the track count, sectors per track and sector size to the mounted image.
-
-In Altair8800, drive `Pertec FD400` used 8" diskettes. Each had 77 tracks. A track had 32 sectors with 137 bytes long.
-The capacity of a diskette was therefore `77 * 32 * 137 = 337568 B = 330 kB`. Software used less capacity, because
-9 bytes of each sector were used for headers, a stop byte, a checksum, and padding, leaving 128 bytes of payload.
+Select a mounted drive, step to the desired track, and poll for the sector before transferring data. The emulator
+uses the configured sectors per track and sector size to calculate the byte position in the raw image. Keep the
+track number within the image. A standard 77-track image has tracks 0–76.
 
 ### Setting the position
 
-In the original device, the position was changing automatically by the diskette rotation inside the disk drive. Since
-CPU was much faster than a rotation, the idea was to probe the current drive position (track and sector number) from
-the CPU and when the position matched the requested one, data could be read or written.
+On the original drive, disk rotation determines the current sector. In emuStudio, reads of Port 2 advance the sector
+on every other poll while the head is loaded. Poll until the result has bit 0 clear and bits 5–1 contain the desired
+sector number. Then use Port 3 to transfer the sector bytes in order. Poll Port 1 for readiness during the transfer.
+Reading Port 2 again can move to another sector.
 
-emuStudio plugin does this in a more predictable way. Instead of automatic changing the position asynchronously,
-it is changed in time when a programmer actually performs the probing. For example, to set the sector number to - say -
-5, poll port 2 until its sector field is 5. The emulator advances the sector on every other poll.
-
-To reach a byte offset, select the track and sector, then poll the status port for available data. Read and discard
-bytes until the desired offset is reached; each data read advances the byte position.
+To reach an offset for reading, discard the preceding bytes from Port 3. Each read advances the byte position.
+Count bytes during the transfer. Further reads after the last byte start the same sector again. An extra write is
+discarded and sets the write-ready bit to 1.
 
 ### CPU Ports
 
-In the real world, two controller boards communicated with CPU using three I/O ports. The plugin utilizes the ports the
-same way as the real device. The following table shows the CPU ports and how they are used.
+The plugin uses the same three I/O ports as the controller. The details below describe the emulator, with hardware
+timing and signaling differences called out where they affect guest programs.
 
 |---
 |Port | Address | Input | Output
@@ -185,9 +183,8 @@ where `D7` is the most significant bit, and `D0` the least significant bit.
 
 *WRITE*:
 
-Selects and enables one of 16 disk devices. By selecting a drive, all further operations
-will be performed on that drive. If the disk has not mounted any disk image, all further operations will be ignored.
-The previously selected device will be disabled.
+Select a drive with a mounted image. Control writes and data transfers target the drive addressed most recently.
+To deselect the current drive explicitly before selecting another, write `80h`.
 
 - `D7`         : if the value is 1, disable the drive. If the value is 0, select and enable the drive.
 - `D6 D5 D4`   : unused bits
@@ -197,20 +194,17 @@ The previously selected device will be disabled.
 
 Read disk status of the selected drive.
 
-- `D7` : _New read data available_. Indicates if there is at least 1 byte available for reading from Port 3 (value=0).
-  It will be reset after data are read (value=1). If the value is 1, data read from Port 3 will be invalid or no new
-  data is available.
+- `D7` is 0 when data is available on Port 3. The emulator clears this bit on head load and sets it on head unload.
+  The original hardware sets it after each byte is read while it waits for the next byte.
 - `D6` : _Track 0_. Indicates if the head is positioned at track 0 (value=0).
-- `D5` : _Interrupt Enabled_. Indicates if interrupts are used (value=0).
-- `D4 D3` : Unused bits; they are always 0.
+- `D5` is the hardware's active-low interrupt-enabled flag. In the emulator it stays at 1 even when interrupts are enabled.
+- `D4 D3` are unused and read as 0.
 - `D2` : _Head Status_. Indicates the correctness of the head setting. If the value is 0, reading sector number from
   Port 2 will be valid.
-- `D1` : _Move head_. Indicates if the movement of the disk head is allowed. If the value is 1, all track number changes
-  will be ignored.
-- `D0` : _Enter new write data_. Indicates if the device is ready for writing data. If the value is 1, all written data
-  will be ignored.
+- `D1` is 0 when head movement is allowed. The emulator clears it when a mounted drive is selected.
+- `D0` is 0 when the device is ready for write data on Port 3.
 
-Initial values of the bits are: `11100111`.
+With no drive selected, Port 1 returns `E7h`.
 
 ### Port 2 (default address: 0x09)
 
@@ -218,25 +212,17 @@ Initial values of the bits are: `11100111`.
 
 Control the disk head, and other settings if a disk drive is selected.
 
-- `D7` : _Write Enable_. Initializes write sequence (enables writing to the disk; value=1). The plugin sets the byte offset within the current sector
-  to 0 and also value 0 to bit `D0` of Port 1 (_Enter new write data_). According to the manual, a writing
-  sequence
-  holds only for short time, maximally until the end of sector is reached. The plugin does not limit the sequence
-  period, it is deactivated only when the end of the sector is reached. In addition, each first byte and the last byte
-  of
-  a sector should have set its MSB (7th bit) to 1. It was called the "sync bit" for easier identification of start or
-  end of a sector. However, the plugin does not require it.
+- `D7` starts a write to the current sector at byte offset 0 and clears Port 1 bit `D0`. The emulator writes raw
+  bytes up to the configured sector size and accepts them without hardware timing or sync-bit checks. On the original
+  controller, software sets bit 7 of the first byte as the sync bit and sends a zero after the sector bytes.
 - `D6` : _Head Current Switch_. On real disks the bit should be set to 1 when a program is writing data to tracks from
   43-76. The plugin ignores this bit.
-- `D5` : _Interrupt Disable_. If set to 1, interrupts support will be disabled.
-- `D4` : _Interrupt Enable_. If set to 1, interrupts support will be enabled. Interrupt will be signalled to CPU on
-  "sector true" event. This effectively means on every other position reading (see *READ* part below). The device will
-  emit interrupt vector equivalent to executing an `RST` instruction. The interrupt vector number is set up globally  
-  in the plugin settings.
+- `D5` disables interrupts for the addressed drive.
+- `D4` enables interrupts for the addressed drive. With **Interrupts supported** enabled and a CPU that supports
+  interrupts, the emulator sends the configured `RST` opcode on the Port 2 poll that advances the sector.
 - `D3` : _Head unload_. Removes head from the disk surface. Reading sector number will now become invalid. In addition,
   value of bit `D7` from Port 1 (_New read data available_) become 1 (no new data).
-- `D2` : _Head load_. Sets the disk head onto disk surface. Reading sector number now becomes valid. If additionally the
-  bit `D7` from Port 1 (_New data available_) is set, it is possible to read data from the disk.
+- `D2` loads the head. Sector polling becomes active and Port 1 bit `D7` clears, indicating that data can be read.
 - `D1` : _Step Out_. Move the disk head back by 1 track (the track number is decremented). It is required to check
   bit `D1` of Port 1 (_Move head_) to have value 0.
 - `D0` : _Step In_. Move the disk head ahead by 1 track (the track number is incremented). It is required to check
@@ -244,37 +230,33 @@ Control the disk head, and other settings if a disk drive is selected.
 
 *READ*:
 
-Reads the number of the sector. The value can be read only if a disk drive is selected and the disk head is positioned
-at the disk surface (by setting the bit `D2`).
+With a drive selected and its head loaded, Port 2 reports the sector and the sector-true signal. It returns `FFh`
+with the head unloaded and `C1h` when no drive is addressed.
 
 - `D7 D6` : Unused bits; they are always 1.
 - `D5 D4 D3 D2 D1`: Number of the sector, counted from 0.
-- `D0` : _Sector True_. If the value is 0, the offset in sector is 0. According to manual, the bit is set for maximum 30
-  microseconds. Programs could detect the bit set and quickly start writing data until the _Sector true_ came back
-  again. It could be made in time easily, because CPU was much faster than disk itself. plugin does not limit the
-  period. During sector polling, the plugin alternates this bit on successive reads and advances the sector on every other read.
+- `D0` is _Sector True_, an active-low pulse that lasts about 30 microseconds on the original controller. In the
+  emulator it alternates on successive polls. The poll that advances the sector reports 1, and the next reports 0
+  for that same sector.
 
 ### Port 3 (default address: 0x0A)
 
 *WRITE*:
 
-Write a byte to disk. In order to perform valid write, the _Write Enable_ `D7` bit of Port 2 must be set to 1. Before
-data are written to disk, it is required to check bit `D0` from Port 1 (_Enter new write data_).
+Write `80h` to Port 2 to start a write sequence. Then send the sector bytes to Port 3 while Port 1 bit `D0` is 0.
 
 *READ*:
 
-Read a byte from disk. In order to perform valid read, the _Head load_ `D2` bit of Port 2 must be set to 1. Only if
-bit `D7` from Port 1 (_New read data available_) is set to 0, the read data are valid.
+Load the head with Port 2 bit `D2`, find the sector, and read its bytes from Port 3 while Port 1 bit `D7` is 0.
 
 ### Program example
 
-In this section, an example is presented showing how to read/write data from/to the floppy disk. At first, it writes one
-byte (letter `A` with ASCII value 65) to track 1, sector 18 and offset 20. Then, it reads the byte to operating memory
-at address 0x200.
+Mount a disposable, writable 8-inch image in drive **A** with the default ports and geometry. Assemble and run this
+program from `0000h` on the Altair 8800. Make sure the stack below `FF00h` and the result address `0200h` are writable.
 
-The program uses 3 procedures (in assembler for Intel 8080) for setting the disk position (`ltrack` for loading the
-track number, `lsector` for loading the sector number, and `loffset` for loading the offset within the sector) and two
-more for data reading (`read`) and writing (`write`).
+The program writes `41h` (ASCII `A`) at track 1, sector 18, byte offset 20 and reads it back into memory at `0200h`.
+After it halts, check that `0200h` contains `41h`. The example relies on the emulator's shared read and write byte
+position to update one byte. Use a scratch image because the raw write can damage filesystem data or its checksum.
 
 {:.code-example}
 
@@ -283,7 +265,7 @@ disk0  equ 0    ; disk number
 track  equ 1    ; track number
 sector equ 18   ; sector number
 offset equ 20   ; offset within the sector
-data   equ 'A'  ; data for writing
+data   equ 41h  ; ASCII 'A'
 
 lxi sp, 0FF00h  ; initialize stack in writable RAM
 
@@ -389,150 +371,56 @@ readdata: db 0
 
 ## CP/M support {#experimental-cpm-support}
 
-88-dcdd plugin adds support of handling files on a CP/M filesystem. It is now possible to create
-disk images,
-and read/write files from/to a disk image using CP/M filesystem.
+The bundled `88-dcdd` command-line tool can list, extract, copy, and remove files on CP/M disk images. It also
+creates blank CP/M data disks. Run it from the emuStudio installation directory so it can find
+`examples/altair8800/cpm-formats.toml`, or supply a formats file with `-F`.
 
-The CP/M tool can be accessed from command-line:
+Run `bin/88-dcdd -l` to list profile IDs. Choose a profile for the specific image, since disks running the same
+version of CP/M can use different layouts.
 
-```
-> bin/88-dcdd --help
+| Image | Profile |
+|:--|:--|
+| `altcpm.dsk` | `cpm2-simh` |
+| Schorn's `cpm2.dsk`, `cpm3.dsk`, and most Schorn application disks | `cpm3-simh` |
+| Schorn's CP/M 1.4 system disk `cpm1.dsk` | `cpm1-simh` |
+| DeRamp's 8-inch CP/M 3 system images | `cpm3-altair8-deramp` |
+| DeRamp's 5.25-inch CP/M 2.2 minidisk `CPM56K-1.DSK` | `cpm2-altair-minidisk-deramp` |
 
-Usage: 88-dcdd [-hV] [-F=FILE] (-l | (-f=FORMAT -i=FILE)) [COMMAND]
-88-DCDD Altair floppy disk drive
-  -f, --format=FORMAT      disk format ID
-  -F, --format-file=FILE   disk format file (TOML)
-  -h, --help               Show this help message and exit.
-  -i, --image=FILE         disk image file
-  -l, --list-formats       lists available disk format IDs
-  -V, --version            Print version information and exit.
-Commands:
-  cpmfs, cpm  CP/M filesystem commands
-```
+### Transfer files {#example-files-readingwriting}
 
-In order to be able to work with a disk image, the tool needs to know disk image format. The disk format is selected
-using `-f` argument, followed by format ID.
+Stop emulation and unmount the image before editing it on the host. Work on a writable copy. The tool opens
+existing images for reading and writing, including when you list or extract files.
 
-`cpm copy` handles files that span multiple directory extents. It checks free allocation blocks and directory entries
-before writing. A failed copy, including insufficient space, returns a nonzero exit status.
+For a working copy of `altcpm.dsk`, the following commands list the directory, display a text file, copy a host
+file in, and copy it back out. The `cpm://` prefix identifies the end of a copy that is inside the image. Use
+CP/M filenames of up to eight characters with an optional three-character extension.
 
-### Example files reading/writing
-
-In order to work with a disk image the image file and disk format must be selected, followed by a CP/M command:
-
-```
-> bin/88-dcdd -i altcpm.dsk -f cpm2-simh cpm
-
-Missing required subcommand
-Usage: 88-dcdd cpmfs [-hV] [COMMAND]
-CP/M filesystem commands
-  -h, --help      Show this help message and exit.
-  -V, --version   Print version information and exit.
-Commands:
-  cat         Show file content
-  copy, cp    Copy files
-  dates       Show files dates
-  format      Format CP/M disk image
-  info        Volume information
-  list, ls    List files
-  remove, rm  Remove file
+```sh
+bin/88-dcdd -f cpm2-simh -i altcpm-work.dsk cpmfs ls
+bin/88-dcdd -f cpm2-simh -i altcpm-work.dsk cpmfs cat CBIOS.ASM
+bin/88-dcdd -f cpm2-simh -i altcpm-work.dsk cpmfs copy ./HELLO.TXT cpm://HELLO.TXT
+bin/88-dcdd -f cpm2-simh -i altcpm-work.dsk cpmfs copy cpm://HELLO.TXT ./HELLO-exported.TXT
 ```
 
-Now you can see all the options of the CP/M tool. Let's list all the files in the disk image:
+Copy supports files spanning multiple directory extents. It checks free allocation blocks and directory entries
+before writing. A failed copy returns a nonzero exit status. Add `--help` after `cpmfs` to see the other file
+commands. `cpm` is an alias for `cpmfs`.
 
-```
-> bin/88-dcdd -i altcpm.dsk -f cpm2-simh cpm ls
+### Create a blank data disk
 
-St |File name    |Flags   |Ex |S2 |Rc |Bc |Al
----------------------------------------------
-00 |    STAT.COM |        |00 |00 |2a |00 |08 09 0A 0B 0C 0D 00 00 00 00 00 00 00 00 00 00
-00 |     PIP.COM |        |00 |00 |3a |00 |0E 0F 10 11 12 13 14 15 00 00 00 00 00 00 00 00
-00 |      ED.COM |        |00 |00 |34 |00 |16 17 18 19 1A 1B 1C 00 00 00 00 00 00 00 00 00
-00 |     DDT.COM |        |00 |00 |26 |00 |1D 1E 1F 20 21 00 00 00 00 00 00 00 00 00 00 00
-00 |     ASM.COM |        |00 |00 |40 |00 |22 23 24 25 26 27 28 29 00 00 00 00 00 00 00 00
-00 |    LOAD.COM |        |00 |00 |0e |00 |2A 2B 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 |  SUBMIT.COM |        |00 |00 |10 |00 |2C 2D 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 |    XSUB.COM |        |00 |00 |06 |00 |2E 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 |  MOVCPM.COM |        |00 |00 |60 |00 |2F 30 31 32 33 34 35 36 37 38 39 3A 00 00 00 00
-00 |    COPY.COM |        |00 |00 |06 |00 |3B 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 |  FORMAT.COM |        |00 |00 |0e |00 |3C 3D 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 |    DUMP.COM |        |00 |00 |03 |00 |3E 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 |  SYSGEN.SUB |        |00 |00 |02 |00 |3F 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 |    DUMP.ASM |        |00 |00 |26 |00 |45 46 47 48 49 00 00 00 00 00 00 00 00 00 00 00
-00 |     PTD.HEX |        |00 |00 |06 |00 |4A 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 | ABOOT62.HEX |        |00 |00 |01 |00 |4B 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 |   CBIOS.HEX |        |00 |00 |16 |00 |4C 4D 4E 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 |   CBIOS.ASM |        |00 |00 |3d |00 |61 62 63 6D 6E 72 73 74 00 00 00 00 00 00 00 00
-00 |     PTD.ASM |        |00 |00 |0e |00 |5F 60 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 |      LS.COM |        |00 |00 |18 |00 |40 41 42 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 |   CPM62.COM |        |00 |00 |48 |00 |64 65 66 67 68 69 6A 6B 6C 00 00 00 00 00 00 00
-00 |  SURVEY.COM |        |00 |00 |0a |00 |50 51 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 | ABOOT62.ASM |        |00 |00 |04 |00 |86 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Choose the profile your guest expects and give the formatter a new filename:
+
+```sh
+bin/88-dcdd -f cpm2-simh -i blank.dsk cpmfs format
 ```
 
-In order to copy a file to host filesystem, it is possible to use `copy` subcommand, but for outputting it on screen
-let's use `cat`:
-
-```
-> bin/88-dcdd -i altcpm.dsk -f cpm2-simh cpm cat CBIOS.ASM
-
-; ALTAIR 8800 BIOS WITH 8800 DISK DRIVES - 256 FILES EACH
-;
-MSIZE   EQU     62              ;MEMORY SIZE
-BIAS    EQU     (MSIZE-20)*1024
-CCP     EQU     3400H+BIAS      ;START OF CCP
-BDOS    EQU     CCP+806H
-BIOS    EQU     CCP+1600H
-
-        ORG     BIOS
-
-NSECTS  EQU     ($-CCP)/128     ;# SECTORS TO BOOT
-LADDR   EQU     CCP+(51*128)
-PART2   EQU     CCP+(27*128)
-IOBYTE  EQU     3
-CDISK   EQU     4
-...
-```
-
-In order to write a file to a disk image, let's prepare one, name it `test` on a host filesystem:
-
-```
-Testing, testing!
-
-```
-
-In order to copy the file on the disk image, let's use the already mentioned `copy` command:
-
-```
-> bin/88-dcdd -i altcpm.dsk -f cpm2-simh cpm cp --help
-
-Copy files
-Usage: 88-dcdd cpmfs copy [-hV] SRC_FILE DST_FILE
-Copy a file between CP/M disk image and host
-      SRC_FILE    source file (cpm:// prefix if in CP/M disk image)
-      DST_FILE    destination file (cpm:// prefix if in CP/M disk image
-  -h, --help      Show this help message and exit.
-  -V, --version   Print version information and exit.
-```
-
-So we know the destination is the disk image, thus the copy command would be:
-
-```
-> bin/88-dcdd -i altcpm.dsk -f cpm2-simh cpm cp test cpm://test
-```
-
-And now "test" it:
-
-```
-> bin/88-dcdd -i altcpm.dsk -f cpm2-simh cpm cat test
-Testing, testing!
-
-```
+This profile creates an empty 69-track CP/M data image without boot files or system software. The tool refuses
+to overwrite an existing file. Mount the new image in a spare drive and boot from your system disk in drive A.
 
 ### Disk formats
 
-Various disk file formats are stored in a file, by default located in `examples/altair8800/cpm-formats.toml` (possible
-to change location with `-F` argument). Example disk format for CP/M 2.2 and standard Altair 8" diskette:
+Each format describes how the tool maps CP/M records to raw sectors. This is the packaged profile for
+`altcpm.dsk`:
 
 ```
 # Altair 8" floppy disks for SIMH CP/M 2.2
@@ -569,13 +457,15 @@ The main section supports the following parameters:
 |`id`        | | any string without spaces | Disk format ID
 |`sectorSize`        | | > 0 | Raw sector size in bytes
 |`sectorSkew`        | 1 | optional; > 0 | Sector interleave factor, not a byte offset. Omit when supplying a nonempty `sectorSkewTable`.
-|`sectorSkewTable`   | | optional; one zero-based entry per `driveSpt` sector | Translates each logical sector number. The sector layout may apply further track-specific skew. Supplying both a nonempty table and `sectorSkew` is an error.
+|`sectorSkewTable`   | | optional, one entry per logical sector | Translates each of the `spt` logical sectors to a number from 0 to `driveSpt - 1`. The sector layout may apply further track-specific skew. Supplying both a nonempty table and `sectorSkew` is an error.
 |`sectorOps`         | `dummy` | `altair-floppy-mits`, `altair-floppy-deramp`, `altair-minidisk-deramp`, `dummy` | Sector operations - how to extract data from raw sector when reading, or how to encode data to raw sector when writing. See below for more information.
 |`bcInterpretsAsUnused`| false | true/false | `BC` is a value in a CP/M file record saying number of used bytes in the last data record for the file (`false`) or number of unused bytes in the record (`true`).
 |`dateFormat`        | `NOT_USED` | `NOT_USED`, `NATIVE`, `NATIVE2`, `DATE_STAMPER` | What type of date format this CP/M filesystem uses. See a description below.
 |---
 
-In `[format.dpb]`, `exm` optionally sets the CP/M extent mask. The default derives from `bsh` and `dsm`.
+In `[format.dpb]`, `driveSpt` is the number of raw sectors per track, `spt` is the number of logical CP/M
+records per track, and `ofs` is the number of reserved tracks. The optional `exm` sets the CP/M extent mask.
+The default derives from `bsh` and `dsm`.
 The mask must be zero or a contiguous run of low bits within the derived maximum. A directory entry covers
 `(exm + 1) × 16 KiB`. For example, `cpm3-altair8-deramp` sets `exm = 0`, so each directory entry covers up to
 16 KiB using eight 2 KiB blocks.
@@ -587,9 +477,9 @@ sector. A CP/M data record has 128 bytes (this is fixed for all CP/M versions). 
 capacity
 of 137 bytes, thus still having available space of 9 bytes.
 
-On reading, these data/checksums were usually checked before the data is extracted. Various CP/M versions used
-different sector operations - meaning data records might be placed on various different positions (different offsets)
-in the raw sector.
+Sector layouts place the 128-byte payload at different offsets. The tool extracts it from the offset defined by
+the profile. The Altair layouts generate headers and checksums when writing and extract the payload without
+validating the checksum when reading.
 
 This section will describe sector operations supported in 88-dcdd CP/M tool. There are more possibilities of sector
 arrangement, but currently only the following are supported.
@@ -605,10 +495,8 @@ of the sector, padding the rest of available sector space with 0.
 
 Value: `altair-floppy-mits`
 
-This sector ops are used in [simh][altair-schorn]{:target="_blank"} Altair8800 disk images, assuming standard 8" Altair
-diskette.
-Here the sector size is hardcoded to 137 bytes, regardless of what is in the settings. The sector is arranged as
-follows:
+This layout is used by the [SIMH Altair][altair-schorn]{:target="_blank"} profiles and requires 137-byte raw
+sectors. Byte offsets start at zero.
 
 |---
 |Byte | Description
@@ -663,8 +551,8 @@ Date formats are partially described in various manuals: [CP/M tools manual][cpm
 
 Value: `NATIVE`
 
-Used in CP/M 2.2 in various BDOS replacements: Z80DOS, DOS+, P2DOS and CP/M Plus. Every 4th entry of a directory is
-considered to be a datestamp record. The structure of the record is as follows:
+This layout stores a creation date and separate modification and access timestamps. Each fourth directory entry
+holds timestamps for the preceding three entries:
 
     21 00 C1 C1 M1 M1 M1 M1 A1 A1 A1 A1 C2 C2 M2 M2
     M2 M2 A2 A2 A2 A2 C3 C3 M3 M3 M3 M3 A3 A3 A3 A3
@@ -683,28 +571,26 @@ considered to be a datestamp record. The structure of the record is as follows:
 
 Value: `NATIVE2`
 
-This file format is described only on single place ([here][cpm-tools2]{:target="_blank"}) and Im not sure if it really
-existed. If yes, it's possible to use it. The source claims the format was used in P2DOS or CP/M Plus BDOSes. Every 4th
-entry of a directory is considered to be a datestamp record. The structure is as follows:
+P2DOS and CP/M Plus use this layout. Each fourth directory entry holds timestamps for the preceding three entries:
 
     21 C1 C1 C1 C1 M1 M1 M1 M1 00 00 C2 C2 C2 C2 M2
     M2 M2 M2 00 00 C3 C3 C3 C3 M3 M3 M3 M3 00 00 00
 
-- `C1` = File 1 Create date
+- `C1` = File 1 Create date/time
 - `M1` = File 1 Modify date/time
-- `C2` = File 2 Create date
+- `C2` = File 2 Create date/time
 - `M2` = File 2 Modify date/time
-- `C3` = File 3 Create date
+- `C3` = File 3 Create date/time
 - `M3` = File 3 Modify date/time
 
-The source further says: CP/M Plus further allows optionally to record the access instead of creation date as first
-time stamp.
+Each timestamp has three fields:
 
 - 2 bytes (little-endian) days starting with 1 at 01-01-1978
 - 1 byte hour in BCD format
 - 1 byte minute in BCD format
 
-This is however not supported in this date format.
+CP/M Plus can use the first timestamp for access time. The tool always reads and writes that field as creation
+time.
 
 **Date stamper**
 
@@ -715,11 +601,8 @@ is managed by the special software called DateStamper, which must be installed t
 described [here][cpm-tools2]{:target="_blank"},
 [here][cpm-filesystem]{:target="_blank"} and [here][zsdos-pdf]{:target="_blank"}).
 
-88-dcdd CP/M tool does not support this type of date formats for now. Since the file `!!!TIME&.DAT` has special
-requirements
-(it must be allocated as the first record in directory entry), the setting `DATE_STAMPER` only makes sure the first
-directory
-is ignored during entry allocation when writing files to disk image.
+The tool skips the first entry of each directory sector when allocating entries under `DATE_STAMPER`. It does
+not read or update timestamps in `!!!TIME&.DAT`.
 
 ## Configuration file
 
@@ -731,10 +614,10 @@ The following table shows all the possible file configurations of the plugin:
 |`port1CPU`        | 0x08 | 0–255 | Number of Port 1
 |`port2CPU`        | 0x09 | 0–255 | Number of Port 2
 |`port3CPU`        | 0x0A | 0–255 | Number of Port 3
-|`sectorsPerTrack0` ... `sectorsPerTrack15` | 32 | > 0 | Count of sectors in a disk image, on disk A (0) up to P (15)
+|`sectorsPerTrack0` ... `sectorsPerTrack15` | 32 | 1–32 | Raw sectors per track on drive A (0) through P (15)
 |`sectorSize0` ... `sectorSize15`           | 137 | > 0 | Size of one sector in bytes on disk A (0) up to P (15)
-|`image0` ... `image15`                     | N/A | Path to existing file| File name to mount on disk A (0) up to P (15)
-|`imageMounted0` ... `imageMounted15`       | false | true/false | Whether disk image is mounted on start
+|`image0` ... `image15`                     | N/A | Path to a writable image | Image mounted at startup on drive A (0) through P (15). Remove the path to leave the drive empty.
+|`imageMounted0` ... `imageMounted15`       | false | true/false | Mount state saved by the GUI. Startup uses the image path on its own.
 |`interruptVector`                          | 7 | 0 to 7 | Interrupt vector to be used when an interrupt is signalled to CPU
 |`interruptsSupported`                      | true | true/false | Whether interrupts are supported (independent on Port 2 runtime settings)
 |---

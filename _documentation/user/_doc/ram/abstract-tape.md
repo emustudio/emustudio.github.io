@@ -96,7 +96,8 @@ Invalid characters are the following: `*`, `.`, `#`, `%`, `&`, `+`, `!`, `~`, `/
 
 ## Using abstract tapes in your emulator
 
-NOTE: This section is for developers of emulators.
+{: .note}
+> This section is for developers of emulators.
 
 The Abstract tape plugin can be used in various computers. Besides standard operations which are provided
 by `net.emustudio.emulib.plugins.device.DeviceContext` interface, it provides custom context API.

@@ -10,10 +10,6 @@ permalink: /altair8800/88-pio
 
 # MITS 88-PIO and 88-4PIO parallel interfaces
 
-Choose 88-PIO for the original parallel latches or 88-4PIO for the multi-channel PIA board. Use the device window to observe registers and test handshakes on the selected board.
-
-## Introduction
-
 The MITS **88-PIO** and **88-4PIO** were S-100 expansion boards for connecting an Altair to parallel peripherals.
 They transferred data over eight signal lines at a time, with handshake signals coordinating the computer and the
 peripheral. The original 88-PIO had separate eight-bit input and output ports; the 88-4PIO used Motorola 6820
@@ -31,73 +27,90 @@ The `88-pio` plugin supports two boards: the original Intel 8212-based **88-PIO*
 latches, and the Motorola 6820-based **88-4PIO**, with two eight-bit channels per PIA. The default board is 88-4PIO.
 Select the board expected by the guest software and avoid conflicts with other devices' CPU ports.
 
-### Original manual
+The **CPU base port** is the first I/O address the CPU uses to access the board. The board uses consecutive addresses
+starting there. To see or change it, open **Emulator → Peripheral devices**, select `88-pio`, click **Show settings...**,
+and open the [**Connection with CPU**](#connection-with-cpu) tab. If you edit the computer's TOML file, use
+[`basePort`](#configuration-file).
+
+## Original manual
 
 [MITS 88-PIO Parallel I/O Board Documentation (1975, PDF)][manual]{:target="_blank"} covers the original board.
 
 ## Original 88-PIO
 
-The base port must be even, from `00h` through `FEh`. With the default base:
+The original 88-PIO uses the base port for status and interrupt control, and the next port for data.
+The base port must be an even address from `00h` through `FEh`. The default is `04h` (`0x04` in settings).
 
 | Address | Read | Write |
 |---|---|---|
 | `04h` | Status: bit 1 = input ready, bit 0 = output ready | Interrupt enables: bit 1 = input, bit 0 = output |
 | `05h` | Input latch; clears input-ready status | Output latch; clears output-ready status |
 
-The device publishes one byte `DeviceContext` at index 0. A peripheral writes a byte to fill the input latch and
-set input-ready; reading the context consumes the output latch and sets output-ready. Input is a single latch,
-so a new byte can replace an unread one. Reset clears both latches, ready flags and interrupt enables.
+- **Peripheral to CPU.** The board sets **input ready** when the peripheral sends a byte and clears it when the CPU
+  reads that byte. The board holds only one input byte, so a new byte replaces any unread byte.
+- **CPU to peripheral.** The board clears **output ready** when the CPU writes a byte and sets it when the peripheral
+  reads that byte.
+
+Reset clears both stored bytes and both ready flags, and disables the board's interrupts.
 
 ## 88-4PIO
 
-The base must be aligned to 16 ports, from `00h` through `F0h`. Each PIA occupies four consecutive ports. With two
-PIAs and the default base:
+In [**Connection with CPU**](#connection-with-cpu), set **CPU base port** to the first I/O address for the board.
+Choose a hexadecimal address ending in `0` (`0x00`, `0x10`, `0x20`, and so on through `0xF0`). The default is `0xA0`.
 
-| Channel | Control | Data-direction register / data |
+In [**General settings**](#general-settings), **Populated PIAs** sets how many adapters the board has. Each adapter
+uses four consecutive ports. With the default two adapters, PIA 1 uses `A0h` through `A3h`, and PIA 2 uses
+`A4h` through `A7h`.
+
+| Channel | Control port | Pin settings / data port |
 |---|---|---|
 | PIA 1 A | `A0h` | `A1h` |
 | PIA 1 B | `A2h` | `A3h` |
 | PIA 2 A | `A4h` | `A5h` |
 | PIA 2 B | `A6h` | `A7h` |
 
-Control bit 2 selects the data-direction register (`0`) or data register (`1`) at the odd port. Each direction bit
-selects output (`1`) or input (`0`). The control registers also configure handshake lines and interrupts. Reset clears
-the control, direction and output registers; input pins default to `FFh`.
+Each channel has two ports. Bit 2 of the control port selects what the second port does. Clear it to configure the
+pins, or set it to transfer data.
 
-For example, this 8080 program configures PIA 1 B as output and writes `55h`:
+Use the following steps to send `55h` from PIA 1 B at the default addresses.
+
+1. **Select pin settings.** Write `00h` to `A2h` to clear bit 2.
+2. **Set all eight pins to output.** Write `FFh` to `A3h`. Each `1` makes the corresponding pin an output.
+   A `0` makes it an input.
+3. **Send the byte.** Write `04h` to `A2h` to set bit 2, then write `55h` to `A3h`.
 
 ```asm
 xra a
-out 0A2h       ; select direction register
+out 0A2h       ; select pin settings
 mvi a, 0FFh
 out 0A3h       ; all eight bits are outputs
 mvi a, 04h
-out 0A2h       ; select data register
+out 0A2h       ; select data
 mvi a, 55h
 out 0A3h
 hlt
 ```
 
-The board publishes `PioContext` at index 0. A connected peripheral can drive input pins and control lines, and observe
-output and handshake changes. The [MITS hard-disk controller]({{ site.baseurl }}/altair8800/88-hdsk#mits-hard-disk-mode)
-requires this context with at least two PIAs; connect `88-hdsk` to `88-pio` in the computer schema.
+The control port also configures handshake signals and interrupts. Reset clears the control settings and stored
+output, switches all pins to input, and sets the input byte to `FFh`.
+
+A connected peripheral can exchange data and handshake signals with the board. To use the
+[MITS hard-disk controller]({{ site.baseurl }}/altair8800/88-hdsk#mits-hard-disk-mode), select **88-4PIO** with at least
+two populated PIAs and connect `88-hdsk` to `88-pio` in the computer schema.
 
 ## Open and use the device
 
-In **Emulator → Peripheral devices**, select `88-pio` and choose **Show device…**. The 88-4PIO window is shown below:
+In **Emulator → Peripheral devices**, select `88-pio` and choose **Show device…**. Use the 88-4PIO window to inspect
+the connected peripheral and the selected channel’s status.
 
-![88-4PIO window with numbered attached device, channel, registers and input controls]({{ site.baseurl }}/assets/altair8800/88-pio-gui.png){: style="max-width: 555px; width: 100%; height: auto;" }
+![88-4PIO status window with numbered attached device, channel and registers]({{ site.baseurl }}/assets/altair8800/88-pio-gui.png){: style="max-width: 507px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
 | <span class="circle">1</span> | **Attached device**. Identify the board’s connected peripheral. |
-| <span class="circle">2</span> | **Channel**. Select the PIA channel to inspect. This changes the view, not the attached peripheral. |
+| <span class="circle">2</span> | **Channel**. Select the PIA channel to inspect. |
 | <span class="circle">3</span> | **Registers**. Inspect data, direction, control, and handshake state for the selected channel. |
-| <span class="circle">4</span> | **Input byte**. Enter the simulated input-pin value. |
-| <span class="circle">5</span> | **Set input pins**. Apply the entered byte to the selected channel. |
-| <span class="circle">6</span> | **C1 high**. Set the selected channel’s C1 input level. |
-| <span class="circle">7</span> | **C2 high**. Set the selected channel’s C2 input level. |
 
 The original 88-PIO uses separate input and output latches instead of PIA channels:
 

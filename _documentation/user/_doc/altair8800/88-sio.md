@@ -9,8 +9,6 @@ permalink: /altair8800/88-sio
 
 # Serial board 88-SIO
 
-Use 88-SIO to connect the Altair CPU to a serial terminal. Configure the CPU port aliases first, then choose character conversions and interrupt settings for the software you intend to run.
-
 Altair 8800 computer was equipped with serial board called [88-SIO][sio]{:target="_blank"}, or 88-2SIO. It was a device
 which allowed connecting other devices using RS-232 interface. From one side it was attached to CPU on at least two
 ports (most commonly `0x10` and `0x11` for terminal). The other side ended with one physical port allowing to
@@ -101,7 +99,7 @@ CPU ports),
 
 Open **Show settings… → Connection with CPU** to change the emulated 88-SIO's port aliases.
 
-![88-SIO CPU ports settings]({{ site.baseurl }}/assets/altair8800/88-sio-settings2.png){: style="max-width: 484px; width: 100%; height: auto;" }
+![88-SIO CPU ports settings]({{ site.baseurl }}/assets/altair8800/88-sio-settings2.png?capture=2){: style="max-width: 484px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |

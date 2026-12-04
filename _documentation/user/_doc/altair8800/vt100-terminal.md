@@ -10,19 +10,32 @@ permalink: /altair8800/vt100-terminal
 
 # VT100 Terminal for Altair8800
 
-Add a VT100 when an Altair program expects ANSI cursor and screen commands. The terminal connects through 88-SIO. Use it for screen-oriented CP/M applications or to test escape sequences.
+The `vt100-terminal` device emulates the DEC VT100, a video terminal introduced by Digital Equipment Corporation
+in 1978. It was one of the first terminals to support ANSI escape codes, and it became so widespread that its
+control sequences turned into a de facto standard. Modern terminal emulators, such as xterm, still build on them.
 
-The VT100 terminal offers a richer set of features compared to the ADM-3A, most notably ANSI color support, text attributes (bold, italic, underline, and more), and additional cursor and screen manipulation sequences. This makes it a better choice for running software that relies on ANSI escape codes, such as some CP/M programs or custom applications.
+Compared with the [ADM-3A]({{ site.baseurl }}/altair8800/adm3a-terminal), the VT100 offers:
 
-For the full reference of all supported VT100 control codes, escape sequences, SGR attributes, and color palette, please
-see the [VT100 terminal guide]({{ site.baseurl }}/brainduck/terminal).
+- **Colors** - ANSI foreground and background colors.
+- **Text attributes** - bold, italic, underline, inverse video, and more.
+- **Screen control** - richer cursor movement and screen-clearing sequences.
+
+Choose the VT100 for software that uses ANSI escape codes, such as some CP/M programs or your own applications.
+Choose the ADM-3A for software written for that terminal.
+
+{: .note }
+The original VT100 had no color support. emuStudio adds colors and some newer attributes, such as italic and
+strikethrough, from later ANSI-compatible terminals.
+
+For the full reference of supported control codes, escape sequences, SGR attributes, and the color palette, see the
+[VT100 terminal guide]({{ site.baseurl }}/brainduck/terminal).
 
 ## Connect to an Altair8800
 
 Connect `vt100-terminal` to the [88-SIO serial board]({{ site.baseurl }}/altair8800/88-sio). In a computer configuration
 that uses an ADM-3A, replace `adm3A-terminal` with `vt100-terminal` and connect it to `88-sio`.
 
-![Abstract schema of MITS Altair8800 with a VT100 terminal connected to 88-SIO]({{ site.baseurl }}/assets/altair8800/altair-vt100-schema.png)
+![Abstract schema of MITS Altair8800 with a VT100 terminal connected to 88-SIO]({{ site.baseurl }}/assets/altair8800/altair-vt100-schema.png?capture=2){:style="max-width:471px; width:100%"}
 
 ## Altair8800 programming examples
 

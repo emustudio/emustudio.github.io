@@ -26,7 +26,7 @@ data pointer and loop state inconsistent.
 
 In the following image, you can see the status panel of `brainduck-cpu`.
 
-![BrainDuck CPU status panel]({{ site.baseurl }}/assets/brainduck/status-panel.png){: style="max-width: 520px; width: 100%; height: auto;" }
+![BrainDuck CPU status panel]({{ site.baseurl }}/assets/brainduck/status-panel.png?capture=2){: style="max-width: 520px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |

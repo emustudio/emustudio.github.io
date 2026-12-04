@@ -10,10 +10,6 @@ permalink: /altair8800/88-mds
 
 # MITS 88-MDS minidisk controller
 
-Use the 88-MDS to connect Altair minidisk images. The drive selector and image controls operate on the selected drive, while the CPU accesses the controller through its disk ports.
-
-## Introduction
-
 The **88-MDS** was MITS' 5.25-inch minidisk system for the Altair. It combined an external floppy drive with
 controller boards inside the computer, providing storage for programs and data without reloading them from tape.
 The single-sided, single-density disks had 35 tracks and held about 70 KB. Altair BASIC and Altair DOS were
