@@ -1,5 +1,6 @@
 # Welcome to emuStudio website!
 
+[![Website version](https://img.shields.io/github/v/release/emustudio/emustudio.github.io?label=website%20version)](https://github.com/emustudio/emustudio.github.io/releases/latest)
 [![](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/vbmacher)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%20License%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)
 
