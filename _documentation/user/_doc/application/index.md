@@ -11,7 +11,7 @@ permalink: /application/
 
 # emuStudio Application
 
-Install emuStudio, open a virtual computer, and use its source editor and emulator. Each computer supplies its own compiler, CPU, memory, and peripheral devices.
+Install emuStudio, open a virtual computer, and use its source editor and emulator. Each virtual computer supplies its own compiler, CPU, memory, and peripheral devices.
 
 Use [Automation]({{ '/application/automation' | relative_url }}) to load, compile, and run from the command line.
 See [Logging]({{ '/application/logging' | relative_url }}) for startup and plugin diagnostics.
@@ -21,7 +21,7 @@ See [Logging]({{ '/application/logging' | relative_url }}) for startup and plugi
 1. [Download emuStudio](/download/) and unpack the archive. Use TAR on Linux to preserve execution permissions.
 2. Install Java 11 or later.
 3. Run the launcher from the unpacked directory. Run `./emuStudio` on Linux or `emuStudio.bat` on Windows.
-4. Select a computer when the chooser opens. [Run your first program]({{ '/introduction/#run-your-first-program' | relative_url }})
+4. Select a virtual computer when the chooser opens. [Run your first program]({{ '/introduction/#run-your-first-program' | relative_url }})
    walks through compiling and running a program.
 
 ## Command-line arguments
@@ -81,5 +81,5 @@ Place inherited options such as `--input-file` or `--computer-name` on either si
 choose at most one computer selector (`-cf`, `-ci`, or `-cn`).
 
 The wait limit applies to CPU execution. When it expires, emuStudio stops the CPU, waits for plugin cleanup, and closes
-the computer. See [automation]({{ site.baseurl }}/application/automation) for timeout behavior,
+the virtual computer. See [automation]({{ site.baseurl }}/application/automation) for timeout behavior,
 program start addresses, and interpreting the logs.

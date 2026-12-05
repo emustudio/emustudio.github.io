@@ -64,7 +64,7 @@ public class SamplePlugin extends AbstractPlugin implements Device {
 
 - Pass the assigned `pluginID` to operations that identify the caller, such as registering or looking up a context.
 - Use `applicationApi` to access host services such as the context pool, dialogs, and shared Swing controls.
-- Use `settings` to read plugin configuration and save user choices.
+- Use `settings` to read plugin settings and save user choices.
 
 See [Loading and initialization]({{ site.baseurl }}/plugin_basics/loading) for when to set up the plugin and
 register or look up [plugin contexts]({{ site.baseurl }}/plugin_basics/context).
@@ -95,7 +95,7 @@ another source.
 ### Settings
 
 Use `PluginSettings` for options users set per computer, such as a display scale or input file. Store them under
-unprefixed keys in the plugin's TOML settings table. Use typed getters and supply defaults for missing `Optional`
+unprefixed keys in the plugin's settings table in the computer config file. Use typed getters and supply defaults for missing `Optional`
 values so the plugin can start with an empty settings table. Use `getArray()` for lists of strings and
 `getSubSettings()` for groups of related options.
 
@@ -123,8 +123,8 @@ Complete it exceptionally if setup fails.
 
 At the end of the run, emuStudio calls
 [`Plugin.stopAutomation()`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#stopAutomation%28%29)
-and waits for its future before destroying the machine. Cancel pending automation events and signal any automation workers
-to stop. Return promptly, then complete the future once those workers have stopped accessing the machine. Handle cleanup
+and waits for its future before closing the virtual computer. Cancel pending automation events and signal any automation workers
+to stop. Return promptly, then complete the future once those workers have stopped accessing the virtual computer. Handle cleanup
 even if startup failed partway through or was skipped.
 
 Both default implementations complete immediately.
@@ -179,7 +179,7 @@ Use the versions declared in the target emuStudio checkout's `build.gradle` when
 Declare a plugin dependency when your plugin uses classes from another plugin JAR. For example, the Z80 CPU uses
 `Context8080` from the 8080 CPU. In the emuStudio build, it declares `cpuLib project(":plugins:cpu:8080-cpu")`.
 Gradle writes the direct dependency to `META-INF/MANIFEST.MF` as `Plugin-Dependencies: cpu:8080-cpu` so the loader
-can make those classes available to the Z80 CPU. To add a plugin instance to the machine, select it separately in the
+can make those classes available to the Z80 CPU. To add a plugin instance to the virtual computer, select it separately in the
 computer configuration.
 
 If you package the JAR yourself, write the `Plugin-Dependencies` entry in its manifest. List each dependency as
@@ -193,8 +193,8 @@ file.
 To ship a plugin with emuStudio, add its module under `plugins/<type>/<name>` and register it in `settings.gradle`.
 The application build then installs the plugin JAR under its type directory, such as `compiler/`.
 
-When the plugin is part of a new bundled computer, add its [TOML][toml]{:target="_blank"} configuration to
-`application/src/main/files/config` so users can select the computer with its plugins and settings in place.
+When the plugin is part of a new bundled virtual computer, add the computer config file to
+`application/src/main/files/config` so users can select the virtual computer with its plugins and settings in place.
 
 Use a `distributionFiles` copy spec to install files users open directly from the distribution, such as sample source.
 The application includes each plugin's copy spec alongside its JAR. If the plugin uses the shared ANTLR compiler
@@ -232,4 +232,3 @@ if the launcher needs a different variable name.
 [abstractPlugin]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/AbstractPlugin.html
 [gui]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/ui/GUI.html
 [dialogBase]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/components/DialogBase.html
-[toml]: https://toml.io/en/v0.5.0

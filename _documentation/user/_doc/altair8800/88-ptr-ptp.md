@@ -110,15 +110,15 @@ port addresses and decide whether the device window opens at startup.
 {: .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Show GUI at startup**. Open the reader and punch window when the computer starts with a GUI. |
+| <span class="circle">1</span> | **Show GUI at startup**. Open the reader and punch window when the virtual computer starts with a GUI. |
 | <span class="circle">2</span> | **Status port**. Defaults to `0x12`. |
 | <span class="circle">3</span> | **Data port**. Defaults to `0x13`. |
-| <span class="circle">4</span> | **Save**. Save the settings for the next time you open the computer. |
+| <span class="circle">4</span> | **Save**. Save the settings for the next time you open the virtual computer. |
 
 Use two different addresses between `0x00` and `0xFF` that are free on the CPU. Reopen the virtual computer
 after saving. Use the default addresses for software that expects the SIMH port layout.
 
-To configure the device in the computer's TOML file, set these keys in its `[DEVICE.settings]` table.
+To configure the device in the computer config file, set these keys in its `[DEVICE.settings]` table.
 
 ```toml
 [DEVICE.settings]
@@ -145,7 +145,7 @@ The reader and punch share the configured status and data ports. On a custom Alt
 After the guest consumes the last file byte, status bit 0 stays set until the next read from the data port. That read returns
 `1Ah` and clears bit 0. Later reads return `00h`. A reader with no tape attached also returns `00h`.
 If the reader is already at the end, writing `03h` to the status port makes the next data read return `1Ah` again.
-Rewind or reset the computer to return to the first byte.
+Rewind or reset the virtual computer to return to the first byte.
 
 To override the configured tape paths for one automation run, use
 [`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings) with

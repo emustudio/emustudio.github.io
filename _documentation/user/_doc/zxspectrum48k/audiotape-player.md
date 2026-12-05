@@ -266,10 +266,10 @@ whether its window opens automatically; click **Save** to store the choice.
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Show GUI at startup**. Open Audio Tape Player when the computer opens. |
+| <span class="circle">1</span> | **Show GUI at startup**. Open Audio Tape Player when the virtual computer opens. |
 | <span class="circle">2</span> | **Save**. Save the startup preference. |
 
-## Configuration file
+## Computer config file {#configuration-file}
 
 The following table describes available configuration keys:
 

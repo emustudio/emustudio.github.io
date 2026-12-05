@@ -46,7 +46,7 @@ requests DMA channel 0 refresh. The DMA controller advances its registers and mo
 On the **Emulator** tab, select **Intel 8237A DMA** and click **Show device...**. The table refreshes every 100 ms
 while open. You can run, pause, or step the emulator with the window open.
 
-![DMA status table showing each channel's page and offset, count register, mask, and terminal count]({{ site.baseurl }}/assets/ibmpcxt/pc-dma-status.png){: style="max-width: 470px; width: 100%; height: auto;" }
+![DMA status table showing each channel's page and offset, count register, mask, and terminal count]({{ site.baseurl }}/assets/ibmpcxt/pc-dma-status.png?v=1939679b2f1d){: style="max-width: 470px; width: 100%; height: auto;" }
 
 | Field | What it shows |
 |:------|:--------------|

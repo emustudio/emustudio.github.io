@@ -108,7 +108,7 @@ Check the program's input, memory, and cell-size requirements before running it.
   starts a comment through the end of that line. For example, `label ++++.` compiles no instructions, while
   `++++. # print a byte` retains the code before `#`. Move instructions before prose or onto separate lines. Also
   check punctuation at the start of prose: `;` is BrainDuck's halt instruction.
-- **Match the cell size and memory layout.** Cells wrap modulo 256. The bundled computer has 65,536 bytes shared by
+- **Match the cell size and memory layout.** Cells wrap modulo 256. The bundled virtual computer has 65,536 bytes shared by
   code and data, rather than a separate tape of that many data cells. Moving left of the initial data cell can overwrite
   program instructions. Programs requiring wider cells or an unbounded tape need changes.
 - **Supply the expected terminator.** Use LF (10) for a newline-terminated program, or an actual zero byte for a

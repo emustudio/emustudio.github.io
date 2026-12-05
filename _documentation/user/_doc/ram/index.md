@@ -14,7 +14,7 @@ permalink: /ram/
 Open **Random Access Machine (RAM)** to study algorithms on an abstract register machine. The program lives in its own
 memory, apart from the data, so you can watch registers and tapes change while the program stays fixed.
 
-This page first explains the RAM model and its parts. It then shows how emuStudio builds the machine from plugins.
+This page first explains the RAM model and its parts. It then shows how emuStudio builds the virtual computer from plugins.
 
 A Random Access Machine (RAM) is an abstract machine for studying the time and space complexity of algorithms on
 register-based computers. It has the same computational power as a Turing machine, but its directly addressable
@@ -65,12 +65,12 @@ The RAM virtual computer in emuStudio consists of the following plugins:
 - `ram-cpu`: [Control unit]({{ site.baseurl }}/ram/ram-cpu) that executes the program
 - `ram-mem`: [Program memory]({{ site.baseurl }}/ram/ram-mem)
 - `abstract-tape`: [Tape device]({{ site.baseurl }}/ram/abstract-tape) used for the registers, input, and output.
-  The abstract schema defines three instances of it, one for each tape.
+  The computer configuration uses three instances of it, one for each tape.
 
-Open the bundled `RandomAccessMachineRAM.toml` configuration to use RAM. Its abstract schema defines the plugins and
-their connections. You can inspect or change it in the [schema editor]({{ site.baseurl }}/application/computer-schema):
+Open the RAM virtual computer using the bundled computer config file `RandomAccessMachineRAM.toml`. View the
+computer schema or change the computer configuration in the [schema editor]({{ site.baseurl }}/application/computer-schema):
 
-![RAM abstract schema]({{ site.baseurl }}/assets/ram/ram-schema.png){:style="max-width:561px; width:100%"}
+![RAM computer schema]({{ site.baseurl }}/assets/ram/ram-schema.png){:style="max-width:561px; width:100%"}
 
 The "->" arrows are in direction of dependency. So for example `ramc-ram` depends on `ram-mem`, because compiled
 programs are directly loaded into memory.

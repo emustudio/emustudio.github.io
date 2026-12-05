@@ -60,25 +60,25 @@ device plugins:
 - [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) — the AY-3-8910 programmable sound
   generator providing 3-channel music and sound effects
 
-The abstract schema for emuStudio:
+The computer schema for emuStudio:
 
-![Abstract schema of ZX Spectrum 48K]({{ site.baseurl }}/assets/zxspectrum48k/zxspectrum48k-schema.png){:style="max-width:626px; width:100%"}
+![Computer schema of ZX Spectrum 48K]({{ site.baseurl }}/assets/zxspectrum48k/zxspectrum48k-schema.png){:style="max-width:626px; width:100%"}
 
 ### Getting started
 
 1. Use `config/ZxSpectrum48K.toml` from the [emuStudio distribution](/download/).
-   The supplied configuration is named **ZX Spectrum 48K + AY** in the computer selector.
+   The virtual computer is named **ZX Spectrum 48K + AY** in the computer selector.
 2. Place a legal 16 KB ZX Spectrum ROM image named `48.rom` in the installation directory, or set `imageName0`
-   in `[MEMORY.settings]` to its path. The configuration loads the image at address `0x0000`,
+   in `[MEMORY.settings]` to its path. The virtual computer loads the image at address `0x0000`,
    and protects `0x0000`–`0x3FFF` as ROM.
 3. Start the configured computer from the installation directory with
    `./emuStudio -cf config/ZxSpectrum48K.toml`.
 4. In **Emulator → Peripheral devices**, select `zxspectrum-ula` and click **Show device** to open its display and
    keyboard. Click **Run** to boot BASIC. To load cassette software, open `audiotape-player` and select a TAP or TZX file.
 
-The bundled configuration uses Sinclair 128K-style AY wiring. Use
+The bundled computer configuration uses Sinclair 128K-style AY wiring. Use
 [AY settings]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip#configure-ay-ports) to choose another preset or
-enter custom ports. If the host audio output is unavailable, the computer runs with silent AY playback.
+enter custom ports. If the host audio output is unavailable, the virtual computer runs with silent AY playback.
 If the ROM does not load, check that `imageName0` names your own readable 16 KB file. Relative image paths are resolved
 from the working directory; start emuStudio from the installation directory when using the default `48.rom` path.
 

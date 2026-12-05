@@ -15,14 +15,14 @@ permalink: /introduction/
 Start with [Run your first program](#run-your-first-program) to compile, run, and step through an 8080 example.
 
 emuStudio is a toy-computer emulation platform and framework for teaching, programming, and experimentation.
-It supports the full workflow: write a program, compile it, load it into an emulated computer, then run and debug it.
+It supports the full workflow: write a program, compile it, load it into a virtual computer, then run and debug it.
 Its plugin API lets developers implement real or abstract computers.
 
 Emulators such as [MAME][mame]{:target="_blank"} and [simh][simh]{:target="_blank"} preserve computing history.
 emuStudio also aims to reproduce technical details and historical behavior, with a focus on programming and
 experimenting with emulated devices. It provides a source editor, debugger, and virtual computer designer.
 
-The user guide explains how to use and program each computer. The
+The user guide explains how to use and program each virtual computer. The
 [developer guide](/documentation/developer/) explains plugin APIs and implementation contracts.
 
 ## Run your first program
@@ -43,13 +43,13 @@ the [installation instructions](/download/#installation--run) before continuing.
 
 ### 2. Open the Altair
 
-Select **MITS Altair8800** in the list and click **Open computer**. This configuration includes the Intel 8080
+Select **MITS Altair8800** in the list and click **Open computer**. This computer configuration includes the Intel 8080
 CPU, its assembler, and the ADM-3A terminal. Use the default settings.
 
 ![Computer chooser with MITS Altair8800 selected and 8080-cpu in its schema]({{ site.baseurl }}/assets/altair8800/quickstart/open-altair.png)
 
-You should now see the **Source code editor** and **Emulator** tabs. If the Altair configuration is missing,
-check that you unpacked the full distribution. See [Opening a computer]({{ site.baseurl }}/application/opening-computer).
+You should now see the **Source code editor** and **Emulator** tabs. If the Altair computer configuration is missing,
+check that you unpacked the full distribution. See [Opening a virtual computer]({{ site.baseurl }}/application/opening-computer).
 
 ### 3. Compile the example
 

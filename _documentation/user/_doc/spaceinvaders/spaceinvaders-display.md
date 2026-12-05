@@ -76,7 +76,7 @@ the dialog open so you can correct it. Sound samples are supplied by the user; c
 ### Volume and recording
 
 In the display toolbar, click **Audio volume** to open the volume slider. Volume ranges from 0% to 100% and starts at 25%;
-it changes both playback and recorded sound. The slider value lasts for the current computer session.
+it changes both playback and recorded sound. The slider value lasts for the current session.
 
 Click **Start video recording** to start capturing, then **Stop recording and save video** and choose an MP4 file.
 These names appear as toolbar tooltips. Canceling the save dialog
@@ -164,7 +164,7 @@ Reading the result does not change the register. Reset clears both the register 
 
 #### Sound output
 
-`OUT 3` and `OUT 5` latch sound-control bits. In addition to enabling playback in the configuration, software must
+`OUT 3` and `OUT 5` latch sound-control bits. In addition to enabling playback in the plugin settings, software must
 set bit 5 of port `3` to enable the emulated amplifier.
 
 | Bit | `OUT 3` | `OUT 5` |
@@ -199,9 +199,9 @@ The arcade ROMs already supply these handlers. For your own handlers, use a sepa
 remove the ROM images and write protection covering the vector addresses. A program that does not use interrupts
 can keep them disabled with `DI`; the display still refreshes.
 
-## Configuration file
+## Computer config file {#configuration-file}
 
-You can also edit the existing `[DEVICE.settings]` section in `SpaceInvaders.toml`, then close and reopen the computer
+You can also edit the existing `[DEVICE.settings]` section in `SpaceInvaders.toml`, then close and reopen the virtual computer
 to apply changes made directly to the file.
 
 ```toml

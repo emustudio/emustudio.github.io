@@ -15,9 +15,9 @@ result to update the debugger and decide which commands are available.
 
 ![Common run, step, pause, stop, and reset transitions]({{ site.baseurl }}/assets/runstate.svg)
 
-- A successful reset leaves the machine ready to run or step (`STATE_STOPPED_BREAK`).
+- A successful reset leaves the virtual computer ready to run or step (`STATE_STOPPED_BREAK`).
 - When an instruction completes normally, return `STATE_RUNNING`. Run continues. After a single step,
-  emuStudio puts the machine back into `STATE_STOPPED_BREAK`.
+  emuStudio puts the virtual computer back into `STATE_STOPPED_BREAK`.
 - Return `STATE_STOPPED_NORMAL` when the guest stops. A processor that halts until the next interrupt may keep running.
 - Report `STATE_STOPPED_ADDR_FALLOUT` for an invalid address or `STATE_STOPPED_BAD_INSTR` for an invalid instruction.
   `AbstractCPU` also turns exceptions into a stop state and reports the original exception.

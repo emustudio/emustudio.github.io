@@ -19,7 +19,7 @@ reading_page: true
 
 ## Installation & run
 
-Unpack the TAR or ZIP archive into a directory you can write to. It contains the computers, plugins, and examples
+Unpack the TAR or ZIP archive into a directory you can write to. It contains the computer config files, plugin JARs, and examples
 for that release.
 
 Install Java 11 or later, then run the launcher from the unpacked directory:
@@ -28,13 +28,13 @@ Install Java 11 or later, then run the launcher from the unpacked directory:
 
 - On Windows, run <code class="download-launcher">emuStudio.bat</code>.
 
-## Software for emulated computers
+## Software for virtual computers {#software-for-emulated-computers}
 
 Software is essential for emulators as it is for computers. For emulators, software is usually preserved in disk images,
 ROM images, magnetic tapes in a digitalized form, and there are probably even more options. It then depends solely on
 the specific emulator, how it loads the software in.
 
-The computer guides explain how to obtain and load software, or provide examples for the abstract machines.
+The virtual computer guides explain how to obtain and load software, or provide examples for the abstract machines.
 
 - [MITS Altair8800]({{ site.baseurl }}/documentation/user/altair8800/)
 - [ZX Spectrum 48K]({{ site.baseurl }}/documentation/user/zxspectrum48k/)

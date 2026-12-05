@@ -11,7 +11,7 @@ permalink: /brainduck/
 
 # BrainDuck
 
-Open **BrainDuck** to run brainfuck programs. The machine combines a compiler, a byte-addressed tape and a VT100 terminal. Start with the bundled greeting, then step through its eight instruction types.
+Open **BrainDuck** to run brainfuck programs. The virtual computer combines a compiler, a byte-addressed tape and a VT100 terminal. Start with the bundled greeting, then step through its eight instruction types.
 
 BrainDuck is an abstract computer for running [brainfuck][brainfuck]{:target="_blank"} programs in emuStudio.
 [Urban Müller][miller]{:target="_blank"} designed brainfuck around eight instructions and a data pointer. BrainDuck
@@ -36,7 +36,7 @@ which include:
 
 ## BrainDuck for emuStudio
 
-Open the bundled **BrainDuck** computer to use the configuration below. To create a custom variant, draw and save its
+Open the bundled **BrainDuck** virtual computer to use the computer configuration below. To create a custom variant, draw and save its
 connections in the [schema editor]({{ site.baseurl }}/application/computer-schema):
 
 ![BrainDuck computer schema]({{ site.baseurl }}/assets/brainduck/brainduck-schema.png?capture=2){:style="max-width:426px; width:100%"}

@@ -49,8 +49,8 @@ On the **Emulator** tab, double-click `vt100-terminal` in the device list.
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Terminal display**. Read the emulated computer’s output and type input when the computer requests it. |
-| <span class="circle">2</span> | **Input indicator**. A red indicator means the emulated computer is waiting for input. |
+| <span class="circle">1</span> | **Terminal display**. Read the virtual computer’s output and type input when prompted. |
+| <span class="circle">2</span> | **Input indicator**. A red indicator means the virtual computer is waiting for input. |
 | <span class="circle">3</span> | **ASCII input**. Enter space-separated byte values instead of typing characters. |
 
 Each `.` (dot) instruction sends a byte from the BrainDuck CPU to the terminal for display.
@@ -64,8 +64,8 @@ bottom-left corner:
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Terminal display**. Read the emulated computer’s output and type input when the computer requests it. |
-| <span class="circle">2</span> | **Input indicator**. A red indicator means the emulated computer is waiting for input. |
+| <span class="circle">1</span> | **Terminal display**. Read the virtual computer’s output and type input when prompted. |
+| <span class="circle">2</span> | **Input indicator**. A red indicator means the virtual computer is waiting for input. |
 | <span class="circle">3</span> | **ASCII input**. Enter space-separated byte values instead of typing characters. |
 
 Next to the icon, there is a blue "ASC" button. This button can be used for entering binary values as input. A special
@@ -76,7 +76,7 @@ A block cursor tracks the current write position.
 
 ## Display
 
-The plugin defaults to **80 columns × 24 rows**; the bundled BrainDuck configuration sets **130 × 50**. Both dimensions
+The plugin defaults to **80 columns × 24 rows**; the bundled BrainDuck computer configuration sets **130 × 50**. Both dimensions
 are configurable in settings. The display manages a character buffer
 (video memory) and a parallel attribute buffer of the same size. Each cell carries its own video attribute
 (foreground color, background color, and style flags).
@@ -353,10 +353,10 @@ output paths in the terminal settings.
 - Truecolor requests (`38;2;r;g;b` and `48;2;r;g;b`) leave colors unchanged.
 - Shift Out / Shift In do not switch character sets.
 
-## Configuration file
+## Computer config file {#configuration-file}
 
-Set these keys in the existing `[DEVICE.settings]` table for `vt100-terminal` in the computer's TOML file.
-Relative file paths resolve against emuStudio's working directory. Reopen the computer to apply edits made to the file.
+Set these keys in the existing `[DEVICE.settings]` table for `vt100-terminal` in the computer config file.
+Relative file paths resolve against emuStudio's working directory. Reopen the virtual computer to apply edits made to the file.
 
 |---
 |Name | Default value | Valid values | Description

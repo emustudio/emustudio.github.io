@@ -35,7 +35,7 @@ For the full reference of supported control codes, escape sequences, SGR attribu
 Connect `vt100-terminal` to the [88-SIO serial board]({{ site.baseurl }}/altair8800/88-sio). In a computer configuration
 that uses an ADM-3A, replace `adm3A-terminal` with `vt100-terminal` and connect it to `88-sio`.
 
-![Abstract schema of MITS Altair8800 with a VT100 terminal connected to 88-SIO]({{ site.baseurl }}/assets/altair8800/altair-vt100-schema.png?capture=2){:style="max-width:471px; width:100%"}
+![Computer schema of MITS Altair8800 with a VT100 terminal connected to 88-SIO]({{ site.baseurl }}/assets/altair8800/altair-vt100-schema.png?capture=2){:style="max-width:471px; width:100%"}
 
 ## Altair8800 programming examples
 

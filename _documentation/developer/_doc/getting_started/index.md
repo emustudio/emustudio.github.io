@@ -77,7 +77,7 @@ by the [Spectrum](/documentation/user/zxspectrum48k/) and [Space Invaders](/docu
 - [emuLib][emulib-github]{:target="_blank"} - a shared run-time library used by emuStudio and plugins. Javadoc is [here][emulib-javadoc]{:target="_blank"}.
 - [Edigen][edigen-github]{:target="_blank"} - CPU instruction decoder and disassembler generator based on a specification file.
 - [Edigen Gradle plugin][edigen-github-gradle]{:target="_blank"}
-- [CPU testing suite][cpu-testsuite-github]{:target="_blank"} - a general unit-testing framework for testing CPU plug-ins. Tests are
+- [CPU testing suite][cpu-testsuite-github]{:target="_blank"} - a general unit-testing framework for testing CPU plugins. Tests are
   specified in a declarative way.
 - [emuStudio website][website-github]{:target="_blank"}
 

@@ -62,13 +62,13 @@ On the **Emulator** tab, select **PC Speaker** and click **Show device...**.
 ## Turn speaker audio on or off
 
 On the **Emulator** tab, select **PC Speaker** and click **Show settings...**. Set **Enabled** and click
-**Save**. Reopen the computer to apply the change. Press <kbd>Esc</kbd> to discard unsaved changes.
+**Save**. Reopen the virtual computer to apply the change. Press <kbd>Esc</kbd> to discard unsaved changes.
 
 ![PC Speaker settings with Enabled checked and a Save button]({{ site.baseurl }}/assets/ibmpcxt/pc-speaker-settings.png){: style="max-width: 208px; width: 100%; height: auto;" }
 
 | Plugin key | Values and defaults |
 |:-----------|:--------------------|
-| `enabled` | `true` by default. Opens host audio when the computer starts with a GUI, if the host provides an audio line. |
+| `enabled` | `true` by default. Opens host audio when the virtual computer starts with a GUI, if the host provides an audio line. |
 | `volumePercent` | `0`–`100`, default `100`. Out-of-range values are clamped when the device is created. |
 
 Headless automation runs the guest timer and PPI normally with host audio off. With the GUI, check **Enabled** and

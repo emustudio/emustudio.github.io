@@ -21,7 +21,7 @@ The compiled program and the tape share one address space, so you can inspect bo
 2. **Tape.** On reset, the CPU sets the data pointer `P` to the address right after that halt byte.
 3. **Free cells.** Every cell from `P` to the end of memory is tape space, initially zero.
 
-After you reset the computer, open the memory window and go to the address shown as **P** in the
+After you reset the virtual computer, open the memory window and go to the address shown as **P** in the
 [CPU panel]({{ site.baseurl }}/brainduck/cpu). That cell is the first tape cell.
 
 {: .warning}
@@ -31,7 +31,7 @@ overwrite its own instructions.
 ## Use the memory window
 
 The memory window lets you inspect and edit cells, load and save memory images, and search for text or bytes.
-BrainDuck uses the same `byte-mem` plugin as other computers; see the
+BrainDuck uses the same `byte-mem` plugin as other virtual computers; see the
 [full byte-mem guide]({{ site.baseurl }}/altair8800/byte-mem) for every control and configuration key, including memory
 size, startup images, ROM ranges, and banks.
 

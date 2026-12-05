@@ -30,11 +30,11 @@ Hello, world!
 {: .note}
 > Do not forget to keep the last EOL character!
 
-The following command will emulate the computer and run "reverse text" program on it:
+The following command will start the virtual computer and run "reverse text" program on it:
 
     ./emuStudio -cf config/MITSAltair8800.toml --input-file examples/as-8080/reverse.asm auto --no-gui
 
-- computer configuration "MITS Altair8800" (file `config/MITSAltair8800.toml`) will be loaded
+- emuStudio opens the MITS Altair8800 virtual computer from the computer config file `config/MITSAltair8800.toml`
 - input file for compiler is one of the examples
 - (`auto`) automatic emulation will be executed
 - (`--no-gui`) non-interactive mode will be set

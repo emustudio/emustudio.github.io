@@ -102,16 +102,16 @@ and its memory mapping.
 
 Watches refresh on steps and stops, or when you refresh a paused CPU. An invalid expression shows **Inactive** with a reason.
 Drag watch rows to reorder them. The insertion line shows where the row will land. Each watch keeps its format, and
-the order is saved with the computer.
+the order is saved in the computer configuration.
 
 On SSEM, `line[n]` reads a signed 32-bit word from store line `n` (0–31). `operand[n]` reads the operand line encoded in
 the instruction at line `n`. For example, `line[operand[PC / 4]]` reads the word referenced by the next instruction.
 Choose **CRT order** to display bit 0 first, matching the store display. Hexadecimal and binary formats show all 32 bits.
 
-### Keep debugger settings with the computer
+### Keep debugger settings with the virtual computer {#keep-debugger-settings-with-the-computer}
 
 emuStudio saves watch expressions, breakpoints, and annotations in the computer configuration under `[debugger]`.
-Reopen the same configuration to restore them. Keep a copy of its TOML file if you want to carry those settings
+Reopen the virtual computer to restore them. Keep a copy of the computer config file if you want to carry those settings
 to another installation.
 
 ## Record executed instructions

@@ -22,7 +22,7 @@ to the XT keyboard. If you switch to the debugger or another window, click the m
 ## Switch the adapter to MDA
 
 Select **PC Display** in the device list. Click **Show settings...**, set **Display adapter**
-to **MDA**, and click **Save**. Reopen the computer to apply the change. Use CGA for software that needs graphics.
+to **MDA**, and click **Save**. Reopen the virtual computer to apply the change. Use CGA for software that needs graphics.
 MDA displays 80-column text.
 
 ![PC Display settings with MDA selected and a Browse button beside the Output file field]({{ site.baseurl }}/assets/ibmpcxt/pc-video-settings.png){: style="max-width: 559px; width: 100%; height: auto;" }
