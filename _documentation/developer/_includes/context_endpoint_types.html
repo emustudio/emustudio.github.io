@@ -1,0 +1,3 @@
+{%- if include.endpoint.cellType %} · cell <code>{{ include.endpoint.cellType | escape }}</code>{% endif -%}
+{%- if include.endpoint.readType %} · read <code>{{ include.endpoint.readType | escape }}</code>{% endif -%}
+{%- if include.endpoint.writeType %} · write <code>{{ include.endpoint.writeType | escape }}</code>{% endif -%}

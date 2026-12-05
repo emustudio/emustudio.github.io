@@ -4,8 +4,8 @@ net.emustudio.emulib.application.annotations
 net.emustudio.emulib.application.settings
 net.emustudio.emulib.application.ui
 net.emustudio.emulib.application.ui.debugger
-net.emustudio.emulib.audio
 net.emustudio.emulib.io
+net.emustudio.emulib.io.audio
 net.emustudio.emulib.plugin
 net.emustudio.emulib.plugin.annotations
 net.emustudio.emulib.plugin.compiler

@@ -53,6 +53,7 @@ bundle exec rake -T
 |---|---|
 | `rake build` | **Full production build** — lint → clean → build docs → build site → post-build lint |
 | `rake build:api` | Regenerate the bundled emuLib Javadoc from the sibling checkout; requires its build JDK |
+| `rake build:context_catalog` | Regenerate the developer context catalog from an installed emuStudio distribution |
 | `rake build:docs` | Build the user & developer documentation sub-sites |
 | `rake build:site` | Build the root Jekyll site |
 | `rake lint` | Run all **pre-build** lint checks |
@@ -81,6 +82,15 @@ bundle exec rake lint
 
 While the server runs, rebuild the guides with `bundle exec rake build:docs` after editing files under
 `_documentation/`. The root server watches the rendered copies under `documentation/`.
+
+When bundled plugin context descriptors change, run `:application:installDist` in the emuStudio checkout, then
+regenerate the tracked catalog data with Python 3.11 or later. Pass the distribution directory when it differs from
+the default sibling Gradle installation.
+
+```bash
+bundle exec rake 'build:context_catalog[../emuStudio/application/build/install/emuStudio]'
+bundle exec rake build:docs
+```
 
 ## Tools
 

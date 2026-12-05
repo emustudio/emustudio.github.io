@@ -227,6 +227,17 @@ task 'lint:post_build': %w[lint:imagepath lint:rendered_fragments]
 # ---------------------------------------------------------------------------
 
 namespace :build do
+  desc 'Regenerate the developer context catalog from an installed emuStudio distribution'
+  task :context_catalog, [:distribution] do |_task, args|
+    distribution = args[:distribution] || '../emuStudio/application/build/install/emuStudio'
+    script = File.expand_path('scripts/generate-context-catalog.py')
+    catalog = IO.popen(['python3', script, distribution], &:read)
+    abort 'Context catalog generation failed' unless $?.success?
+    destination = File.join(DOC_SOURCE_DIR, 'developer', '_data')
+    FileUtils.mkdir_p(destination)
+    File.write(File.join(destination, 'context_catalog.json'), catalog)
+  end
+
   desc 'Regenerate the bundled emuLib API reference (optional emuLib checkout path)'
   task :api, [:emulib_dir] do |_task, args|
     emulib_dir = File.expand_path(args[:emulib_dir] || '../emuLib')

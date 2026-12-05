@@ -1,7 +1,7 @@
 ---
 layout: default
 title: File loaders
-nav_order: 4
+nav_order: 5
 parent: Plugin basics
 permalink: /plugin_basics/file_loaders
 ---

@@ -22,8 +22,8 @@ a cycle. If a dependency is missing, loading stops before any plugin is construc
 plugin and the expected plugin JAR path.
 
 emuStudio instantiates only the plugin roots selected in the computer config file. For example, a Z80 virtual computer can use
-`Context8080` from `8080-cpu.jar` while instantiating only the Z80 CPU. Each selected plugin JAR supplies one concrete
-`Plugin` class annotated with `@PluginRoot`.
+`Context8080` from `8080-cpu.jar` while instantiating only the Z80 CPU. The loader reads the class name and type
+from each selected JAR's `META-INF/emustudio/plugin.toml` and verifies that the class implements the declared type.
 
 ### Constructor
 

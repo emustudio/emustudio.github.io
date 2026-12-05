@@ -38,18 +38,17 @@ Use the actual filename when setting the plugin's `path` in a computer configura
 
 ## Plugin structure
 
-emuStudio finds and instantiates the public class marked with `@PluginRoot`.
+emuStudio reads `META-INF/emustudio/plugin.toml` from the plugin JAR and instantiates the class named in `pluginClass`.
 
 - The root class must implement [CPU][cpu]{:target="_blank"}, [Device][device]{:target="_blank"},
   [Memory][memory]{:target="_blank"}, or [Compiler][compiler]{:target="_blank"}.
-- Annotate that class with [@PluginRoot][pluginRoot]{:target="_blank"}. Set `type` to match the interface and supply a `title`. Each plugin JAR must have exactly one annotated root class.
+- Set `type` to `cpu`, `device`, `memory`, or `compiler` to match the interface.
 - Provide a public constructor with parameters `long`, [ApplicationApi][applicationApi]{:target="_blank"}, and [PluginSettings][pluginSettings]{:target="_blank"}, in that order. emuStudio passes these values when it creates the plugin.
 
 This device example uses `AbstractPlugin` to keep the constructor arguments available to its lifecycle methods.
 
 {:.code-example}
 ```java
-@PluginRoot(type = PLUGIN_TYPE.DEVICE, title = "Sample terminal", description = "Displays guest output")
 public class SamplePlugin extends AbstractPlugin implements Device {
 
     public SamplePlugin(long pluginId, ApplicationApi applicationApi, PluginSettings settings) {
@@ -69,28 +68,75 @@ public class SamplePlugin extends AbstractPlugin implements Device {
 See [Loading and initialization]({{ site.baseurl }}/plugin_basics/loading) for when to set up the plugin and
 register or look up [plugin contexts]({{ site.baseurl }}/plugin_basics/context).
 
-Set `description` on `@PluginRoot` so users can see what the plugin does in Computer Information. Override
-`getDescription()` when the text depends on plugin settings. Set
-[`documentationUrl`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/annotations/PluginRoot.html#documentationUrl%28%29)
-to link to your user guide from the **User documentation** button below the description.
-[`Plugin.getDocumentationUrl()`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#getDocumentationUrl%28%29)
-reads this optional value.
+### Plugin descriptor
+
+Put the descriptor at `src/main/resources/META-INF/emustudio/plugin.toml` in a Gradle module. Use a short
+`title` and describe what the user can do with the plugin in `description`. Set `documentationUrl`
+when a user guide is available. The Schema Editor searches the title, purpose, category, JAR name, and tags.
+
+```toml
+pluginClass = "org.example.terminal.SamplePlugin"
+type = "device"
+title = "Sample terminal"
+description = "Displays guest output over a serial channel."
+documentationUrl = "https://example.org/sample-terminal"
+version = "1.2.3"
+copyright = "Copyright 2026 Example Author"
+category = "peripheral"
+tags = ["display", "serial"]
+provides = []
+
+[[requires]]
+interface = "net.emustudio.emulib.plugin.device.DeviceContext"
+index = -1
+readType = "java.lang.Byte"
+writeType = "java.lang.Byte"
+
+[settings.columns]
+label = "Columns"
+type = "integer"
+default = 80
+```
+
+Choose one device category. A `peripheral` represents an endpoint, a `controller` operates a peripheral or
+performs a machine operation, an `interconnect` routes requests, and a `composite` models several device
+roles. Devices with no declared category appear under **Other**. Add tags for traits such as `audio` or `input`.
+
+Declare each static context registration in `provides` and each static lookup in `requires`. Use an empty
+array for a side with no contexts. Omit a list when the contract depends on a setting or on runtime behavior.
+Set `optional = true` on a lookup the plugin can skip when no provider is accessible. See
+[Plugin contexts]({{ site.baseurl }}/plugin_basics/context) for indexes and connection direction, and the
+[Context catalog]({{ site.baseurl }}/plugin_basics/context_catalog) for examples.
+
+Declare editable instance settings under `settings`. Use the same keys the plugin reads from
+`PluginSettings`. Give each entry a `label` and a `type`, with a `default` or `choices` where applicable.
+Define list item types under `items` and table keys under `keys`.
+
+```toml
+[settings.palette]
+label = "Palette"
+type = "list"
+items = { type = "string" }
+
+[settings.serial]
+label = "Serial options"
+type = "table"
+
+[settings.serial.keys.baud]
+label = "Baud rate"
+type = "integer"
+choices = [9600, 19200]
+```
+
+Use `string`, `boolean`, `integer`, `float`, `list`, or `table` for standard TOML values. Date and
+time values use `local-date`, `local-time`, `local-date-time`, or `offset-date-time`. The descriptor holds
+the definitions. The computer config file holds the values for each plugin instance.
 
 ### Version and copyright metadata
 
-Package `version.properties` in the same package as the concrete plugin root class so users can identify the installed
-version and see the copyright. In a Gradle module, put the file under `src/main/resources` in the subdirectory that
-matches the class's package.
-
-{:.code-example}
-```properties
-version=1.2.3
-copyright=Copyright 2026 Example Author
-```
-
-The default `getVersion()` and `getCopyright()` methods load `<plugin package>.version` through the concrete plugin's
-classloader. A missing bundle or key returns `(unknown)`. Override the methods only if the metadata needs to come from
-another source.
+Put `version` and `copyright` in the plugin descriptor. Bundled Gradle modules use `version = "@project.version@"`.
+Gradle expands the token with the same `project.version` as the JAR manifest's `Implementation-Version`.
+Computer Information and automation logs read the metadata from the descriptor in each plugin's own JAR.
 
 ### Settings
 
@@ -167,7 +213,7 @@ Bundle private third-party libraries in the plugin JAR so users can install it a
 emuStudio provides as compile-time dependencies, such as Gradle `compileOnly`, so the plugin uses the host's copies
 at runtime. emuStudio bundles the following libraries.
 
-- [emuLib][emulib]{:target="_blank"} `net.emustudio:emulib:12.1.0` for the plugin API
+- [emuLib][emulib]{:target="_blank"} `net.emustudio:emulib` for the plugin API
 - [ANTLR4 runtime][antlr-runtime]{:target="_blank"} `4.13.2` for generated parsers
 - [SLF4J][slf4j]{:target="_blank"} `2.0.17` for logging
 - [Picocli][picoli]{:target="_blank"} `4.7.7` for command-line parsing
@@ -228,7 +274,6 @@ if the launcher needs a different variable name.
 [device]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/device/Device.html
 [memory]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/memory/Memory.html
 [compiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.html
-[pluginRoot]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/annotations/PluginRoot.html
 [abstractPlugin]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/AbstractPlugin.html
 [gui]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/ui/GUI.html
 [dialogBase]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/components/DialogBase.html
