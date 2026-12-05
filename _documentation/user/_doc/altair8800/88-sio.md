@@ -158,17 +158,18 @@ where `D7` is the most significant bit, and `D0` the least significant bit.
 
 *WRITE*:
 
-Controls input/output interrupts enable.
+The bundled MITS Altair 8800 and MITS Altair 8800 (Z80) presets use the [88-2SIO control bits][2sio-manual]{:target="_blank"}.
+Set `D7` to enable receive interrupts. Set `D6:D5` to `01` to enable transmit interrupts. Setting `D1:D0` to
+`11` disables both, as on a master reset. For example, `91h` enables receive interrupts and `31h` enables
+transmit interrupts.
 
-- `D7 D6 D5 D4 D3 D2` : unused bits
-- `D1`                : Enable/disable _output_ interrupts (0 - disable, 1 - enable)
-- `D0`                : Enable/disable _input_ interrupts (0 - disable, 1 - enable)
+Custom computer configs with `use2SioControlRegister = false` use `D0` to enable receive interrupts and `D1`
+to enable transmit interrupts. The other control bits are unused in this mode.
 
-Interrupts (both input and output) are signalled to the CPU as `RST` instruction with the interrupt vector value
-used from the 88-SIO plugin settings (by default, `RST 7` is signalled).
-
-Input interrupt is triggered when a device connected to 88-SIO sends data to it, so CPU will be notified to read it.
-Output interrupt is triggered when CPU sends data to 88-SIO, which effectively calls CPU again.
+The plugin signals interrupts as `RST` instructions using the configured vectors, which default to `RST 7`.
+With receive interrupts enabled, a new input byte requests an interrupt. With transmit interrupts enabled, each
+byte sent to the attached device requests an interrupt. In 88-2SIO mode, enabling transmit interrupts while the
+transmitter is ready also requests an interrupt before the first byte is sent.
 
 *READ*:
 
@@ -350,7 +351,7 @@ In this example, an interrupt is signalled when user presses a key on keyboard.
 ```
 ; Tests signalling interrupts on input
 lxi sp, 0FF00h ; initialize stack in writable RAM
-mvi a, 1      ; 88-SIO: input interrupts enable
+mvi a, 91h    ; 88-2SIO: enable receive interrupts
 out 0x10
 
 ei            ; enable CPU interrupts
@@ -396,6 +397,7 @@ The following table shows all the possible settings of MITS 88-SIO plugin:
 |`inputToUpperCase` | `false` | `true`/`false` | Whether to convert the input written to 88-sio into upper-case
 |`mapDeleteChar`    | `"UNCHANGED"` | `BACKSPACE`, `DELETE`, `UNDERSCORE`, `UNCHANGED` | Maps a "DEL" input key/character to given value. For example, if user presses "DEL" the 88-sio can map it as if user pressed "BACKSPACE".
 |`mapBackspaceChar` | `"UNCHANGED"` | `BACKSPACE`, `DELETE`, `UNDERSCORE`, `UNCHANGED` | Maps a "BACKSPACE" input key/character to given value. For example, if user presses "BACKSPACE" the 88-sio can map it as if user pressed "DEL".
+|`use2SioControlRegister` | `false` | `true`/`false` | Use the 88-2SIO control bits for receive and transmit interrupts. |
 |`interruptsSupported`| `true` | `true`/`false` | Whether interrupts are supported in general. When disabled, they cannot be enabled in software.
 |`inputInterruptVector`  | `7` | 0-7 | Set input interrupt vector. 88-sio will signal an interrupt to the CPU as RST instruction on the input (e.g. a key press) if input interrupts are enabled
 |`outputInterruptVector` | `7` | 0-7 | Set output interrupt vector. 88-sio will signal an interrupt to the CPU as RST instruction on the output (e.g. on displaying a char) if output interrupts are enabled
@@ -406,6 +408,7 @@ The bundled Altair configurations set `statusPorts = "0x10, 0x14, 0x16, 0x18"` a
 
 [sio]: http://www.s100computers.com/Hardware%20Folder/MITS/SIO-B/SIO.htm
 [manual]: https://deramp.com/downloads/altair/hardware/sio_serial_interface/88-SIO%20Rev%200%20&%201.pdf
+[2sio-manual]: https://www.bitsavers.org/pdf/mits/8800/Altair_88-2-SIO_Documentation_197703.pdf#page=11
 [compupro-1]: http://www.s100computers.com/Hardware%20Manuals/CompuPro/CompuPro%20System%20Support%201%20Manual.pdf
 [compupro-if4]: http://www.s100computers.com/Hardware%20Folder/CompuPro/Interfacer%204/Interfacer%204.htm
 [compupro-if4-manual]: http://www.s100computers.com/Hardware%20Manuals/CompuPro/CompuPro%20Interface%204%20Manual.pdf

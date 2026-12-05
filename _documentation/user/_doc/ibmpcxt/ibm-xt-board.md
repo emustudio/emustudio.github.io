@@ -45,6 +45,7 @@ On the **Emulator** tab, select **IBM PC/XT motherboard**, then **Show settings�
 | Setting | TOML key under `[DEVICE.settings]` | Default | What it controls |
 |:--------|:-----------------------------------|:--------|:-----------------|
 | **System BIOS ROM** | `firmwareFileName` | `"xt-bios.bin"` | Path to one raw 8, 16, 32, 40, or 64 KiB system ROM. **Browse…** filters for `.bin` and `.rom`. |
+| **Conventional RAM** | `conventionalRamKiB` | `640` | Installed conventional memory in KiB. Choose 64–640 in 64 KiB steps. |
 | **Keyboard scan-code file** | `keyboardFileName` | Empty | Optional binary XT set‑1 byte stream. **Browse…** filters for `.bin` and `.raw`. |
 | **Keyboard delay** | `keyboardDelayMillis` | `2500` | Emulated milliseconds from reset before replay can begin. Range `0`–`2147483647`. Spinner step `100` ms. |
 
@@ -55,7 +56,7 @@ On the **Emulator** tab, select **IBM PC/XT motherboard**, then **Show settings�
 
 ## Inspect motherboard status
 
-Click **Show device…** to see the loaded BIOS path or **No BIOS loaded**, **640 KiB** of conventional memory, and
+Click **Show device…** to see the loaded BIOS path or **No BIOS loaded**, the configured conventional memory, and
 keyboard **IRQ 1**. To type, [focus the monitor]({{ site.baseurl }}/ibmpcxt/pc-video#open-the-monitor-and-use-the-keyboard).
 
 ![Motherboard status showing the loaded BIOS, 640 KiB of conventional memory, and keyboard IRQ 1]({{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-status.png){: style="max-width: 575px; width: 100%; height: auto;" }
@@ -68,7 +69,7 @@ The BIOS begins POST there and, when available, can discover the Xebec option RO
 
 | Physical range | Access | Use |
 |:---------------|:-------|:----|
-| `00000h`–`9FFFFh` | Read/write | 640 KiB conventional RAM. The interrupt vector table starts at `00000h`, and the BIOS data area starts at `00400h`. |
+| `00000h` to the configured RAM limit | Read/write | Conventional RAM. The last byte is at `9FFFFh` with 640 KiB. The interrupt vector table starts at `00000h`, and the BIOS data area starts at `00400h`. |
 | `B0000h`–`B0FFFh` | Read/write with MDA | 4 KiB of monochrome display RAM. |
 | `B8000h`–`BBFFFh` | Read/write with CGA | 16 KiB of color/graphics display RAM. |
 | `C8000h`–`C8000h + ROM size − 1` | Read-only when installed | Xebec fixed-disk option ROM. The plugin maps the complete image. |
@@ -105,6 +106,7 @@ the high byte at the next port.
 | `40h`–`43h` | [8253 PIT]({{ site.baseurl }}/ibmpcxt/pc-pit) | Channels 0, 1, 2 and control. Channel 0 raises IRQ 0. Channel 1 requests DMA refresh. Channel 2 drives the speaker path. |
 | `60h`–`63h` | 8255 PPI | Keyboard, SW1, speaker controls, and mode. See the [PPI registers](#8255-ppi-registers). |
 | `81h`, `82h`, `83h`, `87h` | DMA page registers | Write the high address nibble for channels 2, 3, 1, and 0, respectively. All reads in `80h`–`87h` return `FFh`. Other writes in that range are ignored. |
+| `A0h`–`AFh` | NMI enable | Write bit 7 to enable NMI. Reset masks NMI and clears both error latches. |
 | `320h`–`323h` | [Xebec fixed disk]({{ site.baseurl }}/ibmpcxt/pc-disk) | Active with a valid option ROM. Default IRQ 5, DMA 3. |
 | `3B0h`–`3BFh` | [MDA]({{ site.baseurl }}/ibmpcxt/pc-video) | Decoded when MDA is selected. |
 | `3D0h`–`3DFh` | [CGA]({{ site.baseurl }}/ibmpcxt/pc-video) | Decoded when CGA is selected. |
@@ -114,7 +116,11 @@ The PIT advances once per four CPU clocks, or 1.19325 MHz at the preset frequenc
 when the bus is unlocked. Devices advance during DMA cycles too. Form a DMA address as
 `(page & 0Fh) << 16 | offset` and keep each transfer inside its 64 KiB page. The 16-bit offset wraps within
 that page. Disk IRQ and DMA settings live in the disk plugins. At the defaults, DMA channel 1 and IRQs 2–4
-and 7 have no device attached. The board does not insert READY wait states or raise parity or channel-check NMIs.
+and 7 have no device attached. The board does not insert READY wait states.
+
+The motherboard latches reported RAM parity and I/O channel errors. A pending error raises NMI when the
+global mask permits it. The bundled memory and peripherals do not generate these faults during normal
+operation. Plugins and test devices can report them through `XtCheckContext`.
 
 ## SW1 equipment switches
 
@@ -126,7 +132,7 @@ The physical RAM switches report on-board memory. Expansion cards can add conven
 |:---------|:----------------|:-------------------|:----------|
 | 0 | SW1‑1 | 0 = loop on POST, 1 = normal boot | 1 |
 | 1 | SW1‑2 | 0 = no 8087, 1 = 8087 installed | 0 |
-| 3–2 | SW1‑4, SW1‑3 | On-board RAM for `00`, `01`, `10`, `11` respectively. Early board: 64, 128, 192, 256 KiB. Later board: 256, 512, 576, 640 KiB. | `11`. Total conventional RAM is 640 KiB. |
+| 3–2 | SW1‑4, SW1‑3 | On-board RAM for `00`, `01`, `10`, `11` respectively. Early board: 64, 128, 192, 256 KiB. Later board: 256, 512, 576, 640 KiB. | The configured size determines these bits. With 320–448 KiB, the switches report 256 KiB on-board. The rest is expansion memory. |
 | 5–4 | SW1‑6, SW1‑5 | `00` = reserved in IBM's tables, `01` = CGA 40×25, `10` = CGA 80×25, `11` = MDA 80×25 | `10` for CGA or `11` for MDA. |
 | 7–6 | SW1‑8, SW1‑7 | `00` = 1, `01` = 2, `10` = 3, `11` = 4 diskette drives | `11`. A: through D: are reported even when empty. |
 
@@ -183,8 +189,8 @@ outputs. For portable code, use the two-nibble read via port `62h`.
 | 1 | `02h` | Speaker data. 1 passes timer 2 output to the speaker path, 0 mutes it. |
 | 2 | `04h` | Spare. Stored and read back. |
 | 3 | `08h` | SW1 bank at `62h`. 0 selects switches 1–4, 1 selects switches 5–8. |
-| 4 | `10h` | IBM RAM parity check inhibit, active high. The emulator stores the bit. |
-| 5 | `20h` | IBM I/O channel check inhibit, active high. The emulator stores the bit. |
+| 4 | `10h` | 1 inhibits RAM parity checks and clears the error latch. |
+| 5 | `20h` | 1 inhibits I/O channel checks and clears the error latch. |
 | 6 | `40h` | Keyboard clock. 0 holds it low, 1 releases it. A long low hold followed by release requests the keyboard self-test. |
 | 7 | `80h` | 1 clears the keyboard latch and inhibits new bytes. 0 lets the keyboard deliver data when its clock is released. |
 
@@ -195,8 +201,8 @@ outputs. For portable code, use the two-nibble read via port `62h`.
 | 3–0 | SW1 bank selected by port `61h` bit 3 | Same bank select. |
 | 4 | PIT 2 OUT if port `61h` bit 1 is 0, otherwise 0 | Spare. |
 | 5 | PIT 2 OUT if port `61h` bit 1 is 1, otherwise 0 | PIT 2 OUT. |
-| 6 | 0 | I/O channel check. |
-| 7 | 0 | RAM parity check. |
+| 6 | Latched I/O channel check | I/O channel check. |
+| 7 | Latched RAM parity error | RAM parity check. |
 
 ### Port 63h control word
 
@@ -210,7 +216,7 @@ outputs. For portable code, use the two-nibble read via port `62h`.
 | 1 | Port B direction, 0 = output, 1 = input | Stored. |
 | 0 | Port C lower direction, 0 = output, 1 = input | Stored. |
 
-Handshake modes, parity checks, and I/O channel checks are outside the PPI model. Use mode 0 for normal XT code.
+Use mode 0 for normal XT code. The PPI stores mode settings and implements the port A direction bit.
 
 ## XT keyboard
 
