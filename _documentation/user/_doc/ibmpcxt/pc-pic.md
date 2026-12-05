@@ -66,7 +66,7 @@ On the **Emulator** tab, select **Intel 8259A PIC** and click **Show device...**
 100 ms while open. Each register shows its hex value and a `1` for each set IRQ bit. You can use the emulator
 controls while the window is open.
 
-![PIC status showing the vector base, register values in hex, and individual bits from IRQ 7 through IRQ 0]({{ site.baseurl }}/assets/ibmpcxt/pc-pic-status.png){: style="max-width: 529px; width: 100%; height: auto;" }
+![PIC status showing the vector base, register values in hex, and individual bits from IRQ 7 through IRQ 0]({{ site.baseurl }}/assets/ibmpcxt/pc-pic-status.png?capture=7a48278d){: style="max-width: 529px; width: 100%; height: auto;" }
 
 | Field | What it shows |
 |:------|:--------------|
