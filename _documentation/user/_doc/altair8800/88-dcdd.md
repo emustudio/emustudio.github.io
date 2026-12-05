@@ -127,7 +127,7 @@ different function. By default, the port mapping to CPU port numbers is as follo
 - Port 3: `0x0A` - in: read data, out: write data
 
 Open **Connection with CPU** in the settings window to change the port mapping. Choose distinct addresses that are
-free on the CPU and match the guest software. After changing the interrupt vector, close and reopen the computer
+free on the CPU and match the guest software. After changing the interrupt vector, close and reopen the virtual computer
 so the device uses the new vector.
 
 ![88-DCDD CPU connection settings with numbered CPU ports, interrupt support, vector, default mapping and Save]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-connection-with-cpu.png){: style="max-width: 643px; width: 100%; height: auto;" }
@@ -604,9 +604,9 @@ described [here][cpm-tools2]{:target="_blank"},
 The tool skips the first entry of each directory sector when allocating entries under `DATE_STAMPER`. It does
 not read or update timestamps in `!!!TIME&.DAT`.
 
-## Configuration file
+## Computer config file {#configuration-file}
 
-The following table shows all the possible file configurations of the plugin:
+The following table shows the plugin settings:
 
 |---
 |Name | Default value | Valid values | Description

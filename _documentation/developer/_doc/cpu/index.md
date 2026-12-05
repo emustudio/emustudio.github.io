@@ -10,11 +10,11 @@ permalink: /cpu/
 
 # Writing a CPU
 
-A CPU plugin executes instructions and lets emuStudio show and control the machine's state.
+A CPU plugin executes instructions and lets emuStudio show and control the state of the virtual computer.
 
 1. Set up the [CPU root class]({{ site.baseurl }}/cpu/rootclass). It connects the CPU to memory and exposes the
    operations the host calls for Run, Step, and Reset.
-2. Write an [execution loop]({{ site.baseurl }}/cpu/engine) that updates the machine and returns a stop reason.
+2. Write an [execution loop]({{ site.baseurl }}/cpu/engine) that updates the virtual computer state and returns a stop reason.
 3. Supply an [instruction decoder]({{ site.baseurl }}/cpu/disassembler) for the debugger listing. You can write it
    yourself or generate it with Edigen.
 4. Implement `getStatusPanel()` to show CPU state, such as registers and flags. Create and cache the panel on its first

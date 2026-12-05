@@ -48,7 +48,7 @@ GUI can be seen here:
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Terminal display**. Read the output sent by the emulated computer and type input when requested. |
+| <span class="circle">1</span> | **Terminal display**. Read the output sent by the virtual computer and type input when requested. |
 | <span class="circle">2</span> | **Clear**. Clear the terminal display. |
 | <span class="circle">3</span> | **Roll Up**. Scroll the display upward. |
 
@@ -170,7 +170,7 @@ The example displays:
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Terminal display**. Read the output sent by the emulated computer and type input when requested. |
+| <span class="circle">1</span> | **Terminal display**. Read the output sent by the virtual computer and type input when requested. |
 | <span class="circle">2</span> | **Clear**. Clear the terminal display. |
 | <span class="circle">3</span> | **Roll Up**. Scroll the display upward. |
 
@@ -180,8 +180,8 @@ Box borders join across character cells in the original font. When using the 88-
 ## Terminal Settings
 
 Select `adm3A-terminal` in the device list and click **Show settings...** to open the dialog.
-Click **Save** to persist the settings; press **Esc** to discard edits. After editing the configuration file directly,
-close and reopen the computer.
+Click **Save** to persist the settings; press **Esc** to discard edits. After editing the computer config file directly,
+close and reopen the virtual computer.
 
 The "settings" window is shown in the following image:
 
@@ -205,7 +205,7 @@ to be read from a file (instead of keyboard), and also output is redirected to b
 configurable in the computer config file (and they are not allowed to point to the same file).
 Using redirection in GUI mode (whether in automatic mode or not) is not possible. 
 
-## Configuration file
+## Computer config file {#configuration-file}
 
 The following table shows all the possible settings of ADM-3A plugin:
 

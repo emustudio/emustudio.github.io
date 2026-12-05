@@ -47,14 +47,14 @@ Basic configuration of MITS Altair 8800 was:
 
 ## Altair8800 for emuStudio
 
-In emuStudio, there exist two variants of the computer, varying in CPU. Either Intel 8080 CPU, or Zilog Z80 CPU is used.
-Some behavior was inspired by [simh] emulator. Abstract schema for emuStudio (Intel 8080):
+In emuStudio, the Altair 8800 virtual computer has two computer configurations, one with an Intel 8080 CPU and one with a Zilog Z80 CPU.
+Some behavior was inspired by [simh] emulator. Computer schema for emuStudio (Intel 8080):
 
-![Abstract schema of MITS Altair8800 (with Intel 8080)]({{ site.baseurl }}/assets/altair8800/altair-8080-schema.png?capture=2){:style="max-width:569px; width:100%"}
+![Computer schema of MITS Altair8800 (with Intel 8080)]({{ site.baseurl }}/assets/altair8800/altair-8080-schema.png?capture=2){:style="max-width:569px; width:100%"}
 
-Abstract schema for emuStudio (Zilog Z80):
+Computer schema for emuStudio (Zilog Z80):
 
-![Abstract schema of MITS Altair8800 (with Zilog Z80)]({{ site.baseurl }}/assets/altair8800/altair-z80-schema.png?capture=2){:style="max-width:569px; width:100%"}
+![Computer schema of MITS Altair8800 (with Zilog Z80)]({{ site.baseurl }}/assets/altair8800/altair-z80-schema.png?capture=2){:style="max-width:569px; width:100%"}
 
 Each plugin is described in further sections.
 

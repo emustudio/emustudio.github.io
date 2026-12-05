@@ -63,10 +63,10 @@ Keep the template's `ROMfrom` and `ROMto` settings, which protect ROM from write
 | Symptom | What to check |
 |:--------|:--------------|
 | Space Invaders is missing from the chooser | Check that the installation includes `config/SpaceInvaders.toml` and the display plugin. |
-| Blank display or game does not start | Check that all four ROM settings are uncommented, the paths exist, and the files have the sizes and addresses listed above. Reopen the computer, then Reset and Run. |
+| Blank display or game does not start | Check that all four ROM settings are uncommented, the paths exist, and the files have the sizes and addresses listed above. Reopen the virtual computer, then Reset and Run. |
 | Game stops during the attract screen | Check that `memorySize` is `65536`, rather than `16384`. |
 | Keys do nothing | Focus the display window, check that the CPU is running, and insert a coin before starting. |
-| Display settings have no effect | Click **Save** in the [display settings]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display#display-settings). If you edited the configuration file directly, close and reopen the computer. |
+| Display settings have no effect | Click **Save** in the [display settings]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display#display-settings). If you edited the computer config file directly, close and reopen the virtual computer. |
 | Device initialization fails | Keep the template's connections to both CPU and memory. In a custom schema, CPU ports `1`–`5` must be free. |
 
 ## Example: draw and read Fire

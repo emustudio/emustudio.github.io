@@ -382,7 +382,7 @@ print:
     jmp print ; and repeat from the beginning
 ```
 
-## Configuration file
+## Computer config file {#configuration-file}
 
 The following table shows all the possible settings of MITS 88-SIO plugin:
 

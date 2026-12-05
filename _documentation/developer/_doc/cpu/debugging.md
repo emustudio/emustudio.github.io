@@ -16,7 +16,7 @@ control. The plugin supplies its machine's values, such as processor registers o
 Implement [Debugging][debugging]{:target="_blank"} on the CPU plugin root to supply machine-specific expressions
 and report executed instructions. emuStudio already manages watches, breakpoints, and recordings.
 
-In `compile()`, parse the expression and resolve names without reading the current machine state. Read the state
+In `compile()`, parse the expression and resolve names without reading the current virtual computer state. Read the state
 when the returned expression is tested or displayed. Use `ExpressionParser` to share the expression syntax and
 `ByteMemoryExpressions` for byte memory. In `getExpressionsHelp()`, list the syntax, registers or other names,
 and functions the Watches panel accepts.
@@ -29,7 +29,7 @@ and functions the Watches panel accepts.
 
 ## Engine integration
 
-1. Call `beforeStep()` before the instruction changes the machine. If it returns `true`, stop before executing it.
+1. Call `beforeStep()` before the instruction changes the virtual computer state. If it returns `true`, stop before executing it.
 2. Capture the decoded instruction before executing it. After the attempt, call `afterStep()` with whether it
    completed and the resulting program counter when available. Stop if that callback returns `true`.
 3. For an interrupt or a failure without a decoded instruction, report only the details you have. Include a
@@ -46,7 +46,7 @@ its event-dispatch thread.
 
 Use `ValueView` for the text and formats shown in a watch. Use `StepView` for a recorded instruction's summary and
 details, such as a register's before and after values. Capture the values during execution so a later display can
-use them independently of the live machine.
+use them independently of the loaded virtual computer.
 
 To link an access to an earlier write, tag the write row and put a `NavLink` with the same tag on the access row.
 

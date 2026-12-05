@@ -20,7 +20,7 @@ Run the bundled factorial example from the emuStudio installation directory:
 
     ./emuStudio -cf config/RandomAccessMachineRAM.toml --input-file examples/ramc-ram/factorial.ram auto --no-gui
 
-- computer `config/RandomAccessMachineRAM.toml` will be loaded
+- emuStudio loads the computer config file `config/RandomAccessMachineRAM.toml`
 - input file for compiler is one of the standard examples
 - (`auto`) automatic emulation will be executed
 - (`--no-gui`) non-interactive mode will be set

@@ -105,11 +105,11 @@ In **Emulator → Peripheral devices**, select `88-mds` and choose **Show device
 | <span class="circle">3</span> | **Attach image**. Choose and mount an image in the selected drive. |
 | <span class="circle">4</span> | **Detach**. Unmount the selected drive’s image. |
 
-There is no separate settings dialog. Attachments made here last for the current session; use `image0`–`image15` in the configuration for startup mounts.
+There is no separate settings dialog. Attachments made here last for the current session; use `image0`–`image15` in the plugin settings for startup mounts.
 
-## Configuration file
+## Computer config file {#configuration-file}
 
-Set these keys in the existing `[DEVICE.settings]` table for `88-mds` in the computer's TOML file.
+Set these keys in the existing `[DEVICE.settings]` table for `88-mds` in the computer config file.
 
 | Key | Default | Values | Meaning |
 |---|---|---|---|
@@ -124,7 +124,7 @@ image0 = "disks/basic.dsk"
 image1 = "disks/data.dsk"
 ```
 
-Close and reopen the computer to apply file changes. CPU ports (`08h`–`0Ah`) and disk geometry are fixed;
+Close and reopen the virtual computer to apply file changes. CPU ports (`08h`–`0Ah`) and disk geometry are fixed;
 there are no settings for remapping ports, changing geometry, or write protection.
 
 [manual]: https://deramp.com/downloads/altair/hardware/minidisk/88-MDS%20Minidisk%20Manual.pdf

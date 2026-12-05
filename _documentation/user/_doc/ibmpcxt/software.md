@@ -43,7 +43,7 @@ Choose GLaBIOS or a ROM dump from an original IBM PC/XT.
 Use a legally obtained raw image. Extract compressed downloads before mounting. A 360 KiB image has exactly
 368,640 bytes. For other capacities, see [supported floppy sizes]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes).
 
-### Start the computer
+### Start the virtual computer {#start-the-computer}
 
 1. Choose **IBM PC/XT (5160)** in the [computer chooser]({{ site.baseurl }}/application/opening-computer) and open the
    **Emulator** tab.
@@ -99,7 +99,7 @@ For other capacities, see [supported fixed-disk sizes]({{ site.baseurl }}/ibmpcx
    **Option ROM**.
 2. On the **Drive settings** tab, set **Disk size** to **10 MB** and clear **Write-protect image**. Click **Browse…**
    beside **Image** to select `xt-fixed.img`, then click **Save**.
-3. Close and reopen the computer. The adapter loads its option ROM only when the computer opens.
+3. Close and reopen the virtual computer. The adapter loads its option ROM only when the virtual computer opens.
 
 ### Partition and format the disk
 
@@ -117,7 +117,7 @@ For other capacities, see [supported fixed-disk sizes]({{ site.baseurl }}/ibmpcx
 #### Confirm that files persist
 
 1. At the `E>` prompt, enter `ECHO PERSISTED > E:\PERSIST.TXT`.
-2. Close and reopen the computer with the same fixed disk image, then boot it again.
+2. Close and reopen the virtual computer with the same fixed disk image, then boot it again.
 3. Enter `TYPE E:\PERSIST.TXT`.
 
 DOS prints `PERSISTED`, which shows that the image kept your changes.
@@ -192,7 +192,7 @@ Use Python 3 and [GNU Mtools][mtools]{:target="_blank"} on the host to create a 
 Use Mtools on the host to copy loose files into a [prepared DOS partition](#install-pc-dos-on-a-fixed-disk).
 If the software has an installer, run it [from its diskette](#mount-a-software-diskette) and choose the fixed disk.
 
-1. Close the emulated computer to release `xt-fixed.img`.
+1. Close the virtual computer to release `xt-fixed.img`.
 2. Find the DOS partition's start sector. On Linux, run `fdisk -l xt-fixed.img` and read the **Start** column.
    Multiply it by 512 to get the byte offset. The commands below use `@@512` for start sector 1. Substitute your
    image's offset after `@@`.
@@ -204,7 +204,7 @@ If the software has an installer, run it [from its diskette](#mount-a-software-d
    mdir -i xt-fixed.img@@512 ::/DIGITS/
    ```
 
-4. Reopen the computer and boot from the fixed disk. At `E>`, enter `CD \DIGITS`, then `DIGITS`. Use a writable
+4. Reopen the virtual computer and boot from the fixed disk. At `E>`, enter `CD \DIGITS`, then `DIGITS`. Use a writable
    image to save settings and scores.
 
 ## Run and write 8086 programs
@@ -222,7 +222,7 @@ to **CGA** for the examples below.
    keyboard focus.
 
 {: .warning }
-> After compiling, **Reset** returns to the program's entry point. Close and reopen the computer to start the BIOS
+> After compiling, **Reset** returns to the program's entry point. Close and reopen the virtual computer to start the BIOS
 > again.
 
 [Editor commands]({{ site.baseurl }}/application/main-window#write-and-compile-a-program) ·
@@ -323,7 +323,7 @@ Set up the [system BIOS](#choose-a-bios). Use `objcopy` from GNU binutils to con
    dd if=hello.bin of=hello.img conv=notrunc
    ```
 
-4. If you compiled in the editor during this session, close and reopen the computer so that **Reset** starts the
+4. If you compiled in the editor during this session, close and reopen the virtual computer so that **Reset** starts the
    BIOS. Mount `hello.img` in drive **A:** with **Disk size** set to **360 KiB**.
 5. Open the monitor, then click **Reset** and **Run**.
 
@@ -344,9 +344,9 @@ Use the symptom to check the BIOS, disk image, or emulator state.
 | An error says the image must contain exactly a given number of bytes. | **Disk size** does not match the image. Pick the matching [floppy size]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes) or [fixed-disk size]({{ site.baseurl }}/ibmpcxt/pc-disk#supported-disk-sizes). |
 | The BIOS runs, but DOS does not start. | Check that drive **A:** has an image mounted and that the image is a bootable system diskette. |
 | Typing does nothing. | The monitor lost keyboard focus. [Click inside the monitor]({{ site.baseurl }}/ibmpcxt/pc-video#open-the-monitor-and-use-the-keyboard). |
-| `FDISK` does not find a fixed disk. | Check the **Option ROM** path, then close and reopen the computer. Confirm that the image size matches **Disk size**. |
+| `FDISK` does not find a fixed disk. | Check the **Option ROM** path, then close and reopen the virtual computer. Confirm that the image size matches **Disk size**. |
 | Accessing `C:` gives a sector error on PC DOS 2.00. | Use `E:` for the first fixed disk. The preset reserves **A:** through **D:** for diskettes. |
-| **Reset** runs your program instead of the BIOS. | You compiled a program in this session. Close and reopen the computer. |
+| **Reset** runs your program instead of the BIOS. | You compiled a program in this session. Close and reopen the virtual computer. |
 
 [turbo-pascal]: https://altd.embarcadero.com/download/museum/tp302.zip
 [gw-basic]: https://github.com/microsoft/GW-BASIC

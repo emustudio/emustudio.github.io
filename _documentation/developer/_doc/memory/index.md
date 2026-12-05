@@ -13,7 +13,7 @@ A memory plugin root usually extends [AbstractPlugin][abstractPlugin]{:target="_
 [Memory][memory]{:target="_blank"}. Register the memory context in the constructor under `MemoryContext` (and any
 custom interface), so that other plugins can obtain it with `contextPool.getMemory(pluginID, cellType)`.
 
-Choose the cell type that matches the computer. Byte-addressed memory uses `Byte`. A computer that executes typed
+Choose the cell type that matches the virtual computer. Byte-addressed memory uses `Byte`. A virtual computer that executes typed
 instructions can store those objects directly. Extend [AbstractMemoryContext][abstractMemoryContext]{:target="_blank"}
 to use its listener support. Notify listeners when memory changes so views can refresh.
 
@@ -25,10 +25,10 @@ to validate CPU-visible addresses, which can differ from the current storage siz
 
 Override `MemoryContext.peek(address)` when ordinary reads trigger timing, device effects, or access events.
 Use the same address mapping as an ordinary CPU read. The debugger can then inspect the current value without
-changing the emulated machine.
+changing the virtual computer.
 
 Read labels and source mappings through `ApplicationApi.getAnnotations()`. Annotations use CPU-visible addresses and
-ranges whose end address is excluded. All plugins for the computer see the same annotations.
+ranges whose end address is excluded. All plugins in the virtual computer see the same annotations.
 
 An annotation has an owner ID and an entry ID. After a successful compilation and load, a compiler can atomically
 replace its own source mappings, preserving annotations from other owners:

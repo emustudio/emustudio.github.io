@@ -56,7 +56,7 @@ On the **Emulator** tab, select **PC Hard Disk**, click **Show settings...**, an
 | **Save**, **Close** | **Save** applies edited paths, sizes, and write-protection flags for both drives, then saves controller settings. **Close** discards edits that have yet to be applied. |
 
 Pause the CPU before changing media. To boot from a prepared fixed disk, unmount the floppy image in drive
-**A:**, then reset and run the computer. [Install PC DOS on a fixed disk]({{ site.baseurl }}/ibmpcxt/software#install-pc-dos-on-a-fixed-disk).
+**A:**, then reset and run the virtual computer. [Install PC DOS on a fixed disk]({{ site.baseurl }}/ibmpcxt/software#install-pc-dos-on-a-fixed-disk).
 
 ## Supported disk sizes
 
@@ -94,7 +94,7 @@ position. The controller fields are shared between the two views.
 
 ## Configure the option ROM and CPU connection
 
-Open **Connection with CPU**, save the settings, and reopen the computer. The IBM option ROM expects IRQ 5 and
+Open **Connection with CPU**, save the settings, and reopen the virtual computer. The IBM option ROM expects IRQ 5 and
 DMA channel 3. Changing either setting requires guest software that uses the new routing.
 
 ![Hard disk CPU connection settings showing IRQ 5, DMA channel 3, and the Xebec option ROM path]({{ site.baseurl }}/assets/ibmpcxt/pc-disk-connection.png){: style="max-width: 604px; width: 100%; height: auto;" }

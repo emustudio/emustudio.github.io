@@ -11,7 +11,7 @@ permalink: /application/main-window
 # Main window
 
 Use **Source code editor** to write and compile a program. Use **Emulator** to run it, inspect the CPU and memory, or
-open the computer's peripheral devices.
+open the virtual computer's peripheral devices.
 
 ## Write and compile a program
 
@@ -28,7 +28,7 @@ Use **File** and **Edit** for the full command lists, and **Project** to view th
 | <span class="circle">3</span> | **Source view**. Edit the active file with syntax highlighting and line numbers. |
 | <span class="circle">4</span> | **Compiler output**. Check messages after compilation. Drag the divider to resize this pane, or click a divider arrow to collapse or restore it. |
 
-1. Open a file that the selected computer's compiler supports.
+1. Open a file that the selected virtual computer's compiler supports.
 2. Save modified include files so the compiler reads their current contents from disk. Stop the emulator if it is running.
 3. Choose **Save & Compile source file**. Check the output pane for the result and any reported source locations.
 4. On success, switch to **Emulator**. The compiler has loaded its output and emuStudio has reset the CPU.
@@ -49,10 +49,10 @@ compiler, CPU, memory, or devices. For devices, choose a plugin from the list.
 | Mark | Explanation |
 |:--:|:--|
 | <span class="circle">1</span> | **Plugin toolbar**. Select the compiler, CPU, memory, or devices. |
-| <span class="circle">2</span> | **Plugin details**. Read the name, version, JAR path, copyright, and description. |
+| <span class="circle">2</span> | **Plugin details**. Read the name, version, plugin JAR path, copyright, and description. |
 | <span class="circle">3</span> | **User documentation**. Open the guide when the plugin provides one. |
 
-## Run and inspect the computer
+## Run and inspect the virtual computer {#run-and-inspect-the-computer}
 
 The **Emulator** tab puts execution controls above the workspace. **Debugger** shows live instructions and
 **Recording** shows captured execution. CPU status, **Watches**, and **Peripheral devices** sit to the right.

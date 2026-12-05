@@ -15,7 +15,7 @@ to run CPU tests on the ZX Spectrum 48K.
 
 ## Clock and bus timing
 
-The bundled Spectrum configuration sets `frequency_khz` to `3500` (3.5 MHz). At each frame boundary the ULA
+The bundled Spectrum computer configuration sets `frequency_khz` to `3500` (3.5 MHz). At each frame boundary the ULA
 requests an interrupt through the [Spectrum bus]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus), which holds
 `/INT` low for 32 T-states.
 

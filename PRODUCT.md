@@ -15,7 +15,7 @@ web
 
 Help visitors understand emuStudio, obtain the desktop application, and learn to use or extend it. Success means a visitor can find the appropriate download or guide and proceed with a concrete programming, teaching, or emulator-development task.
 
-The desktop product is a computer-emulation platform and framework. It supports writing and compiling programs, loading them into an emulated computer, running them, and debugging their behavior.
+The desktop product is a computer-emulation platform and framework. It supports writing and compiling programs, loading them into a virtual computer, running them, and debugging their behavior.
 
 ## Positioning
 

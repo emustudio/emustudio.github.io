@@ -29,7 +29,7 @@ Select the board expected by the guest software and avoid conflicts with other d
 
 The **CPU base port** is the first I/O address the CPU uses to access the board. The board uses consecutive addresses
 starting there. To see or change it, open **Emulator → Peripheral devices**, select `88-pio`, click **Show settings...**,
-and open the [**Connection with CPU**](#connection-with-cpu) tab. If you edit the computer's TOML file, use
+and open the [**Connection with CPU**](#connection-with-cpu) tab. If you edit the computer config file, use
 [`basePort`](#configuration-file).
 
 ## Original manual
@@ -138,7 +138,7 @@ Select `88-pio` in the device list and click **Show settings...**. Its three tab
 |:--:|:--|
 | <span class="circle">1</span> | **Board**. Select original 88-PIO or 88-4PIO emulation. |
 | <span class="circle">2</span> | **Populated PIAs**. Set how many PIAs the 88-4PIO board contains. |
-| <span class="circle">3</span> | **Save**. Save the board configuration; reopen the computer to initialize it. |
+| <span class="circle">3</span> | **Save**. Save the plugin settings; reopen the virtual computer to initialize it. |
 
 ### Connection with CPU
 
@@ -150,7 +150,7 @@ Select `88-pio` in the device list and click **Show settings...**. Its three tab
 | <span class="circle">1</span> | **CPU base port**. Set the first port claimed by the selected board. |
 | <span class="circle">2</span> | **Set default**. Restore the selected model’s standard base port. |
 | <span class="circle">3</span> | **Port map**. Review the CPU ports and channel registers derived from the base port. |
-| <span class="circle">4</span> | **Save**. Save the mapping; reopen the computer to apply it. |
+| <span class="circle">4</span> | **Save**. Save the mapping; reopen the virtual computer to apply it. |
 
 ### Interrupts
 
@@ -161,11 +161,11 @@ Select `88-pio` in the device list and click **Show settings...**. Its three tab
 |:--:|:--|
 | <span class="circle">1</span> | **Interrupt vector**. Choose the RST vector used for board interrupts. |
 | <span class="circle">2</span> | **Set default**. Restore the standard interrupt vector. |
-| <span class="circle">3</span> | **Save**. Save the vector; reopen the computer to apply it. |
+| <span class="circle">3</span> | **Save**. Save the vector; reopen the virtual computer to apply it. |
 
-## Configuration file
+## Computer config file {#configuration-file}
 
-Set these keys in the existing `[DEVICE.settings]` table for `88-pio` in the computer's TOML file.
+Set these keys in the existing `[DEVICE.settings]` table for `88-pio` in the computer config file.
 
 | Key | Default | Values | Meaning |
 |---|---|---|---|
@@ -174,7 +174,7 @@ Set these keys in the existing `[DEVICE.settings]` table for `88-pio` in the com
 | `piaCount` | `2` | `1`–`4` | Number of 6820 PIAs on 88-4PIO; ignored by 88-PIO |
 | `interruptVector` | `7` | `0`–`7` | RST vector used when the board raises an interrupt |
 
-For example, the default 88-4PIO configuration is:
+For example, the default 88-4PIO plugin settings are:
 
 ```toml
 [DEVICE.settings]
@@ -185,8 +185,8 @@ interruptVector = 7
 ```
 
 Use decimal or hexadecimal TOML integers. For the original 88-PIO, set `boardType = "88-PIO"` and
-`basePort = 0x04`. Close and reopen the computer to apply changes made directly to the file.
-The settings dialog previews the port mapping; save its changes, then reopen the computer to apply them.
+`basePort = 0x04`. Close and reopen the virtual computer to apply changes made directly to the file.
+The settings dialog previews the port mapping; save its changes, then reopen the virtual computer to apply them.
 
 [manual]: https://deramp.com/downloads/altair/hardware/MITS%2088-PIO.pdf
 [hardware-photos]: https://deramp.com/downloads/mfe_archive/010-S100%20Computers%20and%20Boards/00-MITS/10-MITS%20S100%20Boards/88-PIO%20Parallel%20IO/

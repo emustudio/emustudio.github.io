@@ -14,7 +14,7 @@ permalink: /rasp/
 Open **Random-Access Stored Program (RASP)** to study programs that share memory with their data. Step through an
 example and watch the memory, the input tape, and the output tape change together.
 
-This page first explains the RASP model and its parts. It then shows how emuStudio builds the machine from plugins.
+This page first explains the RASP model and its parts. It then shows how emuStudio builds the virtual computer from plugins.
 
 A Random-Access Stored Program machine (RASP) is an abstract computer for studying the
 [von Neumann architecture][von-neumann]{:target="_blank"} without the details of real hardware. It extends the
@@ -62,14 +62,14 @@ The RASP virtual computer in emuStudio consists of the following plugins:
 - `raspc-rasp`: [Compiler]({{ site.baseurl }}/rasp/raspc-rasp) of the RASP language, a simple assembly-like language
 - `rasp-cpu`: [Control unit]({{ site.baseurl }}/rasp/rasp-cpu) that executes the program
 - `rasp-mem`: [Shared memory]({{ site.baseurl }}/rasp/rasp-mem) for the program and registers
-- `abstract-tape`: [Tape device]({{ site.baseurl }}/ram/abstract-tape) used for input and output. The abstract schema
-  defines two instances of it, one for each tape.
+- `abstract-tape`: [Tape device]({{ site.baseurl }}/ram/abstract-tape) used for input and output. The computer configuration
+  uses two instances of it, one for each tape.
 
-Open the bundled `RandomAccessStoredProgramRASP.toml` configuration to use RASP. Its abstract schema defines the plugins
-and their connections. You can inspect or change it in the
+Open the RASP virtual computer using the bundled computer config file `RandomAccessStoredProgramRASP.toml`. View the
+computer schema or change the computer configuration in the
 [schema editor]({{ site.baseurl }}/application/computer-schema):
 
-![RASP abstract schema]({{ site.baseurl }}/assets/rasp/rasp-schema.png?capture=2){:style="max-width:561px; width:100%"}
+![RASP computer schema]({{ site.baseurl }}/assets/rasp/rasp-schema.png?capture=2){:style="max-width:561px; width:100%"}
 
 The compiler connects to `rasp-mem`, because it loads compiled programs directly into memory. The CPU connects to the
 memory and to both tapes.
