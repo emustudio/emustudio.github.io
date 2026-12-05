@@ -158,7 +158,7 @@ where `D7` is the most significant bit, and `D0` the least significant bit.
 
 *WRITE*:
 
-The bundled MITS Altair 8800 and MITS Altair 8800 (Z80) presets use the [88-2SIO control bits][2sio-manual].
+The bundled MITS Altair 8800 and MITS Altair 8800 (Z80) presets use the [88-2SIO control bits][2sio-manual]{:target="_blank"}.
 Set `D7` to enable receive interrupts. Set `D6:D5` to `01` to enable transmit interrupts. Setting `D1:D0` to
 `11` disables both, as on a master reset. For example, `91h` enables receive interrupts and `31h` enables
 transmit interrupts.

@@ -29,3 +29,7 @@ documentation/
 
 /.agents/apex/
 /.impeccable/
+
+# Per-user IDE state
+/.openidea/shelf/
+/.openidea/changelists.json

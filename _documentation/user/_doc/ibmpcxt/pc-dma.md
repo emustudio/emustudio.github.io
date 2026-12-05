@@ -43,17 +43,17 @@ requests DMA channel 0 refresh. The DMA controller advances its registers and mo
 
 ## Inspect DMA status
 
-On the **Emulator** tab, select **Intel 8237A DMA** and click **Show device...**. The table takes a snapshot when
-it opens. Close and reopen it to refresh the values. The guest programs the registers.
+On the **Emulator** tab, select **Intel 8237A DMA** and click **Show device...**. The table refreshes every 100 ms
+while open. You can run, pause, or step the emulator with the window open.
 
-![DMA status table showing each channel's page and offset, count register, mask, and terminal count]({{ site.baseurl }}/assets/ibmpcxt/pc-dma-status.png){: style="max-width: 470px; width: 100%; height: auto;" }
+![DMA status table showing each channel's page and offset, count register, mask, and terminal count]({{ site.baseurl }}/assets/ibmpcxt/pc-dma-status.png?v=1939679b2f1d){: style="max-width: 470px; width: 100%; height: auto;" }
 
 | Field | What it shows |
 |:------|:--------------|
 | **Page:offset** | The high address nibble and current 16-bit address. `2:8000` is physical `28000h`. |
 | **Count register** | The raw current counter. While a transfer is active, it encodes the remaining byte count minus one. |
 | **Masked** | Whether the channel is blocked from starting a bus grant. The controller-wide disable bit can block an unmasked channel. |
-| **Terminal count** | Whether the count wrapped through zero since the last guest status read or clear. Opening this view leaves the flag intact. |
+| **Terminal count** | Whether the count wrapped through zero since the last guest status read or clear. The live display leaves the flag intact. |
 
 At emuStudio reset, the pages, addresses, counts and modes are zero, all channels are masked, and the shared byte
 pointer selects the low byte. The guest BIOS normally programs DMA before using it.

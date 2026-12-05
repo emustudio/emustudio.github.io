@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Download
-description: "Download emuStudio — free, cross-platform vintage computer emulation platform. Available for Windows and Linux."
+description: "Download emuStudio and find launch instructions for Linux, Windows, and macOS."
 permalink: /download/
 reading_page: true
 ---
@@ -12,7 +12,7 @@ reading_page: true
 <div class="jumbotron">
   <h1>Download emuStudio</h1>
   <p>
-    emuStudio {{ release.version }} is the latest release. The launchers support Linux and Windows.
+    emuStudio {{ release.version }} is the latest release, with launchers for Linux and Windows.
   </p>
   {% include download.html %}
 </div>
@@ -27,6 +27,9 @@ Install Java 11 or later, then run the launcher from the unpacked directory:
 - On Linux, run <code class="download-launcher">./emuStudio</code>.
 
 - On Windows, run <code class="download-launcher">emuStudio.bat</code>.
+
+On macOS, [build the native app from source](https://github.com/emustudio/emuStudio/blob/develop/README.md#building-and-contributing)
+on an Apple Silicon or Intel Mac, then open <code class="download-launcher">emuStudio.app</code>.
 
 ## Software for virtual computers {#software-for-emulated-computers}
 
