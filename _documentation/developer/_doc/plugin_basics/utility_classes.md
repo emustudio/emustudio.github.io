@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Utility classes
-nav_order: 3
+nav_order: 4
 parent: Plugin basics
 permalink: /plugin_basics/utility_classes
 ---
