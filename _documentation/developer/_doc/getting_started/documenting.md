@@ -71,9 +71,9 @@ Virtual computer documentation should start with a short introduction:
 - Supported configurations
 - Supported features and differences from the original computer
 
-Order each computer's pages as follows, omitting categories that do not apply:
+Order each virtual computer's pages as follows, omitting categories that do not apply:
 
-- introduction (the computer's parent page)
+- introduction (the virtual computer's parent page)
 - software and examples
 - automation
 - assemblers and compilers

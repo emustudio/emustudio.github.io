@@ -19,9 +19,9 @@ With `--no-gui`, set `device:zxspectrum-ula.screenFileName` to save a `.scr` scr
 `device:zxspectrum-ula.audioFileName` or `device:audio-ay3_8910-chip.audioFileName` to capture
 beeper or AY PCM, respectively. Headless audio capture works without host audio playback.
 
-## Configuration file
+## Computer config file {#configuration-file}
 
-The ZX Spectrum 48K configuration file is `config/ZxSpectrum48K.toml`. The key settings are:
+The ZX Spectrum 48K computer config file is `config/ZxSpectrum48K.toml`. The key settings are:
 
 ### Memory (`byte-mem`) settings
 
@@ -40,7 +40,7 @@ section:
 |---
 | Setting | Default | Description
 |-|-|-
-| `frequency_khz` | 4000 | CPU plugin default in kHz; the bundled Spectrum configuration sets 3500 (3.5 MHz)
+| `frequency_khz` | 4000 | CPU plugin default in kHz; the bundled Spectrum computer configuration sets 3500 (3.5 MHz)
 |---
 
 ## Tape automation
@@ -70,7 +70,7 @@ is serialized as `TYPE:parameter`:
 
 ### Example tape automation configuration
 
-To configure tape automation events in the configuration file, add the `automationEvents` array to the
+To configure tape automation events in the computer config file, add the `automationEvents` array to the
 `audiotape-player` settings:
 
 {:.code-example}
@@ -92,7 +92,7 @@ The following command runs the ZX Spectrum 48K emulator in interactive automatio
 
     ./emuStudio -cf config/ZxSpectrum48K.toml --input-file examples/zx-spectrum/twinkle_beeper.asm auto
 
-- computer configuration "ZX Spectrum 48K + AY" (file `config/ZxSpectrum48K.toml`) will be loaded
+- emuStudio opens the ZX Spectrum 48K + AY virtual computer from the computer config file `config/ZxSpectrum48K.toml`
 - input file for compiler is the beeper example
 - (`auto`) automatic emulation will be executed (interactive mode — display and devices will be shown)
 

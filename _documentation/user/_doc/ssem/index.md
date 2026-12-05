@@ -25,9 +25,9 @@ The computer has seven instructions.
 
 ## SSEM for emuStudio
 
-In emuStudio, SSEM computer is composed of a compiler, memory, CRT display and CPU. Abstract schema follows:
+The SSEM virtual computer uses a compiler, memory, CRT display and CPU, as shown in the computer schema below.
 
-![Abstract schema of SSEM]({{ site.baseurl }}/assets/ssem/ssem-schema.png){:style="max-width:379px; width:100%"}
+![Computer schema of SSEM]({{ site.baseurl }}/assets/ssem/ssem-schema.png){:style="max-width:379px; width:100%"}
 
 
 [ssem]: https://en.wikipedia.org/wiki/Manchester_Small-Scale_Experimental_Machine

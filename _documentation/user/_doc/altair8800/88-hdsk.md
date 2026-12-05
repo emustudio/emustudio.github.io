@@ -91,7 +91,7 @@ Select `88-hdsk` in the device list and click **Show settings...**.
 | Mark | Explanation |
 |:--:|:--|
 | <span class="circle">1</span> | **Controller**. Select the SIMH interface or the MITS controller behind 88-4PIO. The two models need different connections. |
-| <span class="circle">2</span> | **Save**. Save the model selection; reopen the computer to initialize the selected controller. |
+| <span class="circle">2</span> | **Save**. Save the model selection; reopen the virtual computer to initialize the selected controller. |
 
 ## Command packet
 
@@ -145,7 +145,7 @@ from its length, rounded up to a whole track and capped at 65,536 tracks. Each d
 per track. Reads beyond a short image return `E5h`, matching empty CP/M media.
 
 Use **Show settings...** to mount, create, or eject images and set their startup geometry. The device window's
-**Apply geometry** button changes geometry for the current session. The configuration keys are `imageN`,
+**Apply geometry** button changes geometry for the current session. The plugin setting keys are `imageN`,
 `sectorSizeN`, and `sectorsPerTrackN`, where `N` is the zero-based drive number.
 
 ## Read example
@@ -185,14 +185,14 @@ The controller stages transfers through four 256-byte buffers and implements see
 transfers, interface-register access and formatting. Reset clears the controller state while retaining mounted media.
 The device window shows the selected unit and activity; the settings dialog controls startup images and write protection.
 
-## Configuration file
+## Computer config file {#configuration-file}
 
-Set these keys in the existing `[DEVICE.settings]` table for `88-hdsk` in the computer's TOML file.
+Set these keys in the existing `[DEVICE.settings]` table for `88-hdsk` in the computer config file.
 
 |---
 | Key | Default | Values | Meaning
 |-|-|-|-
-| `controllerType` | `"SIMH"` | `"SIMH"`, `"MITS"` | Controller model; requires matching schema connections and reopening the computer |
+| `controllerType` | `"SIMH"` | `"SIMH"`, `"MITS"` | Controller model; requires matching schema connections and reopening the virtual computer |
 | `image0` … `image15` | Omitted (drive unmounted) | File path | Startup image: SIMH uses drives 0–15 and creates missing files; MITS uses platter slots 0–7 and requires an existing image of exactly 4,988,928 bytes
 | `sectorSize0` … `sectorSize15` | 128 | 128, 256, 512, 1024 | Physical sector size in bytes; SIMH only
 | `sectorsPerTrack0` … `sectorsPerTrack15` | 32 | 1–255 | Physical sectors per track; SIMH only

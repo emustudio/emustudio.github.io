@@ -12,7 +12,7 @@ permalink: /ibmpcxt/ibm-xt-board
 # IBM PC/XT motherboard
 
 The `ibm-xt-board` plugin gives the 8088 its memory map and I/O bus. It loads the system BIOS, routes port
-accesses, and connects the timer, DMA controller, and XT keyboard to the rest of the machine.
+accesses, and connects the timer, DMA controller, and XT keyboard to the rest of the virtual computer.
 
 ![IBM 5160 motherboard with eight expansion slots on the left and the blue eight-position SW1 switch bank above them]({{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-photo.jpg){: style="max-width: 640px; width: 100%; height: auto;" }
 
@@ -38,7 +38,7 @@ The IBM 5160 has eight 62-contact expansion slots. A card in slot J8 must assert
 ## Set the system BIOS
 
 On the **Emulator** tab, select **IBM PC/XT motherboard**, then **Show settings…**. Save the settings and
-**Reset** the computer to apply them. [Get a compatible BIOS]({{ site.baseurl }}/ibmpcxt/software#get-the-bios-and-system-diskette).
+**Reset** the virtual computer to apply them. [Get a compatible BIOS]({{ site.baseurl }}/ibmpcxt/software#get-the-bios-and-system-diskette).
 
 ![Motherboard settings with fields for the system BIOS ROM, keyboard scan-code file, and keyboard delay]({{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-settings.png){: style="max-width: 599px; width: 100%; height: auto;" }
 
@@ -50,9 +50,9 @@ On the **Emulator** tab, select **IBM PC/XT motherboard**, then **Show settings�
 | **Keyboard delay** | `keyboardDelayMillis` | `2500` | Emulated milliseconds from reset before replay can begin. Range `0`–`2147483647`. Spinner step `100` ms. |
 
 - Relative paths start at emuStudio's working directory. **Save** validates the ROM size, the scan-code file, and the delay. **Cancel** discards edits.
-- To reload different ROM bytes at the **same path**, reopen the computer. Reset reloads the system ROM when its configured path changes to an existing file, and reloads the keyboard script each time.
+- To reload different ROM bytes at the **same path**, reopen the virtual computer. Reset reloads the system ROM when its configured path changes to an existing file, and reloads the keyboard script each time.
 - If the BIOS file is missing at startup, the GUI opens with an idle reset vector so you can set a ROM. Headless initialization fails. A blank BIOS setting or unsupported size is a configuration error.
-- Set the fixed-disk ROM in [PC Hard Disk settings]({{ site.baseurl }}/ibmpcxt/pc-disk#configure-the-option-rom-and-cpu-connection). Reopen the computer after changing the option ROM or the [display adapter]({{ site.baseurl }}/ibmpcxt/pc-video#switch-the-adapter-to-mda).
+- Set the fixed-disk ROM in [PC Hard Disk settings]({{ site.baseurl }}/ibmpcxt/pc-disk#configure-the-option-rom-and-cpu-connection). Reopen the virtual computer after changing the option ROM or the [display adapter]({{ site.baseurl }}/ibmpcxt/pc-video#switch-the-adapter-to-mda).
 
 ## Inspect motherboard status
 

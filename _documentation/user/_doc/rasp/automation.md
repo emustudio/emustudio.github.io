@@ -28,7 +28,7 @@ Run the prepared file from the installation directory:
 
     ./emuStudio -cf config/RandomAccessStoredProgramRASP.toml --input-file factorial-input.rasp auto --no-gui
 
-- configuration `config/RandomAccessStoredProgramRASP.toml` will be loaded
+- emuStudio loads the computer config file `config/RandomAccessStoredProgramRASP.toml`
 - the input file is the factorial example with its input tape defined
 - (`auto`) automatic emulation will be executed
 - (`--no-gui`) non-interactive mode will be set

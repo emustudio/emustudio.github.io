@@ -49,7 +49,7 @@ registers, sound generation, and electrical characteristics.
 1. In **Emulator → Peripheral devices**, select **Audio AY-3-8910 Chip** and click **Show settings…**.
 2. Choose a **Preset** and click **Load**, or edit the fields in **Ports**. Enter 16-bit hexadecimal values,
    with an optional `0x` prefix. Separate multiple readback ports with commas.
-3. Click **Save**, then reopen the computer to apply the wiring. Press **Esc** to discard unsaved edits.
+3. Click **Save**, then reopen the virtual computer to apply the wiring. Press **Esc** to discard unsaved edits.
 
 ![AY-3-8910 Settings with the Sinclair preset selected]({{ site.baseurl }}/assets/zxspectrum48k/ay-settings.png){: style="max-width: 430px; width: 100%; height: auto;" }
 
@@ -65,7 +65,7 @@ the Sinclair preset when reopening that wiring.
 
 ### Presets
 
-Presets configure the AY port decoder on the current computer.
+Presets configure the AY port decoder on the current virtual computer.
 
 | Preset | Select register (write) | Write data | Read selected register | Mask |
 |---|---|---|---|---|
@@ -200,10 +200,10 @@ to save signed 16-bit little-endian stereo PCM.
 Tone, noise, and envelope generators use the CPU clock in hertz and keep their divider state between audio buffers.
 Writing R13 restarts all envelope shapes with their documented continue, attack, alternate, and hold behavior.
 
-## Configuration file
+## Computer config file {#configuration-file}
 
 The bundled `config/ZxSpectrum48K.toml` already connects the AY device to the
-[ZX Spectrum bus]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus). In a custom configuration based on that file,
+[ZX Spectrum bus]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus). In a custom computer configuration based on that file,
 use the following entries. Set the connection's `to` value to your bus plugin's ID if it differs from the bundled ID.
 
 ```toml
@@ -222,7 +222,7 @@ to = "c16f6ea4-c26f-4dbf-972b-893c22a0d92c"
 points = ["500,320", "320,320"]
 ```
 
-Use `settings = {}` for the Sinclair default. To set the wiring in TOML, enter the register-select address,
+Use `settings = {}` for the Sinclair default. To set the wiring in the computer config file, enter the register-select address,
 data-write address, comma-separated readback ports, and mask as four strings in `portWiring`. The Amstrad
 preset uses the following setting in the AY device entry.
 

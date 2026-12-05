@@ -10,7 +10,7 @@ reading_page: true
 
 # Screenshots
 
-What can you do with emuStudio? See for yourself: pick a computer, write a program, debug it, play with devices, and automate it all.
+What can you do with emuStudio? See for yourself: pick a virtual computer, write a program, debug it, play with devices, and automate it all.
 Open any screenshot to see its controls explained.
 
 {% include screenshots.html %}

@@ -85,12 +85,12 @@ Settings window can be opened by clicking on "settings" icon in the main GUI win
 | <span class="circle">3</span> | **ROM ranges**. Review read-only address ranges. |
 | <span class="circle">4</span> | **Remove ROM range**. Remove the selected read-only range. |
 | <span class="circle">5</span> | **Add ROM range**. Enter the first and last protected addresses. |
-| <span class="circle">6</span> | **Apply at startup**. Save ROM ranges in the configuration for the next start. |
+| <span class="circle">6</span> | **Apply at startup**. Save ROM ranges in the plugin settings for the next start. |
 | <span class="circle">7</span> | **Startup images**. Review each image’s path, load address, and bank. |
 | <span class="circle">8</span> | **Add image**. Add an image to the startup list. |
 | <span class="circle">9</span> | **Remove image**. Remove the selected startup image. |
 | <span class="circle">10</span> | **Load now**. Load the selected image immediately. |
-| <span class="circle">11</span> | **Save**. Save the memory settings. Bank changes take effect after reopening the computer. |
+| <span class="circle">11</span> | **Save**. Save the memory settings. Bank changes take effect after reopening the virtual computer. |
 
 ### ROM areas
 
@@ -122,7 +122,7 @@ Many systems also keep a common region that is never switched out. In `byte-mem`
 
 With the default boundary of 0, the whole address space is common. Set the boundary to `size` for fully separate banks.
 
-## Configuration file
+## Computer config file {#configuration-file}
 
 The following table shows all the possible settings of byte-mem plugin:
 
@@ -165,7 +165,7 @@ bytes written by any earlier complete blocks. To run a Spectrum ROM loader with 
 
 To get started with developing plugins for emuStudio, please read [developer documentation][developerDoc]{:target="_blank"}.
 
-As it was mentioned in the earlier sections, the byte-mem plugin can be used in other computers, too.
+As it was mentioned in the earlier sections, the byte-mem plugin can be used in other virtual computers, too.
 Besides standard operations which are provided by `net.emustudio.emulib.plugins.memory.MemoryContext` interface, it
 provides custom context API, enabling to use more features - e.g. bank-switching.
 

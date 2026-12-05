@@ -27,7 +27,7 @@ needed by the game. The bundled `as-8080` assembler also lets you experiment wit
 
 ## Computer schema
 
-The bundled `SpaceInvaders.toml` configuration uses the following schema:
+The computer schema below shows the setup stored in the bundled computer config file `SpaceInvaders.toml`:
 
 ![Space Invaders computer schema with numbered plugins]({{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-schema.png?capture=2){: style="width: 100%; max-width: 520px; height: auto;" }
 

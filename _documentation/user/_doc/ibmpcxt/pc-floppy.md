@@ -98,12 +98,12 @@ This selection controls the view. Guest software selects the active drive throug
 
 ## Configure the CPU connection
 
-Change **IRQ** (0–7) or **DMA channel** (0–3) on the **Connection with CPU** tab, save, then reopen the computer.
+Change **IRQ** (0–7) or **DMA channel** (0–3) on the **Connection with CPU** tab, save, then reopen the virtual computer.
 The preset uses **IRQ 6** and **DMA channel 2**. Keep those values for a standard PC/XT BIOS or DOS driver.
 
 ![Floppy CPU connection settings showing IRQ 6 and DMA channel 2]({{ site.baseurl }}/assets/ibmpcxt/pc-floppy-connection.png){: style="max-width: 604px; width: 100%; height: auto;" }
 
-## Configuration file
+## Computer config file {#configuration-file}
 
 Set these keys in the `pc-floppy` device's `[DEVICE.settings]` table. Relative paths start at emuStudio's
 working directory.

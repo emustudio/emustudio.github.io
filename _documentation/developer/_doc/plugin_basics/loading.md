@@ -11,18 +11,18 @@ permalink: /plugin_basics/loading
 # Loading and initialization
 
 emuStudio instantiates and initializes plugins in one thread. Each virtual computer owns one `URLClassLoader` shared
-by its plugins and their dependencies. Classes and resources need unique package names within that computer.
+by its plugins and their dependencies. Classes and resources need unique package names within that virtual computer.
 The application and emuLib APIs are provided by the parent classloader.
 
 ## Plugin instantiation
 
-The loader starts with the plugin JARs selected in the machine TOML. It follows their `Plugin-Dependencies` entries
+The loader starts with the plugin JARs selected in the computer config file. It follows their `Plugin-Dependencies` entries
 transitively from the configured plugin root and adds each JAR to the classpath once, including when dependencies form
 a cycle. If a dependency is missing, loading stops before any plugin is constructed. The error names the requesting
-plugin and the expected JAR path.
+plugin and the expected plugin JAR path.
 
-emuStudio instantiates only the plugin roots selected in the machine TOML. For example, a Z80 machine can use
-`Context8080` from `8080-cpu.jar` while instantiating only the Z80 CPU. Each selected JAR supplies one concrete
+emuStudio instantiates only the plugin roots selected in the computer config file. For example, a Z80 virtual computer can use
+`Context8080` from `8080-cpu.jar` while instantiating only the Z80 CPU. Each selected plugin JAR supplies one concrete
 `Plugin` class annotated with `@PluginRoot`.
 
 ### Constructor
@@ -39,7 +39,7 @@ this order.
 1. Compiler
 2. Memory
 3. CPU
-4. Devices in the order as they are defined in the virtual computer configuration
+4. Devices in the order as they are defined in the computer configuration
 
 ### Initialize the plugin
 

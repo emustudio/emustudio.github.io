@@ -15,7 +15,7 @@ might read instruction objects. In both cases, a step executes one instruction a
 registers, memory, or devices as required by that instruction.
 
 Use the same instruction logic for Run and Step. During Run, check for thread interruption between instructions so
-the host can pause, stop, reset, or close the machine. Return the engine's stop reason. See
+the host can pause, stop, reset, or close the virtual computer. Return the engine's stop reason. See
 [Run states]({{ site.baseurl }}/cpu/runstate) for the host's behavior and
 [Optional machine debugging]({{ site.baseurl }}/cpu/debugging#engine-integration) for reporting instructions
 and memory accesses.

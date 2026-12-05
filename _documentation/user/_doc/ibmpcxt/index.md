@@ -21,7 +21,7 @@ The monitor recreates the IBM 5153 and uses VileR's IBM CGA font from
 
 ## Prepare to boot
 
-To open the computer, choose **IBM PC/XT (5160)** in the
+To open the virtual computer, choose **IBM PC/XT (5160)** in the
 [computer chooser]({{ site.baseurl }}/application/opening-computer).
 
 {: .note }
@@ -50,7 +50,7 @@ IBM 5151 monitor. For persistent storage,
 
 ## Find the right guide
 
-Each guide covers one area of the computer:
+Each guide covers one part of the virtual computer:
 
 - [Software and examples]({{ site.baseurl }}/ibmpcxt/software): boot and install PC DOS, or run the bundled assembly programs.
 - [Automation]({{ site.baseurl }}/ibmpcxt/automation): run without the GUI, script keystrokes, and capture the screen.

@@ -38,9 +38,9 @@ The **Set 1** and **Set 2** tabs show the main and alternate registers and flags
   The change lasts for the current session; edit `frequency_khz` to make it persistent.
 - **Runtime frequency** shows the measured execution rate.
 
-## Configuration file
+## Computer config file {#configuration-file}
 
-These settings belong in the CPU's `[CPU.settings]` section of the computer TOML file. If its `[CPU]` section
+These settings belong in the CPU's `[CPU.settings]` section of the computer config file. If its `[CPU]` section
 contains `settings = { }`, remove that inline table before adding `[CPU.settings]`.
 
 |---

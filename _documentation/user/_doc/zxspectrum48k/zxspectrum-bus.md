@@ -21,7 +21,7 @@ ZX Spectrum unique:
 - **Floating bus** — reading an unattached port during a ULA fetch returns the data byte the ULA is currently reading
 - **Interrupt duration** — holds the INT signal low for 32 T-states at each frame boundary
 
-The bus has no device window or settings dialog. Configure its hardware model in the computer’s TOML file:
+The bus has no device window or settings dialog. Configure its hardware model in the computer config file:
 
 | Key | Type | Default | Supported value |
 |---|---|---|---|
@@ -117,7 +117,7 @@ The ZX Spectrum 48K produces exactly 312 lines per frame, each taking 224 T-stat
 | **Total frame** | **312** | **69,888**
 |---
 
-The bundled configuration sets `frequency_khz = 3500`. The live clock comes from the CPU context.
+The bundled computer configuration sets `frequency_khz = 3500`. The live clock comes from the CPU context.
 At 3.5 MHz, the frame rate is approximately **50.08 Hz**.
 
 ## Interrupts

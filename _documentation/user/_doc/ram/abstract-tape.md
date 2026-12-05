@@ -74,7 +74,7 @@ To open the tape settings, select the tape in the peripheral device list on the 
 | Mark | Explanation |
 |:--:|:--|
 | <span class="circle">1</span> | **Always on top**. Keep the tape window above other windows. |
-| <span class="circle">2</span> | **Show GUI at startup**. Open this tape when the computer opens. |
+| <span class="circle">2</span> | **Show GUI at startup**. Open this tape when the virtual computer opens. |
 | <span class="circle">3</span> | **Save**. Save the tape-window preferences. |
 
 ## Automatic emulation
@@ -310,7 +310,7 @@ public interface AbstractTapeContext extends DeviceContext<TapeSymbol> {
 }
 ```
 
-## Configuration file
+## Computer config file {#configuration-file}
 
 The following table shows all the possible settings of Abstract tape plugin:
 

@@ -22,7 +22,7 @@ The following sites provide disk images, memory images, source code and manuals:
 
 Choose the setup for the software you want to run. The 8080 setups use one 64 KiB bank with a common boundary of
 `0x0000`. Stop emulation before changing settings or loading images. After changing bank settings, save and reopen
-the computer. Reset before loading a bootloader or applying a memory patch. Select bank 0 for a manual bootloader load.
+the virtual computer. Reset before loading a bootloader or applying a memory patch. Select bank 0 for a manual bootloader load.
 
 ## Z80 CP/M 2.2 with 88-DCDD
 
@@ -35,7 +35,7 @@ Use this setup for CP/M 2.2, related CP/M systems and the applications in this s
    connected to CPU, memory, and PTR/PTP.
 2. In 88-SIO, pair status ports `0x10, 0x14, 0x16, 0x18` with data ports `0x11, 0x15, 0x17, 0x19`.
 3. Use VT100 for the applications below: in a copy of the computer configuration, replace `adm3A-terminal`
-   with `vt100-terminal` and connect it to 88-SIO in both directions. Save and reopen the computer, then open
+   with `vt100-terminal` and connect it to 88-SIO in both directions. Save and reopen the virtual computer, then open
    the VT100 window. ADM-3A also works for the CP/M command prompt.
 4. Set 88-DCDD to **32 sectors per track** and **137 bytes per sector**. Keep enlarged Schorn images intact.
 
@@ -131,7 +131,7 @@ For DOS+, P2DOS, ZSDOS, NZ-COM, TurboDOS and ZCPR3 packages that supply `i.dsk` 
 
 1. In a copy of the computer configuration, select `SIMH` for 88-HDSK (`controllerType = "SIMH"`).
 2. Connect 88-HDSK to CPU and byte-memory in both directions. It uses CPU port `0xFD` and accesses memory directly.
-3. Save and reopen the computer. Mount `i.dsk` in 88-HDSK drive 0 and, where supplied, `j.dsk` in drive 1.
+3. Save and reopen the virtual computer. Mount `i.dsk` in 88-HDSK drive 0 and, where supplied, `j.dsk` in drive 1.
    Use **32 sectors per track** and **128 bytes per sector**.
 4. Boot the package's floppy listed above. At the CP/M prompt, use `DIR I:` or `DIR J:` to list the hard disks.
 
@@ -369,7 +369,7 @@ then jump to `0xFF00` and run. Type `STARTZ3P` at `A>`.
 |---
 
 Before booting Z3PLUS or RCL with optional `i.dsk` and `j.dsk`, select SIMH mode for 88-HDSK, connect it to
-CPU and byte-memory in both directions, and reopen the computer. Mount the images in drives 0 and 1 with 32 sectors per track and
+CPU and byte-memory in both directions, and reopen the virtual computer. Mount the images in drives 0 and 1 with 32 sectors per track and
 128 bytes per sector. CP/M 3 exposes hard disks as `I:` through `L:`; use `DIR I:` and `DIR J:` for these two.
 
 ## 8080 with 88-DCDD
@@ -387,7 +387,7 @@ Use this setup for Altair DOS, native floppy Disk BASIC, Programming System II a
 ### Altair DOS v1.0
 
 Altair DOS is in [Original Altair software][pkg-altsw]{:target="_blank"} (`altdos.dsk`, `altdos2.dsk`). It runs directly
-on the computer, without CP/M.
+on the virtual computer, without CP/M.
 
 1. Reset. Load `examples/altair8800/boot/dbl.bin` at `0xFF00`.
 2. Mount `altdos.dsk` in 88-DCDD drive `A:`; mount `altdos2.dsk` in `B:` if you want the second disk.
@@ -574,7 +574,7 @@ through `mini4.dsk` and Mini-Disk BASIC 300-5-E.
 
 1. Open the 8080 **MITS Altair8800** with 65536 bytes. In a copied configuration, replace 88-DCDD
    with **88-MDS** and connect it to CPU. Both controllers use `0x08`–`0x0A`; keep only 88-MDS connected.
-   Save and reopen the computer.
+   Save and reopen the virtual computer.
 2. Enable 88-SIO `0x10`/`0x11`, uppercase input and clear output bit 8. Open ADM-3A with half-duplex disabled.
 3. Use 35 tracks, 16 sectors per track and 137 bytes per sector. Mount `mini0.dsk` through `mini4.dsk` in drives 0–4.
 4. Reset and load [original `DBL.HEX`][mini-dbl]{:target="_blank"} through byte-memory at offset `0`.
@@ -607,7 +607,7 @@ These are original MITS platter images, not Schorn's SIMH `i.dsk`.
 1. Open the 8080 **MITS Altair8800** with **65536 bytes**. Enable 88-SIO `0x10`/`0x11`,
    uppercase input and clear output bit 8; open ADM-3A with half-duplex disabled.
 2. In a copied configuration, select **MITS** mode for 88-HDSK and connect it to 88-4PIO and CPU.
-   Set 88-4PIO to base `0xA0` with two PIAs. Save and reopen the computer.
+   Set 88-4PIO to base `0xA0` with two PIAs. Save and reopen the virtual computer.
 3. Mount `hdbasic-300-5-c-acct.dsk` as unit 0 removable (`image0`) and `hdbasic-300-5-f.dsk` as unit 0 fixed
    (`image1`). Use **406 cylinders**, **2 surfaces**, **24 sectors** and **256 bytes per sector**.
 4. Reset and load [original `HDBL.HEX`][hdbl]{:target="_blank"} through byte-memory at offset `0`.

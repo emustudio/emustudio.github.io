@@ -10,13 +10,13 @@ permalink: /application/automation
 
 # Automation
 
-Use automation to run an emulated computer from the command line, without opening the main window. emuStudio loads a
-computer, optionally compiles a source file, and runs the CPU until it stops. Choose interactive mode to use device
+Use automation to run a virtual computer from the command line, without opening the main window. emuStudio loads a
+virtual computer, optionally compiles a source file, and runs the CPU until it stops. Choose interactive mode to use device
 windows, or non-interactive mode to run without GUI windows; supported devices read input from files and write output
 to files. Automation suits batch runs, reproducible tests, and checking programs such as school assignments.
 
 This page explains the two automation modes, where input comes from, and how to start, limit, and evaluate a run.
-Each emulated computer's documentation describes its automation-specific behavior.
+Each virtual computer's documentation describes its automation-specific behavior.
 
 ## Modes
 
@@ -104,16 +104,16 @@ See [SIMH pseudo-device commands]({{ site.baseurl }}/altair8800/simh-pseudo) for
 
 ## Running automation
 
-A single command selects the computer, the program, and the mode. The following example runs a program on the MITS
+A single command selects the virtual computer, the program, and the mode. The following example runs a program on the MITS
 Altair8800 in non-interactive mode with a 5-second CPU execution limit:
 
     ./emuStudio -cf config/MITSAltair8800.toml --input-file examples/as-8080/reverse.asm auto --no-gui --waitmax 5000
 
 The arguments work as follows:
 
-- `-cf` (or `--computer-file`) loads the computer configuration instead of asking the user to open a computer.
+- `-cf` (or `--computer-file`) takes the path to the computer config file and opens the virtual computer.
 - `--input-file` supplies the source file to compile and load.
-- `auto` starts automation. Select one computer with `-cf`, `-cn`, or `-ci`. In interactive mode, you can omit these options and use the chooser.
+- `auto` starts automation. Select one virtual computer with `-cf`, `-cn`, or `-ci`. In interactive mode, you can omit these options and use the chooser.
 - `--no-gui` selects non-interactive mode. Without it, automation opens the device GUIs and starts the CPU.
 - `--waitmax 5000` limits how long the session waits for the CPU, as described below.
 
@@ -135,11 +135,11 @@ during compilation and reset. In non-interactive mode, press **Ctrl+C**.
 ### Override plugin settings
 
 Repeat `--set TARGET.KEY=VALUE` after `automation`. Use `compiler`, `cpu`, `memory`, or `device:SELECTOR` as the target.
-The selector can be the device's unique TOML name, its ID, or its zero-based position among `[[DEVICE]]` entries.
+The selector can be the device's unique name in the computer configuration, its ID, or its zero-based position among `[[DEVICE]]` entries.
 The bundled RAM configuration uses device 0 for storage, 1 for input, and 2 for output. RASP uses 0 for input and 1 for output.
 
 Use TOML literals for values. Quote strings inside the assignment. If you repeat a key, the last value wins.
-Overrides take precedence over the computer TOML before plugins initialize and apply to the current run.
+Overrides take precedence over settings in the computer config file before plugins initialize and apply to the current run.
 Use setting keys the target plugin reads during startup or compilation. The log identifies invalid or unused overrides.
 
 For a three-byte echo, save `,.,.,.` as `echo.b` and put three bytes in `input.bin`.
@@ -154,7 +154,7 @@ For a three-byte echo, save `,.,.,.` as `echo.b` and put three bytes in `input.b
 ## Results
 
 A run leaves device output, an exit status, and an automation log. After execution, emuStudio waits for the CPU and
-plugins to finish their shutdown work before closing the computer.
+plugins to finish their shutdown work before closing the virtual computer.
 
 ### Device output
 

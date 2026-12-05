@@ -14,7 +14,7 @@ Use the shared byte-memory plugin for the Spectrum's ROM, screen memory, and pro
 
 The ZX Spectrum 48K uses the same operating memory plugin as the [MITS Altair8800]({{ site.baseurl }}/altair8800/byte-mem).
 Please refer to the [byte-mem documentation]({{ site.baseurl }}/altair8800/byte-mem) for the complete memory reference,
-including Open and use the device, memory settings, ROM areas, bank switching, and the configuration file format.
+including Open and use the device, memory settings, ROM areas, bank switching, and the computer config file format.
 
 ## ZX Spectrum memory map
 
@@ -41,7 +41,7 @@ Use one 64 KB bank (`memorySize = 65536`, `banksCount = 1`, `commonBoundary = 0`
 | `imageBank0` | `0` | Memory bank (default)
 |---
 
-Protect the ROM with `ROMfrom0 = 0` and `ROMto0 = 16383` (inclusive). The bundled configuration already sets these
+Protect the ROM with `ROMfrom0 = 0` and `ROMto0 = 16383` (inclusive). The bundled computer configuration already sets these
 keys. Keeping this protection models the real machine and prevents guest writes from corrupting BASIC or other ROM code.
 
 ### Contended memory
