@@ -1,0 +1,85 @@
+---
+layout: default
+title: Automation
+nav_order: 2
+parent: IBM PC/XT (5160)
+permalink: /ibmpcxt/automation
+---
+
+{% include analytics.html category="IBMPCXT" %}
+
+# Automation
+
+## Boot and capture screen text
+
+Use [automation]({{ site.baseurl }}/application/automation) with `--no-gui` to boot the PC/XT and capture its
+final screen text. The example uses a GLaBIOS ROM saved as `xt-bios.bin` and a bootable 360 KiB diskette image saved
+as `pcdos.img`. Relative paths are resolved from the directory where you run emuStudio.
+
+```bash
+./emuStudio automation --no-gui --computer-name 'IBM PC/XT (5160)' \
+  --set 'device:ibm-xt-board.firmwareFileName="xt-bios.bin"' \
+  --set 'device:pc-floppy.imageFileName="pcdos.img"' \
+  --set 'device:pc-video.screenTextFileName="screen.txt"' \
+  --waitmax 15000
+```
+
+`--waitmax` limits the run in milliseconds. When DOS is waiting for input, automation stops at the limit and
+reports `TIMED_OUT`. At shutdown, `screen.txt` contains the final visible text rows in UTF-8.
+In graphics mode the text file is empty. Set `device:pc-video.display="MDA"` to
+capture a monochrome run.
+
+## Send keystrokes
+
+Set `device:ibm-xt-board.keyboardFileName` to a binary file of XT set-1 scan codes. Include the make and break
+bytes for each key. This example writes the hexadecimal bytes `1C 9C 1C 9C` to press and release Enter twice
+at the PC DOS date and time prompts.
+
+```bash
+printf '\034\234\034\234' > enter.bin
+```
+
+Add `--set 'device:ibm-xt-board.keyboardFileName="enter.bin"'` to the boot command. Set
+`device:ibm-xt-board.keyboardDelayMillis` to start input after the boot prompts appear. It counts emulated
+milliseconds from reset and defaults to 2500. Use the screen capture to tune the delay and allow enough time
+with `--waitmax` for all keystrokes to reach the guest.
+
+## Run a bundled assembly example
+
+Use `--input-file` to compile an example and start at its entry point. The headless PC/XT preset needs the path
+to a system BIOS ROM. The example below runs the calculator with scripted input and captures its result.
+
+From a writable emuStudio installation directory containing `xt-bios.bin`, create a scan-code file for `5-7`
+followed by <kbd>Enter</kbd> and run the calculator.
+
+```bash
+printf '\006\206\014\214\010\210\034\234' > calculator.keys
+
+./emuStudio automation --no-gui --computer-name 'IBM PC/XT (5160)' \
+  --input-file examples/as-8086/calculator.asm \
+  --set 'device:ibm-xt-board.firmwareFileName="xt-bios.bin"' \
+  --set 'device:ibm-xt-board.keyboardFileName="calculator.keys"' \
+  --set 'device:ibm-xt-board.keyboardDelayMillis=100' \
+  --set 'device:pc-video.display="CGA"' \
+  --set 'device:pc-video.screenTextFileName="screen.txt"' \
+  --waitmax 5000
+```
+
+The calculator ends with `NORMAL_STOP`. Open `screen.txt` to see `Result: -2`. To automate another example,
+change the source path and supply the keys for that program.
+
+[Bundled examples and controls]({{ site.baseurl }}/ibmpcxt/software#run-a-bundled-assembly-example)
+
+## Attach or boot from a fixed disk
+
+Set `device:pc-disk.firmwareFileName` to the IBM Xebec option ROM and `device:pc-disk.imageFileName` to
+the raw disk image. To boot a prepared fixed disk, leave `device:pc-floppy.imageFileName` empty.
+
+For another [floppy size]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes) or
+[fixed-disk size]({{ site.baseurl }}/ibmpcxt/pc-disk#supported-disk-sizes), set the drive's `sectors` to the image
+size in bytes divided by 512. The default counts are 720 for the floppy and 20,808 for the fixed disk.
+Set the drive's `readOnly` to `true` to protect its image.
+
+The floppy settings above apply to drive **A:**. Append the drive letter for **B:**, **C:**, or **D:**.
+For example, set `device:pc-floppy.imageFileNameB` to supply drive **B:**'s image and
+`device:pc-floppy.sectorsB` to set its geometry.

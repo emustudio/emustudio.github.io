@@ -15,6 +15,7 @@ Choose a bundled computer or open a configuration you created. Each computer's T
 Available virtual computers include [MITS Altair8800]({{ site.baseurl }}/altair8800/),
 [ZX Spectrum 48K]({{ site.baseurl }}/zxspectrum48k/),
 [Space Invaders]({{ site.baseurl }}/spaceinvaders/),
+[IBM PC/XT (5160)]({{ site.baseurl }}/ibmpcxt/),
 [BrainDuck]({{ site.baseurl }}/brainduck/),
 [RAM]({{ site.baseurl }}/ram/),
 [RASP]({{ site.baseurl }}/rasp/), and

@@ -12,6 +12,7 @@ Choose a computer to find its setup instructions, examples, and device reference
 - [MITS Altair 8800]({{ '/altair8800/' | relative_url }})
 - [ZX Spectrum 48K]({{ '/zxspectrum48k/' | relative_url }})
 - [Space Invaders]({{ '/spaceinvaders/' | relative_url }})
+- [IBM PC/XT (5160)]({{ '/ibmpcxt/' | relative_url }})
 - [BrainDuck]({{ '/brainduck/' | relative_url }})
 - [RAM]({{ '/ram/' | relative_url }})
 - [RASP]({{ '/rasp/' | relative_url }})

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="556" height="344" viewBox="0 0 556 344" role="img" aria-labelledby="title description">
+  <title id="title">PC/XT DMA routing</title>
+  <desc id="description">The 8088 programs the 8237A registers and grants the bus. The page register supplies the high four address bits. The 8237A controls RAM access. Channel 0 serves timer-driven refresh, channel 1 is unassigned, and channels 2 and 3 serve the floppy and Xebec adapters.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0l8 4-8 4z" fill="#586b84"/>
+    </marker>
+  </defs>
+  <rect width="556" height="344" fill="#f7f9fc"/>
+  <g fill="none" stroke="#586b84" stroke-width="1.25">
+    <path d="M95 103v65h92" marker-end="url(#arrow)"/>
+    <path d="M457 103v15H319v21" marker-end="url(#arrow)"/>
+    <path d="M369 168h35" marker-end="url(#arrow)"/>
+    <path d="M79 278v-40h129v-41" marker-end="url(#arrow)"/>
+    <path d="M211 278v-26h43v-55" stroke-dasharray="3 4"/>
+    <path d="M345 278v-26h-43v-55" marker-end="url(#arrow)"/>
+    <path d="M477 278v-40H348v-41" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#fff" stroke="#6e8099" stroke-width="1.15">
+    <rect x="20" y="54" width="150" height="49" rx="8"/>
+    <rect x="382" y="54" width="150" height="49" rx="8"/>
+    <rect x="404" y="139" width="128" height="58" rx="8"/>
+    <rect x="17" y="278" width="124" height="47" rx="8"/>
+    <rect x="149" y="278" width="124" height="47" rx="8"/>
+    <rect x="283" y="278" width="124" height="47" rx="8"/>
+    <rect x="415" y="278" width="124" height="47" rx="8"/>
+  </g>
+  <rect x="187" y="139" width="182" height="58" rx="10" fill="#e8effa" stroke="#456c9d" stroke-width="1.3"/>
+  <g fill="#202a39" font-family="DejaVu Sans, sans-serif" text-anchor="middle">
+    <text x="278" y="32" font-size="23">PC/XT DMA routing</text>
+    <g font-size="14" font-weight="600">
+      <text x="95" y="76">8088</text>
+      <text x="457" y="76">Page registers</text>
+      <text x="278" y="163">8237A DMA</text>
+      <text x="468" y="163">Guest RAM</text>
+      <text x="79" y="298">8253 PIT</text>
+      <text x="211" y="298">Unassigned</text>
+      <text x="345" y="298" font-size="13">Floppy adapter</text>
+      <text x="477" y="298" font-size="13">Xebec adapter</text>
+    </g>
+    <g font-size="12">
+      <text x="95" y="93">Program and grant</text>
+      <text x="457" y="93">Address bits 19–16</text>
+      <text x="278" y="182">Offset, count and service</text>
+      <text x="468" y="182">20-bit address</text>
+      <text x="79" y="315">Channel 0, refresh</text>
+      <text x="211" y="315">Channel 1</text>
+      <text x="345" y="315">Channel 2</text>
+      <text x="477" y="315">Channel 3</text>
+    </g>
+  </g>
+</svg>
