@@ -19,6 +19,10 @@ A custom context interface extends [Context][context]{:target="_blank"} or a sta
 [MemoryContext][memoryContext]{:target="_blank"}, [CPUContext][cpuContext]{:target="_blank"}, or
 [DeviceContext][deviceContext]{:target="_blank"}. Extend a standard interface when consumers also need its methods.
 
+Implement `Context#getName()` on each context. Use a short, descriptive name such as `"Intel 8253 PIT"`
+that stays stable for the context's lifetime. Startup logs use it to identify the endpoint. Multiple instances
+may share a name.
+
 Register the context object under every interface its consumers look up. The pool matches the exact interface.
 The 8080 plugin uses this to expose `CPUContext` to the host and `Context8080` to devices that attach to CPU ports.
 

@@ -22,6 +22,26 @@ Keep device behavior separate from its windows so it can also work in headless m
 The [SSEM display][ssem-display]{:target="_blank"} is a small example. It looks up memory in `initialize()`, opens
 its display only in GUI mode, and disposes it in `destroy()`.
 
+## Device I/O
+
+`DeviceContext<R, W>` reads with `readData(address)` and writes with `writeData(address, value)`.
+Document the endpoint's address space and value range. For example, a device can accept absolute I/O ports,
+register offsets, or tape positions. Use separate read and write types when they differ.
+
+Terminals and serial links use `DeviceContext<Byte, Byte>` at address 0. Byte-wide CPU ports use
+`DeviceContext<Integer, Integer>` with unsigned values from 0 to 255. Return the matching class from
+`getReadType()` and `getWriteType()`. Use `Void` and `Void.class` for an unsupported direction.
+Register a device-specific interface for parameterized values or device-specific operations.
+
+```java
+// Provider's constructor
+pool.register(providerId, endpoint, DeviceContext.class);
+
+// Consumer's initialize()
+DeviceContext<Byte, Byte> connected = pool.getDevice(pluginId, Byte.class, Byte.class);
+connected.writeData(0, (byte) 0x41);
+```
+
 ## Audio and recording resources
 
 Choose an [audio utility]({{ site.baseurl }}/plugin_basics/utility_classes#audio-playback) based on the input.
