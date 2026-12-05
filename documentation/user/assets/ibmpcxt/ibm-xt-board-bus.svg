@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="558" height="445" viewBox="0 0 558 445" role="img" aria-labelledby="title description">
+  <title id="title">IBM PC/XT motherboard</title>
+  <desc id="description">The 8088 connects to the motherboard, which decodes memory, on-board I/O, and expansion I/O. The keyboard connects to the 8255 PPI and the PC speaker receives the 8253 PIT output.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0l8 4-8 4z" fill="#586b84"/>
+    </marker>
+  </defs>
+  <rect width="558" height="445" fill="#f7f9fc"/>
+  <g fill="none" stroke="#586b84" stroke-width="1.25">
+    <path d="M279 104v31" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M279 191v20M87 226v-15h384v15M279 211v15"/>
+    <path d="M24 266v109m0-76h9m-9 38h9m-9 38h9"/>
+    <path d="M180 266v147m0-114h9m-9 38h9m-9 38h9m-9 38h9"/>
+    <path d="M408 266v109m0-76h9m-9 38h9m-9 38h9"/>
+    <path d="M300 299h-14" marker-end="url(#arrow)"/>
+    <path d="M286 337h14" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#fff" stroke="#6e8099" stroke-width="1.15">
+    <rect x="206" y="54" width="146" height="50" rx="12"/>
+    <rect x="16" y="226" width="142" height="40" rx="9"/>
+    <rect x="172" y="226" width="214" height="40" rx="9"/>
+    <rect x="400" y="226" width="142" height="40" rx="9"/>
+    <rect x="33" y="285" width="125" height="28" rx="7"/>
+    <rect x="33" y="323" width="125" height="28" rx="7"/>
+    <rect x="33" y="361" width="125" height="28" rx="7"/>
+    <rect x="189" y="285" width="97" height="28" rx="7"/>
+    <rect x="189" y="323" width="97" height="28" rx="7"/>
+    <rect x="189" y="361" width="97" height="28" rx="7"/>
+    <rect x="189" y="399" width="97" height="28" rx="7"/>
+    <rect x="300" y="285" width="86" height="28" rx="7"/>
+    <rect x="300" y="323" width="86" height="28" rx="7"/>
+    <rect x="417" y="285" width="125" height="28" rx="7"/>
+    <rect x="417" y="323" width="125" height="28" rx="7"/>
+    <rect x="417" y="361" width="125" height="28" rx="7"/>
+  </g>
+  <rect x="141" y="137" width="276" height="54" rx="13" fill="#e8effa" stroke="#456c9d" stroke-width="1.3"/>
+  <g fill="#202a39" font-family="DejaVu Sans, sans-serif" text-anchor="middle">
+    <text x="279" y="35" font-size="24">IBM PC/XT motherboard</text>
+    <text x="279" y="75" font-size="16">Intel 8088</text>
+    <text x="279" y="93" font-size="13">4.773 MHz</text>
+    <text x="291" y="123" text-anchor="start" font-size="12" fill="#354963">Memory, byte I/O and interrupts</text>
+    <text x="279" y="159" font-size="17">Motherboard</text>
+    <text x="279" y="178" font-size="13">Address and port decoding</text>
+    <g font-size="14" font-weight="600">
+      <text x="87" y="244">Memory map</text>
+      <text x="87" y="258" font-size="11" font-weight="400">20-bit addresses</text>
+      <text x="279" y="251">On-board I/O</text>
+      <text x="471" y="251">Expansion I/O</text>
+    </g>
+    <g font-size="12.5">
+      <text x="95.5" y="303.5">Conventional RAM</text>
+      <text x="95.5" y="341.5">Display RAM</text>
+      <text x="95.5" y="379.5">BIOS + option ROM</text>
+      <text x="237.5" y="303.5">8255 PPI</text>
+      <text x="237.5" y="341.5">8253 PIT</text>
+      <text x="237.5" y="379.5">8259A PIC</text>
+      <text x="237.5" y="417.5">8237A DMA</text>
+      <text x="343" y="303.5">XT keyboard</text>
+      <text x="343" y="341.5">PC speaker</text>
+      <text x="479.5" y="303.5">CGA or MDA</text>
+      <text x="479.5" y="341.5">uPD765 floppy</text>
+      <text x="479.5" y="379.5">Xebec (optional)</text>
+    </g>
+  </g>
+</svg>
