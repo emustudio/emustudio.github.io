@@ -29,7 +29,7 @@ See the [Automation]({{ site.baseurl }}/zxspectrum48k/automation) page for detai
 
 ## Bundled examples
 
-emuStudio includes four programs in `examples/zx-spectrum/`. Assemble them with `as-z80`; they start at `0x8000`.
+emuStudio includes three programs in `examples/zx-spectrum/`. Assemble them with `as-z80`. They start at `0x8000`.
 In the editor, **Save & Compile source file** loads the program and resets the CPU to its entry point. Open the ULA display,
 then click **Run**. Stop execution before compiling another example. Click **Stop** when you finish a program that keeps running.
 
@@ -72,11 +72,6 @@ finish:
     halt
 ```
 
-### `zx_audio.asm`
-
-A more complex beeper demo that plays the Imperial March and other melodies using the ROM `BEEP` routine at address
-`0x03B5`. This example requires the 48K ROM to be loaded, as it calls the standard BEEP subroutine.
-
 ## Loading software from tape
 
 Many original ZX Spectrum games and programs are available as TAP or TZX files. To load them:
@@ -86,7 +81,8 @@ Many original ZX Spectrum games and programs are available as TAP or TZX files. 
 3. Open the [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player)
 4. Browse to the directory containing your tape files
 5. Select and load the tape file
-6. In the ZX Spectrum display, type `LOAD ""` and press ENTER
+6. Click inside the Spectrum display. At the BASIC prompt, press **J** to enter `LOAD`, then press **Ctrl+P** twice
+   for the two quotation marks. Press **Enter** to run `LOAD ""`.
 7. Click **Play** in the tape player
 8. Wait for the program to load (you will see the characteristic loading stripes on screen)
 
@@ -178,7 +174,7 @@ Use these tape images to test the Z80 and its interaction with the Spectrum bus,
    `config/ZxSpectrum48K.toml`. Open **ZX Spectrum 48K + AY**.
 3. In **Emulator → Peripheral devices**, select `zxspectrum-ula` and click **Show device**. Click **Run** to boot Sinclair BASIC.
 4. Open `audiotape-player` from the same menu, select the test tape, and click **Load**.
-5. In Sinclair BASIC, enter `LOAD ""` and press **Enter**. In the tape player, click **Play**.
+5. In Sinclair BASIC, [enter `LOAD ""`](#loading-software-from-tape). In the tape player, click **Play**.
 6. Follow the test's on-screen prompts and compare its output with the expected results below or the linked upstream
    reference screens. Reset the Spectrum to BASIC before loading another test.
 
