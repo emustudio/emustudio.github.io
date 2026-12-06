@@ -27,7 +27,7 @@ All ULA functions are accessed through a single I/O port: **port `0xFE`** (254 d
 When the emulation is running, the ZX Spectrum display can be opened from the device list. It shows the 256×192 pixel
 screen with border, an on-screen keyboard overlay, and a toolbar with controls.
 
-![ZX Spectrum ULA display]({{ site.baseurl }}/assets/zxspectrum48k/zxspectrum-ula.png){: style="max-width: 778px; width: 100%; height: auto;" }
+![ZX Spectrum display with numbered toolbar controls]({{ site.baseurl }}/assets/zxspectrum48k/zxspectrum-ula.png){: style="max-width: 778px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -36,12 +36,13 @@ screen with border, an on-screen keyboard overlay, and a toolbar with controls.
 | <span class="circle">2</span> | **Keyboard opacity**. Show the slider for the on-screen keyboard overlay. |
 | <span class="circle">3</span> | **Beeper volume**. Adjust the Spectrum beeper volume. |
 | <span class="circle">4</span> | **Video recording**. Start recording, then stop and choose the output file. |
+| <span class="circle">5</span> | **Joystick**. Switch between Kempston joystick and Spectrum keyboard input. |
 
 ### Toolbar
 
-The toolbar at the bottom of the display window provides controls for keyboard overlay, volume, and video recording:
+Use the toolbar at the bottom of the display window to adjust the keyboard overlay or volume, record video, or enable joystick input.
 
-![ZX Spectrum ULA toolbar]({{ site.baseurl }}/assets/zxspectrum48k/zxspectrum-ula-toolbar.png){: style="max-width: 100px; width: 100%; height: auto;" }
+![ZX Spectrum toolbar with the joystick button on the right]({{ site.baseurl }}/assets/zxspectrum48k/zxspectrum-ula-toolbar.png){: style="max-width: 151px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -49,6 +50,7 @@ The toolbar at the bottom of the display window provides controls for keyboard o
 | <span class="circle">1</span> | **Keyboard opacity**. Adjust the on-screen keyboard overlay. |
 | <span class="circle">2</span> | **Beeper volume**. Adjust beeper volume. |
 | <span class="circle">3</span> | **Video recording**. Start or stop recording. |
+| <span class="circle">4</span> | **Joystick**. Enable or disable [Kempston Joystick]({{ site.baseurl }}/zxspectrum48k/kempston-joystick) input when the device is installed. |
 
 ### On-screen keyboard
 
