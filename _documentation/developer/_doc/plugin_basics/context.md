@@ -40,6 +40,11 @@ in [`Plugin.initialize()`][pluginInitialize]{:target="_blank"}.
 cpu = applicationApi.getContextPool().get(pluginID, Context8080.class);
 ```
 
+The Altair front panel uses the connected CPU's `Context8080` for bus signals and manual memory access. Check
+`isFrontPanelSupported()` before using those controls. Use `ApplicationApi.getMachineControl()` to schedule
+execution commands. Call `resetCpu()` to reset the CPU or `resetDevices()` to reset the devices. Use `mutate()`
+to perform manual memory access on the machine worker while the CPU is paused.
+
 Use `getMemory(pluginID, Byte.class)` when you need byte memory. It checks the cell type during lookup.
 For a required context, let `ContextNotFoundException` fail initialization. For an optional context, catch it and skip
 the feature that needs it. See [ContextPool][contextPool]{:target="_blank"} for indexed lookup and registration errors.
