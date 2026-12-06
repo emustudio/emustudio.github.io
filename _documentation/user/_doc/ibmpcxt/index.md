@@ -31,10 +31,10 @@ To open the virtual computer, choose **IBM PC/XT (5160)** in the
 
 ## Review the preset hardware
 
-The preset matches a typical PC/XT with a color display:
+The emuStudio preset models an IBM PC/XT (5160) equipped with a CGA color display.
 
 - **CPU:** [Intel 8088]({{ site.baseurl }}/ibmpcxt/i8086-cpu) at 4.773 MHz
-- **Coprocessor:** [Intel 8087]({{ site.baseurl }}/ibmpcxt/i8086-cpu#enable-the-intel-8087), disabled by default
+- **Coprocessor:** [Intel 8087]({{ site.baseurl }}/ibmpcxt/i8087-coprocessor), always enabled
 - **Memory:** 640 KiB of conventional RAM
 - **Motherboard:** [System BIOS and XT keyboard]({{ site.baseurl }}/ibmpcxt/ibm-xt-board)
 - **Display:** [CGA adapter]({{ site.baseurl }}/ibmpcxt/pc-video) with an IBM 5153 color monitor
