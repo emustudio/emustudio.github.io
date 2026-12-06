@@ -132,7 +132,8 @@ To load software from tape into the ZX Spectrum:
 1. Open the Audio Tape Player from the device list
 2. Browse to a directory containing tape files using the folder icon
 3. Select a tape file from the list and click **Load**
-4. In the ZX Spectrum, type `LOAD ""` and press ENTER (or use the appropriate BASIC command for the software)
+4. In the Spectrum display, [enter `LOAD ""`]({{ site.baseurl }}/zxspectrum48k/software#loading-software-from-tape).
+   Use the software's own loading command if its instructions give one.
 5. Click **Play** in the tape player
 6. The software will load from the tape — you should hear the loading sounds through the beeper
 

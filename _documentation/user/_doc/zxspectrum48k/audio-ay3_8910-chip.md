@@ -194,7 +194,7 @@ The audio is driven by CPU T-state timing — the chip receives cycle notificati
 internal generators accordingly. This ensures accurate pitch regardless of emulation speed.
 
 During windowed emulation, the AY device opens host audio by default. In headless automation, set
-`device:audio-ay3_8910-chip.audioFileName` with [`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings)
+`device:audio-ay3_8910-chip.outputFileName` with [`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings)
 to save signed 16-bit little-endian stereo PCM.
 
 Tone, noise, and envelope generators use the CPU clock in hertz and keep their divider state between audio buffers.

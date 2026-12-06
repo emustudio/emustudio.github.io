@@ -11,7 +11,7 @@ permalink: /zxspectrum48k/
 
 # ZX Spectrum 48K
 
-Open **ZX Spectrum 48K + AY** to run Sinclair BASIC, load cassette programs, or test Z80 code. Supply a compatible 16 KiB ROM. Use the tape, display, and audio guides for the corresponding peripherals.
+Open **ZX Spectrum 48K + AY** to run Sinclair BASIC, load cassette programs, or test Z80 code. Supply a compatible 16 KiB ROM. Use the tape, display, audio, and joystick guides for the corresponding peripherals.
 
 The [ZX Spectrum][zxspectrum]{:target="_blank"} is an 8-bit home computer developed by [Sinclair Research][sinclair]{:target="_blank"}
 and released in the United Kingdom in 1982. Designed by Rick Dickinson with electronics by Richard Altwasser and
@@ -48,7 +48,7 @@ Basic configuration of ZX Spectrum 48K:
 
 ## ZX Spectrum 48K for emuStudio
 
-In emuStudio, ZX Spectrum 48K is emulated using the Zilog Z80 CPU, byte-based operating memory, and four specialized
+In emuStudio, ZX Spectrum 48K is emulated using the Zilog Z80 CPU, byte-based operating memory, and five specialized
 device plugins:
 
 - [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) — a proxy between CPU, memory, and devices
@@ -59,8 +59,10 @@ device plugins:
   TAP and TZX tape image files
 - [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) — the AY-3-8910 programmable sound
   generator providing 3-channel music and sound effects
+- [Kempston Joystick]({{ site.baseurl }}/zxspectrum48k/kempston-joystick) — joystick controls for compatible games
+  using the host keyboard or a Linux gamepad
 
-The computer schema for emuStudio:
+The schema shows how the devices connect to the Spectrum bus.
 
 ![Computer schema of ZX Spectrum 48K]({{ site.baseurl }}/assets/zxspectrum48k/zxspectrum48k-schema.png){:style="max-width:626px; width:100%"}
 
