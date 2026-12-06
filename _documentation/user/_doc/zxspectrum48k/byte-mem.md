@@ -10,7 +10,8 @@ permalink: /zxspectrum48k/byte-mem
 
 # Operating memory "byte-mem"
 
-Use the shared byte-memory plugin for the Spectrum's ROM, screen memory, and program RAM. Check the memory map before setting an assembly origin or loading an image.
+The bundled Spectrum virtual computers use byte memory for screen and program RAM. Check the memory map before
+setting an assembly origin or loading a program image.
 
 The ZX Spectrum 48K uses the same operating memory plugin as the [MITS Altair8800]({{ site.baseurl }}/altair8800/byte-mem).
 Please refer to the [byte-mem documentation]({{ site.baseurl }}/altair8800/byte-mem) for the complete memory reference,
@@ -18,31 +19,22 @@ including Open and use the device, memory settings, ROM areas, bank switching, a
 
 ## ZX Spectrum memory map
 
-The ZX Spectrum 48K has a total of 64 KB address space organized as follows:
+The ZX Spectrum 48K has a 64 KiB address space with the following layout.
 
 |---
 | Address range | Size | Description
 |-|-|-
-| `0x0000` – `0x3FFF` | 16 KB | ROM (Sinclair BASIC interpreter). Must be loaded as a memory image at startup.
+| `0x0000` – `0x3FFF` | 16 KB | ROM (Sinclair BASIC interpreter), supplied in the ZX Spectrum Bus settings.
 | `0x4000` – `0x57FF` | 6 KB | Screen bitmap memory (256×192 pixels)
 | `0x5800` – `0x5AFF` | 768 bytes | Screen attribute memory (32×24 colour cells)
 | `0x5B00` – `0xFFFF` | ~41 KB | Free RAM (used by BASIC, user programs, stack, etc.)
 |---
 
-### ROM image setup
+### Choose the ROM
 
-Use one 64 KB bank (`memorySize = 65536`, `banksCount = 1`, `commonBoundary = 0`). The 16 KB ROM image must be configured to load at address `0x0000` at startup. In the `byte-mem` settings, configure:
-
-|---
-| Setting | Value | Description
-|-|-|-
-| `imageName0` | Path to ROM file (e.g. `examples/zxspectrum-48k/48.rom`) | The 16 KB ROM binary file
-| `imageAddress0` | `0` | Load address (start of memory)
-| `imageBank0` | `0` | Memory bank (default)
-|---
-
-Protect the ROM with `ROMfrom0 = 0` and `ROMto0 = 16383` (inclusive). The bundled computer configuration already sets these
-keys. Keeping this protection models the real machine and prevents guest writes from corrupting BASIC or other ROM code.
+Select **ZX Spectrum Bus** in the computer editor and choose the 48K ROM in **ROM 0 (16 KiB)**. The selected ROM
+appears at `0x0000`–`0x3FFF` when the computer starts. Other Spectrum models have their own ROM requirements.
+[Models and ROM setup]({{ site.baseurl }}/zxspectrum48k/models)
 
 ### Contended memory
 

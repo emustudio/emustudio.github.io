@@ -170,8 +170,9 @@ Use these tape images to test the Z80 and its interaction with the Spectrum bus,
 ### Run a test
 
 1. Download a 48K-compatible test tape using the links below. Extract the `.tap` or `.tzx` file if the download is an archive.
-2. Provide the 48K ROM as `48.rom` in the installation directory, or set `imageName0` to its path in
-   `config/ZxSpectrum48K.toml`. Open **ZX Spectrum 48K + AY**.
+2. Provide `48.rom` in the directory where you start emuStudio, or choose **ROM 0 (16 KiB)** in the
+   [computer editor]({{ site.baseurl }}/zxspectrum48k/models#choose-rom-files-in-the-computer-editor).
+   Open **ZX Spectrum 48K + AY**.
 3. In **Emulator → Peripheral devices**, select `zxspectrum-ula` and click **Show device**. Click **Run** to boot Sinclair BASIC.
 4. Open `audiotape-player` from the same menu, select the test tape, and click **Load**.
 5. In Sinclair BASIC, [enter `LOAD ""`](#loading-software-from-tape). In the tape player, click **Play**.
