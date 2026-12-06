@@ -20,7 +20,7 @@ as `pcdos.img`. Relative paths are resolved from the directory where you run emu
 ./emuStudio automation --no-gui --computer-name 'IBM PC/XT (5160)' \
   --set 'device:ibm-xt-board.firmwareFileName="xt-bios.bin"' \
   --set 'device:pc-floppy.imageFileName="pcdos.img"' \
-  --set 'device:pc-video.screenTextFileName="screen.txt"' \
+  --set 'device:pc-video.outputFileName="screen.txt"' \
   --waitmax 15000
 ```
 
@@ -31,16 +31,27 @@ capture a monochrome run.
 
 ## Send keystrokes
 
-Set `device:ibm-xt-board.keyboardFileName` to a binary file of XT set-1 scan codes. Include the make and break
-bytes for each key. This example writes the hexadecimal bytes `1C 9C 1C 9C` to press and release Enter twice
-at the PC DOS date and time prompts.
+Save your keystrokes as plain ASCII text and set `device:ibm-xt-board.inputFileName` to that file.
+emuStudio types printable characters using the US keyboard layout. Each line ending presses Enter,
+including a final newline at the end of the file.
+
+| Escape | Key or action |
+|:-------|:--------------|
+| `\\` | Literal backslash |
+| `\n` or `\r` | Enter |
+| `\t` | Tab |
+| `\b` | Backspace |
+| `\e` | Esc |
+| `\xHH` | One raw XT set-1 scan-code byte written with two hex digits. For example, `\x3B\xBB` presses and releases F1. |
+
+This example presses Enter twice at the PC DOS date and time prompts.
 
 ```bash
-printf '\034\234\034\234' > enter.bin
+printf '%s' '\n\n' > enter.txt
 ```
 
-Add `--set 'device:ibm-xt-board.keyboardFileName="enter.bin"'` to the boot command. Set
-`device:ibm-xt-board.keyboardDelayMillis` to start input after the boot prompts appear. It counts emulated
+Add `--set 'device:ibm-xt-board.inputFileName="enter.txt"'` to the boot command. Set
+`device:ibm-xt-board.inputDelayMillis` to start input after the boot prompts appear. It counts emulated
 milliseconds from reset and defaults to 2500. Use the screen capture to tune the delay and allow enough time
 with `--waitmax` for all keystrokes to reach the guest.
 
@@ -49,19 +60,19 @@ with `--waitmax` for all keystrokes to reach the guest.
 Use `--input-file` to compile an example and start at its entry point. The headless PC/XT preset needs the path
 to a system BIOS ROM. The example below runs the calculator with scripted input and captures its result.
 
-From a writable emuStudio installation directory containing `xt-bios.bin`, create a scan-code file for `5-7`
-followed by <kbd>Enter</kbd> and run the calculator.
+From a writable emuStudio installation directory containing `xt-bios.bin`, write `5-7` followed by a
+newline to a text file and run the calculator.
 
 ```bash
-printf '\006\206\014\214\010\210\034\234' > calculator.keys
+printf '%s\n' '5-7' > calculator.txt
 
 ./emuStudio automation --no-gui --computer-name 'IBM PC/XT (5160)' \
   --input-file examples/as-8086/calculator.asm \
   --set 'device:ibm-xt-board.firmwareFileName="xt-bios.bin"' \
-  --set 'device:ibm-xt-board.keyboardFileName="calculator.keys"' \
-  --set 'device:ibm-xt-board.keyboardDelayMillis=100' \
+  --set 'device:ibm-xt-board.inputFileName="calculator.txt"' \
+  --set 'device:ibm-xt-board.inputDelayMillis=100' \
   --set 'device:pc-video.display="CGA"' \
-  --set 'device:pc-video.screenTextFileName="screen.txt"' \
+  --set 'device:pc-video.outputFileName="screen.txt"' \
   --waitmax 5000
 ```
 
