@@ -24,10 +24,18 @@ as `pcdos.img`. Relative paths are resolved from the directory where you run emu
   --waitmax 15000
 ```
 
+For a different [floppy size]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes), set the sector count
+to the image size in bytes divided by 512. For a 180 KiB image, add `--set device:pc-floppy.sectors=360`.
+The default for a 360 KiB image is 720 sectors.
+
 `--waitmax` limits the run in milliseconds. When DOS is waiting for input, automation stops at the limit and
 reports `TIMED_OUT`. At shutdown, `screen.txt` contains the final visible text rows in UTF-8.
 In graphics mode the text file is empty. Set `device:pc-video.display="MDA"` to
 capture a monochrome run.
+
+The floppy settings above apply to drive **A:**. Append the drive letter for **B:**, **C:**, or **D:**.
+For example, set `device:pc-floppy.imageFileNameB` to supply drive **B:**'s image and
+`device:pc-floppy.sectorsB` to set its geometry.
 
 ## Send keystrokes
 
@@ -86,11 +94,6 @@ change the source path and supply the keys for that program.
 Set `device:pc-disk.firmwareFileName` to the IBM Xebec option ROM and `device:pc-disk.imageFileName` to
 the raw disk image. To boot a prepared fixed disk, leave `device:pc-floppy.imageFileName` empty.
 
-For another [floppy size]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes) or
-[fixed-disk size]({{ site.baseurl }}/ibmpcxt/pc-disk#supported-disk-sizes), set the drive's `sectors` to the image
-size in bytes divided by 512. The default counts are 720 for the floppy and 20,808 for the fixed disk.
+For another [fixed-disk size]({{ site.baseurl }}/ibmpcxt/pc-disk#supported-disk-sizes), set
+`device:pc-disk.sectors` to the image size in bytes divided by 512. The default is 20,808 sectors.
 Set the drive's `readOnly` to `true` to protect its image.
-
-The floppy settings above apply to drive **A:**. Append the drive letter for **B:**, **C:**, or **D:**.
-For example, set `device:pc-floppy.imageFileNameB` to supply drive **B:**'s image and
-`device:pc-floppy.sectorsB` to set its geometry.
