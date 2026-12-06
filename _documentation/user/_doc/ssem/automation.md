@@ -12,7 +12,7 @@ permalink: /ssem/automation
 
 Run SSEM from the launcher when you want to automate a program or save its final state. Headless runs write the memory dump and registers to `ssem.out` in the working directory.
 
-Set `cpu.snapshotFileName` to choose a different output path. Use `memory.imageName0` to boot a `.bssem` image or
+Set `cpu.outputFileName` to choose a different output path. Use `memory.imageName0` to boot a `.bssem` image or
 `memory.dataFileName` and `memory.dataAddress` to supply initial data after compilation. See
 [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings).
 

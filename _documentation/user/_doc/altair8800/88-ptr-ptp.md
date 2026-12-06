@@ -125,12 +125,12 @@ To configure the device in the computer config file, set these keys in its `[DEV
 showGuiAtStartup = false
 statusPort = 0x12
 dataPort = 0x13
-readerFileName = "input.pt"
-punchFileName = "output.pt"
+inputFileName = "input.pt"
+outputFileName = "output.pt"
 ```
 
 Each key is optional. The example shows the default startup preference and ports. During automation,
-`readerFileName` opens an existing tape for input, and `punchFileName` creates or replaces the output file.
+`inputFileName` opens an existing tape for input, and `outputFileName` creates or replaces the output file.
 Use different paths for the two files. Relative paths start from the working directory where you run emuStudio.
 
 ## Program the CPU ports
@@ -149,7 +149,7 @@ Rewind or reset the virtual computer to return to the first byte.
 
 To override the configured tape paths for one automation run, use
 [`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings) with
-`device:88-ptr-ptp.readerFileName` and `device:88-ptr-ptp.punchFileName`.
+`device:88-ptr-ptp.inputFileName` and `device:88-ptr-ptp.outputFileName`.
 For guest-controlled attachment, connect `simh-pseudo` to the reader and punch, CPU, and memory.
 See [SIMH paper tape commands]({{ site.baseurl }}/altair8800/simh-pseudo#paper-tape-commands-3-5-16-17)
 for the attach, detach, and rewind operations. The [Original software guide]({{ site.baseurl }}/altair8800/software)

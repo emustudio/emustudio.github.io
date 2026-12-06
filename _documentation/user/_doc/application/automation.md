@@ -76,13 +76,13 @@ The bundled devices support these inputs.
 |-|-|-|-
 | [ADM-3A terminal]({{ site.baseurl }}/altair8800/adm3a-terminal) | Raw bytes | `adm3A-terminal.in`, configurable with `inputFileName` | Non-interactive
 | [VT100 terminal]({{ site.baseurl }}/brainduck/terminal#configuration-file) | Raw bytes | `vt100-terminal.in`, configurable with `inputFileName` | Non-interactive
-| [88-PTR/PTP]({{ site.baseurl }}/altair8800/88-ptr-ptp) | Raw paper tape | `readerFileName` | Both
+| [88-PTR/PTP]({{ site.baseurl }}/altair8800/88-ptr-ptp) | Raw paper tape | `inputFileName` | Both
 | [88-DCDD]({{ site.baseurl }}/altair8800/88-dcdd) | Floppy disk images | `image0` … `image15`, mounted at startup | Both
 | [88-MDS]({{ site.baseurl }}/altair8800/88-mds) | Raw minidisk images | `image0` … `image15`, attached at startup | Both
 | [88-HDSK]({{ site.baseurl }}/altair8800/88-hdsk) | Hard disk images | `image0` … `image7` in MITS mode, `image0` … `image15` in SIMH mode | Both
 | [ZX Spectrum Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | TAP and TZX images | `inputFileName` starts playback. Use `automationEvents` for a sequence. | Both
 | Abstract tape ([RAM]({{ site.baseurl }}/ram/ramc-ram), [RASP]({{ site.baseurl }}/rasp/raspc-rasp)) | Tape symbols | `inputFileName` reads one symbol per UTF-8 line and replaces the tape contents after CPU reset. RAM accepts numbers and strings. RASP accepts integers. | Both
-| [Space Invaders]({{ site.baseurl }}/spaceinvaders/automation) | Held cabinet controls | `controlsFileName` reads one control per UTF-8 line. Use `COIN`, `START_1`, `START_2`, `FIRE`, `LEFT`, `RIGHT`, or `TILT`. | Both
+| [Space Invaders]({{ site.baseurl }}/spaceinvaders/automation) | Held cabinet controls | `inputFileName` reads one control per UTF-8 line. Use `COIN`, `START_1`, `START_2`, `FIRE`, `LEFT`, `RIGHT`, or `TILT`. | Both
 | [IBM PC/XT]({{ site.baseurl }}/ibmpcxt/automation) | Raw floppy and fixed disk images, ASCII keyboard input | Set `imageFileName` on each drive and `inputFileName` on the motherboard. | Both
 |---
 
@@ -172,13 +172,13 @@ For example, these bundled devices write the following files in non-interactive 
 |-|-|-
 | [ADM-3A terminal]({{ site.baseurl }}/altair8800/adm3a-terminal) | Raw terminal bytes | `adm3A-terminal.out`, configurable with `outputFileName`
 | [VT100 terminal]({{ site.baseurl }}/brainduck/terminal#configuration-file) | Raw guest bytes, including control bytes and `80h`–`FFh` | `vt100-terminal.out`, configurable with `outputFileName`
-| [88-PTR/PTP]({{ site.baseurl }}/altair8800/88-ptr-ptp) | Raw punch bytes | Set `punchFileName`
+| [88-PTR/PTP]({{ site.baseurl }}/altair8800/88-ptr-ptp) | Raw punch bytes | Set `outputFileName`
 | [Abstract tape]({{ site.baseurl }}/ram/abstract-tape) | UTF-8 lines in `position value` format | Set `outputFileName`. Tapes without file input default to a file named from the tape title.
-| [SSEM CPU]({{ site.baseurl }}/ssem/automation) | Final memory dump and register values | `ssem.out`, configurable with `snapshotFileName`
-| [Space Invaders]({{ site.baseurl }}/spaceinvaders/automation) | Final 224 × 256 PNG and game audio | Set `screenFileName` and `audioFileName`. Audio capture uses numbered WAV samples in `soundSamplesDirectory`.
+| [SSEM CPU]({{ site.baseurl }}/ssem/automation) | Final memory dump and register values | `ssem.out`, configurable with `outputFileName`
+| [Space Invaders]({{ site.baseurl }}/spaceinvaders/automation) | Final 224 × 256 PNG and game audio | Set `screenOutputFileName` and `audioOutputFileName`. Audio capture uses numbered WAV samples in `soundSamplesDirectory`.
 | [IBM PC/XT]({{ site.baseurl }}/ibmpcxt/automation) | Final visible text rows | Set `outputFileName` on the display adapter.
-| [ZX Spectrum ULA]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Final 6,912-byte `.scr` screen and beeper audio | Set `screenFileName` and `audioFileName`.
-| [ZX Spectrum AY]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | AY audio | Set `audioFileName`.
+| [ZX Spectrum ULA]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Final 6,912-byte `.scr` screen and beeper audio | Set `outputFileName` for the screen and `audioOutputFileName` for the beeper.
+| [ZX Spectrum AY]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | AY audio | Set `outputFileName`.
 |---
 
 Audio captures are 48 kHz stereo signed 16-bit little-endian PCM. The launcher flushes and closes captures during
