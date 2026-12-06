@@ -40,16 +40,16 @@ The IBM 5160 has eight 62-contact expansion slots. A card in slot J8 must assert
 On the **Emulator** tab, select **IBM PC/XT motherboard**, then **Show settings…**. Save the settings and
 **Reset** the virtual computer to apply them. [Get a compatible BIOS]({{ site.baseurl }}/ibmpcxt/software#get-the-bios-and-system-diskette).
 
-![Motherboard settings with fields for the system BIOS ROM, keyboard scan-code file, and keyboard delay]({{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-settings.png){: style="max-width: 599px; width: 100%; height: auto;" }
+![Motherboard settings with fields for the system BIOS ROM, keyboard input file, and keyboard delay]({{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-settings.png){: style="max-width: 599px; width: 100%; height: auto;" }
 
 | Setting | TOML key under `[DEVICE.settings]` | Default | What it controls |
 |:--------|:-----------------------------------|:--------|:-----------------|
 | **System BIOS ROM** | `firmwareFileName` | `"xt-bios.bin"` | Path to one raw 8, 16, 32, 40, or 64 KiB system ROM. **Browse…** filters for `.bin` and `.rom`. |
 | **Conventional RAM** | `conventionalRamKiB` | `640` | Installed conventional memory in KiB. Choose 64–640 in 64 KiB steps. |
-| **Keyboard scan-code file** | `keyboardFileName` | Empty | Optional binary XT set‑1 byte stream. **Browse…** filters for `.bin` and `.raw`. |
-| **Keyboard delay** | `keyboardDelayMillis` | `2500` | Emulated milliseconds from reset before replay can begin. Range `0`–`2147483647`. Spinner step `100` ms. |
+| **Input file name** | `inputFileName` | Empty | Optional [ASCII keyboard input file]({{ site.baseurl }}/ibmpcxt/automation#send-keystrokes). **Browse…** filters for `.txt`. |
+| **Input delay** | `inputDelayMillis` | `2500` | Emulated milliseconds from reset before typing starts. Range `0`–`2147483647`. Spinner step `100` ms. |
 
-- Relative paths start at emuStudio's working directory. **Save** validates the ROM size, the scan-code file, and the delay. **Cancel** discards edits.
+- Relative paths start at emuStudio's working directory. **Save** validates the ROM size, the keyboard input file, and the delay. **Cancel** discards edits.
 - To reload different ROM bytes at the **same path**, reopen the virtual computer. Reset reloads the system ROM when its configured path changes to an existing file, and reloads the keyboard script each time.
 - If the BIOS file is missing at startup, the GUI opens with an idle reset vector so you can set a ROM. Headless initialization fails. A blank BIOS setting or unsupported size is a configuration error.
 - Set the fixed-disk ROM in [PC Hard Disk settings]({{ site.baseurl }}/ibmpcxt/pc-disk#configure-the-option-rom-and-cpu-connection). Reopen the virtual computer after changing the option ROM or the [display adapter]({{ site.baseurl }}/ibmpcxt/pc-video#switch-the-adapter-to-mda).
@@ -230,7 +230,7 @@ The physical 5160 uses a 5-pin DIN connector for its XT keyboard.
 | Queue full | The host queue holds 64 pending bytes, plus the separate latch. New host bytes are dropped when the queue is full. |
 | Clock released and latch empty | Delivers the next byte and raises IRQ 1. Reading `60h` leaves the latch intact. |
 | Hold clock low for at least 6 emulated ms, then release | Clears the latch. After about 2 emulated ms with the clock released, the self-test byte `AAh` goes ahead of pending keys. |
-| Script delay expires | The next raw script byte can enter an empty latch after pending host bytes. The script paces bytes at least 20 emulated ms apart and restarts from byte 0 on reset. |
+| Input delay expires | The next scan code from the keyboard input file can enter an empty latch after pending host bytes. The script sends scan codes at least 20 emulated ms apart and restarts on reset. |
 
 The monitor maps the following host keys. Ranges list consecutive make codes in the order shown.
 
