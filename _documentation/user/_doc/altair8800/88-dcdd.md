@@ -102,7 +102,7 @@ unselected drive. The **Port 1** display shows a letter when its corresponding s
 Use the [88-MDS]({{ site.baseurl }}/altair8800/88-mds) for 5.25-inch Altair minidisks. The two controllers
 share the default ports `08h`–`0Ah`.
 
-![88-DCDD drive settings with numbered drive selection, image path, browse and unmount actions, geometry, defaults and Save]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-drive-settings.png?capture=2){: style="max-width: 643px; width: 100%; height: auto;" }
+![88-DCDD Drive settings with Create CP/M Image between Browse and Unmount]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-drive-settings.png?capture=3){: style="max-width: 641px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -110,12 +110,24 @@ share the default ports `08h`–`0Ah`.
 | <span class="circle">1</span> | **Drive selector**. Choose which of the sixteen drives to configure. |
 | <span class="circle">2</span> | **Image**. Enter the selected drive’s disk-image path. |
 | <span class="circle">3</span> | **Browse**. Choose a disk image. |
-| <span class="circle">4</span> | **Mount / Unmount**. Insert or eject the selected drive's image. |
-| <span class="circle">5</span> | **Unmount all**. Unmount every drive. |
-| <span class="circle">6</span> | **Sectors per track**. Set the image’s track geometry. |
-| <span class="circle">7</span> | **Sector size**. Set the number of bytes in each sector. |
-| <span class="circle">8</span> | **Set default**. Restore the standard geometry. |
-| <span class="circle">9</span> | **Save**. Apply and save the drive settings. |
+| <span class="circle">4</span> | **Create CP/M Image**. Create a blank CP/M disk image. |
+| <span class="circle">5</span> | **Mount / Unmount**. Insert or eject the selected drive's image. |
+| <span class="circle">6</span> | **Unmount all**. Unmount every drive. |
+| <span class="circle">7</span> | **Sectors per track**. Set the image’s track geometry. |
+| <span class="circle">8</span> | **Sector size**. Set the number of bytes in each sector. |
+| <span class="circle">9</span> | **Set default**. Restore the standard geometry. |
+| <span class="circle">10</span> | **Save**. Apply and save the drive settings. |
+
+### Create a blank CP/M image {#create-cpm-image}
+
+1. In **Drive settings**, select the drive and set its geometry. A standard 8-inch image uses 32 sectors per track
+   and 137 bytes per sector.
+2. Choose **Create CP/M Image**. The list shows formats that match the drive geometry. Choose the format your
+   CP/M system expects, then select a new filename. emuStudio refuses to overwrite an existing file.
+3. If the drive is empty, the new path appears in **Image**. Choose **Mount**, then **Save**, to use the disk.
+   If a disk is already mounted, it stays in the drive. Use **Browse** on an empty drive to select the new image.
+
+The new image is a data disk. Boot CP/M from a separate system disk.
 
 ## CPU port settings {#cpu-ports-settings}
 
@@ -372,8 +384,11 @@ readdata: db 0
 ## CP/M support {#experimental-cpm-support}
 
 The bundled `88-dcdd` command-line tool can list, extract, copy, and remove files on CP/M disk images. It also
-creates blank CP/M data disks. Run it from the emuStudio installation directory so it can find
-`examples/altair8800/cpm-formats.toml`, or supply a formats file with `-F`.
+creates blank CP/M data disks. **Create CP/M Image** and the command-line tool both read the standalone
+`examples/altair8800/cpm-formats.toml` file from the emuStudio installation.
+
+Run the installed `bin/88-dcdd` launcher from any working directory. On Windows, use `bin\88-dcdd.bat`.
+To use a different catalog with the command-line tool, pass `-F FILE` or `--format-file FILE`.
 
 Run `bin/88-dcdd -l` to list profile IDs. Choose a profile for the specific image, since disks running the same
 version of CP/M can use different layouts.
@@ -414,7 +429,7 @@ Choose the profile your guest expects and give the formatter a new filename:
 bin/88-dcdd -f cpm2-simh -i blank.dsk cpmfs format
 ```
 
-This profile creates an empty 69-track CP/M data image without boot files or system software. The tool refuses
+This profile creates an empty 70-track CP/M data image without boot files or system software. The tool refuses
 to overwrite an existing file. Mount the new image in a spare drive and boot from your system disk in drive A.
 
 ### Disk formats

@@ -54,7 +54,7 @@ Use this setup for CP/M 2.2, related CP/M systems and the applications in this s
 | <span class="circle">8</span> | **Default data ports**. Restore the standard data mapping. |
 | <span class="circle">9</span> | **Save**. Apply and save both port lists. |
 
-![88-DCDD mounted system disk and sector settings]({{ site.baseurl }}/assets/altair8800/software-88-dcdd-settings.png){: style="max-width: 678px; width: 100%; height: auto;" }
+![88-DCDD Drive settings with a mounted disk and the Create CP/M Image button]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-drive-settings.png?capture=3){: style="max-width: 641px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -62,12 +62,13 @@ Use this setup for CP/M 2.2, related CP/M systems and the applications in this s
 | <span class="circle">1</span> | **Drive selector**. Choose which of the sixteen drives to configure. |
 | <span class="circle">2</span> | **Image**. Enter the selected drive’s disk-image path. |
 | <span class="circle">3</span> | **Browse**. Choose a disk image. |
-| <span class="circle">4</span> | **Mount**. Set whether the selected image is mounted. |
-| <span class="circle">5</span> | **Unmount all**. Unmount every drive. |
-| <span class="circle">6</span> | **Sectors per track**. Set the image’s track geometry. |
-| <span class="circle">7</span> | **Sector size**. Set the number of bytes in each sector. |
-| <span class="circle">8</span> | **Set default**. Restore the standard geometry. |
-| <span class="circle">9</span> | **Save**. Apply and save the drive settings. |
+| <span class="circle">4</span> | **Create CP/M Image**. Create a blank CP/M disk image. |
+| <span class="circle">5</span> | **Mount / Unmount**. Insert or eject the selected drive's image. |
+| <span class="circle">6</span> | **Unmount all**. Unmount every drive. |
+| <span class="circle">7</span> | **Sectors per track**. Set the image’s track geometry. |
+| <span class="circle">8</span> | **Sector size**. Set the number of bytes in each sector. |
+| <span class="circle">9</span> | **Set default**. Restore the standard geometry. |
+| <span class="circle">10</span> | **Save**. Apply and save the drive settings. |
 
 ### CP/M 2.2
 
@@ -276,15 +277,16 @@ Use any of these to manipulate CP/M images:
 
 #### Using the bundled disk tool
 
-Stop emulation and unmount the working image before host-side changes. Run the tool from the emuStudio installation
-directory, where `examples/altair8800/cpm-formats.toml` is available:
+Stop emulation and unmount the working image before host-side changes. You can run the launcher from any directory.
+It reads `examples/altair8800/cpm-formats.toml` from the emuStudio installation.
 
 ```sh
-cd /path/to/emuStudio
-bin/88-dcdd -l
-bin/88-dcdd -f cpm3-simh -i /path/to/cpm2-work.dsk cpmfs ls
-bin/88-dcdd -f cpm3-simh -i /path/to/cpm2-work.dsk cpmfs copy /path/to/HELLO.BAS cpm://HELLO.BAS
+"/path/to/emuStudio/bin/88-dcdd" -l
+"/path/to/emuStudio/bin/88-dcdd" -f cpm3-simh -i /path/to/cpm2-work.dsk cpmfs ls
+"/path/to/emuStudio/bin/88-dcdd" -f cpm3-simh -i /path/to/cpm2-work.dsk cpmfs copy /path/to/HELLO.BAS cpm://HELLO.BAS
 ```
+
+To start with an empty data disk, [create a blank CP/M image in Drive settings]({{ site.baseurl }}/altair8800/88-dcdd#create-cpm-image).
 
 Use **`cpm3-simh` for Schorn's `cpm2.dsk` and most application disks**, `cpm2-simh` for `altcpm.dsk`, and
 `cpm1-simh` for the CP/M 1.4 system disk. Match the profile to the image before writing. A directory listing alone
