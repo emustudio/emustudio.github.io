@@ -67,3 +67,30 @@ You can wire plugins manually and save the schema when warnings remain.
 
 With no drawing tool active, drag an intermediate point to move it. Drag a line segment to add another point, or
 right-click an existing point to remove it.
+
+### Keep tape roles stable
+
+The bundled RAM and RASP computers bind each tape role to a specific device instance. You can reorder the devices
+in the computer's TOML file and each tape keeps its role. The schema editor checks and saves these bindings.
+
+To add a binding in a custom computer, edit the corresponding `[[connections]]` entry in its TOML file. For example,
+on the RASP output connection with the tape at `from` and the CPU at `to`, add the following:
+
+```toml
+[[connections.context_bindings]]
+requester = "to"
+interface = "net.emustudio.plugins.device.abstracttape.api.AbstractTapeContext"
+required_index = 1
+provided_index = 0
+```
+
+`requester` identifies the CPU endpoint. Use `"from"` when the CPU is the connection's source. A connection must
+be bidirectional for a requester at `to`. The `required_index` comes from the CPU's descriptor, and
+`provided_index` comes from the tape's descriptor. Abstract tape uses provider index `0` for every instance.
+
+| Computer | Required indexes |
+| --- | --- |
+| RAM | `0` storage, `1` input, `2` output |
+| RASP | `0` input, `1` output |
+
+Existing configurations without bindings continue to select tapes by device order.
