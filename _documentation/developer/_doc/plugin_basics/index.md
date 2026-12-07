@@ -40,6 +40,8 @@ Use the actual filename when setting the plugin's `path` in a computer configura
 
 emuStudio reads `META-INF/emustudio/plugin.toml` from the plugin JAR and instantiates the class named in `pluginClass`.
 
+- Define the plugin's `title`, `description`, `documentationUrl`, `version`, and `copyright` in the descriptor.
+  emuStudio uses this file as the sole source of plugin metadata.
 - The root class must implement [CPU][cpu]{:target="_blank"}, [Device][device]{:target="_blank"},
   [Memory][memory]{:target="_blank"}, or [Compiler][compiler]{:target="_blank"}.
 - Set `type` to `cpu`, `device`, `memory`, or `compiler` to match the interface.
@@ -60,6 +62,9 @@ public class SamplePlugin extends AbstractPlugin implements Device {
 ```
 
 [AbstractPlugin][abstractPlugin]{:target="_blank"} stores the constructor arguments in three protected fields.
+
+Use `getPluginDescriptor()` to read metadata from a plugin instance. To read a descriptor before creating the plugin,
+use `PluginDescriptor.forClass(...)` when the class is available or `PluginDescriptor.read(...)` when you have its JAR.
 
 - Pass the assigned `pluginID` to operations that identify the caller, such as registering or looking up a context.
 - Use `applicationApi` to access host services such as the context pool, dialogs, and shared Swing controls.
