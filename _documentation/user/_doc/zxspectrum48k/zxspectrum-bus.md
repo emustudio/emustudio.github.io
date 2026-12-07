@@ -10,24 +10,15 @@ permalink: /zxspectrum48k/zxspectrum-bus
 
 # ZX Spectrum Bus
 
-The Spectrum bus connects the Z80, byte memory, and peripheral devices. Use this reference to understand memory and I/O contention, floating bus reads, and interrupt timing.
+The Spectrum bus applies the virtual computer's memory layout and timing. The examples on this page show the
+PAL 48K models. Choose a bundled virtual computer to use the timing and peripherals of another model.
+[Models and ROM setup]({{ site.baseurl }}/zxspectrum48k/models)
 
-The `zxspectrum-bus` plugin acts as a proxy between the Z80 CPU, operating memory, and all ZX Spectrum peripheral
-devices. It wraps the `byte-mem` memory plugin and the `z80-cpu` plugin, adding the timing behaviors that make the
-ZX Spectrum unique:
+## Set ROM paths
 
-- **Memory contention** — delays CPU access to addresses `0x4000`–`0x7FFF` when the ULA is fetching screen data
-- **I/O port contention** — delays CPU I/O accesses depending on the port address
-- **Floating bus** — reading an unattached port during a ULA fetch returns the data byte the ULA is currently reading
-- **Interrupt duration** — holds the INT signal low for 32 T-states at each frame boundary
-
-The bus has no device window or settings dialog. Configure its hardware model in the computer config file:
-
-| Key | Type | Default | Supported value |
-|---|---|---|---|
-| `model` | String | `"ZX_SPECTRUM_48K"` | `"ZX_SPECTRUM_48K"` |
-
-Only the 48K model is implemented.
+In **Edit computer**, select **ZX Spectrum Bus**, then choose the file for each **ROM** row. The computer's TOML
+file stores the paths as `rom0FileName` through `rom3FileName` in the `zxspectrum-bus` device settings. Keep the
+bundled `model` value for the virtual computer you selected.
 
 ## Memory contention
 
@@ -117,8 +108,7 @@ The ZX Spectrum 48K produces exactly 312 lines per frame, each taking 224 T-stat
 | **Total frame** | **312** | **69,888**
 |---
 
-The bundled computer configuration sets `frequency_khz = 3500`. The live clock comes from the CPU context.
-At 3.5 MHz, the frame rate is approximately **50.08 Hz**.
+The PAL 48K models run the Z80 at 3.5 MHz for approximately **50.08 frames per second**.
 
 ## Interrupts
 

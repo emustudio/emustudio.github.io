@@ -1,7 +1,7 @@
 ---
 layout: default
 title: ZX Spectrum 48K
-description: "ZX Spectrum 48K emulator in emuStudio — emulate the classic Sinclair home computer with Zilog Z80 CPU, ULA chip, and audio tape support."
+description: "Set up Sinclair, Amstrad, Timex, Pentagon, and Didaktik ZX Spectrum virtual computers in emuStudio."
 nav_order: 5
 has_children: true
 permalink: /zxspectrum48k/
@@ -9,9 +9,11 @@ permalink: /zxspectrum48k/
 
 {% include analytics.html category="ZXSpectrum48K" %}
 
-# ZX Spectrum 48K
+# ZX Spectrum
 
-Open **ZX Spectrum 48K + AY** to run Sinclair BASIC, load cassette programs, or test Z80 code. Supply a compatible 16 KiB ROM. Use the tape, display, audio, and joystick guides for the corresponding peripherals.
+Choose a bundled virtual computer for your Spectrum software. See the [model and ROM setup guide]({{ site.baseurl }}/zxspectrum48k/models) for the full list and setup steps. The [software guide]({{ site.baseurl }}/zxspectrum48k/software) covers 48K tape loading and the bundled examples.
+
+Use the [ZX Spectrum +3 Disk guide]({{ site.baseurl }}/zxspectrum48k/zxspectrum-plus3-disk) for DSK images or the [Beta 128 Disk guide]({{ site.baseurl }}/zxspectrum48k/zxspectrum-beta128) for Pentagon TRD images and the host file tool.
 
 The [ZX Spectrum][zxspectrum]{:target="_blank"} is an 8-bit home computer developed by [Sinclair Research][sinclair]{:target="_blank"}
 and released in the United Kingdom in 1982. Designed by Rick Dickinson with electronics by Richard Altwasser and
@@ -46,21 +48,14 @@ Basic configuration of ZX Spectrum 48K:
 |Keyboard | 40-key rubber keyboard (8 half-rows × 5 keys)
 |---
 
-## ZX Spectrum 48K for emuStudio
+## ZX Spectrum 48K + AY
 
-In emuStudio, ZX Spectrum 48K is emulated using the Zilog Z80 CPU, byte-based operating memory, and five specialized
-device plugins:
+The bundled **ZX Spectrum 48K + AY** virtual computer adds AY sound and a Kempston interface to the 48K Spectrum.
 
-- [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) — a proxy between CPU, memory, and devices
-  implementing memory/I/O contention and floating bus behavior
-- [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) — the ULA chip emulation providing video display,
-  keyboard input, and beeper audio
-- [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) — a cassette tape deck emulation supporting
-  TAP and TZX tape image files
-- [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) — the AY-3-8910 programmable sound
-  generator providing 3-channel music and sound effects
-- [Kempston Joystick]({{ site.baseurl }}/zxspectrum48k/kempston-joystick) — joystick controls for compatible games
-  using the host keyboard or a Linux gamepad
+- [Spectrum display]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) for video, keyboard, and beeper controls
+- [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player) for TAP and TZX cassette images
+- [AY-3-8910]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) for three-channel music and sound effects
+- [Kempston Joystick]({{ site.baseurl }}/zxspectrum48k/kempston-joystick) for keyboard or Linux gamepad controls
 
 The schema shows how the devices connect to the Spectrum bus.
 
@@ -69,19 +64,18 @@ The schema shows how the devices connect to the Spectrum bus.
 ### Getting started
 
 1. Use `config/ZxSpectrum48K.toml` from the [emuStudio distribution](/download/).
-   The virtual computer is named **ZX Spectrum 48K + AY** in the computer selector.
-2. Place a legal 16 KB ZX Spectrum ROM image named `48.rom` in the installation directory, or set `imageName0`
-   in `[MEMORY.settings]` to its path. The virtual computer loads the image at address `0x0000`,
-   and protects `0x0000`–`0x3FFF` as ROM.
-3. Start the configured computer from the installation directory with
-   `./emuStudio -cf config/ZxSpectrum48K.toml`.
-4. In **Emulator → Peripheral devices**, select `zxspectrum-ula` and click **Show device** to open its display and
-   keyboard. Click **Run** to boot BASIC. To load cassette software, open `audiotape-player` and select a TAP or TZX file.
+2. Supply your own 16 KiB `48.rom` in the working directory. To use a different path, open **Edit computer**,
+   choose **ZX Spectrum Bus**, select the **ROM 0 (16 KiB)** row, and click **Browse…**. In TOML, set
+   `rom0FileName` in the device named `zxspectrum-bus`.
+3. Open **ZX Spectrum 48K + AY** in the startup dialog or run `./emuStudio -cf config/ZxSpectrum48K.toml`
+   from the installation directory.
+4. Open **ZX Spectrum ULA** through **Emulator → Peripheral devices → Show device…** and click **Run** to boot BASIC.
+   To load a cassette, open **Audio Tape Player** and select a TAP or TZX file.
 
 The bundled computer configuration uses Sinclair 128K-style AY wiring. Use
 [AY settings]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip#configure-ay-ports) to choose another preset or
 enter custom ports. If the host audio output is unavailable, the virtual computer runs with silent AY playback.
-If the ROM does not load, check that `imageName0` names your own readable 16 KB file. Relative image paths are resolved
+If the ROM does not load, check that `rom0FileName` names your own readable 16 KiB file. Relative image paths are resolved
 from the working directory; start emuStudio from the installation directory when using the default `48.rom` path.
 
 The assembler used for the ZX Spectrum is [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80), which is the same
@@ -89,15 +83,5 @@ assembler plugin used for the Altair8800 with Zilog Z80 CPU. The CPU plugin is d
 [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu), and the memory under
 [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem).
 
-### Requirements
-
-The ZX Spectrum 48K emulation requires a 16 KB ROM image. Obtain a copy you are permitted to use; the archive's
-[Amstrad permission correspondence][permission]{:target="_blank"} describes redistribution for emulation.
-Configure the image in `byte-mem` to load at address `0x0000` at startup.
-
-Each plugin is described in further sections.
-
-
 [zxspectrum]: https://en.wikipedia.org/wiki/ZX_Spectrum
 [sinclair]: https://en.wikipedia.org/wiki/Sinclair_Research
-[permission]: https://groups.google.com/g/comp.sys.amstrad.8bit/c/HtpBU2Bzv_U/m/HhNDSU3MksAJ

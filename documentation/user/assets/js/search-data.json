@@ -763,7 +763,7 @@
   },"127": {
     "doc": "Device \"audio-ay3_8910-chip\"",
     "title": "Audio output",
-    "content": "The chip generates audio at a fixed sample rate of 48 kHz, stereo (2 channels). The three tone channels are mixed equally and converted to 16-bit PCM. The output uses a common 16-step logarithmic amplitude approximation table to model the real chip’s non-linear DAC behavior. The audio is driven by CPU T-state timing — the chip receives cycle notifications from the CPU and advances its internal generators accordingly. This ensures accurate pitch regardless of emulation speed. During windowed emulation, the AY device opens host audio by default. In headless automation, set device:audio-ay3_8910-chip.audioFileName with --set to save signed 16-bit little-endian stereo PCM. Tone, noise, and envelope generators use the CPU clock in hertz and keep their divider state between audio buffers. Writing R13 restarts all envelope shapes with their documented continue, attack, alternate, and hold behavior. ",
+    "content": "The chip generates audio at a fixed sample rate of 48 kHz, stereo (2 channels). The three tone channels are mixed equally and converted to 16-bit PCM. The output uses a common 16-step logarithmic amplitude approximation table to model the real chip’s non-linear DAC behavior. The audio is driven by CPU T-state timing — the chip receives cycle notifications from the CPU and advances its internal generators accordingly. This ensures accurate pitch regardless of emulation speed. During windowed emulation, the AY device opens host audio by default. In headless automation, set device:audio-ay3_8910-chip.outputFileName with --set to save signed 16-bit little-endian stereo PCM. Tone, noise, and envelope generators use the CPU clock in hertz and keep their divider state between audio buffers. Writing R13 restarts all envelope shapes with their documented continue, attack, alternate, and hold behavior. ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/audio-ay3_8910-chip#audio-output",
     "relUrl": "/zxspectrum48k/audio-ay3_8910-chip#audio-output"
   },"128": {
@@ -1003,7 +1003,7 @@
   },"167": {
     "doc": "Automation",
     "title": "Automation",
-    "content": "Run the ZX Spectrum with device windows for an interactive session or use headless automation for a configured tape or assembly program. Provide the ROM and any tape images before starting. Interactive automation can show the ZX Spectrum display and tape player windows. During regular emulation, start configured tape events from the tape player’s Events tab. With --no-gui, set device:zxspectrum-ula.screenFileName to save a .scr screen. Set device:zxspectrum-ula.audioFileName or device:audio-ay3_8910-chip.audioFileName to capture beeper or AY PCM, respectively. Headless audio capture works without host audio playback. ",
+    "content": "Run the ZX Spectrum with device windows for an interactive session or use headless automation for a configured tape or assembly program. Provide the ROM and any tape images before starting. Interactive automation can show the ZX Spectrum display and tape player windows. During regular emulation, start configured tape events from the tape player’s Events tab. With --no-gui, set device:zxspectrum-ula.outputFileName to save a .scr screen. Set device:zxspectrum-ula.audioOutputFileName or device:audio-ay3_8910-chip.outputFileName to capture beeper or AY PCM, respectively. Headless audio capture works without host audio playback. ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/automation#automation",
     "relUrl": "/zxspectrum48k/automation#automation"
   },"168": {
@@ -2413,13 +2413,13 @@
   },"402": {
     "doc": "Software and examples",
     "title": "Loading software from tape",
-    "content": "Many original ZX Spectrum games and programs are available as TAP or TZX files. To load them: . | Ensure the 48K ROM is loaded in memory | Start the emulation | Open the Audio Tape Player | Browse to the directory containing your tape files | Select and load the tape file | In the ZX Spectrum display, type LOAD \"\" and press ENTER | Click Play in the tape player | Wait for the program to load (you will see the characteristic loading stripes on screen) | . ",
+    "content": "Many original ZX Spectrum games and programs are available as TAP or TZX files. To load them: . | Choose a 48K preset and set its ROM path. | Open the Spectrum display and click Run to boot Sinclair BASIC. | Open the Audio Tape Player. Browse to your tape directory, select the TAP or TZX file, and click Load. | Click inside the Spectrum display. At the BASIC prompt, press J to enter LOAD, then press Ctrl+P twice for the two quotation marks. Press Enter to run LOAD \"\". | Click Play in the tape player. Loading stripes may appear while the tape plays. Wait for the program to start. | . ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/software#loading-software-from-tape",
     "relUrl": "/zxspectrum48k/software#loading-software-from-tape"
   },"403": {
     "doc": "Software and examples",
     "title": "Classic 48K games",
-    "content": "These gameplay screenshots come from emuStudio running the ZX Spectrum 48K. The archive pages provide tape images and instructions. Manic Miner . Matthew Smith’s 1983 platform game sends Miner Willy through underground caverns to collect keys before his air runs out. Manic Miner archive . Jet Set Willy . In the 1984 sequel, Willy explores his mansion to clear up after a party. Use the archive’s color code sheet if your tape asks for a code. Jet Set Willy archive . Head over Heels . Ocean’s 1987 isometric adventure lets you switch between two characters with different abilities to solve room puzzles. Head over Heels archive . ",
+    "content": "These gameplay screenshots come from emuStudio running the ZX Spectrum 48K. The archive pages provide tape images and instructions. Manic Miner . Matthew Smith’s 1983 platform game sends Miner Willy through underground caverns to collect keys before his air runs out. Manic Miner archive . Jet Set Willy . In the 1984 sequel, Willy explores his mansion to clear up after a party. Use the archive’s color code sheet if your tape asks for a code. Jet Set Willy archive . Head over Heels . Ocean’s 1987 isometric adventure lets you switch between two characters with different abilities to solve room puzzles. Head over Heels archive . Kontrabant . Žiga Turk and Matevž Kmet’s 1984 Slovenian text adventure sends you looking for the parts of a home computer. Tape archive and original instructions . | Extract Kontrabant.tzx from the archive and open Sinclair ZX Spectrum 48K Issue 3 with its 48K ROM. | Follow the tape loading steps. Leave the tape playing through the illustrated title screen. At normal speed, the Slovenian welcome screen appears after about five minutes. | Click inside the Spectrum display and press A to reach the game prompt. Type VEN and press Enter to go outside. | . ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/software#classic-48k-games",
     "relUrl": "/zxspectrum48k/software#classic-48k-games"
   },"404": {
@@ -2890,5 +2890,11 @@
     "content": " ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-ula",
     "relUrl": "/zxspectrum48k/zxspectrum-ula"
+  },"482": {
+    "doc": "Models and ROM setup",
+    "title": "Run tape and disk software",
+    "content": "Open ZX Spectrum ULA from Emulator → Peripheral devices → Show device… and click Run. For a TAP or TZX file, open Audio Tape Player and choose the tape. Start the tape after choosing the ROM menu’s tape loader or entering LOAD \"\" from 48K BASIC. Choose software that fits the model’s RAM and timing. A 16K program must fit in 16 KiB, and 48K NTSC has different frame timing from the UK 48K models. The tape loading walkthrough shows the keyboard sequence for 48K BASIC. Try Kontrabant for a complete tape-loading example on Sinclair ZX Spectrum 48K Issue 3. For a +3 disk, mount a DSK image and choose Loader. On the Pentagon, mount a TRD image and choose TR-DOS. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/models#run-tape-and-disk-software",
+    "relUrl": "/zxspectrum48k/models#run-tape-and-disk-software"
   }
 }

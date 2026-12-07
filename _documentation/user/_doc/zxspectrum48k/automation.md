@@ -21,27 +21,20 @@ beeper or AY PCM, respectively. Headless audio capture works without host audio 
 
 ## Computer config file {#configuration-file}
 
-The ZX Spectrum 48K computer config file is `config/ZxSpectrum48K.toml`. The key settings are:
+The examples use the **ZX Spectrum 48K + AY** virtual computer in `config/ZxSpectrum48K.toml`. To run
+another bundled model, provide its ROMs and select its TOML file. [Models and ROM setup]({{ site.baseurl }}/zxspectrum48k/models)
 
-### Memory (`byte-mem`) settings
+### ROM settings
 
-The most important setting is loading the 16 KB ROM image at startup. This is configured in the `[MEMORY.settings]`
-section:
+Set `rom0FileName` in the `zxspectrum-bus` device settings to a raw 16 KiB ROM file. The default `48.rom`
+resolves from the directory where you start emuStudio. You can also override the path for a single run.
 
-|---
-| Setting | Description
-|-|-
-| `imageName0` | Path to the 16 KB ROM file (e.g. `examples/zxspectrum-48k/48.rom`)
-| `imageAddress0` | Load address for the ROM (must be `0`)
-|---
+{:.code-example}
+```sh
+--set 'device:zxspectrum-bus.rom0FileName="/path/to/48.rom"'
+```
 
-### CPU (`z80-cpu`) settings
-
-|---
-| Setting | Default | Description
-|-|-|-
-| `frequency_khz` | 4000 | CPU plugin default in kHz; the bundled Spectrum computer configuration sets 3500 (3.5 MHz)
-|---
+The virtual computer uses the clock speed of the selected model. The PAL 48K examples run at 3.5 MHz.
 
 ## Tape automation
 
@@ -90,15 +83,15 @@ next event runs. The CPU must be running for tape pulses to advance; loading a t
 
 The following command runs the ZX Spectrum 48K emulator in interactive automation mode with a beeper example:
 
-    ./emuStudio -cf config/ZxSpectrum48K.toml --input-file examples/zx-spectrum/twinkle_beeper.asm auto
+    ./emuStudio automation -cf config/ZxSpectrum48K.toml --input-file examples/zx-spectrum/twinkle_beeper.asm --program-location 32768
 
 - emuStudio opens the ZX Spectrum 48K + AY virtual computer from the computer config file `config/ZxSpectrum48K.toml`
-- input file for compiler is the beeper example
-- (`auto`) automatic emulation will be executed (interactive mode — display and devices will be shown)
+- The assembler loads the beeper example at address 32768.
+- Automation starts execution there and opens the device windows.
 
 For a bounded non-interactive run:
 
-    ./emuStudio -cf config/ZxSpectrum48K.toml --input-file examples/zx-spectrum/twinkle_beeper.asm auto --no-gui --waitmax 5000
+    ./emuStudio automation -cf config/ZxSpectrum48K.toml --input-file examples/zx-spectrum/twinkle_beeper.asm --program-location 32768 --no-gui --waitmax 5000
 
 The deadline bounds execution if the program keeps running. With interrupts disabled, the example’s `HALT` stops
 the CPU; with interrupts enabled, interrupts can resume its loop.
