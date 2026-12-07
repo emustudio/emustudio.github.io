@@ -73,9 +73,10 @@ Use this setup for CP/M 2.2, related CP/M systems and the applications in this s
 ### CP/M 2.2
 
 Schorn's [CP/M 2.2 archive][pkg-cpm2]{:target="_blank"} supplies `cpm2.dsk`, utilities and SIMH support.
-Use this disk for the application tables below.
+Use this disk for the application tables below. The bundled SIMH boot loader comes with its source and license
+under `media/altair8800/boot/`.
 
-1. Reset. Load `examples/altair8800/boot/mdbl.bin` at `0xFF00` through byte-memory.
+1. Reset. Load `media/altair8800/boot/mdbl.bin` at `0xFF00` through byte-memory.
 2. Mount `cpm2.dsk` in 88-DCDD drive `A:`. For Pascal MT+, PROLOGZ or SPL, mount `app.dsk` in `B:`.
 3. Jump to `0xFF00` and run. At `A>`, type `DIR` or `LS`. To inspect `app.dsk`, type `B:` then `DIR`.
 
@@ -109,17 +110,17 @@ For packages with SIMH hard disks, configure 88-HDSK as described in the next su
 |-|-|-
 | [CP/M 1.4][pkg-cpm1]{:target="_blank"} | `cpm1.dsk` in A:; `cpm1b.dsk` in B: | `cpm1rom.com` from the package
 | [Burcon CP/M][pkg-burcon]{:target="_blank"} | `cpm.dsk` in A:; `sysgen.dsk` in B: | `dbl.bin` from the package
-| [Personal CP/M][pkg-pcpm]{:target="_blank"} | `pcpm.dsk` in A: | `examples/altair8800/boot/mdbl.bin`
-| [DOS+][pkg-dosplus]{:target="_blank"} | `dosplus.dsk` in A:; optional SIMH `i.dsk` in drive 0 (I:) | `examples/altair8800/boot/mdbl.bin`
-| [NovaDOS][pkg-novados]{:target="_blank"} | `novados.dsk` in A:; `novadosb.dsk` in B: | `examples/altair8800/boot/mdbl.bin`
-| [P2DOS][pkg-p2dos]{:target="_blank"} | `p2dos.dsk` in A:; `p2dosb.dsk` in B:; optional SIMH `i.dsk` in drive 0 (I:) | `examples/altair8800/boot/mdbl.bin`
-| [QP/M 2.7][pkg-qpm]{:target="_blank"} | `qpm.dsk` in A: | `examples/altair8800/boot/mdbl.bin`
-| [SuperDOS][pkg-superdos]{:target="_blank"} | `superdos.dsk` in A:; `superdosb.dsk` in B: | `examples/altair8800/boot/mdbl.bin`
-| [Z80DOS][pkg-z80dos]{:target="_blank"} | `z80dos.dsk` in A:; `z80dosb.dsk` in B: | `examples/altair8800/boot/mdbl.bin`
-| [ZSDOS][pkg-zsdos]{:target="_blank"} | `zsdos.dsk` in A:; optional SIMH `i.dsk` in drive 0 (I:) | `examples/altair8800/boot/mdbl.bin`
-| [NZ-COM][pkg-nzcom]{:target="_blank"} | `nzcom.dsk` in A:; `nzcomb.dsk` in B:; optional SIMH `i.dsk` in drive 0 (I:) | `examples/altair8800/boot/mdbl.bin`; then `STARTZCM`
-| [TurboDOS 1.22P][pkg-turbodos]{:target="_blank"} | package `cpm2.dsk` in A:; SIMH `i.dsk` and `j.dsk` (drive 0 = I:, drive 1 = J:) | `examples/altair8800/boot/mdbl.bin`; then `TURBODOS`
-| [ZCPR3][pkg-zcpr3]{:target="_blank"} | package `cpm2.dsk` in A:; SIMH `i.dsk` and `j.dsk` (drive 0 = I:, drive 1 = J:) | `examples/altair8800/boot/mdbl.bin`; consult package notes before replacing the CCP
+| [Personal CP/M][pkg-pcpm]{:target="_blank"} | `pcpm.dsk` in A: | `media/altair8800/boot/mdbl.bin`
+| [DOS+][pkg-dosplus]{:target="_blank"} | `dosplus.dsk` in A:; optional SIMH `i.dsk` in drive 0 (I:) | `media/altair8800/boot/mdbl.bin`
+| [NovaDOS][pkg-novados]{:target="_blank"} | `novados.dsk` in A:; `novadosb.dsk` in B: | `media/altair8800/boot/mdbl.bin`
+| [P2DOS][pkg-p2dos]{:target="_blank"} | `p2dos.dsk` in A:; `p2dosb.dsk` in B:; optional SIMH `i.dsk` in drive 0 (I:) | `media/altair8800/boot/mdbl.bin`
+| [QP/M 2.7][pkg-qpm]{:target="_blank"} | `qpm.dsk` in A: | `media/altair8800/boot/mdbl.bin`
+| [SuperDOS][pkg-superdos]{:target="_blank"} | `superdos.dsk` in A:; `superdosb.dsk` in B: | `media/altair8800/boot/mdbl.bin`
+| [Z80DOS][pkg-z80dos]{:target="_blank"} | `z80dos.dsk` in A:; `z80dosb.dsk` in B: | `media/altair8800/boot/mdbl.bin`
+| [ZSDOS][pkg-zsdos]{:target="_blank"} | `zsdos.dsk` in A:; optional SIMH `i.dsk` in drive 0 (I:) | `media/altair8800/boot/mdbl.bin`
+| [NZ-COM][pkg-nzcom]{:target="_blank"} | `nzcom.dsk` in A:; `nzcomb.dsk` in B:; optional SIMH `i.dsk` in drive 0 (I:) | `media/altair8800/boot/mdbl.bin`; then `STARTZCM`
+| [TurboDOS 1.22P][pkg-turbodos]{:target="_blank"} | package `cpm2.dsk` in A:; SIMH `i.dsk` and `j.dsk` (drive 0 = I:, drive 1 = J:) | `media/altair8800/boot/mdbl.bin`; then `TURBODOS`
+| [ZCPR3][pkg-zcpr3]{:target="_blank"} | package `cpm2.dsk` in A:; SIMH `i.dsk` and `j.dsk` (drive 0 = I:, drive 1 = J:) | `media/altair8800/boot/mdbl.bin`; consult package notes before replacing the CCP
 |---
 
 CP/M 1.4's `cpm1dev.dsk` is a separate CP/M 2.2 development disk: mount it in `A:` and boot with `mdbl.bin`
@@ -143,7 +144,7 @@ These images use the SIMH interface; the MITS Hard Disk BASIC setup has differen
 Use the Z80 CP/M 2.2 setup above, including VT100. Extract the chosen package and keep its overlays, libraries
 and data files with the application disk. Use a working copy of the disk image.
 
-1. Reset and load `examples/altair8800/boot/mdbl.bin` at `0xFF00`.
+1. Reset and load `media/altair8800/boot/mdbl.bin` at `0xFF00`.
 2. Mount `cpm2.dsk` from Schorn's CP/M 2.2 archive in `A:` and the chosen application disk in `B:`.
    For rows explicitly marked **in A:**, mount that package's bootable disk in `A:` instead.
 3. Jump to `0xFF00` and run. For a `B:` application, type `B:` at `A>`, then `DIR` and its listed command.
@@ -278,7 +279,7 @@ Use any of these to manipulate CP/M images:
 #### Using the bundled disk tool
 
 Stop emulation and unmount the working image before host-side changes. You can run the launcher from any directory.
-It reads `examples/altair8800/cpm-formats.toml` from the emuStudio installation.
+It reads `config/88-dcdd/cpm-formats.toml` from the emuStudio installation.
 
 ```sh
 "/path/to/emuStudio/bin/88-dcdd" -l
@@ -342,7 +343,7 @@ Use this setup for CP/M 3, Z3PLUS and the RCL Z3PLUS collection:
 Schorn's [CP/M 3 archive][pkg-cpm3]{:target="_blank"} contains a system with an Altair BIOS.
 It needs the SIMH pseudo device and `mdbl.bin`.
 
-1. Reset and load `examples/altair8800/boot/mdbl.bin` at `0xFF00`.
+1. Reset and load `media/altair8800/boot/mdbl.bin` at `0xFF00`.
 2. Mount `cpm3.dsk` in 88-DCDD drive `A:`.
 3. Jump to `0xFF00` and run. At `A>`, type `DIR` or `HELP`.
 
@@ -366,8 +367,8 @@ then jump to `0xFF00` and run. Type `STARTZ3P` at `A>`.
 |---
 | Download | Disk mounts | Bootloader and command
 |-|-|-
-| [Z3PLUS][pkg-z3plus]{:target="_blank"} | `z3plus.dsk` in A:; `z3plusb.dsk` in B:; optional SIMH `i.dsk` in drive 0 (I:) | `examples/altair8800/boot/mdbl.bin`; then `STARTZ3P`
-| [RCL Z3PLUS collection][pkg-rcl_z3plus_cpm3_2017]{:target="_blank"} | `z3plus.dsk` in A:; `disk__RCL_Empty_Scratch_Disk_1mb.dsk` in B: | `examples/altair8800/boot/mdbl.bin`; images are in `rcl_z3plus_cpm3_2017/`; then `STARTZ3P`
+| [Z3PLUS][pkg-z3plus]{:target="_blank"} | `z3plus.dsk` in A:; `z3plusb.dsk` in B:; optional SIMH `i.dsk` in drive 0 (I:) | `media/altair8800/boot/mdbl.bin`; then `STARTZ3P`
+| [RCL Z3PLUS collection][pkg-rcl_z3plus_cpm3_2017]{:target="_blank"} | `z3plus.dsk` in A:; `disk__RCL_Empty_Scratch_Disk_1mb.dsk` in B: | `media/altair8800/boot/mdbl.bin`; images are in `rcl_z3plus_cpm3_2017/`; then `STARTZ3P`
 |---
 
 Before booting Z3PLUS or RCL with optional `i.dsk` and `j.dsk`, select SIMH mode for 88-HDSK, connect it to

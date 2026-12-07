@@ -385,7 +385,7 @@ readdata: db 0
 
 The bundled `88-dcdd` command-line tool can list, extract, copy, and remove files on CP/M disk images. It also
 creates blank CP/M data disks. **Create CP/M Image** and the command-line tool both read the standalone
-`examples/altair8800/cpm-formats.toml` file from the emuStudio installation.
+`config/88-dcdd/cpm-formats.toml` file from the emuStudio installation.
 
 Run the installed `bin/88-dcdd` launcher from any working directory. On Windows, use `bin\88-dcdd.bat`.
 To use a different catalog with the command-line tool, pass `-F FILE` or `--format-file FILE`.

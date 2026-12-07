@@ -209,7 +209,7 @@ to apply changes made directly to the file.
 scale = 2
 colorOverlay = true
 soundEnabled = true
-soundSamplesDirectory = "examples/space-invaders/sounds"
+soundSamplesDirectory = "media/space-invaders/sounds"
 ```
 
 | Setting | Default | Description |
@@ -217,7 +217,7 @@ soundSamplesDirectory = "examples/space-invaders/sounds"
 | `scale` | `2` | Integer pixel scale, at least `1`. At `2`, the initial display area is 448 by 512 pixels. |
 | `colorOverlay` | `true` | Red and green bands over the monochrome image. Set to `false` for white pixels on black. |
 | `soundEnabled` | `true` in GUI, `false` headless | Enable playback of external sound samples. |
-| `soundSamplesDirectory` | `examples/space-invaders/sounds` | Directory containing the sound samples `0.wav` through `9.wav`. |
+| `soundSamplesDirectory` | `media/space-invaders/sounds` | Directory containing the sound samples `0.wav` through `9.wav`. |
 
 The display is already rotated into the upright arcade orientation. Sound effects use external WAV samples supplied
 by the user. Missing samples or an unavailable audio device leave emulation running with a warning in the log.

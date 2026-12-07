@@ -21,6 +21,10 @@ The **Pentagon 128K (1991)** virtual computer uses Beta 128 drive A for writable
    then press <kbd>Enter</kbd>.
 4. Enter `CAT` at the `A>` prompt to list the disk contents. When you finish working with the disk, click **Eject**.
 
+To try the [bundled Int Skip test]({{ site.baseurl }}/zxspectrum48k/software#tapes-and-disk-images),
+mount `media/zx-spectrum/int-skip/int_skip.trd` from the emuStudio installation.
+Enter `RUN` at the TR-DOS prompt. The test leaves its results on screen.
+
 ![Beta 128 drive A with a writable TRD image mounted]({{ site.baseurl }}/assets/zxspectrum48k/beta128-disk-drive.png){: style="max-width: 100%; height: auto;" }
 
 ## Set the ROM and startup image

@@ -10,7 +10,7 @@ permalink: /zxspectrum48k/software
 
 # Software and examples
 
-Choose a bundled assembly example to test the emulator, or boot Sinclair BASIC and load external software from tape. Prepare a ROM and the files each route needs.
+Run a bundled assembly example, load a bundled test tape or disk, or try software from an online archive.
 
 ZX Spectrum software in TAP and TZX format can be found at various online archives:
 
@@ -71,6 +71,34 @@ next_note:
 finish:
     halt
 ```
+
+## Bundled media
+
+Find these files in `media/` under the emuStudio installation. Each group includes its license notice.
+
+### Tapes and disk images
+
+Use the [tape loading steps](#loading-software-from-tape) for the TAP files.
+
+| File in the installation | What it does |
+|---|---|
+| `media/zx-spectrum/z80test/z80ccfscr.tap` | Shows the pattern of Z80 flag bits 5 and 3 after `CCF`. Includes Patrik Rak's assembly source and MIT license. |
+| `media/zx-spectrum/int-skip/int_skip.tap` | Runs Peter Helcmanovsky's Z80 interrupt test and leaves its results on screen. Includes the source, results guide, and MIT license. |
+| `media/zx-spectrum/sjasmplus/relocation/relocate.tap` | Runs the sjasmplus relocation demo. The same group includes the TapLib assembly example for creating tapes. Build those samples with [sjasmplus][sjasmplus]{:target="_blank"}. They use the BSD 3-Clause license. |
+
+To run Int Skip from disk, mount `media/zx-spectrum/int-skip/int_skip.trd` on
+**Pentagon 128K (1991)**. Follow the [Beta 128 mounting steps]({{ site.baseurl }}/zxspectrum48k/zxspectrum-beta128#mount-a-trd-image-and-start-tr-dos),
+then enter `RUN` at the TR-DOS prompt. The directory also includes `int_skip.sna`
+for tools that can load Spectrum snapshots.
+
+### SpeccyBoot and Spectrum Next
+
+- `media/zx-spectrum/speccyboot/speccyboot-1.4.rom` is firmware for the SpeccyBoot Ethernet
+  peripheral. Use it with [SpeccyBoot hardware or an emulator that supports it][speccyboot]{:target="_blank"}.
+  Supply a separate 48K system ROM for the emuStudio 48K preset.
+- `media/zx-spectrum-next/test-tools/setautoexec.tap` is a test runner for NextZXOS.
+  It needs the [upstream Spectrum Next test suite][next-test-suite]{:target="_blank"}
+  at the locations specified in `setautoexec.bas.txt`.
 
 ## Loading software from tape
 
@@ -178,7 +206,8 @@ Use these tape images to test the Z80 and its interaction with the Spectrum bus,
 
 ### Run a test
 
-1. Download a 48K-compatible test tape using the links below. Extract the `.tap` or `.tzx` file if the download is an archive.
+1. Choose a [bundled test tape](#tapes-and-disk-images) or download a 48K-compatible test from the links below.
+   Extract the `.tap` or `.tzx` file if you downloaded an archive.
 2. Provide `48.rom` in the directory where you start emuStudio, or choose **ROM 0 (16 KiB)** in the
    [computer editor]({{ site.baseurl }}/zxspectrum48k/models#choose-rom-files-in-the-computer-editor).
    Open **ZX Spectrum 48K + AY**.
@@ -200,8 +229,10 @@ For continuously running diagnostics, the notes identify the sampled output. **S
 
 ### Patrik Rak's z80test
 
-See the [upstream test descriptions][z80test]{:target="_blank"}. Download the [v1.2a ZIP][z80test-download]{:target="_blank"}
-and extract the TAP files. The NEC/ST-specific SCF/CCF cases are expected skips for the Zilog CPU model.
+emuStudio includes `z80ccfscr.tap` in `media/zx-spectrum/z80test/`. For the other tapes, download the
+[v1.2a ZIP][z80test-download]{:target="_blank"} and extract the TAP files. The
+[upstream test descriptions][z80test]{:target="_blank"} explain the NEC/ST-specific SCF/CCF cases,
+which are expected skips for the Zilog CPU model.
 
 To build the tapes from source, install Make, [Sjasm][sjasm]{:target="_blank"}, and [mktap][mktap]{:target="_blank"}, then run
 `make` in the upstream `src` directory. The [Makefile][z80test-makefile]{:target="_blank"} lists the generated TAP files.
@@ -264,7 +295,8 @@ in the [Spectrum test catalog][spectrum-tests]{:target="_blank"}.
 
 These [block flag][nexttest-block]{:target="_blank"}, [CCF/SCF stability][nexttest-ccfscf]{:target="_blank"}, and
 [interrupt prefix][nexttest-intskip]{:target="_blank"} tests come from `Tests/ZX48_ZX128` and run on the 48K model.
-Download the TAP files in the table. To build the block flag test, run `sjasmplus z80_block_flags_test.asm` with
+Find `int_skip.tap` in `media/zx-spectrum/int-skip/` and download the other tapes from the table.
+To build the block flag test, run `sjasmplus z80_block_flags_test.asm` with
 [sjasmplus][sjasmplus]{:target="_blank"} from its source directory, then load the generated `z80bltst.tap`.
 
 |---
@@ -369,7 +401,11 @@ tests need their corresponding devices. Downloaded local filenames may be shorte
 
 [next-ccfscf-tap]: https://raw.githubusercontent.com/MrKWatkins/ZXSpectrumNextTests/develop/Tests/ZX48_ZX128/Z80CcfScfOutcomeStability/ccffrm.tap
 
-[next-intskip-tap]: https://raw.githubusercontent.com/MrKWatkins/ZXSpectrumNextTests/develop/Tests/ZX48_ZX128/Z80IntSkip/int_skip.tap
+[next-intskip-tap]: https://raw.githubusercontent.com/MrKWatkins/ZXSpectrumNextTests/a388a6111f5a/Tests/ZX48_ZX128/Z80IntSkip/int_skip.tap
+
+[next-test-suite]: https://github.com/MrKWatkins/ZXSpectrumNextTests
+
+[speccyboot]: https://patrikpersson.github.io/speccyboot/emulation.html
 
 [minfo-download]: https://zxe.io/depot/software/ZX%20Spectrum/Minfo%20%282011-08-20%29%28Bobrowski%2C%20Jan%29%5B%21%5D.tap
 
