@@ -15,7 +15,7 @@ Start with a bundled brainfuck program to see how the compiler, CPU, memory, and
 ## Run a bundled example
 
 1. Open the **BrainDuck** virtual computer.
-2. Open `examples/brainc-brainduck/hello1.b` in the source editor.
+2. Open `examples/brainduck/hello1.b` in the source editor.
 3. Click **Save & Compile source file** to load the program into memory and reset the CPU.
 4. Open the VT100 terminal window, switch to **Emulator**, and click **Run**.
 
@@ -69,7 +69,7 @@ turns red. Entering `A`, `B`, and `C` produces `ABC`, then the program stops. Se
 Run `hello1.b` from the installation directory:
 
 ```sh
-./emuStudio -cn "BrainDuck" -i examples/brainc-brainduck/hello1.b auto --no-gui --waitmax 5000
+./emuStudio -cn "BrainDuck" -i examples/brainduck/hello1.b auto --no-gui --waitmax 5000
 ```
 
 On Windows, use `.\emuStudio.bat` in place of `./emuStudio`. Read the greeting in `vt100-terminal.out`, which is

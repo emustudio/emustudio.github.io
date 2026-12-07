@@ -15,7 +15,7 @@ Start with the programs bundled with emuStudio. Step through a calculation to in
 ## Run a bundled example
 
 1. Open the **SSEM (Baby)** virtual computer.
-2. Open a `.ssem` file from `examples/as-ssem/` in your emuStudio installation.
+2. Open a `.ssem` file from `examples/ssem/` in your emuStudio installation.
 3. Click **Save & Compile source file**. Compilation loads the program into memory and resets the CPU.
 4. Switch to **Emulator** and use **Step forward** to follow individual instructions, or **Run** to execute continuously.
 5. Inspect numerical results in the [memory window]({{ site.baseurl }}/ssem/ssem-mem). For graphical examples, open the

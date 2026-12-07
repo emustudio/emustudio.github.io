@@ -230,7 +230,7 @@ to **CGA** for the examples below.
 
 ### Run a bundled assembly example
 
-Choose a program from `examples/as-8086/` in the emuStudio installation and
+Choose a program from `examples/ibm-pc-xt/` in the emuStudio installation and
 [run it in the editor](#run-it-from-the-editor).
 
 | Example | What to do |

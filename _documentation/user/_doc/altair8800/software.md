@@ -296,8 +296,8 @@ can look valid with the wrong profile.
 - For a DeRamp 5.25-inch CP/M 2.2 minidisk such as `CPM56K-1.DSK`, use `cpm2-altair-minidisk-deramp` in the CLI,
   then mount the image with [88-MDS]({{ site.baseurl }}/altair8800/88-mds).
 - For a DeRamp 8-inch CP/M 3 image such as `cpm3_v1.0_56K_disk1.dsk`, use `cpm3-altair8-deramp`. Mount the image
-  in 88-DCDD drive 0, load the bundled `dbl.bin` at `FF00h`, and run from `FF00h`. At `A>`, use `DIR` to see the
-  imported files or `PIP` to copy them within CP/M.
+  in 88-DCDD drive 0, load [`DBL.HEX`][clone-dbl]{:target="_blank"} with offset 0, and run from `FF00h`. At `A>`,
+  use `DIR` to see the imported files or `PIP` to copy them within CP/M.
 
 For example, copy a host text file to an unmounted working copy of the 8-inch CP/M 3 disk:
 
@@ -387,12 +387,15 @@ Use this setup for Altair DOS, native floppy Disk BASIC, Programming System II a
 3. Open the connected ADM-3A terminal with half-duplex disabled.
 4. Set 88-DCDD to **32 sectors per track** and **137 bytes per sector**.
 
+For the disk boot steps below, download [`DBL.HEX`][clone-dbl]{:target="_blank"} from Altair Clone. The HEX file
+carries its load address, `0xFF00`, so use offset 0 when loading it in the memory window.
+
 ### Altair DOS v1.0
 
 Altair DOS is in [Original Altair software][pkg-altsw]{:target="_blank"} (`altdos.dsk`, `altdos2.dsk`). It runs directly
 on the virtual computer, without CP/M.
 
-1. Reset. Load `examples/altair8800/boot/dbl.bin` at `0xFF00`.
+1. Reset. Load `DBL.HEX` with offset 0.
 2. Mount `altdos.dsk` in 88-DCDD drive `A:`; mount `altdos2.dsk` in `B:` if you want the second disk.
 3. Jump to `0xFF00` and run, then answer each prompt:
 
@@ -427,7 +430,7 @@ can wrap around and report `INSUFFICIENT MEMORY`. The explicit answer above avoi
 MITS BASIC 4.1 is in [Original Altair software][pkg-altsw]{:target="_blank"} as `mbasic.dsk`.
 It runs directly on the 8080, unlike the CP/M program `MBASIC.COM`.
 
-1. Reset. Load `examples/altair8800/boot/dbl.bin` at `0xFF00`.
+1. Reset. Load `DBL.HEX` with offset 0.
 2. Mount `mbasic.dsk` in 88-DCDD drive `A:`.
 3. Jump to `0xFF00` and run, then answer each prompt:
 
@@ -473,7 +476,7 @@ The same steps apply to the following native 8-inch floppy versions:
 ### Disk Extended BASIC 5.0 memory image
 
 Use the 8080 floppy setup above for `disbas50.bin` and `disbas50.dsk` from
-[Original Altair software][pkg-altsw]{:target="_blank"}. This version starts from a memory image instead of `dbl.bin`.
+[Original Altair software][pkg-altsw]{:target="_blank"}. This version starts from a memory image.
 
 1. Reset and load `disbas50.bin` at `0x0000`.
 2. Replace `DB FF` at `0x534F` with `3E 08` and mount `disbas50.dsk` in 88-DCDD drive `A:`.
@@ -508,7 +511,7 @@ jump to `0xFF00` and run. Application-only images need a boot disk whose BIOS su
 [CPU tests][cpu-tests]{:target="_blank"} include `TST8080.COM`, `8080PRE.COM`, `8080EXER.COM`, `8080EXM.COM` and
 `CPUTEST.COM`. Copy the chosen `.COM` to a working copy of `altcpm.dsk`
 with the bundled `88-dcdd` tool's `cpm2-simh` format. Mount that disk in `A:`, reset and load
-`examples/altair8800/boot/dbl.bin` at `0xFF00`. Jump to `0xFF00` and run, then type the test name without `.COM`
+`DBL.HEX` with offset 0. Jump to `0xFF00` and run, then type the test name without `.COM`
 at `A>` (for example, `TST8080`). Compare `8080EXER` CRCs with real hardware; its `Error` text alone
 does not prove a CPU defect. See the [test notes][cpu-test-notes]{:target="_blank"}; a full run can take hours.
 
@@ -686,6 +689,7 @@ answers use bytes or kilobytes as specified; reapply standalone console patches 
 [simh-device]: {{ site.baseurl }}/altair8800/simh-pseudo
 [deramp-tapes]: https://deramp.com/downloads/altair/software/papertape_cassette/
 [clone-roms]: https://altairclone.com/downloads/roms/
+[clone-dbl]: https://altairclone.com/downloads/roms/DBL.HEX
 [front-panel]: https://altairclone.com/downloads/front_panel/
 [deramp-utils]: https://deramp.com/downloads/altair/software/utilities/
 [ps2-disk]: https://altairclone.com/downloads/mits_programming_package/floppy_drive_support/

@@ -17,7 +17,7 @@ one integer per line and `device:1.outputFileName` to choose the tape log. To in
 ## Example
 
 The bundled factorial source expects an input value, but does not define an input tape. Copy
-`examples/raspc-rasp/factorial.rasp` to `factorial-input.rasp` in the installation directory, then add this line before
+`examples/rasp/factorial.rasp` to `factorial-input.rasp` in the installation directory, then add this line before
 `org 5`:
 
 ```

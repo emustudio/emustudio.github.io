@@ -107,7 +107,7 @@ See [SIMH pseudo-device commands]({{ site.baseurl }}/altair8800/simh-pseudo) for
 A single command selects the virtual computer, the program, and the mode. The following example runs a program on the MITS
 Altair8800 in non-interactive mode with a 5-second CPU execution limit:
 
-    ./emuStudio -cf config/MITSAltair8800.toml --input-file examples/as-8080/reverse.asm auto --no-gui --waitmax 5000
+    ./emuStudio -cf config/MITSAltair8800.toml --input-file examples/altair8800/8080/reverse.asm auto --no-gui --waitmax 5000
 
 The arguments work as follows:
 

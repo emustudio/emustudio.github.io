@@ -75,7 +75,7 @@ newline to a text file and run the calculator.
 printf '%s\n' '5-7' > calculator.txt
 
 ./emuStudio automation --no-gui --computer-name 'IBM PC/XT (5160)' \
-  --input-file examples/as-8086/calculator.asm \
+  --input-file examples/ibm-pc-xt/calculator.asm \
   --set 'device:ibm-xt-board.firmwareFileName="xt-bios.bin"' \
   --set 'device:ibm-xt-board.inputFileName="calculator.txt"' \
   --set 'device:ibm-xt-board.inputDelayMillis=100' \

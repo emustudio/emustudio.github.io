@@ -35,7 +35,7 @@ without converting line endings; a CRLF file supplies both CR (13) and LF (10).
 
 Command line for starting non-interactive automatic emulation:
 
-    ./emuStudio -cn "BrainDuck" -i examples/brainc-brainduck/mandelbrot.b auto --no-gui
+    ./emuStudio -cn "BrainDuck" -i examples/brainduck/mandelbrot.b auto --no-gui
 
 - computer configuration named "BrainDuck", file `config/BrainDuck.toml`, will be loaded
 - input file for compiler is one of the examples
@@ -48,7 +48,7 @@ additional information about the emulation progress:
 ```
 [INFO] Starting emulation automation...
 [INFO] Emulating computer: BrainDuck
-[INFO] Compiling input file: examples/brainc-brainduck/mandelbrot.b
+[INFO] Compiling input file: examples/brainduck/mandelbrot.b
 [INFO] Compiler started working.
 [INFO] Compilation finished.
 [INFO] Resetting CPU...

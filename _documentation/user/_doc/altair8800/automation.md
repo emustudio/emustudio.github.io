@@ -32,7 +32,7 @@ Hello, world!
 
 The following command will start the virtual computer and run "reverse text" program on it:
 
-    ./emuStudio -cf config/MITSAltair8800.toml --input-file examples/as-8080/reverse.asm auto --no-gui
+    ./emuStudio -cf config/MITSAltair8800.toml --input-file examples/altair8800/8080/reverse.asm auto --no-gui
 
 - emuStudio opens the MITS Altair8800 virtual computer from the computer config file `config/MITSAltair8800.toml`
 - input file for compiler is one of the examples
@@ -57,7 +57,7 @@ The console reports emulation progress. Logging prefixes and plugin details depe
 [INFO] [88-SIO, device=LSI ADM-3A terminal] Device was attached
 [INFO] Starting emulation automation...
 [INFO] Emulating computer: MITS Altair8800
-[INFO] Compiling input file: examples/as-8080/reverse.asm
+[INFO] Compiling input file: examples/altair8800/8080/reverse.asm
 [INFO] Compiler started working.
 [INFO] Compilation finished.
 [INFO] Resetting CPU...

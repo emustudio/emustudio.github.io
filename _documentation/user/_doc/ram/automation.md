@@ -18,7 +18,7 @@ record output symbols. See [per-run settings]({{ site.baseurl }}/application/aut
 
 Run the bundled factorial example from the emuStudio installation directory:
 
-    ./emuStudio -cf config/RandomAccessMachineRAM.toml --input-file examples/ramc-ram/factorial.ram auto --no-gui
+    ./emuStudio -cf config/RandomAccessMachineRAM.toml --input-file examples/ram/factorial.ram auto --no-gui
 
 - emuStudio loads the computer config file `config/RandomAccessMachineRAM.toml`
 - input file for compiler is one of the standard examples
@@ -32,7 +32,7 @@ The console reports progress similar to the following (plugin details and paths 
 ```
 [INFO] Starting emulation automation...
 [INFO] Emulating computer: Random Access Machine (RAM)
-[INFO] Compiling input file: examples/ramc-ram/factorial.ram
+[INFO] Compiling input file: examples/ram/factorial.ram
 [INFO] Compiler started working.
 [INFO] Compilation finished.
 [INFO] Resetting CPU...
