@@ -248,8 +248,10 @@ When the plugin is part of a new bundled virtual computer, add the computer conf
 `application/src/main/files/config` so users can select the virtual computer with its plugins and settings in place.
 
 Use a `distributionFiles` copy spec to install files users open directly from the distribution, such as sample source.
-The application includes each plugin's copy spec alongside its JAR. If the plugin uses the shared ANTLR compiler
-convention, put sample programs in `src/main/examples` and the build installs them under `examples/<plugin-name>/`.
+The application includes each plugin's copy spec alongside its JAR. Group sample programs by virtual computer under
+`examples/<computer>/`. If the plugin uses the shared ANTLR compiler convention, put sample programs in
+`src/main/examples` and set `examplesDirectory` to the virtual computer's directory under `examples/`, such as
+`brainduck` or `altair8800/8080`.
 
 If users should be able to run the plugin's tool directly from the command line, set `moduleMainClass` to the class
 with its `main` method. The build generates Unix and Windows launchers named after the module. For example, `as-z80`

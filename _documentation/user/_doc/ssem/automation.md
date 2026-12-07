@@ -20,7 +20,7 @@ Set `cpu.outputFileName` to choose a different output path. Use `memory.imageNam
 
 Run the bundled addition example from the emuStudio installation directory. This command works without a display.
 
-    ./emuStudio -cf config/SSEMBaby.toml --input-file examples/as-ssem/addition.ssem auto --no-gui
+    ./emuStudio -cf config/SSEMBaby.toml --input-file examples/ssem/addition.ssem auto --no-gui
 
 - computer configuration `config/SSEMBaby.toml` will be loaded
 - input file for compiler is one of the standard examples
@@ -34,7 +34,7 @@ The console reports compilation and execution progress:
 ```
 [INFO] Starting emulation automation...
 [INFO] Emulating computer: SSEM (Baby)
-[INFO] Compiling input file: examples/as-ssem/addition.ssem
+[INFO] Compiling input file: examples/ssem/addition.ssem
 [INFO] Compiler started working.
 [INFO] Compilation finished.
 [INFO] Resetting CPU...
