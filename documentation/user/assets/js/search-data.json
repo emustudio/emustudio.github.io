@@ -805,7 +805,7 @@
   },"134": {
     "doc": "Device \"audiotape-player\"",
     "title": "Usage",
-    "content": "To load software from tape into the ZX Spectrum: . | Open the Audio Tape Player from the device list | Browse to a directory containing tape files using the folder icon | Select a tape file from the list and click Load | In the ZX Spectrum, type LOAD \"\" and press ENTER (or use the appropriate BASIC command for the software) | Click Play in the tape player | The software will load from the tape — you should hear the loading sounds through the beeper | . The tape will automatically stop when all blocks have been played back. The emulation reset will stop and eject any currently loaded tape. ",
+    "content": "To load software from tape into the ZX Spectrum: . | Open the Audio Tape Player from the device list | Browse to a directory containing tape files using the folder icon | Select a tape file from the list and click Load | In the Spectrum display, enter LOAD \"\". Use the software’s own loading command if its instructions give one. | Click Play in the tape player | The software will load from the tape — you should hear the loading sounds through the beeper | . The tape will automatically stop when all blocks have been played back. The emulation reset will stop and eject any currently loaded tape. ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/audiotape-player#usage",
     "relUrl": "/zxspectrum48k/audiotape-player#usage"
   },"135": {
@@ -1009,7 +1009,7 @@
   },"168": {
     "doc": "Automation",
     "title": "Computer config file",
-    "content": "The ZX Spectrum 48K computer config file is config/ZxSpectrum48K.toml. The key settings are: . Memory (byte-mem) settings . The most important setting is loading the 16 KB ROM image at startup. This is configured in the [MEMORY.settings] section: . | Setting | Description | . | imageName0 | Path to the 16 KB ROM file (e.g. examples/zxspectrum-48k/48.rom) | . | imageAddress0 | Load address for the ROM (must be 0) | . CPU (z80-cpu) settings . | Setting | Default | Description | . | frequency_khz | 4000 | CPU plugin default in kHz; the bundled Spectrum computer configuration sets 3500 (3.5 MHz) | . ",
+    "content": "The examples use the ZX Spectrum 48K + AY virtual computer in config/ZxSpectrum48K.toml. To run another bundled model, provide its ROMs and select its TOML file. Models and ROM setup . ROM settings . Set rom0FileName in the zxspectrum-bus device settings to a raw 16 KiB ROM file. The default 48.rom resolves from the directory where you start emuStudio. You can also override the path for a single run. --set 'device:zxspectrum-bus.rom0FileName=\"/path/to/48.rom\"' . The virtual computer uses the clock speed of the selected model. The PAL 48K examples run at 3.5 MHz. ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/automation#configuration-file",
     "relUrl": "/zxspectrum48k/automation#configuration-file"
   },"169": {
@@ -1021,7 +1021,7 @@
   },"170": {
     "doc": "Automation",
     "title": "Example",
-    "content": "The following command runs the ZX Spectrum 48K emulator in interactive automation mode with a beeper example: ./emuStudio -cf config/ZxSpectrum48K.toml --input-file examples/zx-spectrum/twinkle_beeper.asm auto . | emuStudio opens the ZX Spectrum 48K + AY virtual computer from the computer config file config/ZxSpectrum48K.toml | input file for compiler is the beeper example | (auto) automatic emulation will be executed (interactive mode — display and devices will be shown) | . For a bounded non-interactive run: ./emuStudio -cf config/ZxSpectrum48K.toml --input-file examples/zx-spectrum/twinkle_beeper.asm auto --no-gui --waitmax 5000 . The deadline bounds execution if the program keeps running. With interrupts disabled, the example’s HALT stops the CPU; with interrupts enabled, interrupts can resume its loop. ",
+    "content": "The following command runs the ZX Spectrum 48K emulator in interactive automation mode with a beeper example: ./emuStudio automation -cf config/ZxSpectrum48K.toml --input-file examples/zx-spectrum/twinkle_beeper.asm --program-location 32768 . | emuStudio opens the ZX Spectrum 48K + AY virtual computer from the computer config file config/ZxSpectrum48K.toml | The assembler loads the beeper example at address 32768. | Automation starts execution there and opens the device windows. | . For a bounded non-interactive run: ./emuStudio automation -cf config/ZxSpectrum48K.toml --input-file examples/zx-spectrum/twinkle_beeper.asm --program-location 32768 --no-gui --waitmax 5000 . The deadline bounds execution if the program keeps running. With interrupts disabled, the example’s HALT stops the CPU; with interrupts enabled, interrupts can resume its loop. ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/automation#example",
     "relUrl": "/zxspectrum48k/automation#example"
   },"171": {
@@ -1183,13 +1183,13 @@
   },"197": {
     "doc": "Memory \"byte-mem\"",
     "title": "Operating memory “byte-mem”",
-    "content": "Use the shared byte-memory plugin for the Spectrum’s ROM, screen memory, and program RAM. Check the memory map before setting an assembly origin or loading an image. The ZX Spectrum 48K uses the same operating memory plugin as the MITS Altair8800. Please refer to the byte-mem documentation for the complete memory reference, including Open and use the device, memory settings, ROM areas, bank switching, and the computer config file format. ",
+    "content": "The bundled Spectrum virtual computers use byte memory for screen and program RAM. Check the memory map before setting an assembly origin or loading a program image. The ZX Spectrum 48K uses the same operating memory plugin as the MITS Altair8800. Please refer to the byte-mem documentation for the complete memory reference, including Open and use the device, memory settings, ROM areas, bank switching, and the computer config file format. ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/byte-mem#operating-memory-byte-mem",
     "relUrl": "/zxspectrum48k/byte-mem#operating-memory-byte-mem"
   },"198": {
     "doc": "Memory \"byte-mem\"",
     "title": "ZX Spectrum memory map",
-    "content": "The ZX Spectrum 48K has a total of 64 KB address space organized as follows: . | Address range | Size | Description | . | 0x0000 – 0x3FFF | 16 KB | ROM (Sinclair BASIC interpreter). Must be loaded as a memory image at startup. | . | 0x4000 – 0x57FF | 6 KB | Screen bitmap memory (256×192 pixels) | . | 0x5800 – 0x5AFF | 768 bytes | Screen attribute memory (32×24 colour cells) | . | 0x5B00 – 0xFFFF | ~41 KB | Free RAM (used by BASIC, user programs, stack, etc.) | . ROM image setup . Use one 64 KB bank (memorySize = 65536, banksCount = 1, commonBoundary = 0). The 16 KB ROM image must be configured to load at address 0x0000 at startup. In the byte-mem settings, configure: . | Setting | Value | Description | . | imageName0 | Path to ROM file (e.g. examples/zxspectrum-48k/48.rom) | The 16 KB ROM binary file | . | imageAddress0 | 0 | Load address (start of memory) | . | imageBank0 | 0 | Memory bank (default) | . Protect the ROM with ROMfrom0 = 0 and ROMto0 = 16383 (inclusive). The bundled computer configuration already sets these keys. Keeping this protection models the real machine and prevents guest writes from corrupting BASIC or other ROM code. Contended memory . Memory addresses 0x4000 – 0x7FFF are subject to contention by the ULA. This is handled automatically by the zxspectrum-bus plugin and is transparent to the user. ",
+    "content": "The ZX Spectrum 48K has a 64 KiB address space with the following layout. | Address range | Size | Description | . | 0x0000 – 0x3FFF | 16 KB | ROM (Sinclair BASIC interpreter), supplied in the ZX Spectrum Bus settings. | . | 0x4000 – 0x57FF | 6 KB | Screen bitmap memory (256×192 pixels) | . | 0x5800 – 0x5AFF | 768 bytes | Screen attribute memory (32×24 colour cells) | . | 0x5B00 – 0xFFFF | ~41 KB | Free RAM (used by BASIC, user programs, stack, etc.) | . Choose the ROM . Select ZX Spectrum Bus in the computer editor and choose the 48K ROM in ROM 0 (16 KiB). The selected ROM appears at 0x0000–0x3FFF when the computer starts. Other Spectrum models have their own ROM requirements. Models and ROM setup . Contended memory . Memory addresses 0x4000 – 0x7FFF are subject to contention by the ULA. This is handled automatically by the zxspectrum-bus plugin and is transparent to the user. ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/byte-mem#zx-spectrum-memory-map",
     "relUrl": "/zxspectrum48k/byte-mem#zx-spectrum-memory-map"
   },"199": {
@@ -1606,18 +1606,6 @@
     "content": " ",
     "url": "https://www.emustudio.net/documentation/user/spaceinvaders/",
     "relUrl": "/spaceinvaders/"
-  },"268": {
-    "doc": "ZX Spectrum 48K",
-    "title": "ZX Spectrum 48K",
-    "content": "Open ZX Spectrum 48K + AY to run Sinclair BASIC, load cassette programs, or test Z80 code. Supply a compatible 16 KiB ROM. Use the tape, display, and audio guides for the corresponding peripherals. The ZX Spectrum is an 8-bit home computer developed by Sinclair Research and released in the United Kingdom in 1982. Designed by Rick Dickinson with electronics by Richard Altwasser and software by Steve Vickers, the Spectrum was one of the most popular home computers in the UK and many other countries during the 1980s. As Wikipedia states: . The Spectrum was among the first mainstream-audience home computers in the UK, similar in significance to the Commodore 64 in the USA. Wikipedia, ZX Spectrum . The machine featured the Zilog Z80A CPU running at 3.5 MHz, which was backward compatible with the Intel 8080 instruction set. The heart of the system was a custom chip called the ULA (Uncommitted Logic Array), which handled video display, keyboard scanning, audio output (a simple beeper), and cassette tape I/O - all in a single chip, keeping the cost remarkably low. The ZX Spectrum became famous for its enormous software library, especially games, and sparked a generation of bedroom programmers who learned to code on the machine. Basic configuration of ZX Spectrum 48K: . | Item | Notes | . | Processor | Zilog Z80A | . | Speed | 3.5 MHz | . | RAM | 48 KB (addresses 0x4000 - 0xFFFF) | . | ROM | 16 KB (addresses 0x0000 - 0x3FFF), containing Sinclair BASIC interpreter | . | Video | 256×192 pixels with 32×24 colour attributes and a surrounding border | . | Sound | 1-bit beeper via ULA port 0xFE | . | Storage | Cassette tape (via EAR/MIC sockets) | . | Keyboard | 40-key rubber keyboard (8 half-rows × 5 keys) | . ",
-    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/#zx-spectrum-48k",
-    "relUrl": "/zxspectrum48k/#zx-spectrum-48k"
-  },"269": {
-    "doc": "ZX Spectrum 48K",
-    "title": "ZX Spectrum 48K for emuStudio",
-    "content": "In emuStudio, ZX Spectrum 48K is emulated using the Zilog Z80 CPU, byte-based operating memory, and four specialized device plugins: . | zxspectrum-bus — a proxy between CPU, memory, and devices implementing memory/I/O contention and floating bus behavior | zxspectrum-ula — the ULA chip emulation providing video display, keyboard input, and beeper audio | audiotape-player — a cassette tape deck emulation supporting TAP and TZX tape image files | audio-ay3_8910-chip — the AY-3-8910 programmable sound generator providing 3-channel music and sound effects | . The computer schema for emuStudio: . Getting started . | Use config/ZxSpectrum48K.toml from the emuStudio distribution. The virtual computer is named ZX Spectrum 48K + AY in the computer selector. | Place a legal 16 KB ZX Spectrum ROM image named 48.rom in the installation directory, or set imageName0 in [MEMORY.settings] to its path. The virtual computer loads the image at address 0x0000, and protects 0x0000–0x3FFF as ROM. | Start the configured computer from the installation directory with ./emuStudio -cf config/ZxSpectrum48K.toml. | In Emulator → Peripheral devices, select zxspectrum-ula and click Show device to open its display and keyboard. Click Run to boot BASIC. To load cassette software, open audiotape-player and select a TAP or TZX file. | . The bundled computer configuration uses Sinclair 128K-style AY wiring. Use AY settings to choose another preset or enter custom ports. If the host audio output is unavailable, the virtual computer runs with silent AY playback. If the ROM does not load, check that imageName0 names your own readable 16 KB file. Relative image paths are resolved from the working directory; start emuStudio from the installation directory when using the default 48.rom path. The assembler used for the ZX Spectrum is as-z80, which is the same assembler plugin used for the Altair8800 with Zilog Z80 CPU. The CPU plugin is documented under z80-cpu, and the memory under byte-mem. Requirements . The ZX Spectrum 48K emulation requires a 16 KB ROM image. Obtain a copy you are permitted to use; the archive’s Amstrad permission correspondence describes redistribution for emulation. Configure the image in byte-mem to load at address 0x0000 at startup. Each plugin is described in further sections. ",
-    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/#zx-spectrum-48k-for-emustudio",
-    "relUrl": "/zxspectrum48k/#zx-spectrum-48k-for-emustudio"
   },"270": {
     "doc": "ZX Spectrum 48K",
     "title": "ZX Spectrum 48K",
@@ -2407,7 +2395,7 @@
   },"401": {
     "doc": "Software and examples",
     "title": "Bundled examples",
-    "content": "emuStudio includes four programs in examples/zx-spectrum/. Assemble them with as-z80; they start at 0x8000. In the editor, Save &amp; Compile source file loads the program and resets the CPU to its entry point. Open the ULA display, then click Run. Stop execution before compiling another example. Click Stop when you finish a program that keeps running. border_stripes.asm . A visual first example: fills the bitmap with alternating vertical stripes, sets bright yellow ink on blue paper, and selects a blue border. It writes directly to display memory and does not call ROM routines. ay_ode_to_joy.asm . Plays a three-voice arrangement of the opening of “Ode to Joy”. It requires the audio-ay3_8910-chip device and a working host audio output. Use the supplied config/ZxSpectrum48K.toml (ZX Spectrum 48K + AY). It uses ports 0xFFFD and 0xBFFD and does not call ROM routines. twinkle_beeper.asm . A simple beeper example that plays the first phrase of “Twinkle Twinkle Little Star” (C C G G A A G). The program is assembled to start at address 0x8000 and produces tones by toggling the EAR/MIC bits on port 0xFE. org 8000H BEEPER_PORT equ 0FEH BEEPER_ON equ 10H BEEPER_OFF equ 08H start: ld hl, melody next_note: ld e, (hl) inc hl ld d, (hl) inc hl ... call play_note ... jr next_note finish: halt . zx_audio.asm . A more complex beeper demo that plays the Imperial March and other melodies using the ROM BEEP routine at address 0x03B5. This example requires the 48K ROM to be loaded, as it calls the standard BEEP subroutine. ",
+    "content": "emuStudio includes three programs in examples/zx-spectrum/. Assemble them with as-z80. They start at 0x8000. In the editor, Save &amp; Compile source file loads the program and resets the CPU to its entry point. Open the ULA display, then click Run. Stop execution before compiling another example. Click Stop when you finish a program that keeps running. border_stripes.asm . A visual first example: fills the bitmap with alternating vertical stripes, sets bright yellow ink on blue paper, and selects a blue border. It writes directly to display memory and does not call ROM routines. ay_ode_to_joy.asm . Plays a three-voice arrangement of the opening of “Ode to Joy”. It requires the audio-ay3_8910-chip device and a working host audio output. Use the supplied config/ZxSpectrum48K.toml (ZX Spectrum 48K + AY). It uses ports 0xFFFD and 0xBFFD and does not call ROM routines. twinkle_beeper.asm . A simple beeper example that plays the first phrase of “Twinkle Twinkle Little Star” (C C G G A A G). The program is assembled to start at address 0x8000 and produces tones by toggling the EAR/MIC bits on port 0xFE. org 8000H BEEPER_PORT equ 0FEH BEEPER_ON equ 10H BEEPER_OFF equ 08H start: ld hl, melody next_note: ld e, (hl) inc hl ld d, (hl) inc hl ... call play_note ... jr next_note finish: halt . ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/software#bundled-examples",
     "relUrl": "/zxspectrum48k/software#bundled-examples"
   },"402": {
@@ -2797,7 +2785,7 @@
   },"466": {
     "doc": "Device \"zxspectrum-bus\"",
     "title": "ZX Spectrum Bus",
-    "content": "The Spectrum bus connects the Z80, byte memory, and peripheral devices. Use this reference to understand memory and I/O contention, floating bus reads, and interrupt timing. The zxspectrum-bus plugin acts as a proxy between the Z80 CPU, operating memory, and all ZX Spectrum peripheral devices. It wraps the byte-mem memory plugin and the z80-cpu plugin, adding the timing behaviors that make the ZX Spectrum unique: . | Memory contention — delays CPU access to addresses 0x4000–0x7FFF when the ULA is fetching screen data | I/O port contention — delays CPU I/O accesses depending on the port address | Floating bus — reading an unattached port during a ULA fetch returns the data byte the ULA is currently reading | Interrupt duration — holds the INT signal low for 32 T-states at each frame boundary | . The bus has no device window or settings dialog. Configure its hardware model in the computer config file: . | Key | Type | Default | Supported value | . | model | String | \"ZX_SPECTRUM_48K\" | \"ZX_SPECTRUM_48K\" | . Only the 48K model is implemented. ",
+    "content": "The Spectrum bus applies the virtual computer’s memory layout and timing. The examples on this page show the PAL 48K models. Choose a bundled virtual computer to use the timing and peripherals of another model. Models and ROM setup . ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus#zx-spectrum-bus",
     "relUrl": "/zxspectrum48k/zxspectrum-bus#zx-spectrum-bus"
   },"467": {
@@ -2827,7 +2815,7 @@
   },"471": {
     "doc": "Device \"zxspectrum-bus\"",
     "title": "Frame timing",
-    "content": "The ZX Spectrum 48K produces exactly 312 lines per frame, each taking 224 T-states: . | Section | Lines | T-states | . | Upper border + vertical retrace | 64 | 14,336 | . | Visible display | 192 | 43,008 | . | Lower border + vertical retrace | 56 | 12,544 | . | Total frame | 312 | 69,888 | . The bundled computer configuration sets frequency_khz = 3500. The live clock comes from the CPU context. At 3.5 MHz, the frame rate is approximately 50.08 Hz. ",
+    "content": "The ZX Spectrum 48K produces exactly 312 lines per frame, each taking 224 T-states: . | Section | Lines | T-states | . | Upper border + vertical retrace | 64 | 14,336 | . | Visible display | 192 | 43,008 | . | Lower border + vertical retrace | 56 | 12,544 | . | Total frame | 312 | 69,888 | . The PAL 48K models run the Z80 at 3.5 MHz for approximately 50.08 frames per second. ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus#frame-timing",
     "relUrl": "/zxspectrum48k/zxspectrum-bus#frame-timing"
   },"472": {
@@ -2851,7 +2839,7 @@
   },"475": {
     "doc": "Device \"zxspectrum-ula\"",
     "title": "Display window",
-    "content": "When the emulation is running, the ZX Spectrum display can be opened from the device list. It shows the 256×192 pixel screen with border, an on-screen keyboard overlay, and a toolbar with controls. | Mark | Explanation | . | 1 | Display. The running Spectrum ROM writes its screen through the ULA. | . | 2 | Keyboard opacity. Show the slider for the on-screen keyboard overlay. | . | 3 | Beeper volume. Adjust the Spectrum beeper volume. | . | 4 | Video recording. Start recording, then stop and choose the output file. | . Toolbar . The toolbar at the bottom of the display window provides controls for keyboard overlay, volume, and video recording: . | Mark | Explanation | . | 1 | Keyboard opacity. Adjust the on-screen keyboard overlay. | . | 2 | Beeper volume. Adjust beeper volume. | . | 3 | Video recording. Start or stop recording. | . On-screen keyboard . The ZX Spectrum’s 40-key rubber keyboard layout is rendered as an overlay on the display canvas. The keyboard can be made visible by adjusting the keyboard opacity slider in the toolbar. | Mark | Explanation | . | 1 | On-screen keys. Click keys to send Spectrum key presses. Adjust keyboard opacity from the display toolbar. | . The on-screen keyboard is interactive — keys can be clicked with the mouse to simulate key presses and releases. When the keyboard overlay opacity is set to 0%, mouse interaction is disabled. ",
+    "content": "When the emulation is running, the ZX Spectrum display can be opened from the device list. It shows the 256×192 pixel screen with border, an on-screen keyboard overlay, and a toolbar with controls. | Mark | Explanation | . | 1 | Display. The running Spectrum ROM writes its screen through the ULA. | . | 2 | Keyboard opacity. Show the slider for the on-screen keyboard overlay. | . | 3 | Beeper volume. Adjust the Spectrum beeper volume. | . | 4 | Video recording. Start recording, then stop and choose the output file. | . | 5 | Joystick. Switch between Kempston joystick and Spectrum keyboard input. | . Toolbar . Use the toolbar at the bottom of the display window to adjust the keyboard overlay or volume, record video, or enable joystick input. | Mark | Explanation | . | 1 | Keyboard opacity. Adjust the on-screen keyboard overlay. | . | 2 | Beeper volume. Adjust beeper volume. | . | 3 | Video recording. Start or stop recording. | . | 4 | Joystick. Enable or disable Kempston Joystick input when the device is installed. | . On-screen keyboard . The ZX Spectrum’s 40-key rubber keyboard layout is rendered as an overlay on the display canvas. The keyboard can be made visible by adjusting the keyboard opacity slider in the toolbar. | Mark | Explanation | . | 1 | On-screen keys. Click keys to send Spectrum key presses. Adjust keyboard opacity from the display toolbar. | . The on-screen keyboard is interactive — keys can be clicked with the mouse to simulate key presses and releases. When the keyboard overlay opacity is set to 0%, mouse interaction is disabled. ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-ula#display-window",
     "relUrl": "/zxspectrum48k/zxspectrum-ula#display-window"
   },"476": {
@@ -2905,8 +2893,152 @@
   },"484": {
     "doc": "Beta 128 Disk",
     "title": "Mount a TRD image and start TR-DOS",
-    "content": ". | In Emulator → Peripheral devices, select Beta 128 Disk and click Show device…. | Click Mount… and select a TRD image. The window shows the mounted filename and access status. | Open ZX Spectrum ULA and click Run. Use the arrow keys to select TR-DOS in the Pentagon boot menu, then press Enter. | Enter CAT at the A&gt; prompt to list the disk contents. When you finish working with the disk, click Eject. | . To try the bundled Int Skip test, mount media/zx-spectrum/int-skip/int_skip.trd from the emuStudio installation. Enter RUN at the TR-DOS prompt. The test leaves its results on screen. ",
+    "content": ". | In Emulator → Peripheral devices, select Beta 128 Disk and click Show device…. | Click Mount… and select a TRD image. The window shows the mounted filename and access status. | Open ZX Spectrum ULA and click Run. In the Pentagon boot menu, press Shift+6 until TR-DOS is highlighted, then press Enter. | Enter CAT at the A&gt; prompt to list the disk contents. When you finish working with the disk, click Eject. | . To try the bundled Int Skip test, mount media/zx-spectrum/int-skip/int_skip.trd from the emuStudio installation. Enter RUN at the TR-DOS prompt. The test leaves its results on screen. ",
     "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-beta128#mount-a-trd-image-and-start-tr-dos",
     "relUrl": "/zxspectrum48k/zxspectrum-beta128#mount-a-trd-image-and-start-tr-dos"
+  },"485": {
+    "doc": "ZX Spectrum 48K",
+    "title": "ZX Spectrum",
+    "content": "Choose a bundled virtual computer for your Spectrum software. See the model and ROM setup guide for the full list and setup steps. The software guide covers 48K tape loading and the bundled examples. Use the ZX Spectrum +3 Disk guide for DSK images or the Beta 128 Disk guide for Pentagon TRD images and the host file tool. The ZX Spectrum is an 8-bit home computer developed by Sinclair Research and released in the United Kingdom in 1982. Designed by Rick Dickinson with electronics by Richard Altwasser and software by Steve Vickers, the Spectrum was one of the most popular home computers in the UK and many other countries during the 1980s. As Wikipedia states: . The Spectrum was among the first mainstream-audience home computers in the UK, similar in significance to the Commodore 64 in the USA. Wikipedia, ZX Spectrum . The machine featured the Zilog Z80A CPU running at 3.5 MHz, which was backward compatible with the Intel 8080 instruction set. The heart of the system was a custom chip called the ULA (Uncommitted Logic Array), which handled video display, keyboard scanning, audio output (a simple beeper), and cassette tape I/O - all in a single chip, keeping the cost remarkably low. The ZX Spectrum became famous for its enormous software library, especially games, and sparked a generation of bedroom programmers who learned to code on the machine. Basic configuration of ZX Spectrum 48K: . | Item | Notes | . | Processor | Zilog Z80A | . | Speed | 3.5 MHz | . | RAM | 48 KB (addresses 0x4000 - 0xFFFF) | . | ROM | 16 KB (addresses 0x0000 - 0x3FFF), containing Sinclair BASIC interpreter | . | Video | 256×192 pixels with 32×24 colour attributes and a surrounding border | . | Sound | 1-bit beeper via ULA port 0xFE | . | Storage | Cassette tape (via EAR/MIC sockets) | . | Keyboard | 40-key rubber keyboard (8 half-rows × 5 keys) | . ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/#zx-spectrum",
+    "relUrl": "/zxspectrum48k/#zx-spectrum"
+  },"486": {
+    "doc": "ZX Spectrum 48K",
+    "title": "ZX Spectrum 48K + AY",
+    "content": "The bundled ZX Spectrum 48K + AY virtual computer adds AY sound and a Kempston interface to the 48K Spectrum. | Spectrum display for video, keyboard, and beeper controls | Audio Tape Player for TAP and TZX cassette images | AY-3-8910 for three-channel music and sound effects | Kempston Joystick for keyboard or Linux gamepad controls | . The schema shows how the devices connect to the Spectrum bus. Getting started . | Use config/ZxSpectrum48K.toml from the emuStudio distribution. | Supply your own 16 KiB 48.rom in the working directory. To use a different path, open Edit computer, choose ZX Spectrum Bus, select the ROM 0 (16 KiB) row, and click Browse…. In TOML, set rom0FileName in the device named zxspectrum-bus. | Open ZX Spectrum 48K + AY in the startup dialog or run ./emuStudio -cf config/ZxSpectrum48K.toml from the installation directory. | Open ZX Spectrum ULA through Emulator → Peripheral devices → Show device… and click Run to boot BASIC. To load a cassette, open Audio Tape Player and select a TAP or TZX file. | . The bundled computer configuration uses Sinclair 128K-style AY wiring. Use AY settings to choose another preset or enter custom ports. If the host audio output is unavailable, the virtual computer runs with silent AY playback. If the ROM does not load, check that rom0FileName names your own readable 16 KiB file. Relative image paths are resolved from the working directory; start emuStudio from the installation directory when using the default 48.rom path. The assembler used for the ZX Spectrum is as-z80, which is the same assembler plugin used for the Altair8800 with Zilog Z80 CPU. The CPU plugin is documented under z80-cpu, and the memory under byte-mem. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/#zx-spectrum-48k--ay",
+    "relUrl": "/zxspectrum48k/#zx-spectrum-48k--ay"
+  },"487": {
+    "doc": "Kempston Joystick",
+    "title": "Kempston Joystick",
+    "content": "ZX Spectrum 48K + AY includes a Kempston Joystick. Play compatible games with your keyboard or a gamepad on Linux. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/kempston-joystick#kempston-joystick",
+    "relUrl": "/zxspectrum48k/kempston-joystick#kempston-joystick"
+  },"488": {
+    "doc": "Kempston Joystick",
+    "title": "Play with the keyboard",
+    "content": ". | Open the Spectrum display and load a game that supports Kempston. | Select Kempston in the game’s control menu. | Click the joystick icon on the display toolbar (marked 4 below). Its tooltip changes from Enable joystick to Disable joystick. | With the display focused, use the arrow keys to move and Space to fire. Hold two directions to move diagonally. | . Click Disable joystick to return the bound keys to the Spectrum keyboard for BASIC or game menus. Moving focus away from the display clears held joystick input. Joystick control resumes when the display regains focus. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/kempston-joystick#play-with-the-keyboard",
+    "relUrl": "/zxspectrum48k/kempston-joystick#play-with-the-keyboard"
+  },"489": {
+    "doc": "Kempston Joystick",
+    "title": "Change the keys",
+    "content": ". | In Emulator → Peripheral devices, select Kempston Joystick and click Show settings…. | In Kempston Joystick Settings, select a field and press the key to assign to it. | Click OK to save the bindings. | . You can also edit the [DEVICE.settings] table for kempston-joystick in config/ZxSpectrum48K.toml before opening the computer. The values are Java key codes. This example shows the defaults. [DEVICE.settings] rightKey = 39 leftKey = 37 downKey = 40 upKey = 38 fireKey = 32 . ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/kempston-joystick#change-the-keys",
+    "relUrl": "/zxspectrum48k/kempston-joystick#change-the-keys"
+  },"490": {
+    "doc": "Kempston Joystick",
+    "title": "Play with a gamepad on Linux",
+    "content": ". | Connect a gamepad. Linux must expose it as a readable joystick device such as /dev/input/js0. | Select Kempston in the game and enable the joystick on the display toolbar. | Keep the display focused. Use the controller’s first two axes for horizontal and vertical movement and its first button to fire. | . emuStudio automatically uses the first readable joystick device. Physical gamepads have yet to be verified. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/kempston-joystick#play-with-a-gamepad-on-linux",
+    "relUrl": "/zxspectrum48k/kempston-joystick#play-with-a-gamepad-on-linux"
+  },"491": {
+    "doc": "Kempston Joystick",
+    "title": "Check input in BASIC",
+    "content": "Enter PRINT IN 31 in Sinclair BASIC with the joystick disabled. Before pressing Enter, enable the joystick and hold the control you want to check. The reading is 0 at rest, 1 for right, 2 for left, 4 for down, 8 for up, and 16 for fire. Held controls add together. For example, up and fire give 24. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/kempston-joystick#check-input-in-basic",
+    "relUrl": "/zxspectrum48k/kempston-joystick#check-input-in-basic"
+  },"492": {
+    "doc": "Kempston Joystick",
+    "title": "Kempston Joystick",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/kempston-joystick",
+    "relUrl": "/zxspectrum48k/kempston-joystick"
+  },"493": {
+    "doc": "Models and ROM setup",
+    "title": "Models and ROM setup",
+    "content": "Select the Spectrum model your software expects. Each virtual computer in the table has its own file in config/. Supply one raw 16 KiB ROM file for each ROM field shown for the model. Use ROM files you have permission to use. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/models#models-and-rom-setup",
+    "relUrl": "/zxspectrum48k/models#models-and-rom-setup"
+  },"494": {
+    "doc": "Models and ROM setup",
+    "title": "Bundled virtual computers",
+    "content": "| Virtual computer | TOML file | Default ROM filenames in bank order | Peripherals and model features | . | Sinclair ZX Spectrum 16K | ZxSpectrum16K.toml | 48.rom | 16 KiB RAM, beeper, cassette | . | Sinclair ZX Spectrum 48K Issue 2 | ZxSpectrum48KIssue2.toml | 48.rom | 48 KiB RAM, Issue 2 beeper and EAR/MIC levels, cassette | . | Sinclair ZX Spectrum 48K Issue 3 | ZxSpectrum48KIssue3.toml | 48.rom | 48 KiB RAM, Issue 3 beeper and EAR/MIC levels, cassette | . | Sinclair ZX Spectrum 48K NTSC | ZxSpectrum48KNTSC.toml | 48.rom | 48 KiB RAM, US NTSC timing, beeper, cassette | . | Sinclair ZX Spectrum+ | ZxSpectrumPlus.toml | 48.rom | 48 KiB RAM, beeper, cassette | . | Sinclair ZX Spectrum 128K | ZxSpectrum128K.toml | 128-0.rom, 128-1.rom | 128 KiB RAM, AY sound, beeper, cassette | . | Amstrad ZX Spectrum +2 | ZxSpectrumPlus2.toml | plus2-0.rom, plus2-1.rom | 128 KiB RAM, AY sound, beeper, cassette, two joystick ports | . | Amstrad ZX Spectrum +2A | ZxSpectrumPlus2A.toml | plus2a-0.rom, plus2a-1.rom, plus2a-2.rom, plus2a-3.rom | 128 KiB RAM, AY sound, beeper, cassette, two joystick ports | . | Amstrad ZX Spectrum +2B | ZxSpectrumPlus2B.toml | plus2a-0.rom, plus2a-1.rom, plus2a-2.rom, plus2a-3.rom | 128 KiB RAM, AY sound, beeper, cassette, two joystick ports | . | Amstrad ZX Spectrum +3 | ZxSpectrumPlus3.toml | plus3-0.rom, plus3-1.rom, plus3-2.rom, plus3-3.rom | 128 KiB RAM, AY sound, beeper, cassette, two joystick ports, +3 disk drive | . | Timex TC2048 | TimexTC2048.toml | tc2048.rom | 48 KiB RAM, beeper, cassette, Kempston input, Timex display modes | . | Pentagon 128K (1991) | Pentagon128K.toml | pentagon-0.rom, pentagon-1.rom, plus trdos.rom for Beta 128 | 128 KiB RAM, AY sound, beeper, cassette, Kempston input, Beta 128 disk drive | . | Didaktik Gama ’89 | DidaktikGama89.toml | dgama89.rom | 80 KiB RAM with an extra switchable bank, beeper, cassette, two joystick inputs through the parallel interface | . | ZX Spectrum 48K + AY | ZxSpectrum48K.toml | 48.rom | 48 KiB RAM, AY sound, beeper, cassette, Kempston Joystick device | . Use the two banks from the same ROM set on the Sinclair 128K. To run the Spanish ROM set, choose its editor bank for ROM 0 and its BASIC bank for ROM 1. On the +2A, +2B, and +3, use the four banks in the order shown. Keep the Pentagon’s TR-DOS ROM in the Beta 128 Disk settings. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/models#bundled-virtual-computers",
+    "relUrl": "/zxspectrum48k/models#bundled-virtual-computers"
+  },"495": {
+    "doc": "Models and ROM setup",
+    "title": "Choose ROM files in the computer editor",
+    "content": ". | In Open virtual computer, select the named model and click Edit computer. | Select ZX Spectrum Bus. Under Settings, select the ROM 0 (16 KiB) row, click Browse…, and choose the first ROM file. Repeat for the other ROM rows for that model. | For the Pentagon, select Beta 128 Disk and choose its TR-DOS ROM. | Click Save &amp; Close, then Open computer. If a ROM is missing, unreadable, or the wrong size, emuStudio reports the problem before you can run the virtual computer. Reopen Edit computer to correct its path. | . ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/models#choose-rom-files-in-the-computer-editor",
+    "relUrl": "/zxspectrum48k/models#choose-rom-files-in-the-computer-editor"
+  },"496": {
+    "doc": "Models and ROM setup",
+    "title": "Set ROM paths in TOML",
+    "content": "You can keep the default names and place the ROMs in the directory where you start emuStudio. To use other paths, open the model’s TOML file and find the device named zxspectrum-bus. Change the values of its existing rom0FileName through rom3FileName entries as applicable. Preserve the model value for the virtual computer you chose. Here is the settings line for a Sinclair 128K with ROMs in a subdirectory. settings = { model = \"ZX_SPECTRUM_128K\", rom0FileName = \"roms/128-0.rom\", rom1FileName = \"roms/128-1.rom\" } . In the Pentagon file, also set romFileName in the device named zxspectrum-beta128. Relative paths are resolved from the directory where you start emuStudio. Absolute paths also work. Save &amp; Close writes settings from the computer editor into the model’s TOML. After editing TOML directly, reopen the model in the computer editor to see the saved values. Open the computer from the startup dialog or run ./emuStudio -cf config/ZxSpectrum128K.toml from the installation directory, substituting your model’s filename. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/models#set-rom-paths-in-toml",
+    "relUrl": "/zxspectrum48k/models#set-rom-paths-in-toml"
+  },"497": {
+    "doc": "Models and ROM setup",
+    "title": "Use the built-in joystick interfaces",
+    "content": "In the Spectrum display toolbar, select Kempston on the Timex or Pentagon. Select Joystick 1 or Joystick 2 on the Amstrad or Didaktik. Match the input selected inside the game. With the display focused, use the arrow keys to move and Space to fire. Select Keyboard to return those keys to normal Spectrum keyboard input. The Kempston Joystick guide covers the separate joystick device in ZX Spectrum 48K + AY. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/models#use-the-built-in-joystick-interfaces",
+    "relUrl": "/zxspectrum48k/models#use-the-built-in-joystick-interfaces"
+  },"498": {
+    "doc": "Models and ROM setup",
+    "title": "Use the Timex display modes",
+    "content": "TC2048 software can select either standard 256×192 screen, a 256×192 high-colour screen with colours assigned per eight-pixel group on each scan line, or a 512×192 two-colour high-resolution screen. The display follows the mode selected by the program. The bundled profiles treat their applicable printer, serial, and MIDI ports as disconnected. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/models#use-the-timex-display-modes",
+    "relUrl": "/zxspectrum48k/models#use-the-timex-display-modes"
+  },"499": {
+    "doc": "Models and ROM setup",
+    "title": "Models and ROM setup",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/models",
+    "relUrl": "/zxspectrum48k/models"
+  },"500": {
+    "doc": "Beta 128 Disk",
+    "title": "Beta 128 Disk",
+    "content": "The Pentagon 128K (1991) virtual computer uses Beta 128 drive A for writable TRD images. Supply a 16 KiB TR-DOS ROM in addition to the two Pentagon ROMs. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-beta128#beta-128-disk",
+    "relUrl": "/zxspectrum48k/zxspectrum-beta128#beta-128-disk"
+  },"501": {
+    "doc": "Beta 128 Disk",
+    "title": "Set the ROM and startup image",
+    "content": "In the computer editor, select Beta 128 Disk. Select the TR-DOS ROM row and click Browse…. Choose the ROM and repeat for Startup disk image if you want to mount an image at startup. Click Save &amp; Close. You can also access both fields through Emulator → Peripheral devices → Show settings…. Saved settings take effect the next time you open the virtual computer. To edit TOML, find the device named zxspectrum-beta128 in config/Pentagon128K.toml. Set romFileName to your TR-DOS ROM and imageFileName to the image to mount. Leave imageFileName empty to start with an empty drive. Relative paths start from the directory where you launch emuStudio. settings = { romFileName = \"roms/trdos.rom\", imageFileName = \"disks/work.trd\" } . ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-beta128#set-the-rom-and-startup-image",
+    "relUrl": "/zxspectrum48k/zxspectrum-beta128#set-the-rom-and-startup-image"
+  },"502": {
+    "doc": "Beta 128 Disk",
+    "title": "Manage a TRD image from the command line",
+    "content": "Run bin/zxspectrum-beta128 from the emuStudio installation directory and pass the image with -i or --image. Eject the image from the virtual computer before using the file tool on it. | Command | What it does | . | create | Creates an empty TRD. Defaults to 80 cylinders and two sides. Choose 40 or 80 with --cylinders, and one or two with --sides. Set a label of up to eight characters with --label. | . | info | Shows the disk label, geometry, file count, and free sectors. | . | list | Lists guest filenames, types, start values, lengths, and sector counts. | . | copy-in SOURCE | Imports a Hobeta file with its original metadata. Add --name NAME --load-address ADDRESS to import raw bytes as a CODE file. | . | copy-out NAME DESTINATION | Exports the named file as Hobeta, preserving its guest metadata and data. Add --type C to select a CODE file. | . | remove NAME | Marks the named file deleted. Add --type C to select a CODE file. | . Use Hobeta to move TR-DOS files between images while keeping their name, type, and data. To put a previously exported file back on a TRD, run copy-in with the Hobeta path. The file’s guest metadata comes from its Hobeta header. Transfer a CODE file through TR-DOS . The example imports a 259-byte file named probe.bin at address 32768, then saves those bytes from the guest under a new name. Substitute the address and byte count for your file if needed. | Create a disk and import the file on the host. Check the listing for the file length and load address. bin/zxspectrum-beta128 -i work.trd create --label EXAMPLE bin/zxspectrum-beta128 -i work.trd copy-in probe.bin --name probe --load-address 0x8000 bin/zxspectrum-beta128 -i work.trd list . | Mount work.trd, boot TR-DOS, and enter the following commands at the A&gt; prompt. LOAD \"probe\" CODE SAVE \"saved\" CODE 32768,259 . With Keyboard selected in the Spectrum display, press J for LOAD or S for SAVE and use Ctrl+P for quotes. To enter CODE, press Shift+Ctrl, release both keys, and press I. For CAT, enter the same extended mode and press Ctrl+9. Press Enter to submit each command. | Eject work.trd, then export the guest file on the host. Quote the filename to keep the dollar sign. bin/zxspectrum-beta128 -i work.trd copy-out saved 'guest-save.$C' --type C . | . ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-beta128#manage-a-trd-image-from-the-command-line",
+    "relUrl": "/zxspectrum48k/zxspectrum-beta128#manage-a-trd-image-from-the-command-line"
+  },"503": {
+    "doc": "Beta 128 Disk",
+    "title": "Beta 128 Disk",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-beta128",
+    "relUrl": "/zxspectrum48k/zxspectrum-beta128"
+  },"504": {
+    "doc": "Device \"zxspectrum-bus\"",
+    "title": "Set ROM paths",
+    "content": "In Edit computer, select ZX Spectrum Bus, then choose the file for each ROM row. The computer’s TOML file stores the paths as rom0FileName through rom3FileName in the zxspectrum-bus device settings. Keep the bundled model value for the virtual computer you selected. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus#set-rom-paths",
+    "relUrl": "/zxspectrum48k/zxspectrum-bus#set-rom-paths"
+  },"505": {
+    "doc": "ZX Spectrum +3 Disk",
+    "title": "ZX Spectrum +3 Disk",
+    "content": "The Amstrad ZX Spectrum +3 virtual computer provides drive A for standard and extended DSK images. Mounted images are write-protected. Prepare the four +3 ROM files before opening the virtual computer. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-plus3-disk#zx-spectrum-3-disk",
+    "relUrl": "/zxspectrum48k/zxspectrum-plus3-disk#zx-spectrum-3-disk"
+  },"506": {
+    "doc": "ZX Spectrum +3 Disk",
+    "title": "Mount and load a disk",
+    "content": ". | In Emulator → Peripheral devices, select ZX Spectrum +3 Disk and click Show device…. | Click Mount… and choose a DSK image. The drive shows the image filename, its format, and Write-protected. The drive status shows whether the motor is running and the current cylinder. | Open ZX Spectrum ULA, click Run, and select Loader in the +3 boot menu. Press Enter. Use this option for disks prepared for the +3 Loader. For other disks, enter +3 BASIC, then use CAT to see the directory and follow the program’s loading instructions. | After the drive stops, click Eject to remove the image. | . ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-plus3-disk#mount-and-load-a-disk",
+    "relUrl": "/zxspectrum48k/zxspectrum-plus3-disk#mount-and-load-a-disk"
+  },"507": {
+    "doc": "ZX Spectrum +3 Disk",
+    "title": "Mount an image at startup",
+    "content": "In the computer editor, select ZX Spectrum +3 Disk and set Startup disk image. You can also set it in Emulator → Peripheral devices → Show settings…. Click Browse… to select the file, then save. The image mounts the next time you open the virtual computer. In config/ZxSpectrumPlus3.toml, find the device named zxspectrum-plus3-disk and set imageFileName. Use an empty string to leave drive A empty at startup. settings = { imageFileName = \"disks/game.dsk\" } . Relative paths start from the directory where you launch emuStudio. Mount… and Eject change the current disk. The startup path is set separately. ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-plus3-disk#mount-an-image-at-startup",
+    "relUrl": "/zxspectrum48k/zxspectrum-plus3-disk#mount-an-image-at-startup"
+  },"508": {
+    "doc": "ZX Spectrum +3 Disk",
+    "title": "ZX Spectrum +3 Disk",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-plus3-disk",
+    "relUrl": "/zxspectrum48k/zxspectrum-plus3-disk"
   }
 }
