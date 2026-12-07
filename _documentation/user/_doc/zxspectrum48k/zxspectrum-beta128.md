@@ -17,8 +17,8 @@ The **Pentagon 128K (1991)** virtual computer uses Beta 128 drive A for writable
 
 1. In **Emulator → Peripheral devices**, select **Beta 128 Disk** and click **Show device…**.
 2. Click **Mount…** and select a TRD image. The window shows the mounted filename and access status.
-3. Open **ZX Spectrum ULA** and click **Run**. Use the arrow keys to select **TR-DOS** in the Pentagon boot menu,
-   then press <kbd>Enter</kbd>.
+3. Open **ZX Spectrum ULA** and click **Run**. In the Pentagon boot menu, press <kbd>Shift</kbd>+<kbd>6</kbd>
+   until **TR-DOS** is highlighted, then press <kbd>Enter</kbd>.
 4. Enter `CAT` at the `A>` prompt to list the disk contents. When you finish working with the disk, click **Eject**.
 
 To try the [bundled Int Skip test]({{ site.baseurl }}/zxspectrum48k/software#tapes-and-disk-images),
