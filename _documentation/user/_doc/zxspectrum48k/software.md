@@ -76,15 +76,13 @@ finish:
 
 Many original ZX Spectrum games and programs are available as TAP or TZX files. To load them:
 
-1. Ensure the 48K ROM is loaded in memory
-2. Start the emulation
-3. Open the [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player)
-4. Browse to the directory containing your tape files
-5. Select and load the tape file
-6. Click inside the Spectrum display. At the BASIC prompt, press **J** to enter `LOAD`, then press **Ctrl+P** twice
+1. Choose a 48K preset and [set its ROM path]({{ site.baseurl }}/zxspectrum48k/models#choose-rom-files-in-the-computer-editor).
+2. Open the Spectrum display and click **Run** to boot Sinclair BASIC.
+3. Open the [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player). Browse to your tape directory,
+   select the TAP or TZX file, and click **Load**.
+4. Click inside the Spectrum display. At the BASIC prompt, press **J** to enter `LOAD`, then press **Ctrl+P** twice
    for the two quotation marks. Press **Enter** to run `LOAD ""`.
-7. Click **Play** in the tape player
-8. Wait for the program to load (you will see the characteristic loading stripes on screen)
+5. Click **Play** in the tape player. Loading stripes may appear while the tape plays. Wait for the program to start.
 
 ## Classic 48K games
 
@@ -107,6 +105,17 @@ In the 1984 sequel, Willy explores his mansion to clear up after a party. Use th
 Ocean's 1987 isometric adventure lets you switch between two characters with different abilities to solve room puzzles. [Head over Heels archive][head-over-heels]{:target="_blank"}
 
 ![Head near an arched doorway in a yellow isometric room in Head over Heels]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-head-over-heels.png){: style="width: 100%; max-width: 512px; height: auto; image-rendering: pixelated;" }
+
+### Kontrabant
+
+Žiga Turk and Matevž Kmet's 1984 Slovenian text adventure sends you looking for the parts of a home computer. [Tape archive and original instructions][kontrabant]{:target="_blank"}
+
+1. Extract `Kontrabant.tzx` from the archive and open **Sinclair ZX Spectrum 48K Issue 3** with its 48K ROM.
+2. Follow the [tape loading steps](#loading-software-from-tape). Leave the tape playing through the illustrated title screen.
+   At normal speed, the Slovenian welcome screen appears after about five minutes.
+3. Click inside the Spectrum display and press **A** to reach the game prompt. Type `VEN` and press **Enter** to go outside.
+
+![Kontrabant's command prompt at a crossroads north of Ljubljana after entering VEN]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-kontrabant.png){: style="width: 100%; max-width: 512px; height: auto; image-rendering: pixelated;" }
 
 ## Czech and Slovak scene
 
@@ -310,6 +319,7 @@ tests need their corresponding devices. Downloaded local filenames may be shorte
 [tetris2]: https://cs.speccy.cz/games/Tetris2.zip
 [quadrax]: https://cs.speccy.cz/games/Quadrax.zip
 [towdie]: https://cs.speccy.cz/games/Towdie.zip
+[kontrabant]: https://retrospec.sgn.net/users/tomcat/yu/ZX/TextAdv/Html/Kontrabant.php
 [proxima]: https://www.zx-spectrum.cz/index.php?article_id=proxima.php&cat1=4&cat2=2
 [ultrasoft]: https://www.zx-spectrum.cz/index.php?article_id=ultrasoft3.php&cat1=4&cat2=2
 [cs-english]: https://www.zx-spectrum.cz/index.php?article_id=translation.php&cat1=4&cat2=2&lang=en

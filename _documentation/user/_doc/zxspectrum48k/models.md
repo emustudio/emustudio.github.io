@@ -73,6 +73,8 @@ file, open **Audio Tape Player** and choose the tape. Start the tape after choos
 or entering `LOAD ""` from 48K BASIC. Choose software that fits the model's RAM and timing. A 16K program must fit
 in 16 KiB, and 48K NTSC has different frame timing from the UK 48K models. The [tape loading walkthrough]({{ site.baseurl }}/zxspectrum48k/software#loading-software-from-tape) shows the keyboard sequence for 48K BASIC.
 
+Try [Kontrabant]({{ site.baseurl }}/zxspectrum48k/software#kontrabant) for a complete tape-loading example on **Sinclair ZX Spectrum 48K Issue 3**.
+
 For a +3 disk, [mount a DSK image]({{ site.baseurl }}/zxspectrum48k/zxspectrum-plus3-disk) and choose **Loader**.
 On the Pentagon, [mount a TRD image]({{ site.baseurl }}/zxspectrum48k/zxspectrum-beta128) and choose **TR-DOS**.
 
