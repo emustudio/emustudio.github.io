@@ -7878,4 +7878,23 @@ table.control-list.screenshot-controls .circle {
   margin-right: 0;
 }
 
+.guide-screenshot {
+  position: relative;
+  max-width: 100%;
+  width: var(--screenshot-width);
+  margin: 1rem 0;
+}
+.guide-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.guide-screenshot .circle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  width: 1.45em;
+  height: 1.45em;
+}
+
 /*# sourceMappingURL=just-the-docs-dark.css.map */
