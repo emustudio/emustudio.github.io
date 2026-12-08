@@ -1,0 +1,243 @@
+media:
+  pc-dos:
+    name: PC DOS 2.00 system diskette
+    size: 180 KiB
+    url: https://diskettes.pcjs.org/pcx86/sys/dos/ibm/2.00/PCDOS200-DISK1.json
+  pc-dos-companion:
+    name: PC DOS 2.00 companion diskette
+    size: 180 KiB
+    url: https://diskettes.pcjs.org/pcx86/sys/dos/ibm/2.00/PCDOS200-DISK2.json
+  ms-dos:
+    name: MS-DOS 3.30 system diskette
+    size: 360 KiB
+    url: https://diskettes.pcjs.org/pcx86/sys/dos/microsoft/3.30/MSDOS330-DISK1.json
+  ms-dos-companion:
+    name: MS-DOS 3.30 companion diskette
+    size: 360 KiB
+    url: https://diskettes.pcjs.org/pcx86/sys/dos/microsoft/3.30/MSDOS330-DISK2.json
+  lotus:
+    name: Lotus 1-2-3 Release 1A System diskette
+    size: 320 KiB
+    url: https://miscdisks.pcjs.org/pcx86/app/lotus/123/1a/123-1A-DISK1-SYSTEM-PATCHED.json
+  edlin:
+    name: "`notes.img`"
+    size: 360 KiB
+    writable: true
+  turbo-pascal:
+    name: "`pascal.img`"
+    size: 360 KiB
+    writable: true
+  digits:
+    name: "`digits.img`"
+    size: 360 KiB
+    writable: true
+
+categories:
+  - name: Operating systems
+    programs:
+      - id: pc-dos-fixed
+        name: PC DOS 2.00 from a fixed disk
+        anchors: [install-pc-dos-on-a-fixed-disk]
+        introduction: The original PC/XT shipped with a 10 MB fixed disk. That gave DOS, applications, and documents a permanent home and left the floppy drive free for exchanging files. Once DOS boots from the disk image, the familiar prompt changes to `E>` on this preset because DOS 2.00 assigns the four floppy drives the first four letters.
+        alt: PC DOS 2.00 running from drive E with COMMAND.COM and a saved text file
+        loading: The IBM Xebec option ROM lets the system BIOS start DOS from a fixed disk, as on a physical XT with an IBM Fixed Disk Adapter. Use the system diskette once to partition, format, and make the fixed disk bootable.
+        drive_a: pc-dos
+        fixed_disk: true
+        partition: true
+        format: true
+        steps:
+          - "In **PC Floppy Disk** settings, select **A:**, click **Unmount**, then click **Save**."
+          - "Click **Reset**, then **Run**. Focus the display and press **Enter** at the date and time prompts."
+          - 'At `E>`, enter `ECHO PERSISTED > E:\PERSIST.TXT`. Close and reopen the same virtual computer and run it again.'
+          - 'Press **Enter** at the date and time prompts. At `E>`, enter `TYPE E:\PERSIST.TXT` and check for `PERSISTED`.'
+
+      - id: ms-dos
+        name: MS-DOS 3.30
+        introduction: MS-DOS 3.30 is a 1987 release that still runs on the XT’s 8088. It added extended partitions, so a larger fixed disk could hold several DOS drive letters. The companion diskette also includes XCOPY, which can copy a directory and its subdirectories in one command, and the GW-BASIC interpreter. [Microsoft’s MS-DOS 3.3 reference](https://msarchive.pcjs.org/mspl13/msdos/encyclopedia/appendix-a/)
+        alt: Microsoft MS-DOS identifies itself as version 3.30 at the A drive prompt
+        loading: The BIOS boots the system diskette from drive A. Keep the companion diskette handy when a program needs a file from it.
+        drive_a: ms-dos
+        steps:
+          - "At `A>`, enter `VER` and check for version 3.30."
+
+  - name: Games
+    programs:
+      - id: snake
+        name: Snake
+        introduction: Snake starts you with three segments and a star to collect. The snake keeps moving between turns, so you have to plan an exit before reaching a wall or curling back towards your tail. Each star adds a segment, and reaching 32 wins the round. The bundled 8086 example draws the whole playfield with colored characters in CGA text mode.
+        alt: Snake during play, with a star on the board and the current length in the score line
+        loading: emuStudio assembles the source into RAM and starts it there. The game reads the XT keyboard and draws to CGA directly, so it can start without booting DOS.
+        source: snake.asm
+        steps:
+          - "Press **Space** to start. Steer with **W**, **A**, **S**, **D**, or the arrow keys."
+          - "Eat the stars to reach a length of 32. Press **Esc** to quit."
+
+      - id: digits
+        name: Digits
+        introduction: Christian Charon’s sliding puzzle brings the rules of Threes! to the XT’s four-color CGA screen. Each move shifts the tiles together. A 1 and a 2 make 3, while pairs of equal tiles from 3 upward double in value. The next tile enters from the edge the board moved away from, so the preview gives you a chance to plan a merge. [The author’s rules and controls](https://github.com/ccharon/digits#rules)
+        alt: Digits during play with number tiles, the next tile, and the score
+        loading: Boot MS-DOS 3.30 in drive A and run the game from a second diskette in drive B. The game uses CGA graphics and saves scores and settings to its own diskette.
+        drive_a: ms-dos
+        drive_b: digits
+        prepare:
+          - "[Download DIGITS.EXE from the author’s repository](https://raw.githubusercontent.com/ccharon/digits/main/DIGITS.EXE)."
+          - "Create a [360 KiB transfer diskette](#put-loose-files-on-a-transfer-diskette) named `digits.img` and copy `DIGITS.EXE` onto it with `mcopy -i digits.img DIGITS.EXE ::/`."
+        steps:
+          - "At `A>`, enter `B:`, then `DIGITS`."
+          - "Select **New Game** and press **Enter**. Use the arrow keys to slide tiles and **Esc** to return to the menu."
+
+  - name: Programming tools
+    programs:
+      - id: debug
+        name: DEBUG
+        introduction: DEBUG is the PC DOS machine-code debugger. Its single-letter commands let you inspect registers, display memory, and execute one instruction at a time. The `R` display below shows the current register values beside the decoded instruction at the address where execution would resume. DEBUG can also assemble short instructions you type at its prompt. [Microsoft’s DEBUG reference](https://msarchive.pcjs.org/mspl13/msdos/encyclopedia/section4/)
+        alt: DEBUG shows the 8088 registers and the instruction at the current address
+        loading: PC DOS starts from drive A. Its companion diskette in drive B supplies DEBUG, the same way a two-drive XT loads a utility from a second diskette.
+        drive_a: pc-dos
+        drive_b: pc-dos-companion
+        steps:
+          - "At `A>`, enter `B:DEBUG`. At the `-` prompt, enter `R` to show the registers."
+          - "Enter `Q` to return to DOS."
+
+      - id: turbo-pascal
+        name: Turbo Pascal 3.02
+        introduction: Borland’s Turbo Pascal combines an editor and compiler in a single DOS program. Version 3.02 dates to September 1986. It can compile a program straight into memory for a quick run, or save it as a DOS `.COM` file. The editor below shows how little code is needed to print a greeting. [Embarcadero’s Turbo Pascal release history](https://blogs.embarcadero.com/delphi-and-turbo-pascal-43-years-of-continuous-innovation/)
+        picture: turbo-editor
+        alt: The Turbo Pascal 3.02 editor displays a short Pascal greeting program
+        loading: Start PC DOS from drive A and run Turbo Pascal from a writable diskette in drive B. The second diskette holds the editor, compiler, and source files, just as it would on a two-drive XT.
+        drive_a: pc-dos
+        drive_b: turbo-pascal
+        prepare:
+          - "[Download and extract Borland’s Turbo Pascal 3.02 archive](https://altd.embarcadero.com/download/museum/tp302.zip)."
+          - "Save a plain-text file named `HELLO.PAS` in the extracted folder. Enter `program Greeting; begin Writeln('Hello from Turbo Pascal!'); end.`"
+          - "Create a [360 KiB transfer diskette](#put-loose-files-on-a-transfer-diskette) named `pascal.img`. From the extracted folder, run `mcopy -i /path/to/pascal.img * ::/`."
+        steps:
+          - "At `A>`, enter `B:`, then `TURBO`. Press **N** if asked to include error messages."
+          - "Press **W**, type `HELLO.PAS`, and press **Enter**. Press **E** to open the editor."
+          - "Press **Ctrl+K**, then **D** to return to the menu. Press **R** to run the program."
+
+      - id: gw-basic
+        name: GW-BASIC
+        introduction: Microsoft’s GW-BASIC lets you try a calculation at the `Ok` prompt, then turn it into a program by giving its lines numbers. Retyping an existing line number replaces that line, so you can change the program without leaving the interpreter. The example prints a table of squares with a loop. The same interpreter can draw on the CGA screen and play notes through the PC speaker. [Microsoft’s original 1983 GW-BASIC source](https://github.com/microsoft/GW-BASIC)
+        alt: The GW-BASIC interpreter shows a short program and the squares of 1 through 5
+        loading: The GW-BASIC executable contains the interpreter. Boot MS-DOS from drive A and load it from the companion diskette in drive B.
+        drive_a: ms-dos
+        drive_b: ms-dos-companion
+        steps:
+          - "At `A>`, enter `B:GWBASIC`."
+          - "At `Ok`, enter `10 FOR I=1 TO 5`, `20 PRINT I;I*I`, and `30 NEXT I` on separate lines."
+          - "Enter `RUN` to see the squares. Enter `SYSTEM` to return to DOS."
+
+  - name: Applications and utilities
+    programs:
+      - id: lotus-123
+        name: Lotus 1-2-3 Release 1A
+        introduction: Lotus 1-2-3 combines a spreadsheet, charts, and tools for sorting or finding records. The same sheet can hold a budget and supply values for a chart. Pressing the slash key opens the command menu. The screen below shows a formula in A3 that uses the values in A1 and A2. [Lotus’s original command reference](https://archive.computerhistory.org/resources/access/text/2024/05/102734488-05-0002-acc.pdf#page=5)
+        alt: Lotus 1-2-3 calculates a total of 46 from cells A1 and A2
+        loading: Boot PC DOS from drive A and run the spreadsheet from the PCjs System diskette in drive B. This archived edition starts from B because its executable omits the original disk’s copy-protection check.
+        drive_a: pc-dos
+        drive_b: lotus
+        steps:
+          - "At `A>`, enter `B:`, then `123`. Press **Enter** at the title screen."
+          - "In **A1**, type `12` and press **Enter**. Press **Down** to move to **A2**, type `34`, and press **Enter**."
+          - "Press **Down** to move to **A3**, type `+A1+A2`, and press **Enter**. Check for `46`."
+
+      - id: edlin
+        name: EDLIN
+        introduction: EDLIN edits plain-text files through commands at an asterisk prompt. List a range of numbered lines, insert text at a particular line, or replace individual lines. The PC DOS 2.00 copy takes less than 5 KiB on the system diskette. It is enough to write a note like the one below or edit a startup file such as `AUTOEXEC.BAT`. [Microsoft’s EDLIN reference](https://msarchive.pcjs.org/mspl13/msdos/encyclopedia/section3/)
+        picture: edlin-list
+        alt: EDLIN lists the first line of a text file on drive B
+        loading: Run EDLIN from the PC DOS system diskette. Use a second, writable diskette for the file you edit, as you would on a two-drive XT.
+        drive_a: pc-dos
+        drive_b: edlin
+        prepare:
+          - "Create a blank [360 KiB transfer diskette](#put-loose-files-on-a-transfer-diskette) named `notes.img`."
+        steps:
+          - "At `A>`, enter `EDLIN B:NOTE.TXT`. At `*`, enter `I`, then type `Welcome to the PC/XT!` and press **Enter**."
+          - "Press **Ctrl+C** to leave insert mode, then enter `1L` to list line 1."
+          - "Enter `E` to save the file and exit. At `A>`, enter `TYPE B:NOTE.TXT` to check the saved text."
+
+      - id: fdisk
+        name: FDISK
+        introduction: FDISK sets aside space for DOS by recording the partition’s location and size in the disk’s partition table. The active flag tells the boot code which partition to try. On an empty disk, the PC DOS 2.00 menu can give the entire drive to DOS and mark the new partition active in one operation.
+        picture: fdisk-menu
+        alt: PC DOS FDISK offers to create, activate, delete, or display a DOS partition
+        loading: Start FDISK from the PC DOS system diskette. The Xebec option ROM gives DOS access to the attached fixed disk image.
+        drive_a: pc-dos
+        fixed_disk: true
+        partition: true
+        steps:
+          - "Continue with [FORMAT](#run-format) to prepare the partition for files."
+
+      - id: format
+        name: FORMAT
+        introduction: FORMAT gives a DOS partition a root directory and a file allocation table, which DOS uses to keep track of the space occupied by each file. The `/S` switch also transfers the files needed to start DOS from the disk. The final report shows how much space the newly formatted drive has and how much the system files occupy.
+        alt: FORMAT completes on drive E and reports that it transferred the system files
+        loading: Run FORMAT from the PC DOS system diskette after FDISK creates the partition. Keep the same diskette and fixed disk attached.
+        existing_partition: true
+        format: true
+        steps:
+          - "At `A>`, enter `DIR E:` to check for `COMMAND.COM`."
+
+  - name: Assembly examples
+    programs:
+      - id: calculator
+        name: Calculator
+        introduction: The bundled calculator takes two whole numbers from 0 to 255 and evaluates one operation. It accepts spaces around the operator, so `12 * 34` gives the same answer as `12*34`. The inputs fit in one byte each, but multiplication can produce a result as large as 65,025. Division keeps only the whole-number quotient, so `17 / 5` gives `3`.
+        alt: The calculator evaluates 5 minus 7 and displays minus 2
+        loading: The editor assembles the program into RAM. It reads the XT keyboard and writes to CGA directly, so it can run without booting DOS.
+        source: calculator.asm
+        steps:
+          - "Type `5-7` and press **Enter**. Check for `Result: -2`."
+          - "Use **Backspace** to edit the input or **Esc** to cancel. Compile and run again for another calculation."
+
+      - id: reverse-text
+        name: Reverse Text
+        introduction: This assembly demo reads up to 60 characters and prints them in reverse order. It flips the whole line, including its spaces and punctuation. For example, `A B!` comes back as `!B A`. The CGA screen shows both lines, so you can see exactly what changed.
+        alt: Reverse Text turns Hello into olleH
+        loading: The editor assembles the example and places it in RAM. The program displays its own prompt on CGA and reads keystrokes directly from the XT keyboard.
+        source: reverse_text.asm
+        steps:
+          - "Type `Hello` and press **Enter**. Check for `olleH`."
+          - "Use **Backspace** to edit the input or **Esc** to cancel. Compile and run again for another line."
+
+      - id: max-char-count
+        name: Max Character Count
+        introduction: This assembly example finds the most frequent character in a line of up to 60 characters and reports how often it occurs. Spaces and punctuation count too, and uppercase and lowercase letters count separately. If two characters tie, the one that appeared first wins. For example, `baba` reports `b` with a count of `2`.
+        alt: Max Character Count reports that a appears three times in banana
+        loading: The editor loads the assembled program into RAM. The program handles input from the XT keyboard and displays the result directly on CGA.
+        source: max_char_count.asm
+        steps:
+          - "Type `banana` and press **Enter**. Check for character `a` with a count of `3`."
+          - "Use **Backspace** to edit the input or **Esc** to cancel. Compile and run again for another line."
+
+      - id: hello
+        name: Hello from emuStudio
+        anchors: [assemble-and-run-your-own-program, run-it-from-the-editor, go-further]
+        introduction: This short 8086 program clears the CGA screen and prints a yellow greeting on a blue background. The entire program fits in a 512-byte boot sector, including the two bytes that mark the end of the sector as bootable. It makes a simple test diskette because the greeting appears as soon as the program starts, with no operating system to load.
+        alt: Hello from emuStudio appears in yellow on a blue background on the CGA display
+        loading: The editor can assemble the program straight into RAM at `7C00h`. On a physical XT, the BIOS reads a boot sector into that address from drive A. Mount a diskette image to try that route in emuStudio.
+        custom: hello.html
+
+  - name: System firmware
+    programs:
+      - id: glabios
+        name: GLaBIOS
+        introduction: GLaBIOS is a modern, open-source replacement for the PC/XT system BIOS. Its color startup screen reports the processor, memory, display adapter, and detected drives before it starts a bootable disk. It even lists the serial and parallel port addresses, which can help when setting up older software. [GLaBIOS project documentation](https://github.com/640-KB/GLaBIOS)
+        alt: The GLaBIOS startup screen shows the BIOS version and memory check
+        loading: A physical XT starts from a ROM chip. Set the GLaBIOS file as the motherboard system ROM in emuStudio to start the same way.
+        drive_a: pc-dos
+        startup: Watch the GLaBIOS startup screen for the memory check and detected drives.
+        steps:
+          - "Check for the PC DOS prompt `A>`."
+
+      - id: ibm-xt-bios
+        name: IBM PC/XT BIOS
+        introduction: IBM’s original 5160 firmware, such as the November 8, 1982 revision, shows a running memory count during the power-on self-test. A cold start can spend about a minute on that count. The firmware then looks for a boot disk, and an original XT with neither a bootable diskette nor a bootable fixed disk can fall back to Cassette BASIC in ROM. [IBM’s PC Internals course notes](https://bitsavers.org/pdf/ibm/pc/GG24-3057-00_IBM_PC_Internals_Fundamentals_Course_Notes_198603.pdf#page=88)
+        alt: The IBM PC/XT system BIOS counts conventional memory at startup
+        loading: Set a ROM dump from a physical XT as the motherboard’s system ROM. At reset, the virtual XT starts the BIOS and uses it to read the diskette in drive A.
+        original_bios: true
+        drive_a: pc-dos
+        startup: Wait for the memory count to finish.
+        steps:
+          - "At `A>`, enter `VER` to confirm that PC DOS started."

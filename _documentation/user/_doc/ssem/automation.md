@@ -8,13 +8,15 @@ permalink: /ssem/automation
 
 {% include analytics.html category="SSEM" %}
 
-# Automation
+# Automation for Small Scale Experimental Machine (SSEM)
 
 Run SSEM from the launcher when you want to automate a program or save its final state. Headless runs write the memory dump and registers to `ssem.out` in the working directory.
 
 Set `cpu.outputFileName` to choose a different output path. Use `memory.imageName0` to boot a `.bssem` image or
 `memory.dataFileName` and `memory.dataAddress` to supply initial data after compilation. See
 [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings).
+
+![Headless emuStudio run for Small Scale Experimental Machine (SSEM)]({{ site.baseurl }}/assets/ssem/headless-automation.png)
 
 ## Example
 
@@ -53,3 +55,29 @@ CI=0x18
 ```
 
 The result is also stored in memory line 31. `CI=0x18` corresponds to line 6, containing the stop instruction.
+
+## Headless settings by plugin
+
+Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings). When the same device occurs more than once, use its zero-based position in the device list.
+
+### `as-ssem`
+
+There are no plugin-specific configuration keys for headless operation.
+
+### `ssem-cpu`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `outputFileName` | `"ssem.out"` | Snapshot output file. Type is string. |
+
+### `ssem-mem`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `imageName0` | — | Compiled SSEM image to load initially. Type is string. |
+| `dataFileName` | — | File of initial data words. Type is string. |
+| `dataAddress` | `0` | First address for initial data words. Type is integer. |
+
+### `ssem-display`
+
+There are no plugin-specific configuration keys for headless operation.

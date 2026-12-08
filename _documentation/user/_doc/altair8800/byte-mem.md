@@ -36,7 +36,16 @@ This operating memory is used in the [MITS Altair8800]({{ site.baseurl }}/altair
 [ZX Spectrum 48K]({{ site.baseurl }}/zxspectrum48k/) emulators. However, it is possible to develop
 other emulators that can benefit from it.
 
-## Open and use the device
+## Original manuals
+
+- [MITS Altair 8800 Operator’s Manual](https://vtda.org/docs/computing/MITS/MITS_Altari8800OperatorsManual_1975.pdf)
+- [Altair 8800 assembly, theory of operation, and schematics](https://archive.retro.co.za/mirrors/ccc/www.classiccmp.org/dunfield/altair/altair6.htm)
+- [MITS hardware, disk, BASIC, DOS, and CP/M manuals](https://altairclone.com/altair_manuals.htm)
+- [SIMH simulator source and hardware references](https://github.com/simh/simh)
+
+<span id="open-and-use-the-device"></span>
+
+## Byte memory Window
 
 Open **Emulator → Show memory…** to browse bytes, inspect banks, and load images.
 
@@ -70,92 +79,6 @@ shows the current match number and total count, making repeated data easy to nav
 
 Loading can take place in the background. The selected action stays disabled until both the file operation
 and its completion callback finish, preventing an accidental second request while the GUI is still updating.
-
-## Memory settings
-
-Settings window can be opened by clicking on "settings" icon in the main GUI window:
-
-![Memory settings]({{ site.baseurl }}/assets/altair8800/byte-mem-settings.png){: style="max-width: 854px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Banks count**. Set the number of memory banks. |
-| <span class="circle">2</span> | **Common boundary**. Set the first address shared through bank 0. |
-| <span class="circle">3</span> | **ROM ranges**. Review read-only address ranges. |
-| <span class="circle">4</span> | **Remove ROM range**. Remove the selected read-only range. |
-| <span class="circle">5</span> | **Add ROM range**. Enter the first and last protected addresses. |
-| <span class="circle">6</span> | **Apply at startup**. Save ROM ranges in the plugin settings for the next start. |
-| <span class="circle">7</span> | **Startup images**. Review each image’s path, load address, and bank. |
-| <span class="circle">8</span> | **Add image**. Add an image to the startup list. |
-| <span class="circle">9</span> | **Remove image**. Remove the selected startup image. |
-| <span class="circle">10</span> | **Load now**. Load the selected image immediately. |
-| <span class="circle">11</span> | **Save**. Save the memory settings. Bank changes take effect after reopening the virtual computer. |
-
-### ROM areas
-
-Some computers map firmware or game cartridges into read-only memory (ROM) at fixed addresses. Programs then access
-ROM like ordinary memory.
-
-ROM areas emulate this mapping. You can define multiple ROM areas, and they can overlap. Software running in the
-emulator cannot change ROM cells; writes to them are ignored. You also cannot edit ROM cells in the memory table;
-change them by loading a new memory image.
-
-Removing part of a ROM area splits it. For example, removing `0x32 - 0x46` from `0x0A - 0x64` leaves two areas:
-`0x0A - 0x31` and `0x47 - 0x64`.
-
-### Memory bank-switching
-
-Bank switching lets a CPU use more memory than its address space can reach. Memory is split into banks, each the size
-of the address space, and only the selected bank is visible at a time. Banks can be parts of one memory or separate
-storage, such as cartridges. Programs usually select a bank by writing to an I/O port, but some systems use special
-memory addresses instead.
-
-For example, the Intel 8080 and Z80 use 16-bit addresses, so they see 64 KiB (`0000h`–`FFFFh`) at a time. Exposing
-2 MiB requires `2 MiB / 64 KiB = 32` banks, all mapped to the same addresses.
-
-Many systems also keep a common region that is never switched out. In `byte-mem`:
-
-- `size` is the size of **each bank**.
-- Addresses below `commonBoundary` (**Common boundary** in the settings) use the selected bank.
-- Addresses at or above `commonBoundary` always use bank 0.
-
-With the default boundary of 0, the whole address space is common. Set the boundary to `size` for fully separate banks.
-
-## Computer config file {#configuration-file}
-
-The following table shows all the possible settings of byte-mem plugin:
-
-|---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`banksCount`      | 1 | > 0 | Number of memory banks
-|`commonBoundary`  | 0 | >= 0 and <= mem size | First common address; the bank size means no common region
-|`size`            | 65536 | Positive integer or quoted positive size | Size of each bank in bytes. Strings can use `K` (1024) or `M` (1048576).
-|`ROMfrom`(i)      | N/A | >= 0 and < mem size | Start of the i-th ROM area
-|`ROMto`(i)        | N/A | >= `ROMfrom`(i) and < mem size | End of the i-th ROM area
-|`imageName`(i)    | N/A | file path | The i-th memory image file name; format is selected by extension
-|`imageAddress`(i) | N/A | >= 0 and < mem size | The i-th memory image load address
-|`imageBank`(i)    | 0 | 0 to `banksCount - 1` | Bank into which the i-th image is loaded
-|---
-
-`size` is the preferred bank-size key. The legacy `memorySize` key accepts the same positive values. If both keys
-are present, `size` takes precedence.
-
-Use concrete keys such as `imageName0`, `imageAddress0`, and `imageBank0`. Number image entries and ROM ranges
-consecutively from 0: loading stops at the first missing name/address pair or ROM endpoint pair. ROM endpoints are
-inclusive. Images are loaded before the startup ROM protections are applied. Relative image paths use the host working
-directory.
-
-For example, `size = "64K"` allocates 65,536 bytes per bank and `size = "1M"` allocates 1,048,576 bytes.
-Suffixes are case-insensitive; unsuffixed strings use decimal or hexadecimal notation such as `"65536"` or `"0x10000"`.
-
-Intel HEX images carry their own addresses; binary images use `imageAddressN`. Extensions `.bin`, `.com`, `.out`, and
-`.rom`, as well as unknown extensions, select the binary loader. TAP and TZX loaders copy data paired with a CODE
-header to its declared address. The TZX memory loader accepts standard-speed (`10h`) and turbo-speed (`11h`) data
-blocks. Loading succeeds with the target bank active. If loading fails, emuStudio restores the previous bank and keeps
-bytes written by any earlier complete blocks. To run a Spectrum ROM loader with tape timing, use the
-[Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player).
 
 ## Using memory in custom computers
 
@@ -280,6 +203,94 @@ public interface ByteMemoryContext extends MemoryContext<Byte> {
     }
 }
 ```
+
+## Configuration
+
+### Memory settings
+
+Settings window can be opened by clicking on "settings" icon in the main GUI window:
+
+![Memory settings]({{ site.baseurl }}/assets/altair8800/byte-mem-settings.png){: style="max-width: 854px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Banks count**. Set the number of memory banks. |
+| <span class="circle">2</span> | **Common boundary**. Set the first address shared through bank 0. |
+| <span class="circle">3</span> | **ROM ranges**. Review read-only address ranges. |
+| <span class="circle">4</span> | **Remove ROM range**. Remove the selected read-only range. |
+| <span class="circle">5</span> | **Add ROM range**. Enter the first and last protected addresses. |
+| <span class="circle">6</span> | **Apply at startup**. Save ROM ranges in the plugin settings for the next start. |
+| <span class="circle">7</span> | **Startup images**. Review each image’s path, load address, and bank. |
+| <span class="circle">8</span> | **Add image**. Add an image to the startup list. |
+| <span class="circle">9</span> | **Remove image**. Remove the selected startup image. |
+| <span class="circle">10</span> | **Load now**. Load the selected image immediately. |
+| <span class="circle">11</span> | **Save**. Save the memory settings. Bank changes take effect after reopening the virtual computer. |
+
+### ROM areas
+
+Some computers map firmware or game cartridges into read-only memory (ROM) at fixed addresses. Programs then access
+ROM like ordinary memory.
+
+ROM areas emulate this mapping. You can define multiple ROM areas, and they can overlap. Software running in the
+emulator cannot change ROM cells; writes to them are ignored. You also cannot edit ROM cells in the memory table;
+change them by loading a new memory image.
+
+Removing part of a ROM area splits it. For example, removing `0x32 - 0x46` from `0x0A - 0x64` leaves two areas:
+`0x0A - 0x31` and `0x47 - 0x64`.
+
+### Memory bank-switching
+
+Bank switching lets a CPU use more memory than its address space can reach. Memory is split into banks, each the size
+of the address space, and only the selected bank is visible at a time. Banks can be parts of one memory or separate
+storage, such as cartridges. Programs usually select a bank by writing to an I/O port, but some systems use special
+memory addresses instead.
+
+For example, the Intel 8080 and Z80 use 16-bit addresses, so they see 64 KiB (`0000h`–`FFFFh`) at a time. Exposing
+2 MiB requires `2 MiB / 64 KiB = 32` banks, all mapped to the same addresses.
+
+Many systems also keep a common region that is never switched out. In `byte-mem`:
+
+- `size` is the size of **each bank**.
+- Addresses below `commonBoundary` (**Common boundary** in the settings) use the selected bank.
+- Addresses at or above `commonBoundary` always use bank 0.
+
+With the default boundary of 0, the whole address space is common. Set the boundary to `size` for fully separate banks.
+
+<span id="configuration-file"></span>
+
+The following table shows all the possible settings of byte-mem plugin:
+
+|---
+|Name | Default value | Valid values | Description
+|-|-|-|-
+|`banksCount`      | 1 | > 0 | Number of memory banks
+|`commonBoundary`  | 0 | >= 0 and <= mem size | First common address; the bank size means no common region
+|`size`            | 65536 | Positive integer or quoted positive size | Size of each bank in bytes. Strings can use `K` (1024) or `M` (1048576).
+|`ROMfrom`(i)      | N/A | >= 0 and < mem size | Start of the i-th ROM area
+|`ROMto`(i)        | N/A | >= `ROMfrom`(i) and < mem size | End of the i-th ROM area
+|`imageName`(i)    | N/A | file path | The i-th memory image file name; format is selected by extension
+|`imageAddress`(i) | N/A | >= 0 and < mem size | The i-th memory image load address
+|`imageBank`(i)    | 0 | 0 to `banksCount - 1` | Bank into which the i-th image is loaded
+|---
+
+`size` is the preferred bank-size key. The legacy `memorySize` key accepts the same positive values. If both keys
+are present, `size` takes precedence.
+
+Use concrete keys such as `imageName0`, `imageAddress0`, and `imageBank0`. Number image entries and ROM ranges
+consecutively from 0: loading stops at the first missing name/address pair or ROM endpoint pair. ROM endpoints are
+inclusive. Images are loaded before the startup ROM protections are applied. Relative image paths use the host working
+directory.
+
+For example, `size = "64K"` allocates 65,536 bytes per bank and `size = "1M"` allocates 1,048,576 bytes.
+Suffixes are case-insensitive; unsuffixed strings use decimal or hexadecimal notation such as `"65536"` or `"0x10000"`.
+
+Intel HEX images carry their own addresses; binary images use `imageAddressN`. Extensions `.bin`, `.com`, `.out`, and
+`.rom`, as well as unknown extensions, select the binary loader. TAP and TZX loaders copy data paired with a CODE
+header to its declared address. The TZX memory loader accepts standard-speed (`10h`) and turbo-speed (`11h`) data
+blocks. Loading succeeds with the target bank active. If loading fails, emuStudio restores the previous bank and keeps
+bytes written by any earlier complete blocks. To run a Spectrum ROM loader with tape timing, use the
+[Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player).
 
 [pluginInitialize]: /documentation/developer/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#initialize()
 [developerDoc]: /documentation/developer/introduction/

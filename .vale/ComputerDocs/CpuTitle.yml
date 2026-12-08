@@ -1,0 +1,6 @@
+extends: occurrence
+message: 'Start with CPU and the CPU name, followed by an introduction and a list of implemented features.'
+level: error
+scope: 'doc(section:has(> h1:matches(^CPU .+$) + p):has(ul, ol) > h1)'
+token: '(?s).'
+min: 1

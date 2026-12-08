@@ -1,66 +1,167 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="558" height="445" viewBox="0 0 558 445" role="img" aria-labelledby="title description">
-  <title id="title">IBM PC/XT motherboard</title>
-  <desc id="description">The 8088 connects to the motherboard, which decodes memory, on-board I/O, and expansion I/O. The keyboard connects to the 8255 PPI and the PC speaker receives the 8253 PIT output.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="724" viewBox="0 0 880 724" role="img" aria-labelledby="title description">
+  <title id="title">IBM PC/XT 5160 hardware wiring</title>
+  <desc id="description">The 8088, optional 8087, system ROM, RAM, DMA controller, timer, interrupt controller and 8255A connect to shared system buses. The buffered I/O channel carries address, data, control, interrupt and DMA signals to the adapter cards. The XT keyboard uses motherboard clock and shift-register logic, which feeds the 8255A and raises IRQ1. The speaker driver combines the timer output with the 8255A speaker-data bit.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0l8 4-8 4z" fill="#586b84"/>
+    <marker id="signal-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0l8 4-8 4z" fill="#79502d"/>
     </marker>
+    <style>
+      .board { fill: #eef4fa; stroke: #afc0d2; }
+      .device { fill: #fff; stroke: #7890aa; }
+      .adapter { fill: #edf4ff; stroke: #7890aa; }
+      .bus { fill: none; stroke: #2e5b89; stroke-width: 2; }
+      .channel { fill: none; stroke: #2e5b89; stroke-width: 4; }
+      .signal { fill: none; stroke: #79502d; stroke-width: 1.5; marker-end: url(#signal-arrow); }
+      .cable { fill: none; stroke: #657587; stroke-width: 1.5; }
+      text { font-family: DejaVu Sans, sans-serif; text-anchor: middle; fill: #202a39; }
+      .heading { font-size: 15px; font-weight: 700; }
+      .label { font-size: 15px; font-weight: 600; }
+      .compact { font-size: 13px; font-weight: 600; }
+      .detail { font-size: 12px; }
+      .signal-label { fill: #684021; font-size: 11px; }
+      .bus-label { fill: #264f79; font-size: 13px; font-weight: 600; }
+    </style>
   </defs>
-  <rect width="558" height="445" fill="#f7f9fc"/>
-  <g fill="none" stroke="#586b84" stroke-width="1.25">
-    <path d="M279 104v31" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-    <path d="M279 191v20M87 226v-15h384v15M279 211v15"/>
-    <path d="M24 266v109m0-76h9m-9 38h9m-9 38h9"/>
-    <path d="M180 266v147m0-114h9m-9 38h9m-9 38h9m-9 38h9"/>
-    <path d="M408 266v109m0-76h9m-9 38h9m-9 38h9"/>
-    <path d="M300 299h-14" marker-end="url(#arrow)"/>
-    <path d="M286 337h14" marker-end="url(#arrow)"/>
+
+  <rect width="880" height="724" fill="#f7f9fc"/>
+  <path class="board" d="M30 12h633a14 14 0 0 1 14 14v125h185a12 12 0 0 1 12 12v66a12 12 0 0 1-12 12H677v234a14 14 0 0 1-14 14H30a14 14 0 0 1-14-14V26a14 14 0 0 1 14-14Z"/>
+  <text class="heading" x="36" y="39" style="text-anchor: start">IBM 5160 system board</text>
+  <text class="heading" x="780" y="39">External devices</text>
+
+  <!-- Each tap represents the applicable lines of the shared bus bundle. -->
+  <g class="bus">
+    <path d="M100 121v35m154-35v35m160-35v35m166-35v35"/>
+    <path d="M100 234v44m154-44v44m160-44v44m166-44v44"/>
+    <path d="M649 195h49"/>
   </g>
-  <g fill="#fff" stroke="#6e8099" stroke-width="1.15">
-    <rect x="206" y="54" width="146" height="50" rx="12"/>
-    <rect x="16" y="226" width="142" height="40" rx="9"/>
-    <rect x="172" y="226" width="214" height="40" rx="9"/>
-    <rect x="400" y="226" width="142" height="40" rx="9"/>
-    <rect x="33" y="285" width="125" height="28" rx="7"/>
-    <rect x="33" y="323" width="125" height="28" rx="7"/>
-    <rect x="33" y="361" width="125" height="28" rx="7"/>
-    <rect x="189" y="285" width="97" height="28" rx="7"/>
-    <rect x="189" y="323" width="97" height="28" rx="7"/>
-    <rect x="189" y="361" width="97" height="28" rx="7"/>
-    <rect x="189" y="399" width="97" height="28" rx="7"/>
-    <rect x="300" y="285" width="86" height="28" rx="7"/>
-    <rect x="300" y="323" width="86" height="28" rx="7"/>
-    <rect x="417" y="285" width="125" height="28" rx="7"/>
-    <rect x="417" y="323" width="125" height="28" rx="7"/>
-    <rect x="417" y="361" width="125" height="28" rx="7"/>
+  <g>
+    <rect x="36" y="156" width="613" height="78" rx="8" fill="#e1ebf7" stroke="#7890aa"/>
+    <path class="bus" d="M51 169h150m283 0h150M51 195h150m283 0h150M51 221h150m283 0h150"/>
+    <text class="bus-label" x="342" y="174">20-bit address bus</text>
+    <text class="bus-label" x="342" y="200">8-bit data bus</text>
+    <text class="bus-label" x="342" y="226">Control bus</text>
   </g>
-  <rect x="141" y="137" width="276" height="54" rx="13" fill="#e8effa" stroke="#456c9d" stroke-width="1.3"/>
-  <g fill="#202a39" font-family="DejaVu Sans, sans-serif" text-anchor="middle">
-    <text x="279" y="35" font-size="24">IBM PC/XT motherboard</text>
-    <text x="279" y="75" font-size="16">Intel 8088</text>
-    <text x="279" y="93" font-size="13">4.773 MHz</text>
-    <text x="291" y="123" text-anchor="start" font-size="12" fill="#354963">Memory, byte I/O and interrupts</text>
-    <text x="279" y="159" font-size="17">Motherboard</text>
-    <text x="279" y="178" font-size="13">Address and port decoding</text>
-    <g font-size="14" font-weight="600">
-      <text x="87" y="244">Memory map</text>
-      <text x="87" y="258" font-size="11" font-weight="400">20-bit addresses</text>
-      <text x="279" y="251">On-board I/O</text>
-      <text x="471" y="251">Expansion I/O</text>
-    </g>
-    <g font-size="12.5">
-      <text x="95.5" y="303.5">Conventional RAM</text>
-      <text x="95.5" y="341.5">Display RAM</text>
-      <text x="95.5" y="379.5">BIOS + option ROM</text>
-      <text x="237.5" y="303.5">8255 PPI</text>
-      <text x="237.5" y="341.5">8253 PIT</text>
-      <text x="237.5" y="379.5">8259A PIC</text>
-      <text x="237.5" y="417.5">8237A DMA</text>
-      <text x="343" y="303.5">XT keyboard</text>
-      <text x="343" y="341.5">PC speaker</text>
-      <text x="479.5" y="303.5">CGA or MDA</text>
-      <text x="479.5" y="341.5">uPD765 floppy</text>
-      <text x="479.5" y="379.5">Xebec (optional)</text>
-    </g>
+
+  <!-- On-board signals in addition to the system-bus taps. -->
+  <g>
+    <path class="signal" d="M254 326v44H100v-44"/>
+    <text class="signal-label" x="177" y="363">Refresh request · DRQ0</text>
+    <path class="signal" d="M318 306h32"/>
+    <text class="signal-label" x="334" y="300">IRQ0</text>
+    <path class="signal" d="M536 326v21H304v-21"/>
+    <rect x="330" y="339" width="117" height="16" rx="3" fill="#eef4fa"/>
+    <text class="signal-label" x="388" y="351">PB0 → timer gate 2</text>
+    <path d="M464 341v12" fill="none" stroke="#eef4fa" stroke-width="5"/>
+    <path class="signal" d="M511 394h-47v-68"/>
+    <text class="signal-label" x="487" y="388">IRQ1</text>
+    <path class="signal" d="M556 370v-44"/>
+    <text class="signal-label" x="542" y="364">PA</text>
+    <path class="signal" d="M584 326v44"/>
+    <text class="signal-label" x="615" y="354">PB6–7</text>
+    <path class="signal" d="M277 326v120h234"/>
+    <text class="signal-label" x="387" y="439">Timer output 2</text>
+    <path class="signal" d="M644 307h16v151h-11"/>
+    <text class="signal-label" x="664" y="417" style="text-anchor: start">PB1</text>
+    <path d="M654 385h12m-12 61h12" fill="none" stroke="#eef4fa" stroke-width="5"/>
+    <path class="cable" d="M649 385h49m-49 61h49"/>
+    <text class="detail" x="780" y="361">5-pin DIN · clock and data</text>
+  </g>
+
+  <!-- System-board devices and their direct peripherals. -->
+  <g class="device">
+    <rect x="36" y="73" width="128" height="48" rx="8"/>
+    <rect x="190" y="73" width="128" height="48" rx="8"/>
+    <rect x="350" y="73" width="128" height="48" rx="8"/>
+    <rect x="516" y="73" width="128" height="48" rx="8"/>
+    <rect x="36" y="278" width="128" height="48" rx="8"/>
+    <rect x="190" y="278" width="128" height="48" rx="8"/>
+    <rect x="350" y="278" width="128" height="48" rx="8"/>
+    <rect x="516" y="278" width="128" height="48" rx="8"/>
+    <rect x="511" y="370" width="138" height="42" rx="8"/>
+    <rect x="511" y="422" width="138" height="48" rx="8"/>
+    <rect x="698" y="370" width="164" height="35" rx="8"/>
+    <rect x="698" y="422" width="164" height="48" rx="8"/>
+  </g>
+  <g class="label">
+    <text x="100" y="94">Intel 8088</text>
+    <text x="254" y="94">Intel 8087</text>
+    <text x="414" y="94">System RAM</text>
+    <text x="580" y="94">System ROM</text>
+    <text x="100" y="299">8237A DMA</text>
+    <text x="254" y="299">8253 timer</text>
+    <text x="414" y="299">8259A PIC</text>
+    <text x="580" y="299">8255A PPI</text>
+    <text x="580" y="388">Keyboard logic</text>
+    <text x="580" y="442">Speaker driver</text>
+    <text x="780" y="392">XT keyboard</text>
+    <text x="780" y="451">PC speaker</text>
+  </g>
+  <g class="detail">
+    <text x="100" y="111">4.77 MHz</text>
+    <text x="254" y="111">Optional socket</text>
+    <text x="414" y="111">Dynamic RAM</text>
+    <text x="580" y="111">BIOS and BASIC</text>
+    <text x="100" y="316">Bus master</text>
+    <text x="254" y="316">Three channels</text>
+    <text x="414" y="316">INTR to 8088</text>
+    <text x="580" y="316">Ports A, B and C</text>
+    <text x="580" y="403" font-size="11">Shift register and latch</text>
+    <text x="580" y="458">Gate and amplifier</text>
+  </g>
+
+  <!-- The buffered expansion channel includes IRQ and DMA lines. -->
+  <path class="channel" d="M780 220v68h90v253H30"/>
+  <rect class="adapter" x="698" y="171" width="164" height="49" rx="8"/>
+  <text class="compact" x="780" y="191">I/O channel interface</text>
+  <text class="detail" x="780" y="208">Buffers and bus control</text>
+  <text class="bus-label" x="440" y="515">8-bit I/O channel · eight expansion slots</text>
+  <text class="detail" x="440" y="532">Address, data and control · IRQ lines to PIC · DMA request and acknowledge lines</text>
+  <path class="bus" d="M96 541v24m137-24v24m137-24v24m137-24v24m137-24v24m137-24v24"/>
+
+  <g class="adapter">
+    <rect x="32" y="565" width="128" height="51" rx="8"/>
+    <rect x="169" y="565" width="128" height="51" rx="8"/>
+    <rect x="306" y="565" width="128" height="51" rx="8"/>
+    <rect x="443" y="565" width="128" height="51" rx="8"/>
+    <rect x="580" y="565" width="128" height="51" rx="8"/>
+    <rect x="717" y="565" width="128" height="51" rx="8"/>
+  </g>
+  <g class="compact">
+    <text x="96" y="586">Display adapter</text>
+    <text x="233" y="586" font-size="12">Diskette adapter</text>
+    <text x="370" y="586" font-size="12">Fixed-disk adapter</text>
+    <text x="507" y="586">Printer adapter</text>
+    <text x="644" y="586">Serial adapter</text>
+    <text x="781" y="586">Serial adapter</text>
+  </g>
+  <g class="detail">
+    <text x="96" y="604">CGA or MDA</text>
+    <text x="233" y="604">IRQ6 · DMA 2</text>
+    <text x="370" y="604">IRQ5 · DMA 3</text>
+    <text x="507" y="604">Parallel port</text>
+    <text x="644" y="604">COM1 · IRQ4</text>
+    <text x="781" y="604">COM2 · IRQ3</text>
+  </g>
+
+  <path class="cable" d="M96 616v48m137-48v48m137-48v48m137-48v48m137-48v48m137-48v48"/>
+  <g class="detail">
+    <text x="683" y="644">RS-232</text>
+    <text x="820" y="644">RS-232</text>
+  </g>
+  <g class="device">
+    <rect x="32" y="664" width="128" height="37" rx="8"/>
+    <rect x="169" y="664" width="128" height="37" rx="8"/>
+    <rect x="306" y="664" width="128" height="37" rx="8"/>
+    <rect x="443" y="664" width="128" height="37" rx="8"/>
+    <rect x="580" y="664" width="128" height="37" rx="8"/>
+    <rect x="717" y="664" width="128" height="37" rx="8"/>
+  </g>
+  <g class="compact">
+    <text x="96" y="688">Monitor</text>
+    <text x="233" y="688">Diskette drive</text>
+    <text x="370" y="688">Fixed disk</text>
+    <text x="507" y="688">Printer</text>
+    <text x="644" y="688">VT100 terminal</text>
+    <text x="781" y="688">VT100 terminal</text>
   </g>
 </svg>

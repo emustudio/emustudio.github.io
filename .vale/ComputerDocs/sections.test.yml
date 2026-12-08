@@ -1,0 +1,33 @@
+- name: accepts settings callouts in a subsection and a separate key table
+  rule: SettingsCallouts.yml
+  input: |
+    # PC Floppy Disk
+
+    ## Configuration
+
+    ### Drive settings
+
+    ![Settings]({{ site.baseurl }}/assets/ibmpcxt/settings.png)
+
+    | Mark | Control |
+    | --- | --- |
+    | 1 | Attach image |
+
+    ### Settings file
+
+    | Key | Default |
+    | --- | --- |
+    | imageFileNameA | Empty |
+  want: ''
+
+- name: rejects a configuration table in a renamed section
+  rule: Configuration.yml
+  input: |
+    # CPU Intel 8080
+
+    ## Computer config file
+
+    | Setting | Default |
+    | --- | --- |
+    | frequency_khz | 2000 |
+  contains: ComputerDocs.Configuration

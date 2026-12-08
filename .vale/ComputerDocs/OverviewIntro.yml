@@ -1,0 +1,9 @@
+extends: occurrence
+message: 'Open with the computer name as the page title, an introduction, and a picture of the computer before the first section.'
+level: error
+# Goldmark leaves Markdown images with Liquid URLs as paragraph text.
+scope: >-
+  doc(section:has(> h1 + p:not(:has(img)):not(:matches(^!\x5b)) ~
+  :is(p:has(img), figure:has(img), img, p:matches(^!\x5b.*\x5d\x28\x7b\x7b.*\x7d\x7d.*\x29))) > h1)
+token: '(?s).'
+min: 1

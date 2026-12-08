@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Software and examples
+title: Original software
 nav_order: 1
 parent: Space Invaders
 permalink: /spaceinvaders/software
@@ -8,7 +8,50 @@ permalink: /spaceinvaders/software
 
 {% include analytics.html category="SpaceInvaders" %}
 
-# Software and examples
+# Original software for Space Invaders
+
+Load the four original arcade ROM images to play the game. The assembly example exercises the same display and controls.
+
+- [Midway cabinet and board documentation](https://www.arcade-museum.com/manuals-videogames/S/Space-Invaders-Upright--Midway.pdf)
+- [MAME’s Space Invaders ROM names and checksums](https://github.com/mamedev/mame/blob/master/src/mame/midw8080/mw8080bw.cpp)
+- [emuStudio assembly examples](https://github.com/emustudio/emuStudio/tree/develop/plugins/compiler/as-8080/src/main/examples)
+
+<div data-software-guide markdown="1">
+  <div class="software-picker">
+    <label for="software-category">Select category</label>
+    <select id="software-category">
+      <option value="">Select category</option>
+    </select>
+    <label for="software-entry">Select software</label>
+    <select id="software-entry">
+      <option value="">Select software</option>
+    </select>
+  </div>
+
+<article id="run-arcade" data-category="Games" data-software="Space Invaders" markdown="1">
+
+## How to run Space Invaders in Space Invaders
+
+The original arcade shooter uses four Intel 8080 program ROMs.
+
+![Space Invaders in emuStudio]({{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-screen.png)
+
+Load each 2 KiB ROM into the same address range used by the original arcade board. The display device supplies the interrupts and game controls.
+
+1. Use legally obtained copies of `invaders.h`, `invaders.g`, `invaders.f`, and `invaders.e`.
+1. With the virtual computer closed, set `memorySize = 65536`, `banksCount = 1`, and `commonBoundary = 0` in `[MEMORY.settings]` in `config/SpaceInvaders.toml`.
+1. Set `imageName0` through `imageName3` to your four ROM paths in order. Set `imageAddress0` through `imageAddress3` to `0`, `2048`, `4096`, and `6144`.
+1. Open **Space Invaders** and then **Space Invaders Display**. Click **Reset**, then **Run**.
+1. Focus the display, press **C** to insert a coin, and press **1** to start. Move with the arrow keys and fire with **Space**.
+
+</article>
+
+</div>
+
+<script src="{{ site.baseurl }}/assets/software-picker.js" defer></script>
+
+<details markdown="1">
+<summary>Detailed setup, more programs, and troubleshooting</summary>
 
 ## Getting started
 
@@ -118,3 +161,5 @@ jmp poll_fire
 
 The example writes the whole byte at `241Fh`, clearing the other seven pixels in that byte. In a program that shares
 that byte with other graphics, use the [read–modify–write operations]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display#screen-memory-layout) instead.
+
+</details>

@@ -1,0 +1,70 @@
+{%- assign recipe = include.recipe -%}
+{%- assign model = recipe.model | default: "Sinclair ZX Spectrum 48K Issue 3" -%}
+<article id="run-{{ recipe.id }}" data-category="{{ include.category | escape }}" data-software="{{ recipe.name | escape }}" markdown="1">
+
+{% for anchor in recipe.anchors %}<span id="{{ anchor }}"></span>{% endfor %}
+
+## How to run {{ recipe.name }} in {{ model }}
+
+{% if recipe.screenshot_unavailable -%}
+{: .recipe-without-screenshot}
+{% endif -%}
+{{ recipe.introduction }}
+
+{% if recipe.screenshot %}
+<img src="{{ site.baseurl }}/assets/zxspectrum48k/{{ recipe.screenshot }}" alt="{{ recipe.alt | escape }}" width="512" loading="lazy" style="max-width: 100%; height: auto; image-rendering: pixelated;">
+{% endif %}
+
+{% if recipe.loading %}
+{{ recipe.loading | markdownify }}
+{% elsif recipe.method == "tape" %}
+<p>Sinclair BASIC loads the image through Audio Tape Player, just as a 48K Spectrum reads a cassette through its EAR socket.</p>
+{% endif %}
+
+{%- if recipe.download %}
+1. Download [{{ recipe.download_label | default: recipe.file }}]({{ recipe.download }}).{% if recipe.archive %} Extract `{{ recipe.file }}`.{% endif %}
+{%- endif %}
+{%- for step in recipe.prepare %}
+1. {{ step }}
+{%- endfor %}
+{%- if recipe.method == "tape" or recipe.method == "assembly" %}
+1. In **Open virtual computer**, select **{{ model }}** and click **Edit computer**.
+{%- if recipe.roms %}
+1. In **ZX Spectrum Bus → Settings**, use **Browse…** to choose the 16 KiB ROM files. Assign {% for rom in recipe.roms %}`{{ rom }}` to **ROM {{ forloop.index0 }}**{% unless forloop.last %}, {% else %}.{% endunless %}{% endfor %}
+{%- else %}
+1. In **ZX Spectrum Bus → Settings**, select **ROM 0 (16 KiB)** and click **Browse…**. Select your 48K ROM (`48.rom`).
+{%- endif %}
+1. Click **Save & Close**, then **Open computer**.
+{%- endif %}
+{%- if recipe.method == "assembly" %}
+1. Open `examples/zx-spectrum/{{ recipe.file }}` from the emuStudio installation in the editor.
+1. Click **Save & Compile source file** to load the program at `0x8000`.
+{%- if recipe.device %}
+1. In **Emulator → Peripheral devices**, select **{{ recipe.device }}** and click **Show device…**.
+{%- endif %}
+{%- endif %}
+{%- if recipe.method == "tape" or recipe.method == "assembly" %}
+1. In **Emulator → Peripheral devices**, select **ZX Spectrum ULA**, click **Show device…**, then click **Run**.
+{%- endif %}
+{%- if recipe.method == "tape" %}
+1. Open **Audio Tape Player** from **Peripheral devices**. Browse to {% if recipe.directory %}`{{ recipe.directory }}` in the emuStudio installation{% else %}the folder containing the tape{% endif %}, select {% if recipe.file %}`{{ recipe.file }}`{% else %}the tape image{% endif %}, and click **Load**.
+{%- if recipe.loader %}
+1. Focus the Spectrum display, highlight **{{ recipe.loader }}** in the boot menu, and press **Enter**.
+{%- else %}
+1. Focus the Spectrum display. Press **J**, **Ctrl+P** twice, then **Enter** to submit `LOAD ""`.
+{%- endif %}
+1. In **Audio Tape Player**, click **Play**. When the program starts, return to the Spectrum display.
+{%- endif %}
+{%- for step in recipe.steps %}
+1. {{ step }}
+{%- endfor %}
+
+{% if recipe.reference %}
+**Reference output.** {{ recipe.reference }}
+{% endif %}
+
+{% if recipe.links %}
+{% for link in recipe.links %}[{{ link.label }}]({{ link.url }}){% unless forloop.last %} · {% endunless %}{% endfor %}
+{% endif %}
+
+</article>

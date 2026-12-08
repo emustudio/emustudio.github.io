@@ -1,0 +1,6 @@
+extends: existence
+message: 'Include a short code example for this language topic.'
+level: error
+scope: 'doc(section:has(> h2:matches(^Language$)) section:not(:has(section, pre, p:contains("example") code)) > :is(h3, h4, h5, h6))'
+nonword: true
+raw: ['(?s).+']

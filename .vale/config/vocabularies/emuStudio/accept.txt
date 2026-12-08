@@ -1,2 +1,6 @@
+Borland
 emuLib
 emuStudio
+Mtools
+PCjs
+Tetris

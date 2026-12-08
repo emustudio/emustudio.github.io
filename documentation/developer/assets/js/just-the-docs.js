@@ -105,12 +105,12 @@ function initSearch() {
 
       searchLoaded(index, docs);
     } else {
-      console.error('Error loading ajax request. Request status:' + request.status);
+      console.log('Error loading ajax request. Request status:' + request.status);
     }
   };
 
   request.onerror = function(){
-    console.error('There was a connection error');
+    console.log('There was a connection error');
   };
 
   request.send();
@@ -561,6 +561,7 @@ jtd.onReady(() => {
 jtd.onReady(function(){
 
   if (!window.isSecureContext) {
+    console.log('Window does not have a secure context, therefore code clipboard copy functionality will not be available. For more details see https://web.dev/async-clipboard/#security-and-permissions');
     return;
   }
 
@@ -598,3 +599,5 @@ jtd.onReady(function(){
 });
 
 })(window.jtd = window.jtd || {});
+
+

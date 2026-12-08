@@ -1,0 +1,60 @@
+{% assign program = include.recipe %}
+<article id="run-{{ program.id }}" data-category="{{ include.category | escape }}" data-software="{{ program.name | escape }}" markdown="1">
+
+{% if program.requirements -%}
+## What {{ program.name }} needs
+{% else -%}
+## How to run {{ program.name }} in MITS Altair8800
+{% endif %}
+
+{% if program.screenshot_unavailable -%}
+{: .recipe-without-screenshot}
+{% endif -%}
+{{ program.introduction }}
+
+{% if program.screenshot -%}
+<img src="{{ '/assets/altair8800/' | append: program.screenshot | relative_url }}" alt="{{ program.name | escape }} running in emuStudio" width="512" loading="lazy">
+
+{% endif -%}
+{% if program.requirements -%}
+{{ program.requirements }}
+
+[Browse the archive]({{ program.download }}).
+{% else -%}
+{{ program.loading }}
+
+{% if program.status -%}
+{: .note}
+{{ program.status }}
+
+{% endif -%}
+{% for step in program.preparation -%}
+1. {{ step }}
+{% endfor -%}
+{% if program.download -%}
+1. [Download {{ program.download_label }}]({{ program.download }}){% if program.extract %} and extract the files{% endif %}.{{ program.download_note }}
+{% endif -%}
+{% for step in program.before_machine -%}
+1. {{ step }}
+{% endfor -%}
+{% include altair-software/setup.html program=program -%}
+{% for step in program.startup -%}
+1. {{ step }}
+{% endfor -%}
+{% if program.commands.size > 0 -%}
+1. {% if program.prompt %}At `{{ program.prompt }}`, enter{% else %}Enter{% endif %} {% for command in program.commands %}`{{ command }}`{% unless forloop.last %}{% if program.commands.size == 2 %}, then {% else %}, {% endif %}{% endunless %}{% endfor %}{% if program.commands.size > 2 %} in order{% endif %}.
+{% endif -%}
+{% for step in program.after -%}
+1. {{ step }}
+{% endfor %}
+{% if program.troubleshooting.size > 0 -%}
+
+### Troubleshooting {#troubleshooting-{{ program.id }}}
+
+{% for item in program.troubleshooting -%}
+- {{ item }}
+{% endfor -%}
+{% endif -%}
+{% endif %}
+
+</article>

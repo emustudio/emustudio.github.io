@@ -19,6 +19,38 @@ controls the speaker through the motherboard's 8255A PPI and channel 2 of the 82
 *Original IBM 5160. The speaker is the orange-backed unit at the right, with two wires running to the motherboard.
 Photo by [Stephen Edmonds][speaker-photo]{:target="_blank"}, cropped. [CC BY-SA 2.5][speaker-photo-license]{:target="_blank"}.*
 
+## Original manuals
+
+- [IBM Personal Computer XT Technical Reference, speaker interface (PDF)][ibm-speaker]{:target="_blank"}
+- [IBM 5155 and 5160 Technical Reference, speaker circuit and 8255A bit map (PDF)][ibm-circuit]{:target="_blank"}
+- [Intel 8253 and 8253-5 datasheet (PDF)][intel-8253]{:target="_blank"}
+
+<span id="adjust-the-volume"></span>
+
+## PC Speaker Window
+
+On the **Emulator** tab, select **PC Speaker** and click **Show device...**.
+
+<figure class="guide-screenshot" style="--screenshot-width: 550px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-speaker-status.png" alt="PC Speaker window showing host audio output and the volume slider at 100 percent">
+  <span class="circle" style="left: 40%; top: 18%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 88%; top: 45%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 93%; top: 78%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Host audio output**. Check whether audio output is enabled. |
+| <span class="circle">2</span> | **Volume**. Drag the slider to change the output level. |
+| <span class="circle">3</span> | **Close**. Return to the emulator. |
+
+| Control or field | What it shows or changes |
+|:-----------------|:-------------------------|
+| **Host audio output** | **On** means emuStudio opened a host audio line. It can show **On** while the guest is silent or the volume is 0%. **Off** means playback is disabled or the host audio line could not open. |
+| **Volume** | Sets playback level immediately and saves the selected level when you release the slider. `0%` mutes playback. `100%` is the default. |
+| **Close** | Closes the device window. |
+
 ## How the speaker works
 
 ![The 8088 programs the 8255A PPI and 8253 timer. PPI bit 0 drives timer GATE 2, and PPI bit 1 enables the speaker signal. The speaker plugin samples OUT 2 and sends PCM to host audio.]({{ site.baseurl }}/assets/ibmpcxt/pc-speaker-signal.svg){: style="max-width: 556px; width: 100%; height: auto;" }
@@ -37,42 +69,6 @@ emuStudio samples the timer output as signed 16-bit mono PCM at 48 kHz. With gue
 the high and low levels become positive and negative samples. At 100% volume their magnitudes are 2,600 PCM units.
 Clearing the guest speaker data bit or setting volume to 0% produces zero samples. The original driver's analog
 filter and the speaker's mechanical response are outside this model, so rapidly modulated audio can sound different.
-
-## Original manuals
-
-- [IBM Personal Computer XT Technical Reference, speaker interface (PDF)][ibm-speaker]{:target="_blank"}
-  covers the timer connections, driver, and speaker pinout.
-- [IBM 5155 and 5160 Technical Reference, speaker circuit and 8255A bit map (PDF)][ibm-circuit]{:target="_blank"}
-  shows the signal path and PPI assignments.
-- [Intel 8253 and 8253-5 datasheet (PDF)][intel-8253]{:target="_blank"} covers the control word, counter modes,
-  and gate timing.
-
-## Adjust the volume
-
-On the **Emulator** tab, select **PC Speaker** and click **Show device...**.
-
-![PC Speaker window showing host audio output and the volume slider at 100 percent]({{ site.baseurl }}/assets/ibmpcxt/pc-speaker-status.png){: style="max-width: 364px; width: 100%; height: auto;" }
-
-| Control or field | What it shows or changes |
-|:-----------------|:-------------------------|
-| **Host audio output** | **On** means emuStudio opened a host audio line. It can show **On** while the guest is silent or the volume is 0%. **Off** means playback is disabled or the host audio line could not open. |
-| **Volume** | Sets playback level immediately and saves the selected level when you release the slider. `0%` mutes playback. `100%` is the default. |
-| **Close** | Closes the device window. |
-
-## Turn speaker audio on or off
-
-On the **Emulator** tab, select **PC Speaker** and click **Show settings...**. Set **Enabled** and click
-**Save**. Reopen the virtual computer to apply the change. Press <kbd>Esc</kbd> to discard unsaved changes.
-
-![PC Speaker settings with Enabled checked and a Save button]({{ site.baseurl }}/assets/ibmpcxt/pc-speaker-settings.png){: style="max-width: 208px; width: 100%; height: auto;" }
-
-| Plugin key | Values and defaults |
-|:-----------|:--------------------|
-| `enabled` | `true` by default. Opens host audio when the virtual computer starts with a GUI, if the host provides an audio line. |
-| `volumePercent` | `0`–`100`, default `100`. Out-of-range values are clamped when the device is created. |
-
-Headless automation runs the guest timer and PPI normally with host audio off. With the GUI, check **Enabled** and
-the **Host audio output** indicator first if a program produces no sound.
 
 ## Speaker ports and flags
 
@@ -149,6 +145,38 @@ end start
   timed intervals. Short pulses can fall between host audio samples.
 - To check that the timer is running with the guest speaker enabled, poll `62h` bit 5 for changes. With the
   speaker muted, use bit 4 for this check in emuStudio.
+
+## Configuration
+
+<span id="turn-speaker-audio-on-or-off"></span>
+
+On the **Emulator** tab, select **PC Speaker** and click **Show settings...**. Set **Enabled** and click
+**Save**. Reopen the virtual computer to apply the change. Press <kbd>Esc</kbd> to discard unsaved changes.
+
+<figure class="guide-screenshot" style="--screenshot-width: 320px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-speaker-settings.png" alt="PC Speaker settings with Enabled checked and a Save button">
+  <span class="circle" style="left: 15%; top: 26%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 88%; top: 70%;" aria-hidden="true">2</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Enabled**. Turn speaker audio on or off. |
+| <span class="circle">2</span> | **Save**. Apply the setting. |
+
+| Plugin key | Values and defaults |
+|:-----------|:--------------------|
+| `enabled` | `true` by default. Opens host audio when the virtual computer starts with a GUI, if the host provides an audio line. |
+| `volumePercent` | `0`–`100`, default `100`. Out-of-range values are clamped when the device is created. |
+
+Headless automation runs the guest timer and PPI normally with host audio off. With the GUI, check **Enabled** and
+the **Host audio output** indicator first if a program produces no sound.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `enabled` | `true` | Enabled. Type is boolean. |
+| `volumePercent` | `100` | Volume from 0 to 100 percent. Type is integer. |
 
 [speaker-photo]: https://computers.popcorn.cx/ibm/pc-xt/pc-xt-04.jpg
 [speaker-photo-license]: https://creativecommons.org/licenses/by-sa/2.5/

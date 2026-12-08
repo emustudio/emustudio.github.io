@@ -1,0 +1,6 @@
+extends: occurrence
+message: 'Open with Original software for [computer name], a short introduction, and a list of download sources.'
+level: error
+scope: 'doc(section:has(> h1:matches(^Original software for .+$) + p):has(> :is(ul, ol):has(li a)) > h1)'
+token: '(?s).'
+min: 1

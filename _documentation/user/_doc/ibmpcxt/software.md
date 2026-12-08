@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Software and examples
+title: Original software
 nav_order: 1
 parent: IBM PC/XT (5160)
 permalink: /ibmpcxt/software
@@ -8,195 +8,96 @@ permalink: /ibmpcxt/software
 
 {% include analytics.html category="IBMPCXT" %}
 
-# Software and examples
+# Original software for IBM PC/XT (5160)
 
-Choose a task to get started.
+Boot DOS and run diskette software, or assemble an 8086 example in the editor. Select a category and a program to see it running in emuStudio and follow its setup from a fresh IBM PC/XT preset.
 
-- [Boot PC DOS from floppy](#boot-pc-dos-from-floppy) to get to the DOS prompt.
-- [Install PC DOS on a fixed disk](#install-pc-dos-on-a-fixed-disk) to keep files between sessions.
-- [Find and run 8086 and 8088 DOS software](#find-and-run-8086-and-8088-dos-software) from a diskette or fixed disk image.
-- [Run an assembly example or write your own](#run-and-write-8086-programs) without setting up DOS.
+- [PCjs IBM PC and XT software archive](https://www.pcjs.org/software/pcx86/)
+- [GLaBIOS releases](https://github.com/640-KB/GLaBIOS/releases)
+- [Borland Turbo Pascal 3.02 archive](https://altd.embarcadero.com/download/museum/tp302.zip)
 
-## Boot PC DOS from floppy
+<div data-software-guide data-software-permalinks markdown="1">
+  <div class="software-picker">
+    <label for="software-category">Select category</label>
+    <select id="software-category">
+      <option value="">Select category</option>
+    </select>
+    <label for="software-entry">Select software</label>
+    <select id="software-entry">
+      <option value="">Select software</option>
+    </select>
+  </div>
 
-Gather the BIOS and system diskette, then mount the diskette in drive **A:** and start the PC/XT.
+<article id="run-pc-dos" data-category="Operating systems" data-software="PC DOS 2.00" markdown="1">
 
-### Get the BIOS and system diskette
+<span id="boot-pc-dos-from-floppy"></span>
+<span id="start-the-computer"></span>
 
-Supply a raw system BIOS ROM of 8, 16, 32, 40, or 64 KiB and a bootable PC DOS diskette image.
+## How to run PC DOS 2.00 in IBM PC/XT (5160)
 
-#### Choose a BIOS
+IBM released PC DOS 2.00 with the PC/XT in March 1983. Its new directory structure let you keep programs and documents in separate folders on the 10 MB fixed disk. DOS also gained the ability to load device drivers through `CONFIG.SYS` at startup. The system diskette includes EDLIN for editing text and FDISK and FORMAT for preparing disks. [IBM’s March 1983 product notes](https://bitsavers.computerhistory.org/pdf/ibm/serviceForConsultants/Service_For_Consultants_198303.pdf#page=190)
 
-Choose GLaBIOS or a ROM dump from an original IBM PC/XT.
+![PC DOS 2.00 reports its version and lists COMMAND.COM]({{ site.baseurl }}/assets/ibmpcxt/software/pc-dos.png){: width="640" loading="lazy" }
 
-- **GLaBIOS.** Download the ROM for an 8088-based IBM PC/XT. The open-source BIOS uses GPLv3 and finishes its
-  self-test in a few seconds. [Latest GLaBIOS release](https://github.com/640-KB/GLaBIOS/releases/latest){:target="_blank"}
-- **IBM BIOS dated November 8, 1982.** Use a dump from hardware you own. The original 5160 BIOS takes about a minute
-  to check memory.
+The system BIOS starts DOS from the diskette in drive A, just as on a physical PC/XT. emuStudio supplies the diskette contents from an image file.
 
-{: .tip }
-> The preset looks for `xt-bios.bin` in the directory where you start emuStudio. Save the BIOS under that name there,
-> and the motherboard loads it without further settings.
+1. Download [GLaBIOS 0.4.2 for the XT 5160 (8088)](https://github.com/640-KB/GLaBIOS/releases/download/v0.4.2/GLABIOS_0.4.2_8X.ROM).
+1. Obtain the [PC DOS 2.00 system diskette](https://diskettes.pcjs.org/pcx86/sys/dos/ibm/2.00/PCDOS200-DISK1.json) as a 180 KiB [raw image](#get-the-bios-and-system-diskette).
+1. Open **IBM PC/XT (5160)** and select **Emulator**.
+1. Select **IBM PC/XT motherboard** → **Show settings…**. Browse to the BIOS under **System BIOS ROM**, then click **Save**.
+1. In **PC Floppy Disk** → **Show settings…**, select **A:**, set **Disk size** to **180 KiB**, browse to the system diskette, leave **Write-protect image** selected, and click **Save**.
+1. Double-click **PC Display**. Click **Reset**, then **Run**, and focus the monitor.
+1. At the date and time prompts, press **Enter** to accept the values shown.
+1. At `A>`, enter `VER` to check for version 2.00. Enter `DIR COMMAND.COM` to list the command interpreter.
 
-#### Check the diskette image
+</article>
 
-Use a legally obtained raw image. Extract compressed downloads before mounting. A 360 KiB image has exactly
-368,640 bytes. For other capacities, see [supported floppy sizes]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes).
+{% for category in site.data.ibmpcxt-software.categories %}
+{% for program in category.programs %}
+{% include ibmpcxt-software/recipe.html program=program category=category.name %}
+{% endfor %}
+{% endfor %}
 
-### Start the virtual computer {#start-the-computer}
+</div>
 
-1. Choose **IBM PC/XT (5160)** in the [computer chooser]({{ site.baseurl }}/application/opening-computer) and open the
-   **Emulator** tab.
-2. Select **IBM PC/XT motherboard** in the device list and click **Show settings...**. Enter the BIOS path under
-   **System BIOS ROM** or click **Browse…** to choose it, then click **Save**. Skip this step if you saved the BIOS as
-   `xt-bios.bin`.
-3. Open **PC Floppy Disk** settings and choose **A:**. Match **Disk size** to your image and leave
-   **Write-protect image** selected. Browse to the image and click **Save**.
-4. Double-click **PC Display** to open the monitor. Click **Reset**, then **Run** on the
-   [execution toolbar]({{ site.baseurl }}/application/main-window#use-the-execution-toolbar).
-5. Click inside the monitor so it receives your keystrokes. DOS asks for the date and then the time. Press
-   <kbd>Enter</kbd> at each prompt to keep the value shown.
-6. At the `A>` prompt, type `VER` to check the DOS version. For the PC DOS 2.00 diskette, it reports
-   `IBM Personal Computer DOS Version  2.00`. Use `DIR` to list the diskette's files.
+<script src="{{ site.baseurl }}/assets/software-picker.js" defer></script>
 
-{: .note }
-> The PC/XT has no battery-backed clock. Each boot starts at `1-01-1980`, so enter the real date if your files need
-> correct timestamps.
+<details markdown="1">
+<summary>Prepare BIOS and disk images</summary>
 
-## Install PC DOS on a fixed disk
+<span id="choose-a-bios"></span>
 
-To boot DOS without the system diskette, prepare a fixed disk image using that diskette and an 8 KiB option ROM
-dump from your IBM Xebec adapter.
+## Get the BIOS and system diskette
 
-PC DOS 2.00 assigns the first fixed disk **E:** in this preset because the
-[four floppy drives]({{ site.baseurl }}/ibmpcxt/pc-floppy) occupy **A:** through **D:**. If your DOS assigns the
-fixed disk another letter, use that letter in the commands below.
-
-### Create an empty fixed disk image
-
-A 10 MB image holds 20,808 sectors of 512 bytes, or 10,653,696 bytes. Both commands below require a new filename.
-
-On Linux or macOS, use `dd`:
-
-```bash
-dd if=/dev/zero of=xt-fixed.img bs=512 count=20808 conv=excl
-```
-
-On any system with Python 3, including Windows:
-
-```bash
-python3 -c "open('xt-fixed.img', 'xb').truncate(10653696)"
-```
-
-For other capacities, see [supported fixed-disk sizes]({{ site.baseurl }}/ibmpcxt/pc-disk#supported-disk-sizes).
-
-{: .warning }
-> Use a new image or a disposable copy. `FDISK` and `FORMAT` erase data on the selected fixed disk.
-
-### Attach the image to the Xebec adapter
-
-1. Select **PC Hard Disk** and click **Show settings...**. On the **Connection with CPU** tab, enter the ROM path in
-   **Option ROM**.
-2. On the **Drive settings** tab, set **Disk size** to **10 MB** and clear **Write-protect image**. Click **Browse…**
-   beside **Image** to select `xt-fixed.img`, then click **Save**.
-3. Close and reopen the virtual computer. The adapter loads its option ROM only when the virtual computer opens.
-
-### Partition and format the disk
-
-1. Boot PC DOS from the diskette as described in [Boot PC DOS from floppy](#boot-pc-dos-from-floppy).
-2. Run `FDISK`. Create a DOS partition and make it active. PC DOS 2.00 offers to use the whole disk and activate the
-   partition in one step.
-3. After `FDISK` finishes, click **Reset** and **Run** with the diskette still mounted. DOS boots from **A:** again.
-4. Run `FORMAT E: /S` and answer its prompts. `FORMAT` prepares the partition and copies the system files to it.
-
-### Boot from the fixed disk
-
-1. In **PC Floppy Disk** settings, choose **A:** and click **Unmount**, then **Save**.
-2. Click **Reset**, then **Run**. After the date and time prompts, DOS shows `E>`.
-
-#### Confirm that files persist
-
-1. At the `E>` prompt, enter `ECHO PERSISTED > E:\PERSIST.TXT`.
-2. Close and reopen the virtual computer with the same fixed disk image, then boot it again.
-3. Enter `TYPE E:\PERSIST.TXT`.
-
-DOS prints `PERSISTED`, which shows that the image kept your changes.
-
-## Find and run 8086 and 8088 DOS software
-
-The preset's 8088 runs the same instructions as the 8086. Check a program's CPU, DOS version, memory, and display
-requirements before transferring it. For CGA software, select **CGA** in
-[PC Display settings]({{ site.baseurl }}/ibmpcxt/pc-video).
-
-| Software | What it does | Where to start |
-|:---------|:-------------|:---------------|
-| **EDLIN and DEBUG** | Line editor and debugger | Included on the PC DOS 2.00 system diskette. Run `EDLIN` or `DEBUG`. |
-| **Turbo Pascal 3.02** | Pascal compiler and editor | Extract the archive and run `TURBO.COM`. [Turbo Pascal 3.02 archive][turbo-pascal]{:target="_blank"} |
-| **GW-BASIC** | BASIC interpreter | Use `GWBASIC.EXE` from a compatible DOS distribution. [Microsoft source archive][gw-basic]{:target="_blank"} |
-| **Lotus 1-2-3 Release 1A** | Spreadsheet | Follow the setup instructions on the original release's media. [Release 1A disk guide][lotus-123]{:target="_blank"} |
-| **Digits** | CGA sliding-number puzzle | Download `DIGITS.EXE`. The author recommends DOS 3.0 or later. [Digits project][digits]{:target="_blank"} |
-
-Choose how to transfer the software based on what you have.
-
-- **A diskette image.** [Mount it in emuStudio](#mount-a-software-diskette).
-- **Loose DOS files or a ZIP archive.** [Make a transfer diskette](#put-loose-files-on-a-transfer-diskette) so you
-  can run the program from **B:** or copy it to the fixed disk in DOS.
-- **Loose files and a formatted fixed disk image.** [Copy the files straight into the image](#put-loose-files-on-a-fixed-disk-image)
-  from the host.
+1. Download the [GLaBIOS ROM for an 8088-based XT 5160](#run-glabios) or use a [ROM dump from an original IBM PC/XT](#run-ibm-xt-bios). The motherboard accepts raw BIOS files of 8, 16, 32, 40, or 64 KiB.
+1. To load your BIOS automatically, name it `xt-bios.bin` and place it in the directory where you start emuStudio.
+1. Use legally obtained diskette images. Extract compressed downloads and convert any PCjs JSON disk to a raw IMG with [PCjs DiskImage](https://www.pcjs.org/tools/diskimage/). In a PCjs checkout, for example, run `node tools/diskimage/diskimage.js /path/to/PCDOS200-DISK1.json pcdos200.img`.
+1. Match the file length to a [supported floppy size]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes). A 180 KiB diskette is 184,320 bytes and a 360 KiB diskette is 368,640 bytes.
 
 ### Mount a software diskette
 
-Extract compressed downloads and check the raw image against the
-[supported floppy sizes]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes).
-
-1. Boot DOS from **A:** or from your fixed disk.
-2. Pause emulation. In **PC Floppy Disk** settings, choose **B:**, match **Disk size** to the image, and browse
-   to it. Keep **Write-protect image** selected unless the program needs to write to the diskette. Click **Save**,
-   then resume emulation.
-3. In DOS, enter `B:`, then `DIR`. Run the program or installer listed in the software's instructions.
-
-If the software has its own bootable diskette, mount it in **A:** instead and click **Reset**, then **Run**.
+1. Boot DOS from **A:** or from your fixed disk. Pause emulation.
+1. In **PC Floppy Disk** settings, choose **B:**, set **Disk size**, and browse to the image. Keep **Write-protect image** selected unless the program needs to write to the diskette.
+1. Click **Save**, resume emulation, and focus the monitor. Enter `B:` and `DIR` to check the diskette, then launch the program.
+1. To boot from a software diskette, mount it in **A:** and click **Reset**, then **Run**.
 
 ### Put loose files on a transfer diskette
 
-Use Python 3 and [GNU Mtools][mtools]{:target="_blank"} on the host to create a 360 KiB FAT12 diskette for `DIGITS.EXE`.
-
-1. Extract the program files. Run these commands from the directory containing `DIGITS.EXE`, using a new name for
-   the image.
+1. Use Python 3 and [GNU Mtools](https://www.gnu.org/software/mtools/) on the host. Create a 360 KiB FAT12 diskette using a new filename.
 
    ```bash
    python3 -c "open('transfer.img', 'xb').truncate(368640)"
    mformat -i transfer.img -f 360 ::
-   mcopy -i transfer.img DIGITS.EXE ::/
-   mdir -i transfer.img ::/
    ```
 
-   `mdir` should list `DIGITS.EXE`. When transferring other programs, copy their data and configuration files and
-   keep the archive's directory layout. DOS filenames use up to eight characters plus a three-character extension.
-2. [Mount the transfer diskette in B:](#mount-a-software-diskette). To play from the diskette, enter `B:`, then `DIGITS`.
-3. To keep Digits on a [formatted, writable fixed disk](#install-pc-dos-on-a-fixed-disk), enter these commands in DOS.
-
-   ```dos
-   MD E:\DIGITS
-   COPY B:\DIGITS.EXE E:\DIGITS\DIGITS.EXE
-   E:
-   CD \DIGITS
-   DIGITS
-   ```
-
-{: .tip }
-> [Unmount the image]({{ site.baseurl }}/ibmpcxt/pc-floppy#mount-or-eject-an-image) before editing it again on the host.
+1. Copy the program and its data files onto the image with `mcopy`. Retain the archive’s directory structure and use DOS filenames of up to eight characters plus a three-character extension.
+1. Run `mdir -i transfer.img ::/` to check the files, then [mount the diskette in B:](#mount-a-software-diskette). Unmount it before editing it again on the host.
 
 ### Put loose files on a fixed disk image
 
-Use Mtools on the host to copy loose files into a [prepared DOS partition](#install-pc-dos-on-a-fixed-disk).
-If the software has an installer, run it [from its diskette](#mount-a-software-diskette) and choose the fixed disk.
-
-1. Close the virtual computer to release `xt-fixed.img`.
-2. Find the DOS partition's start sector. On Linux, run `fdisk -l xt-fixed.img` and read the **Start** column.
-   Multiply it by 512 to get the byte offset. The commands below use `@@512` for start sector 1. Substitute your
-   image's offset after `@@`.
-3. Use Mtools to create a program directory and copy the files into it.
+1. [Prepare a fixed disk](#run-pc-dos-fixed), then close the virtual computer to release the image.
+1. On Linux, run `fdisk -l xt-fixed.img`. Multiply the partition’s **Start** sector by 512 to get the byte offset. Replace `512` in the commands below with your offset.
+1. Use [GNU Mtools](https://www.gnu.org/software/mtools/) to make a DOS directory and copy the program into it. These commands use Digits as an example.
 
    ```bash
    mmd -i xt-fixed.img@@512 ::/DIGITS
@@ -204,152 +105,41 @@ If the software has an installer, run it [from its diskette](#mount-a-software-d
    mdir -i xt-fixed.img@@512 ::/DIGITS/
    ```
 
-4. Reopen the virtual computer and boot from the fixed disk. At `E>`, enter `CD \DIGITS`, then `DIGITS`. Use a writable
-   image to save settings and scores.
+1. Boot from the fixed disk. At `E>`, enter `CD \DIGITS` and then `DIGITS`.
+1. To copy from a transfer diskette in DOS, mount it in **B:** and use `MD E:\DIGITS` and `COPY B:\DIGITS.EXE E:\DIGITS\DIGITS.EXE`.
 
-## Run and write 8086 programs
+</details>
 
-Use the bundled `as-8086` assembler to run an example or write your own program. The editor loads the assembled code
-into memory and starts it at its entry point, so these examples can run without BIOS or DOS files. Set **PC Display**
-to **CGA** for the examples below.
+<details markdown="1">
+<summary>Find the bundled examples</summary>
 
-### Run a program in the editor {#run-it-from-the-editor}
+## Run a bundled assembly example
 
-1. Open **IBM PC/XT (5160)**. In **Source code editor**, open or save your `.asm` file in a writable directory.
-2. Choose **Save & Compile source file**. The output pane shows the program's start address. The assembler writes a
-   `.hex` file beside the source.
-3. Switch to **Emulator** and double-click **PC Display**. Click **Run**, then click inside the monitor to give it
-   keyboard focus.
+- [Snake](#run-snake)
+- [Calculator](#run-calculator)
+- [Reverse Text](#run-reverse-text)
+- [Max Character Count](#run-max-char-count)
 
-{: .warning }
-> After compiling, **Reset** returns to the program's entry point. Close and reopen the virtual computer to start the BIOS
-> again.
+[PC/XT automation and scripted keystrokes]({{ site.baseurl }}/ibmpcxt/automation#run-a-bundled-assembly-example) ·
+[8086 assembler reference]({{ site.baseurl }}/ibmpcxt/as-8086)
 
-[Editor commands]({{ site.baseurl }}/application/main-window#write-and-compile-a-program) ·
-[Assembler reference]({{ site.baseurl }}/ibmpcxt/as-8086)
+</details>
 
-### Run a bundled assembly example
-
-Choose a program from `examples/ibm-pc-xt/` in the emuStudio installation and
-[run it in the editor](#run-it-from-the-editor).
-
-| Example | What to do |
-|:--|:--|
-| Snake (`snake.asm`) | Press <kbd>Space</kbd> to start. Steer with **WASD** or the arrow keys. Eat the stars to grow, avoid the walls and your body, and reach a length of 32 to win. Press <kbd>Esc</kbd> to quit. |
-| Calculator (`calculator.asm`) | Type two integers from 0 to 255 with one of `+`, `-`, `*`, or `/` between them. Press <kbd>Enter</kbd> to calculate. For example, `12 * 34` gives `408`, and `17 / 5` gives the integer quotient `3`. |
-| Reverse text (`reverse_text.asm`) | Type up to 60 characters and press <kbd>Enter</kbd>. For example, `Hello` becomes `olleH`. |
-| Max character count (`max_char_count.asm`) | Type up to 60 characters and press <kbd>Enter</kbd>. For example, `banana` reports `a` with a count of 3. Uppercase and lowercase count separately. Spaces and punctuation count too. Ties favor the character that appeared first. |
-
-Use <kbd>Backspace</kbd> to edit the line or <kbd>Esc</kbd> to cancel in the calculator and text examples.
-Each finishes after one result. Compile again to start a new round or submit another line.
-
-[Run an example with scripted keystrokes]({{ site.baseurl }}/ibmpcxt/automation#run-a-bundled-assembly-example)
-
-### Assemble and run your own program
-
-Write a program that prints directly to CGA text memory. Run it from the editor to see the result immediately, or
-make a boot diskette to see the BIOS load and start the same program.
-
-#### Write the program
-
-Save the program as `hello.asm`.
-
-```asm
-; Print a message directly to CGA text memory.
-        ORG 7C00h
-
-start:  cli
-        xor ax, ax
-        mov ds, ax              ; labels are physical addresses below 64 KiB
-        mov ss, ax
-        mov sp, 7C00h
-        mov dx, 3D8h            ; CGA mode control register
-        mov al, 09h             ; 80x25 text, video on
-        out dx, al
-        mov ax, 0B800h
-        mov es, ax              ; ES:DI points to CGA text memory
-        xor di, di
-        mov cx, 80*25
-        mov ax, 0720h           ; space, light gray on black
-        cld
-        rep stosw               ; clear the screen
-        mov di, (12*80 + 29) * 2
-        mov si, offset msg
-        mov ah, 1Eh             ; yellow on blue
-print:  lodsb
-        cmp al, 0
-        je done
-        stosw
-        jmp print
-done:   hlt
-        jmp done
-
-msg     db 'Hello from emuStudio!', 0
-
-        db 510 - ($ - start) dup (0)
-        dw 0AA55h
-```
-
-`ORG 7C00h` places the code where the BIOS loads a boot sector. `as-8086` assigns labels offsets from address zero, so
-the program sets `DS` to zero. The last two lines pad the code to 510 bytes and add the boot signature `55h AAh`.
-
-[Run `hello.asm` in the editor](#run-it-from-the-editor). The assembler reports `Program starts at 0x7C00`.
-The monitor shows the message in yellow on blue, and the CPU stops at `HLT`.
-
-![Assembled program printing "Hello from emuStudio!" on the CGA monitor]({{ site.baseurl }}/assets/ibmpcxt/software-hello-cga.png){: style="max-width: 640px; width: 100%; height: auto;" }
-
-#### Boot it from a diskette
-
-Set up the [system BIOS](#choose-a-bios). Use `objcopy` from GNU binutils to convert the Intel HEX file to a raw binary.
-
-1. If you did not compile in the editor, assemble the program from the emuStudio installation directory. On Windows,
-   run `bin\as-8086.bat` instead.
-
-   ```bash
-   bin/as-8086 hello.asm
-   ```
-
-   This writes `hello.hex` beside the source file.
-2. Convert the output to a 512-byte binary:
-
-   ```bash
-   objcopy -I ihex -O binary hello.hex hello.bin
-   ```
-
-3. Create an empty 360 KiB diskette image and write the binary to its first sector:
-
-   ```bash
-   dd if=/dev/zero of=hello.img bs=512 count=720 conv=excl
-   dd if=hello.bin of=hello.img conv=notrunc
-   ```
-
-4. If you compiled in the editor during this session, close and reopen the virtual computer so that **Reset** starts the
-   BIOS. Mount `hello.img` in drive **A:** with **Disk size** set to **360 KiB**.
-5. Open the monitor, then click **Reset** and **Run**.
-
-After the BIOS self-test, the screen clears and shows the same message as the editor run.
-
-[Assemble and run without the GUI]({{ site.baseurl }}/ibmpcxt/as-8086#assemble-and-run-without-the-gui) ·
-[PC/XT automation]({{ site.baseurl }}/ibmpcxt/automation)
-{: #go-further }
+<details markdown="1">
+<summary>Troubleshooting</summary>
 
 ## Troubleshoot common problems
 
-Use the symptom to check the BIOS, disk image, or emulator state.
-
-| Symptom | Likely cause and fix |
-|:--------|:---------------------|
-| The monitor stays blank after **Run**. | The BIOS path is wrong, or the IBM BIOS is still checking memory. Wait a minute, then check **System BIOS ROM** and click **Reset** and **Run** again. |
-| **Save** reports that the BIOS must be an 8, 16, 32, 40 or 64 KiB system ROM. | The file is not a raw system ROM. Use an unmodified ROM image of a supported size. |
-| An error says the image must contain exactly a given number of bytes. | **Disk size** does not match the image. Pick the matching [floppy size]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes) or [fixed-disk size]({{ site.baseurl }}/ibmpcxt/pc-disk#supported-disk-sizes). |
-| The BIOS runs, but DOS does not start. | Check that drive **A:** has an image mounted and that the image is a bootable system diskette. |
-| Typing does nothing. | The monitor lost keyboard focus. [Click inside the monitor]({{ site.baseurl }}/ibmpcxt/pc-video#open-the-monitor-and-use-the-keyboard). |
-| `FDISK` does not find a fixed disk. | Check the **Option ROM** path, then close and reopen the virtual computer. Confirm that the image size matches **Disk size**. |
+| Symptom | What to check |
+|:--------|:--------------|
+| The monitor stays blank after **Run**. | Check **System BIOS ROM**, then click **Reset** and **Run**. Give the original IBM BIOS about a minute for a cold-start memory check. |
+| **Save** rejects the system ROM. | Use a raw BIOS file of 8, 16, 32, 40, or 64 KiB. |
+| **Save** reports the expected image length. | Choose the matching [floppy size]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes) or [fixed-disk size]({{ site.baseurl }}/ibmpcxt/pc-disk#supported-disk-sizes). |
+| The BIOS runs but DOS does not start. | Mount a bootable system diskette in **A:**. |
+| Typing does nothing. | [Click inside the monitor]({{ site.baseurl }}/ibmpcxt/pc-video#open-the-monitor-and-use-the-keyboard). |
+| The date returns to 1 January 1980. | The XT has no battery-backed clock. Enter the date and time at startup if you need accurate timestamps. |
+| Fixed-disk utilities cannot see the disk. | Check **Option ROM** and **Disk size**, then close and reopen the virtual computer. |
 | Accessing `C:` gives a sector error on PC DOS 2.00. | Use `E:` for the first fixed disk. The preset reserves **A:** through **D:** for diskettes. |
-| **Reset** runs your program instead of the BIOS. | You compiled a program in this session. Close and reopen the virtual computer. |
+| **Reset** launches the assembled program. | Close and reopen the virtual computer to return to BIOS startup. |
 
-[turbo-pascal]: https://altd.embarcadero.com/download/museum/tp302.zip
-[gw-basic]: https://github.com/microsoft/GW-BASIC
-[lotus-123]: https://www.pcjs.org/software/pcx86/app/lotus/123/1a/
-[digits]: https://github.com/ccharon/digits
-[mtools]: https://www.gnu.org/software/mtools/
+</details>

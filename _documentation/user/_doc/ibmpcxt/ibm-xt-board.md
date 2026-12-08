@@ -20,46 +20,42 @@ accesses, and connects the timer, DMA controller, and XT keyboard to the rest of
 SW1. Photo by [Mister rf][board-photo]{:target="_blank"}, resized by Wikimedia Commons.
 [CC BY-SA 4.0][board-photo-license]{:target="_blank"}.*
 
-## How the motherboard works
-
-![Motherboard schematic with separate nodes for the PPI, PIT, PIC, DMA, keyboard, speaker, display adapter, floppy controller, and optional Xebec controller]({{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-bus.svg){: style="max-width: 555px; width: 100%; height: auto;" }
-
-The IBM 5160 has eight 62-contact expansion slots. A card in slot J8 must assert **Card Selected** when addressed.
-
 ## Original manuals
 
 - [IBM Personal Computer XT Technical Reference (April 1983, PDF)][ibm-manual]{:target="_blank"}
-  - [System-board block diagram (PDF)][ibm-block]{:target="_blank"}
-  - [Board layout and SW1 location (PDF)][ibm-layout]{:target="_blank"}
-  - [XT keyboard interface (PDF)][ibm-keyboard]{:target="_blank"}
-- [IBM 5155 and 5160 Technical Reference (March 1986, PDF)][ibm-ppi]{:target="_blank"} opens to the 8255A register
-  map and the SW1 memory settings for both board revisions.
+- [System-board block diagram (PDF)][ibm-block]{:target="_blank"}
+- [Board layout and SW1 location (PDF)][ibm-layout]{:target="_blank"}
+- [XT keyboard interface (PDF)][ibm-keyboard]{:target="_blank"}
+- [IBM 5155 and 5160 Technical Reference (March 1986, PDF)][ibm-ppi]{:target="_blank"}
 
-## Set the system BIOS
+<span id="inspect-motherboard-status"></span>
 
-On the **Emulator** tab, select **IBM PC/XT motherboard**, then **Show settings…**. Save the settings and
-**Reset** the virtual computer to apply them. [Get a compatible BIOS]({{ site.baseurl }}/ibmpcxt/software#get-the-bios-and-system-diskette).
-
-![Motherboard settings with fields for the system BIOS ROM, keyboard input file, and keyboard delay]({{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-settings.png){: style="max-width: 599px; width: 100%; height: auto;" }
-
-| Setting | TOML key under `[DEVICE.settings]` | Default | What it controls |
-|:--------|:-----------------------------------|:--------|:-----------------|
-| **System BIOS ROM** | `firmwareFileName` | `"xt-bios.bin"` | Path to one raw 8, 16, 32, 40, or 64 KiB system ROM. **Browse…** filters for `.bin` and `.rom`. |
-| **Conventional RAM** | `conventionalRamKiB` | `640` | Installed conventional memory in KiB. Choose 64–640 in 64 KiB steps. |
-| **Input file name** | `inputFileName` | Empty | Optional [ASCII keyboard input file]({{ site.baseurl }}/ibmpcxt/automation#send-keystrokes). **Browse…** filters for `.txt`. |
-| **Input delay** | `inputDelayMillis` | `2500` | Emulated milliseconds from reset before typing starts. Range `0`–`2147483647`. Spinner step `100` ms. |
-
-- Relative paths start at emuStudio's working directory. **Save** validates the ROM size, the keyboard input file, and the delay. **Cancel** discards edits.
-- To reload different ROM bytes at the **same path**, reopen the virtual computer. Reset reloads the system ROM when its configured path changes to an existing file, and reloads the keyboard script each time.
-- If the BIOS file is missing at startup, the GUI opens with an idle reset vector so you can set a ROM. Headless initialization fails. A blank BIOS setting or unsupported size is a configuration error.
-- Set the fixed-disk ROM in [PC Hard Disk settings]({{ site.baseurl }}/ibmpcxt/pc-disk#configure-the-option-rom-and-cpu-connection). Reopen the virtual computer after changing the option ROM or the [display adapter]({{ site.baseurl }}/ibmpcxt/pc-video#switch-the-adapter-to-mda).
-
-## Inspect motherboard status
+## IBM PC/XT motherboard Window
 
 Click **Show device…** to see the loaded BIOS path or **No BIOS loaded**, the configured conventional memory, and
 keyboard **IRQ 1**. To type, [focus the monitor]({{ site.baseurl }}/ibmpcxt/pc-video#open-the-monitor-and-use-the-keyboard).
 
-![Motherboard status showing the loaded BIOS, 640 KiB of conventional memory, and keyboard IRQ 1]({{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-status.png){: style="max-width: 575px; width: 100%; height: auto;" }
+<figure class="guide-screenshot" style="--screenshot-width: 520px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-status.png" alt="Motherboard status showing the loaded BIOS, 640 KiB of conventional memory, and keyboard IRQ 1">
+  <span class="circle" style="left: 16%; top: 24%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 35%; top: 54%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 28%; top: 69%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 90%; top: 84%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **System BIOS**. Check which firmware ROM is loaded. |
+| <span class="circle">2</span> | **Conventional memory**. Read the amount of RAM available to programs. |
+| <span class="circle">3</span> | **XT keyboard**. Check the keyboard interrupt line. |
+| <span class="circle">4</span> | **Close**. Return to the emulator. |
+
+## How the motherboard works
+
+[![IBM 5160 wiring showing the shared system buses, 8255A, keyboard, speaker, expansion cards, and external devices]({{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-bus.svg)]({{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-bus.svg)
+
+The IBM 5160 has eight 62-contact expansion slots. A card in slot J8 must assert **Card Selected** when addressed.
 
 ## Memory and ROM map
 
@@ -260,6 +256,41 @@ See [send keystrokes in automation]({{ site.baseurl }}/ibmpcxt/automation#send-k
 | An update to port `61h` | Read, modify only the required bits, and write back. Coordinate with any IRQ handler that also writes the port. Deselecting the keyboard with bit 7 clears the current byte. |
 | A speaker tone | Program PIT channel 2 through `43h`/`42h`, then set bits 0 and 1 of `61h`. Clear them to silence it. Preserve all other port bits. |
 | A ROM or boot sector | Put valid reset code at physical `FFFF0h` for a ROM. Boot sectors use the BIOS bootstrap path. [Run from the editor or boot from a diskette]({{ site.baseurl }}/ibmpcxt/software#assemble-and-run-your-own-program). |
+
+## Configuration
+
+<span id="set-the-system-bios"></span>
+
+On the **Emulator** tab, select **IBM PC/XT motherboard**, then **Show settings…**. Save the settings and
+**Reset** the virtual computer to apply them. [Get a compatible BIOS]({{ site.baseurl }}/ibmpcxt/software#get-the-bios-and-system-diskette).
+
+<figure class="guide-screenshot" style="--screenshot-width: 650px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-settings.png" alt="Motherboard settings with fields for the system BIOS ROM, keyboard input file, and keyboard delay">
+  <span class="circle" style="left: 22%; top: 14%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 22%; top: 31%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 38%; top: 49%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 89%; top: 85%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **System BIOS ROM**. Select the firmware image. |
+| <span class="circle">2</span> | **Keyboard input file**. Choose a scripted input file if the run needs one. |
+| <span class="circle">3</span> | **Keyboard delay**. Set the time before scripted input begins. |
+| <span class="circle">4</span> | **Save**. Save the settings and apply them as described below. |
+
+| Setting | TOML key under `[DEVICE.settings]` | Default | What it controls |
+|:--------|:-----------------------------------|:--------|:-----------------|
+| **System BIOS ROM** | `firmwareFileName` | `"xt-bios.bin"` | Path to one raw 8, 16, 32, 40, or 64 KiB system ROM. **Browse…** filters for `.bin` and `.rom`. |
+| **Conventional RAM** | `conventionalRamKiB` | `640` | Installed conventional memory in KiB. Choose 64–640 in 64 KiB steps. |
+| **Input file name** | `inputFileName` | Empty | Optional [ASCII keyboard input file]({{ site.baseurl }}/ibmpcxt/automation#send-keystrokes). **Browse…** filters for `.txt`. |
+| **Input delay** | `inputDelayMillis` | `2500` | Emulated milliseconds from reset before typing starts. Range `0`–`2147483647`. Spinner step `100` ms. |
+
+- Relative paths start at emuStudio's working directory. **Save** validates the ROM size, the keyboard input file, and the delay. **Cancel** discards edits.
+- To reload different ROM bytes at the **same path**, reopen the virtual computer. Reset reloads the system ROM when its configured path changes to an existing file, and reloads the keyboard script each time.
+- If the BIOS file is missing at startup, the GUI opens with an idle reset vector so you can set a ROM. Headless initialization fails. A blank BIOS setting or unsupported size is a configuration error.
+- Set the fixed-disk ROM in [PC Hard Disk settings]({{ site.baseurl }}/ibmpcxt/pc-disk#configure-the-option-rom-and-cpu-connection). Reopen the virtual computer after changing the option ROM or the [display adapter]({{ site.baseurl }}/ibmpcxt/pc-video#switch-the-adapter-to-mda).
 
 [ibm-manual]: https://minuszerodegrees.net/manuals/IBM_5160_Technical_Reference_APR83.pdf
 [ibm-block]: https://old.vgamuseum.info/images/stories/doc/ibm/ibm5160techref.pdf#page=17

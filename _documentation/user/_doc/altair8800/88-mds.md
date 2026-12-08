@@ -22,12 +22,33 @@ available for this system.
 The `88-mds` plugin emulates the MITS 88-MDS minidisk controller and up to 16 drives. Each raw image has 35 tracks,
 16 sectors per track, and 137 bytes per sector, for a minimum image size of 76,720 bytes.
 
-[hardware-photo]: https://deramp.com/altair.html
 
 ### Original manual
 
 [MITS Altair 88-MDS Minidisk Documentation — Preliminary (PDF)][manual]{:target="_blank"} describes installation,
 controller programming, disk format, and schematics for the minidisk system.
+
+## Original manuals
+
+- [MITS 88-MDS manuals and disk software](https://altairclone.com/altair_manuals.htm)
+
+<span id="open-and-use-the-device"></span>
+
+## 88-MDS Window
+
+In **Emulator → Peripheral devices**, select `88-mds` and choose **Show device…**:
+
+![88-MDS minidisk window with numbered drive, image and position, attach and detach controls]({{ site.baseurl }}/assets/altair8800/88-mds-gui.png){: style="max-width: 550px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Drive**. Choose one of the five minidisk drives. |
+| <span class="circle">2</span> | **Image and position**. Inspect the mounted image, track, sector, and byte position. |
+| <span class="circle">3</span> | **Attach image**. Choose and mount an image in the selected drive. |
+| <span class="circle">4</span> | **Detach**. Unmount the selected drive’s image. |
+
+There is no separate settings dialog. Attachments made here last for the current session; use `image0`–`image15` in the plugin settings for startup mounts.
 
 ## CPU ports
 
@@ -91,23 +112,9 @@ written buffer; write full sectors to avoid retaining stale buffer bytes.
 The implementation models the original 88-MDS geometry and protocol. It does not use the unrelated SIMH HDSK
 extension; use the `88-hdsk` plugin for that interface.
 
-## Open and use the device
+## Configuration
 
-In **Emulator → Peripheral devices**, select `88-mds` and choose **Show device…**:
-
-![88-MDS minidisk window with numbered drive, image and position, attach and detach controls]({{ site.baseurl }}/assets/altair8800/88-mds-gui.png){: style="max-width: 550px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Drive**. Choose one of the five minidisk drives. |
-| <span class="circle">2</span> | **Image and position**. Inspect the mounted image, track, sector, and byte position. |
-| <span class="circle">3</span> | **Attach image**. Choose and mount an image in the selected drive. |
-| <span class="circle">4</span> | **Detach**. Unmount the selected drive’s image. |
-
-There is no separate settings dialog. Attachments made here last for the current session; use `image0`–`image15` in the plugin settings for startup mounts.
-
-## Computer config file {#configuration-file}
+<span id="configuration-file"></span>
 
 Set these keys in the existing `[DEVICE.settings]` table for `88-mds` in the computer config file.
 
@@ -127,4 +134,5 @@ image1 = "disks/data.dsk"
 Close and reopen the virtual computer to apply file changes. CPU ports (`08h`–`0Ah`) and disk geometry are fixed;
 there are no settings for remapping ports, changing geometry, or write protection.
 
+[hardware-photo]: https://deramp.com/altair.html
 [manual]: https://deramp.com/downloads/altair/hardware/minidisk/88-MDS%20Minidisk%20Manual.pdf

@@ -15,13 +15,39 @@ The Intel 8087 adds floating-point arithmetic to the 8088. It also converts betw
 and packed decimal integers. The PC/XT preset always includes the coprocessor. Instruction timing and transcendental
 results, such as logarithms and tangents, approximate those of the original chip.
 
-## Read the 8087 status window
+<span id="reference-manuals"></span>
+
+![Intel C8087 math coprocessor]({{ site.baseurl }}/assets/ibmpcxt/intel-8087.jpg)
+
+[Photo by Dirk Oppelt](https://commons.wikimedia.org/wiki/File:Intel_C8087.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+## Original manuals
+
+- [Intel 8086 Family User's Manual, Numerics Supplement](https://ethw-images.s3.us-east-va.perf.cloud.ovh.us/ethw/2/2f/Intel_8086_family_users_numeric_supp.pdf)
+- [Intel AP-113, Getting Started With the Numeric Data Processor](https://www.bitsavers.org/components/intel/appNotes/AP-113_Getting_Started_With_the_Numeric_Data_Processor_Feb81.pdf#page=5)
+- [IBM Personal Computer XT and Portable Personal Computer Technical Reference](https://www.minuszerodegrees.net/manuals/IBM/IBM_5155_5160_Technical_Reference_6280089_MAR86.pdf#page=81)
+
+<span id="read-the-8087-status-window"></span>
+
+## Intel 8087 Window
 
 In **Emulator → Peripheral devices**, select **Intel 8087** and click **Show device…**. The window updates while it is
 open. Pause or step the CPU to inspect the state at a particular instruction. The screenshot shows the result of the
 [square-root example](#calculate-a-square-root).
 
-![Intel 8087 status window after calculating a square root, with 9 in ST(0) and zero in ST(1)]({{ site.baseurl }}/assets/ibmpcxt/i8087-status.png){: style="max-width: 347px; width: 100%; height: auto;" }
+<figure class="guide-screenshot" style="--screenshot-width: 415px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/i8087-status.png" alt="Intel 8087 status window after calculating a square root, with 9 in ST(0) and zero in ST(1)">
+  <span class="circle" style="left: 48%; top: 15%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 90%; top: 23%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 91%; top: 35%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Control and status words**. Check the coprocessor state, interrupt, rounding controls, and exceptions. |
+| <span class="circle">2</span> | **TOP and tag word**. Read the stack top and register classification. |
+| <span class="circle">3</span> | **ST(0) through ST(7)**. Inspect the logical stack as 80-bit values with tags. |
 
 | Field | What it shows |
 |:------|:--------------|
@@ -120,12 +146,20 @@ DOS software used the 8087 for spreadsheet calculations, CAD, and compiled numer
 - **Borland Turbo Pascal 2.0, 8087 edition** generated coprocessor instructions for real-number calculations.
   [Turbo Pascal 2.0 and 8087 Supplement](https://bitsavers.org/pdf/borland/turbo_pascal/Turbo_Pascal_Version_2.0_and_8087_Supplement_Apr84.pdf)
 
-## Reference manuals
+## Configuration
 
-- [Intel 8086 Family User's Manual, Numerics Supplement](https://ethw-images.s3.us-east-va.perf.cloud.ovh.us/ethw/2/2f/Intel_8086_family_users_numeric_supp.pdf)
-  (Intel order 121586-001). See pages S-9 through S-12 for the stack and register words, and page S-42 for the
-  instruction set reference.
-- [Intel AP-113, Getting Started With the Numeric Data Processor](https://www.bitsavers.org/components/intel/appNotes/AP-113_Getting_Started_With_the_Numeric_Data_Processor_Feb81.pdf#page=5).
-  Intel's application note covers data formats, programming examples, and exception handling.
-- [IBM Personal Computer XT and Portable Personal Computer Technical Reference](https://www.minuszerodegrees.net/manuals/IBM/IBM_5155_5160_Technical_Reference_6280089_MAR86.pdf#page=81)
-  (March 1986). Section 2 describes the PC/XT coprocessor wiring and NMI handling.
+<figure class="guide-screenshot" style="--screenshot-width: 440px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/8087-settings.png" alt="Intel 8087 settings dialog">
+  <span class="circle" style="left: 9%; top: 36%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 88%; top: 79%;" aria-hidden="true">2</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Install Intel 8087**. Enable the coprocessor. |
+| <span class="circle">2</span> | **Save**. Save the setting. Reopen the virtual computer to apply the change. |
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `enabled` | `true` | Enabled. Type is boolean. |

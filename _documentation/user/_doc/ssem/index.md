@@ -23,12 +23,24 @@ The following image shows the [SSEM CRT display][wikis]{:target="_blank"}:
 
 The computer has seven instructions.
 
-## SSEM for emuStudio
+## Supported in emuStudio
 
-The SSEM virtual computer uses a compiler, memory, CRT display and CPU, as shown in the computer schema below.
+![Computer schema for SSEM (Baby)]({{ site.baseurl }}/assets/computer-schemas/SSEMBaby.png)
 
-![Computer schema of SSEM]({{ site.baseurl }}/assets/ssem/ssem-schema.png){:style="max-width:379px; width:100%"}
+The schema shows the compiler, processor, memory, and devices connected in the bundled preset.
 
+| Item | Notes |
+| --- | --- |
+| [`as-ssem`]({{ site.baseurl }}/ssem/as-ssem) | Assembles programs for the Manchester Small-Scale Experimental Machine (SSEM). Use labels and directives to place instructions and data in the store, or run the standalone assembler to produce a binary image. |
+| [`ssem-cpu`]({{ site.baseurl }}/ssem/ssem-cpu) | Emulates the CPU of the Manchester Small-Scale Experimental Machine, also called the Manchester Baby. Step through instructions and inspect the accumulator, control instruction register, and store in the CPU status panel. |
+| [`ssem-mem`]({{ site.baseurl }}/ssem/ssem-mem) | Emulates the Manchester Baby's 32-word Williams–Kilburn store. The CPU uses this store for both instructions and data. Use the memory window to inspect and edit words. |
+| [`ssem-display`]({{ site.baseurl }}/ssem/ssem-display) | Displays the Manchester Baby's store as rows of lit and unlit bits on a simulated CRT. Use it alongside the memory window to see how each of the 32 store words is represented and how those patterns change as the CPU runs. |
+
+## Original manuals
+
+- [University of Manchester archive of the Baby and the original program](https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/new.baby.html)
+- [Computer Conservation Society SSEM notes and software archive](https://computerconservationsociety.org/software/ssem/base.htm)
+- [University of Edinburgh SSEM circuit, instruction, and program notes](https://homepages.inf.ed.ac.uk/rni/hase/models/mu_baby/index.html)
 
 [ssem]: https://en.wikipedia.org/wiki/Manchester_Small-Scale_Experimental_Machine
 [mark1]: https://en.wikipedia.org/wiki/Manchester_Mark_1

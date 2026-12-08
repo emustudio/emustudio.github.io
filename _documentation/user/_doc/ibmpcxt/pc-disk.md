@@ -19,6 +19,46 @@ own raw image and geometry. Booting from Drive 0 requires a Xebec option ROM and
 *Seagate ST-412, a 10 MB drive used in the original IBM PC/XT. Photo by [Nicolasfoster][disk-photo]{:target="_blank"},
 resized and converted to JPEG. [CC0 1.0][disk-photo-license]{:target="_blank"}.*
 
+## Original manuals
+
+- [IBM Personal Computer XT Technical Reference, fixed disk adapter (PDF)][ibm-fixed-disk]{:target="_blank"}
+- [IBM Personal Computer XT Technical Reference, fixed disk BIOS listing (PDF)][ibm-fixed-bios]{:target="_blank"}
+- [IBM Personal Computer 20MB Fixed Disk Drive Adapter (PDF)][ibm-fixed-20mb]{:target="_blank"}
+- [Seagate ST-506/ST-412 OEM Manual (PDF)][seagate-st412]{:target="_blank"}
+
+<span id="inspect-device-status"></span>
+
+## PC Hard Disk Window
+
+On the **Emulator** tab, select **PC Hard Disk** and click **Show device...**. Select a drive to inspect its image and
+position. The controller fields are shared between the two views.
+
+<figure class="guide-screenshot" style="--screenshot-width: 415px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-disk-status.png" alt="Hard disk status window showing drive 0, controller flags, current disk position, and the mounted 10 MB image">
+  <span class="circle" style="left: 49%; top: 11%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 42%; top: 37%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 94%; top: 37%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 90%; top: 75%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Disk selection**. Choose a drive and check its activity. |
+| <span class="circle">2</span> | **Flags and settings**. Read the IRQ, DMA channel, controller status, and saved sense code. |
+| <span class="circle">3</span> | **Position**. Inspect the current cylinder, head, and sector. |
+| <span class="circle">4</span> | **Mounted image**. Check the image path, size, and write protection. |
+
+| Field | What it shows |
+|:------|:--------------|
+| **Drive select**, **active/idle** | Drive named by the last complete command packet. Its indicator is active while the controller is busy. |
+| **IRQ**, **DMA channel** | Configured signal routing. |
+| **Status**, **Mask**, **Sense** | Controller status at `321h`, last value written to `323h`, and the saved first sense byte. Opening this view leaves the controller state intact. |
+| **DMA**, **Result bytes** | **Pending** means a data command is waiting for its DMA channel to become enabled. **Idle** also appears during an active transfer. **Result bytes** counts unread bytes at `320h`. |
+| **Cylinder**, **Head**, **Sector** | Zero-based address supplied by the last disk-address command for the viewed drive. |
+| **Next image sector** | Linear sector immediately after the last image read or write. Starts at zero on mount or computer reset. |
+| **Mounted image** | Image path, geometry, and writable or write-protected state. |
+
 ## How the controller works
 
 ![The 8088 accesses the Xebec option ROM and controller ports. The Xebec controller uses the 8237A to transfer data to or from RAM, signals completion through the 8259A, and connects to the two fixed disk drives.]({{ site.baseurl }}/assets/ibmpcxt/pc-disk-controller.svg){: style="max-width: 556px; width: 100%; height: auto;" }
@@ -27,36 +67,6 @@ At startup the system BIOS runs the Xebec option ROM, which supplies the fixed-d
 For direct access, the CPU sends command bytes to the controller, DMA moves the sector data, and the controller
 returns a completion byte. The original card controls up to two MFM drives over a shared control cable and a
 separate data cable for each drive.
-
-## Original manuals
-
-- [IBM Personal Computer XT Technical Reference, fixed disk adapter (PDF)][ibm-fixed-disk]{:target="_blank"}
-  covers the adapter, command blocks, sense codes, and I/O signals.
-- [IBM Personal Computer XT Technical Reference, fixed disk BIOS listing (PDF)][ibm-fixed-bios]{:target="_blank"}
-  covers initialization, the BIOS drive calls, and error handling.
-- [IBM Personal Computer 20MB Fixed Disk Drive Adapter (PDF)][ibm-fixed-20mb]{:target="_blank"} covers the
-  switch settings and drive types on IBM's later adapter.
-- [Seagate ST-506/ST-412 OEM Manual (PDF)][seagate-st412]{:target="_blank"}
-  covers the original drive interface, geometry, and recording format.
-
-## Mount or eject an image
-
-On the **Emulator** tab, select **PC Hard Disk**, click **Show settings...**, and open **Drive settings**.
-
-![Hard disk drive settings with a mounted 10 MB image in drive 0 and controls for drive selection, image size, and write protection]({{ site.baseurl }}/assets/ibmpcxt/pc-disk-settings.png){: style="max-width: 604px; width: 100%; height: auto;" }
-
-| Control | What it does |
-|:--------|:-------------|
-| **Drive 0**, **Drive 1** | Select a drive to edit. The disk icon shows whether it has a mounted image. |
-| **Image**, **Browse…** | Enter or choose an existing raw image. Clear the path and save to eject it. |
-| **Disk size** | Select the geometry that matches the file exactly. Reset after changing geometry so the BIOS reads the new type. |
-| **Write-protect image** | Open the image read-only. Clear the checkbox to allow writes and formatting, for example when installing DOS. |
-| **Mount**, **Unmount** | Apply the action for the selected drive immediately. To replace a mounted image in one step, enter the new path and click **Save**. |
-| **Unmount all** | Eject both images immediately and clear both paths. |
-| **Save**, **Close** | **Save** applies edited paths, sizes, and write-protection flags for both drives, then saves controller settings. **Close** discards edits that have yet to be applied. |
-
-Pause the CPU before changing media. To boot from a prepared fixed disk, unmount the floppy image in drive
-**A:**, then reset and run the virtual computer. [Install PC DOS on a fixed disk]({{ site.baseurl }}/ibmpcxt/software#install-pc-dos-on-a-fixed-disk).
 
 ## Supported disk sizes
 
@@ -74,45 +84,6 @@ is mounted. Guest writes update the file directly.
 **Disk size** sets the drive-type switch bits read at `322h`. Bits 3–2 describe Drive 0, and bits 1–0 describe
 Drive 1, even when a drive is empty. Bits 7–4 read as `1111`. Two default 10 MB drives give `FFh`.
 The table gives emuStudio's mapping. A physical adapter's ROM revision determines its drive-type table.
-
-## Inspect device status
-
-On the **Emulator** tab, select **PC Hard Disk** and click **Show device...**. Select a drive to inspect its image and
-position. The controller fields are shared between the two views.
-
-![Hard disk status window showing drive 0, controller flags, current disk position, and the mounted 10 MB image]({{ site.baseurl }}/assets/ibmpcxt/pc-disk-status.png){: style="max-width: 382px; width: 100%; height: auto;" }
-
-| Field | What it shows |
-|:------|:--------------|
-| **Drive select**, **active/idle** | Drive named by the last complete command packet. Its indicator is active while the controller is busy. |
-| **IRQ**, **DMA channel** | Configured signal routing. |
-| **Status**, **Mask**, **Sense** | Controller status at `321h`, last value written to `323h`, and the saved first sense byte. Opening this view leaves the controller state intact. |
-| **DMA**, **Result bytes** | **Pending** means a data command is waiting for its DMA channel to become enabled. **Idle** also appears during an active transfer. **Result bytes** counts unread bytes at `320h`. |
-| **Cylinder**, **Head**, **Sector** | Zero-based address supplied by the last disk-address command for the viewed drive. |
-| **Next image sector** | Linear sector immediately after the last image read or write. Starts at zero on mount or computer reset. |
-| **Mounted image** | Image path, geometry, and writable or write-protected state. |
-
-## Configure the option ROM and CPU connection
-
-Open **Connection with CPU**, save the settings, and reopen the virtual computer. The IBM option ROM expects IRQ 5 and
-DMA channel 3. Changing either setting requires guest software that uses the new routing.
-
-![Hard disk CPU connection settings showing IRQ 5, DMA channel 3, and the Xebec option ROM path]({{ site.baseurl }}/assets/ibmpcxt/pc-disk-connection.png){: style="max-width: 604px; width: 100%; height: auto;" }
-
-| Setting | Plugin key | Values and defaults |
-|:--------|:-----------|:--------------------|
-| **Option ROM** | `firmwareFileName` | Path to a raw Xebec option ROM. Empty by default. |
-| **IRQ** | `irq` | `0`–`7`, default `5`. With the XT PIC's BIOS vector base `08h`, IRQ 5 uses `INT 0Dh`. |
-| **DMA channel** | `dmaChannel` | `0`–`3`, default `3`. |
-| **Image** | `imageFileName`, `imageFileName1` | Drive 0 and Drive 1 paths, respectively. Empty means ejected. |
-| **Disk size** | `sectors`, `sectors1` | Drive 0 and Drive 1 total sector counts from the geometry table. Default `20808` per drive. |
-| **Write-protect image** | `readOnly`, `readOnly1` | Drive 0 and Drive 1 flags. Default `false` per drive. |
-
-The ROM file must be 512 bytes to 32 KiB in 512-byte increments and begin with `55h AAh`. Byte 2 declares its
-length in 512-byte blocks. The declared length must be nonzero and fit in the file, and the declared bytes must
-sum to `00h` modulo 256. The motherboard maps the ROM at `C8000h` and enables ports `320h`–`323h` when a ROM
-is loaded. Without a ROM, those ports read `FFh` and ignore writes. A configured image without a ROM prevents the
-computer from opening.
 
 ## I/O ports and flags
 
@@ -235,6 +206,77 @@ For a sector write, use command `0Ah` and DMA mode `4Bh` for RAM to device. For 
 to `323h`, unmask the IRQ on the [8259A PIC]({{ site.baseurl }}/ibmpcxt/pc-pic), drain the result, and send PIC EOI
 (`20h` to port `20h` in the BIOS configuration). Draining the result clears the adapter flag, while the PIC still
 needs its own acknowledgement and EOI.
+
+## Configuration
+
+### Mount or eject an image
+
+On the **Emulator** tab, select **PC Hard Disk**, click **Show settings...**, and open **Drive settings**.
+
+<figure class="guide-screenshot" style="--screenshot-width: 640px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-disk-settings.png" alt="Hard disk drive settings with a mounted 10 MB image in drive 0 and controls for drive selection, image size, and write protection">
+  <span class="circle" style="left: 29%; top: 19%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 38%; top: 39%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 25%; top: 65%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 91%; top: 92%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Drive**. Select drive 0 or drive 1. |
+| <span class="circle">2</span> | **Image**. Choose or unmount the drive image. |
+| <span class="circle">3</span> | **Parameters**. Set capacity and write protection. |
+| <span class="circle">4</span> | **Save**. Apply the drive settings. |
+
+| Control | What it does |
+|:--------|:-------------|
+| **Drive 0**, **Drive 1** | Select a drive to edit. The disk icon shows whether it has a mounted image. |
+| **Image**, **Browse…** | Enter or choose an existing raw image. Clear the path and save to eject it. |
+| **Disk size** | Select the geometry that matches the file exactly. Reset after changing geometry so the BIOS reads the new type. |
+| **Write-protect image** | Open the image read-only. Clear the checkbox to allow writes and formatting, for example when installing DOS. |
+| **Mount**, **Unmount** | Apply the action for the selected drive immediately. To replace a mounted image in one step, enter the new path and click **Save**. |
+| **Unmount all** | Eject both images immediately and clear both paths. |
+| **Save**, **Close** | **Save** applies edited paths, sizes, and write-protection flags for both drives, then saves controller settings. **Close** discards edits that have yet to be applied. |
+
+Pause the CPU before changing media. To boot from a prepared fixed disk, unmount the floppy image in drive
+**A:**, then reset and run the virtual computer. [Install PC DOS on a fixed disk]({{ site.baseurl }}/ibmpcxt/software#install-pc-dos-on-a-fixed-disk).
+
+### Configure the option ROM and CPU connection
+
+Open **Connection with CPU**, save the settings, and reopen the virtual computer. The IBM option ROM expects IRQ 5 and
+DMA channel 3. Changing either setting requires guest software that uses the new routing.
+
+<figure class="guide-screenshot" style="--screenshot-width: 640px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-disk-connection.png" alt="Hard disk CPU connection settings showing IRQ 5, DMA channel 3, and the Xebec option ROM path">
+  <span class="circle" style="left: 19%; top: 18%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 19%; top: 27%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 82%; top: 38%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 91%; top: 93%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **IRQ**. Choose the interrupt line. |
+| <span class="circle">2</span> | **DMA channel**. Choose the channel used for disk transfers. |
+| <span class="circle">3</span> | **Option ROM**. Choose the Xebec firmware image. |
+| <span class="circle">4</span> | **Save**. Apply settings after reopening the computer. |
+
+| Setting | Plugin key | Values and defaults |
+|:--------|:-----------|:--------------------|
+| **Option ROM** | `firmwareFileName` | Path to a raw Xebec option ROM. Empty by default. |
+| **IRQ** | `irq` | `0`–`7`, default `5`. With the XT PIC's BIOS vector base `08h`, IRQ 5 uses `INT 0Dh`. |
+| **DMA channel** | `dmaChannel` | `0`–`3`, default `3`. |
+| **Image** | `imageFileName`, `imageFileName1` | Drive 0 and Drive 1 paths, respectively. Empty means ejected. |
+| **Disk size** | `sectors`, `sectors1` | Drive 0 and Drive 1 total sector counts from the geometry table. Default `20808` per drive. |
+| **Write-protect image** | `readOnly`, `readOnly1` | Drive 0 and Drive 1 flags. Default `false` per drive. |
+
+The ROM file must be 512 bytes to 32 KiB in 512-byte increments and begin with `55h AAh`. Byte 2 declares its
+length in 512-byte blocks. The declared length must be nonzero and fit in the file, and the declared bytes must
+sum to `00h` modulo 256. The motherboard maps the ROM at `C8000h` and enables ports `320h`–`323h` when a ROM
+is loaded. Without a ROM, those ports read `FFh` and ignore writes. A configured image without a ROM prevents the
+computer from opening.
 
 [disk-photo]: https://commons.wikimedia.org/wiki/File:Seagate-Technologies-Model-ST-412-Teardown-1.png
 [disk-photo-license]: https://creativecommons.org/publicdomain/zero/1.0/

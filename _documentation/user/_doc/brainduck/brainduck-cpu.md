@@ -12,6 +12,8 @@ permalink: /brainduck/cpu
 
 Use the CPU status panel to follow BrainDuck's instruction pointer, data pointer, and active cell. Step through a short program to see how each instruction changes the tape.
 
+![BRAINDUCK CPU and memory layout]({{ site.baseurl }}/assets/computer-schemas/BrainDuck.png)
+
 The program which is going to be executed is read from the operating memory, so the CPU must be connected with
 memory (`byte-mem`) to work properly.
 
@@ -19,8 +21,9 @@ Connect one I/O device, normally `vt100-terminal`, to run programs that read inp
 
 The CPU status panel appears on the **Emulator** tab in the main window.
 
-The CPU supports breakpoints and jumping to a specific address. Jumping into the middle of a program can leave its
-data pointer and loop state inconsistent.
+- Executes the eight brainfuck commands with wrapping byte arithmetic.
+- Reads and writes bytes through the attached terminal.
+- Supports breakpoints and jumping to a specific address. Jumping into the middle of a program can leave its data pointer and loop state inconsistent.
 
 ## Status panel
 
@@ -55,3 +58,7 @@ still point into the new program, and data writes can overwrite its instructions
 
 Reset scans from the program's start address for the first memory cell containing `0`, then places `P` immediately
 after it. In BrainDuck machine code, `0` is the halt instruction that terminates a compiled program.
+
+## Configuration
+
+This plugin has no plugin-specific configuration keys.

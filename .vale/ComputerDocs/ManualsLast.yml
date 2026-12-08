@@ -1,0 +1,6 @@
+extends: existence
+message: 'Place Original manuals last on the computer overview.'
+level: error
+scope: 'doc(section:has(> h2:matches(^Original manuals$)) ~ section > h2)'
+nonword: true
+raw: ['(?s).+']

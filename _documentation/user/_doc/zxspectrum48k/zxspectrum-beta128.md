@@ -13,7 +13,17 @@ permalink: /zxspectrum48k/zxspectrum-beta128
 The **Pentagon 128K (1991)** virtual computer uses Beta 128 drive A for writable TRD images. Supply a
 16 KiB TR-DOS ROM in addition to the [two Pentagon ROMs]({{ site.baseurl }}/zxspectrum48k/models#bundled-virtual-computers).
 
-## Mount a TRD image and start TR-DOS
+![Beta Disk interface clone without ROM chips]({{ site.baseurl }}/assets/zxspectrum48k/beta-disk-interface.jpg)
+
+[Photo by Batareikin](https://commons.wikimedia.org/wiki/File:Beta-Disk_Interface_card.jpg), released into the public domain.
+
+## Original manuals
+
+- [ZX Spectrum software, disk interface, and hardware documentation](https://worldofspectrum.org/faq/resources/documents.htm)
+
+<span id="mount-a-trd-image-and-start-tr-dos"></span>
+
+## Beta 128 Disk Window
 
 1. In **Emulator → Peripheral devices**, select **Beta 128 Disk** and click **Show device…**.
 2. Click **Mount…** and select a TRD image. The window shows the mounted filename and access status.
@@ -25,25 +35,21 @@ To try the [bundled Int Skip test]({{ site.baseurl }}/zxspectrum48k/software#tap
 mount `media/zx-spectrum/int-skip/int_skip.trd` from the emuStudio installation.
 Enter `RUN` at the TR-DOS prompt. The test leaves its results on screen.
 
-![Beta 128 drive A with a writable TRD image mounted]({{ site.baseurl }}/assets/zxspectrum48k/beta128-disk-drive.png){: style="max-width: 100%; height: auto;" }
+<figure class="guide-screenshot" style="--screenshot-width: 540px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum48k/beta128-disk-drive.png" alt="Beta 128 drive A with a writable TRD image mounted">
+  <span class="circle" style="left: 23%; top: 43%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 23%; top: 58%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 67%; top: 74%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 90%; top: 74%;" aria-hidden="true">4</span>
+</figure>
 
-## Set the ROM and startup image
-
-In the computer editor, select **Beta 128 Disk**. Select the **TR-DOS ROM** row and click **Browse…**. Choose
-the ROM and repeat for **Startup disk image** if you want to mount an image at startup. Click **Save & Close**.
-You can also access both fields through **Emulator → Peripheral devices → Show settings…**. Saved settings take
-effect the next time you open the virtual computer.
-
-![Beta 128 settings showing the TR-DOS ROM and startup disk image fields]({{ site.baseurl }}/assets/zxspectrum48k/beta128-disk-settings.png){: style="max-width: 100%; height: auto;" }
-
-To edit TOML, find the device named `zxspectrum-beta128` in `config/Pentagon128K.toml`. Set `romFileName` to
-your TR-DOS ROM and `imageFileName` to the image to mount. Leave `imageFileName` empty to start with an empty drive.
-Relative paths start from the directory where you launch emuStudio.
-
-{:.code-example}
-```toml
-settings = { romFileName = "roms/trdos.rom", imageFileName = "disks/work.trd" }
-```
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Disk image**. Check the mounted file. |
+| <span class="circle">2</span> | **Status**. Check whether the image is writable. |
+| <span class="circle">3</span> | **Mount**. Select a raw TRD disk image. |
+| <span class="circle">4</span> | **Eject**. Remove the mounted image. |
 
 ## Manage a TRD image from the command line
 
@@ -95,3 +101,40 @@ under a new name. Substitute the address and byte count for your file if needed.
    ```sh
    bin/zxspectrum-beta128 -i work.trd copy-out saved 'guest-save.$C' --type C
    ```
+
+## Configuration
+
+<span id="set-the-rom-and-startup-image"></span>
+
+In the computer editor, select **Beta 128 Disk**. Select the **TR-DOS ROM** row and click **Browse…**. Choose
+the ROM and repeat for **Startup disk image** if you want to mount an image at startup. Click **Save & Close**.
+You can also access both fields through **Emulator → Peripheral devices → Show settings…**. Saved settings take
+effect the next time you open the virtual computer.
+
+<figure class="guide-screenshot" style="--screenshot-width: 540px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum48k/beta128-disk-settings.png" alt="Beta 128 settings showing the TR-DOS ROM and startup disk image fields">
+  <span class="circle" style="left: 22%; top: 23%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 23%; top: 49%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 91%; top: 82%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **TR-DOS ROM**. Choose the disk-interface firmware. |
+| <span class="circle">2</span> | **Startup disk image**. Select a TRD image to mount at startup. |
+| <span class="circle">3</span> | **Save**. Save the ROM and disk paths. |
+
+To edit TOML, find the device named `zxspectrum-beta128` in `config/Pentagon128K.toml`. Set `romFileName` to
+your TR-DOS ROM and `imageFileName` to the image to mount. Leave `imageFileName` empty to start with an empty drive.
+Relative paths start from the directory where you launch emuStudio.
+
+{:.code-example}
+```toml
+settings = { romFileName = "roms/trdos.rom", imageFileName = "disks/work.trd" }
+```
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `romFileName` | `"trdos.rom"` | TR-DOS ROM. Type is string. |
+| `imageFileName` | `""` | Startup disk image. Type is string. |

@@ -10,7 +10,20 @@ permalink: /spaceinvaders/spaceinvaders-display
 
 # Space Invaders display
 
-## Open and use the device
+The display emulates the arcade cabinet’s screen, player inputs, shift register, and display interrupts. It can also play sounds from WAV samples supplied by the user.
+
+![Midway Space Invaders arcade cabinet]({{ site.baseurl }}/assets/spaceinvaders/space-invaders-arcade-cabinet.jpg)
+
+[Photo by Jordiferrer](https://commons.wikimedia.org/wiki/File:Space_Invaders_-_Midway%27s.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+## Original manuals
+
+- [Midway Space Invaders upright parts catalog, including board and cabinet diagrams](https://www.arcade-museum.com/manuals-videogames/S/Space-Invaders-Upright--Midway.pdf)
+- [Intel 8080 programming and hardware manuals](https://www.bitsavers.org/components/intel/8080/)
+
+<span id="open-and-use-the-device"></span>
+
+## Space Invaders Display Window
 
 To open the display, double-click `spaceinvaders-display` in the device list on the **Emulator** tab.
 The following screenshot shows a one-player game with `scale = 2` and `colorOverlay = true`:
@@ -43,47 +56,6 @@ The game window must have keyboard focus. Inputs are active while a key is held 
 
 Movement and fire keys drive the player-one input port. Separate player-two movement and fire inputs are not mapped,
 so use one-player mode for normal play.
-
-## Display settings
-
-On the **Emulator** tab, select `spaceinvaders-display` in the peripheral device list and click **Show settings...**.
-The settings panel is shown below:
-
-![Space Invaders display settings]({{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-settings.png){: style="max-width: 492px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Scale**. Set the display’s integer enlargement factor. |
-| <span class="circle">2</span> | **Color overlay**. Toggle the red and green arcade-screen bands. |
-| <span class="circle">3</span> | **Sound enabled**. Enable playback of the game’s sound samples. |
-| <span class="circle">4</span> | **Samples directory**. Enter the directory containing sound samples. |
-| <span class="circle">5</span> | **Browse**. Choose the samples directory. |
-| <span class="circle">6</span> | **Save**. Validate, save, and apply the display settings. Press Escape to discard edits. |
-
-| Setting | Description |
-|:--------|:------------|
-| **Scale** | Set an integer pixel scale of at least `1`. At `2`, the display area is 448 by 512 pixels. Saving resizes an open game window. |
-| **Color overlay** | Show red at the top, green at the bottom, and white in the middle. Clear this checkbox for white pixels on black. |
-| **Sound enabled** | Enable playback of the external sound samples. Clearing this checkbox stops playback. |
-| **Samples directory** | Enter the directory containing `0.wav` through `9.wav`. Relative paths are resolved from emuStudio's working directory. |
-| **Browse...** | Choose the sound samples directory. This updates the field; click **Save** to apply it. |
-| **Save** | Save all four settings, apply them immediately, and close the dialog. No restart is needed. Changing the samples directory reloads the sounds when sound is enabled. |
-
-Press **Esc** to close the dialog without saving. The scale must be a positive integer and the samples directory must be a nonempty, valid path. Invalid input keeps
-the dialog open so you can correct it. Sound samples are supplied by the user; choosing a directory does not download them.
-
-### Volume and recording
-
-In the display toolbar, click **Audio volume** to open the volume slider. Volume ranges from 0% to 100% and starts at 25%;
-it changes both playback and recorded sound. The slider value lasts for the current session.
-
-Click **Start video recording** to start capturing, then **Stop recording and save video** and choose an MP4 file.
-These names appear as toolbar tooltips. Canceling the save dialog
-discards the capture. Recording uses the native 224 by 256 pixel frame at 60 frames per second, with the selected color
-overlay and stereo sound from the active samples. Display scaling does not change the video dimensions. Encoding runs
-during capture; saving finishes the file in the background. Keep the display open until you stop and save:
-closing it discards an active recording.
 
 ## Programming the display
 
@@ -199,7 +171,50 @@ The arcade ROMs already supply these handlers. For your own handlers, use a sepa
 remove the ROM images and write protection covering the vector addresses. A program that does not use interrupts
 can keep them disabled with `DI`; the display still refreshes.
 
-## Computer config file {#configuration-file}
+## Configuration
+
+### Display settings
+
+On the **Emulator** tab, select `spaceinvaders-display` in the peripheral device list and click **Show settings...**.
+The settings panel is shown below:
+
+![Space Invaders display settings]({{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-settings.png){: style="max-width: 492px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Scale**. Set the display’s integer enlargement factor. |
+| <span class="circle">2</span> | **Color overlay**. Toggle the red and green arcade-screen bands. |
+| <span class="circle">3</span> | **Sound enabled**. Enable playback of the game’s sound samples. |
+| <span class="circle">4</span> | **Samples directory**. Enter the directory containing sound samples. |
+| <span class="circle">5</span> | **Browse**. Choose the samples directory. |
+| <span class="circle">6</span> | **Save**. Validate, save, and apply the display settings. Press Escape to discard edits. |
+
+| Setting | Description |
+|:--------|:------------|
+| **Scale** | Set an integer pixel scale of at least `1`. At `2`, the display area is 448 by 512 pixels. Saving resizes an open game window. |
+| **Color overlay** | Show red at the top, green at the bottom, and white in the middle. Clear this checkbox for white pixels on black. |
+| **Sound enabled** | Enable playback of the external sound samples. Clearing this checkbox stops playback. |
+| **Samples directory** | Enter the directory containing `0.wav` through `9.wav`. Relative paths are resolved from emuStudio's working directory. |
+| **Browse...** | Choose the sound samples directory. This updates the field; click **Save** to apply it. |
+| **Save** | Save all four settings, apply them immediately, and close the dialog. No restart is needed. Changing the samples directory reloads the sounds when sound is enabled. |
+
+Press **Esc** to close the dialog without saving. The scale must be a positive integer and the samples directory must be a nonempty, valid path. Invalid input keeps
+the dialog open so you can correct it. Sound samples are supplied by the user; choosing a directory does not download them.
+
+### Volume and recording
+
+In the display toolbar, click **Audio volume** to open the volume slider. Volume ranges from 0% to 100% and starts at 25%;
+it changes both playback and recorded sound. The slider value lasts for the current session.
+
+Click **Start video recording** to start capturing, then **Stop recording and save video** and choose an MP4 file.
+These names appear as toolbar tooltips. Canceling the save dialog
+discards the capture. Recording uses the native 224 by 256 pixel frame at 60 frames per second, with the selected color
+overlay and stereo sound from the active samples. Display scaling does not change the video dimensions. Encoding runs
+during capture; saving finishes the file in the background. Keep the display open until you stop and save:
+closing it discards an active recording.
+
+<span id="configuration-file"></span>
 
 You can also edit the existing `[DEVICE.settings]` section in `SpaceInvaders.toml`, then close and reopen the virtual computer
 to apply changes made directly to the file.

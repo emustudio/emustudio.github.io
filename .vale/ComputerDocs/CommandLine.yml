@@ -1,0 +1,6 @@
+extends: occurrence
+message: 'Add a Command line section with a command example.'
+level: error
+scope: 'doc(section:has(> h2:matches(^Command line$)):has(pre, p code) > h2)'
+token: '(?s).'
+min: 1

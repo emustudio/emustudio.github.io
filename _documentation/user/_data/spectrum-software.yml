@@ -1,0 +1,882 @@
+- category: "Games"
+  programs:
+    - id: "manic-miner"
+      name: "Manic Miner"
+      method: "tape"
+      anchors: ["manic-miner","classic-48k-games"]
+      introduction: "Matthew Smith’s 1983 platform game sends Miner Willy into 20 caverns. Collect each key and reach the flashing exit before the air runs out. The first cavern already has a mining robot on patrol and platforms that crumble underfoot. Later rooms add hazards such as conveyor belts, so the safest route can matter as much as the timing of a jump."
+      screenshot: "gameplay-manic-miner.png"
+      alt: "Willy and a yellow guardian in the Central Cavern"
+      download: "https://worldofspectrum.net/item/0003012/"
+      download_label: "Manic Miner from the archive"
+      prepare:
+        - "On the archive page, choose a 48K TAP or TZX release. Extract the tape image if the download is an archive."
+      steps:
+        - "At the title screen, press **Enter** to start in the Central Cavern."
+
+    - id: "jet-set-willy"
+      name: "Jet Set Willy"
+      method: "tape"
+      anchors: ["jet-set-willy"]
+      introduction: "Matthew Smith’s 1984 sequel opens the morning after Miner Willy’s party. Maria bars the bedroom until Willy collects the items his guests left behind. The mansion’s rooms connect in a maze of stairs, ropes and moving hazards. You can explore much of the house in different orders, so finding a reliable route becomes part of the game."
+      screenshot: "gameplay-jet-set-willy.png"
+      alt: "Willy dodging a blue enemy on the Top Landing"
+      download: "https://worldofspectrum.net/item/0002589/"
+      download_label: "Jet Set Willy from the archive"
+      prepare:
+        - "On the archive page, choose a 48K TAP or TZX release. Extract the tape image if the download is an archive."
+      steps:
+        - "Use the archive’s colour-code sheet if the game requests a code."
+        - "At the title screen, press **Enter** to start in the bathroom."
+
+    - id: "head-over-heels"
+      name: "Head over Heels"
+      method: "tape"
+      model: "Sinclair ZX Spectrum+"
+      anchors: ["head-over-heels"]
+      introduction: "Head can jump high and glide. Heels can run fast and carry objects after finding a bag. The two characters start apart, and each can reach places the other cannot. Reunite them to combine their abilities as you explore the five worlds shown on the map of the Blacktooth Empire."
+      screenshot: "software/head-over-heels-plus.png"
+      alt: "The map of the Blacktooth Empire in Head over Heels on the Sinclair ZX Spectrum+"
+      download: "https://worldofspectrum.net/item/0002259/"
+      download_label: "Head over Heels from the archive"
+      prepare:
+        - "On the archive page, choose a 48K TAP or TZX release. Extract the tape image if the download is an archive."
+      steps:
+        - "Press **Enter** at the title screen. Press **Enter** to accept **Keys/Key Joystick**."
+        - "At the game menu, highlight **Play the Game** and press **Enter**."
+
+    - id: "kontrabant"
+      name: "Kontrabant"
+      method: "tape"
+      anchors: ["kontrabant"]
+      introduction: "Žiga Turk and Matevž Kmet’s Slovenian text adventure sends you around Ljubljana to find the parts for a home computer. The game opens with an illustrated title, then gives you a text prompt. Type Slovenian commands to explore familiar places, pick up objects, and work out where the next computer part might be."
+      screenshot: "gameplay-kontrabant.png"
+      alt: "The command prompt at a crossroads north of Ljubljana"
+      file: "Kontrabant.tzx"
+      download: "https://retrospec.sgn.net/users/tomcat/yu/ZX/TextAdv/Html/Kontrabant.php"
+      download_label: "Kontrabant from the archive"
+      prepare:
+        - "On the archive page, download the tape archive and extract `Kontrabant.tzx`."
+      steps:
+        - "Leave the tape playing through the illustrated title screen. At normal speed, wait about five minutes for the Slovenian welcome screen."
+        - "Focus the display, press **A**, type `VEN`, and press **Enter** to go outside."
+
+    - id: "tetris-2"
+      name: "Tetris 2"
+      method: "tape"
+      model: "Amstrad ZX Spectrum +2"
+      roms: ["plus2-0.rom", "plus2-1.rom"]
+      loader: "Tape Loader"
+      introduction: "František Fuka’s falling-block puzzle has a two-player mode with separate wells and scores. Build complete horizontal lines before the blocks reach the top. The menu lets you choose independent play, change the controls, and select 128K music. On the +2, you can hear the AY soundtrack while both players use the same keyboard."
+      loading: "The +2 loads the tape from its startup menu, the same way it reads the cassette in its built-in deck. In emuStudio, Audio Tape Player supplies the tape signal."
+      screenshot: "software/tetris-2-plus2.png"
+      alt: "The Tetris 2 menu showing independent players and 128K music"
+      file: "Tetris2.tap"
+      download: "https://cs.speccy.cz/games/Tetris2.zip"
+      download_label: "the Tetris 2 ZIP archive"
+      archive: true
+      anchors: ["games-to-try","czech-and-slovak-scene","tetris-2"]
+      steps:
+        - "Press **Space** to open the menu. Press **5** and follow the prompts to set each player’s keys."
+        - "Press **0** to start. Press each player’s **Fire** key to start their board."
+
+    - id: "quadrax"
+      name: "Quadrax"
+      method: "tape"
+      introduction: "David Durčák and Marián Ferko’s puzzle game sends two explorers through rooms full of switches and platforms. A switch one explorer can reach may open a route for the other, so plan where to leave each character before moving on. Ultrasoft published the Spectrum original in 1994."
+      screenshot: "gameplay-quadrax.png"
+      alt: "Two explorers in a room with platforms and machinery"
+      file: "Quadrax.tap"
+      download: "https://cs.speccy.cz/games/Quadrax.zip"
+      download_label: "the Quadrax ZIP archive"
+      archive: true
+      steps:
+        - "At the main menu, press **1** to start."
+
+    - id: "towdie"
+      name: "Towdie"
+      method: "tape"
+      introduction: "DSA Computer Graphics made this Slovak arcade adventure, published by Ultrasoft in 1994. Explore the kingdom of Alkria, collect objects, and work out where to use them. The story unfolds across illustrated locations populated by characters including a cook and a smith."
+      screenshot: "gameplay-towdie.png"
+      alt: "Towdie beside a wooden platform and brightly coloured rocks"
+      file: "Towdie.tap"
+      download: "https://cs.speccy.cz/games/Towdie.zip"
+      download_label: "the Towdie ZIP archive"
+      archive: true
+
+    - id: "belegost"
+      name: "Belegost"
+      method: "tape"
+      introduction: "Cybexlab’s Czech fantasy text adventure sends you into a dwarven city to recover a healing jewel. Choose actions and directions from on-screen options as you explore. The illustrated title screen introduces some of the creatures you meet underground, and the opening credits identify the Golden Triangle group behind the game."
+      screenshot: "software/belegost.png"
+      alt: "Belegost's illustrated title screen with the Cybexlab logo"
+      file: "Belegost.tap"
+      download: "https://cs.speccy.cz/games/Textovky/belegost.zip"
+      download_label: "the Belegost ZIP archive"
+      archive: true
+      steps:
+        - "When playback finishes, press **Enter** on the illustrated title screen."
+
+    - id: "podraz-3"
+      name: "Podraz 3"
+      method: "tape"
+      introduction: "František Fuka’s Czech text adventure puts you in front of a simulated computer terminal. Call people and check incoming messages as you piece together the caper. The phone and the terminal’s menu are part of the puzzle. A message can give you the lead you need for your next call."
+      screenshot: "software/podraz-3.png"
+      alt: "Podraz 3’s Czech computer terminal in emuStudio"
+      file: "podraz3.tap"
+      download: "https://cs.speccy.cz/games/Textovky/podraz3.zip"
+      download_label: "the Podraz 3 ZIP archive"
+      archive: true
+      steps:
+        - "Press **Enter** on the introduction to open the in-game terminal."
+
+    - id: "horace-goes-skiing"
+      name: "Horace Goes Skiing"
+      method: "tape"
+      model: "Sinclair ZX Spectrum 16K"
+      introduction: "William Tang’s game sends Horace through traffic to rent skis. First get across the road and back with your skis, then steer through the slalom gates on the mountain. Horace starts with a cash allowance, and road accidents cost money, so reaching the snow is a challenge of its own."
+      loading: "The game fits in the original 16 KiB of RAM. Sinclair BASIC loads the image through Audio Tape Player, just as the real machine reads a cassette through its EAR socket."
+      screenshot: "software/horace-goes-skiing.png"
+      alt: "Horace waiting to cross the road to the ski rental shop"
+      file: "HSKIING.TAP"
+      download: "https://worldofspectrum.net/pub/sinclair/games/h/HoraceGoesSkiing.tap.zip"
+      download_label: "the Horace Goes Skiing TAP archive"
+      archive: true
+      steps:
+        - "Press **Enter** at the title screen to reach the road."
+      links:
+        - label: "Original controls and instructions"
+          url: "https://worldofspectrum.net/pub/sinclair/games-info/h/HoraceGoesSkiing.txt"
+
+    - id: "donkey-kong-tape"
+      name: "Donkey Kong (tape)"
+      method: "tape"
+      model: "Amstrad ZX Spectrum +2B"
+      roms: ["plus2a-0.rom", "plus2a-1.rom", "plus2a-2.rom", "plus2a-3.rom"]
+      loader: "Loader"
+      introduction: "Artonapilos’s Spectrum adaptation recreates the arcade game’s four stages. Climb the girders and dodge barrels on the way to Pauline. The author devised colour effects to keep the large sprites and scenery readable on the Spectrum. On the +2B, extended memory adds a high-score table, and the AY chip plays the music."
+      loading: "Use the +2B startup loader with the tape image. Audio Tape Player supplies the cassette signal that the physical +2B would read from its built-in deck."
+      screenshot: "software/donkey-kong-plus2b.png"
+      alt: "Donkey Kong’s opening girders and ladders on the Spectrum +2B"
+      file: "dk-spectrum.tap"
+      download: "https://artonapilos.itch.io/donkey-kong"
+      download_label: "Donkey Kong from the author’s site"
+      prepare:
+        - "Choose the `dk-spectrum.tap` download."
+      steps:
+        - "Press any key after loading. At the controls screen, press **1** for keyboard and **Enter** to start."
+
+    - id: "hi-color-hero"
+      name: "Hi-Color Hero"
+      method: "tape"
+      model: "Timex TC2048"
+      roms: ["tc2048.rom"]
+      introduction: "Pete’s Hobby’s shooter uses the Timex extended colour mode to draw targets and laser fire. Clear each wave with as few shots as you can. The game has ten waves and five types of targets. Moving toward the centre speeds up the action, so you can set a faster pace as your aim improves."
+      loading: "Use the TC2048 cassette release and its standard BASIC loader. The game expects the Timex display circuitry and Kempston joystick input."
+      screenshot: "software/hi-color-hero.png"
+      alt: "Hi-Color Hero displaying its multicolour stripes and score in emuStudio"
+      file: "hihe_TC_V1_0_00.tap"
+      download: "https://peteshobby.itch.io/hi-color-hero"
+      download_label: "Hi-Color Hero from the author’s site"
+      prepare:
+        - "Choose **Hi-Color Hero TC2048 V1.0.00**."
+      steps:
+        - "Select **Kempston** in the Spectrum display toolbar. Focus the display and press **Space** to start."
+        - "Use the arrow keys to move and **Space** to fire."
+
+    - id: "didaktik-mur"
+      name: "Múr"
+      method: "tape"
+      model: "Didaktik Gama ’89"
+      roms: ["dgama89.rom"]
+      introduction: "This brick-breaking game comes from the Didaktik Gama introductory cassette. It shows what Gama BASIC can do with a bat, a ball, and a wall of bricks. The opening screen presents the game as a programming example, and the Slovak instructions explain how to speed up the bat for a long return."
+      loading: "Load the standalone Múr tape from the archive. Gama BASIC reads the standard cassette signal through Audio Tape Player."
+      screenshot: "software/didaktik-mur.png"
+      alt: "Múr running on the Didaktik Gama with the paddle under the coloured bricks"
+      file: "didaktik_gama89_tape_MUR_game.tap"
+      download: "https://ci5.speccy.cz/files/kazetadidaktigama.zip"
+      download_label: "the Didaktik Gama cassette archive"
+      archive: true
+      steps:
+        - "Press any key on the title screen and again at the Slovak instructions to start."
+        - "Press **Q** to move left or **P** to move right. Hold **Shift** to move faster."
+
+- category: "BASIC and assembly demos"
+  programs:
+    - id: "border-stripes"
+      name: "Border Stripes"
+      method: "assembly"
+      anchors: ["bundled-examples","border_stripesasm","borderstripesasm"]
+      file: "border_stripes.asm"
+      introduction: "Fill the screen with bright yellow and blue vertical stripes. The blue border frames the bitmap so you can see which part of the picture the program draws. The Spectrum stores the pixel pattern and its colours separately. Here the same two colours cover the entire image, so the alternating stripes come from the bitmap alone."
+      loading: "The bundled assembler loads the program directly into RAM at `0x8000`. On a real Spectrum, you would first transfer the assembled bytes to RAM and start them at that address."
+      screenshot: "software/border-stripes.png"
+      alt: "Bright yellow and blue vertical stripes inside a blue border"
+      steps:
+        - "Check for yellow and blue stripes across the display."
+
+    - id: "ay-ode-to-joy"
+      name: "Ode to Joy (AY)"
+      model: "ZX Spectrum 48K + AY"
+      method: "assembly"
+      anchors: ["ayodetojoyasm","ay_ode_to_joyasm"]
+      file: "ay_ode_to_joy.asm"
+      introduction: "Hear the opening of Beethoven’s “Ode to Joy” in three voices. The AY chip can produce three independent tones, so the melody and its accompaniment can sound at the same time. The waveform monitor shows the combined signal from those voices as the arrangement progresses."
+      loading: "The assembler loads the demo into RAM at `0x8000`. The 48K + AY preset supplies the three-channel AY chip found in later Spectrums and external 48K sound interfaces."
+      device: "Audio AY-3-8910 Chip"
+      screenshot: "software/ay-ode-to-joy.png"
+      alt: "Mixed output from the Ode to Joy demo in emuStudio's AY waveform monitor"
+      prepare:
+        - "Enable host audio."
+      steps:
+        - "Listen to the three voices and watch the waveform in the AY window."
+
+    - id: "twinkle-beeper"
+      name: "Twinkle Twinkle Little Star"
+      method: "assembly"
+      model: "Sinclair ZX Spectrum 48K Issue 2"
+      anchors: ["twinklebeeperasm","twinkle_beeperasm"]
+      file: "twinkle_beeper.asm"
+      introduction: "The 48K Spectrum’s built-in beeper plays the first seven notes of the familiar melody. The beeper produces a tone when the program switches its output rapidly between two levels. A higher note uses a shorter interval between switches, so the same simple output can play the whole phrase."
+      loading: "The assembler loads the demo directly into RAM at `0x8000`. Use the 48K preset for the original beeper and its 3.5 MHz timing."
+      screenshot: "software/twinkle-beeper.png"
+      alt: "The emuStudio debugger stopped at the beeper output instruction"
+      prepare:
+        - "Enable host audio."
+      steps:
+        - "Listen for C C G G A A G."
+
+    - id: "sjasmplus-relocation"
+      name: "SjASMPlus Relocation Demo"
+      method: "tape"
+      file: "relocate.tap"
+      directory: "media/zx-spectrum/sjasmplus/relocation/"
+      introduction: "This SjASMPlus example runs the same machine code at an address you choose. A scrolling green SjASMPlus wordmark shows that the program adjusted its internal addresses and started. Reload the tape with a different address and you can see the same animation from a different part of RAM."
+      loading: "The tape boots a BASIC loader. It asks for a RAM address, then reads the demo from the next block and starts it there, using the same two-stage load as a real cassette."
+      screenshot: "software/sjasmplus-relocation.png"
+      alt: "A green SjASMPlus wordmark scrolling across the Spectrum screen"
+      steps:
+        - "At **Enter address**, click **Stop** in Audio Tape Player. Focus the display, type `32768`, and press **Enter**. Click **Play** to restart the tape. BASIC searches for the code block."
+        - "Wait for the scrolling wordmark. Click **Stop** in the emulator when you finish."
+      links:
+        - label: "SjASMPlus source and documentation"
+          url: "https://github.com/z00m128/sjasmplus"
+
+    - id: "sjasmplus-taplib"
+      name: "SjASMPlus TapLib Example"
+      method: "tape"
+      file: "Example.tap"
+      introduction: "Busy soft’s TapLib example packages a short machine-code program and its BASIC loader into one tape. After loading, the program copies bytes from ROM into screen memory. The Spectrum reads those bytes as pixels and colour attributes, which turns part of the ROM into the colourful pattern shown here."
+      loading: "Assemble the host-side example to create a TAP with a BASIC launcher. The virtual Spectrum then reads the generated cassette image and starts the routine at `0x8000`."
+      prepare:
+        - "Install [SjASMPlus](https://github.com/z00m128/sjasmplus)."
+        - "Copy `Example.asm` and `TapLib.asm` from `media/zx-spectrum/sjasmplus/TapLib/` to a writable folder."
+        - "In that folder, run `sjasmplus Example.asm` to create `Example.tap`."
+      screenshot: "software/sjasmplus-taplib.png"
+      alt: "A Spectrum bitmap showing the ROM bytes copied by the TapLib example"
+
+- category: "Music demos"
+  programs:
+    - id: "acoustic-dreams"
+      name: "Acoustic Dreams"
+      method: "tape"
+      model: "Sinclair ZX Spectrum 128K"
+      roms: ["128-0.rom", "128-1.rom"]
+      loader: "Tape Loader"
+      introduction: "The Gasman’s 1997 demo collects AY tunes in an on-screen jukebox. It opens with an animated title before presenting a list of tracks. The 128K Spectrum’s sound chip supplies the music, so you can use this tape to hear several pieces on the same machine without loading each one separately."
+      loading: "The 128K cassette loader starts the demo’s menu. Audio Tape Player supplies the cassette signal, and the 128K preset supplies the AY sound chip."
+      screenshot: "software/acoustic-dreams.png"
+      alt: "The Acoustic Dreams music demo in the Sinclair ZX Spectrum 128K preset"
+      file: "Acoustic Dreams (1997)(Gasman)(48K-128K).tap"
+      download: "https://www.planetemu.net/rom/sinclair-zx-spectrum-demos-tap/acoustic-dreams-1997-gasman-48k-128k"
+      download_label: "the Acoustic Dreams tape archive"
+      archive: true
+      prepare:
+        - "Enable host audio."
+      steps:
+        - "At the menu, press **1** and **Enter** to run the demo."
+
+    - id: "128-music"
+      name: "128 Music"
+      method: "tape"
+      model: "Amstrad ZX Spectrum +2A"
+      roms: ["plus2a-0.rom", "plus2a-1.rom", "plus2a-2.rom", "plus2a-3.rom"]
+      loader: "Loader"
+      introduction: "Castor Cracking Group’s 1987 music demo accompanies a detailed spaceship illustration with AY sound. The title and ship share the screen while the tune plays. This is the first of the group’s two 128 Music releases, and it gives the +2A’s cassette loader and sound chip a short workout."
+      loading: "Load the image from the +2A startup menu. The virtual tape deck supplies the cassette signal, and the +2A preset has the AY chip the demo uses."
+      screenshot: "software/128-music.png"
+      alt: "128 Music’s title and spaceship illustration on a Spectrum +2A"
+      file: "128 Music 1 (1987)(Castor Cracking Group)(128K)(SE)(en).tap"
+      download: "https://www.planetemu.net/en/rom/sinclair-zx-spectrum-demos-tap/128-music-1-1987-castor-cracking-group-128k-se-en"
+      download_label: "the 128 Music 1 tape archive"
+      archive: true
+      prepare:
+        - "Enable host audio."
+
+- category: "CPU diagnostics"
+  programs:
+    - id: "z80full"
+      name: "z80test Full"
+      method: "tape"
+      anchors: ["patrik-raks-z80test"]
+      introduction: "Patrik Rak’s full instruction test compares registers and all flags, including undocumented bits, against recorded Zilog Z80 results. It tries each tested instruction with many starting values. The screen reports results by instruction, so a mismatch tells you which part of the instruction set needs a closer look."
+      screenshot: "software/z80full.png"
+      alt: "z80test Full output on the emuStudio Spectrum display"
+      file: "z80full.tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Zilog%20Z80%20CPU%20Test%20Suite%20v1.2a%20%282023-12-02%29%28Rak%2C%20Patrik%29%5B%21%5D.zip"
+      archive: true
+      download_label: "z80test v1.2a archive"
+      steps:
+        - "Press **Y** at each `scroll?` prompt to continue through the results."
+      reference: "All tests passed."
+      links:
+        - label: "z80test descriptions and reference screens"
+          url: "https://github.com/raxoft/z80test"
+
+    - id: "z80flags"
+      name: "z80test Flags"
+      method: "tape"
+      introduction: "Patrik Rak’s flags edition checks every flag bit after each operation. It isolates flag differences by ignoring the output registers. A calculation can produce the expected number and still leave a flag in the wrong state. That distinction matters when the following instruction tests a flag to decide what to do."
+      screenshot: "software/z80flags.png"
+      alt: "z80test Flags output on the emuStudio Spectrum display"
+      file: "z80flags.tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Zilog%20Z80%20CPU%20Test%20Suite%20v1.2a%20%282023-12-02%29%28Rak%2C%20Patrik%29%5B%21%5D.zip"
+      archive: true
+      download_label: "z80test v1.2a archive"
+      steps:
+        - "Press **Y** at each `scroll?` prompt to continue through the results."
+      reference: "All tests passed."
+      links:
+        - label: "z80test descriptions and reference screens"
+          url: "https://github.com/raxoft/z80test"
+
+    - id: "z80doc"
+      name: "z80test Documented"
+      method: "tape"
+      introduction: "This edition checks Z80 registers and documented flag bits. Use it to compare behaviour against the published instruction set. It gives you a baseline for reading the full test, which also includes flag effects that the original Z80 documentation leaves unspecified."
+      screenshot: "software/z80doc.png"
+      alt: "z80test Documented output on the emuStudio Spectrum display"
+      file: "z80doc.tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Zilog%20Z80%20CPU%20Test%20Suite%20v1.2a%20%282023-12-02%29%28Rak%2C%20Patrik%29%5B%21%5D.zip"
+      archive: true
+      download_label: "z80test v1.2a archive"
+      steps:
+        - "Press **Y** at each `scroll?` prompt to continue through the results."
+      reference: "All tests passed."
+      links:
+        - label: "z80test descriptions and reference screens"
+          url: "https://github.com/raxoft/z80test"
+
+    - id: "z80docflags"
+      name: "z80test Documented Flags"
+      method: "tape"
+      introduction: "This edition isolates the documented flag bits and ignores the remaining state. Its screen reports failures next to the instructions that produced them. Use it to concentrate on the status changes a Z80 manual describes, such as a zero result or a carry out of an addition."
+      screenshot: "software/z80docflags.png"
+      alt: "z80test Documented Flags output on the emuStudio Spectrum display"
+      file: "z80docflags.tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Zilog%20Z80%20CPU%20Test%20Suite%20v1.2a%20%282023-12-02%29%28Rak%2C%20Patrik%29%5B%21%5D.zip"
+      archive: true
+      download_label: "z80test v1.2a archive"
+      steps:
+        - "Press **Y** at each `scroll?` prompt to continue through the results."
+      reference: "All tests passed."
+      links:
+        - label: "z80test descriptions and reference screens"
+          url: "https://github.com/raxoft/z80test"
+
+    - id: "z80ccf"
+      name: "z80test CCF"
+      method: "tape"
+      introduction: "This edition runs CCF after the instruction under test to expose how earlier operations affect the Z80 flags. CCF toggles carry, and the Zilog chip’s undocumented bits 5 and 3 can also depend on whether the previous instruction changed the flags. The test checks that relationship across the instruction set."
+      screenshot: "software/z80ccf.png"
+      alt: "z80test CCF output on the emuStudio Spectrum display"
+      file: "z80ccf.tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Zilog%20Z80%20CPU%20Test%20Suite%20v1.2a%20%282023-12-02%29%28Rak%2C%20Patrik%29%5B%21%5D.zip"
+      archive: true
+      download_label: "z80test v1.2a archive"
+      steps:
+        - "Press **Y** at each `scroll?` prompt to continue through the results."
+      reference: "All tests passed."
+      links:
+        - label: "z80test descriptions and reference screens"
+          url: "https://github.com/raxoft/z80test"
+
+    - id: "z80ccfscr"
+      name: "z80test CCF Screen"
+      method: "tape"
+      introduction: "Patrik Rak’s visual test draws the state of flag bits 5 and 3 after CCF. The dense stripe pattern gives you a quick way to recognise different Z80 variants. Some physical machines can show flickering pixels when their results vary between runs. The stable Zilog reference gives you a pattern to compare with the emulated display."
+      screenshot: "software/z80ccfscr.png"
+      alt: "z80test CCF Screen output on the emuStudio Spectrum display"
+      file: "z80ccfscr.tap"
+      directory: "media/zx-spectrum/z80test/"
+      reference: "The pattern matched the upstream Zilog reference."
+      links:
+        - label: "z80test descriptions and reference screens"
+          url: "https://github.com/raxoft/z80test"
+
+    - id: "z80memptr"
+      name: "z80test MEMPTR"
+      method: "tape"
+      introduction: "Patrik Rak’s MEMPTR test uses BIT on memory to expose hidden register state through flag bits 5 and 3. It runs BIT after each instruction under test, then checks the flags. That sequence lets a program infer what happened to MEMPTR through ordinary Z80 instructions."
+      screenshot: "software/z80memptr.png"
+      alt: "z80test MEMPTR output on the emuStudio Spectrum display"
+      file: "z80memptr.tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Zilog%20Z80%20CPU%20Test%20Suite%20v1.2a%20%282023-12-02%29%28Rak%2C%20Patrik%29%5B%21%5D.zip"
+      archive: true
+      download_label: "z80test v1.2a archive"
+      steps:
+        - "Press **Y** at each `scroll?` prompt to continue through the results."
+      reference: "All tests passed."
+      links:
+        - label: "z80test descriptions and reference screens"
+          url: "https://github.com/raxoft/z80test"
+
+    - id: "cpd-test"
+      name: "CPD-Test"
+      method: "tape"
+      introduction: "Michael Sapach’s CPD-Test checks how instructions change the internal MEMPTR register. A program can infer the register’s state from effects it leaves on the flags. The results list individual cases, including skips for hardware features absent on the selected model, and finish with a count of failures."
+      screenshot: "software/cpd-test.png"
+      alt: "CPD-Test output on the emuStudio Spectrum display"
+      file: "cpd-test1250429.tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/CPD-Test%20v0.7b%20%282025-04-29%29%28Sapach%2C%20Michael%29%28TAP%29%5B%21%5D.zip"
+      archive: true
+      download_label: "CPD-Test archive"
+      reference: "`Failed 00 from 97 tests`. The TAP run skipped two 128K-only cases."
+      links:
+        - label: "CPD-Test notes"
+          url: "https://github.com/redcode/Z80/wiki/CPD-Test"
+        - label: "CPD-Test TZX archive"
+          url: "https://zxe.io/depot/software/ZX%20Spectrum/CPD-Test%20v0.7b%20%282025-04-29%29%28Sapach,%20Michael%29%28TZX%29%5B%21%5D.zip"
+      anchors: ["cpd-test"]
+
+    - id: "z80bltst"
+      name: "Z80 Block Instruction Flags"
+      method: "tape"
+      introduction: "Peter Helcmanovsky’s test checks flags after Z80 block instructions. These instructions move or compare bytes in memory or transfer data through a port. The screen groups the results by instruction, so you can find the specific operation behind a mismatch. The first INIR and INDR cases can use the Kempston input port."
+      screenshot: "software/z80bltst.png"
+      alt: "Z80 Block Instruction Flags output on the emuStudio Spectrum display"
+      file: "z80bltst.tap"
+      download: "https://raw.githubusercontent.com/MrKWatkins/ZXSpectrumNextTests/develop/Tests/ZX48_ZX128/Z80BlockInstructionFlags/z80bltst.tap"
+      reference: "The flag checks and HF-vs-B log passed. The October run skipped the first INIR and INDR cases, shown as `unexpected IN 1F,FE,FF`, on a setup without Kempston input."
+      links:
+        - label: "Upstream source and test notes"
+          url: "https://github.com/MrKWatkins/ZXSpectrumNextTests/tree/develop/Tests/ZX48_ZX128/Z80BlockInstructionFlags"
+      anchors: ["zxspectrumnexttests"]
+
+    - id: "ccffrm"
+      name: "Z80 CCF/SCF Outcome Stability"
+      method: "tape"
+      introduction: "This test looks for changes in the undocumented flags produced by SCF and CCF. It samples instruction outcomes across frames and reports them by address range. Repeating the checks makes it possible to spot a result that changes over time even though the same instruction sequence runs again."
+      screenshot: "software/ccffrm.png"
+      alt: "Z80 CCF/SCF Outcome Stability output on the emuStudio Spectrum display"
+      file: "ccffrm.tap"
+      download: "https://raw.githubusercontent.com/MrKWatkins/ZXSpectrumNextTests/develop/Tests/ZX48_ZX128/Z80CcfScfOutcomeStability/ccffrm.tap"
+      reference: "Both SCF and CCF showed `No error` in the sampled ranges."
+      links:
+        - label: "Upstream source and test notes"
+          url: "https://github.com/MrKWatkins/ZXSpectrumNextTests/tree/develop/Tests/ZX48_ZX128/Z80CcfScfOutcomeStability"
+
+    - id: "int-skip"
+      name: "Int Skip (tape)"
+      method: "tape"
+      introduction: "Peter Helcmanovsky’s Z80IntSkip shows when Z80 instructions or prefixes allow, defer or block an interrupt. Long blocks of prefixes make small differences in interrupt handling easier to see. The result screen counts how often the interrupt routine ran per pulse and stays visible when the test finishes."
+      screenshot: "software/int-skip.png"
+      alt: "Int Skip (tape) output on the emuStudio Spectrum display"
+      file: "int_skip.tap"
+      directory: "media/zx-spectrum/int-skip/"
+      steps:
+        - "Read the final result screen. Click **Stop** to end the final loop."
+      reference: "Two interrupt service entries per interrupt. DD, FD, EI and DI defer or block acceptance. SCF followed by CCF allows it. IFF2 checks passed."
+      links:
+        - label: "Upstream source and test notes"
+          url: "https://github.com/MrKWatkins/ZXSpectrumNextTests/tree/develop/Tests/ZX48_ZX128/Z80IntSkip"
+
+    - id: "zexall"
+      name: "ZEXALL"
+      method: "tape"
+      introduction: "The Spectrum port of the Z80 exerciser runs instruction groups and compares results with checksums from a real Z80. This edition includes undocumented flag bits. Each group tries many combinations of operands and starting register values, so it can spend a long time on one line before printing its result."
+      screenshot: "software/zexall.png"
+      alt: "ZEXALL output on the emuStudio Spectrum display"
+      file: "zexall.tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Z80%20Full%20Instruction%20Set%20Exerciser%20for%20Spectrum%20%282018%29%28Harston%2C%20Jonathan%20Graham%29%5B%21%5D.tap"
+      steps:
+        - "Leave emulation running while the instruction groups finish. A full run can take hours."
+        - "Press **Y** at each `scroll?` prompt to continue."
+      reference: "All 67 instruction groups reported OK when checked independently."
+      anchors: ["additional-cpu-interrupt-and-memory-tests"]
+
+    - id: "zexdoc"
+      name: "ZEXDOC"
+      method: "tape"
+      introduction: "This edition of the Spectrum Z80 exerciser uses masks for the documented flags. It prints a result next to each instruction group as it finishes. Its groups mirror those in ZEXALL, so the two tapes let you compare the same kinds of operation with different flag coverage."
+      screenshot: "software/zexdoc.png"
+      alt: "ZEXDOC output on the emuStudio Spectrum display"
+      file: "zexdoc.tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Z80%20Documented%20Instruction%20Set%20Exerciser%20for%20Spectrum%20%282018%29%28Harston%2C%20Jonathan%20Graham%29%5B%21%5D.tap"
+      steps:
+        - "Leave emulation running while the instruction groups finish. A full run can take hours."
+        - "Press **Y** at each `scroll?` prompt to continue."
+      reference: "All 67 instruction groups reported OK when checked independently."
+
+    - id: "z80tests"
+      name: "Woodmass Z80 Test Suite"
+      method: "tape"
+      introduction: "Mark Woodmass’s suite presents a menu of CPU checks. Its flags menu prints checksums that summarise many individual results, and its MEMPTR menu checks the CPU’s hidden state. MEMPTR can affect flag bits that programs can read, so the suite can test it through its visible side effects."
+      screenshot: "software/z80tests.png"
+      alt: "Woodmass Z80 Test Suite output on the emuStudio Spectrum display"
+      file: "Z80 Test Suite (2008)(Woodmass, Mark)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Z80%20Test%20Suite%20%282008%29%28Woodmass%2C%20Mark%29%5B%21%5D.tap"
+      steps:
+        - "Select the flags or MEMPTR checks from the on-screen menu."
+      reference: "All flags-menu CRCs and MEMPTR-menu checks passed."
+
+    - id: "z80-xcf-flavor"
+      name: "Z80 XCF Flavor"
+      method: "tape"
+      introduction: "Redcode’s diagnostic runs six SCF and CCF patterns to distinguish Zilog flag behaviour from that of other Z80 implementations. These instructions set or complement carry, and some chips also produce distinctive values in undocumented flag bits. The screen lines up the six results with the matching chip family."
+      screenshot: "software/z80-xcf-flavor.png"
+      alt: "Z80 XCF Flavor output on the emuStudio Spectrum display"
+      file: "z80-xcf-flavor.tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Z80%20XCF%20Flavor%20v1.5%20%282024-02-06%29%28Sainz%20de%20Baranda%20y%20Go%C3%B1i%2C%20Manuel%29%5B%21%5D.tar.xz"
+      archive: true
+      download_label: "Z80 XCF Flavor archive"
+      reference: "Detected the Zilog variant. All six patterns matched that column."
+
+    - id: "z80type"
+      name: "Z80 Processor Type Detection"
+      method: "tape"
+      introduction: "Jan Bobrowski’s diagnostic distinguishes Z80 implementations by probing behaviour that varies by manufacturer and CPU revision. It uses effects such as undocumented flag results to identify a likely family. The numbers above the verdict show the observations behind the identification."
+      screenshot: "software/z80type.png"
+      alt: "Z80 Processor Type Detection output on the emuStudio Spectrum display"
+      file: "Z80 Processor Type Detection (2024-10-04)(Bobrowski, Jan)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Z80%20Processor%20Type%20Detection%20%282024-10-04%29%28Bobrowski%2C%20Jan%29%5B%21%5D.tap"
+      reference: "`Zilog Z80 / Z08400 or similar NMOS CPU`."
+
+    - id: "interrupt-retrigger"
+      name: "Interrupt Retriggering Test"
+      method: "tape"
+      introduction: "Mark Woodmass’s test checks whether the CPU accepts another interrupt while the interrupt line is still active. If the interrupt routine re-enables interrupts quickly enough, the same video interrupt pulse can still be active when the CPU checks the line again. The test reports that behaviour on one screen."
+      screenshot: "software/interrupt-retrigger.png"
+      alt: "Interrupt Retriggering Test output on the emuStudio Spectrum display"
+      file: "Interrupt Retriggering Test (2021-12-17)(Woodmass, Mark)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Interrupt%20Retriggering%20Test%20%282021-12-17%29%28Woodmass%2C%20Mark%29%5B%21%5D.tap"
+      reference: "`Your emulator is good`."
+
+    - id: "ei48k"
+      name: "EI48K"
+      method: "tape"
+      introduction: "This test compares interrupt acceptance around EI and HALT on a 48K Spectrum. After EI, the Z80 allows the following instruction to finish before accepting a maskable interrupt. A timed HALT makes that delay easy to probe. The program prints a separate hexadecimal result for each case."
+      screenshot: "software/ei48k.png"
+      alt: "EI48K output on the emuStudio Spectrum display"
+      file: "EI48K (2021-09-27)(Woodmass, Mark)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/EI48K%20%282021-09-27%29%28Woodmass%2C%20Mark%29%5B%21%5D.tap"
+      reference: "`EI at INT: 110E` and `EI/HALT at INT: 00`."
+
+    - id: "prefixes"
+      name: "Prefixes"
+      method: "tape"
+      introduction: "Mark Woodmass’s diagnostic uses Z80 instruction prefixes around timed display operations. A prefix can affect how an instruction is decoded and when the CPU can accept an interrupt. The test makes the timing visible in the picture and at the yellow border stripe."
+      screenshot: "software/prefixes.png"
+      alt: "Prefixes output on the emuStudio Spectrum display"
+      file: "Prefixes (2022-06-12)(Woodmass, Mark)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Prefixes%20%282022-06-12%29%28Woodmass%2C%20Mark%29%5B%21%5D.tap"
+      reference: "The display and border matched the reference."
+
+    - id: "rom-boundary"
+      name: "ROM Boundary Test"
+      method: "tape"
+      introduction: "Jussi Ala-Könni’s test checks accesses across the ROM and RAM boundary and across the end of the Z80 address space. The second boundary wraps from the highest address back to ROM at address zero. Both cases check what happens when a single two-byte access reaches memory with different write permissions."
+      screenshot: "software/rom-boundary.png"
+      alt: "ROM Boundary Test output on the emuStudio Spectrum display"
+      file: "Rom_Boundary_Test.TAP"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/ROM%20Boundary%20Test%20%282025-07-18%29%28Ala-K%C3%B6nni%2C%20Jussi%29%5B%21%5D.zip"
+      archive: true
+      download_label: "ROM Boundary Test archive"
+      reference: "Both `3fff–4000` and `ffff–0000` passed with protected ROM."
+
+    - id: "ini-hc"
+      name: "INI H and C Flags Clearing Test"
+      method: "tape"
+      model: "ZX Spectrum 48K + AY"
+      introduction: "This test uses a known value from the Kempston port to check the H and C flags after INI. INI reads a byte from an input port into memory and updates the flags. The on-screen message and border colour make the two flag results easy to read on the 48K + AY preset."
+      screenshot: "software/ini-hc.png"
+      alt: "INI H and C Flags Clearing Test output on the emuStudio Spectrum display"
+      file: "INI H and C Flags Clearing Test (2024-12-20)(Ala-Könni, Jussi)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/INI%20H%20and%20C%20Flags%20Clearing%20Test%20%282024-12-20%29%28Ala-K%C3%B6nni%2C%20Jussi%29%5B%21%5D.tap"
+      steps:
+        - "Leave the Kempston joystick centred with fire released. Read the H and C results on screen."
+      reference: "With Kempston input connected, the border turns green and the test reports `H and C flags are cleared.`"
+
+- category: "Timing and ULA diagnostics"
+  programs:
+    - id: "fusetest"
+      name: "Fuse Compatibility Tests"
+      method: "tape"
+      anchors: ["fuse-emulator-tests"]
+      introduction: "Philip Kendall’s test tape checks how the Spectrum handles instructions, interrupts, and memory timing. It identifies the machine type, reports the offset for contention, and lists the result of each check. You can see which features apply to your machine from the checks the program runs or skips."
+      screenshot: "software/fusetest.png"
+      alt: "Fuse Compatibility Tests output on the emuStudio Spectrum display"
+      file: "fusetest.tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Fuse%20Test%20%282008-03-28%29%28Kendall%2C%20Philip%29%5B%21%5D.zip"
+      archive: true
+      download_label: "Fuse Compatibility Tests ZIP archive"
+      reference: "Seven checks passed, three model-specific checks were skipped, and the contention offset was `0x08`."
+      links:
+        - label: "Spectrum test catalog and reference screens"
+          url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
+
+    - id: "minfo"
+      name: "Machine Timing Information"
+      method: "tape"
+      introduction: "Jan Bobrowski’s Minfo reports frame length, the interrupt pulse width and the behaviour of EI. A frame length is measured in T-states, the CPU’s clock periods. This small test makes it easy to compare the timing of two Spectrum models even when their BASIC screens look much the same."
+      screenshot: "software/minfo.png"
+      alt: "Machine Timing Information output on the emuStudio Spectrum display"
+      file: "Minfo (2011-08-20)(Bobrowski, Jan)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Minfo%20%282011-08-20%29%28Bobrowski%2C%20Jan%29%5B%21%5D.tap"
+      download_label: "Machine Timing Information TAP"
+      reference: "Frame length `69888` and interrupt pulse `32` T-states. EI acts as a prefix."
+      links:
+        - label: "Spectrum test catalog and reference screens"
+          url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
+
+    - id: "minfo-ntsc"
+      name: "Machine Timing Information (NTSC)"
+      method: "tape"
+      model: "Sinclair ZX Spectrum 48K NTSC"
+      introduction: "Jan Bobrowski’s Minfo measures the frame length and interrupt pulse on the running computer. The NTSC model reports a shorter frame than the UK 48K model. You can use the frame value to identify the NTSC preset even though it boots with the same 48K BASIC ROM."
+      loading: "Load the diagnostic through the 48K BASIC cassette loader. The NTSC preset supplies the display timing the program measures."
+      screenshot: "software/minfo-ntsc.png"
+      alt: "Minfo reporting an NTSC frame length of 59136 T-states in emuStudio"
+      file: "Minfo (2011-08-20)(Bobrowski, Jan)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Minfo%20%282011-08-20%29%28Bobrowski%2C%20Jan%29%5B%21%5D.tap"
+      download_label: "the Minfo TAP file"
+      reference: "Frame length `59136` and interrupt pulse `32` T-states."
+
+    - id: "timing48k-sane"
+      name: "ZX Spectrum Timing Tests 48K"
+      method: "tape"
+      anchors: ["timing-and-ula-tests"]
+      introduction: "Mark Woodmass’s timing suite measures how a 48K Spectrum shares memory and I/O cycles with the ULA. When the display circuit needs video memory, it can delay CPU accesses. The suite checks those delays across several operations and reports which early 48K timing pattern it detects."
+      screenshot: "software/timing48k-sane.png"
+      alt: "ZX Spectrum Timing Tests 48K output on the emuStudio Spectrum display"
+      file: "ZX Spectrum Timing Tests - 48K v1.0 (2025-05-05)(Woodmass, Mark)(Sane Loader)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/ZX%20Spectrum%20Timing%20Tests%20-%2048K%20v1.0%20%282025-05-05%29%28Woodmass%2C%20Mark%29%28Sane%20Loader%29%5B%21%5D.tap"
+      download_label: "ZX Spectrum Timing Tests 48K TAP"
+      steps:
+        - "At the test menu, leave the test number blank and press **Enter** to run all tests."
+      reference: "Early timings detected. The suite showed `All Tests Complete 100% Pass`."
+      links:
+        - label: "Spectrum test catalog and reference screens"
+          url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
+
+    - id: "timing"
+      name: "Patrik Rak’s Timing Test"
+      method: "tape"
+      introduction: "Patrik Rak’s test times operations that compete with the Spectrum’s display circuitry for memory and I/O. Its menu includes a basic instruction and several I/O port tests, so you can see whether the delays differ by operation. Those differences matter to programs that change colours partway down the screen."
+      screenshot: "software/timing.png"
+      alt: "Patrik Rak’s Timing Test output on the emuStudio Spectrum display"
+      file: "Timing Test v0.3 (2013-12-09)(Rak, Patrik)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Timing%20Test%20v0.3%20%282013-12-09%29%28Rak%2C%20Patrik%29%5B%21%5D.zip"
+      archive: true
+      download_label: "Patrik Rak’s Timing Test ZIP archive"
+      steps:
+        - "At **Choose test**, enter a number from **0** to **7** and press **Enter**. Repeat for the other 48K checks."
+      reference: "Tests 0–7 matched the 48K early timings, including I/R contention. Test 8 applies to 128K."
+      links:
+        - label: "Spectrum test catalog and reference screens"
+          url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
+
+    - id: "ulatest3"
+      name: "ULA Test 3"
+      method: "tape"
+      introduction: "Jan Bobrowski’s test scans the ULA’s response across I/O ports. The on-screen rows show which values an I/O read returns at successive T-states. As the display moves across a line, the rows reveal when the ULA puts video data on the bus and when the bus returns its idle value."
+      screenshot: "software/ulatest3.png"
+      alt: "ULA Test 3 output on the emuStudio Spectrum display"
+      file: "ULA Test 3 (2011-08-24)(Bobrowski, Jan)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/ULA%20Test%203%20%282011-08-24%29%28Bobrowski%2C%20Jan%29%5B%21%5D.tap"
+      download_label: "ULA Test 3 TAP"
+      steps:
+        - "Keep the `FFFF` / `FFFE` defaults when comparing with the reference."
+      reference: "In the default `FFFF` / `FFFE` scan, rows 14329–14473 matched the 48K reference."
+      links:
+        - label: "Spectrum test catalog and reference screens"
+          url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
+
+    - id: "ula48-simple"
+      name: "ULA 48 Simple Test"
+      method: "tape"
+      introduction: "This visual test produces a screen and border pattern for inspecting NMOS Z80 and 48K ULA behaviour. The border is part of the result because the test uses timed colour changes. The position and colour of a stripe can reveal a timing difference even when the centre of the screen looks right."
+      screenshot: "software/ula48-simple.png"
+      alt: "ULA 48 Simple Test output on the emuStudio Spectrum display"
+      file: "ULA 48 Simple Test (2012-10-06)(azesmbog)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/ULA%2048%20Simple%20Test%20%282012-10-06%29%28azesmbog%29%5B%21%5D.tap"
+      download_label: "ULA 48 Simple Test TAP"
+      reference: "The display and border matched the Zilog NMOS reference."
+      links:
+        - label: "Spectrum test catalog and reference screens"
+          url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
+
+    - id: "nec48-contention"
+      name: "48K NEC Contention Test Suite"
+      method: "tape"
+      introduction: "Mark Woodmass’s six tests exercise timing differences involving the 48K ULA and CPU. The menu includes tests for refresh addresses and for block transfers in both directions. Each case produces its own result screen, so you can narrow down a discrepancy to one type of operation."
+      screenshot: "software/nec48-contention.png"
+      alt: "48K NEC Contention Test Suite output on the emuStudio Spectrum display"
+      file: "48K NEC Contention Test Suite (2008-09-14)(Woodmass, Mark)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/48K%20NEC%20Contention%20Test%20Suite%20%282008-09-14%29%28Woodmass%2C%20Mark%29%5B%21%5D.tap"
+      download_label: "48K NEC Contention Test Suite TAP"
+      steps:
+        - "Select each of the six tests from the menu and compare its screen with the published reference."
+      reference: "All six menu tests matched their published screens."
+      links:
+        - label: "Spectrum test catalog and reference screens"
+          url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
+
+    - id: "float48k"
+      name: "Float48K"
+      method: "tape"
+      introduction: "This test reads the floating bus while the ULA fetches its first display line. The returned bytes show when it reads pixels, when it reads colour attributes, and when the bus is idle. Some software uses those reads to tell where the display is within a frame, which makes the timing of the values important."
+      screenshot: "software/float48k.png"
+      alt: "Float48K output on the emuStudio Spectrum display"
+      file: "Float48K (2008-03-24)(Woodmass, Mark)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/Float48K%20%282008-03-24%29%28Woodmass%2C%20Mark%29%5B%21%5D.tap"
+      download_label: "Float48K TAP"
+      reference: "First byte driven at T-state `14338`, then alternating bitmap and attribute bytes, with `255` when the bus was undriven."
+      links:
+        - label: "Spectrum test catalog and reference screens"
+          url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
+
+    - id: "halt-contention"
+      name: "HALT Contention Test"
+      method: "tape"
+      introduction: "This test places HALT instructions on either side of a memory timing boundary. The Z80 still performs bus cycles while it is halted, and contention can affect those cycles. The four results show the change in behaviour around address `0x8000`."
+      screenshot: "software/halt-contention.png"
+      alt: "HALT Contention Test output on the emuStudio Spectrum display"
+      file: "HALT Contention Test (2021-09-14)(Woodmass, Mark)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/HALT%20Contention%20Test%20%282021-09-14%29%28Woodmass%2C%20Mark%29%5B%21%5D.tap"
+      download_label: "HALT Contention Test TAP"
+      reference: "`7FFE:60`, `7FFF:60`, `8000:61`, `8001:61`."
+      links:
+        - label: "Spectrum test catalog and reference screens"
+          url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
+
+    - id: "ldir-lddr"
+      name: "LDIR-LDDR Contention"
+      method: "tape"
+      introduction: "This visual check measures repeated memory copies using LDIR and LDDR. Both copy a block of bytes, one forward through memory and the other backward. The test marks its timing on the border, where the position of a transition shows how the copies interacted with the display."
+      screenshot: "software/ldir-lddr.png"
+      alt: "LDIR-LDDR Contention output on the emuStudio Spectrum display"
+      file: "LDIR-LDDR (2021-12-17)(Woodmass, Mark)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/LDIR-LDDR%20%282021-12-17%29%28Woodmass%2C%20Mark%29%5B%21%5D.tap"
+      download_label: "LDIR-LDDR Contention TAP"
+      reference: "The display and border transition matched the reference."
+      links:
+        - label: "Spectrum test catalog and reference screens"
+          url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
+
+    - id: "otir-otdr"
+      name: "OTIR-OTDR Contention"
+      method: "tape"
+      introduction: "This test checks the timing of the Z80’s repeated output instructions. OTIR and OTDR transfer bytes from memory to a port while advancing through memory in opposite directions. The test marks the timing with a border change, making it possible to compare the two paths by eye."
+      screenshot: "software/otir-otdr.png"
+      alt: "OTIR-OTDR Contention output on the emuStudio Spectrum display"
+      file: "OTIR-OTDR (2009-05-23)(Woodmass, Mark)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/OTIR-OTDR%20%282009-05-23%29%28Woodmass%2C%20Mark%29%5B%21%5D.tap"
+      download_label: "OTIR-OTDR Contention TAP"
+      reference: "The display and border transition matched the reference."
+      links:
+        - label: "Spectrum test catalog and reference screens"
+          url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
+
+    - id: "io-contend"
+      name: "I/O Contention"
+      method: "tape"
+      introduction: "This test measures the timing of I/O port accesses while the ULA is drawing. On a Spectrum, a CPU port access can acquire extra wait states depending on the address and where the ULA is in the frame. The printed output and border give you two ways to compare the timing with a reference machine."
+      screenshot: "software/io-contend.png"
+      alt: "I/O Contention output on the emuStudio Spectrum display"
+      file: "IO Contend (2021-03-02)(Woodmass, Mark)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/IO%20Contend%20%282021-03-02%29%28Woodmass%2C%20Mark%29%5B%21%5D.tap"
+      download_label: "I/O Contention TAP"
+      reference: "The result screen and border matched the reference."
+      links:
+        - label: "Spectrum test catalog and reference screens"
+          url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
+
+    - id: "ir-contention"
+      name: "I/R Refresh Contention"
+      method: "tape"
+      introduction: "This visual diagnostic checks whether refresh addresses derived from the Z80’s I and R registers affect the timing of contended memory. A refresh address can land in contended RAM even when the CPU fetched the instruction elsewhere. The resulting screen and border bands make those waits visible."
+      screenshot: "software/ir-contention.png"
+      alt: "I/R Refresh Contention output on the emuStudio Spectrum display"
+      file: "IR Contention (2023-01-08)(Woodmass, Mark)[!].tap"
+      download: "https://zxe.io/depot/software/ZX%20Spectrum/IR%20Contention%20%282023-01-08%29%28Woodmass%2C%20Mark%29%5B%21%5D.tap"
+      download_label: "I/R Refresh Contention TAP"
+      reference: "The display and border bands matched the 48K reference with snow disabled."
+      links:
+        - label: "Spectrum test catalog and reference screens"
+          url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
+
+- category: "Disk software"
+  programs:
+    - id: "donkey-kong-plus3"
+      name: "Donkey Kong (+3 disk)"
+      model: "Amstrad ZX Spectrum +3"
+      introduction: "The +3 disk edition of Artonapilos’s arcade adaptation starts from the built-in drive. Climb the girders, jump the barrels, and rescue Pauline. The game opens with an animation before the first stage, and the +3’s extra memory makes the introduction, controls, and high-score table available between games."
+      loading: "The +3 boot menu loads this edition through its disk drive. In emuStudio, mount the DSK in the virtual drive before selecting the loader."
+      screenshot: "software/donkey-kong-plus3.png"
+      alt: "Donkey Kong running from its disk image on the Spectrum +3"
+      download: "https://artonapilos.itch.io/donkey-kong"
+      download_label: "Donkey Kong from the author’s site"
+      prepare:
+        - "Choose the `dk-spectrum.dsk` download."
+      steps:
+        - "In **Open virtual computer**, select **Amstrad ZX Spectrum +3** and click **Edit computer**."
+        - "In **ZX Spectrum Bus → Settings**, use **Browse…** to set **ROM 0** through **ROM 3** to `plus3-0.rom`, `plus3-1.rom`, `plus3-2.rom`, and `plus3-3.rom`, in that order."
+        - "Click **Save & Close**, then **Open computer**."
+        - "In **Emulator → Peripheral devices**, open **ZX Spectrum +3 Disk**. Click **Mount…** and select `dk-spectrum.dsk`."
+        - "Open **ZX Spectrum ULA** and click **Run**. Highlight **Loader** in the boot menu and press **Enter**."
+        - "Press any key after loading. At the controls screen, press **1** for keyboard and **Enter** to start."
+
+    - id: "int-skip-trd"
+      name: "Int Skip (TR-DOS disk)"
+      anchors: ["tapes-and-disk-images"]
+      model: "Pentagon 128K (1991)"
+      introduction: "The disk edition of Peter Helcmanovsky’s interrupt test reports which Z80 instruction sequences defer or block interrupts. It leaves the result screen visible in its final loop. The Pentagon’s video timing differs from a Sinclair 48K machine, so the on-screen interrupt counts also reflect which model is running the test."
+      loading: "TR-DOS boots the disk edition through Beta 128. The virtual drive reads the supplied TRD just as a Pentagon reads a disk in drive A."
+      screenshot: "software/int-skip-trd.png"
+      alt: "Int Skip result screen on the emuStudio Pentagon 128K"
+      steps:
+        - "In **Open virtual computer**, select **Pentagon 128K (1991)** and click **Edit computer**."
+        - "In **ZX Spectrum Bus → Settings**, browse to `pentagon-0.rom` for **ROM 0 (16 KiB)** and `pentagon-1.rom` for **ROM 1 (16 KiB)**."
+        - "Select **Beta 128 Disk** and browse to `trdos.rom` for **TR-DOS ROM**."
+        - "Click **Save & Close**, then **Open computer**."
+        - "In **Emulator → Peripheral devices**, open **Beta 128 Disk**, click **Mount…**, and select `media/zx-spectrum/int-skip/int_skip.trd` from the emuStudio installation."
+        - "Open **ZX Spectrum ULA** and click **Run**. In the boot menu, press **Shift+6** until **TR-DOS** is highlighted, then press **Enter**."
+        - "At the `A>` prompt, press **R** to enter `RUN`, then press **Enter**. Read the result screen and click **Stop** to end the final loop."
+      links:
+        - label: "Upstream source and test notes"
+          url: "https://github.com/MrKWatkins/ZXSpectrumNextTests/tree/develop/Tests/ZX48_ZX128/Z80IntSkip"
+
+- category: "Software for other hardware"
+  programs:
+    - id: "speccyboot"
+      screenshot_unavailable: true
+      name: "SpeccyBoot 1.4"
+      model: "a Spectrum with SpeccyBoot"
+      anchors: ["speccyboot-and-spectrum-next"]
+      introduction: "SpeccyBoot is firmware for an Ethernet add-on. It lets a Spectrum fetch programs over the network using BOOTP and TFTP. The server supplies the boot settings and file, so a machine fitted with the peripheral can start software from another computer without transferring it to a cassette."
+      loading: "The firmware runs on SpeccyBoot’s Ethernet interface. Use the original peripheral on a Spectrum or configure the emulated interface in Fuse."
+      steps:
+        - "Find `media/zx-spectrum/speccyboot/speccyboot-1.4.rom` in the emuStudio installation."
+        - "Follow the [SpeccyBoot setup for Fuse](https://patrikpersson.github.io/speccyboot/emulation.html) to configure the peripheral and the BOOTP/TFTP server."
+
+    - id: "setautoexec"
+      screenshot_unavailable: true
+      name: "NextZXOS Test Runner"
+      model: "ZX Spectrum Next"
+      introduction: "This launcher installs a NextZXOS startup program that advances through the upstream Spectrum Next tests. It uses the Next’s extra display, storage and CPU facilities. The runner records which test comes next so it can pick up after a restart. The suite covers features such as sprites, display layers, and the Next’s extra Z80 instructions."
+      loading: "Run the launcher in NextBASIC on a Spectrum Next or an emulator with NextZXOS and its storage. The 48K model runs the separate 48K-compatible test tapes under **CPU diagnostics**."
+      steps:
+        - "Open `media/zx-spectrum-next/test-tools/` in the emuStudio installation and read `setautoexec.bas.txt`."
+        - "Copy the [upstream Spectrum Next tests](https://github.com/MrKWatkins/ZXSpectrumNextTests) to the paths listed in `setautoexec.bas.txt`."
+        - 'Load `setautoexec.tap` in NextBASIC with `LOAD ""`. Press a key at **Overwrite autoexec.bas?** to save the startup program to `c:/NextZXOS/autoexec.bas`.'

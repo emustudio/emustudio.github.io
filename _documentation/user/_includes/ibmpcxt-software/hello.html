@@ -1,0 +1,58 @@
+### Run from the editor
+
+1. Save the following as `hello.asm` in a writable folder.
+
+   ```asm
+           ORG 7C00h
+
+   start:  cli
+           xor ax, ax
+           mov ds, ax
+           mov ss, ax
+           mov sp, 7C00h
+           mov dx, 3D8h
+           mov al, 09h             ; Enable 80-column CGA text.
+           out dx, al
+           mov ax, 0B800h
+           mov es, ax
+           xor di, di
+           mov cx, 80*25
+           mov ax, 0720h
+           cld
+           rep stosw
+           mov di, (12*80 + 29) * 2
+           mov si, offset msg
+           mov ah, 1Eh             ; Yellow text on blue.
+   print:  lodsb
+           cmp al, 0
+           je done
+           stosw
+           jmp print
+   done:   hlt
+           jmp done
+
+   msg     db 'Hello from emuStudio!', 0
+
+           db 510 - ($ - start) dup (0)
+           dw 0AA55h
+   ```
+
+1. Open **IBM PC/XT (5160)** with the preset’s **CGA** display.
+1. Open `hello.asm` in the **Source code editor** and click **Save & Compile source file**. Check for `Program starts at 0x7C00`.
+1. In **Emulator**, double-click **PC Display** and click **Run**. Check for `Hello from emuStudio!`.
+
+### Boot from a diskette
+
+1. Save `hello.asm` from the preceding example. From the emuStudio installation, run `bin/as-8086 /path/to/hello.asm` (Windows launcher `bin\as-8086.bat`). Or use the editor to produce `hello.hex`.
+1. In the folder containing `hello.hex`, use GNU binutils and Python 3 to put the 512-byte boot sector at the start of a new 360 KiB image.
+
+   ```bash
+   objcopy -I ihex -O binary hello.hex hello.bin
+   python3 -c "from pathlib import Path; data = Path('hello.bin').read_bytes(); assert len(data) == 512; f = open('hello.img', 'xb'); f.write(data); f.truncate(368640); f.close()"
+   ```
+
+1. Download [GLaBIOS 0.4.2 for the XT 5160 (8088)](https://github.com/640-KB/GLaBIOS/releases/download/v0.4.2/GLABIOS_0.4.2_8X.ROM).
+1. If you compiled in the editor, close the virtual computer. Open **IBM PC/XT (5160)** and select **Emulator**.
+1. In **IBM PC/XT motherboard** → **Show settings…**, browse to the BIOS under **System BIOS ROM** and click **Save**.
+1. In **PC Floppy Disk** settings, select **A:** and **360 KiB**, browse to `hello.img`, keep **Write-protect image** selected, and click **Save**.
+1. Double-click **PC Display**. Click **Reset**, then **Run**, and check for the greeting after the BIOS finishes its self-test.

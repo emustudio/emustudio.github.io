@@ -48,40 +48,235 @@ Basic configuration of ZX Spectrum 48K:
 |Keyboard | 40-key rubber keyboard (8 half-rows × 5 keys)
 |---
 
-## ZX Spectrum 48K + AY
+## Supported in emuStudio
 
-The bundled **ZX Spectrum 48K + AY** virtual computer adds AY sound and a Kempston interface to the 48K Spectrum.
+### ZX Spectrum 48K + AY
 
-- [Spectrum display]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) for video, keyboard, and beeper controls
-- [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player) for TAP and TZX cassette images
-- [AY-3-8910]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) for three-channel music and sound effects
-- [Kempston Joystick]({{ site.baseurl }}/zxspectrum48k/kempston-joystick) for keyboard or Linux gamepad controls
+![Computer schema for ZX Spectrum 48K + AY]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrum48K.png)
 
-The schema shows how the devices connect to the Spectrum bus.
+The Spectrum bus connects the CPU to memory, the ULA, and the other devices in this preset.
 
-![Computer schema of ZX Spectrum 48K]({{ site.baseurl }}/assets/zxspectrum48k/zxspectrum48k-schema.png){:style="max-width:626px; width:100%"}
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
+| [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
+| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Emulates the General Instrument AY-3-8910 programmable sound generator. The ZX Spectrum 48K + AY configuration uses it for three-channel sound. Guest programs control tones, noise, and envelopes through the chip's registers. |
+| [`kempston-joystick`]({{ site.baseurl }}/zxspectrum48k/kempston-joystick) | Connects host keyboard and gamepad input to the ZX Spectrum Kempston joystick port. |
 
-### Getting started
+### Sinclair ZX Spectrum 16K
 
-1. Use `config/ZxSpectrum48K.toml` from the [emuStudio distribution](/download/).
-2. Supply your own 16 KiB `48.rom` in the working directory. To use a different path, open **Edit computer**,
-   choose **ZX Spectrum Bus**, select the **ROM 0 (16 KiB)** row, and click **Browse…**. In TOML, set
-   `rom0FileName` in the device named `zxspectrum-bus`.
-3. Open **ZX Spectrum 48K + AY** in the startup dialog or run `./emuStudio -cf config/ZxSpectrum48K.toml`
-   from the installation directory.
-4. Open **ZX Spectrum ULA** through **Emulator → Peripheral devices → Show device…** and click **Run** to boot BASIC.
-   To load a cassette, open **Audio Tape Player** and select a TAP or TZX file.
+![Computer schema for Sinclair ZX Spectrum 16K]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrum16K.png)
 
-The bundled computer configuration uses Sinclair 128K-style AY wiring. Use
-[AY settings]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip#configure-ay-ports) to choose another preset or
-enter custom ports. If the host audio output is unavailable, the virtual computer runs with silent AY playback.
-If the ROM does not load, check that `rom0FileName` names your own readable 16 KiB file. Relative image paths are resolved
-from the working directory; start emuStudio from the installation directory when using the default `48.rom` path.
+The Spectrum bus connects the CPU to memory, the ULA, and the other devices in this preset.
 
-The assembler used for the ZX Spectrum is [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80), which is the same
-assembler plugin used for the Altair8800 with Zilog Z80 CPU. The CPU plugin is documented under
-[`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu), and the memory under
-[`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem).
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
+| [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
+
+### Sinclair ZX Spectrum 48K Issue 2
+
+![Computer schema for Sinclair ZX Spectrum 48K Issue 2]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrum48KIssue2.png)
+
+The Spectrum bus connects the CPU to memory, the ULA, and the other devices in this preset.
+
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
+| [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
+
+### Sinclair ZX Spectrum 48K Issue 3
+
+![Computer schema for Sinclair ZX Spectrum 48K Issue 3]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrum48KIssue3.png)
+
+The Spectrum bus connects the CPU to memory, the ULA, and the other devices in this preset.
+
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
+| [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
+
+### Sinclair ZX Spectrum 48K NTSC
+
+![Computer schema for Sinclair ZX Spectrum 48K NTSC]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrum48KNTSC.png)
+
+The Spectrum bus connects the CPU to memory, the ULA, and the other devices in this preset.
+
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
+| [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
+
+### Sinclair ZX Spectrum+
+
+![Computer schema for Sinclair ZX Spectrum+]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrumPlus.png)
+
+The Spectrum bus connects the CPU to memory, the ULA, and the other devices in this preset.
+
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
+| [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
+
+### Sinclair ZX Spectrum 128K
+
+![Computer schema for Sinclair ZX Spectrum 128K]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrum128K.png)
+
+The Spectrum bus connects the CPU to memory, the ULA, and the other devices in this preset.
+
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
+| [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
+| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Emulates the General Instrument AY-3-8910 programmable sound generator. The ZX Spectrum 48K + AY configuration uses it for three-channel sound. Guest programs control tones, noise, and envelopes through the chip's registers. |
+
+### Amstrad ZX Spectrum +2
+
+![Computer schema for Amstrad ZX Spectrum +2]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrumPlus2.png)
+
+The Spectrum bus connects the CPU to memory, the ULA, and the other devices in this preset.
+
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
+| [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
+| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Emulates the General Instrument AY-3-8910 programmable sound generator. The ZX Spectrum 48K + AY configuration uses it for three-channel sound. Guest programs control tones, noise, and envelopes through the chip's registers. |
+
+### Amstrad ZX Spectrum +2A
+
+![Computer schema for Amstrad ZX Spectrum +2A]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrumPlus2A.png)
+
+The Spectrum bus connects the CPU to memory, the ULA, and the other devices in this preset.
+
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
+| [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
+| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Emulates the General Instrument AY-3-8910 programmable sound generator. The ZX Spectrum 48K + AY configuration uses it for three-channel sound. Guest programs control tones, noise, and envelopes through the chip's registers. |
+
+### Amstrad ZX Spectrum +2B
+
+![Computer schema for Amstrad ZX Spectrum +2B]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrumPlus2B.png)
+
+The Spectrum bus connects the CPU to memory, the ULA, and the other devices in this preset.
+
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
+| [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
+| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Emulates the General Instrument AY-3-8910 programmable sound generator. The ZX Spectrum 48K + AY configuration uses it for three-channel sound. Guest programs control tones, noise, and envelopes through the chip's registers. |
+
+### Amstrad ZX Spectrum +3
+
+![Computer schema for Amstrad ZX Spectrum +3]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrumPlus3.png)
+
+The Spectrum bus connects the CPU to memory, the ULA, and the other devices in this preset.
+
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
+| [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
+| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Emulates the General Instrument AY-3-8910 programmable sound generator. The ZX Spectrum 48K + AY configuration uses it for three-channel sound. Guest programs control tones, noise, and envelopes through the chip's registers. |
+| [`zxspectrum-plus3-disk`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-plus3-disk) | Internal ZX Spectrum +3 floppy drive. Mounts standard and extended DSK images with write protection. |
+
+### Timex TC2048
+
+![Computer schema for Timex TC2048]({{ site.baseurl }}/assets/computer-schemas/TimexTC2048.png)
+
+The Spectrum bus connects the CPU to memory, the ULA, and the other devices in this preset.
+
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
+| [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
+
+### Pentagon 128K (1991)
+
+![Computer schema for Pentagon 128K (1991)]({{ site.baseurl }}/assets/computer-schemas/Pentagon128K.png)
+
+The Spectrum bus connects the CPU to memory, the ULA, and the other devices in this preset.
+
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
+| [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
+| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Emulates the General Instrument AY-3-8910 programmable sound generator. The ZX Spectrum 48K + AY configuration uses it for three-channel sound. Guest programs control tones, noise, and envelopes through the chip's registers. |
+| [`zxspectrum-beta128`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-beta128) | Pentagon Beta 128 disk controller. Mounts writable TRD images for use with TR-DOS. |
+
+### Didaktik Gama ’89
+
+![Computer schema for Didaktik Gama ’89]({{ site.baseurl }}/assets/computer-schemas/DidaktikGama89.png)
+
+The Spectrum bus connects the CPU to memory, the ULA, and the other devices in this preset.
+
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum48k/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum48k/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/zxspectrum48k/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
+| [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
+
+The [model and ROM setup guide]({{ site.baseurl }}/zxspectrum48k/models) lists the ROM files each preset needs.
+
+## Original manuals
+
+- [Sinclair ZX Spectrum BASIC Programming manual](https://www.worldofspectrum.net/ZXBasicManual/index.html)
+- [Sinclair and Amstrad user guides and service manuals](https://worldofspectrum.org/faq/resources/documents.htm)
+- [ZX Spectrum model, bus, timing, and peripheral reference](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum)
 
 [zxspectrum]: https://en.wikipedia.org/wiki/ZX_Spectrum
 [sinclair]: https://en.wikipedia.org/wiki/Sinclair_Research

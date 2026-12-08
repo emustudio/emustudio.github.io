@@ -1,0 +1,6 @@
+extends: occurrence
+message: 'Add an Original manuals section with a bulleted list of links to manuals and other original material.'
+level: error
+scope: 'doc(section:has(> h2:matches(^Original manuals$)):has(> ul:has(li a)) > h2)'
+token: '(?s).'
+min: 1

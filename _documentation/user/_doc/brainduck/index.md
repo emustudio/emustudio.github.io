@@ -34,20 +34,25 @@ which include:
 - End-of-line code (0x0A is simulating both CRLF, 0x0D is just CR)
 - End-of-file behavior (no EOF byte is appended in headless mode; input waits after the file's queued bytes are exhausted)
 
-## BrainDuck for emuStudio
+![BrainDuck running in emuStudio]({{ site.baseurl }}/assets/brainduck/vt100-terminal.png)
 
-Open the bundled **BrainDuck** virtual computer to use the computer configuration below. To create a custom variant, draw and save its
-connections in the [schema editor]({{ site.baseurl }}/application/computer-schema):
+## Supported in emuStudio
 
-![BrainDuck computer schema]({{ site.baseurl }}/assets/brainduck/brainduck-schema.png?capture=2){:style="max-width:426px; width:100%"}
+![Computer schema for BrainDuck]({{ site.baseurl }}/assets/computer-schemas/BrainDuck.png)
 
-Arrows are in a direction of dependency. So for example `brainc-brainduck` depends on `byte-mem`, because
-compiled programs are directly loaded into memory.
+The compiler and CPU share byte memory. The terminal supplies input and displays program output.
 
-Between `brainduck-cpu` and `vt100-terminal` exists bidirectional dependency, because input gained from a terminal
-is passed to the CPU, and output is pushed from CPU to the terminal.
+| Item | Notes |
+| --- | --- |
+| [`brainc-brainduck`]({{ site.baseurl }}/brainduck/compiler) | Translates brainfuck source into instructions for the BrainDuck CPU. Provides syntax highlighting in the source editor and can produce a binary from the command line. |
+| [`brainduck-cpu`]({{ site.baseurl }}/brainduck/cpu) | Executes BrainDuck instructions compiled from brainfuck source. The CPU moves a data pointer across byte memory and uses the connected terminal for input and output. The status panel shows the instruction pointer, data pointer, and active cell. |
+| [`byte-mem`]({{ site.baseurl }}/brainduck/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`vt100-terminal`]({{ site.baseurl }}/brainduck/terminal) | Emulates a DEC VT100 text terminal with ANSI cursor and screen controls. Use it to type into guest programs and view their output. The terminal also supports file-based input and output. |
 
-The `brainduck-cpu` plugin also depends on `byte-mem`, which stores both the program and its data.
+## Original manuals
+
+- [Urban Müller’s original brainfuck distribution and examples](https://aminet.net/package/dev/lang/brainfuck-2)
+- [DEC VT100 user and technical documentation](https://vt100.net/)
 
 [brainfuck]: http://en.wikipedia.org/wiki/Brainfuck
 [miller]: http://esolangs.org/wiki/Urban_M%C3%BCller

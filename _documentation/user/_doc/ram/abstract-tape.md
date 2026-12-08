@@ -31,7 +31,14 @@ Currently, there are just two virtual computers utilizing this plugin:
 RAM assigns three tapes to storage, input, and output; RASP assigns two tapes to input and output. All are left-bounded.
 The input tape is editable in the GUI, while the output tape is controlled by the CPU. RAM's storage tape is also editable.
 
-## Load and edit tape symbols
+## Original manuals
+
+- [Stephen Cook and Robert Reckhow, Time Bounded Random Access Machines (1973)](https://www.cs.toronto.edu/~sacook/homepage/rams.pdf)
+- [Calvin Elgot and Abraham Robinson, Random-Access Stored-Program Machines (1964)](https://research.ibm.com/publications/random-access-stored-program-machines-an-approach-to-programming-languages)
+
+<span id="load-and-edit-tape-symbols"></span>
+
+## Abstract tape Window
 
 To open a tape, select it in the peripheral device list on the **Emulator** tab and click **Show device...**.
 
@@ -62,20 +69,6 @@ To open a tape, select it in the peripheral device list on the **Emulator** tab 
 | <span class="circle">4</span> | **Remove symbol**. Remove the selected symbol. |
 | <span class="circle">5</span> | **Edit symbol**. Change the selected symbol. |
 | <span class="circle">6</span> | **Clear tape**. Remove all tape symbols. |
-
-## Settings
-
-To open the tape settings, select the tape in the peripheral device list on the **Emulator** tab and click
-**Show settings...**:
-
-![Abstract tape settings]({{ site.baseurl }}/assets/ram/ram-input-settings.png){: style="max-width: 170px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Always on top**. Keep the tape window above other windows. |
-| <span class="circle">2</span> | **Show GUI at startup**. Open this tape when the virtual computer opens. |
-| <span class="circle">3</span> | **Save**. Save the tape-window preferences. |
 
 ## Automatic emulation
 
@@ -123,7 +116,23 @@ public class YourPlugin extends AbstractPlugin implements Device {
 
 The public Java interface defines the tape operations and symbol types. [AbstractTapeContext source](https://github.com/emustudio/emuStudio/blob/develop/plugins/device/abstract-tape/src/main/java/net/emustudio/plugins/device/abstracttape/api/AbstractTapeContext.java).
 
-## Computer config file {#configuration-file}
+## Configuration
+
+### Settings
+
+To open the tape settings, select the tape in the peripheral device list on the **Emulator** tab and click
+**Show settings...**:
+
+![Abstract tape settings]({{ site.baseurl }}/assets/ram/ram-input-settings.png){: style="max-width: 170px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Always on top**. Keep the tape window above other windows. |
+| <span class="circle">2</span> | **Show GUI at startup**. Open this tape when the virtual computer opens. |
+| <span class="circle">3</span> | **Save**. Save the tape-window preferences. |
+
+<span id="configuration-file"></span>
 
 The following table shows all the possible settings of Abstract tape plugin:
 

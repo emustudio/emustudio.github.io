@@ -21,12 +21,28 @@ A Random-Access Stored Program machine (RASP) is an abstract computer for studyi
 [Random Access Machine (RAM)]({{ site.baseurl }}/ram/) with one key change: the program is stored in the same memory as
 its data. Because of that, a running program can read and rewrite its own instructions.
 
+![RASP machine]({{ site.baseurl }}/assets/rasp/rasp-machine.svg){: width="65%"}
+
+
+## Supported in emuStudio
+
+![Computer schema for Random-Access Stored Program (RASP)]({{ site.baseurl }}/assets/computer-schemas/RandomAccessStoredProgramRASP.png)
+
+The compiler and CPU share program and data memory. The CPU reads and writes through separate tapes.
+
+| Item | Notes |
+| --- | --- |
+| [`raspc-rasp`]({{ site.baseurl }}/rasp/raspc-rasp) | Assembles programs for the abstract Random Access Stored Program (RASP) machine. Use labels and directives to place instructions and data in shared memory, or assemble from the command line to create a program image. |
+| [`rasp-cpu`]({{ site.baseurl }}/rasp/rasp-cpu) | Runs programs for the abstract Random Access Stored Program (RASP) machine. It fetches instructions and data from shared memory and uses separate tapes for input and output. Editing memory can change both data and instructions. |
+| [`rasp-mem`]({{ site.baseurl }}/rasp/rasp-mem) | Stores a RASP program and its data in the same memory. Use the memory window to inspect or edit numeric words and load a compiled program image. Changes can affect either instructions or data. |
+| [`abstract-tape`]({{ site.baseurl }}/ram/abstract-tape) | Two instances provide the input and output tapes. |
+
 ## How RASP works
 
 A RASP consists of four parts: an input tape, an output tape, a shared memory, and a control unit. The following figure
 shows how they connect:
 
-![RASP machine]({{ site.baseurl }}/assets/rasp/rasp-machine.svg){: width="65%"}
+
 
 - **Input tape** (read-only): Holds the input values. The reading head (R) marks the next value; each read advances
   it, and it never moves back.
@@ -55,23 +71,9 @@ emuStudio limits values to signed 32-bit integers. Check the compiler's
 In short, RASP shows how a stored-program computer behaves when code and data are just numbers in one memory. The next
 section maps each part of the model to an emuStudio plugin.
 
-## RASP in emuStudio
+## Original manuals
 
-The RASP virtual computer in emuStudio consists of the following plugins:
-
-- `raspc-rasp`: [Compiler]({{ site.baseurl }}/rasp/raspc-rasp) of the RASP language, a simple assembly-like language
-- `rasp-cpu`: [Control unit]({{ site.baseurl }}/rasp/rasp-cpu) that executes the program
-- `rasp-mem`: [Shared memory]({{ site.baseurl }}/rasp/rasp-mem) for the program and registers
-- `abstract-tape`: [Tape device]({{ site.baseurl }}/ram/abstract-tape) used for input and output. The computer configuration
-  uses two instances of it, one for each tape.
-
-Open the RASP virtual computer using the bundled computer config file `RandomAccessStoredProgramRASP.toml`. View the
-computer schema or change the computer configuration in the
-[schema editor]({{ site.baseurl }}/application/computer-schema):
-
-![RASP computer schema]({{ site.baseurl }}/assets/rasp/rasp-schema.png?capture=2){:style="max-width:561px; width:100%"}
-
-The compiler connects to `rasp-mem`, because it loads compiled programs directly into memory. The CPU connects to the
-memory and to both tapes.
+- [Calvin Elgot and Abraham Robinson, Random-Access Stored-Program Machines (1964)](https://research.ibm.com/publications/random-access-stored-program-machines-an-approach-to-programming-languages)
+- [Stephen Cook and Robert Reckhow, Time Bounded Random Access Machines (1973)](https://www.cs.toronto.edu/~sacook/homepage/rams.pdf)
 
 [von-neumann]: https://en.wikipedia.org/wiki/Von_Neumann_architecture

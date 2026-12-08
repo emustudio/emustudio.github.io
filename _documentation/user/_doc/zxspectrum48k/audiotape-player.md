@@ -19,16 +19,18 @@ from a real cassette tape.
 The tape player connects to the ZX Spectrum bus and writes data signals that the ULA reads through the EAR input
 (bit 6 of port `0xFE`). During playback, the familiar loading sounds are audible through the beeper at a reduced volume.
 
-## Supported formats
+![ZX Spectrum +2 with its built-in cassette deck]({{ site.baseurl }}/assets/zxspectrum48k/spectrum-plus2-hardware.jpg)
 
-|---
-| Format | Description
-|-|-
-| `.tap` | TAP format — a simple concatenation of data blocks as they would appear on tape. Each block is preceded by a 2-byte length field. Widely used and straightforward.
-| `.tzx` | TZX format — a more advanced format that can describe various tape encoding schemes. Most block types are supported (see [Supported TZX blocks](#supported-tzx-blocks) below).
-|---
+[Photo by StuartBrady](https://commons.wikimedia.org/wiki/File:ZX_Spectrum_Plus2.jpeg), released into the public domain.
 
-## Open and use the device
+## Original manuals
+
+- [Sinclair ZX Spectrum BASIC Programming tape chapter](https://www.worldofspectrum.net/ZXBasicManual/zxmanchap20.html)
+- [TZX file format specification](https://worldofspectrum.org/TZXformat.html)
+
+<span id="open-and-use-the-device"></span>
+
+## Audio Tape Player Window
 
 Open the tape player from **Emulator → Peripheral devices → Show device**. The window can be opened while stopped;
 start the CPU before playing tape pulses:
@@ -123,6 +125,15 @@ During playback, the events log displays the following event types:
 | `HARDWARE` | Hardware type information (TZX block `0x33`)
 | `CUSTOM` | Custom info block (TZX block `0x35`)
 | `GLUE` | Glue block — used to merge multiple TZX files (TZX block `0x5A`)
+|---
+
+## Supported formats
+
+|---
+| Format | Description
+|-|-
+| `.tap` | TAP format — a simple concatenation of data blocks as they would appear on tape. Each block is preceded by a 2-byte length field. Widely used and straightforward.
+| `.tzx` | TZX format — a more advanced format that can describe various tape encoding schemes. Most block types are supported (see [Supported TZX blocks](#supported-tzx-blocks) below).
 |---
 
 ## Usage
@@ -257,7 +268,9 @@ Events are saved to the plugin settings and persist across sessions. During regu
 **Play** in the **Events** tab. The `auto` command starts stored events in both windowed and headless runs.
 See [Automation]({{ site.baseurl }}/zxspectrum48k/automation) for command-line examples.
 
-## Settings
+## Configuration
+
+### Settings
 
 Select the tape player in **Peripheral devices** and click **Show settings**. **Show GUI at startup** controls
 whether its window opens automatically; click **Save** to store the choice.
@@ -270,7 +283,7 @@ whether its window opens automatically; click **Save** to store the choice.
 | <span class="circle">1</span> | **Show GUI at startup**. Open Audio Tape Player when the virtual computer opens. |
 | <span class="circle">2</span> | **Save**. Save the startup preference. |
 
-## Computer config file {#configuration-file}
+<span id="configuration-file"></span>
 
 The following table describes available configuration keys:
 

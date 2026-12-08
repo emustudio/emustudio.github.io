@@ -15,7 +15,14 @@ Write RASP programs with direct register access, tape input and output, and cond
 Save source files with the `.rasp` extension. The compiler writes a `.brasp` memory image containing the program
 words, labels, entry point, and input values.
 
-## Compile from the command line
+## Original manuals
+
+- [Calvin Elgot and Abraham Robinson, Random-Access Stored-Program Machines (1964)](https://research.ibm.com/publications/random-access-stored-program-machines-an-approach-to-programming-languages)
+- [Stephen Cook and Robert Reckhow, Time Bounded Random Access Machines (1973)](https://www.cs.toronto.edu/~sacook/homepage/rams.pdf)
+
+<span id="compile-from-the-command-line"></span>
+
+## Command line
 
 Run this command from the emuStudio installation directory.
 
@@ -27,7 +34,15 @@ On Windows, replace the classpath separators `:` with `;`. Options are `--output
 Without `--output`, the compiler writes the image beside the source file with the same base name. See
 [RASP automation]({{ site.baseurl }}/rasp/automation) to run from source or boot a compiled image.
 
-## Numeric limits
+## Language
+
+### Numeric limits
+
+The example uses a value within the signed 32-bit range.
+
+```text
+<input> 2147483647
+```
 
 RASP uses signed 32-bit integers (`-2147483648` through `2147483647`). The compiler rejects literals outside this
 range. Arithmetic wraps on overflow, and integer division truncates toward zero. Division by zero stops execution
@@ -36,13 +51,13 @@ with `BAD_INSTRUCTION`. Register indices must be non-negative.
 Integer literals accept an optional `+` or `-` sign. Use decimal (optional `d` suffix), hexadecimal (`0x` prefix or
 `h` suffix), octal (`o` or `q` suffix), or binary (`b` suffix).
 
-## Language syntax
+### Language syntax
 
 A RASP program contains instructions and optional `<input>` and `ORG` directives. Place directives on their own
 lines, including between instructions. For a small program, put the input values first, then the origin, then
 the instructions. Mnemonics, directives, and label names are case-insensitive.
 
-### Input section
+#### Input section
 
 Use `<input>` followed by one or more whitespace-separated integers to supply input tape values.
 Multiple directives append values in source order.
@@ -54,7 +69,7 @@ Multiple directives append values in source order.
 CPU reset reloads the supplied values from the beginning of the tape. Each `READ` takes the value at the current
 position and advances the tape. A blank position yields `0`.
 
-### ORG section
+#### ORG section
 
 `ORG` sets the address of the next instruction. The example places the `read` opcode at address 5 and its operand
 at address 6.
@@ -75,7 +90,7 @@ earlier ones. A label on the same line as `ORG` keeps the address from before th
 Registers and instructions share memory. Writing to a register that overlaps the program changes the opcode
 or operand stored there.
 
-### Instructions section
+#### Instructions section
 
 Write one instruction per line. Use a space or tab to separate the mnemonic and operand where needed.
 
@@ -113,7 +128,7 @@ The table shows which instructions take a constant (`=i`), a direct register add
 |---
 
 
-### Code example
+#### Code example
 
 This example reads `5` from the input tape and writes its factorial, `120`, to the output tape.
 

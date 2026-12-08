@@ -1,0 +1,77 @@
+{% assign program = include.program %}
+{% assign media = site.data.ibmpcxt-software.media %}
+{% assign disk_a = media[program.drive_a] %}
+{% assign disk_b = media[program.drive_b] %}
+{% assign picture = program.picture | default: program.id %}
+<article id="run-{{ program.id }}" data-category="{{ include.category | escape }}" data-software="{{ program.name | escape }}" markdown="1">
+
+{% for anchor in program.anchors -%}
+<span id="{{ anchor }}"></span>
+{% endfor -%}
+
+## How to run {{ program.name }} in IBM PC/XT (5160)
+
+{{ program.introduction }}
+
+<img src="{{ '/assets/ibmpcxt/software/' | append: picture | append: '.png' | relative_url }}" alt="{{ program.alt | escape }}" loading="lazy">
+
+{{ program.loading }}
+
+{% if program.custom -%}
+{% include ibmpcxt-software/hello.html %}
+{% else -%}
+{% if program.existing_partition -%}
+1. Finish [FDISK](#run-fdisk) and restart from the PC DOS system diskette in **A:**.
+{% else -%}
+{% for step in program.prepare -%}
+1. {{ step }}
+{% endfor -%}
+{% if program.source -%}
+1. Open **IBM PC/XT (5160)**. Use the preset’s **CGA** display.
+1. Copy `examples/ibm-pc-xt/{{ program.source }}` from the emuStudio installation to a writable folder and open the copy in the **Source code editor**.
+1. Click **Save & Compile source file**.
+1. Switch to **Emulator**, double-click **PC Display**, and click **Run**. Click inside the monitor to give it keyboard focus.
+{% else -%}
+{% if program.original_bios -%}
+1. Get a raw IBM 5160 BIOS image from your hardware, such as the November 8, 1982 revision.
+{% else -%}
+1. Download [GLaBIOS 0.4.2 for the XT 5160 (8088)](https://github.com/640-KB/GLaBIOS/releases/download/v0.4.2/GLABIOS_0.4.2_8X.ROM).
+{% endif -%}
+1. Obtain the [{{ disk_a.name }}]({{ disk_a.url }}) as a {{ disk_a.size }} [raw image](#get-the-bios-and-system-diskette).
+{% if disk_b.url -%}
+1. Obtain the [{{ disk_b.name }}]({{ disk_b.url }}) as a {{ disk_b.size }} [raw image](#get-the-bios-and-system-diskette).
+{% endif -%}
+{% if program.fixed_disk -%}
+1. Get a raw 8 KiB IBM Xebec option ROM from your adapter. Make a new image with Python 3 using `python3 -c "open('xt-fixed.img', 'xb').truncate(10653696)"`.
+{% endif -%}
+1. Open **IBM PC/XT (5160)** and select **Emulator**.
+1. Select **IBM PC/XT motherboard** → **Show settings…**. Browse to the BIOS under **System BIOS ROM**, then click **Save**.
+1. In **PC Floppy Disk** → **Show settings…**, select **A:**, set **Disk size** to **{{ disk_a.size }}**, browse to the {{ disk_a.name }}, leave **Write-protect image** selected, and click **Save**.
+{% if disk_b -%}
+1. In **PC Floppy Disk** settings, select **B:**, set **Disk size** to **{{ disk_b.size }}**, and browse to {{ disk_b.name }}. {% if disk_b.writable %}Clear **Write-protect image**{% else %}Keep **Write-protect image** selected{% endif %} and click **Save**.
+{% endif -%}
+{% if program.fixed_disk -%}
+1. In **PC Hard Disk** settings, open **Connection with CPU** and browse to the **Option ROM**. In **Drive settings**, select **Drive 0** and **10 MB**, browse to `xt-fixed.img`, and clear **Write-protect image**.
+1. Click **Save**, then close and reopen the virtual computer to load the option ROM.
+{% endif -%}
+1. In **Emulator**, double-click **PC Display**. Click **Reset**, then **Run**, and focus the monitor.
+{% if program.startup -%}
+1. {{ program.startup }}
+{% endif -%}
+1. At the date and time prompts, press **Enter** to accept the values shown.
+{% if program.partition -%}
+1. At `A>`, enter `FDISK`. Select **1. Create DOS Partition**, then enter **Y** to use the whole disk and make the partition active.
+1. Leave the DOS diskette in **A:** and press a key when FDISK asks for it. If the machine stays at the FDISK screen, click **Reset**, then **Run**.
+{% endif -%}
+{% endif -%}
+{% endif -%}
+{% if program.format -%}
+1. If DOS prompts for the date and time after the restart, press **Enter** at each prompt. At `A>`, enter `FORMAT E: /S`.
+1. When asked to begin formatting **E:**, press **Enter**. Wait for **System transferred** and the `A>` prompt.
+{% endif -%}
+{% for step in program.steps -%}
+1. {{ step }}
+{% endfor %}
+{% endif %}
+
+</article>

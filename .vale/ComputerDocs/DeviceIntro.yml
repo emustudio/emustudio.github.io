@@ -1,0 +1,6 @@
+extends: occurrence
+message: 'Open with the device name, a short introduction, and a list of supported features or differences from the original hardware.'
+level: error
+scope: 'doc(section:has(> h1):has(> p):has(ul, ol) > h1)'
+token: '(?s).'
+min: 1

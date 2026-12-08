@@ -7517,11 +7517,6 @@ blockquote.warning-title > p:last-child {
   margin-bottom: 0;
 }
 
-.custom-list {
-  list-style: decimal;
-  margin: 1em 0 1em 2.5em;
-}
-
 table.list, table.list th, table.list tr, table.list td, table.list caption, table.list tbody, table.list tfoot, table.list thead {
   border: none !important;
   outline: none !important;
@@ -7600,6 +7595,25 @@ table.control-list.screenshot-controls td:first-child {
 }
 table.control-list.screenshot-controls .circle {
   margin-right: 0;
+}
+
+.guide-screenshot {
+  position: relative;
+  max-width: 100%;
+  width: var(--screenshot-width);
+  margin: 1rem 0;
+}
+.guide-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.guide-screenshot .circle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  width: 1.45em;
+  height: 1.45em;
 }
 
 /*# sourceMappingURL=just-the-docs-light.css.map */

@@ -41,6 +41,20 @@ end
 # ---------------------------------------------------------------------------
 
 namespace :lint do
+  desc 'Check that every computer guide has an overview, software guide, and automation guide'
+  task :computer_pages do
+    computer_dirs = Dir.glob(File.join(DOC_SOURCE_DIR, 'user', '_doc', '*/')).reject do |dir|
+      %w[application introduction].include?(File.basename(dir))
+    end
+    problems = computer_dirs.flat_map do |dir|
+      %w[index.md software.md automation.md].filter_map do |name|
+        path = File.join(dir, name)
+        "Missing #{path}" unless File.file?(path)
+      end
+    end
+    abort 'Lint computer_pages failed' unless report_problems('computer_pages', problems).empty?
+  end
+
   desc 'Run Vale on both guides or on one guide (user or developer)'
   task :prose, [:guide] do |_task, args|
     guides = args[:guide] ? [args[:guide]] : DOC_SUBSITES
@@ -220,7 +234,7 @@ namespace :lint do
 end
 
 desc 'Run all pre-build lint checks'
-task lint: %w[lint:target_blank lint:link_spaces lint:baseurl_slash lint:broken_links]
+task lint: %w[lint:target_blank lint:link_spaces lint:baseurl_slash lint:broken_links lint:computer_pages]
 
 desc 'Run all post-build lint checks'
 task 'lint:post_build': %w[lint:imagepath lint:rendered_fragments]

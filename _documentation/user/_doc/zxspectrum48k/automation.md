@@ -8,7 +8,7 @@ permalink: /zxspectrum48k/automation
 
 {% include analytics.html category="ZXSpectrum48K" %}
 
-# Automation
+# Automation for ZX Spectrum
 
 Run the ZX Spectrum with device windows for an interactive session or use headless automation for a configured tape or assembly program. Provide the ROM and any tape images before starting.
 
@@ -18,6 +18,8 @@ configured tape events from the tape player's **Events** tab.
 With `--no-gui`, set `device:zxspectrum-ula.outputFileName` to save a `.scr` screen. Set
 `device:zxspectrum-ula.audioOutputFileName` or `device:audio-ay3_8910-chip.outputFileName` to capture
 beeper or AY PCM, respectively. Headless audio capture works without host audio playback.
+
+![Headless emuStudio run for ZX Spectrum]({{ site.baseurl }}/assets/zxspectrum48k/headless-automation.png)
 
 ## Computer config file {#configuration-file}
 
@@ -95,3 +97,101 @@ For a bounded non-interactive run:
 
 The deadline bounds execution if the program keeps running. With interrupts disabled, the example’s `HALT` stops
 the CPU; with interrupts enabled, interrupts can resume its loop.
+
+## Headless settings by plugin
+
+Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings). When the same device occurs more than once, use its zero-based position in the device list.
+
+### `as-z80`
+
+There are no plugin-specific configuration keys for headless operation.
+
+### `z80-cpu`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `frequency_khz` | `4000` | CPU frequency (kHz). Type is integer. |
+
+### `byte-mem`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `banksCount` | `1` | Number of banks. Type is integer. |
+| `commonBoundary` | `0` | Common memory boundary. Type is integer. |
+| `imageAddress0` | — | Image address 0. Type is integer. |
+| `imageAddress1` | — | Image address 1. Type is integer. |
+| `imageAddress2` | — | Image address 2. Type is integer. |
+| `imageAddress3` | — | Image address 3. Type is integer. |
+| `imageBank0` | `0` | Image bank 0. Type is integer. |
+| `imageBank1` | `0` | Image bank 1. Type is integer. |
+| `imageBank2` | `0` | Image bank 2. Type is integer. |
+| `imageBank3` | `0` | Image bank 3. Type is integer. |
+| `imageName0` | — | Image file 0. Type is string. |
+| `imageName1` | — | Image file 1. Type is string. |
+| `imageName2` | — | Image file 2. Type is string. |
+| `imageName3` | — | Image file 3. Type is string. |
+| `memorySize` | `65536` | Memory size (bytes). Type is integer. |
+| `ROMfrom0` | — | ROM start address 0. Type is integer. |
+| `ROMfrom1` | — | ROM start address 1. Type is integer. |
+| `ROMfrom2` | — | ROM start address 2. Type is integer. |
+| `ROMfrom3` | — | ROM start address 3. Type is integer. |
+| `ROMto0` | — | ROM end address 0. Type is integer. |
+| `ROMto1` | — | ROM end address 1. Type is integer. |
+| `ROMto2` | — | ROM end address 2. Type is integer. |
+| `ROMto3` | — | ROM end address 3. Type is integer. |
+| `size` | `"64K"` | Memory size. Type is string. |
+
+### `zxspectrum-ula`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `audioOutputFileName` | — | Beeper audio output file. Type is string. |
+| `outputFileName` | — | Screen output file. Type is string. |
+
+### `zxspectrum-bus`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `model` | `"ZX_SPECTRUM_48K"` | Spectrum model. Values are `"ZX_SPECTRUM_48K"`, `"ZX_SPECTRUM_16K"`, `"ZX_SPECTRUM_48K_ISSUE_2"`, `"ZX_SPECTRUM_48K_ISSUE_3"`, `"ZX_SPECTRUM_48K_NTSC"`, `"ZX_SPECTRUM_PLUS"`, `"ZX_SPECTRUM_128K"`, `"ZX_SPECTRUM_PLUS_2"`, `"ZX_SPECTRUM_PLUS_2A"`, `"ZX_SPECTRUM_PLUS_2B"`, `"ZX_SPECTRUM_PLUS_3"`, `"TIMEX_TC2048"`, `"PENTAGON_128K"`, `"DIDAKTIK_GAMA_89"`. |
+| `rom0FileName` | `""` | ROM 0 (16 KiB). Type is string. |
+| `rom1FileName` | `""` | ROM 1 (16 KiB). Type is string. |
+| `rom2FileName` | `""` | ROM 2 (16 KiB). Type is string. |
+| `rom3FileName` | `""` | ROM 3 (16 KiB). Type is string. |
+
+### `audiotape-player`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `automationEvents` | `[]` | Automation events. Type is list. |
+| `inputFileName` | — | Tape input file. Type is string. |
+
+### `audio-ay3_8910-chip`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `outputFileName` | — | Audio output file. Type is string. |
+| `portWiring` | `["0xFFFD","0xBFFD","0xFFFD","0xC002"]` | AY port wiring. Type is list. |
+| `ioPortAInput` | — | Disconnected AY port A input. Type is integer. |
+
+### `kempston-joystick`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `downKey` | `40` | Down key (Java key code). Type is integer. |
+| `fireKey` | `32` | Fire key (Java key code). Type is integer. |
+| `leftKey` | `37` | Left key (Java key code). Type is integer. |
+| `rightKey` | `39` | Right key (Java key code). Type is integer. |
+| `upKey` | `38` | Up key (Java key code). Type is integer. |
+
+### `zxspectrum-plus3-disk`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `imageFileName` | `""` | Startup disk image. Type is string. |
+
+### `zxspectrum-beta128`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `romFileName` | `"trdos.rom"` | TR-DOS ROM. Type is string. |
+| `imageFileName` | `""` | Startup disk image. Type is string. |

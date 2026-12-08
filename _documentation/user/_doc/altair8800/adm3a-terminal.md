@@ -27,11 +27,12 @@ key sat where `Tab` is today, making it easy to reach.
 
 ## Original manuals
 
-- [Lear Siegler ADM-3A User's Reference Manual (DP2880486F, April 1986, PDF)][manual2]{:target="_blank"} — keyboard,
-  setup, and control codes.
-- [Lear Siegler ADM-3A Maintenance Manual (PDF)][manual1]{:target="_blank"} — operation, circuitry, and schematics.
+- [Lear Siegler ADM-3A User's Reference Manual (DP2880486F, April 1986, PDF)][manual2]{:target="_blank"}
+- [Lear Siegler ADM-3A Maintenance Manual (PDF)][manual1]{:target="_blank"}
 
-## Display
+<span id="display"></span>
+
+## ADM-3A Window
 
 Terminal could display 128 ASCII characters (upper-case and lower-case letters, punctuation and numbers).
 Original ADM-3 could display only 64 (only capital-letters and some other). For saving very expensive RAM the
@@ -177,7 +178,9 @@ The example displays:
 Box borders join across character cells in the original font. When using the 88-SIO serial interface, keep
 `clearOutputBit8 = false` so it passes extended character codes to the terminal.
 
-## Terminal Settings
+## Configuration
+
+### Terminal Settings
 
 Select `adm3A-terminal` in the device list and click **Show settings...** to open the dialog.
 Click **Save** to persist the settings; press **Esc** to discard edits. After editing the computer config file directly,
@@ -203,9 +206,9 @@ The "settings" window is shown in the following image:
 Terminal behaves differently when emuStudio is run in automatic with "no GUI" mode. At that moment, input is redirected
 to be read from a file (instead of keyboard), and also output is redirected to be written to a file. File names are
 configurable in the computer config file (and they are not allowed to point to the same file).
-Using redirection in GUI mode (whether in automatic mode or not) is not possible. 
+Using redirection in GUI mode (whether in automatic mode or not) is not possible.
 
-## Computer config file {#configuration-file}
+<span id="configuration-file"></span>
 
 The following table shows all the possible settings of ADM-3A plugin:
 

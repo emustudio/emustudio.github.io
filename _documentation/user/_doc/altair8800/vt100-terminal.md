@@ -30,6 +30,34 @@ strikethrough, from later ANSI-compatible terminals.
 For the full reference of supported control codes, escape sequences, SGR attributes, and the color palette, see the
 [VT100 terminal guide]({{ site.baseurl }}/brainduck/terminal).
 
+![VT100-terminal]({{ site.baseurl }}/assets/brainduck/DEC_VT100_terminal.jpg)
+
+[Original photograph and license](https://commons.wikimedia.org/wiki/File:DEC_VT100_terminal.jpg).
+
+## Original manuals
+
+- [DEC VT100 user and technical documentation](https://vt100.net/)
+
+## VT100 Window
+
+On the **Emulator** tab, double-click `vt100-terminal` in the device list.
+
+![VT100-terminal window]({{ site.baseurl }}/assets/brainduck/vt100-terminal.png){: style="max-width: 900px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Terminal display**. Read the Altair’s output and type input when prompted. |
+| <span class="circle">2</span> | **Input indicator**. Turns red when a computer such as BrainDuck waits for terminal input. |
+| <span class="circle">3</span> | **ASCII input**. Enter space-separated byte values instead of typing characters. |
+
+Focus the terminal and type when the Altair program prompts for input. The [88-SIO board]({{ site.baseurl }}/altair8800/88-sio)
+passes keystrokes to the Altair and sends the program’s output back to the terminal. Click **ASC** to enter a sequence
+of space-separated ASCII values.
+
+While its window is visible, the display repaints at approximately 60 Hz with double-buffering to avoid flicker.
+A block cursor tracks the current write position.
+
 ## Connect to an Altair8800
 
 Connect `vt100-terminal` to the [88-SIO serial board]({{ site.baseurl }}/altair8800/88-sio). In a computer configuration
@@ -227,3 +255,32 @@ print:
     out 11h
     jmp print
 ```
+
+## Configuration
+
+Select `vt100-terminal` in the device list and click **Show settings…**.
+
+![VT100-terminal settings]({{ site.baseurl }}/assets/brainduck/vt100-terminal-settings.png){: style="max-width: 394px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Columns**. Set the number of character columns. |
+| <span class="circle">2</span> | **Default columns**. Restore the standard width. |
+| <span class="circle">3</span> | **Rows**. Set the number of character rows. |
+| <span class="circle">4</span> | **Default rows**. Restore the standard height. |
+| <span class="circle">5</span> | **Input file**. Supply input for headless automation. |
+| <span class="circle">6</span> | **Browse input**. Choose the input file. |
+| <span class="circle">7</span> | **Output file**. Save output during headless automation. |
+| <span class="circle">8</span> | **Browse output**. Choose the output file. |
+| <span class="circle">9</span> | **Input delay**. Set the delay between bytes read from the input file. |
+| <span class="circle">10</span> | **Save**. Apply and save the terminal settings. |
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `columns` | `80` | Columns. Type is integer. |
+| `inputFileName` | `"vt100-terminal.in"` | Input file. Type is string. |
+| `inputReadDelayMillis` | `0` | Input delay (ms). Type is integer. |
+| `outputFileName` | `"vt100-terminal.out"` | Output file. Type is string. |
+| `rows` | `24` | Rows. Type is integer. |
+| `windowTitle` | `""` | Window title. Type is string. |

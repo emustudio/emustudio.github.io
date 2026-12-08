@@ -12,7 +12,13 @@ permalink: /brainduck/examples
 
 Start with a bundled brainfuck program to see how the compiler, CPU, memory, and VT100 work together. Run a short example first, then step through its pointer and cell changes.
 
-## Run a bundled example
+## How to run Hello, World! in BrainDuck {#run-a-bundled-example}
+
+The bundled greeting prints a line to the VT100 terminal.
+
+![BrainDuck displaying Hello, World!]({{ site.baseurl }}/assets/brainduck/headless-automation.png)
+
+Compile the program in the source editor to load it into memory. The program runs without keyboard input.
 
 1. Open the **BrainDuck** virtual computer.
 2. Open `examples/brainduck/hello1.b` in the source editor.

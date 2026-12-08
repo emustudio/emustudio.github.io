@@ -25,16 +25,20 @@ needed by the game. The bundled `as-8080` assembler also lets you experiment wit
   </figcaption>
 </figure>
 
-## Computer schema
+## Supported in emuStudio
 
-The computer schema below shows the setup stored in the bundled computer config file `SpaceInvaders.toml`:
+![Computer schema for Space Invaders]({{ site.baseurl }}/assets/computer-schemas/SpaceInvaders.png)
 
-![Space Invaders computer schema with numbered plugins]({{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-schema.png?capture=2){: style="width: 100%; max-width: 520px; height: auto;" }
+The schema shows the compiler, processor, memory, and devices connected in the bundled preset.
 
-{: .list}
-| <span class="circle">1</span> | `as-8080` assembler. Compiles your own 8080 programs into memory; it is not needed to run the arcade ROMs. |
-| <span class="circle">2</span> | `8080-cpu` processor. Executes the game code, handles the display interrupts, and communicates with the device through I/O ports. |
-| <span class="circle">3</span> | `byte-mem` operating memory. Holds the ROM images, game state, and framebuffer. |
-| <span class="circle">4</span> | `spaceinvaders-display` device. Reads the framebuffer from memory and provides the display, keyboard inputs, shift register, and raster interrupts to the CPU. |
+| Item | Notes |
+| --- | --- |
+| [`as-8080`]({{ site.baseurl }}/altair8800/as-8080) | Assembles Intel 8080 source into memory. |
+| [`8080-cpu`]({{ site.baseurl }}/altair8800/8080-cpu) | Emulates the Intel 8080, the 8-bit processor used in the Altair 8800. It executes 8080 instructions, handles interrupts and port I/O, and lets you inspect registers and flags, step through code, or adjust the clock speed. |
+| [`byte-mem`]({{ site.baseurl }}/altair8800/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`spaceinvaders-display`]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display) | Emulates the Space Invaders arcade computer's video, controls, hardware shift register, and sound. It draws the framebuffer from byte memory, sends raster interrupts to the 8080 CPU, and maps keyboard input to the cabinet controls. |
 
-The arrows show bidirectional connections: assembler–memory, CPU–memory, display–CPU, and display–memory.
+## Original manuals
+
+- [Midway Space Invaders upright parts catalog, including board and cabinet diagrams](https://www.arcade-museum.com/manuals-videogames/S/Space-Invaders-Upright--Midway.pdf)
+- [Intel 8080 programming and hardware manuals](https://www.bitsavers.org/components/intel/8080/)

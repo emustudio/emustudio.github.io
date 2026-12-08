@@ -15,7 +15,13 @@ Use the shared Z80 assembler to write programs for the Spectrum. Place code in R
 The ZX Spectrum 48K uses the same Z80 assembler plugin as the [MITS Altair8800]({{ site.baseurl }}/altair8800/as-z80).
 Please refer to the [as-z80 documentation]({{ site.baseurl }}/altair8800/as-z80) for the complete assembler reference.
 
-## Compile from the command line
+## Original manuals
+
+- [Zilog Z80 CPU User Manual and assembly notation](https://www.zilog.com/docs/z80/um0080.pdf)
+
+<span id="compile-from-the-command-line"></span>
+
+## Command line
 
 The assembler can be run independently:
 
@@ -29,7 +35,23 @@ The assembler can be run independently:
 > bin\as-z80.bat [--output output_file.hex] [source_file.asm]
 ```
 
-## ZX Spectrum specific notes
+## Language
+
+Use the [shared language reference]({{ site.baseurl }}/altair8800/as-z80#language) for symbols, expressions, directives, and macros. The example below places the program at address `8000h` and gives the ULA port a name.
+
+```asm
+org 8000h
+ULA_PORT equ 0FEh
+```
+
+### ZX Spectrum specific notes
+
+```text
+org 8000h
+ld a, 2
+out (0FEh), a
+ret
+```
 
 When writing assembly for the ZX Spectrum, keep the following in mind:
 
@@ -40,7 +62,7 @@ When writing assembly for the ZX Spectrum, keep the following in mind:
 - The ROM `BEEP` routine is available at address `0x03B5` (if the 48K ROM is loaded).
 - The standard program entry point from BASIC is `RANDOMIZE USR <address>`.
 
-## First program
+### First program
 
 The distribution includes ZX Spectrum examples for the Z80 assembler. Open an example from the editor, compile it,
 and start execution at its `ORG` address. The examples use `ORG 8000H`, above ROM and display memory, so the compiled
@@ -50,7 +72,7 @@ For a new program, select the ZX Spectrum 48K computer, create an assembly file 
 set the instruction pointer to `8000h`, and run or single-step it in the emulator. Load a legal 48K ROM image in the
 memory settings first when the program calls ROM routines.
 
-### Example: Simple beeper tone
+#### Example: Simple beeper tone
 
 {:.code-example}
 ```
@@ -88,4 +110,3 @@ delay2:
 
     halt
 ```
-

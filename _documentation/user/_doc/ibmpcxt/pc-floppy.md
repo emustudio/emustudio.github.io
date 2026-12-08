@@ -20,6 +20,44 @@ drives, **A:** through **D:**, each with its own raw image and geometry.
 [Mister rf][floppy-photo]{:target="_blank"}, resized by Wikimedia Commons.
 [CC BY-SA 4.0][floppy-photo-license]{:target="_blank"}.*
 
+## Original manuals
+
+- [IBM Personal Computer XT Technical Reference, diskette drive adapter (PDF)][ibm-adapter]{:target="_blank"}
+- [NEC uPD765A/uPD765B data sheet (PDF)][nec-datasheet]{:target="_blank"}
+
+<span id="inspect-device-status"></span>
+
+## PC Floppy Disk Window
+
+On the **Emulator** tab, select **PC Floppy Disk** and click **Show device…**. Choose a drive to inspect its state.
+This selection controls the view. Guest software selects the active drive through the output register.
+
+<figure class="guide-screenshot" style="--screenshot-width: 415px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-floppy-status.png" alt="Floppy status window showing drive A, motor state, controller registers, current position, and mounted diskette">
+  <span class="circle" style="left: 51%; top: 11%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 39%; top: 38%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 94%; top: 38%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 92%; top: 75%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Disk selection**. Select a drive and check its motor state. |
+| <span class="circle">2</span> | **Flags and settings**. Read the controller registers, IRQ, and DMA channel. |
+| <span class="circle">3</span> | **Position**. Inspect the selected drive’s cylinder, head, and sector. |
+| <span class="circle">4</span> | **Mounted image**. Check the image path, geometry, and write protection. |
+
+| Display | Meaning |
+|:--------|:--------|
+| Drive lamps and motor | Green means the guest selected that drive and enabled its motor. Red means idle. The motor line describes the drive you are viewing. |
+| **IRQ**, **DMA channel**, **Drive select** | Configured channels and the guest's current drive selection. |
+| **Main status**, **Output register** | Current MSR and last written DOR, in hex. |
+| **Command**, **Result bytes** | Low five bits of the most recently accepted command byte, in hex, and number of unread result bytes. |
+| **Cylinder**, **Head**, **Sector** | Current cylinder and reported head/sector for the viewed drive. Sector is 0 after reset or seek until a data or ID command reports a sector. |
+| **Next image sector** | Zero-based file-sector index after the last image access. Reads buffer the requested span before the guest transfer finishes. |
+| **Mounted image** | Path, geometry, and write-protection state, or **No image mounted**. |
+
 ## How the controller works
 
 ![The 8088 accesses the uPD765 registers. The controller transfers data to guest RAM through the 8237A DMA controller, raises IRQ 6 through the 8259A PIC by default, and connects to four independent diskette images.]({{ site.baseurl }}/assets/ibmpcxt/pc-floppy-controller.svg){: style="max-width: 556px; width: 100%; height: auto;" }
@@ -27,34 +65,6 @@ drives, **A:** through **D:**, each with its own raw image and geometry.
 The original adapter connects two internal and two external drives. In emuStudio all four drives use the same
 image controls. The preset's [SW1 equipment bits]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#sw1-equipment-switches)
 report four drives even when some are empty.
-
-## Original manuals
-
-- [IBM Personal Computer XT Technical Reference, diskette drive adapter (PDF)][ibm-adapter]{:target="_blank"}
-  covers the adapter, the digital output register, and the PC/XT I/O interface.
-- [NEC uPD765A/uPD765B data sheet (PDF)][nec-datasheet]{:target="_blank"} covers the controller's command packets,
-  timing, and status bits.
-
-## Mount or eject an image
-
-Pause the CPU before changing media. On the **Emulator** tab, select **PC Floppy Disk**, click **Show settings…**,
-and choose a drive in **Drive settings**. The disk icons show which images are mounted.
-
-![Floppy drive settings with drives A through D and a write-protected 180 KiB system diskette in drive A]({{ site.baseurl }}/assets/ibmpcxt/pc-floppy-settings.png){: style="max-width: 604px; width: 100%; height: auto;" }
-
-| Control | What it does |
-|:--------|:-------------|
-| **Image** and **Browse…** | Choose an existing raw image. The picker filters for `.img`, `.dsk`, `.bin`, `.ima`, and `.raw`. |
-| **Disk size** | Match the image's exact capacity. Reset the guest if it needs to detect the new layout. |
-| **Write-protect image** | Selected by default. Clear it to let the guest write to a writable host file. |
-| **Mount** or **Unmount** | Apply the media change immediately. The button shows **Mount** for an empty drive with a path entered, and **Unmount** for a mounted drive. It is disabled when the drive and path are empty. |
-| **Unmount all** | Eject all images and clear the paths in the dialog. Available when at least one drive has an image. |
-| **Save** | Apply the remaining edits and close the dialog. Drive edits are applied in order. If a later image fails to mount, earlier changes have already taken effect. |
-
-To replace a mounted image, enter its path and choose **Save**, or **Unmount** the current image before using
-**Mount**. Mount and unmount save their changes immediately. <kbd>Esc</kbd> discards pending edits.
-To boot, attach a bootable image in **A:** and follow
-[Boot PC DOS from floppy]({{ site.baseurl }}/ibmpcxt/software#boot-pc-dos-from-floppy).
 
 ## Supported disk sizes
 
@@ -78,46 +88,6 @@ python3 -c "open('blank.img', 'xb').truncate(368640)"
 
 emuStudio locks the image while mounted and flushes completed writes to the host file. Unmount before editing
 or replacing it on the host. A formatted image still needs boot code and system files to start DOS.
-
-## Inspect device status
-
-On the **Emulator** tab, select **PC Floppy Disk** and click **Show device…**. Choose a drive to inspect its state.
-This selection controls the view. Guest software selects the active drive through the output register.
-
-![Floppy status window showing drive A, motor state, controller registers, current position, and mounted diskette]({{ site.baseurl }}/assets/ibmpcxt/pc-floppy-status.png){: style="max-width: 382px; width: 100%; height: auto;" }
-
-| Display | Meaning |
-|:--------|:--------|
-| Drive lamps and motor | Green means the guest selected that drive and enabled its motor. Red means idle. The motor line describes the drive you are viewing. |
-| **IRQ**, **DMA channel**, **Drive select** | Configured channels and the guest's current drive selection. |
-| **Main status**, **Output register** | Current MSR and last written DOR, in hex. |
-| **Command**, **Result bytes** | Low five bits of the most recently accepted command byte, in hex, and number of unread result bytes. |
-| **Cylinder**, **Head**, **Sector** | Current cylinder and reported head/sector for the viewed drive. Sector is 0 after reset or seek until a data or ID command reports a sector. |
-| **Next image sector** | Zero-based file-sector index after the last image access. Reads buffer the requested span before the guest transfer finishes. |
-| **Mounted image** | Path, geometry, and write-protection state, or **No image mounted**. |
-
-## Configure the CPU connection
-
-Change **IRQ** (0–7) or **DMA channel** (0–3) on the **Connection with CPU** tab, save, then reopen the virtual computer.
-The preset uses **IRQ 6** and **DMA channel 2**. Keep those values for a standard PC/XT BIOS or DOS driver.
-
-![Floppy CPU connection settings showing IRQ 6 and DMA channel 2]({{ site.baseurl }}/assets/ibmpcxt/pc-floppy-connection.png){: style="max-width: 604px; width: 100%; height: auto;" }
-
-## Computer config file {#configuration-file}
-
-Set these keys in the `pc-floppy` device's `[DEVICE.settings]` table. Relative paths start at emuStudio's
-working directory.
-
-| Key | Default | Values |
-|:----|:--------|:-------|
-| `imageFileName` | Empty | Path to the raw image for A:. An empty path leaves the drive empty. |
-| `sectors` | `720` | `320`, `360`, `640`, or `720` sectors for A:. |
-| `readOnly` | `true` | Set to `false` to allow guest writes to A:. |
-| `imageFileNameB`, `sectorsB`, `readOnlyB` | Same as A: | Drive B:. Use suffix `C` or `D` for the other drives. |
-| `irq` | `6` | `0`–`7`. |
-| `dmaChannel` | `2` | `0`–`3`. |
-
-These settings also work as automation overrides. See [IBM PC/XT automation]({{ site.baseurl }}/ibmpcxt/automation).
 
 ## I/O registers
 
@@ -256,6 +226,78 @@ Use a mounted image in A:. All values in this example are hexadecimal.
    sector 1. This packet sets `EOT=1`.
 4. With MSR at `F0h`, read 512 bytes from `3F5h`. MSR changes to `D0h`. Read the seven result bytes
    `00 00 00 00 00 01 02`. MSR returns to `80h`.
+
+## Configuration
+
+### Mount or eject an image
+
+Pause the CPU before changing media. On the **Emulator** tab, select **PC Floppy Disk**, click **Show settings…**,
+and choose a drive in **Drive settings**. The disk icons show which images are mounted.
+
+<figure class="guide-screenshot" style="--screenshot-width: 640px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-floppy-settings.png" alt="Floppy drive settings with drives A through D and a write-protected 180 KiB system diskette in drive A">
+  <span class="circle" style="left: 22%; top: 20%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 37%; top: 40%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 25%; top: 64%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 91%; top: 93%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Drive**. Select drive A:, B:, C:, or D:. |
+| <span class="circle">2</span> | **Image**. Choose or unmount the diskette image. |
+| <span class="circle">3</span> | **Parameters**. Set disk size and write protection. |
+| <span class="circle">4</span> | **Save**. Apply the drive settings. |
+
+| Control | What it does |
+|:--------|:-------------|
+| **Image** and **Browse…** | Choose an existing raw image. The picker filters for `.img`, `.dsk`, `.bin`, `.ima`, and `.raw`. |
+| **Disk size** | Match the image's exact capacity. Reset the guest if it needs to detect the new layout. |
+| **Write-protect image** | Selected by default. Clear it to let the guest write to a writable host file. |
+| **Mount** or **Unmount** | Apply the media change immediately. The button shows **Mount** for an empty drive with a path entered, and **Unmount** for a mounted drive. It is disabled when the drive and path are empty. |
+| **Unmount all** | Eject all images and clear the paths in the dialog. Available when at least one drive has an image. |
+| **Save** | Apply the remaining edits and close the dialog. Drive edits are applied in order. If a later image fails to mount, earlier changes have already taken effect. |
+
+To replace a mounted image, enter its path and choose **Save**, or **Unmount** the current image before using
+**Mount**. Mount and unmount save their changes immediately. <kbd>Esc</kbd> discards pending edits.
+To boot, attach a bootable image in **A:** and follow
+[Boot PC DOS from floppy]({{ site.baseurl }}/ibmpcxt/software#boot-pc-dos-from-floppy).
+
+### Configure the CPU connection
+
+Change **IRQ** (0–7) or **DMA channel** (0–3) on the **Connection with CPU** tab, save, then reopen the virtual computer.
+The preset uses **IRQ 6** and **DMA channel 2**. Keep those values for a standard PC/XT BIOS or DOS driver.
+
+<figure class="guide-screenshot" style="--screenshot-width: 640px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-floppy-connection.png" alt="Floppy CPU connection settings showing IRQ 6 and DMA channel 2">
+  <span class="circle" style="left: 23%; top: 18%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 23%; top: 28%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 90%; top: 93%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **IRQ**. Set the interrupt line. |
+| <span class="circle">2</span> | **DMA channel**. Set the channel used for diskette transfers. |
+| <span class="circle">3</span> | **Save**. Save the controller settings. |
+
+<span id="configuration-file"></span>
+
+Set these keys in the `pc-floppy` device's `[DEVICE.settings]` table. Relative paths start at emuStudio's
+working directory.
+
+| Key | Default | Values |
+|:----|:--------|:-------|
+| `imageFileName` | Empty | Path to the raw image for A:. An empty path leaves the drive empty. |
+| `sectors` | `720` | `320`, `360`, `640`, or `720` sectors for A:. |
+| `readOnly` | `true` | Set to `false` to allow guest writes to A:. |
+| `imageFileNameB`, `sectorsB`, `readOnlyB` | Same as A: | Drive B:. Use suffix `C` or `D` for the other drives. |
+| `irq` | `6` | `0`–`7`. |
+| `dmaChannel` | `2` | `0`–`3`. |
+
+These settings also work as automation overrides. See [IBM PC/XT automation]({{ site.baseurl }}/ibmpcxt/automation).
 
 [ibm-adapter]: https://old.vgamuseum.info/images/stories/doc/ibm/ibm5160techref.pdf#page=161
 [nec-datasheet]: https://www.cpcwiki.eu/imgs/f/f3/UPD765_Datasheet_OCRed.pdf#page=9
