@@ -44,6 +44,10 @@ org 8000h
 ULA_PORT equ 0FEh
 ```
 
+`ORG 8000h` sets both the assembly and load addresses. For a payload your program copies to a different address,
+use `DISP` to assemble it for that address and `ENT` to resume assembly at the next load address.
+See [origin addresses and displacement]({{ site.baseurl }}/altair8800/as-z80#origin-address) for an example.
+
 ### ZX Spectrum specific notes
 
 ```text
@@ -65,8 +69,7 @@ When writing assembly for the ZX Spectrum, keep the following in mind:
 ### First program
 
 The distribution includes ZX Spectrum examples for the Z80 assembler. Open an example from the editor, compile it,
-and start execution at its `ORG` address. The examples use `ORG 8000H`, above ROM and display memory, so the compiled
-program can be loaded and run without replacing the system ROM.
+and run it from `8000h`. The examples use `ORG 8000h` to assemble and load the program above ROM and display memory.
 
 For a new program, select the ZX Spectrum 48K computer, create an assembly file beginning with `ORG 8000H`, compile it,
 set the instruction pointer to `8000h`, and run or single-step it in the emulator. Load a legal 48K ROM image in the

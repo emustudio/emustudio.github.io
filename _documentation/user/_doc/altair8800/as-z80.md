@@ -70,7 +70,7 @@ as follows:
 |---
 |Type | Description
 |-|-
-| Keywords | Instruction and register names, directives (`ORG`, `EQU`, `VAR`, `MACRO`, `ENDM`, `INCLUDE`, `IF`, `ENDIF`, `END`), and data definitions (`DB`, `DW`, `DS`)
+| Keywords | Instruction and register names, directives (`ORG`, `DISP`, `ENT`, `EQU`, `VAR`, `MACRO`, `ENDM`, `INCLUDE`, `IF`, `ENDIF`, `END`), and data definitions (`DB`, `DW`, `DS`)
 | Identifiers | `[a-zA-Z_?@.][a-zA-Z_?@.0-9]*` except keywords
 | Labels | An identifier followed by `:` |
 | Constants | strings or integers
@@ -354,8 +354,8 @@ Compiling `b.asm` emits these bytes.
 
 ### Origin address
 
-Use `ORG expression` to set the current assembly and output address. Without `ORG`, assembly starts at zero.
-Moving the address forward with `ORG` leaves a gap in the HEX output. Use `DS` to fill that gap with zeros.
+Use `ORG expression` to set where code assembles and where it loads. Both addresses start at zero.
+Moving the load address forward with `ORG` leaves a gap in the HEX output. Use `DS` to fill space with zeros.
 
 {:.code-example}
 ```
@@ -365,6 +365,37 @@ Moving the address forward with `ORG` leaves a gap in the HEX output. Use `DS` t
     ORG 2C10h       ; the output skips 2C04h through 2C0Fh
 next: XOR A
 ```
+
+#### Assemble code for a different run address
+
+Use `DISP expression` to change the logical address used by labels, `$`, and relative branches. Bytes keep loading
+at the next physical address. `ENT` ends displacement and sets the logical address to the next load address.
+Each emitted byte advances both addresses.
+
+{:.code-example}
+```asm
+    ORG 0100h
+    DB 1
+    DISP 0F000h
+payload: DW payload
+    ENT
+resume: DW $
+```
+
+`payload` evaluates to `F000h`, so its word is `00 F0` at load addresses `0101h` and `0102h`.
+`resume` assembles and loads at `0103h`. Keep your existing `ORG` to place a program in memory. Add `DISP` and `ENT`
+around a payload that your program copies to its run address.
+
+To try a complete program, open and compile `examples/altair8800/z80/relocating_bootloader.asm` on the MITS Altair8800
+(Z80) virtual computer. Run it from `0100h`. It copies the payload from `010Fh` to `F000h`, prints `R`, and halts.
+
+Inside a displacement block, `ORG` changes the logical address and issues a warning. A nested `DISP` issues a warning
+and leaves the active displacement in effect. `ENT` requires an active displacement. `END` or the end of the source
+also closes the block.
+
+Origins and emitted bytes must fit within `0000h`–`FFFFh`. The HEX file, RAM, and debugger use physical load addresses.
+Execution starts at the lowest address written. A forward jump in the load address leaves existing memory in the gap
+untouched. At an address written more than once, the latest byte and source line take effect, and all labels remain visible.
 
 ### Equate
 
