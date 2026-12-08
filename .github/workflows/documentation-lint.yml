@@ -49,7 +49,10 @@ jobs:
           printf '%s\n' "$install_dir" >> "$GITHUB_PATH"
 
       - name: Test computer guide rules
-        run: vale --no-global --config=.vale.ini test .vale/ComputerDocs
+        run: >-
+          vale --no-global --config=.vale.ini
+          --path=_documentation/user/_doc/brainduck/examples.md
+          test .vale/ComputerDocs
 
       - name: Lint both guides
         shell: bash

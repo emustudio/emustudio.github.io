@@ -93,3 +93,24 @@
     | --- | --- |
     | 1 | Attach image |
   contains: ComputerDocs.SettingsCallouts
+
+- name: checks the BrainDuck examples page through the project configuration
+  input: |
+    # Example code
+
+    Run a bundled program in BrainDuck.
+
+    ## How to run Hello World in BrainDuck
+
+    Compile the program and run it.
+  contains:
+    - ComputerDocs.SoftwareIntro
+    - ComputerDocs.SoftwarePickers
+    - ComputerDocs.SoftwareRecipe
+
+- name: requires a recipe heading on the BrainDuck examples page
+  input: |
+    # Example code
+
+    Run a bundled program in BrainDuck.
+  contains: ComputerDocs.SoftwareRecipeHeading
