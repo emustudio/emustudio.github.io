@@ -1,0 +1,7 @@
+extends: existence
+message: "Describe the current behavior. Keep a version when it identifies a historical item or states a requirement."
+level: suggestion
+ignorecase: true
+vocab: false
+tokens:
+  - '(?:as of|since|starting (?:in|with)|available since|introduced in) emuStudio v?\d+\.\d+(?:\.\d+)?'

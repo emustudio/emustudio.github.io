@@ -1,0 +1,7 @@
+extends: existence
+message: "Describe what was checked and the result without test execution counts."
+level: warning
+ignorecase: true
+tokens:
+  - '(?:ran|executed) \d+(?:,\d{3})* (?:(?:unit|integration|automated) )?tests?'
+  - '\d+(?:,\d{3})* (?:(?:unit|integration|automated) )?tests? (?:passed|failed|skipped|were run)'

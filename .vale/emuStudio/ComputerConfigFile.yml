@@ -1,0 +1,6 @@
+extends: existence
+message: "If you mean the file, say 'computer config file'. Use 'TOML' for the format or syntax."
+level: suggestion
+ignorecase: true
+tokens:
+  - 'TOML config(?:uration)?\b(?!\s+(?:format|syntax|keys?)\b)'

@@ -1,0 +1,51 @@
+name: Documentation lint
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  rake-lint:
+    name: Rake lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+
+      - name: Run pre-build lint
+        run: bundle exec rake lint
+
+  vale:
+    name: Vale
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Install Vale
+        shell: bash
+        env:
+          VALE_VERSION: '3.24.0'
+          VALE_SHA256: 867534ddb678abca7f214bc4706ead0922bd5252ffe8035fc227013f66c8b214
+        run: |
+          archive="vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
+          install_dir=$(mktemp -d "$RUNNER_TEMP/vale.XXXXXX")
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$install_dir/$archive" \
+            "https://github.com/vale-cli/vale/releases/download/v${VALE_VERSION}/$archive"
+          printf '%s  %s\n' "$VALE_SHA256" "$install_dir/$archive" | sha256sum --check
+          tar -xzf "$install_dir/$archive" -C "$install_dir" vale
+          printf '%s\n' "$install_dir" >> "$GITHUB_PATH"
+
+      - name: Lint both guides
+        run: vale --no-global --config=.vale.ini --glob='**/*.md' _documentation/user _documentation/developer

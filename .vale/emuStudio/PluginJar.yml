@@ -1,0 +1,5 @@
+extends: existence
+message: "Capitalize JAR in the term 'plugin JAR'."
+level: warning
+tokens:
+  - '(?i:plugin) (?:jar|Jar)s?'

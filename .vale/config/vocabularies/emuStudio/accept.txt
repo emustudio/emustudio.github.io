@@ -1,0 +1,2 @@
+emuLib
+emuStudio

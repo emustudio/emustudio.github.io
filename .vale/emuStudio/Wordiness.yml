@@ -1,0 +1,6 @@
+extends: existence
+message: "Use 'to' if it preserves the meaning."
+level: suggestion
+ignorecase: true
+tokens:
+  - in order to

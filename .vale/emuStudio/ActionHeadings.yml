@@ -1,0 +1,7 @@
+extends: existence
+message: "If this section gives instructions, start the heading with the action readers take."
+level: suggestion
+scope: heading
+ignorecase: true
+tokens:
+  - '^(?:configuration|management|usage) of\b'
