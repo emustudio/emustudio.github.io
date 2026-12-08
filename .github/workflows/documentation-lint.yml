@@ -1,20 +1,31 @@
-name: Vale
+name: Documentation lint
 
 on:
   pull_request:
-    types: [opened]
-    paths:
-      - '_documentation/user/**/*.md'
-      - '_documentation/developer/**/*.md'
-      - '.vale.ini'
-      - '.vale/**'
-      - '.github/workflows/vale.yml'
+    types: [opened, synchronize]
 
 permissions:
   contents: read
 
 jobs:
+  rake-lint:
+    name: Rake lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+
+      - name: Run pre-build lint
+        run: bundle exec rake lint
+
   vale:
+    name: Vale
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2

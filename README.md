@@ -107,9 +107,8 @@ bundle exec rake 'lint:prose[user]'
 bundle exec rake 'lint:prose[developer]'
 ```
 
-GitHub Actions runs Vale when a pull request is first opened with changes to either guide, the Vale configuration,
-or the Vale workflow.
-Read the Vale job log for warnings and suggestions.
+GitHub Actions runs `bundle exec rake lint` and Vale when a pull request opens and whenever commits are pushed to it.
+Read the Vale job log for prose warnings and suggestions.
 
 ## Tools
 
