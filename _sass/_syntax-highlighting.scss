@@ -1,6 +1,7 @@
 /**
  * Syntax highlighting styles
  */
+// aislop-ignore-file ai-slop/unused-css -- Rouge emits token classes during highlighting.
 .highlight {
     background: #fff;
     // @extend %vertical-rhythm;

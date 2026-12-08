@@ -1,0 +1,5 @@
+# Jekyll-rendered guide output.
+documentation
+
+# API reference imported by rake build:api.
+_documentation/developer/emulib_javadoc
