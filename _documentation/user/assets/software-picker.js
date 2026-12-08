@@ -42,8 +42,23 @@ for (const guide of document.querySelectorAll("[data-software-guide]")) {
     }
   }
 
-  category.addEventListener("change", () => updateSoftware());
-  software.addEventListener("change", showSelectedRecipe);
+  function updateRecipeLink() {
+    if (!guide.hasAttribute("data-software-permalinks")) return;
+    if (software.value) {
+      history.replaceState(history.state, "", "#" + software.value);
+    } else if (entries.includes(document.getElementById(location.hash.slice(1))?.closest("[data-software]"))) {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+  }
+
+  category.addEventListener("change", () => {
+    updateSoftware();
+    updateRecipeLink();
+  });
+  software.addEventListener("change", () => {
+    showSelectedRecipe();
+    updateRecipeLink();
+  });
   window.addEventListener("hashchange", openLinkedRecipe);
   updateSoftware();
   openLinkedRecipe();

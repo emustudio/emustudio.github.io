@@ -1,0 +1,51 @@
+{% assign setup = include.program -%}
+{% if setup.profile == "z80" or setup.profile == "banked" -%}
+- Copy `MITSAltair8800Z80.toml` in your [configuration folder]({{ '/application/configuration-file#configuration-and-plugin-roots' | relative_url }}). Give the copy a unique `name` and select it in the computer picker.
+- Choose **Edit computer**. In [Memory settings]({{ '/altair8800/byte-mem#memory-settings' | relative_url }}), set {% if setup.profile == "banked" %}**Banks count** to **8** and **Common boundary** to `0xC000`{% else %}**Banks count** to **1** and **Common boundary** to `0x0000`{% endif %}. Keep SIMH pseudo connected to the CPU, memory, and PTR/PTP.
+- Replace ADM-3A with **VT100** and connect it to **88-SIO** in both directions. Pair status ports `0x10`, `0x14`, `0x16`, and `0x18` with data ports `0x11`, `0x15`, `0x17`, and `0x19`, respectively.
+{% if setup.hard_disks -%}
+- {% if setup.hard_disk_optional %}For the optional hard {% if setup.hard_disks.size == 1 %}disk{% else %}disks{% endif %}, set{% else %}Set{% endif %} **88-HDSK** to **SIMH** and connect it to the CPU and byte-memory in both directions. Use **32 sectors per track** and **128 bytes per sector**.
+{% endif -%}
+- Save and reopen the computer. Open **VT100**.
+{% if setup.hard_disks -%}
+- Mount {% for disk in setup.hard_disks %}`{{ disk }}` in 88-HDSK drive {{ forloop.index0 }}{% if forloop.first %} (I:){% else %} (J:){% endif %}{% unless forloop.last %} and {% endunless %}{% endfor %}{% if setup.hard_disk_optional %} if using the optional hard disk setup{% endif %}.
+{% endif -%}
+{% if setup.app_disk -%}
+- Download [Schorn’s CP/M 2.2](https://schorn.ch/cpm/zip/cpm2.zip) for the boot disk.
+{% endif -%}
+{% else -%}
+- Open **MITS Altair8800** with the Intel 8080 and **64 KiB** of byte-memory.
+{% unless setup.profile == "panel" -%}
+- In **88-SIO**, enable status/data ports `0x10`/`0x11`{% if setup.profile == "floppy" %} and `0x00`/`0x01`{% endif %}. Enable uppercase input and clear output bit 8. Open **ADM-3A** with half-duplex disabled.
+{% endunless -%}
+{% if setup.profile == "mini" -%}
+- Copy `MITSAltair8800.toml` in your [configuration folder]({{ '/application/configuration-file#configuration-and-plugin-roots' | relative_url }}). Give the copy a unique `name`, then use **Edit computer** to replace **88-DCDD** with **88-MDS** and connect it to the CPU. Save and reopen the copy.
+- In **88-MDS**, use **35 tracks**, **16 sectors per track**, and **137 bytes per sector** for each mounted drive.
+{% elsif setup.profile == "hard" -%}
+- Set **88-HDSK** to **MITS**. Keep it connected to **88-4PIO**, which connects to the CPU. Set 88-4PIO to base port `0xA0` with two PIAs. Save and reopen if you change the hardware.
+- Mount `hdbasic-300-5-c-acct.dsk` as unit 0 removable (`image0`) and `hdbasic-300-5-f.dsk` as unit 0 fixed (`image1`). Use **406 cylinders**, **2 surfaces**, **24 sectors**, and **256 bytes per sector**.
+{% endif -%}
+{% endif -%}
+{% if setup.disks.size > 0 -%}
+{% if setup.profile == "mini" -%}
+- In **88-MDS**, mount {{ setup.disks | join: ", " }}.
+{% else -%}
+- In **88-DCDD**, set each mounted drive to **32 sectors per track** and **137 bytes per sector**. Mount {{ setup.disks | join: ", " }}.
+{% endif -%}
+{% endif -%}
+{% if setup.sense -%}
+- In **Altair Panel**, set the sense switches A15–A8 to {{ setup.sense }}.
+{% endif -%}
+{% if setup.boot_steps -%}
+{% for step in setup.boot_steps -%}
+- {{ step }}
+{% endfor -%}
+{% elsif setup.loader -%}
+- Click **Reset**. In the memory window, choose **Load image file...** and load {{ setup.loader }} {% if setup.load_address == "`0`" %}with offset{% else %}at{% endif %} {{ setup.load_address }}{% if setup.profile == "z80" or setup.profile == "banked" %} in bank 0{% endif %}.
+{% unless setup.profile == "panel" -%}
+- In the execution toolbar, choose **Jump to address**, enter {{ setup.entry_address }}, and click **Run**.
+{% endunless -%}
+{% endif -%}
+{% if setup.app_disk -%}
+- At `A>`, enter `B:`.
+{% endif -%}

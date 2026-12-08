@@ -69,7 +69,7 @@ Use the ZEXALL and ZEXDOC executables below on the Altair. For Spectrum tape tes
 
 1. Boot an Altair **Z80** computer using the [CP/M 2.2 setup]({{ site.baseurl }}/altair8800/software#cpm-22).
 2. Copy `zexdoc.com` and `zexall.com` to a writable CP/M disk using
-   [Moving host files into CP/M]({{ site.baseurl }}/altair8800/software#moving-host-files-into-cpm).
+   [Moving host files into CP/M]({{ site.baseurl }}/altair8800/88-dcdd#example-files-readingwriting).
 3. At the CP/M prompt, select that drive and run `ZEXDOC` or `ZEXALL`.
 4. Read the results in the terminal. These exhaustive tests can take a long time.
 

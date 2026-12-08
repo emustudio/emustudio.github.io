@@ -82,8 +82,7 @@ an Altair program that reads text from the tape device.
 
 If you have a raw dump of an original tape with a different filename extension, give a copy the `.pt` extension
 so it appears in the reader. Some original tapes include leader bytes or a program-specific record format.
-Use the loader specified for that tape. See [software requiring other hardware]({{ site.baseurl }}/altair8800/software#software-requiring-other-hardware)
-for the requirements of archived Altair BASIC tapes.
+Use the loader specified for that tape. See [MITS BASIC tape requirements]({{ site.baseurl }}/altair8800/software#run-mits-basic-tape).
 
 ## Capture a file with the punch
 

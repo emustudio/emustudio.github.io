@@ -1,0 +1,3040 @@
+- category: "Operating systems"
+  programs:
+    - id: "cpm3"
+      name: "CP/M 3"
+      introduction: "Digital Research called its third version of CP/M “CP/M Plus.” On a banked machine it can keep part of the operating system in another memory bank, leaving more room for applications. The boot screen shows which parts of the system were loaded. At the drive prompt, try `HELP DIR` to look up the directory command."
+      screenshot: "software-cpm3.png"
+      loading: "The Altair bootstrap loads CP/M 3 from 88-DCDD. Its BIOS uses eight memory banks and calls the SIMH pseudo device."
+      profile: "banked"
+      download: "https://schorn.ch/cpm/zip/cpm3.zip"
+      download_label: "the CP/M 3 archive"
+      extract: true
+      disks:
+        - "`cpm3.dsk` in A:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+        - "HELP"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      status: "An early Schorn disk with BIOS V1.12 boots in emuStudio. The January 2007 mirror image requires SIMH003 and stops during boot. Check the image revision if the BIOS reports a SIMH version mismatch."
+      troubleshooting:
+        - "**The loader reports `SIMH interface version SIMH003 required`.** The January 2007 mirror image expects that interface. Try a Schorn image with BIOS V1.12 or use the [DeRamp 8-inch CP/M 3 recipe](#run-deramp-cpm3)."
+        - "**The loader reports that it could not open `CPM3.SYS`.** Verify that the boot disk contains that file and that byte-memory has eight banks with the common boundary at `0xC000`."
+
+    - id: "altair-dos"
+      name: "Altair DOS 1.0"
+      introduction: "Altair DOS is MITS’s disk operating system for the 8080 Altair. Its tools let you edit assembly source, assemble it, and link a runnable program without leaving the disk environment. At the distinctive `.` prompt, enter `MNT 0` to make the first disk available. Use `DIR 0` to browse files or `EDIT name 0` to open a text file."
+      screenshot: "software-altairdos.png"
+      loading: "MITS originally booted Altair DOS from the first 8-inch drive using a bootstrap in ROM. In emuStudio, load the same bootstrap from its Intel HEX file and run it from `0xFF00`."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the Altair DOS 1.0 archive"
+      extract: true
+      disks:
+        - "`altdos.dsk` in A:"
+      prompt: "."
+      commands:
+        - "MNT 0"
+        - "DIR 0"
+      after:
+        - "If the archive includes `altdos2.dsk`, mount it in B: before booting, answer `1` for the highest disk, then use `MNT 1` and `DIR 1`."
+        - "See the [Altair DOS manual](https://altairclone.com/downloads/manuals/Altair%20DOS%20User%27s%20Manual.pdf) for assembler, linker and FORTRAN commands."
+      startup:
+        - "At the startup prompts, enter `64` for memory in KiB, `N` for interrupts, `0` for the highest disk, `3` for disk files, and `2` for random files."
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      troubleshooting:
+        - "**`INSUFFICIENT MEMORY`.** Restart and enter `64` at the memory prompt. The automatic memory probe can wrap around when all 64 KiB is writable."
+
+    - id: "cpm14"
+      name: "CP/M 1.4"
+      introduction: "CP/M 1.4 is an early Digital Research release with recognizable tools such as `ED`, `ASM`, and `PIP`. The system disk contains a small `HELLO` program in source, assembled, and listing forms, a snapshot of how people built software on a floppy-based system. At `A>`, enter `DIR` to see the files or `TYPE HELLO.ASM` to read the source."
+      screenshot: "software/cpm14.png"
+      loading: "The package supplies its own boot ROM image. Load it high in memory so it can read the original CP/M 1.4 disk layout."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm1.zip"
+      download_label: "the CP/M 1.4 archive"
+      extract: true
+      disks:
+        - "`cpm1.dsk` in A:"
+        - "`cpm1b.dsk` in B:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      after:
+        - "For the separate CP/M 2.2 development disk, mount `cpm1dev.dsk` in A: and boot with `media/altair8800/boot/mdbl.bin` at `0xFF00`."
+      loader: "`cpm1rom.com`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+
+    - id: "burcon-cpm"
+      name: "Burcon CP/M"
+      introduction: "Burcon adapted Digital Research’s CP/M to the MITS Altair and sold it as a disk operating system. The archive preserves its boot code and BIOS sources alongside the disk images. Those files show how a CP/M vendor adapted the same operating system to a particular disk controller. At the drive prompt, enter `DIR` to inspect the system disk."
+      loading: "Use Burcon’s loader and matching floppy. Burcon’s disk validation is stricter than the BIOS on Schorn’s CP/M 2.2 boot disk."
+      status: "The system can reach the prompt, but the Schorn disk reports `Bdos Err On A: Bad Sector` on `DIR`."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/burcon.zip"
+      download_label: "the Burcon CP/M archive"
+      extract: true
+      disks:
+        - "`cpm.dsk` in A:"
+        - "`sysgen.dsk` in B:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      after:
+        - "The BIOS currently reports `Bdos Err On A: Bad Sector` when reading the system disk directory in emuStudio."
+      loader: "`dbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+
+    - id: "personal-cpm"
+      name: "Personal CP/M"
+      introduction: "Personal CP/M is Digital Research’s edition for small personal systems. The Altair disk keeps the familiar CP/M drive-letter prompt and comes with both development tools and games. Enter `DIR` to browse the disk, or try `OTHELLO` to see an application run under this release."
+      loading: "The Altair bootstrap reads the operating system from drive A: through 88-DCDD. Its BIOS expects the serial console at the configured 88-SIO ports."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/pcpm.zip"
+      download_label: "the Personal CP/M archive"
+      extract: true
+      disks:
+        - "`pcpm.dsk` in A:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/personal-cpm.png"
+
+    - id: "dosplus"
+      name: "DOS+"
+      introduction: "DOS+ extends CP/M’s command environment and disk services while keeping the familiar drive-letter prompt. The boot banner identifies its command processor as `CCP+`, which is the part of CP/M that reads your commands and starts programs. Enter `DIR` to browse the files on A:."
+      screenshot: "software/dosplus.png"
+      loading: "The Altair bootstrap reads the operating system from drive A: through 88-DCDD. Its BIOS expects the serial console at the configured 88-SIO ports."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/dosplus.zip"
+      download_label: "the DOS+ archive"
+      extract: true
+      disks:
+        - "`dosplus.dsk` in A:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      hard_disks:
+        - "i.dsk"
+      hard_disk_optional: true
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+
+    - id: "novados"
+      name: "NovaDOS"
+      introduction: "NovaDOS replaces CP/M’s disk services and keeps the application interface familiar to CP/M software. The distribution includes `DOSPATH`, a utility for working with the command search path, as well as a companion disk. At the drive prompt, start with `DIR`, then look for `DOSPATH` and the other utilities on the system disk."
+      loading: "The Altair bootstrap reads the operating system from drive A: through 88-DCDD. Its BIOS expects the serial console at the configured 88-SIO ports."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/novados.zip"
+      download_label: "the NovaDOS archive"
+      extract: true
+      disks:
+        - "`novados.dsk` in A:"
+        - "`novadosb.dsk` in B:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/novados.png"
+
+    - id: "p2dos"
+      name: "P2DOS"
+      introduction: "P2DOS replaces CP/M’s Basic Disk Operating System, the layer that handles files and console I/O. Its system disk also carries installation notes and utilities such as `DATE` and `DDIR`. Enter `DIR` to browse the disk, or `TYPE INSTALL.DOC` to see what goes into setting up the replacement."
+      screenshot: "software/p2dos.png"
+      loading: "The Altair bootstrap reads the operating system from drive A: through 88-DCDD. Its BIOS expects the serial console at the configured 88-SIO ports."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/p2dos.zip"
+      download_label: "the P2DOS archive"
+      extract: true
+      disks:
+        - "`p2dos.dsk` in A:"
+        - "`p2dosb.dsk` in B:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      hard_disks:
+        - "i.dsk"
+      hard_disk_optional: true
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+
+    - id: "qpm"
+      name: "QP/M 2.7"
+      introduction: "QP/M 2.7 adds file time stamps to a CP/M-compatible environment. The system disk groups its utilities under names such as `QSTAMP`, `QSTAT`, and `QBACKUP`, so the differences go beyond the boot banner. Start with `DIR`, then enter `TYPE QPMCMDS.TXT` for the supplied command notes."
+      loading: "The Altair bootstrap reads the operating system from drive A: through 88-DCDD. Its BIOS expects the serial console at the configured 88-SIO ports."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/qpm.zip"
+      download_label: "the QP/M 2.7 archive"
+      extract: true
+      disks:
+        - "`qpm.dsk` in A:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/qpm.png"
+
+    - id: "superdos"
+      name: "SuperDOS"
+      introduction: "SuperDOS is a CP/M-compatible disk operating system with tools for working with directories and dates. The distribution includes a boot disk, a companion disk, and the `SUPRBDOS.DOC` notes on the replacement disk services. At `A>`, use `DIR` to browse the files or `TYPE SUPRBDOS.DOC` to read about the system."
+      loading: "The Altair bootstrap reads the operating system from drive A: through 88-DCDD. Its BIOS expects the serial console at the configured 88-SIO ports."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/superdos.zip"
+      download_label: "the SuperDOS archive"
+      extract: true
+      disks:
+        - "`superdos.dsk` in A:"
+        - "`superdosb.dsk` in B:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/superdos.png"
+
+    - id: "z80dos"
+      name: "Z80DOS"
+      introduction: "Z80DOS replaces CP/M’s disk services with code written for the Z80. The Altair disk keeps ordinary commands such as `DIR` and `PIP` alongside assembly source for the replacement. Enter `DIR` at the drive prompt and look for `Z80DOS24.MAC` if you want to inspect the Z80 source."
+      loading: "The Altair bootstrap reads the operating system from drive A: through 88-DCDD. Its BIOS expects the serial console at the configured 88-SIO ports."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/z80dos.zip"
+      download_label: "the Z80DOS archive"
+      extract: true
+      disks:
+        - "`z80dos.dsk` in A:"
+        - "`z80dosb.dsk` in B:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/z80dos.png"
+
+    - id: "zsdos"
+      name: "ZSDOS"
+      introduction: "ZSDOS is a Z80 replacement for CP/M’s disk services. It adds features such as file time stamps and search paths while keeping the CP/M application interface. The supplied disk includes utilities and help files of its own. At `A>`, enter `DIR` and look for `FILEATTR` and `DATSWEEP` among the tools."
+      screenshot: "software/zsdos.png"
+      loading: "The Altair bootstrap reads the operating system from drive A: through 88-DCDD. Its BIOS expects the serial console at the configured 88-SIO ports."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/zsdos.zip"
+      download_label: "the ZSDOS archive"
+      extract: true
+      disks:
+        - "`zsdos.dsk` in A:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      hard_disks:
+        - "i.dsk"
+      hard_disk_optional: true
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+
+    - id: "nzcom"
+      name: "NZ-COM"
+      introduction: "NZ-COM brings the Z-System command environment to a running CP/M 2.2 setup. Named directories can give a drive and user area a meaningful name, while aliases save frequently used command lines. Boot CP/M first, then enter `STARTZCM` to load the new command environment."
+      loading: "Boot the supplied CP/M 2.2 system first, then use STARTZCM to load the Z-System command environment."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/nzcom.zip"
+      download_label: "the NZ-COM archive"
+      extract: true
+      disks:
+        - "`nzcom.dsk` in A:"
+        - "`nzcomb.dsk` in B:"
+      prompt: "A>"
+      commands:
+        - "STARTZCM"
+      hard_disks:
+        - "i.dsk"
+      hard_disk_optional: true
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      status: "The mirrored `nzcom.dsk` boots CP/M 2.2. In emuStudio, its `STARTZCM` returned to the CP/M prompt."
+
+    - id: "turbodos"
+      name: "TurboDOS 1.22P"
+      introduction: "TurboDOS can run CP/M software and was designed to support multi-user systems. This Altair package supplies a single-user setup, so its startup begins on a CP/M floppy and loads the TurboDOS system from there. At `A>`, enter `TURBODOS`. The loader displays the system file it is bringing into memory."
+      loading: "Boot the included CP/M floppy first. The TURBODOS command then starts the single-user system with the two SIMH hard disks attached."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/turbodos.zip"
+      download_label: "the TurboDOS 1.22P archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      prompt: "A>"
+      commands:
+        - "TURBODOS"
+      hard_disks:
+        - "i.dsk"
+        - "j.dsk"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      status: "The archived package starts the TurboDOS loader in emuStudio. The single-user session still needs verification."
+
+    - id: "zcpr3"
+      name: "ZCPR3"
+      introduction: "Richard Conn’s ZCPR3 replaces the part of CP/M that interprets your commands. It can search several drive and user areas for a program and gives you aliases for frequently typed commands. The distribution starts from CP/M. After installing ZCPR3, try the named directories and command search path described in its manual."
+      loading: "The distribution boots the included CP/M floppy and keeps its ZCPR3 tools on two SIMH hard disks. Install its command processor on a working copy."
+      status: "The recipe boots the base system and mounts the distribution disks. Follow the package notes for the ZCPR3 installation."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/zcpr3.zip"
+      download_label: "the ZCPR3 archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      hard_disks:
+        - "i.dsk"
+        - "j.dsk"
+      after:
+        - "In the archive, read the installation notes for replacing the CP/M command processor. Apply them to a working copy of the package’s boot disk."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+
+    - id: "z3plus"
+      name: "Z3PLUS"
+      introduction: "Z3PLUS brings the Z-System command environment to CP/M Plus. A named directory gives a drive and user area a readable name, and a search path lets you run commands without first moving to their disk. Start it with `STARTZ3P` at the CP/M prompt, then use the Z-System commands."
+      loading: "Z3PLUS starts after the banked CP/M 3 system loads. Both layers must match the SIMH interface exposed by the Altair configuration."
+      status: "The archived 2007 system disk stops at `SIMH interface version SIMH003 required` in emuStudio. Check the version of the disk in your archive."
+      profile: "banked"
+      download: "https://schorn.ch/cpm/zip/z3plus.zip"
+      download_label: "the Z3PLUS archive"
+      extract: true
+      disks:
+        - "`z3plus.dsk` in A:"
+        - "`z3plusb.dsk` in B:"
+      prompt: "A>"
+      commands:
+        - "STARTZ3P"
+      hard_disks:
+        - "i.dsk"
+      hard_disk_optional: true
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+
+    - id: "rcl-z3plus"
+      name: "RCL Z3PLUS"
+      introduction: "This collection pairs a CP/M 3 and Z3PLUS system disk with a scratch disk for experiments. It is a convenient way to explore named directories and command aliases while keeping test files on a separate disk. At the CP/M prompt, enter `STARTZ3P` before trying the Z-System features."
+      loading: "The package starts from a banked CP/M 3 floppy. The scratch image mounts as a separate drive for storing copies."
+      status: "The configuration below follows the package instructions. Startup in emuStudio still needs verification."
+      profile: "banked"
+      download: "https://schorn.ch/cpm/zip/rcl_z3plus_cpm3_2017.zip"
+      download_label: "the RCL Z3PLUS archive"
+      extract: true
+      disks:
+        - "`z3plus.dsk` in A:"
+        - "`disk__RCL_Empty_Scratch_Disk_1mb.dsk` in B:"
+      prompt: "A>"
+      commands:
+        - "STARTZ3P"
+      hard_disks:
+        - "i.dsk"
+        - "j.dsk"
+      hard_disk_optional: true
+      after:
+        - "Find the images inside the archive’s `rcl_z3plus_cpm3_2017/` folder."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+
+    - id: "deramp-cpm22b"
+      name: "MITS CP/M 2.2B (8-inch)"
+      introduction: "This 56 KiB CP/M 2.2B distribution runs on the 8080 and the original MITS 8-inch floppy controller. The system disk includes `MBASIC`, `LADDER`, and utilities for copying and formatting disks. At `A>`, enter `DIR` to browse the files, or launch Ladder to try a bundled application."
+      loading: "The original 8-inch disk starts through the MITS Disk Boot Loader. Load the Intel HEX records at their recorded addresses in the emulator."
+      profile: "floppy"
+      download: "https://deramp.com/downloads/altair/software/8_inch_floppy/CPM/CPM%202.2/CPM%202.2B/"
+      download_label: "the disk image"
+      extract: false
+      disks:
+        - "`cpm22b23-56k.dsk` in A:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      screenshot: "software/deramp-cpm22b.png"
+
+    - id: "deramp-cpm3"
+      name: "CP/M 3 (DeRamp 8-inch)"
+      introduction: "DeRamp’s 8-inch distribution brings CP/M 3 to the Altair’s original 8080 floppy setup. The loader shows the BIOS and disk operating system as separate files, then reports the memory available to applications. At `A>`, enter `DIR` to see the system files, including tools for rebuilding or copying the system disk."
+      loading: "The original 8-inch disk starts through the MITS Disk Boot Loader. Load the Intel HEX records at their recorded addresses in the emulator."
+      profile: "floppy"
+      download: "https://deramp.com/downloads/altair/software/8_inch_floppy/CPM/CPM%203.0/"
+      download_label: "the disk image"
+      extract: false
+      disks:
+        - "`cpm3_v1.0_56K_disk1.dsk` in A:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      after:
+        - "Wait for the CP/M 3 drive prompt before typing. This 8080 release boots with a single memory bank."
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      screenshot: "software/deramp-cpm3.png"
+
+    - id: "lifeboat-cpm"
+      name: "Lifeboat CP/M (8-inch)"
+      introduction: "Lifeboat Associates sold versions of CP/M for several microcomputers. Its 48 KiB Altair release includes a `CONFIG` utility for setting up the terminal. The startup screen shows that console setup before displaying the CP/M prompt. At `A>`, use `DIR` to browse the 8-inch disk."
+      screenshot: "software/lifeboat-cpm.png"
+      loading: "The original 8-inch disk starts through the MITS Disk Boot Loader. Load the Intel HEX records at their recorded addresses in the emulator."
+      profile: "floppy"
+      download: "https://deramp.com/downloads/altair/software/8_inch_floppy/CPM/CPM%202.2/Lifeboat%20CPM/"
+      download_label: "the disk image"
+      extract: false
+      disks:
+        - "`LIFEBOAT-CPM22-48K.DSK` in A:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+
+    - id: "deramp-minidisk-cpm22"
+      name: "CP/M 2.2 (DeRamp minidisk)"
+      introduction: "This 56 KiB edition of CP/M 2.2B runs from the Altair’s 5.25-inch minidisks. It uses the same drive-letter commands as the 8-inch edition, with disk utilities adapted to the smaller drive. At `A>`, enter `DIR` to see programs such as `AFORMAT`, `ACOPY`, and `PIP`."
+      screenshot: "software/deramp-minidisk-cpm22.png"
+      loading: "The MITS bootstrap reads the original 5.25-inch disk through 88-MDS. The front-panel sense switches select the minidisk controller."
+      profile: "mini"
+      download: "https://altairclone.com/downloads/minidisk/CPM%202.2/"
+      download_label: "the disk image"
+      extract: false
+      disks:
+        - "`CPM56K-1.DSK` in A:"
+      prompt: "A>"
+      commands:
+        - "DIR"
+      after:
+        - "Use the `cpm2-altair-minidisk-deramp` profile for host-side file copies."
+      sense: "`0x00` (A15–A8 down)"
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+
+- category: "Programming languages"
+  programs:
+    - id: "act"
+      name: "ACT 3.0"
+      introduction: "SORCIM’s ACT package assembles code for the 8080 family and Z80, with other executables for the 6502, 6800, and 8086 families. You can build for a different processor without changing the computer running the assembler. At the CP/M prompt, use `ACT80 DOCOP80` to assemble a supplied example and see the label count and final program address."
+      loading: "The ACT disk boots CP/M and contains the assemblers. `ACT65`, `ACT68`, and `ACT86` target other processors while running on the Altair."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/act.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`act.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "ACT80 DOCOP80"
+      after:
+        - "Use `TYPE CMDLIST.DOC` for command syntax. `ACT65`, `ACT68`, and `ACT86` assemble for other processors."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/act.png"
+
+    - id: "janus-ada"
+      name: "JANUS Ada 1.5"
+      introduction: "JANUS Ada brings Ada to the 8080 and Z80 under CP/M. The `PRIME` example comes as a package source file, so it shows how an Ada program moves through compilation and linking before CP/M can run it. Enter `JANUS PRIME`, link it with `JLINK PRIME`, then launch `PRIME` at the CP/M prompt."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/ada.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`ada.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "JANUS PRIME"
+        - "JLINK PRIME"
+        - "PRIME"
+      after:
+        - "The source is `PRIME.PKG`. `TYPE C.SUB` shows the supplied build script."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/janus-ada.png"
+
+    - id: "algol-m"
+      name: "Algol-M 1.1"
+      introduction: "Algol-M is a CP/M implementation of an ALGOL dialect. Its Tower of Hanoi sample demonstrates recursion by printing the steps needed to move a stack of rings between three pegs. Compile `HANOI`, start it with `RUNALG HANOI`, then type the number of rings you want it to solve for."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/algol.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`algol.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "ALGOLM HANOI"
+        - "RUNALG HANOI"
+      after:
+        - "Use `TYPE ALGSTART.TXT` and `TYPE ALGINTRO.TXT` for the package documentation."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/algol-m.png"
+
+    - id: "apl"
+      name: "APL/Z"
+      introduction: "APL/Z is an interactive array language that can apply one operation to an entire vector or matrix. It opens a workspace with room for variables and functions, and the package documents how to enter APL’s special notation on an ordinary keyboard. After the date prompt, try `2+3` to see how expressions work."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/apl.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`apl.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "APL"
+      after:
+        - "At `mmddyy-`, enter a date such as `120175`. At the prompt, enter `2+3` and look for `5`. Use `TYPE APL.DOC` from CP/M for the keyboard notation."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/apl.png"
+
+    - id: "microsoft-basic"
+      name: "Microsoft BASIC"
+      introduction: "Microsoft BASIC-80 brings the familiar numbered-line interpreter to CP/M, where programs can live in ordinary `.BAS` files. This disk also includes text games such as ELIZA, Hamurabi, and Mastermind. At `Ok`, type `PRINT 2+2` for immediate output, or enter numbered lines and type `RUN` to execute your program."
+      screenshot: "software-cpm-basic.png"
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/basic.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`basic.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "MBASIC"
+        - "PRINT 2+2"
+      after:
+        - "The application disk also includes `MBASIC45`, `MBASIC51`, and `MBASIC52`."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+
+    - id: "xitan-basic"
+      name: "Xitan Disk BASIC"
+      introduction: "Xitan Disk BASIC is an interpreter for Z80 machines that emphasizes higher-precision arithmetic. Its startup question lets you set the upper memory address before the interpreter opens its `Ready:` prompt. Press Enter to accept the memory setting, then try a `PRINT` expression to see the calculator-like interaction."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/basic.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`basic.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "XBASIC"
+      after:
+        - "Press Enter at `Highest Memory?`. At `Ready:`, enter `PRINT 2+2` and check for `4`."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/xitan-basic.png"
+
+    - id: "cbasic"
+      name: "Digital Research CBAS 2.8"
+      introduction: "Digital Research’s CBAS 2.8 turns BASIC source into intermediate `.INT` code for the CRUN runtime. That gives the language a separate build step and a file you can run again later. Compile the bundled `BLACKJAK` example from CP/M, then pass the same program name to `CRUN`."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/basic.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`basic.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "CBASIC BLACKJAK"
+        - "CRUN BLACKJAK"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/cbasic.png"
+
+    - id: "cbase2"
+      name: "CBASIC 2.07"
+      introduction: "CBASIC 2.07 compiles BASIC source to intermediate code for the CRUN2 runtime. Its disk includes `BLACKJAK`, so you can follow a complete build without writing your own program first. Run the compiler at the CP/M prompt, then give `CRUN2` the name of the compiled example."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/basic.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`basic.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "CBASE2 BLACKJAK"
+        - "CRUN2 BLACKJAK"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/cbase2.png"
+
+    - id: "cb80"
+      name: "Digital Research CBASIC Compiler 2.0"
+      introduction: "Digital Research’s CBASIC Compiler 2.0 produces relocatable object files for a linker. The build looks much like a CP/M assembly project, with separate compile and link commands. Compile the `BLACKJAK` example, link the result, then enter `BLACKJAK` at the CP/M prompt to start it."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/basic.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`basic.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "CB80 BLACKJAK"
+        - "LINK BLACKJAK"
+        - "BLACKJAK"
+      after:
+        - "Use `LK80` if the package supplies that linker for your build."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/cb80.png"
+
+    - id: "bascom"
+      name: "Microsoft BASIC Compiler"
+      introduction: "Microsoft’s BASCOM compiler turns BASIC source into a CP/M executable after linking it with the BASIC library. The supplied `BASCOM.SUB` script makes the build steps visible, from compilation through L80 to program launch. Run the script on `BLACKJAK`, then answer the game’s prompts at the terminal."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/basic.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`basic.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "A:PIP B:=A:DO.COM"
+        - "A:PIP B:=A:L80.COM"
+        - "DO BASCOM BLACKJAK"
+      after:
+        - "Use a writable application disk. `TYPE BASCOM.SUB` shows the compile, link, and run sequence."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/bascom.png"
+
+    - id: "mtbasic"
+      name: "MTBASIC"
+      introduction: "Softaid’s MTBASIC 2.6g is a multitasking BASIC compiler for CP/M. It lets a BASIC program split its work into tasks, a feature unusual among the interpreters in this collection. Start `MTBASIC` from CP/M to reach its compiler prompt, then choose a source file to build."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/basiccollection.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`mtbasic.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "MTBASIC"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/mtbasic.png"
+
+    - id: "s-basic"
+      name: "S-BASIC"
+      introduction: "S-BASIC compiles a structured dialect of BASIC under CP/M. Its disk comes with several `.BAS` files, including `XAMN.BAS`, so you can look at the source before building it. At `B>`, pass the name `XAMN` to the compiler, or list the other sources with `DIR *.BAS`."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/basiccollection.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`sbasic.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "SBASIC XAMN"
+      after:
+        - "Use `DIR *.BAS` in B: to list the supplied BASIC sources."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/s-basic.png"
+      status: "The compiler starts with the selected application disk. Use its documentation to check the settings for the generated program."
+
+    - id: "tarbell-basic"
+      name: "Tarbell BASIC"
+      introduction: "Tarbell BASIC is a CP/M interpreter from Real Time Microsystems, distributed for Tarbell Electronics. The startup banner on this disk identifies release 10.7 from January 1979. At the `>` prompt, use a direct command to try an expression, or enter numbered lines to write a program."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/basiccollection.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`tbasic.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "TBASIC"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/tarbell-basic.png"
+
+    - id: "bbc-basic"
+      name: "BBC BASIC (Z80)"
+      introduction: "This Z80 port of BBC BASIC brings named procedures and functions to CP/M. It keeps the interactive `>` prompt, so you can use the same session to try an expression and write a larger program. Enter `PRINT 2+2` for a quick check, or type numbered lines and run them."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/basiccollection.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`bbcbasic.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "BBCBASIC"
+        - "PRINT 2+2"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/bbc-basic.png"
+
+    - id: "bds-c"
+      name: "BDS C 1.60"
+      introduction: "Leor Zolman’s BDS C made C development practical on 8-bit CP/M machines. The bundled `UCASE` example is a small file filter that lets you see the compiler, linker, and executable in one session. At the CP/M prompt, build it, then give it a source filename and a new filename for the uppercase copy."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/bdsc.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`bdsc160.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "CC UCASE"
+        - "CLINK UCASE"
+        - "UCASE UCASE.C UPPER.TXT"
+      after:
+        - "Enter `TYPE UPPER.TXT` to inspect the result. `bdsc160source.dsk` contains the compiler sources."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/bds-c.png"
+
+    - id: "hi-tech-c"
+      name: "HI-TECH C 3.09"
+      introduction: "HI-TECH C 3.09 targets the Z80 and uses a single compiler command to build a simple program. The disk’s `HELLO.C` example and `HELLO.SUB` script show how the compiler is called from CP/M. Enter `C HELLO.C` to build the program, then type `HELLO` to start it."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/aztechitechc.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`hitechc.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "C HELLO.C"
+        - "HELLO"
+      after:
+        - "`TYPE HELLO.SUB` shows the supplied build script."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/hi-tech-c.png"
+
+    - id: "aztec-c"
+      name: "Aztec C 1.06D"
+      introduction: "Aztec C 1.06D from Manx Software Systems exposes each build stage. Its compiler translates C to assembly, `AS` makes the object file, and `LN` links it with the C library. Follow those three commands for `HELLO.C`, then run `HELLO` from the CP/M prompt."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/aztechitechc.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`az106d.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "CC HELLO.C"
+        - "AS HELLO.ASM"
+        - "LN HELLO.O -LC"
+        - "HELLO"
+      after:
+        - "`TYPE HELLO.SUB` shows the supplied build script."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/aztec-c.png"
+
+    - id: "cobol"
+      name: "Microsoft COBOL 4.65"
+      introduction: "Microsoft COBOL 4.65 brings a business-oriented language and its runtime to CP/M. The `SQUARO` example also uses a terminal support module for VT100, which is why the program’s link command names `CDVT100`. Compile and link the sample from CP/M, then use the terminal keyboard to interact with it."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cobol.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`cobol.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "COBOL =SQUARO"
+        - "A:L80 SQUARO,CDVT100,COBLIB/S,SQUARO/N/E"
+        - "SQUARO"
+      after:
+        - "Keep `CDVT100` and `COBLIB` on the application disk. `TYPE C.SUB` shows the build sequence."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/cobol.png"
+
+    - id: "comal"
+      name: "COMAL-80"
+      introduction: "COMAL-80 combines BASIC’s interactive prompts and numbered lines with named procedures and structured loops. This CP/M release includes sample programs and a getting-started guide alongside its interpreter. Start `COMAL`, then try an immediate `PRINT` statement or enter numbered lines and use `RUN`."
+      loading: "The application disk already contains CP/M. Boot that disk through the Altair’s 88-DCDD bootstrap, then launch the program from the same drive."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/comal.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`comal.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "COMAL"
+      after:
+        - "Use `TYPE STARTED.DOC` at the CP/M prompt for the package documentation."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/comal.png"
+
+    - id: "focal-cpm"
+      name: "FOCAL for CP/M"
+      introduction: "FOCAL is an interactive language for numerical work that originated on Digital Equipment Corporation machines. This archive preserves two CP/M adaptations, available as `FOCPM` and `FOCPM2`. Launch one from CP/M and enter commands at its own prompt. `TYPE` displays the result of an expression."
+      loading: "The application disk already contains CP/M. Boot that disk through the Altair’s 88-DCDD bootstrap, then launch the program from the same drive."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/focal.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`focal_dev.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "FOCPM"
+      after:
+        - "Enter `FOCPM2` at the CP/M prompt to run the other supplied CP/M build."
+      status: "The archive recipe still needs an emuStudio run."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+
+    - id: "uniforth"
+      name: "UNIFORTH"
+      introduction: "UNIFORTH brings an interactive Forth system to CP/M. You work with a stack and build a dictionary of words that can be used as commands or combined into programs. Dismiss the startup screen and enter `2 2 + .` to put two values on the stack, add them, and display the result."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/forth.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`forth.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "UNIFORTH"
+      after:
+        - "Press a key at the welcome message. Enter `2 2 + .` at the Forth prompt. Use `TYPE README80.TXT` at the CP/M prompt for the package documentation."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/uniforth.png"
+
+    - id: "forth83"
+      name: "Forth-83"
+      introduction: "The Forth-83 disk includes an 8080 implementation of the 1983 language standard. In Forth, the order of the words matters because each can take values from the stack and leave new ones behind. At the prompt, type `2 2 + .` to add two numbers and print the result."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/forth.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`forth.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "F83"
+      after:
+        - "At the Forth prompt, enter `2 2 + .` and check for `4`. Use `TYPE README80.TXT` at the CP/M prompt for the package documentation."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/forth83.png"
+
+    - id: "fortran"
+      name: "Microsoft FORTRAN-80"
+      introduction: "Microsoft FORTRAN-80 brings numerical programming to CP/M and uses a separate linker to combine compiled code with its libraries. The archive contains two compiler versions and a `TEST` example to build with them. Use `F80` to compile the sample, link it with `L80`, then start `TEST` from the CP/M prompt."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/fortran.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`fortran.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "F80 =TEST"
+        - "A:L80 TEST,F80LIB/S,FORLIB/S,TEST/N/E"
+        - "TEST"
+      after:
+        - "`TYPE C.SUB` shows the build sequence. `F80C` is another supplied compiler version."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/fortran.png"
+
+    - id: "lisp80"
+      name: "LISP/80"
+      introduction: "LISP/80 is an interactive Lisp for CP/M. Work at the `0>` prompt, where you type expressions with the operation first and its arguments after it. Lists serve as both data and part of the language’s notation, so the interactive prompt doubles as a place to try out small pieces of a program."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/lisp.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`lisp.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "LISP80"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/lisp80.png"
+
+    - id: "mulisp"
+      name: "muLISP-80"
+      introduction: "muLISP-80 is an interactive Lisp from the Soft Warehouse. It provides the language environment behind separate applications such as the muSIMP algebra package. Start `MULISP` from CP/M. At the `$` prompt, type a Lisp expression and press Enter to evaluate it."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/lisp.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`lisp.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "MULISP"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/mulisp.png"
+
+    - id: "modula2"
+      name: "Modula-2 2.01"
+      introduction: "Modula-2 organizes programs into modules with declared interfaces. This compiler makes that structure visible as it builds `ERATOS`, a prime-number example that imports a separate terminal module. Compile with `MC` and link with `ML` at the CP/M prompt, then load the result through the Modula-2 runtime."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/modula2.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`modula2.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "MC ERATOS"
+        - "ML ERATOS"
+        - "MR ERATOS"
+      after:
+        - "`TYPE MC.SUB` shows the supplied compile and link stages."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/modula2.png"
+
+    - id: "mumps"
+      name: "MUMPS 2.x and 4.06"
+      introduction: "MUMPS combines a programming language with persistent globals, a form of hierarchical data storage built into the language. A routine can work with named data that survives after the session ends. The archive includes both 2.x and 4.06 releases. Start `MUMPS`, answer the date prompt if it appears, then use the command prompt to work with routines or globals."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/mumps.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`mumps4.dsk` or `mumps.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "MUMPS"
+      after:
+        - "If prompted, enter the date. Older archives contain `mumps.dsk` and boot version 2.60. For newer archives, mount `mumps2.dsk` or `mumps4.dsk` in B:. Keep the global storage files on the mounted disk."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/mumps.png"
+
+    - id: "musimp"
+      name: "muSIMP-80"
+      introduction: "muSIMP-80 is a Lisp-like environment for symbolic algebra from the Soft Warehouse. It works with expressions and equations as symbols, so operations can rearrange a formula before you give its variables values. Start `MUSIMP` at the CP/M prompt and use the readme files to find example expressions for the interactive session."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/musimp.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`musimp.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "MUSIMP"
+      after:
+        - "Use `TYPE !README.TXT` and `TYPE READ.ME` from CP/M for the libraries and examples."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/musimp.png"
+
+    - id: "turbo-pascal"
+      name: "Turbo Pascal 1.x and 3.x"
+      introduction: "Borland’s Turbo Pascal puts the editor and compiler on the same screen, letting you edit, build, and run a program from one menu. The archive includes versions 1 and 3 configured for a VT100, and the version 1 disk supplies a small `HELLO.PAS` example. Use the highlighted letters in the menu to choose editing, compilation, or execution."
+      screenshot: "software-turbo-pascal.png"
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/pascal.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`tp3.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "TURBO"
+      after:
+        - "Answer `Y` to include error messages. For version 1.x, mount `tp1.dsk` and use the same command."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      troubleshooting:
+        - "**The editor or menu draws incorrectly.** Run `TINST` from the disk that contains `TURBO` and select VT100. Use the same terminal in emuStudio."
+
+    - id: "pascal-mt"
+      name: "Pascal MT+"
+      introduction: "Digital Research’s Pascal MT+ uses a compiler and linker to turn Pascal source into a CP/M executable. The `app.dsk` disk includes `PASCFORM.PAS`, so you can examine a real program and watch the compiler work through it. Enter `MTPLUS` with the source name, then use `LINKMT` when you want to produce a runnable program."
+      loading: "Boot Schorn’s CP/M 2.2 disk in drive A: and put `app.dsk` from the same package in B:. The examples and compiler are on the application disk."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`app.dsk` in B:"
+      app_disk: false
+      prompt: "B>"
+      commands:
+        - "MTPLUS PASCFORM"
+      after:
+        - "Use `LINKMT` to link a compiled Pascal program."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      startup:
+        - "At `A>`, enter `B:`."
+      screenshot: "software/pascal-mt.png"
+
+    - id: "prologz"
+      name: "PROLOGZ"
+      introduction: "PROLOGZ is a Prolog development environment for the Z80. You load facts and rules into a database, then pose a query and let Prolog search for answers that satisfy those rules. The opening screen offers options such as Load, Query, and Trace. Use the highlighted letters to choose what you want to do."
+      loading: "Boot the included CP/M 2.2 disk in A: and keep `app.dsk` from the same package in B: for the Prolog environment and its examples."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`app.dsk` in B:"
+      app_disk: false
+      prompt: "B>"
+      commands:
+        - "PROLOGZ"
+      after:
+        - "Use `TYPE PROLOGZ.TXT` at the CP/M prompt for startup instructions."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      startup:
+        - "At `A>`, enter `B:`."
+      screenshot: "software/prologz.png"
+
+    - id: "pilot"
+      name: "PILOT"
+      introduction: "PILOT was designed for computer-assisted lessons. It matches what a learner types against answers the author expects and uses the result to decide what to show next. The supplied `SAMPLE1` lesson opens with a question about a sentence. Type your answer at the prompt and press Enter."
+      loading: "The application disk already contains CP/M. Boot that disk through the Altair’s 88-DCDD bootstrap, then launch the program from the same drive."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/pilot.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`pilot.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "SAMPLE1"
+      after:
+        - "Use `DO PILOT/P SAMPLE1` to rebuild the sample. `TYPE PILOT/P.DOC` displays the language notes."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/pilot.png"
+
+    - id: "pascal-z"
+      name: "Pascal-Z"
+      introduction: "Pascal-Z is an InterSystems Pascal compiler for the Z80. It ships on the same bootable disk as PILOT because that package can translate lessons to Pascal. Start `PASCAL` from the CP/M prompt, then supply a Pascal source filename at `Input file --` to begin compilation."
+      loading: "The application disk already contains CP/M. Boot that disk through the Altair’s 88-DCDD bootstrap, then launch the program from the same drive."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/pilot.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`pilot.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "PASCAL"
+      after:
+        - "Use `TYPE README.TXT` at the CP/M prompt for the package instructions. The PILOT recipe shows how to build and run the supplied lesson."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/pascal-z.png"
+
+    - id: "pli"
+      name: "Digital Research PL/I-80"
+      introduction: "Digital Research’s PL/I-80 translates PL/I programs to object files for a separate linker. The archive includes versions 1.0 and 1.4 with different disk contents, so you can see how the examples and compiler changed. Enter `PLI` with the source name, then use `LINK` and start the executable from CP/M."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/pli.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`pli14.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "PLI SAMPLE"
+        - "LINK SAMPLE"
+        - "SAMPLE"
+      after:
+        - "If your archive contains `pli.dsk`, use it in B: and check `DIR *.PLI` for the supplied examples. For version 1.0, use `pli10.dsk` and enter `PLI FACT`, `LINK FACT`, and `FACT`."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      status: "Use `pli14.dsk` or `pli10.dsk` for the named examples. The older `pli.dsk` mirror is a different distribution."
+
+    - id: "plm"
+      name: "ISIS-II PL/M-80"
+      introduction: "Intel’s PL/M-80 was designed for writing software for 8080-family processors in a higher-level language. This package runs the compiler in an ISIS-II environment reached from CP/M and spreads its tools across four disk images. Enter `ISX`, then use ISIS drive names such as `:F0:` to find the compiler and sample sources."
+      loading: "The application disk already contains CP/M. Boot that disk through the Altair’s 88-DCDD bootstrap, then launch the program from the same drive."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/plm.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`plm0.dsk` in A:"
+        - "`plm1.dsk` in B:"
+        - "`plm2.dsk` in C:"
+        - "`plm3.dsk` in D:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "ISX"
+      after:
+        - "ISIS names the mounted drives `:F0:` through `:F3:`. Use `TYPE README.TXT` and `TYPE MAKEPIP.SUB` at the CP/M prompt to inspect the sample build."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/plm.png"
+
+    - id: "plmx"
+      name: "SYSCON PLMX"
+      introduction: "SYSCON’s PLMX implements PL/M syntax and produces assembly source for a separate assembler. The supplied MEAN example shows the intermediate file as it moves from `PLMX` through Microsoft’s M80 and L80. Run those commands from CP/M to build the program, then type `MEAN` to start it."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/plmx.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`plmx.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "PLMX MEAN"
+        - "A:M80 =MEAN.MAC"
+        - "A:L80 MEAN,RLIB,MEAN/N/E"
+        - "MEAN"
+      after:
+        - "`TYPE PLMX.SUB` shows the supplied build sequence."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/plmx.png"
+
+    - id: "spl"
+      name: "Simple Programming Language"
+      introduction: "SPL is a compact C-like language for CP/M whose distribution also includes the compiler and runtime sources. The factorial sample fits the full build into a few commands. Compile and link `FAC` from the CP/M prompt, then enter a number when the resulting program asks for one."
+      loading: "The application disk already contains CP/M. Boot that disk through the Altair’s 88-DCDD bootstrap, then launch the program from the same drive."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/spl.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`spl.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "SPL FAC"
+        - "L80 FAC,FAC/N/E"
+        - "FAC"
+      after:
+        - "Use `TYPE SPL.TXT` for the language manual and `TYPE C.SUB` for the build script."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/spl.png"
+
+    - id: "minol-cpm"
+      name: "MINOL for CP/M"
+      introduction: "MINOL is a compact, BASIC-like language for numbered programs and integer arithmetic. This build runs as a CP/M application, so you can start it from the same disk environment as other tools. At its `]` prompt, use `PR` for immediate output, or enter numbered statements to build a program."
+      loading: "The application disk already contains CP/M. Boot that disk through the Altair’s 88-DCDD bootstrap, then launch the program from the same drive."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/minolvtl.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "MINOL"
+      after:
+        - "Use `TYPE MINOL22.TXT` at the CP/M prompt for syntax."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/minol-cpm.png"
+
+    - id: "vtl2-cpm"
+      name: "VTL-2 for CP/M"
+      introduction: "Very Tiny Language 2 is an integer language with a compact notation for editing, calculating, and branching. This port brings a language written for small Altairs to the CP/M command line. Start `VTL2` from CP/M, then enter `?=2+2` at `OK` to see how the `?` output symbol works."
+      loading: "The application disk already contains CP/M. Boot that disk through the Altair’s 88-DCDD bootstrap, then launch the program from the same drive."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/minolvtl.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "VTL2"
+      after:
+        - "Use `TYPE MITSVTL2.TXT` or `TYPE VTL2SIMH.TXT` at the CP/M prompt for syntax."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/vtl2-cpm.png"
+
+    - id: "mits-disk-basic"
+      name: "MITS Disk BASIC 4.1"
+      introduction: "MITS Disk BASIC 4.1 adds floppy file operations to the Altair’s interactive BASIC. Programs can take input from disk as well as the terminal, which made it practical to keep both games and business data on floppies. At `OK`, use `FILES` to explore a mounted disk, then type `RUN` with a program name or enter your own numbered lines."
+      screenshot: "software-disk-basic.png"
+      loading: "The MITS Disk Boot Loader reads BASIC from the first 8-inch disk. Mount the image in emuStudio first, then use BASIC’s `MOUNT` command to make files on the drive available to the interpreter."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`mbasic.dsk` in A:"
+      startup:
+        - "At the startup prompts, enter `61440` for memory in bytes, `C` for lineprinter, `0` for highest disk, `3` for files, and `2` for random files."
+      after:
+        - "Use `RUN \"STARTREK\"` to try a program on the disk."
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+        - "PRINT 2 + 3"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      troubleshooting:
+        - "**The memory prompt rejects `64`.** Enter `61440`. Disk BASIC asks for bytes."
+        - "**`FILES` does not show the disk directory.** At `OK`, enter `MOUNT 0` inside BASIC, then enter `FILES`. Mount `mbasic.dsk` in 88-DCDD before using BASIC’s mount command."
+
+    - id: "disk-extended-basic-c"
+      name: "Disk Extended BASIC 300-5-C"
+      introduction: "The 300-5-C release of MITS Disk Extended BASIC identifies itself on startup with a November 1978 build date. The supplied floppy includes Star Trek, which starts by asking for a random number. At `OK`, use `FILES` to find the program and `RUN \"STARTREK\"` to try it."
+      screenshot: "software/disk-extended-basic-c.png"
+      loading: "The original 8-inch disk contains the interpreter and sample programs. The disk bootstrap loads BASIC and `MOUNT 0` opens the same disk for file commands."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`extbas5.dsk` in A:"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+        - "RUN \"STARTREK\""
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+
+    - id: "disk-extended-basic-f"
+      name: "Disk Extended BASIC 300-5-F"
+      introduction: "MITS Disk Extended BASIC 300-5-F is a later release for the Altair’s 8-inch drives. Its disk contains Star Trek as well as files named `ISAM-TWO` and `ISAM-T16`, alongside support for random-access records. Open the disk with `MOUNT`, then use `FILES` to browse the directory and `RUN \"name\"` to launch a program."
+      screenshot: "software/disk-extended-basic-f.png"
+      loading: "Boot this edition with the MITS 8-inch Disk Boot Loader. Its 88-DCDD disk image holds the interpreter and its files."
+      profile: "floppy"
+      download: "https://deramp.com/downloads/altair/software/8_inch_floppy/BASIC/Disk%20BASIC%20300-5-F.dsk"
+      download_label: "Disk BASIC 300-5-F"
+      extract: false
+      disks:
+        - "`Disk BASIC 300-5-F.dsk` in A:"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      after:
+        - "The same release is available as `fdbasic-300-5-f.dsk` in [Schorn’s additional MITS software archive](https://schorn.ch/cpm/zip/althdsw.zip)."
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+
+    - id: "disk-extended-basic-memory"
+      name: "Disk Extended BASIC 5.0 (memory image)"
+      introduction: "This July 1978 build of Disk Extended BASIC 5.0 comes as a memory image with a separate floppy for program files. Its startup banner identifies the disk extended version, and this distribution supplies `PIP` on the data disk. At the `OK` prompt, use `MOUNT 0` and `FILES` to see the disk from inside BASIC."
+      screenshot: "software/disk-extended-basic-memory.png"
+      loading: "Load the interpreter directly into RAM. The floppy image supplies the files that BASIC sees once it is running."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`disbas50.dsk` in A:"
+      startup:
+        - "In **Altair Panel**, set A11 up and A15–A12 and A10–A8 down to read `0x08` from the sense switches."
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+      loader: "`disbas50.bin`"
+      load_address: "`0x0000`"
+      entry_address: "`0x0000`"
+
+    - id: "4kbas32"
+      name: "4K BASIC 3.2"
+      introduction: "MITS 4K BASIC 3.2 belongs to the interpreter family that began as Microsoft’s first product in 1975. The 4K edition was designed for machines with just 4 KiB of memory, so startup asks whether to keep the sine function. At `OK`, type a `PRINT` expression or start writing numbered lines. [Microsoft’s history of Altair BASIC](https://opensource.microsoft.com/blog/2025/09/03/microsoft-open-source-historic-6502-basic/)"
+      screenshot: "software/4kbas32.png"
+      loading: "Load the memory image directly into RAM. The original software reads the front-panel sense switches to choose its serial console, so set the equivalent switches in emuStudio."
+      profile: "serial"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      startup:
+        - "Enter `61440` for memory, `80` for terminal width, and `Y` for sine support."
+      commands:
+        - "PRINT 2+2"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      loader: "`4kbas32.bin`"
+      load_address: "`0x0000`"
+      entry_address: "`0x0000`"
+
+    - id: "4kbas40"
+      name: "4K BASIC 4.0"
+      introduction: "MITS’s 4.0 revision keeps the compact 4K interpreter. Its startup questions show the tradeoffs of a small machine, including how wide your terminal is and whether to spend memory on the sine function. At `OK`, enter `PRINT 2+2` to try it, or add numbered lines and type `RUN`."
+      screenshot: "software/4kbas40.png"
+      loading: "Load the memory image directly into RAM. The original software reads the front-panel sense switches to choose its serial console, so set the equivalent switches in emuStudio."
+      profile: "serial"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      startup:
+        - "Enter `61440` for memory, `80` for terminal width, and `Y` for sine support."
+      commands:
+        - "PRINT 2+2"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      loader: "`4kbas40.bin`"
+      load_address: "`0x0000`"
+      entry_address: "`0x0000`"
+
+    - id: "8kbas"
+      name: "8K BASIC 4.0"
+      introduction: "MITS 8K BASIC 4.0 expands the compact editions with string functions and more room for programs. After you answer the terminal and trigonometry questions, the banner identifies the eight-kilobyte edition and reports the memory left for BASIC. At `OK`, enter numbered lines, use `LIST` to check them, and type `RUN` to execute them."
+      screenshot: "software/8kbas.png"
+      loading: "Load the memory image directly into RAM. The original software reads the front-panel sense switches to choose its serial console, so set the equivalent switches in emuStudio."
+      profile: "serial"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      startup:
+        - "Enter `61440` for memory, `80` for terminal width, and `Y` for the trigonometric functions."
+      commands:
+        - "PRINT 2+2"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      loader: "`8kbas.bin`"
+      load_address: "`0x0000`"
+      entry_address: "`0x0000`"
+
+    - id: "exbas"
+      name: "Extended BASIC 4.0"
+      introduction: "Extended BASIC 4.0 is the larger interpreter in the MITS memory-image line. It offers longer program lines and lets you choose whether to include a group of trigonometric functions at startup. At `OK`, use `PRINT` to evaluate an expression or `RUN` to execute the numbered program in memory."
+      screenshot: "software/exbas.png"
+      loading: "Load the memory image directly into RAM. The original software reads the front-panel sense switches to choose its serial console, so set the equivalent switches in emuStudio."
+      profile: "serial"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      startup:
+        - "Enter `61440` for memory and `Y` for the trigonometric functions."
+      commands:
+        - "PRINT 2+2"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      loader: "`exbas.bin`"
+      load_address: "`0x0000`"
+      entry_address: "`0x0000`"
+
+    - id: "minol"
+      name: "Standalone MINOL"
+      introduction: "MINOL squeezes an interpreter and line editor into a small amount of memory. It uses short keywords and works with integers, so a line such as `PR 2+2` prints a result at once. At the `]` prompt, enter numbered statements, use `LIST` to inspect them, and type `RUN` to execute the program."
+      screenshot: "software/minol.png"
+      loading: "Load the interpreter at address zero. Use the front-panel sense switches to select the console, as on the original machine."
+      profile: "serial"
+      download: "https://schorn.ch/cpm/zip/minolvtl.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      startup:
+        - "Set the sense switches A15–A8 down."
+        - "At the `]` prompt, type `PR 2+2` and check for `4`."
+      after:
+        - "Use `MINOL22.TXT` in the archive for the language syntax."
+      loader: "`minol22.bin`"
+      load_address: "`0x0000`"
+      entry_address: "`0x0000`"
+
+    - id: "vtl2"
+      name: "Standalone VTL-2"
+      introduction: "Gary Shannon and Frank McCoy developed Very Tiny Language 2 for the Altair 680 and adapted it for the 8800. Its syntax uses single characters for operations that larger languages often spell out. At `OK`, enter `?=2+2` to print the result, or add a line number to store a statement for later."
+      screenshot: "software/vtl2.png"
+      loading: "Load the memory image directly into RAM. The original software reads the front-panel sense switches to choose its serial console, so set the equivalent switches in emuStudio."
+      profile: "serial"
+      download: "https://schorn.ch/cpm/zip/minolvtl.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      commands:
+        - "?=2+2"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      loader: "`mitsvtl2.bin`"
+      load_address: "`0xF800`"
+      entry_address: "`0xF800`"
+
+    - id: "focal"
+      name: "Standalone FOCAL"
+      introduction: "Digital Equipment Corporation created FOCAL as an interactive calculator and programming language for numerical work. It lets you evaluate a calculation immediately or store a sequence of instructions to run together. In the Altair port, type a statement such as `TYPE 2+2` at the terminal to display a result."
+      loading: "Load the Altair port directly into RAM. Use the I/O settings for the specific FOCAL binary you download."
+      profile: "serial"
+      download: "https://schorn.ch/cpm/zip/focal.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      startup:
+        - "At the prompt, try `TYPE 2+2`. For `focal_ent.bin`, follow the I/O patch addresses in the archive’s `focal` script."
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      status: "The archive recipe still needs an emuStudio run."
+      loader: "`focal.bin`"
+      load_address: "`0x0000`"
+      entry_address: "`0x0000`"
+
+    - id: "minidisk-basic"
+      name: "Minidisk BASIC"
+      introduction: "MITS Mini-Disk BASIC 300-5-E brings the Disk BASIC file commands to the Altair’s smaller 5.25-inch drives. This distribution includes five images, so you can see how the interpreter handles several disks by number. At `OK`, use `MOUNT 0` and `FILES 0`, then repeat with another drive number to browse its programs."
+      screenshot: "software-minidisk-basic.png"
+      loading: "The 88-MDS uses smaller disks and the same I/O ports as the 88-DCDD. Use the minidisk-capable MITS bootstrap and switch from minidisk selection to the serial console as BASIC starts."
+      profile: "mini"
+      download: "https://schorn.ch/cpm/zip/althdsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`mini0.dsk` in A:"
+        - "`mini1.dsk` in B:"
+        - "`mini2.dsk` in C:"
+        - "`mini3.dsk` in D:"
+        - "`mini4.dsk` in E:"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `4`, `4`, and `4`."
+        - "At `OK`, enter `MOUNT 0` and `FILES 0`. Repeat with drive numbers `1`–`4`, then enter `RUN \"name\"` for a listed program."
+      boot_steps:
+        - "Click **Reset**. Load [`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX) in the memory window with offset `0`."
+        - "Set a breakpoint at `0x5452`. Set A15–A8 down in **Altair Panel**. Jump to `0xFF00` and click **Run**."
+        - "At the breakpoint, set A11 up so the sense switches read `0x08`. Remove the breakpoint and click **Run**."
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      troubleshooting:
+        - "**The terminal stays blank after the `0x5452` breakpoint.** Set A11 up so BASIC reads `0x08`, then remove the breakpoint and resume."
+        - "**The first `MOUNT 0` reports an I/O error.** Retry it. If the error repeats, check that `mini0.dsk` is in 88-MDS drive A: with 35 tracks, 16 sectors per track, and 137 bytes per sector."
+
+    - id: "hard-disk-basic"
+      name: "Hard Disk BASIC"
+      introduction: "MITS Hard Disk BASIC gives the 8080 access to fixed and removable platters on the same numbered unit. Its directory lists details such as access flags and dates, which are visible on disks from the accounting distribution. At `OK`, enter `MOUNT 0` and `FILES 0` to see what the unit contains."
+      screenshot: "software/hard-disk-basic.png"
+      loading: "The MITS bootstrap talks to 88-HDSK through the 88-4PIO board. Both images correspond to platters in hard-disk unit 0, with a different layout from SIMH hard disks."
+      profile: "hard"
+      download: "https://schorn.ch/cpm/zip/althdsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, and `6`. If asked for a date, enter day `9`, month `10`, and year `78`."
+      commands:
+        - "MOUNT 0"
+        - "FILES 0"
+      boot_steps:
+        - "Click **Reset**. In the memory window, choose **Load image file...** and load [`HDBL.HEX`](https://deramp.com/downloads/altair/software/roms/orginal_roms/HDBL.HEX) with offset `0`."
+        - "In **Altair Panel**, set the sense switches A15–A8 to `0x08` (A11 up, A15–A12 and A10–A8 down)."
+        - "Choose **Jump to address**, enter `0xFC00`, and click **Run**."
+      troubleshooting:
+        - "**Startup stops at `LOADING`.** Verify that 88-HDSK is in MITS mode, both platters are mounted on unit 0, and 88-4PIO uses base port `0xA0`."
+
+- category: "Office applications"
+  programs:
+    - id: "dbase"
+      name: "dBASE II 2.4"
+      introduction: "Ashton-Tate’s dBASE II stores records in disk files and gives you a small language for working with them. A table’s records can be listed or updated from the same interactive prompt where you open the file. After the date question, enter commands at `.`. `DISPLAY STATUS` shows the current settings, and `QUIT` returns to CP/M."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/dbase.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`dbase.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "DBASE"
+      after:
+        - "Press Enter to skip the date, or enter the requested date. At the `.` prompt, enter `QUIT` to leave."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/dbase.png"
+
+    - id: "wordstar"
+      name: "WordStar 4.0"
+      introduction: "MicroPro’s WordStar turns a character terminal into a full-screen document editor. Its command menus show combinations such as `^K` followed by another letter, so much of the interface is reachable without leaving the keyboard. At the opening menu, press `D` to work on a document or `X` to return to CP/M."
+      screenshot: "software-wordstar.png"
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/wordstar.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`wordstar.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "WS"
+      after:
+        - "Press `D` to open a document or `X` to exit."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      troubleshooting:
+        - "**The opening menu is unreadable.** Use the VT100 connected to 88-SIO in both directions."
+        - "**WordStar cannot find an overlay.** Start `WS` at `B>` with the complete `wordstar.dsk` mounted in drive B:."
+
+    - id: "wordstar-33"
+      name: "WordStar 3.30"
+      introduction: "WordStar 3.30 offers document mode for formatted writing and nondocument mode for plain text such as source files. Its menus use a caret to mark Control-key shortcuts. At the opening menu, choose the editing mode and filename, then follow the keyboard commands shown at the top of the screen."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/ws33.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`ws33.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "WS"
+      after:
+        - "Keep the overlays and dictionary files on the application disk."
+      status: "The archive recipe still needs an emuStudio run."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+
+    - id: "spellstar"
+      name: "SpellStar"
+      introduction: "SpellStar checks WordStar documents against a dictionary kept on disk. It makes spelling a separate task from editing, so you choose an existing document to check. Use the keyboard to step through the words it flags and decide what to do with them."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/ws33.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`ws33.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "SPELLSTAR"
+      after:
+        - "Keep the dictionary and overlays on the application disk."
+      status: "The archive recipe still needs an emuStudio run."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+
+    - id: "vedit"
+      name: "VEDIT PLUS 2.33b"
+      introduction: "VEDIT PLUS 2.33b is a terminal editor for source code and plain text. Its status line shows the filename and exact line and column, useful when you are following a compiler listing. Start it with a filename such as `HELLO.TXT`, then use its keyboard commands to move through the text."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/vedit.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`vedit.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "VEDIT HELLO.TXT"
+      after:
+        - "Use `VEDIT` to open the editor without a filename. `TYPE READ-ME.DOC` displays its commands from CP/M."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/vedit.png"
+
+    - id: "multiplan"
+      name: "Multiplan 1.06"
+      introduction: "Microsoft’s Multiplan is a spreadsheet with a command menu below its grid. It identifies cells by row and column number, so `R1C1` means the first row and first column. Use the keyboard to move around the sheet, enter a value or formula, and choose actions from the bottom menu."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/multiplan.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`multiplan.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "MP"
+      after:
+        - "Use the command menu at the bottom of the screen."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/multiplan.png"
+
+    - id: "supercalc"
+      name: "SuperCalc2 1.00"
+      introduction: "SuperCalc2 recalculates a worksheet on an 8-bit CP/M computer. Its grid uses lettered columns and numbered rows, and its status area shows the current cell, column width, and remaining memory. Press Enter at the welcome screen, then use the command line to work with the sheet or press `?` for help."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/supercalc.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`supercalc.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "SC2"
+      after:
+        - "Press Enter to start, or press `?` for help."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/supercalc.png"
+
+    - id: "mits-accounting"
+      name: "MITS Hard Disk Accounting"
+      introduction: "MITS Hard Disk Accounting is a set of business applications written in BASIC for the hard-disk system. The removable platter contains separate program and record files, including the accounts payable menu and its supporting tables. Enter `RUN \"AP MENU\"` in BASIC to reach the module, then type the menu choice you want."
+      screenshot: "software/mits-accounting.png"
+      loading: "Boot the MITS Hard Disk BASIC interpreter from the original hard-disk images. The accounting programs and their writable records are stored on those same platters."
+      profile: "hard"
+      download: "https://schorn.ch/cpm/zip/althdsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, and `6`, followed by day `9`, month `10`, and year `78`."
+      after:
+        - "At the module password prompt, enter `APTEST`. Other modules use their initials followed by `TEST`."
+        - "Use working copies of both platters. Printing requires a printer device."
+        - "See the [disk contents and passwords](https://deramp.com/downloads/altair/software/hard_disk/BASIC/Hard%20Disk%20Content.txt)."
+      commands:
+        - "MOUNT 0"
+        - "RUN \"AP MENU\""
+      boot_steps:
+        - "Click **Reset**. In the memory window, choose **Load image file...** and load [`HDBL.HEX`](https://deramp.com/downloads/altair/software/roms/orginal_roms/HDBL.HEX) with offset `0`."
+        - "In **Altair Panel**, set the sense switches A15–A8 to `0x08` (A11 up, A15–A12 and A10–A8 down)."
+        - "Choose **Jump to address**, enter `0xFC00`, and click **Run**."
+      troubleshooting:
+        - "**BASIC cannot find `AP MENU`.** Run `MOUNT 0` and `FILES 0`. If `AP MENU` is missing, verify that `hdbasic-300-5-c-acct.dsk` is mounted as the removable platter on unit 0."
+
+    - id: "native-invest"
+      name: "Investment calculator"
+      introduction: "`INVEST` is a future-value calculator from the MITS Disk BASIC sample disk. It turns a short series of inputs into a result using the same interactive commands you could use in your own BASIC program. Start with the initial investment, then enter the requested values at the terminal."
+      loading: "The MITS bootstrap starts Disk BASIC from the 8-inch floppy. The example runs inside the interpreter and reads the program from that same disk."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`mbasic.dsk` in A:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      prompt: "OK"
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+        - "RUN \"INVEST\""
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/native-invest.png"
+
+    - id: "native-dayoweek"
+      name: "Day of the Week"
+      introduction: "`DAYOWEEK` converts a calendar date into a weekday, a small example of using BASIC for date arithmetic. Enter the month, day, and year as three comma-separated values. For example, `12,8,1977` produces Thursday. Enter `0,0,0` to finish."
+      loading: "The MITS bootstrap starts Disk BASIC from the 8-inch floppy. The example runs inside the interpreter and reads the program from that same disk."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`mbasic.dsk` in A:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      prompt: "OK"
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+        - "RUN \"DAYOWEEK\""
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      after:
+        - "Enter a date as `month,day,year`. Enter `0,0,0` to exit."
+      screenshot: "software/native-dayoweek.png"
+
+    - id: "native-dayspan"
+      name: "Day Span"
+      introduction: "`DAYSPAN` calculates how many days separate two calendar dates. The two prompts make it easy to try dates on either side of a month or year boundary and see how a BASIC program handles the interval. Enter each date as `month,day,year` when asked."
+      loading: "The MITS bootstrap starts Disk BASIC from the 8-inch floppy. The example runs inside the interpreter and reads the program from that same disk."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`mbasic.dsk` in A:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      prompt: "OK"
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+        - "RUN \"DAYSPAN\""
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      after:
+        - "Enter the first and second dates as `month,day,year`."
+      screenshot: "software/native-dayspan.png"
+
+    - id: "native-map"
+      name: "Map"
+      introduction: "`MAP` is a route-checking sample from the MITS Disk BASIC disk. It asks for a sequence of courses in survey-style notation, with a quadrant followed by degrees, minutes, and seconds. Enter each course as the terminal requests it to work through the example."
+      loading: "The MITS bootstrap starts Disk BASIC from the 8-inch floppy. The example runs inside the interpreter and reads the program from that same disk."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`mbasic.dsk` in A:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      prompt: "OK"
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+        - "RUN \"MAP\""
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/native-map.png"
+
+    - id: "native-annuity"
+      name: "Annuity calculator"
+      introduction: "`ANNUITY` works out the future value of a series of regular deposits. It is one of several examples on the MITS Disk BASIC disk that use prompts to turn a formula into an interactive tool. Enter the amount of the regular deposits first, then answer the remaining questions and read the result."
+      loading: "The MITS bootstrap starts Disk BASIC from the 8-inch floppy. The example runs inside the interpreter and reads the program from that same disk."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`mbasic.dsk` in A:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      prompt: "OK"
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+        - "RUN \"ANNUITY\""
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/native-annuity.png"
+
+    - id: "native-loan"
+      name: "Loan calculator"
+      introduction: "`LOAN` computes regular payments from a loan’s inputs. Its startup screen identifies the calculation and begins by asking for the term in years. Enter the values at the BASIC prompts to see the payment for the example you supplied."
+      loading: "The MITS bootstrap starts Disk BASIC from the 8-inch floppy. The example runs inside the interpreter and reads the program from that same disk."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`mbasic.dsk` in A:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      prompt: "OK"
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+        - "RUN \"LOAN\""
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/native-loan.png"
+
+    - id: "mits-floppy-accounting"
+      name: "MITS Floppy Accounting"
+      introduction: "MITS distributed these BASIC accounting modules for sites that kept their records on 8-inch floppies. The accounts payable disk groups its menu, data records, checks, and vendor files on one volume. Use `FILES 1` from Disk BASIC to see that layout, then enter the module’s menu commands as documented for the disk."
+      loading: "Boot MITS Disk BASIC from drive A:. Mount the accounting data disk in B: so the interpreter can read and write its records."
+      profile: "floppy"
+      download: "https://deramp.com/downloads/altair/software/8_inch_floppy/BASIC/Accounting/"
+      download_label: "the MITS ASDC accounting disks"
+      disks:
+        - "`mbasic.dsk` in A:"
+        - "`MITS ASDC AP-S.dsk` in B:"
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      preparation:
+        - "Download `mbasic.dsk` from the [MITS software archive](https://schorn.ch/cpm/zip/altsw.zip)."
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `1`, `3`, and `2`."
+      prompt: "OK"
+      commands:
+        - "MOUNT 1"
+        - "FILES 1"
+      after:
+        - "Use `FILES 1` to check for `AP MENU`. For other modules, use the relevant disk and the [accounting software notes](https://deramp.com/downloads/altair/software/8_inch_floppy/BASIC/Accounting/Accounting%20Software%20Notes.pdf). Keep a working copy of the disk for records."
+      screenshot: "software/mits-floppy-accounting.png"
+
+- category: "Games"
+  programs:
+    - id: "ladder"
+      name: "Ladder"
+      introduction: "Yahoo Software’s Ladder turns a character terminal into a platform game. Climb ladders, jump gaps, and dodge barrels while the menu keeps track of difficulty and scores. Press `P` to play. The title screen lists `8`, `2`, `4`, and `6` for movement and Space for jumping."
+      screenshot: "software-ladder.png"
+      loading: "Schorn’s CP/M boot disk already includes this program. Load CP/M through the Altair floppy bootstrap, then start the program from drive A:."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "LADDER"
+      after:
+        - "The optional `games.dsk` includes another copy."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      troubleshooting:
+        - "**Ladder cannot read its data.** Keep `LADDER.COM` and `LADDER.DAT` together on the disk you launch it from."
+        - "**The playfield draws incorrectly.** Open the VT100 attached to 88-SIO before starting `LADDER`."
+
+    - id: "colossal-cave"
+      name: "Colossal Cave Adventure"
+      introduction: "Colossal Cave Adventure is an early text adventure by Will Crowther and Don Woods. The game begins on a road beside a small brick building, and the cave, objects, and puzzles unfold through written descriptions. Type commands such as `LOOK` and `TAKE LAMP` and press Enter to explore."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/games.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`games.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "ADV"
+      after:
+        - "Wait for the introduction before entering commands. Keep the game’s data files on the disk."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/colossal-cave.png"
+
+    - id: "catchum"
+      name: "Catchum"
+      introduction: "Yahoo Software’s Catchum is a maze game drawn with terminal characters. Clear the dots while avoiding the creatures that chase you, and compare your score with the list on the opening screen. Choose `1` for one player or `2` for two, then steer with the number keys shown on the menu."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/games.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`games.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "CATCHUM"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/catchum.png"
+
+    - id: "rogue"
+      name: "Rogue"
+      introduction: "Rogue sends you into a randomly generated dungeon to recover the Amulet of Yendor. The `@` marks your position, and the bottom line tracks your level, gold, and health. Press a key at the title screen, then use the movement keys to explore and `?` to see the available commands."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/games.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`games.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "ROGUE"
+      after:
+        - "Press a key to continue. Use `TYPE ROGUE.DOC` at the CP/M prompt for the controls."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/rogue.png"
+
+    - id: "wanderer"
+      name: "Wanderer"
+      introduction: "Wanderer is a puzzle game in which moving one object can change what you can reach elsewhere on the board. The terminal shows the walls, rocks, and treasure as characters, with a remaining-moves counter beside the level. Use the movement keys to clear a route and collect the treasure."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/games.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`games.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "WANDERER"
+      after:
+        - "Keep the `SCREEN.*` level files on the disk. Use `TYPE WANDERER.DOC` at the CP/M prompt for the controls."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/wanderer.png"
+
+    - id: "worm"
+      name: "Worm"
+      introduction: "Worm is a terminal arcade game in which the growing trail makes each turn harder to plan. The supplied version opens with a German title screen. Press `H` for instructions or another key to begin, then use the movement keys to steer and leave room for the next turn."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/games.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`games.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "WORM"
+      after:
+        - "Follow the controls shown on screen."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/worm.png"
+
+    - id: "sargon"
+      name: "Sargon"
+      introduction: "Sargon is an early microcomputer chess program by Dan and Kathe Spracklen, who published their program in a book in 1978. The game takes the role of your opponent. Enter each move by its starting and ending squares when prompted. [The Spracklens’ original book](https://archive.org/details/sargoncomputerch00spra)"
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/games.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`games.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "SARGON"
+      after:
+        - "Follow the startup prompts to select a game."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      status: "The mirrored `games.dsk` has no `SARGON.COM`. Use `DIR SARG*` to check your application disk before starting the game."
+
+    - id: "othello"
+      name: "Othello"
+      introduction: "The copy of Othello on this disk was built with BDS C. It draws the board in the terminal and flips a row of opposing pieces when you close it off with your own. The side shown as `*` plays first. Choose who starts, then enter board coordinates for each move."
+      loading: "Schorn’s CP/M boot disk already includes this program. Load CP/M through the Altair floppy bootstrap, then start the program from drive A:."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "OTHELLO"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/othello.png"
+
+    - id: "eliza"
+      name: "ELIZA"
+      introduction: "This BASIC version of ELIZA follows Joseph Weizenbaum’s early experiment in computer conversation. It turns parts of your replies into questions and prompts you to continue. The Creative Computing startup screen asks for uppercase input and gives you a first question. Type a sentence and press Enter. [Weizenbaum’s original listing](https://dome.mit.edu/entities/archivalmaterial/10076e5d-bf7f-4bda-80a1-e1622a356715)"
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/basic.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`basic.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "MBASIC ELIZA"
+      after:
+        - "Wait for the first question, then enter a reply."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/eliza.png"
+
+    - id: "star-trek"
+      name: "Star Trek (CP/M BASIC)"
+      introduction: "In this CP/M BASIC game, you command the Enterprise across a map of quadrants and sectors. Terminal reports track what you can see nearby and how much time you have left to find the Klingons. Enter the numbered command choices, then supply a course or target when the game requests one."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/basic.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`basic.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "MBASIC STARTREK"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      status: "This archive recipe starts Microsoft BASIC. The MITS Disk BASIC edition also has a [separate recipe](#run-native-star-trek), with its own disk and startup prompts."
+
+    - id: "hamurabi"
+      name: "Hamurabi"
+      introduction: "Hamurabi makes you the ruler of an ancient city for a series of yearly decisions. Each turn reports changes in the population, the harvest, and even how much grain the rats ate. Type numbers at the prompts to buy or sell land, feed the city, and decide how much to plant."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/basic.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`basic.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "MBASIC HAMURS"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/hamurabi.png"
+
+    - id: "mastermind"
+      name: "Mastermind"
+      introduction: "Mastermind is a deduction game for the terminal. The computer picks a hidden code, and after each guess it tells you about matches in the correct and incorrect positions. Choose whether to display the rules at startup. Then enter guesses and use the feedback to eliminate possibilities."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/basic.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`basic.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "MBASIC MSTMND"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/mastermind.png"
+
+    - id: "zork"
+      name: "Zork"
+      introduction: "Infocom’s Zork opens west of a white house with a little mailbox, then leads into the Great Underground Empire. The game describes your surroundings in prose and understands commands that combine a verb and an object. Try `LOOK`, `OPEN MAILBOX`, or `INVENTORY` at the story prompt."
+      loading: "Boot MITS CP/M from the first 8-inch disk. Keep Zork’s original data disk in the second drive so the game can read its story file."
+      profile: "floppy"
+      download: "https://deramp.com/downloads/altair/software/8_inch_floppy/CPM/CPM%202.2/Zork/"
+      download_label: "the disk image"
+      extract: false
+      disks:
+        - "`cpm22b23-56k.dsk` in A:"
+        - "`zork.dsk` in B:"
+      app_disk: false
+      prompt: "B>"
+      commands:
+        - "ZORK1"
+      after:
+        - "At the story prompt, enter `LOOK`."
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      preparation:
+        - "Download `cpm22b23-56k.dsk` from [DeRamp’s CP/M 2.2B archive](https://deramp.com/downloads/altair/software/8_inch_floppy/CPM/CPM%202.2/CPM%202.2B/)."
+      startup:
+        - "At `A>`, enter `B:`."
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/zork.png"
+
+    - id: "creative-computing"
+      name: "Creative Computing BASIC games"
+      introduction: "Creative Computing’s third disk collects short BASIC programs from several genres, from Camel and Chase to ELIZA. A single menu lists the programs by filename, so you can switch from a game to a simulation without browsing the CP/M directory. Type the name shown in the menu and press Enter."
+      loading: "Boot MITS CP/M from the first 8-inch disk. It includes Microsoft BASIC, which loads the Creative Computing menu from the second drive."
+      profile: "floppy"
+      download: "https://deramp.com/downloads/altair/software/8_inch_floppy/CPM/CPM%202.2/Creative%20Computing%20Games%20Disk%203/BASICGAMES3-ALTAIR-8IN.DSK"
+      download_label: "BASICGAMES3-ALTAIR-8IN.DSK"
+      extract: false
+      disks:
+        - "`cpm22b23-56k.dsk` in A:"
+        - "`BASICGAMES3-ALTAIR-8IN.DSK` in B:"
+      app_disk: false
+      prompt: "B>"
+      commands:
+        - "A:MBASIC MENU"
+      after:
+        - "At the menu, type a program name and press Enter."
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      startup:
+        - "At `A>`, enter `B:`."
+      screenshot: "software/creative-computing.png"
+      preparation:
+        - "Download [cpm22b23-56k.dsk](https://deramp.com/downloads/altair/software/8_inch_floppy/CPM/CPM%202.2/CPM%202.2B/cpm22b23-56k.dsk) for the system disk."
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+
+    - id: "kill-the-bit"
+      name: "Kill the Bit"
+      introduction: "Dean McDaniel wrote Kill the Bit for the Altair in 1975. The upper address lamps form the entire display, and a missed light can leave another bit to catch on the next pass. Flip the switch beneath the lit lamp at the right moment, then flip it back before the pattern returns."
+      screenshot: "software/kill-the-bit.png"
+      loading: "The game displays bits on the upper address lamps and reads the sense switches. emuStudio’s Altair Panel supplies both."
+      profile: "panel"
+      download: "https://altairclone.com/downloads/front_panel/KILLBITS.HEX"
+      download_label: "the supplied image or package"
+      extract: false
+      startup:
+        - "In the execution toolbar, choose **Jump to address** and enter `0x0000`."
+        - "Open **Altair Panel**. Set A15–A8 down and click **Run**. Use the switches under the lamps to put out the moving bits."
+      loader: "`KILLBITS.HEX`"
+      load_address: "`0`"
+      entry_address: "`0x0000`"
+
+    - id: "pong"
+      name: "Pong (front panel)"
+      introduction: "This two-player Pong uses the Altair’s front panel as both display and controller. The ball is a single light that travels across the address lamps. Each player controls one switch at an end of the row. Time your switch movement to send the light back and keep the volley going."
+      screenshot: "software/pong.png"
+      loading: "This version uses the original front panel as the display and input. The Intel 8080 configuration includes that panel."
+      profile: "panel"
+      download: "https://altairclone.com/downloads/front_panel/PONG.HEX"
+      download_label: "the supplied image or package"
+      extract: false
+      startup:
+        - "In the execution toolbar, choose **Jump to address** and enter `0x0000`."
+        - "Open **Altair Panel** and click **Run**. Use A15 as the left paddle and A8 as the right paddle. Time your switch movement as the ball reaches your end."
+      loader: "`PONG.HEX`"
+      load_address: "`0`"
+      entry_address: "`0x0000`"
+
+    - id: "native-star-trek"
+      name: "Star Trek (MITS Disk BASIC)"
+      introduction: "The Star Trek program on the MITS Disk BASIC floppy opens by asking for a random number. That gives the voyage a starting point for the galaxy the Enterprise must explore. The serial terminal displays quadrants, sectors, and status reports. Enter command numbers to move, scan, and make other decisions."
+      loading: "The MITS bootstrap starts Disk BASIC from the 8-inch floppy. The example runs inside the interpreter and reads the program from that same disk."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`mbasic.dsk` in A:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      prompt: "OK"
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+        - "RUN \"STARTREK\""
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      after:
+        - "Enter a number at the random-number prompt to start the game."
+      screenshot: "software/native-star-trek.png"
+
+    - id: "native-3dttt"
+      name: "3-D Tic-Tac-Toe"
+      introduction: "This version of tic-tac-toe adds layers to the board. A winning line can pass through several layers, which makes the terminal diagrams and coordinate prompts part of the strategy. Ask for the instructions at the opening prompt, then enter the position you want on each turn."
+      loading: "The MITS bootstrap starts Disk BASIC from the 8-inch floppy. The example runs inside the interpreter and reads the program from that same disk."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`mbasic.dsk` in A:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      prompt: "OK"
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+        - "RUN \"3DTTT\""
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/native-3dttt.png"
+
+    - id: "native-rusrou"
+      name: "Russian Roulette"
+      introduction: "This short BASIC game uses a random result to decide the outcome of each fictional round. The entire game plays out as text. The terminal prints the situation and waits for a numbered choice, so each turn runs through the same brief prompt until you finish the game."
+      loading: "The MITS bootstrap starts Disk BASIC from the 8-inch floppy. The example runs inside the interpreter and reads the program from that same disk."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`mbasic.dsk` in A:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      prompt: "OK"
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+        - "RUN \"RUSROU\""
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/native-rusrou.png"
+
+    - id: "native-boxing"
+      name: "Boxing"
+      introduction: "`BOXING` is a three-round Olympic boxing game presented entirely in text. It begins by asking for your opponent’s name and uses that name in the play-by-play. Enter the requested choices at the terminal and follow the reports to see how each round goes."
+      loading: "The MITS bootstrap starts Disk BASIC from the 8-inch floppy. The example runs inside the interpreter and reads the program from that same disk."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`mbasic.dsk` in A:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      prompt: "OK"
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+        - "RUN \"BOXING\""
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/native-boxing.png"
+
+    - id: "native-bomber"
+      name: "Bomber"
+      introduction: "`BOMBER` is a text game set during World War II. The first menu lets you choose which side to play, then the program presents the mission as a series of terminal prompts. Enter the number for your choice and follow the on-screen options as the story advances."
+      loading: "The MITS bootstrap starts Disk BASIC from the 8-inch floppy. The example runs inside the interpreter and reads the program from that same disk."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`mbasic.dsk` in A:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      prompt: "OK"
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+        - "RUN \"BOMBER\""
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/native-bomber.png"
+
+    - id: "native-diamond"
+      name: "Diamond"
+      introduction: "`DIAMOND` is a small example of using a text terminal for graphics. It repeats characters across lines to draw a patterned diamond. At startup, enter an odd number from 5 to 31 to set the size and see how a change in input reshapes the output."
+      loading: "The MITS bootstrap starts Disk BASIC from the 8-inch floppy. The example runs inside the interpreter and reads the program from that same disk."
+      profile: "floppy"
+      download: "https://schorn.ch/cpm/zip/altsw.zip"
+      download_label: "the MITS software archive"
+      extract: true
+      disks:
+        - "`mbasic.dsk` in A:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      startup:
+        - "At the startup prompts, enter `61440`, `C`, `0`, `3`, and `2`."
+      prompt: "OK"
+      commands:
+        - "MOUNT 0"
+        - "FILES"
+        - "RUN \"DIAMOND\""
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/native-diamond.png"
+
+- category: "Programming tools"
+  programs:
+    - id: "ddtz27"
+      name: "DDTZ 2.7"
+      introduction: "DDTZ 2.7M is C. B. Falconer’s Z80 debugger. It can disassemble instructions, display memory and registers, and stop a program where you want to examine its state. Start `DDTZ27` and enter commands at the `-` prompt. The supplied `DDTZ27.DOC` lists the commands."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/tools.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`tools.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "DDTZ27"
+      after:
+        - "Use `TYPE DDTZ27.DOC` at the CP/M prompt for the command list."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/ddtz27.png"
+
+    - id: "job15"
+      name: "JOB 1.5"
+      introduction: "JOB runs batches of CP/M commands with arguments supplied when you launch them. It also has an interactive mode for entering several commands without first creating a job file. Enter `JOB15` at the CP/M prompt and try its `STAT` and `DIR` example to see two commands run in sequence."
+      loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/tools.zip"
+      download_label: "the software archive"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+        - "`tools.dsk` in B:"
+      app_disk: true
+      prompt: "B>"
+      commands:
+        - "JOB15"
+      after:
+        - "At `B>`, enter `JOB15 STAT|DIR` to queue two example commands. Use `TYPE JOB.DOC` for batch syntax."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/job15.png"
+
+    - id: "m80"
+      name: "Microsoft M80"
+      introduction: "Microsoft’s Macro-80 assembler turns 8080 or Z80 source into relocatable files that a linker can combine. Its command line describes both the source and the outputs, so you can request a listing as part of a build. Enter the source and output names at `*`, or supply them when you start `M80` from CP/M."
+      loading: "Schorn’s CP/M boot disk already includes this program. Load CP/M through the Altair floppy bootstrap, then start the program from drive A:."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "M80"
+      after:
+        - "At the assembler prompt, supply `output=source` for your source file. Use `Ctrl+C` to return to CP/M."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/m80.png"
+
+    - id: "l80"
+      name: "Microsoft L80"
+      introduction: "Microsoft’s Link-80 combines relocatable object files and libraries into a CP/M program. It is the last stage in several of the compiler examples in this guide, so the link command is where you name the libraries a program needs. Type the filename and options at `*`, or pass them on the CP/M command line."
+      loading: "Schorn’s CP/M boot disk already includes this program. Load CP/M through the Altair floppy bootstrap, then start the program from drive A:."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "L80"
+      after:
+        - "At the linker prompt, enter a link command for the object and libraries you want to use."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/l80.png"
+
+    - id: "ddt"
+      name: "DDT"
+      introduction: "Digital Research’s Dynamic Debugging Tool lets you see what an 8080 program is doing one instruction at a time. It can display memory as bytes or disassemble the same bytes as instructions. At `-`, enter `D0000,000F` for a 16-byte dump starting at address zero."
+      loading: "Schorn’s CP/M boot disk already includes this program. Load CP/M through the Altair floppy bootstrap, then start the program from drive A:."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "DDT"
+        - "D0000,000F"
+      after:
+        - "Use `Ctrl+C` to exit."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/ddt.png"
+
+    - id: "ddtz"
+      name: "DDTZ"
+      introduction: "DDTZ adapts the familiar DDT interface to the Z80, so its disassembly can show instructions beyond the 8080 set. The opening screen labels this disk’s version `DDT/Z`. Enter commands at `>` to inspect memory or registers. Try `D0000,000F` for a small memory dump."
+      loading: "Schorn’s CP/M boot disk already includes this program. Load CP/M through the Altair floppy bootstrap, then start the program from drive A:."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "DDTZ"
+        - "D0000,000F"
+      after:
+        - "Use `Ctrl+C` to exit."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/ddtz.png"
+
+    - id: "sid"
+      name: "SID"
+      introduction: "Digital Research’s Symbolic Instruction Debugger can connect a machine address to a symbol from the program you are debugging. That makes a session easier to follow when you have both the executable and its symbol information. At `#`, enter `D` to display memory or use the debugger’s commands to step through the program."
+      loading: "Schorn’s CP/M boot disk already includes this program. Load CP/M through the Altair floppy bootstrap, then start the program from drive A:."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "SID"
+      after:
+        - "At `#`, enter `D` to display memory. Use `Ctrl+C` to exit."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/sid.png"
+
+    - id: "zsid"
+      name: "ZSID"
+      introduction: "ZSID brings Digital Research’s symbolic debugger to Z80 programs under CP/M. It lets you follow machine instructions while using the program’s symbol information to keep track of addresses. At the `#` prompt, use `D` to display memory, then try the register and single-step commands when you have a program loaded."
+      loading: "Schorn’s CP/M boot disk already includes this program. Load CP/M through the Altair floppy bootstrap, then start the program from drive A:."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "ZSID"
+      after:
+        - "At `#`, enter `D` to display memory. Use `Ctrl+C` to exit."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/zsid.png"
+
+    - id: "pip"
+      name: "PIP"
+      introduction: "CP/M’s Peripheral Interchange Program works with both disk files and named devices. That lets it copy a file to another drive or send the text to `CON:`, the console. At `*`, type the destination first and the source after `=`, for example `CON:=README.TXT` for a file on the current disk."
+      loading: "Schorn’s CP/M boot disk already includes this program. Load CP/M through the Altair floppy bootstrap, then start the program from drive A:."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "PIP"
+      after:
+        - "At the `*` prompt, enter `CON:=filename` for a text file listed by `DIR`. Press Enter on an empty line to exit."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/pip.png"
+
+    - id: "stat"
+      name: "STAT"
+      introduction: "STAT reports how much room is left on a CP/M disk and lets you inspect file and device attributes. Its output also shows whether the current drive is writable, which helps before you try to copy a file to it. Enter `STAT` for an overview or `STAT A:` for the available space on drive A:."
+      loading: "Schorn’s CP/M boot disk already includes this program. Load CP/M through the Altair floppy bootstrap, then start the program from drive A:."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "STAT"
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/stat.png"
+
+    - id: "simh-read"
+      name: "SIMH R"
+      introduction: "SIMH’s `R` utility imports a host file into the current CP/M disk. It talks to the SIMH pseudo device and uses the paper tape device for the transfer. Give it a filename such as `HELLO.BAS` from emuStudio’s working directory. It reports the amount written, and `DIR` can confirm that the guest file is there."
+      loading: "Boot the Schorn CP/M disk. Its transfer utilities call the SIMH pseudo device, which uses the connected PTR/PTP to move bytes between CP/M and the host."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "R HELLO.BAS"
+        - "DIR HELLO.BAS"
+      after:
+        - "Before starting emuStudio, put `HELLO.BAS` in its working directory. Work on a copy of the CP/M disk."
+      preparation:
+        - "Put `HELLO.BAS` in emuStudio’s working directory and use a writable copy of `cpm2.dsk`."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/simh-read.png"
+      troubleshooting:
+        - "**`R` cannot find `HELLO.BAS`.** Put it in the directory emuStudio was started from. If `R HELLO.BAS` runs but `DIR HELLO.BAS` stays empty, check that the current CP/M drive is writable and SIMH pseudo is connected to PTR/PTP."
+
+    - id: "simh-write"
+      name: "SIMH W"
+      introduction: "SIMH’s `W` utility exports a CP/M file to the host. The guest passes the bytes through the SIMH pseudo device and paper tape device, then reports where it wrote the result. Enter `W HELLO.BAS` at the CP/M prompt and look for the file in emuStudio’s working directory."
+      loading: "Boot the Schorn CP/M disk. Its transfer utilities call the SIMH pseudo device, which uses the connected PTR/PTP to move bytes between CP/M and the host."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "W HELLO.BAS"
+      after:
+        - "Put `HELLO.BAS` on the CP/M disk first. Find the exported file in emuStudio’s working directory."
+      preparation:
+        - "Put `HELLO.BAS` on a working copy of the CP/M disk and start emuStudio in the folder where you want the export."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/simh-write.png"
+
+    - id: "simh-hdir"
+      name: "SIMH HDIR"
+      introduction: "HDIR was supplied with the SIMH host utilities alongside `R` and `W`. It asks the emulator to list files in the host working directory, which can help you find a filename before trying an import. Launch it by typing `HDIR` from CP/M."
+      loading: "Schorn’s CP/M boot disk already includes this program. Load CP/M through the Altair floppy bootstrap, then start the program from drive A:."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "HDIR"
+      after:
+        - "Some releases of `HDIR` report `Interface V003 or above required` in emuStudio."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      status: "The archived `HDIR` reports `Interface V003 or above required` in emuStudio."
+
+    - id: "do"
+      name: "DO"
+      introduction: "DO runs CP/M command scripts with arguments, so one `.SUB` file can build several different source programs. The BASIC and other compiler packages include scripts that show the stages of a build. At the CP/M prompt, type `DO` followed by the script name and the arguments it expects."
+      loading: "Schorn’s CP/M boot disk already includes this program. Load CP/M through the Altair floppy bootstrap, then start the program from drive A:."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "DO"
+      after:
+        - "Use `TYPE C.SUB` on an application disk before passing a supplied script to `DO`. Work on a copy of the disk."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/do.png"
+
+    - id: "submit"
+      name: "SUBMIT"
+      introduction: "SUBMIT turns the lines of a `.SUB` file into a batch of CP/M commands. CP/M runs those commands in order, just as if you had typed them at the drive prompt. The recipe uses a one-line job that runs `STAT`. Start it with `SUBMIT DEMO` and watch the command appear."
+      loading: "Schorn’s CP/M boot disk already includes this program. Load CP/M through the Altair floppy bootstrap, then start the program from drive A:."
+      profile: "z80"
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      download_label: "Schorn’s CP/M 2.2"
+      extract: true
+      disks:
+        - "`cpm2.dsk` in A:"
+      app_disk: false
+      prompt: "A>"
+      commands:
+        - "SUBMIT DEMO"
+      after:
+        - "Check the free space in the `STAT` output."
+      loader: "`media/altair8800/boot/mdbl.bin`"
+      load_address: "`0xFF00`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/submit.png"
+      preparation:
+        - "Create a text file named `DEMO.SUB` containing the line `STAT` followed by a CRLF line ending."
+        - "Copy `DEMO.SUB` to a working copy of `cpm2.dsk` with the [88-DCDD disk tool](88-dcdd#example-files-readingwriting)."
+
+    - id: "programming-system-ii"
+      name: "MITS Programming System II"
+      introduction: "MITS Programming System II provides a monitor, editor, assembler, and debugger for 8080 assembly. The floppy edition can load a numbered workspace that includes the tools and the memory they work on, and its demo disk even has a BASIC workspace with Chase. Choose a workspace at startup, then enter monitor commands such as `EDT` or `AM2`."
+      screenshot: "software/programming-system-ii.png"
+      loading: "The ROM contains the monitor and loads workspace overlays from the floppy. The tape edition’s `PS2-EDT.BIN`, `PS2-ASM.BIN`, `PS2-AM2.BIN`, and `PS2-DBG.BIN` are monitor-load records and need their tape loader."
+      profile: "floppy"
+      download: "https://altairclone.com/downloads/mits_programming_package/floppy_drive_support/"
+      download_label: "the supplied image or package"
+      extract: false
+      disks:
+        - "`PS2DEMO.DSK` in A:"
+      startup:
+        - "At `Workspace #:`, press `4` for the editor and AM2, `3` for the debugger and AM2, or `2` for 8K BASIC and Chase."
+        - "After the workspace loads, use `EDT`, `I`, the source text, `Ctrl+Z`, and `E` to edit a file. Use `EDT(R)` to reopen it."
+        - "Enter `AM2` to assemble and `EOA` to return to the monitor."
+      after:
+        - "See the [disk package instructions](https://altairclone.com/downloads/mits_programming_package/floppy_drive_support/ReadMe.pdf) for the demo workspaces and memory layout."
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      loader: "`PS2PROM.HEX`"
+      load_address: "`0`"
+      entry_address: "`0xF000`"
+      status: "emuStudio reaches the workspace prompt on the supplied demonstration disk. Loading a workspace beyond that prompt still needs verification."
+
+    - id: "turmon"
+      name: "TURMON"
+      introduction: "MITS’s Turnkey Monitor fits into a small ROM near the top of the Altair’s memory. It gives you a terminal prompt for tasks that could otherwise be done with the front panel. At `.`, use `M` with an octal address to see a memory byte or `J` to start a program."
+      screenshot: "software/turmon.png"
+      loading: "TURMON normally resides in a ROM at `0xFD00`. Load the Intel HEX image into emulator memory at the addresses recorded in the file."
+      profile: "serial-rom"
+      download: "https://altairclone.com/downloads/roms/TURMON.HEX"
+      download_label: "the supplied image or package"
+      extract: false
+      startup:
+        - "At `.`, type `M000000` to inspect address zero. Use `J` with an octal address to jump."
+      loader: "`TURMON.HEX`"
+      load_address: "`0`"
+      entry_address: "`0xFD00`"
+
+    - id: "turmonh"
+      name: "TURMONH"
+      introduction: "TURMONH adapts the MITS Turnkey Monitor for people working with hexadecimal addresses and data. It starts at the same address as TURMON and keeps the familiar serial prompt. Enter `M0000` to examine the first byte of memory, or use `J` with a hexadecimal address to transfer control."
+      screenshot: "software/turmonh.png"
+      loading: "This monitor uses the same ROM address as TURMON and keeps its hexadecimal command syntax in the ROM image."
+      profile: "serial-rom"
+      download: "https://altairclone.com/downloads/roms/TURMONH.HEX"
+      download_label: "the supplied image or package"
+      extract: false
+      startup:
+        - "At `.`, type `M0000` to inspect address zero. Use `J` with a hexadecimal address to jump."
+      loader: "`TURMONH.HEX`"
+      load_address: "`0`"
+      entry_address: "`0xFD00`"
+
+    - id: "altair-monitor"
+      name: "Altair Monitor"
+      introduction: "Mike Douglas’s Altair Monitor, or ALTMON, provides a serial command prompt for inspecting memory, loading programs, and starting them. Version 1.1 can accept Intel HEX records over either port of an Altair 2SIO. At `*`, type a monitor command with the address or port it calls for. [ALTMON manual](https://altairclone.com/downloads/roms/Altair%20Monitor/Altair%20Monitor.pdf)"
+      screenshot: "software/altair-monitor.png"
+      loading: "The monitor is a ROM image. Load its Intel HEX records at their recorded addresses and start the monitor at `0xF800`."
+      profile: "serial-rom"
+      download: "https://altairclone.com/downloads/roms/Altair%20Monitor/ALTMON.HEX"
+      download_label: "the supplied image or package"
+      extract: false
+      startup:
+        - "Use the commands in the [Altair Monitor manual](https://altairclone.com/downloads/roms/Altair%20Monitor/Altair%20Monitor.pdf)."
+      loader: "`ALTMON.HEX`"
+      load_address: "`0`"
+      entry_address: "`0xF800`"
+
+- category: "Diagnostics"
+  programs:
+    - id: "tst8080"
+      name: "8080 CPU Diagnostic"
+      introduction: "Microcosm Associates’ 8080/8085 diagnostic is commonly called the Kelly Smith test. It checks instruction behavior and returns to CP/M when the short run is complete. Start `TST8080` from the disk that holds it and look for the result `CPU IS OPERATIONAL`."
+      loading: "Boot MITS CP/M from the first 8-inch disk. Keep the diagnostic on a separate CP/M data disk so the system disk has room to boot and load the test."
+      profile: "floppy"
+      download: "https://altairclone.com/downloads/cpu_tests/TST8080.COM"
+      download_label: "TST8080.COM from the Altair CPU diagnostics archive"
+      disks:
+        - "`cpm22b23-56k.dsk` in A:"
+        - "`cpu-tests.dsk` in B:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      prompt: "B>"
+      commands:
+        - "TST8080"
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/tst8080.png"
+      startup:
+        - "At `A>`, enter `B:`."
+      before_machine:
+        - "Download the [MITS CP/M 2.2B system disk](https://deramp.com/downloads/altair/software/8_inch_floppy/CPM/CPM%202.2/CPM%202.2B/cpm22b23-56k.dsk)."
+        - "From the emuStudio installation directory, run `bin/88-dcdd -f cpm3-altair8-deramp -i cpu-tests.dsk cpmfs format` to create a new data disk."
+        - "Run `bin/88-dcdd -f cpm3-altair8-deramp -i cpu-tests.dsk cpmfs copy /path/to/TST8080.COM cpm://TST8080.COM`."
+
+    - id: "8080pre"
+      name: "8080 Preliminary CPU Test"
+      introduction: "Ian Bartholomew and Frank Cringles supplied this preliminary test to check basic execution before running their full 8080/8085 exerciser. It finishes with a short completion message on the terminal. Run `8080PRE` at the CP/M prompt and look for `8080 Preliminary tests complete`."
+      loading: "Boot MITS CP/M from the first 8-inch disk. Keep the diagnostic on a separate CP/M data disk so the system disk has room to boot and load the test."
+      profile: "floppy"
+      download: "https://altairclone.com/downloads/cpu_tests/8080PRE.COM"
+      download_label: "8080PRE.COM from the Altair CPU diagnostics archive"
+      disks:
+        - "`cpm22b23-56k.dsk` in A:"
+        - "`cpu-tests.dsk` in B:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      prompt: "B>"
+      commands:
+        - "8080PRE"
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/8080pre.png"
+      startup:
+        - "At `A>`, enter `B:`."
+      before_machine:
+        - "Download the [MITS CP/M 2.2B system disk](https://deramp.com/downloads/altair/software/8_inch_floppy/CPM/CPM%202.2/CPM%202.2B/cpm22b23-56k.dsk)."
+        - "From the emuStudio installation directory, run `bin/88-dcdd -f cpm3-altair8-deramp -i cpu-tests.dsk cpmfs format` to create a new data disk."
+        - "Run `bin/88-dcdd -f cpm3-altair8-deramp -i cpu-tests.dsk cpmfs copy /path/to/8080PRE.COM cpm://8080PRE.COM`."
+
+    - id: "8080exer"
+      name: "8080 Exerciser"
+      introduction: "The 8080 exerciser runs instruction groups through many combinations of operands and flags. It condenses their results into checksums so you can compare an emulator with a real processor. Start `8080EXER` from CP/M, then compare the reported CRCs with the reference results, including groups the program labels as errors."
+      loading: "Boot MITS CP/M from the first 8-inch disk. Keep the diagnostic on a separate CP/M data disk so the system disk has room to boot and load the test."
+      profile: "floppy"
+      download: "https://altairclone.com/downloads/cpu_tests/8080EXER.COM"
+      download_label: "8080EXER.COM from the Altair CPU diagnostics archive"
+      disks:
+        - "`cpm22b23-56k.dsk` in A:"
+        - "`cpu-tests.dsk` in B:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      prompt: "B>"
+      commands:
+        - "8080EXER"
+      after:
+        - "A full run can take hours. Use the [test notes](https://altairclone.com/downloads/cpu_tests/%2BREADME.TXT) to interpret the CRCs."
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/8080exer.png"
+      startup:
+        - "At `A>`, enter `B:`."
+      before_machine:
+        - "Download the [MITS CP/M 2.2B system disk](https://deramp.com/downloads/altair/software/8_inch_floppy/CPM/CPM%202.2/CPM%202.2B/cpm22b23-56k.dsk)."
+        - "From the emuStudio installation directory, run `bin/88-dcdd -f cpm3-altair8-deramp -i cpu-tests.dsk cpmfs format` to create a new data disk."
+        - "Run `bin/88-dcdd -f cpm3-altair8-deramp -i cpu-tests.dsk cpmfs copy /path/to/8080EXER.COM cpm://8080EXER.COM`."
+
+    - id: "8080exm"
+      name: "8080 Exerciser (with expected CRCs)"
+      introduction: "This modified 8080 exerciser includes the expected checksums from a real processor. That lets it report pass or fail as each instruction group completes. Start `8080EXM` from CP/M and watch the results appear. Allow time for the larger groups, which check many combinations of inputs and flags."
+      loading: "Boot MITS CP/M from the first 8-inch disk. Keep the diagnostic on a separate CP/M data disk so the system disk has room to boot and load the test."
+      profile: "floppy"
+      download: "https://altairclone.com/downloads/cpu_tests/8080EXM.COM"
+      download_label: "8080EXM.COM from the Altair CPU diagnostics archive"
+      disks:
+        - "`cpm22b23-56k.dsk` in A:"
+        - "`cpu-tests.dsk` in B:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      prompt: "B>"
+      commands:
+        - "8080EXM"
+      after:
+        - "A full run can take hours. Use the [test notes](https://altairclone.com/downloads/cpu_tests/%2BREADME.TXT) to interpret the CRCs."
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/8080exm.png"
+      startup:
+        - "At `A>`, enter `B:`."
+      before_machine:
+        - "Download the [MITS CP/M 2.2B system disk](https://deramp.com/downloads/altair/software/8_inch_floppy/CPM/CPM%202.2/CPM%202.2B/cpm22b23-56k.dsk)."
+        - "From the emuStudio installation directory, run `bin/88-dcdd -f cpm3-altair8-deramp -i cpu-tests.dsk cpmfs format` to create a new data disk."
+        - "Run `bin/88-dcdd -f cpm3-altair8-deramp -i cpu-tests.dsk cpmfs copy /path/to/8080EXM.COM cpm://8080EXM.COM`."
+
+    - id: "cputest"
+      name: "Supersoft 8080 CPU Test"
+      introduction: "Supersoft’s Diagnostics II CPU test prints letters as successive checks pass. It then identifies the CPU family and begins a separate timing phase, which takes about two minutes on a 2 MHz 8080. Start `CPUTEST` at the CP/M prompt and let the timing phase finish before reading the final result."
+      loading: "Boot MITS CP/M from the first 8-inch disk. Keep the diagnostic on a separate CP/M data disk so the system disk has room to boot and load the test."
+      profile: "floppy"
+      download: "https://altairclone.com/downloads/cpu_tests/CPUTEST.COM"
+      download_label: "CPUTEST.COM from the Altair CPU diagnostics archive"
+      disks:
+        - "`cpm22b23-56k.dsk` in A:"
+        - "`cpu-tests.dsk` in B:"
+      sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
+      prompt: "B>"
+      commands:
+        - "CPUTEST"
+      loader: "[`DBL.HEX`](https://altairclone.com/downloads/roms/DBL.HEX)"
+      load_address: "`0`"
+      entry_address: "`0xFF00`"
+      screenshot: "software/cputest.png"
+      startup:
+        - "At `A>`, enter `B:`."
+      before_machine:
+        - "Download the [MITS CP/M 2.2B system disk](https://deramp.com/downloads/altair/software/8_inch_floppy/CPM/CPM%202.2/CPM%202.2B/cpm22b23-56k.dsk)."
+        - "From the emuStudio installation directory, run `bin/88-dcdd -f cpm3-altair8-deramp -i cpu-tests.dsk cpmfs format` to create a new data disk."
+        - "Run `bin/88-dcdd -f cpm3-altair8-deramp -i cpu-tests.dsk cpmfs copy /path/to/CPUTEST.COM cpm://CPUTEST.COM`."
+
+- category: "Other hardware and configurations"
+  programs:
+    - id: "mpm"
+      name: "MP/M II"
+      introduction: "Digital Research’s MP/M II brings multitasking and multiple user consoles to the CP/M family. Several people can run jobs at the same time and work on shared disks, each from their own keyboard and screen. The package here includes a system floppy and a separate hard-disk image for the multi-terminal setup."
+      download: "https://schorn.ch/cpm/zip/mpm.zip"
+      requirements: "The Schorn setup uses `mpm.dsk`, SIMH `i.dsk`, a common boundary of `0xB000`, and four Telnet terminals. This setup needs a multi-terminal SIO configuration."
+
+    - id: "cpnet"
+      name: "CP/NET"
+      introduction: "Digital Research’s CP/NET lets a CP/M workstation use resources on a network server. A program can work with a remote disk through an assigned drive letter using its usual file commands. This archive contains the client and server disks, so the two ends of the connection are both represented."
+      download: "https://schorn.ch/cpm/zip/cpnet.zip"
+      requirements: "The package requires the SIMH NET socket device for the client and server."
+
+    - id: "cpnos"
+      name: "CPNOS"
+      introduction: "CPNOS is the small operating system a CP/NET workstation can load to work with a server. It gives the workstation access to the server’s disks and services while commands still come from the local terminal. The distribution includes the workstation system as a separate memory image."
+      download: "https://schorn.ch/cpm/zip/cpnet.zip"
+      requirements: "The workstation uses `cpnos.bin` and requires the SIMH NET socket device."
+
+    - id: "compupro-cpm-plus"
+      name: "CompuPro CP/M Plus"
+      introduction: "This CP/M Plus distribution was built for the CompuPro S-100 system. Its images include both banked and nonbanked boot configurations, reflecting the hardware combinations a CP/M 3 vendor could supply. Once booted on a matching system, the familiar CP/M prompt lets you browse disks and start programs."
+      download: "https://schorn.ch/cpm/zip/cpmplus.zip"
+      requirements: "Use a configuration with the I8272 controller, DISK1A/DISK2, SystemSupport1 serial devices, and ImageDisk media."
+
+    - id: "ucsd-pascal"
+      name: "UCSD Pascal II.0"
+      introduction: "UCSD Pascal compiles programs into p-code for a portable virtual machine. Its environment opens a command menu for activities such as editing, compiling, and managing files. Use the Filer to inspect the available volumes. The archive also preserves source disks from the Pascal system."
+      download: "https://schorn.ch/cpm/zip/ucsd.zip"
+      requirements: "The package uses `ucsd.dsk` in floppy drive 4 and `dsk0.dsk` and `dsk1.dsk` as SIMH hard disks, then `PASCAL`. The additional compressed source disks use UCSD’s volume format. See the [additional source disks](https://schorn.ch/cpm/zip/ucsddsk.zip)."
+
+    - id: "apple-ii-cpm"
+      name: "Apple II CP/M"
+      introduction: "On an Apple II, CP/M typically ran on a Z80 expansion card while using the Apple’s floppy hardware. The guest still had a CP/M drive-letter prompt and could run familiar applications. This image was laid out for the Apple II disk mapping, so the matching machine configuration is part of the setup."
+      download: "https://schorn.ch/cpm/zip/cpm2.zip"
+      requirements: "`appleiicpm.dsk` uses Apple II disk mapping."
+
+    - id: "jrt-pascal"
+      name: "JRT Pascal 3.0"
+      introduction: "JRT Pascal is a Pascal compiler for CP/M. It takes source files and compiler commands through the terminal, then gives you build output to inspect in the same session. This distribution preserves the compiler on ImageDisk media, which records information about the original floppy format alongside its sector data."
+      download: "https://schorn.ch/altair_6.php"
+      requirements: "`JRTPAS30.IMD` and the `128sssd.imd` image use ImageDisk format and need the corresponding controller and disk mapping."
+
+    - id: "other-s100-os"
+      name: "CompuPro, Cromemco, North Star and Vector Graphic systems"
+      introduction: "CompuPro, Cromemco, North Star, and Vector Graphic built machines around the S-100 bus with their own combinations of processors, floppy controllers, and consoles. Each distribution’s operating system knows how to use that hardware through its BIOS or drivers. Start with the documentation for the named machine and its original command environment."
+      download: "https://schorn.ch/altair_5.php"
+      requirements: "Match the package to its original processor and disk controller. The standard Altair 88-DCDD configuration uses a different layout."
+
+    - id: "other-cpu-os"
+      name: "CP/M-86, 86-DOS, MS-DOS and CP/M-68K"
+      introduction: "CP/M-86, 86-DOS, and MS-DOS belong to the 8086 family, while CP/M-68K targets the Motorola 68000. Their command lines show the variety of disk environments that followed early 8-bit systems. You enter commands at the terminal once the corresponding processor and machine have booted."
+      download: "https://schorn.ch/altair_5.php"
+      requirements: "These binaries require their respective CPU and machine configuration."
+
+    - id: "north-star-icom"
+      name: "North Star, Tarbell and iCOM disks"
+      introduction: "North Star, Tarbell, and iCOM supplied alternative disk controllers for S-100 systems. Each controller expects a particular sector layout and boot loader, so two files called `.dsk` can represent quite different floppies. Choose the controller specified by the archive, then use the commands supplied with its disk operating system."
+      download: "https://deramp.com/downloads/altair/software/"
+      requirements: "Use the original North Star, Tarbell, or iCOM controller type. The file extension alone does not identify a usable 88-DCDD image."
+
+    - id: "mits-basic-tape"
+      name: "MITS BASIC 1.0 and other tape releases"
+      introduction: "Paper tape was an original way to deliver MITS BASIC before a floppy setup was common. A small loader reads the tape into memory, then the BASIC interpreter takes over the serial terminal. At the interpreter prompt, enter numbered statements to build a program or use a direct command to get an immediate result."
+      download: "https://deramp.com/downloads/altair/software/papertape_cassette/"
+      requirements: "A tape edition uses the matching loader, switch settings and cassette or tape-reader interface. Use the archive’s loader notes for the exact tape. The disk and memory-image editions in this guide have verified startup paths."
+
+    - id: "peripheral-software"
+      name: "Cassette, printer, music and speech programs"
+      introduction: "These programs use the Altair to operate devices such as printers, cassette interfaces, synthesizers, and speech boards. Output can be printed, recorded on cassette, or heard as sound. The program’s manual identifies which device it uses and how to operate it."
+      download: "https://deramp.com/downloads/altair/software/"
+      requirements: "Check the original device and port assignments before choosing a configuration."
+
+    - id: "hardware-transfer"
+      name: "Hardware disk and serial utilities"
+      introduction: "These utilities move software between physical disks or through the Altair’s serial interfaces. Some are small programs loaded at a fixed address so they can be used to prepare a floppy before an operating system is available. Use the source or manual to identify the controller and the commands or switches the utility expects."
+      download: "https://deramp.com/downloads/altair/software/utilities/"
+      requirements: "Use the device, I/O ports, and load address required by the specific utility."
+
+    - id: "cuter"
+      name: "CUTER for Altair"
+      introduction: "CUTER is a compact monitor that can load and start programs on an 8080 machine. Altair ports adapt its terminal and tape routines to specific MITS interface cards. At the monitor prompt, use the commands for the build you have selected to inspect memory, load code, or transfer control."
+      download: "https://altairclone.com/downloads/roms/CUTER%20for%20Altair/"
+      requirements: "The archive contains builds with different I/O and origin settings. Use the address and console setup in the source for your build."
+
+    - id: "improved-roms"
+      name: "Eberhard loader and monitor ROMs"
+      introduction: "Martin Eberhard’s replacements update the startup ROMs used with MITS controllers. His CDBL can distinguish an 8-inch floppy from a minidisk when booting, which lets one ROM support both formats. Choose the ROM for your controller. For a monitor release, enter its commands at the serial terminal. [Eberhard’s PROM notes](https://altairclone.com/downloads/roms/M%20Eberhard%20Improved%20ROMs/Altair%20PROMs%20and%20Improvements.pdf)"
+      download: "https://altairclone.com/downloads/roms/M%20Eberhard%20Improved%20ROMs/"
+      requirements: "Use the controller, ROM address, and console settings documented with the selected ROM."

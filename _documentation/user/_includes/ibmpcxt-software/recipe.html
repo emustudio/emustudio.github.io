@@ -1,0 +1,73 @@
+{% assign program = include.program %}
+{% assign media = site.data.ibmpcxt-software.media %}
+{% assign disk_a = media[program.drive_a] %}
+{% assign disk_b = media[program.drive_b] %}
+{% assign picture = program.picture | default: program.id %}
+<article id="run-{{ program.id }}" data-category="{{ include.category | escape }}" data-software="{{ program.name | escape }}" markdown="1">
+
+{% for anchor in program.anchors -%}
+<span id="{{ anchor }}"></span>
+{% endfor -%}
+
+## How to run {{ program.name }} in IBM PC/XT (5160)
+
+{{ program.introduction }}
+
+<img src="{{ '/assets/ibmpcxt/software/' | append: picture | append: '.png' | relative_url }}" alt="{{ program.alt | escape }}" loading="lazy">
+
+{{ program.loading }}
+
+{% if program.custom -%}
+{% include ibmpcxt-software/hello.html %}
+{% else -%}
+{% for step in program.prepare -%}
+- {{ step }}
+{% endfor -%}
+{% if program.source -%}
+- Open **IBM PC/XT (5160)**. Use the preset’s **CGA** display.
+- Copy `examples/ibm-pc-xt/{{ program.source }}` from the emuStudio installation to a writable folder and open the copy in the **Source code editor**.
+- Click **Save & Compile source file**.
+- Switch to **Emulator**, double-click **PC Display**, and click **Run**. Click inside the monitor to give it keyboard focus.
+{% else -%}
+{% if program.original_bios -%}
+- Get a raw IBM 5160 BIOS image from your hardware, such as the November 8, 1982 revision.
+{% else -%}
+- Download [GLaBIOS 0.4.2 for the XT 5160 (8088)](https://github.com/640-KB/GLaBIOS/releases/download/v0.4.2/GLABIOS_0.4.2_8X.ROM).
+{% endif -%}
+- Obtain the [{{ disk_a.name }}]({{ disk_a.url }}) as a {{ disk_a.size }} [raw image](#get-the-bios-and-system-diskette).
+{% if disk_b.url -%}
+- Obtain the [{{ disk_b.name }}]({{ disk_b.url }}) as a {{ disk_b.size }} [raw image](#get-the-bios-and-system-diskette).
+{% endif -%}
+{% if program.fixed_disk -%}
+- Get a raw 8 KiB IBM Xebec option ROM from your adapter. Make a new image with Python 3 using `python3 -c "open('xt-fixed.img', 'xb').truncate(10653696)"`.
+{% endif -%}
+- Open **IBM PC/XT (5160)** and select **Emulator**.
+- Select **IBM PC/XT motherboard** → **Show settings…**. Browse to the BIOS under **System BIOS ROM**, then click **Save**.
+- In **PC Floppy Disk** → **Show settings…**, select **A:**, set **Disk size** to **{{ disk_a.size }}**, browse to the {{ disk_a.name }}, leave **Write-protect image** selected, and click **Save**.
+{% if disk_b -%}
+- In **PC Floppy Disk** settings, select **B:**, set **Disk size** to **{{ disk_b.size }}**, and browse to {{ disk_b.name }}. {% if disk_b.writable %}Clear **Write-protect image**{% else %}Keep **Write-protect image** selected{% endif %} and click **Save**.
+{% endif -%}
+{% if program.fixed_disk -%}
+- In **PC Hard Disk** settings, open **Connection with CPU** and browse to the **Option ROM**. In **Drive settings**, select **Drive 0** and **10 MB**, browse to `xt-fixed.img`, and clear **Write-protect image**.
+- Click **Save**, then close and reopen the virtual computer to load the option ROM.
+{% endif -%}
+- In **Emulator**, double-click **PC Display**. Click **Reset**, then **Run**, and focus the monitor.
+{% if program.startup -%}
+- {{ program.startup }}
+{% endif -%}
+- At the date and time prompts, press **Enter** to accept the values shown.
+{% if program.partition -%}
+- At `A>`, enter `FDISK`. Select **1. Create DOS Partition**, then enter **Y** to use the whole disk and make the partition active.
+- Leave the DOS diskette in **A:** and press a key when FDISK asks for it. If the machine stays at the FDISK screen, click **Reset**, then **Run**.
+{% endif -%}
+{% if program.format -%}
+- Press **Enter** at both startup prompts. At `A>`, enter `FORMAT E: /S`.
+- When asked to begin formatting **E:**, press **Enter**. Wait for **System transferred** and the `A>` prompt.
+{% endif -%}
+{% endif -%}
+{% for step in program.steps -%}
+- {{ step }}
+{% endfor %}
+{% endif %}
+
+</article>

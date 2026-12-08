@@ -333,7 +333,7 @@ Run the installed `bin/88-dcdd` launcher from any working directory. On Windows,
 To use a different catalog with the command-line tool, pass `-F FILE` or `--format-file FILE`.
 
 Run `bin/88-dcdd -l` to list profile IDs. Choose a profile for the specific image, since disks running the same
-version of CP/M can use different layouts.
+version of CP/M can use different layouts. A directory can look valid with the wrong profile.
 
 | Image | Profile |
 |:--|:--|
@@ -343,7 +343,7 @@ version of CP/M can use different layouts.
 | DeRamp's 8-inch CP/M 3 system images | `cpm3-altair8-deramp` |
 | DeRamp's 5.25-inch CP/M 2.2 minidisk `CPM56K-1.DSK` | `cpm2-altair-minidisk-deramp` |
 
-### Transfer files {#example-files-readingwriting}
+### Moving host files into CP/M {#example-files-readingwriting}
 
 Stop emulation and unmount the image before editing it on the host. Work on a writable copy. The tool opens
 existing images for reading and writing, including when you list or extract files.
@@ -362,6 +362,17 @@ bin/88-dcdd -f cpm2-simh -i altcpm-work.dsk cpmfs copy cpm://HELLO.TXT ./HELLO-e
 Copy supports files spanning multiple directory extents. It checks free allocation blocks and directory entries
 before writing. A failed copy returns a nonzero exit status. Add `--help` after `cpmfs` to see the other file
 commands. `cpm` is an alias for `cpmfs`.
+
+For a working copy of the `cpm2.dsk` image from Peter Schorn, use `cpm3-simh` to import a BASIC program.
+
+```sh
+bin/88-dcdd -f cpm3-simh -i /path/to/cpm2-work.dsk cpmfs ls
+bin/88-dcdd -f cpm3-simh -i /path/to/cpm2-work.dsk cpmfs copy /path/to/HELLO.BAS cpm://HELLO.BAS
+```
+
+You can also use [`cpmtools`](https://www.moria.de/~michael/cpmtools/) with a matching disk definition or use [R]({{ site.baseurl }}/altair8800/software#run-simh-read) and [W]({{ site.baseurl }}/altair8800/software#run-simh-write) from CP/M.
+
+To prepare a separate data disk in emuStudio, [create a blank CP/M image](#create-cpm-image) in **Drive settings**.
 
 ### Create a blank data disk
 
