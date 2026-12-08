@@ -2,6 +2,7 @@ name: Vale
 
 on:
   pull_request:
+    types: [opened]
     paths:
       - '_documentation/user/**/*.md'
       - '_documentation/developer/**/*.md'
