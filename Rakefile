@@ -41,6 +41,17 @@ end
 # ---------------------------------------------------------------------------
 
 namespace :lint do
+  desc 'Run Vale on both guides or on one guide (user or developer)'
+  task :prose, [:guide] do |_task, args|
+    guides = args[:guide] ? [args[:guide]] : DOC_SUBSITES
+    unless (guides - DOC_SUBSITES).empty? && args.extras.empty?
+      abort 'Choose user or developer, or omit the guide to lint both.'
+    end
+
+    sh 'vale', '--no-global', '--config=.vale.ini', '--glob=**/*.md',
+       *guides.map { |guide| File.join(DOC_SOURCE_DIR, guide) }
+  end
+
   desc 'Check that reference-style links in docs have {:target="_blank"}'
   task :target_blank do
     puts 'Lint: checking {:target="_blank"} on reference-style links …'

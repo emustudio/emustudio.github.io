@@ -1,0 +1,8 @@
+extends: existence
+message: "State the point directly. Consider removing '%s'."
+level: suggestion
+ignorecase: true
+tokens:
+  - it is important to note that
+  - it is worth noting that
+  - it should be noted that

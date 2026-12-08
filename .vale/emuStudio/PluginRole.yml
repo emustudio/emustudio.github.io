@@ -1,0 +1,6 @@
+extends: existence
+message: "Name the plugin interface the author must implement."
+level: suggestion
+ignorecase: true
+tokens:
+  - 'the interface for the plugin[\x27’]s role'

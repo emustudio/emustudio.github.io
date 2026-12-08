@@ -1,0 +1,7 @@
+extends: existence
+message: "Use 'application settings' for preferences that apply to emuStudio as a whole."
+level: suggestion
+ignorecase: true
+vocab: false
+tokens:
+  - 'emuStudio(?:[\x27’]s)? global (?:settings|preferences)'

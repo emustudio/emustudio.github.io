@@ -1,0 +1,8 @@
+extends: existence
+message: "Describe the current behavior. Keep the change history with its issue, pull request, or release notes."
+level: suggestion
+ignorecase: true
+tokens:
+  - this pull request
+  - this PR
+  - during this audit

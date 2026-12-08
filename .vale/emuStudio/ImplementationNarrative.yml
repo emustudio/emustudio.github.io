@@ -1,0 +1,7 @@
+extends: existence
+message: "Describe the user action, setting, or visible result. Put implementation details in the developer guide."
+level: suggestion
+ignorecase: true
+tokens:
+  - the implementation uses
+  - implementation class

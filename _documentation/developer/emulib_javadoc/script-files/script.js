@@ -263,7 +263,7 @@ function makeFilterWidget(sidebar, updateToc) {
         filterInput.addEventListener("input", function(e) {
             resetInput.style.visibility = filterInput.value ? "visible" : "hidden";
             const pattern = filterInput.value ? filterInput.value.trim()
-                .replace(/[\[\]{}()*+?.\\^$|]/g, '\\$&')
+                .replace(/[[\]{}()*+?.\\^$|]/g, '\\$&')
                 .replace(/\s+/g, ".*") : "";
             const filter = new RegExp(pattern, "i");
             sidebar.querySelectorAll("ol.toc-list li").forEach((li) => {

@@ -53,6 +53,23 @@ This runs `sh gradlew javadoc` in emuLib, replaces the bundled reference with `b
 whitespace emitted by Javadoc during import. Include that generated tree when public APIs change; do not hand-edit its
 HTML. The normal site build uses the committed reference and does not regenerate it.
 
+## Write and review the guides
+
+Use the [emuStudio glossary](https://github.com/emustudio/emuStudio/blob/develop/GLOSSARY.md) for shared terms.
+Use **computer configuration** for the definition of a virtual computer and **computer config file** for the file that
+stores it. Use **TOML** when discussing the format or syntax.
+Use **application settings** for preferences that apply to emuStudio as a whole and **plugin settings** for one plugin.
+
+Open longer sections with a brief overview. Introduce alternatives together, then cover the same points for each one
+in separate paragraphs or sections. Use cross-references and summaries where they help readers follow the explanation.
+
+For procedures, use an action-oriented heading and numbered steps. Explain what happens after an action and how
+readers can tell it worked. Use callouts to draw attention to prerequisites, shortcuts, and cautions.
+
+Install [Vale](https://docs.vale.sh/topics/installation) and run `bundle exec rake lint:prose` from the repository root.
+Review its suggestions in context. Name what resets and preserve exact control labels such as **Clear I/O** on the
+Altair front panel. Keep version labels that identify historical publications.
+
 ## User documentation
 
 Organize user documentation by virtual computer, with a directory such as `_documentation/user/_doc/altair8800` and

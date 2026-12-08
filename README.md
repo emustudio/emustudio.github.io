@@ -66,6 +66,7 @@ bundle exec rake -T
 | `rake lint:imagepath` | Detect unreplaced `{imagepath}` in generated HTML |
 | `rake lint:rendered_fragments` | Check internal fragment links in the built site, including template links |
 | `rake lint:broken_links` | Detect broken internal markdown links (files that don't exist) |
+| `rake lint:prose` | Check user and developer documentation prose with Vale |
 | `rake clean` | Delete generated sites and Jekyll caches |
 | `rake serve` | Build both guides, then serve the website with live reload at http://localhost:4000/ |
 
@@ -92,6 +93,18 @@ the default sibling Gradle installation.
 ```bash
 bundle exec rake 'build:context_catalog[../emuStudio/application/build/install/emuStudio]'
 bundle exec rake build:docs
+```
+
+### Lint documentation prose
+
+[Install Vale](https://docs.vale.sh/topics/installation) and make sure `vale` is on your `PATH`.
+The prose task loads the rules and vocabulary from `.vale/` and reports warnings and suggestions.
+Run it from the repository root.
+
+```bash
+bundle exec rake lint:prose
+bundle exec rake 'lint:prose[user]'
+bundle exec rake 'lint:prose[developer]'
 ```
 
 ## Tools

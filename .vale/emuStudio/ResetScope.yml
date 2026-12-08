@@ -1,0 +1,7 @@
+extends: existence
+message: "Name what resets: the virtual computer, the CPU, or the devices."
+level: suggestion
+ignorecase: true
+tokens:
+  - machine reset
+  - reset the machine
