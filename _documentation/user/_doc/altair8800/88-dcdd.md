@@ -36,6 +36,8 @@ mainframes. Soon a revolution in personal computers brought diskettes into the w
 
 ![IBM diskette]({{ site.baseurl }}/assets/altair8800/altair-diskette.png)
 
+Image from the [Pertec FD400 manual][pertec]{:target="_blank"}.
+
 Standard Altair 8" diskette had the following parameters:
 
 {:.table-responsive}
@@ -160,6 +162,8 @@ so the device uses the new vector.
 Select a mounted drive, step to the desired track, and poll for the sector before transferring data. The emulator
 uses the configured sectors per track and sector size to calculate the byte position in the raw image. Keep the
 track number within the image. A standard 77-track image has tracks 0–76.
+
+For historical context on disk geometry, see [Sectors, Tracks and Bytes][programming-history]{:target="_blank"}.
 
 ### Setting the position
 

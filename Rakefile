@@ -69,9 +69,7 @@ namespace :lint do
     problems = []
     find_files(DOC_OUTPUT_DIR, 'html').each do |file|
       File.readlines(file, encoding: 'utf-8').each_with_index do |line, idx|
-        if line.include?('{imagepath}')
-          problems << "#{file}:#{idx + 1}: #{line.strip}"
-        end
+        problems << "#{file}:#{idx + 1}: #{line.strip}" if line.include?('{imagepath}')
       end
     end
 
@@ -136,9 +134,7 @@ namespace :lint do
       next if exclude_dirs.any? { |d| file.start_with?(d) }
 
       File.readlines(file, encoding: 'utf-8').each_with_index do |line, idx|
-        if line.match?(pattern)
-          problems << "#{file}:#{idx + 1}: #{line.strip}"
-        end
+        problems << "#{file}:#{idx + 1}: #{line.strip}" if line.match?(pattern)
       end
     end
 
@@ -160,9 +156,7 @@ namespace :lint do
       next if file == 'Rakefile' || file.end_with?('build.sh')
 
       File.readlines(file, encoding: 'utf-8').each_with_index do |line, idx|
-        if line.match?(pattern)
-          problems << "#{file}:#{idx + 1}: #{line.strip}"
-        end
+        problems << "#{file}:#{idx + 1}: #{line.strip}" if line.match?(pattern)
       end
     end
 
@@ -175,7 +169,7 @@ namespace :lint do
     puts 'Lint: checking for broken internal markdown links …'
 
     # Matches [text](relative-path) — ignores http/https/mailto/anchor-only links
-    link_pattern = /\[([^\]]*)\]\((?!https?:\/\/)(?!mailto:)(?!#)([^)]+)\)/
+    link_pattern = %r{\[([^\]]*)\]\((?!https?://)(?!mailto:)(?!#)([^)]+)\)}
 
     problems = []
     find_files(DOC_SOURCE_DIR, 'md').each do |file|
@@ -204,9 +198,7 @@ namespace :lint do
           next if path.match?(/\A\d+\z/)
 
           target = File.join(dir, path)
-          unless File.exist?(target)
-            problems << "#{file}:#{idx + 1}: broken link to '#{path}'"
-          end
+          problems << "#{file}:#{idx + 1}: broken link to '#{path}'" unless File.exist?(target)
         end
       end
     end
@@ -318,4 +310,3 @@ end
 # ---------------------------------------------------------------------------
 
 task default: :build
-
