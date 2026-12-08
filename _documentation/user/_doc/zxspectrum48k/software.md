@@ -46,11 +46,11 @@ The Spectrum's built-in BASIC runs commands as you enter them. Number a line to 
 
 The 48K Spectrum starts in BASIC from the ROM at `0x0000`. Set the ROM path in the virtual computer to boot straight to the editor.
 
-- In **Open virtual computer**, select **Sinclair ZX Spectrum 48K Issue 3** and click **Edit computer**.
-- In **ZX Spectrum Bus → Settings**, select **ROM 0 (16 KiB)** and click **Browse…**. Select your 48K ROM (`48.rom`).
-- Click **Save & Close**, then **Open computer**.
-- In **Emulator → Peripheral devices**, select **ZX Spectrum ULA**, click **Show device…**, then click **Run**.
-- Focus the display. Press **P** for `PRINT`, **Ctrl+P** for a quote, type `HELLO`, then press **Ctrl+P** and **Enter**.
+1. In **Open virtual computer**, select **Sinclair ZX Spectrum 48K Issue 3** and click **Edit computer**.
+1. In **ZX Spectrum Bus → Settings**, select **ROM 0 (16 KiB)** and click **Browse…**. Select your 48K ROM (`48.rom`).
+1. Click **Save & Close**, then **Open computer**.
+1. In **Emulator → Peripheral devices**, select **ZX Spectrum ULA**, click **Show device…**, then click **Run**.
+1. Focus the display. Press **P** for `PRINT`, **Ctrl+P** for a quote, type `HELLO`, then press **Ctrl+P** and **Enter**.
 
 </article>
 
@@ -89,10 +89,10 @@ Each bundled Spectrum preset has a program you can start with. Select a title to
 
 ## Loading software from tape
 
-- In **Open virtual computer**, choose the matching Spectrum [model and ROM]({{ site.baseurl }}/zxspectrum48k/models). Open **ZX Spectrum ULA** and click **Run**.
-- In [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player), select the TAP or TZX file and click **Load**.
-- In the 48K BASIC editor, press **J**, **Ctrl+P** twice, then **Enter** to submit `LOAD ""`.
-- Click **Play** in Audio Tape Player and wait for the program to start. Follow any instructions on the screen.
+1. In **Open virtual computer**, choose the matching Spectrum [model and ROM]({{ site.baseurl }}/zxspectrum48k/models). Open **ZX Spectrum ULA** and click **Run**.
+1. In [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player), select the TAP or TZX file and click **Load**.
+1. In the 48K BASIC editor, press **J**, **Ctrl+P** twice, then **Enter** to submit `LOAD ""`.
+1. Click **Play** in Audio Tape Player and wait for the program to start. Follow any instructions on the screen.
 
 ## When a program does not start
 

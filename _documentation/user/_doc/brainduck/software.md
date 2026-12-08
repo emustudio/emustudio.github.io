@@ -36,10 +36,10 @@ The bundled greeting prints a line to the VT100 terminal.
 
 Compile the source straight into memory. The program writes to the terminal and needs no input.
 
-- Open **BrainDuck** from the computer chooser.
-- Open `examples/brainduck/hello1.b` in the source editor.
-- Click **Save & Compile source file**.
-- Open the VT100 device window. In **Emulator**, click **Run** and check for `Hello, World!`.
+1. Open **BrainDuck** from the computer chooser.
+1. Open `examples/brainduck/hello1.b` in the source editor.
+1. Click **Save & Compile source file**.
+1. Open the VT100 device window. In **Emulator**, click **Run** and check for `Hello, World!`.
 
 </article>
 

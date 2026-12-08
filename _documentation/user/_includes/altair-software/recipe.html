@@ -7,6 +7,9 @@
 ## How to run {{ program.name }} in MITS Altair8800
 {% endif %}
 
+{% if program.screenshot_unavailable -%}
+{: .recipe-without-screenshot}
+{% endif -%}
 {{ program.introduction }}
 
 {% if program.screenshot -%}
@@ -26,23 +29,23 @@
 
 {% endif -%}
 {% for step in program.preparation -%}
-- {{ step }}
+1. {{ step }}
 {% endfor -%}
 {% if program.download -%}
-- [Download {{ program.download_label }}]({{ program.download }}){% if program.extract %} and extract the files{% endif %}.{{ program.download_note }}
+1. [Download {{ program.download_label }}]({{ program.download }}){% if program.extract %} and extract the files{% endif %}.{{ program.download_note }}
 {% endif -%}
 {% for step in program.before_machine -%}
-- {{ step }}
+1. {{ step }}
 {% endfor -%}
 {% include altair-software/setup.html program=program -%}
 {% for step in program.startup -%}
-- {{ step }}
+1. {{ step }}
 {% endfor -%}
 {% if program.commands.size > 0 -%}
-- {% if program.prompt %}At `{{ program.prompt }}`, enter{% else %}Enter{% endif %} {% for command in program.commands %}`{{ command }}`{% unless forloop.last %}{% if program.commands.size == 2 %}, then {% else %}, {% endif %}{% endunless %}{% endfor %}{% if program.commands.size > 2 %} in order{% endif %}.
+1. {% if program.prompt %}At `{{ program.prompt }}`, enter{% else %}Enter{% endif %} {% for command in program.commands %}`{{ command }}`{% unless forloop.last %}{% if program.commands.size == 2 %}, then {% else %}, {% endif %}{% endunless %}{% endfor %}{% if program.commands.size > 2 %} in order{% endif %}.
 {% endif -%}
 {% for step in program.after -%}
-- {{ step }}
+1. {{ step }}
 {% endfor %}
 {% if program.troubleshooting.size > 0 -%}
 

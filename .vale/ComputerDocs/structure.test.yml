@@ -114,3 +114,48 @@
 
     Run a bundled program in BrainDuck.
   contains: ComputerDocs.SoftwareRecipeHeading
+
+- name: accepts numbered recipe steps
+  rule: SoftwareRecipe.yml
+  input: |
+    ## How to run Hello World in BrainDuck
+
+    The program prints a greeting.
+
+    ![Greeting](hello.png)
+
+    Compile the program to load it into memory.
+
+    1. Open the source file.
+    2. Compile and run the program.
+  want: ''
+
+- name: rejects bulleted recipe steps
+  rule: SoftwareRecipe.yml
+  input: |
+    ## How to run Hello World in BrainDuck
+
+    The program prints a greeting.
+
+    ![Greeting](hello.png)
+
+    Compile the program to load it into memory.
+
+    - Open the source file.
+    - Compile and run the program.
+  contains: ComputerDocs.SoftwareRecipe
+
+- name: requires a loading explanation even when a run status follows the screenshot
+  rule: SoftwareRecipe.yml
+  input: |
+    ## How to run Hello World in BrainDuck
+
+    The program prints a greeting.
+
+    ![Greeting](hello.png)
+
+    <p class="note">Use the bundled version.</p>
+
+    1. Open the source file.
+    2. Compile and run the program.
+  contains: ComputerDocs.SoftwareRecipe

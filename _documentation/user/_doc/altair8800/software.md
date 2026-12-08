@@ -38,13 +38,13 @@ Digital Research’s CP/M 2.2 gave 8-bit computers a common set of disk commands
 
 The Altair bootstrap reads the system disk through the 88-DCDD controller. This CP/M distribution uses the SIMH pseudo device for host services.
 
-- Download [CP/M 2.2](https://schorn.ch/cpm/zip/cpm2.zip) and extract `cpm2.dsk`.
-- Open **MITS Altair8800 (Z80)**. Set **Banks count** to **1** and **Common boundary** to `0x0000`. Keep SIMH pseudo connected to the CPU, memory, and PTR/PTP.
-- In **88-SIO**, pair status ports `0x10`, `0x14`, `0x16`, and `0x18` with data ports `0x11`, `0x15`, `0x17`, and `0x19`, respectively. Open the **ADM-3A** terminal with half-duplex disabled.
-- In **88-DCDD**, set drive A: to **32 sectors per track** and **137 bytes per sector**. Mount `cpm2.dsk` there.
-- Click **Reset**. In the memory window, choose **Load image file...** and load `media/altair8800/boot/mdbl.bin` at `0xFF00` in bank 0.
-- Choose **Jump to address**, enter `0xFF00`, and click **Run**.
-- At `A>`, enter `DIR`. Use `DIR B:` to list a disk without changing drives. Use `USER 1` for user area 1 and `USER 0` to return.
+1. Download [CP/M 2.2](https://schorn.ch/cpm/zip/cpm2.zip) and extract `cpm2.dsk`.
+1. Open **MITS Altair8800 (Z80)**. Set **Banks count** to **1** and **Common boundary** to `0x0000`. Keep SIMH pseudo connected to the CPU, memory, and PTR/PTP.
+1. In **88-SIO**, pair status ports `0x10`, `0x14`, `0x16`, and `0x18` with data ports `0x11`, `0x15`, `0x17`, and `0x19`, respectively. Open the **ADM-3A** terminal with half-duplex disabled.
+1. In **88-DCDD**, set drive A: to **32 sectors per track** and **137 bytes per sector**. Mount `cpm2.dsk` there.
+1. Click **Reset**. In the memory window, choose **Load image file...** and load `media/altair8800/boot/mdbl.bin` at `0xFF00` in bank 0.
+1. Choose **Jump to address**, enter `0xFF00`, and click **Run**.
+1. At `A>`, enter `DIR`. Use `DIR B:` to list a disk without changing drives. Use `USER 1` for user area 1 and `USER 0` to return.
 
 ### Troubleshooting {#troubleshooting-cpm22}
 

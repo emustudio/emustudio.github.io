@@ -72,6 +72,7 @@
       entry_address: "`0xFF00`"
 
     - id: "burcon-cpm"
+      screenshot_unavailable: true
       name: "Burcon CP/M"
       introduction: "Burcon adapted Digital Research’s CP/M to the MITS Altair and sold it as a disk operating system. The archive preserves its boot code and BIOS sources alongside the disk images. Those files show how a CP/M vendor adapted the same operating system to a particular disk controller. At the drive prompt, enter `DIR` to inspect the system disk."
       loading: "Use Burcon’s loader and matching floppy. Burcon’s disk validation is stricter than the BIOS on Schorn’s CP/M 2.2 boot disk."
@@ -250,6 +251,7 @@
       entry_address: "`0xFF00`"
 
     - id: "nzcom"
+      screenshot_unavailable: true
       name: "NZ-COM"
       introduction: "NZ-COM brings the Z-System command environment to a running CP/M 2.2 setup. Named directories can give a drive and user area a meaningful name, while aliases save frequently used command lines. Boot CP/M first, then enter `STARTZCM` to load the new command environment."
       loading: "Boot the supplied CP/M 2.2 system first, then use STARTZCM to load the Z-System command environment."
@@ -272,6 +274,7 @@
       status: "The mirrored `nzcom.dsk` boots CP/M 2.2. In emuStudio, its `STARTZCM` returned to the CP/M prompt."
 
     - id: "turbodos"
+      screenshot_unavailable: true
       name: "TurboDOS 1.22P"
       introduction: "TurboDOS can run CP/M software and was designed to support multi-user systems. This Altair package supplies a single-user setup, so its startup begins on a CP/M floppy and loads the TurboDOS system from there. At `A>`, enter `TURBODOS`. The loader displays the system file it is bringing into memory."
       loading: "Boot the included CP/M floppy first. The TURBODOS command then starts the single-user system with the two SIMH hard disks attached."
@@ -293,6 +296,7 @@
       status: "The archived package starts the TurboDOS loader in emuStudio. The single-user session still needs verification."
 
     - id: "zcpr3"
+      screenshot_unavailable: true
       name: "ZCPR3"
       introduction: "Richard Conn’s ZCPR3 replaces the part of CP/M that interprets your commands. It can search several drive and user areas for a program and gives you aliases for frequently typed commands. The distribution starts from CP/M. After installing ZCPR3, try the named directories and command search path described in its manual."
       loading: "The distribution boots the included CP/M floppy and keeps its ZCPR3 tools on two SIMH hard disks. Install its command processor on a working copy."
@@ -316,6 +320,7 @@
       entry_address: "`0xFF00`"
 
     - id: "z3plus"
+      screenshot_unavailable: true
       name: "Z3PLUS"
       introduction: "Z3PLUS brings the Z-System command environment to CP/M Plus. A named directory gives a drive and user area a readable name, and a search path lets you run commands without first moving to their disk. Start it with `STARTZ3P` at the CP/M prompt, then use the Z-System commands."
       loading: "Z3PLUS starts after the banked CP/M 3 system loads. Both layers must match the SIMH interface exposed by the Altair configuration."
@@ -338,6 +343,7 @@
       entry_address: "`0xFF00`"
 
     - id: "rcl-z3plus"
+      screenshot_unavailable: true
       name: "RCL Z3PLUS"
       introduction: "This collection pairs a CP/M 3 and Z3PLUS system disk with a scratch disk for experiments. It is a convenient way to explore named directories and command aliases while keeping test files on a separate disk. At the CP/M prompt, enter `STARTZ3P` before trying the Z-System features."
       loading: "The package starts from a banked CP/M 3 floppy. The scratch image mounts as a separate drive for storing copies."
@@ -871,6 +877,7 @@
       screenshot: "software/comal.png"
 
     - id: "focal-cpm"
+      screenshot_unavailable: true
       name: "FOCAL for CP/M"
       introduction: "FOCAL is an interactive language for numerical work that originated on Digital Equipment Corporation machines. This archive preserves two CP/M adaptations, available as `FOCPM` and `FOCPM2`. Launch one from CP/M and enter commands at its own prompt. `TYPE` displays the result of an expression."
       loading: "The application disk already contains CP/M. Boot that disk through the Altair’s 88-DCDD bootstrap, then launch the program from the same drive."
@@ -1182,6 +1189,7 @@
       screenshot: "software/pascal-z.png"
 
     - id: "pli"
+      screenshot_unavailable: true
       name: "Digital Research PL/I-80"
       introduction: "Digital Research’s PL/I-80 translates PL/I programs to object files for a separate linker. The archive includes versions 1.0 and 1.4 with different disk contents, so you can see how the examples and compiler changed. Enter `PLI` with the source name, then use `LINK` and start the executable from CP/M."
       loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
@@ -1519,6 +1527,7 @@
       entry_address: "`0xF800`"
 
     - id: "focal"
+      screenshot_unavailable: true
       name: "Standalone FOCAL"
       introduction: "Digital Equipment Corporation created FOCAL as an interactive calculator and programming language for numerical work. It lets you evaluate a calculation immediately or store a sequence of instructions to run together. In the Altair port, type a statement such as `TYPE 2+2` at the terminal to display a result."
       loading: "Load the Altair port directly into RAM. Use the I/O settings for the specific FOCAL binary you download."
@@ -1634,6 +1643,7 @@
         - "**WordStar cannot find an overlay.** Start `WS` at `B>` with the complete `wordstar.dsk` mounted in drive B:."
 
     - id: "wordstar-33"
+      screenshot_unavailable: true
       name: "WordStar 3.30"
       introduction: "WordStar 3.30 offers document mode for formatted writing and nondocument mode for plain text such as source files. Its menus use a caret to mark Control-key shortcuts. At the opening menu, choose the editing mode and filename, then follow the keyboard commands shown at the top of the screen."
       loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
@@ -1656,6 +1666,7 @@
       entry_address: "`0xFF00`"
 
     - id: "spellstar"
+      screenshot_unavailable: true
       name: "SpellStar"
       introduction: "SpellStar checks WordStar documents against a dictionary kept on disk. It makes spelling a separate task from editing, so you choose an existing document to check. Use the keyboard to step through the words it flags and decide what to do with them."
       loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
@@ -2071,6 +2082,7 @@
       screenshot: "software/worm.png"
 
     - id: "sargon"
+      screenshot_unavailable: true
       name: "Sargon"
       introduction: "Sargon is an early microcomputer chess program by Dan and Kathe Spracklen, who published their program in a book in 1978. The game takes the role of your opponent. Enter each move by its starting and ending squares when prompted. [The Spracklens’ original book](https://archive.org/details/sargoncomputerch00spra)"
       loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
@@ -2134,6 +2146,7 @@
       screenshot: "software/eliza.png"
 
     - id: "star-trek"
+      screenshot_unavailable: true
       name: "Star Trek (CP/M BASIC)"
       introduction: "In this CP/M BASIC game, you command the Enterprise across a map of quadrants and sectors. Terminal reports track what you can see nearby and how much time you have left to find the Klingons. Enter the numbered command choices, then supply a course or target when the game requests one."
       loading: "Boot CP/M from drive A:. Leave the application disk in drive B: so the program can load its files from there."
@@ -2683,6 +2696,7 @@
       screenshot: "software/simh-write.png"
 
     - id: "simh-hdir"
+      screenshot_unavailable: true
       name: "SIMH HDIR"
       introduction: "HDIR was supplied with the SIMH host utilities alongside `R` and `W`. It asks the emulator to list files in the host working directory, which can help you find a filename before trying an import. Launch it by typing `HDIR` from CP/M."
       loading: "Schorn’s CP/M boot disk already includes this program. Load CP/M through the Altair floppy bootstrap, then start the program from drive A:."

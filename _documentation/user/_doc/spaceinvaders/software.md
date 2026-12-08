@@ -38,11 +38,11 @@ The original arcade shooter uses four Intel 8080 program ROMs.
 
 Load each 2 KiB ROM into the same address range used by the original arcade board. The display device supplies the interrupts and game controls.
 
-- Use legally obtained copies of `invaders.h`, `invaders.g`, `invaders.f`, and `invaders.e`.
-- With the virtual computer closed, set `memorySize = 65536`, `banksCount = 1`, and `commonBoundary = 0` in `[MEMORY.settings]` in `config/SpaceInvaders.toml`.
-- Set `imageName0` through `imageName3` to your four ROM paths in order. Set `imageAddress0` through `imageAddress3` to `0`, `2048`, `4096`, and `6144`.
-- Open **Space Invaders** and then **Space Invaders Display**. Click **Reset**, then **Run**.
-- Focus the display, press **C** to insert a coin, and press **1** to start. Move with the arrow keys and fire with **Space**.
+1. Use legally obtained copies of `invaders.h`, `invaders.g`, `invaders.f`, and `invaders.e`.
+1. With the virtual computer closed, set `memorySize = 65536`, `banksCount = 1`, and `commonBoundary = 0` in `[MEMORY.settings]` in `config/SpaceInvaders.toml`.
+1. Set `imageName0` through `imageName3` to your four ROM paths in order. Set `imageAddress0` through `imageAddress3` to `0`, `2048`, `4096`, and `6144`.
+1. Open **Space Invaders** and then **Space Invaders Display**. Click **Reset**, then **Run**.
+1. Focus the display, press **C** to insert a coin, and press **1** to start. Move with the arrow keys and fire with **Space**.
 
 </article>
 

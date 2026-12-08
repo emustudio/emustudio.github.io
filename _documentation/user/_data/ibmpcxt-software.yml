@@ -173,10 +173,8 @@ categories:
         name: FORMAT
         introduction: FORMAT gives a DOS partition a root directory and a file allocation table, which DOS uses to keep track of the space occupied by each file. The `/S` switch also transfers the files needed to start DOS from the disk. The final report shows how much space the newly formatted drive has and how much the system files occupy.
         alt: FORMAT completes on drive E and reports that it transferred the system files
-        loading: Boot PC DOS from the system diskette while the Xebec adapter exposes the fixed disk. Use FDISK first to create the partition, then FORMAT to make it usable.
-        drive_a: pc-dos
-        fixed_disk: true
-        partition: true
+        loading: Run FORMAT from the PC DOS system diskette after FDISK creates the partition. Keep the same diskette and fixed disk attached.
+        existing_partition: true
         format: true
         steps:
           - "At `A>`, enter `DIR E:` to check for `COMMAND.COM`."

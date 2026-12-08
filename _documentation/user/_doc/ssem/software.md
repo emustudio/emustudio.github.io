@@ -38,10 +38,10 @@ The bundled display program animates letters in the Manchester Baby’s store.
 
 The assembler writes words directly into the 32-word store. The CRT shows those words as light and dark bits.
 
-- Open **SSEM (Baby)** from the computer chooser.
-- Open `examples/ssem/ssem.ssem` in the source editor and click **Save & Compile source file**.
-- Open **SSEM CRT** under peripheral devices.
-- Click **Run** and watch the letters change on the CRT.
+1. Open **SSEM (Baby)** from the computer chooser.
+1. Open `examples/ssem/ssem.ssem` in the source editor and click **Save & Compile source file**.
+1. Open **SSEM CRT** under peripheral devices.
+1. Click **Run** and watch the letters change on the CRT.
 
 </article>
 

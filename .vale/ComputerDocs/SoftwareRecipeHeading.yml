@@ -1,6 +1,6 @@
 extends: occurrence
 message: 'Add a How to run [software name] in [computer name] heading for each software entry.'
 level: error
-scope: 'doc(:is(h2, h3):matches(^How to run .+ in .+$))'
+scope: 'doc(:is(h2, h3):matches(^\s*How to run .+ in .+$))'
 token: '(?s).'
 min: 1

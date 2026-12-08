@@ -1,10 +1,11 @@
 extends: existence
-message: 'Start this recipe with a description, an emuStudio screenshot, and a short loading explanation. Follow them with bulleted load and run steps.'
+message: 'Start this recipe with a description, an emuStudio screenshot, and a short loading explanation. Follow them with numbered load and run steps.'
 level: error
 scope: >-
-  doc(section:has(> :is(h2, h3):matches(^How to run .+ in .+$)):not(
+  doc(section:has(> :is(h2, h3):matches(^\s*How to run .+ in .+$)):not(
   :has(> :is(h2, h3) + p:not(:has(img)):not(:matches(^!\x5b)) +
   :is(p:has(img), figure:has(img), img, p:matches(^!\x5b.*\x5d\x28\x7b\x7b.*\x7d\x7d.*\x29))
-  + p:not(:has(img)):not(:matches(^!\x5b)) ~ ul)) > :is(h2, h3))
+  + p:not(.note):not(:has(img)):not(:matches(^!\x5b)) ~ :is(ol, section:has(> h3 + ol))),
+  :has(> :is(h2, h3) + p.recipe-without-screenshot + p:not(.note):not(:has(img)) ~ ol)) > :is(h2, h3))
 nonword: true
 raw: ['(?s).+']

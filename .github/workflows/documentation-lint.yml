@@ -54,6 +54,28 @@ jobs:
           --path=_documentation/user/_doc/brainduck/software.md
           test .vale/ComputerDocs
 
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+          working-directory: _documentation/user
+
+      - name: Build user guides
+        working-directory: _documentation/user
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --destination "$RUNNER_TEMP/user-guides"
+
+      - name: Check rendered software recipes
+        shell: bash
+        run: |
+          for guide in altair8800 ibmpcxt zxspectrum48k; do
+            vale --no-global --config=.vale.ini --ext=.html \
+              --path="_documentation/user/_doc/$guide/software.md" \
+              --filter='.Name matches "^ComputerDocs[.]SoftwareRecipe(Heading)?$"' \
+              < "$RUNNER_TEMP/user-guides/$guide/software.html"
+          done
+
       - name: Lint both guides
         shell: bash
         run: |

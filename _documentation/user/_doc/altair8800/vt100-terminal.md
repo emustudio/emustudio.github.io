@@ -47,27 +47,13 @@ On the **Emulator** tab, double-click `vt100-terminal` in the device list.
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Terminal display**. Read the virtual computer’s output and type input when prompted. |
-| <span class="circle">2</span> | **Input indicator**. A red indicator means the virtual computer is waiting for input. |
+| <span class="circle">1</span> | **Terminal display**. Read the Altair’s output and type input when prompted. |
+| <span class="circle">2</span> | **Input indicator**. Turns red when a computer such as BrainDuck waits for terminal input. |
 | <span class="circle">3</span> | **ASCII input**. Enter space-separated byte values instead of typing characters. |
 
-Each `.` (dot) instruction sends a byte from the BrainDuck CPU to the terminal for display.
-
-Input cannot be entered anytime. In brainfuck, the input is requested through `,` instruction. Only when CPU
-encounters `,` (comma) instruction, the user is asked to enter input. This situation is marked with a red icon in the
-bottom-left corner:
-
-![Input is enabled in VT100-terminal window]({{ site.baseurl }}/assets/brainduck/vt100-terminal-input.png){: style="max-width: 900px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Terminal display**. Read the virtual computer’s output and type input when prompted. |
-| <span class="circle">2</span> | **Input indicator**. A red indicator means the virtual computer is waiting for input. |
-| <span class="circle">3</span> | **ASCII input**. Enter space-separated byte values instead of typing characters. |
-
-Next to the icon, there is a blue "ASC" button. This button can be used for entering binary values as input. A special
-little dialog will appear asking the user to enter space-separated numbers, representing ASCII codes of the input.
+Focus the terminal and type when the Altair program prompts for input. The [88-SIO board]({{ site.baseurl }}/altair8800/88-sio)
+passes keystrokes to the Altair and sends the program’s output back to the terminal. Click **ASC** to enter a sequence
+of space-separated ASCII values.
 
 While its window is visible, the display repaints at approximately 60 Hz with double-buffering to avoid flicker.
 A block cursor tracks the current write position.

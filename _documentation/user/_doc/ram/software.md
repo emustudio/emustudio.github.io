@@ -35,10 +35,10 @@ The bundled RAM program computes the factorial of the first input symbol.
 
 Compiling the program loads the instructions into program memory. RAM reads the supplied input from its input tape.
 
-- Open **Random Access Machine (RAM)** from the computer chooser.
-- Open `examples/ram/factorial.ram` and click **Save & Compile source file**.
-- In **Emulator**, click **Run**.
-- Open the output tape and read `40320` for the supplied input `8`.
+1. Open **Random Access Machine (RAM)** from the computer chooser.
+1. Open `examples/ram/factorial.ram` and click **Save & Compile source file**.
+1. In **Emulator**, click **Run**.
+1. Open the output tape and read `40320` for the supplied input `8`.
 
 </article>
 

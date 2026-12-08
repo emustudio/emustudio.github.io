@@ -41,14 +41,14 @@ IBM released PC DOS 2.00 with the PC/XT in March 1983. Its new directory structu
 
 The system BIOS starts DOS from the diskette in drive A, just as on a physical PC/XT. emuStudio supplies the diskette contents from an image file.
 
-- Download [GLaBIOS 0.4.2 for the XT 5160 (8088)](https://github.com/640-KB/GLaBIOS/releases/download/v0.4.2/GLABIOS_0.4.2_8X.ROM).
-- Obtain the [PC DOS 2.00 system diskette](https://diskettes.pcjs.org/pcx86/sys/dos/ibm/2.00/PCDOS200-DISK1.json) as a 180 KiB [raw image](#get-the-bios-and-system-diskette).
-- Open **IBM PC/XT (5160)** and select **Emulator**.
-- Select **IBM PC/XT motherboard** → **Show settings…**. Browse to the BIOS under **System BIOS ROM**, then click **Save**.
-- In **PC Floppy Disk** → **Show settings…**, select **A:**, set **Disk size** to **180 KiB**, browse to the system diskette, leave **Write-protect image** selected, and click **Save**.
-- Double-click **PC Display**. Click **Reset**, then **Run**, and focus the monitor.
-- At the date and time prompts, press **Enter** to accept the values shown.
-- At `A>`, enter `VER` to check for version 2.00. Enter `DIR COMMAND.COM` to list the command interpreter.
+1. Download [GLaBIOS 0.4.2 for the XT 5160 (8088)](https://github.com/640-KB/GLaBIOS/releases/download/v0.4.2/GLABIOS_0.4.2_8X.ROM).
+1. Obtain the [PC DOS 2.00 system diskette](https://diskettes.pcjs.org/pcx86/sys/dos/ibm/2.00/PCDOS200-DISK1.json) as a 180 KiB [raw image](#get-the-bios-and-system-diskette).
+1. Open **IBM PC/XT (5160)** and select **Emulator**.
+1. Select **IBM PC/XT motherboard** → **Show settings…**. Browse to the BIOS under **System BIOS ROM**, then click **Save**.
+1. In **PC Floppy Disk** → **Show settings…**, select **A:**, set **Disk size** to **180 KiB**, browse to the system diskette, leave **Write-protect image** selected, and click **Save**.
+1. Double-click **PC Display**. Click **Reset**, then **Run**, and focus the monitor.
+1. At the date and time prompts, press **Enter** to accept the values shown.
+1. At `A>`, enter `VER` to check for version 2.00. Enter `DIR COMMAND.COM` to list the command interpreter.
 
 </article>
 
@@ -69,44 +69,44 @@ The system BIOS starts DOS from the diskette in drive A, just as on a physical P
 
 ## Get the BIOS and system diskette
 
-- Download the [GLaBIOS ROM for an 8088-based XT 5160](#run-glabios) or use a [ROM dump from an original IBM PC/XT](#run-ibm-xt-bios). The motherboard accepts raw BIOS files of 8, 16, 32, 40, or 64 KiB.
-- To load your BIOS automatically, name it `xt-bios.bin` and place it in the directory where you start emuStudio.
-- Use legally obtained diskette images. Extract compressed downloads and convert any PCjs JSON disk to a raw IMG with [PCjs DiskImage](https://www.pcjs.org/tools/diskimage/). In a PCjs checkout, for example, run `node tools/diskimage/diskimage.js /path/to/PCDOS200-DISK1.json pcdos200.img`.
-- Match the file length to a [supported floppy size]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes). A 180 KiB diskette is 184,320 bytes and a 360 KiB diskette is 368,640 bytes.
+1. Download the [GLaBIOS ROM for an 8088-based XT 5160](#run-glabios) or use a [ROM dump from an original IBM PC/XT](#run-ibm-xt-bios). The motherboard accepts raw BIOS files of 8, 16, 32, 40, or 64 KiB.
+1. To load your BIOS automatically, name it `xt-bios.bin` and place it in the directory where you start emuStudio.
+1. Use legally obtained diskette images. Extract compressed downloads and convert any PCjs JSON disk to a raw IMG with [PCjs DiskImage](https://www.pcjs.org/tools/diskimage/). In a PCjs checkout, for example, run `node tools/diskimage/diskimage.js /path/to/PCDOS200-DISK1.json pcdos200.img`.
+1. Match the file length to a [supported floppy size]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes). A 180 KiB diskette is 184,320 bytes and a 360 KiB diskette is 368,640 bytes.
 
 ### Mount a software diskette
 
-- Boot DOS from **A:** or from your fixed disk. Pause emulation.
-- In **PC Floppy Disk** settings, choose **B:**, set **Disk size**, and browse to the image. Keep **Write-protect image** selected unless the program needs to write to the diskette.
-- Click **Save**, resume emulation, and focus the monitor. Enter `B:` and `DIR` to check the diskette, then launch the program.
-- To boot from a software diskette, mount it in **A:** and click **Reset**, then **Run**.
+1. Boot DOS from **A:** or from your fixed disk. Pause emulation.
+1. In **PC Floppy Disk** settings, choose **B:**, set **Disk size**, and browse to the image. Keep **Write-protect image** selected unless the program needs to write to the diskette.
+1. Click **Save**, resume emulation, and focus the monitor. Enter `B:` and `DIR` to check the diskette, then launch the program.
+1. To boot from a software diskette, mount it in **A:** and click **Reset**, then **Run**.
 
 ### Put loose files on a transfer diskette
 
-- Use Python 3 and [GNU Mtools](https://www.gnu.org/software/mtools/) on the host. Create a 360 KiB FAT12 diskette using a new filename.
+1. Use Python 3 and [GNU Mtools](https://www.gnu.org/software/mtools/) on the host. Create a 360 KiB FAT12 diskette using a new filename.
 
-  ```bash
-  python3 -c "open('transfer.img', 'xb').truncate(368640)"
-  mformat -i transfer.img -f 360 ::
-  ```
+   ```bash
+   python3 -c "open('transfer.img', 'xb').truncate(368640)"
+   mformat -i transfer.img -f 360 ::
+   ```
 
-- Copy the program and its data files onto the image with `mcopy`. Retain the archive’s directory structure and use DOS filenames of up to eight characters plus a three-character extension.
-- Run `mdir -i transfer.img ::/` to check the files, then [mount the diskette in B:](#mount-a-software-diskette). Unmount it before editing it again on the host.
+1. Copy the program and its data files onto the image with `mcopy`. Retain the archive’s directory structure and use DOS filenames of up to eight characters plus a three-character extension.
+1. Run `mdir -i transfer.img ::/` to check the files, then [mount the diskette in B:](#mount-a-software-diskette). Unmount it before editing it again on the host.
 
 ### Put loose files on a fixed disk image
 
-- [Prepare a fixed disk](#run-pc-dos-fixed), then close the virtual computer to release the image.
-- On Linux, run `fdisk -l xt-fixed.img`. Multiply the partition’s **Start** sector by 512 to get the byte offset. Replace `512` in the commands below with your offset.
-- Use [GNU Mtools](https://www.gnu.org/software/mtools/) to make a DOS directory and copy the program into it. These commands use Digits as an example.
+1. [Prepare a fixed disk](#run-pc-dos-fixed), then close the virtual computer to release the image.
+1. On Linux, run `fdisk -l xt-fixed.img`. Multiply the partition’s **Start** sector by 512 to get the byte offset. Replace `512` in the commands below with your offset.
+1. Use [GNU Mtools](https://www.gnu.org/software/mtools/) to make a DOS directory and copy the program into it. These commands use Digits as an example.
 
-  ```bash
-  mmd -i xt-fixed.img@@512 ::/DIGITS
-  mcopy -i xt-fixed.img@@512 DIGITS.EXE ::/DIGITS/
-  mdir -i xt-fixed.img@@512 ::/DIGITS/
-  ```
+   ```bash
+   mmd -i xt-fixed.img@@512 ::/DIGITS
+   mcopy -i xt-fixed.img@@512 DIGITS.EXE ::/DIGITS/
+   mdir -i xt-fixed.img@@512 ::/DIGITS/
+   ```
 
-- Boot from the fixed disk. At `E>`, enter `CD \DIGITS` and then `DIGITS`.
-- To copy from a transfer diskette in DOS, mount it in **B:** and use `MD E:\DIGITS` and `COPY B:\DIGITS.EXE E:\DIGITS\DIGITS.EXE`.
+1. Boot from the fixed disk. At `E>`, enter `CD \DIGITS` and then `DIGITS`.
+1. To copy from a transfer diskette in DOS, mount it in **B:** and use `MD E:\DIGITS` and `COPY B:\DIGITS.EXE E:\DIGITS\DIGITS.EXE`.
 
 </details>
 

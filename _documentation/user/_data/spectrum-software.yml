@@ -860,6 +860,7 @@
 - category: "Software for other hardware"
   programs:
     - id: "speccyboot"
+      screenshot_unavailable: true
       name: "SpeccyBoot 1.4"
       model: "a Spectrum with SpeccyBoot"
       anchors: ["speccyboot-and-spectrum-next"]
@@ -870,6 +871,7 @@
         - "Follow the [SpeccyBoot setup for Fuse](https://patrikpersson.github.io/speccyboot/emulation.html) to configure the peripheral and the BOOTP/TFTP server."
 
     - id: "setautoexec"
+      screenshot_unavailable: true
       name: "NextZXOS Test Runner"
       model: "ZX Spectrum Next"
       introduction: "This launcher installs a NextZXOS startup program that advances through the upstream Spectrum Next tests. It uses the Next’s extra display, storage and CPU facilities. The runner records which test comes next so it can pick up after a restart. The suite covers features such as sprites, display layers, and the Next’s extra Z80 instructions."
