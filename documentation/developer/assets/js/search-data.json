@@ -1,7 +1,7 @@
 {"0": {
     "doc": "Plugin contexts",
     "title": "Plugin contexts",
-    "content": "A context lets one plugin call another through a Java interface. For example, a CPU uses MemoryContext to read instructions from memory. See Loading and initialization for when to register and look up contexts. Use the same thread that calls initialize() for operations on the ContextPool. A custom context interface extends Context or a standard interface such as MemoryContext, CPUContext, or DeviceContext. Extend a standard interface when consumers also need its methods. Implement Context#getName() on each context. Use a short, descriptive name such as \"Intel 8253 PIT\" that stays stable for the context’s lifetime. Startup logs use it to identify the endpoint. Multiple instances may share a name. Register the context object under every interface its consumers look up. The pool matches the exact interface. The 8080 plugin uses this to expose CPUContext to the host and Context8080 to devices that attach to CPU ports. // In the CPU plugin's constructor ContextPool pool = applicationApi.getContextPool(); pool.register(pluginID, context, CPUContext.class); pool.register(pluginID, context, Context8080.class); . Pass the requesting plugin’s ID when you look up a context. For example, an Altair device looks up its connected CPU in Plugin.initialize(). cpu = applicationApi.getContextPool().get(pluginID, Context8080.class); . Use getMemory(pluginID, Byte.class) when you need byte memory. It checks the cell type during lookup. For a required context, let ContextNotFoundException fail initialization. For an optional context, catch it and skip the feature that needs it. See ContextPool for indexed lookup and registration errors. ",
+    "content": "A context lets one plugin call another through a Java interface. For example, a CPU uses MemoryContext to read instructions from memory. See Loading and initialization for when to register and look up contexts. Use the same thread that calls initialize() for operations on the ContextPool. Find the interface, its defining JAR, providers, and a lookup example in the Context catalog. A custom context interface extends Context or a standard interface such as MemoryContext, CPUContext, or DeviceContext. Extend a standard interface when consumers also need its methods. Implement Context#getName() on each context. Use a short, descriptive name such as \"Serial input\" that stays stable for the context’s lifetime. Startup logs use it to identify the endpoint. Multiple instances may share a name. Register the context object under every interface its consumers look up. The pool matches the exact interface. For example, a CPU plugin can register its context under CPUContext. // In the CPU plugin's constructor ContextPool pool = applicationApi.getContextPool(); pool.register(pluginID, context, CPUContext.class); . In Plugin.initialize(), a device can look up the CPU context using its own plugin ID and the same interface. cpu = applicationApi.getContextPool().get(pluginID, CPUContext.class); . Use getMemory(pluginID, Byte.class) when you need byte memory. It checks the cell type during lookup. For a required context, let ContextNotFoundException fail initialization. For an optional context, catch it and skip the feature that needs it. See ContextPool for indexed lookup and registration errors. ",
     "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context#plugin-contexts",
     "relUrl": "/plugin_basics/context#plugin-contexts"
   },"1": {
@@ -421,7 +421,7 @@
   },"70": {
     "doc": "Loading and initialization",
     "title": "Plugin instantiation",
-    "content": "The loader starts with the plugin JARs selected in the computer config file. It follows their Plugin-Dependencies entries transitively from the configured plugin root and adds each JAR to the classpath once, including when dependencies form a cycle. If a dependency is missing, loading stops before any plugin is constructed. The error names the requesting plugin and the expected plugin JAR path. emuStudio instantiates only the plugin roots selected in the computer config file. For example, a Z80 virtual computer can use Context8080 from 8080-cpu.jar while instantiating only the Z80 CPU. Each selected plugin JAR supplies one concrete Plugin class annotated with @PluginRoot. Constructor . Read the plugin’s settings, create objects the plugin will reuse, and register any contexts it provides. Registering them now lets other plugins find them during initialization. ",
+    "content": "The loader starts with the plugin JARs selected in the computer config file. It follows their Plugin-Dependencies entries transitively from the configured plugin root and adds each JAR to the classpath once, including when dependencies form a cycle. If a dependency is missing, loading stops before any plugin is constructed. The error names the requesting plugin and the expected plugin JAR path. emuStudio instantiates only the plugin roots selected in the computer config file. For example, a Z80 virtual computer can use Context8080 from 8080-cpu.jar while instantiating only the Z80 CPU. The loader reads the class name and type from each selected JAR’s META-INF/emustudio/plugin.toml and verifies that the class implements the declared type. Constructor . Read the plugin’s settings, create objects the plugin will reuse, and register any contexts it provides. Registering them now lets other plugins find them during initialization. ",
     "url": "https://www.emustudio.net/documentation/developer/plugin_basics/loading#plugin-instantiation",
     "relUrl": "/plugin_basics/loading#plugin-instantiation"
   },"71": {
@@ -550,5 +550,167 @@
     "content": " ",
     "url": "https://www.emustudio.net/documentation/developer/plugin_basics/utility_classes",
     "relUrl": "/plugin_basics/utility_classes"
+  },"92": {
+    "doc": "Plugin contexts",
+    "title": "Describe lookups in the plugin descriptor",
+    "content": "Use the fully qualified Java interface name. A provides index counts registrations of that interface within one plugin, starting at zero. A requires index counts registrations of that interface across the virtual computer, including providers the requesting plugin cannot access. The host constructs the compiler, CPU, and memory, then constructs devices in computer config order. Register contexts in the constructor in the order you declare them. Use index = -1 for the first accessible context. The pool follows a connection from the requester to the provider. A bidirectional connection lets either endpoint look up the other’s contexts. Typed lookups validate the selected registration’s cell type or read and write types. A Context match confirms this lookup from the known declarations. The host still checks plugin initialization and I/O port ownership when the computer starts. When part of a contract depends on a setting, omit the corresponding static list. A bundled plugin can add [[contextNotes]] entries for the catalog with an interface, direction (provides or requires), mode, and purpose. Give a mode entry its actual lookup index where applicable and set documentationUrl to link to the plugin guide. ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context#describe-lookups-in-the-plugin-descriptor",
+    "relUrl": "/plugin_basics/context#describe-lookups-in-the-plugin-descriptor"
+  },"93": {
+    "doc": "Context catalog",
+    "title": "Context catalog",
+    "content": "Find an interface by purpose or plugin name. The catalog reads the descriptors and manifests from the bundled plugin JARs. Lookup examples run in initialize() on the requesting plugin after it has a connection to the provider. See Plugin contexts for the lookup and registration rules. Search by purpose, Java interface, or plugin . No contexts match the search. ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#context-catalog",
+    "relUrl": "/plugin_basics/context_catalog#context-catalog"
+  },"94": {
+    "doc": "Context catalog",
+    "title": "AbstractTapeContext",
+    "content": "Store and move symbols on the RAM and RASP tapes. net.emustudio.plugins.device.abstracttape.api.AbstractTapeContext defined in device/abstract-tape.jar. Java source . To use the interface from another plugin, include device:abstract-tape in Plugin-Dependencies. AbstractTapeContext context = applicationApi.getContextPool().get(pluginID, AbstractTapeContext.class, 0); . Providers . | Abstract tape (device/abstract-tape.jar), registration 0 | . Consumers . | Random Access Machine (RAM) (cpu/ram-cpu.jar) · index 0 · device:abstract-tape | Random Access Machine (RAM) (cpu/ram-cpu.jar) · index 1 · device:abstract-tape | Random Access Machine (RAM) (cpu/ram-cpu.jar) · index 2 · device:abstract-tape | Random Access Stored Program (RASP) (cpu/rasp-cpu.jar) · index 0 · device:abstract-tape | Random Access Stored Program (RASP) (cpu/rasp-cpu.jar) · index 1 · device:abstract-tape | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#AbstractTapeContext",
+    "relUrl": "/plugin_basics/context_catalog#AbstractTapeContext"
+  },"95": {
+    "doc": "Context catalog",
+    "title": "BrainCPUContext",
+    "content": "Attach a terminal to the BrainDuck CPU. net.emustudio.plugins.cpu.brainduck.BrainCPUContext defined in cpu/brainduck-cpu.jar. Java source . To use the interface from another plugin, include cpu:brainduck-cpu in Plugin-Dependencies. BrainCPUContext context = applicationApi.getContextPool().get(pluginID, BrainCPUContext.class); . Providers . | BrainDuck CPU (cpu/brainduck-cpu.jar), registration 0 | . Mode-dependent or conditional use . | VT100 Terminal requires this context in BrainDuck CPU connected. Connects terminal I/O directly to the BrainDuck CPU. | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#BrainCPUContext",
+    "relUrl": "/plugin_basics/context_catalog#BrainCPUContext"
+  },"96": {
+    "doc": "Context catalog",
+    "title": "Bus8080",
+    "content": "Read Altair front panel bus signals and attach port devices. net.emustudio.plugins.cpu.intel8080.api.Bus8080 defined in cpu/8080-cpu.jar. Java source . To use the interface from another plugin, include cpu:8080-cpu in Plugin-Dependencies. Bus8080 context = applicationApi.getContextPool().get(pluginID, Bus8080.class); . Providers . | Intel 8080 CPU (cpu/8080-cpu.jar), registration 0 | . Consumers . | Altair 8800 Front Panel (device/altair8800-frontpanel.jar) · first accessible · cpu:8080-cpu | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#Bus8080",
+    "relUrl": "/plugin_basics/context_catalog#Bus8080"
+  },"97": {
+    "doc": "Context catalog",
+    "title": "ByteMemoryContext",
+    "content": "Read, write, and configure banked byte-addressable memory. net.emustudio.plugins.memory.bytemem.api.ByteMemoryContext defined in memory/byte-mem.jar. Java source . To use the interface from another plugin, include memory:byte-mem in Plugin-Dependencies. ByteMemoryContext context = applicationApi.getContextPool().get(pluginID, ByteMemoryContext.class); . Providers . | Byte-cell based operating memory (memory/byte-mem.jar), registration 0 | . Consumers . | BrainDuck CPU (cpu/brainduck-cpu.jar) · first accessible · memory:byte-mem | SIMH pseudo device (device/simh-pseudo.jar) · first accessible · memory:byte-mem | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#ByteMemoryContext",
+    "relUrl": "/plugin_basics/context_catalog#ByteMemoryContext"
+  },"98": {
+    "doc": "Context catalog",
+    "title": "Context8080",
+    "content": "Attach devices to 8080-compatible CPU I/O ports and signal interrupts. net.emustudio.plugins.cpu.intel8080.api.Context8080 defined in cpu/8080-cpu.jar. Java source . To use the interface from another plugin, include cpu:8080-cpu in Plugin-Dependencies. Context8080 context = applicationApi.getContextPool().get(pluginID, Context8080.class); . Providers . | Intel 8080 CPU (cpu/8080-cpu.jar), registration 0 | Zilog Z80 CPU (cpu/z80-cpu.jar), registration 0 · cpu:8080-cpu | ZX Spectrum Bus (device/zxspectrum-bus.jar), registration 0 · cpu:8080-cpu | . Consumers . | Altair PTR/PTP (device/88-ptr-ptp.jar) · first accessible · cpu:8080-cpu | Audio AY-3-8910 Chip (device/audio-ay3_8910-chip.jar) · first accessible · cpu:8080-cpu | MITS 88-DCDD (device/88-dcdd.jar) · first accessible · cpu:8080-cpu | MITS 88-MDS (device/88-mds.jar) · first accessible · cpu:8080-cpu | MITS 88-SIO (device/88-sio.jar) · first accessible · cpu:8080-cpu | SIMH pseudo device (device/simh-pseudo.jar) · first accessible · cpu:8080-cpu | Space Invaders display (device/spaceinvaders-display.jar) · first accessible · cpu:8080-cpu | . Mode-dependent or conditional use . | Altair HDSK / MITS MHDSK requires this context in SIMH. Attaches the disk controller to Altair CPU port FDh. | MITS 88-PIO / 88-4PIO requires this context in Both board modes. CPU I/O ports and interrupts used by either 88-PIO board mode. | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#Context8080",
+    "relUrl": "/plugin_basics/context_catalog#Context8080"
+  },"99": {
+    "doc": "Context catalog",
+    "title": "Context8086",
+    "content": "Attach the PC/XT bus and access Intel 8086 or 8088 CPU services. net.emustudio.plugins.cpu.i8086.api.Context8086 defined in cpu/i8086-cpu.jar. Java source . To use the interface from another plugin, include cpu:i8086-cpu in Plugin-Dependencies. Context8086 context = applicationApi.getContextPool().get(pluginID, Context8086.class); . Providers . | Intel 8088 / 8086 (cpu/i8086-cpu.jar), registration 0 | . Consumers . | IBM PC/XT motherboard (device/ibm-xt-board.jar) · first accessible · cpu:i8086-cpu | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#Context8086",
+    "relUrl": "/plugin_basics/context_catalog#Context8086"
+  },"100": {
+    "doc": "Context catalog",
+    "title": "ContextZ80",
+    "content": "Attach Z80 I/O devices and deliver interrupts. net.emustudio.plugins.cpu.zilogZ80.api.ContextZ80 defined in cpu/z80-cpu.jar. Java source . To use the interface from another plugin, include cpu:z80-cpu in Plugin-Dependencies. ContextZ80 context = applicationApi.getContextPool().get(pluginID, ContextZ80.class); . Providers . | Zilog Z80 CPU (cpu/z80-cpu.jar), registration 0 | ZX Spectrum Bus (device/zxspectrum-bus.jar), registration 0 · cpu:z80-cpu | . Consumers . | ZX Spectrum Bus (device/zxspectrum-bus.jar) · first accessible · cpu:z80-cpu | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#ContextZ80",
+    "relUrl": "/plugin_basics/context_catalog#ContextZ80"
+  },"101": {
+    "doc": "Context catalog",
+    "title": "Coprocessor8087",
+    "content": "Dispatch 8087 numeric instructions from the PC/XT bus. net.emustudio.plugins.device.i8087.api.Coprocessor8087 defined in device/i8087.jar. Java source . To use the interface from another plugin, include device:i8087 in Plugin-Dependencies. Coprocessor8087 context = applicationApi.getContextPool().get(pluginID, Coprocessor8087.class); . Providers . | Intel 8087 (device/i8087.jar), registration 0 | . Consumers . | IBM PC/XT motherboard (device/ibm-xt-board.jar) · first accessible · optional · device:i8087 | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#Coprocessor8087",
+    "relUrl": "/plugin_basics/context_catalog#Coprocessor8087"
+  },"102": {
+    "doc": "Context catalog",
+    "title": "CPUContext",
+    "content": "Control CPU timing and observe elapsed cycles. net.emustudio.emulib.plugin.cpu.CPUContext defined in lib/emulib-13.0.0-SNAPSHOT.jar. Javadoc . CPUContext context = applicationApi.getContextPool().get(pluginID, CPUContext.class); . Providers . | BrainDuck CPU (cpu/brainduck-cpu.jar), registration 0 | Intel 8080 CPU (cpu/8080-cpu.jar), registration 0 | Intel 8088 / 8086 (cpu/i8086-cpu.jar), registration 0 | Random Access Machine (RAM) (cpu/ram-cpu.jar), registration 0 | Random Access Stored Program (RASP) (cpu/rasp-cpu.jar), registration 0 | SSEM CPU (cpu/ssem-cpu.jar), registration 0 | Zilog Z80 CPU (cpu/z80-cpu.jar), registration 0 | ZX Spectrum Bus (device/zxspectrum-bus.jar), registration 0 | . Consumers . | Audio Tape Player (device/audiotape-player.jar) · first accessible | Byte-cell based operating memory (memory/byte-mem.jar) · first accessible · optional | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#CPUContext",
+    "relUrl": "/plugin_basics/context_catalog#CPUContext"
+  },"103": {
+    "doc": "Context catalog",
+    "title": "DeviceContext",
+    "content": "Exchange typed data between devices, such as bytes over a serial channel. net.emustudio.emulib.plugin.device.DeviceContext defined in lib/emulib-13.0.0-SNAPSHOT.jar. Javadoc . This example selects byte-wide read and write operations. Use the types declared for the device you need. DeviceContext&lt;Byte, Byte&gt; context = applicationApi.getContextPool().getDevice(pluginID, Byte.class, Byte.class); . Providers . | LSI ADM-3A terminal (device/adm3A-terminal.jar), registration 0 · read java.lang.Byte · write java.lang.Byte | MITS 88-SIO (device/88-sio.jar), registration 0 · read java.lang.Byte · write java.lang.Byte | VT100 Terminal (device/vt100-terminal.jar), registration 0 · read java.lang.Byte · write java.lang.Byte | ZX Spectrum Bus (device/zxspectrum-bus.jar), registration 0 · read java.lang.Byte · write java.lang.Byte | . Consumers . | Audio Tape Player (device/audiotape-player.jar) · first accessible · read java.lang.Byte · write java.lang.Byte | MITS 88-SIO (device/88-sio.jar) · first accessible · read java.lang.Byte · write java.lang.Byte · optional | . Mode-dependent or conditional use . | LSI ADM-3A terminal requires this context in Configured device index. Serial board channel selected by deviceIndex. | MITS 88-PIO / 88-4PIO provides this context in 88-PIO. Byte-wide parallel peripheral channel on the original 88-PIO. | MITS 88-PIO / 88-4PIO requires this context in 88-PIO. Optional byte-wide peripheral connected to the original 88-PIO. | VT100 Terminal requires this context in Serial device connected. Connects terminal I/O to an accessible byte-wide serial channel. | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#DeviceContext",
+    "relUrl": "/plugin_basics/context_catalog#DeviceContext"
+  },"104": {
+    "doc": "Context catalog",
+    "title": "DmaContext",
+    "content": "Transfer bytes between an ISA device and memory using a DMA channel. net.emustudio.plugins.device.pcdma.api.DmaContext defined in device/pc-dma.jar. Java source . To use the interface from another plugin, include device:pc-dma in Plugin-Dependencies. DmaContext context = applicationApi.getContextPool().get(pluginID, DmaContext.class); . Providers . | Intel 8237A DMA (device/pc-dma.jar), registration 0 | . Consumers . | IBM PC/XT motherboard (device/ibm-xt-board.jar) · first accessible · device:pc-dma | PC Floppy Disk (device/pc-floppy.jar) · first accessible · device:pc-dma | PC Hard Disk (device/pc-disk.jar) · first accessible · device:pc-dma | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#DmaContext",
+    "relUrl": "/plugin_basics/context_catalog#DmaContext"
+  },"105": {
+    "doc": "Context catalog",
+    "title": "FloppyContext",
+    "content": "Operate PC diskette drives through the floppy controller. net.emustudio.plugins.device.pcfloppy.api.FloppyContext defined in device/pc-floppy.jar. Java source . To use the interface from another plugin, include device:pc-floppy in Plugin-Dependencies. FloppyContext context = applicationApi.getContextPool().get(pluginID, FloppyContext.class); . Providers . | PC Floppy Disk (device/pc-floppy.jar), registration 0 | . Consumers . | IBM PC/XT motherboard (device/ibm-xt-board.jar) · first accessible · device:pc-floppy | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#FloppyContext",
+    "relUrl": "/plugin_basics/context_catalog#FloppyContext"
+  },"106": {
+    "doc": "Context catalog",
+    "title": "MemoryContext",
+    "content": "Read and write memory cells and observe changes in memory. net.emustudio.emulib.plugin.memory.MemoryContext defined in lib/emulib-13.0.0-SNAPSHOT.jar. Javadoc . This example selects a Byte cell registration. Choose a provider and use its declared cell type. MemoryContext&lt;Byte&gt; context = applicationApi.getContextPool().getMemory(pluginID, Byte.class); . Providers . | Byte-cell based operating memory (memory/byte-mem.jar), registration 0 · cell java.lang.Byte | IBM PC/XT motherboard (device/ibm-xt-board.jar), registration 0 · cell java.lang.Byte | RAM Program Tape (memory/ram-mem.jar), registration 0 · cell net.emustudio.plugins.memory.ram.api.RamInstruction | RASP Memory (memory/rasp-mem.jar), registration 0 · cell java.lang.Integer | SSEM memory (Williams–Kilburn Tube) (memory/ssem-mem.jar), registration 0 · cell java.lang.Byte | ZX Spectrum Bus (device/zxspectrum-bus.jar), registration 0 · cell java.lang.Byte | . Consumers . | BrainDuck Compiler (compiler/brainc-brainduck.jar) · first accessible · cell java.lang.Byte · optional | IBM PC/XT motherboard (device/ibm-xt-board.jar) · first accessible · cell java.lang.Byte | Intel 8080 Assembler (compiler/as-8080.jar) · first accessible · cell java.lang.Byte · optional | Intel 8080 CPU (cpu/8080-cpu.jar) · first accessible · cell java.lang.Byte | Intel 8086 Assembler (compiler/as-8086.jar) · first accessible · cell java.lang.Byte · optional | Intel 8088 / 8086 (cpu/i8086-cpu.jar) · first accessible · cell java.lang.Byte | PC Display (device/pc-video.jar) · first accessible · cell java.lang.Byte | PC Floppy Disk (device/pc-floppy.jar) · first accessible · cell java.lang.Byte | PC Hard Disk (device/pc-disk.jar) · first accessible · cell java.lang.Byte | Space Invaders display (device/spaceinvaders-display.jar) · first accessible · cell java.lang.Byte | SSEM Assembler (compiler/as-ssem.jar) · first accessible · cell java.lang.Byte · optional | SSEM CPU (cpu/ssem-cpu.jar) · first accessible · cell java.lang.Byte | SSEM CRT display (device/ssem-display.jar) · first accessible · cell java.lang.Byte | Zilog Z80 Assembler (compiler/as-z80.jar) · first accessible · cell java.lang.Byte · optional | Zilog Z80 CPU (cpu/z80-cpu.jar) · first accessible · cell java.lang.Byte | ZX Spectrum Bus (device/zxspectrum-bus.jar) · first accessible · cell java.lang.Byte | . Mode-dependent or conditional use . | Altair HDSK / MITS MHDSK requires this context in SIMH. Transfers disk sectors to and from byte memory. | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#MemoryContext",
+    "relUrl": "/plugin_basics/context_catalog#MemoryContext"
+  },"107": {
+    "doc": "Context catalog",
+    "title": "PaperTapeContext",
+    "content": "Operate the Altair paper tape reader and punch. net.emustudio.plugins.device.mits88tap.api.PaperTapeContext defined in device/88-ptr-ptp.jar. Java source . To use the interface from another plugin, include device:88-ptr-ptp in Plugin-Dependencies. PaperTapeContext context = applicationApi.getContextPool().get(pluginID, PaperTapeContext.class, 0); . Providers . | Altair PTR/PTP (device/88-ptr-ptp.jar), registration 0 | . Consumers . | SIMH pseudo device (device/simh-pseudo.jar) · index 0 · device:88-ptr-ptp | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#PaperTapeContext",
+    "relUrl": "/plugin_basics/context_catalog#PaperTapeContext"
+  },"108": {
+    "doc": "Context catalog",
+    "title": "PcDiskContext",
+    "content": "Operate PC fixed disks and expose the controller&#39;s option ROM. net.emustudio.plugins.device.pcdisk.api.PcDiskContext defined in device/pc-disk.jar. Java source . To use the interface from another plugin, include device:pc-disk in Plugin-Dependencies. PcDiskContext context = applicationApi.getContextPool().get(pluginID, PcDiskContext.class); . Providers . | PC Hard Disk (device/pc-disk.jar), registration 0 | . Consumers . | IBM PC/XT motherboard (device/ibm-xt-board.jar) · first accessible · device:pc-disk | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#PcDiskContext",
+    "relUrl": "/plugin_basics/context_catalog#PcDiskContext"
+  },"109": {
+    "doc": "Context catalog",
+    "title": "PicContext",
+    "content": "Raise, acknowledge, and prioritize PC hardware interrupts. net.emustudio.plugins.device.pcpic.api.PicContext defined in device/pc-pic.jar. Java source . To use the interface from another plugin, include device:pc-pic in Plugin-Dependencies. PicContext context = applicationApi.getContextPool().get(pluginID, PicContext.class); . Providers . | Intel 8259A PIC (device/pc-pic.jar), registration 0 | . Consumers . | IBM PC/XT motherboard (device/ibm-xt-board.jar) · first accessible · device:pc-pic | PC Floppy Disk (device/pc-floppy.jar) · first accessible · device:pc-pic | PC Hard Disk (device/pc-disk.jar) · first accessible · device:pc-pic | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#PicContext",
+    "relUrl": "/plugin_basics/context_catalog#PicContext"
+  },"110": {
+    "doc": "Context catalog",
+    "title": "PioContext",
+    "content": "Send commands and data through the Altair 88-4PIO parallel board. net.emustudio.plugins.device.mits88pio.api.PioContext defined in device/88-pio.jar. Java source . To use the interface from another plugin, include device:88-pio in Plugin-Dependencies. PioContext context = applicationApi.getContextPool().get(pluginID, PioContext.class, 0); . Mode-dependent or conditional use . | Altair HDSK / MITS MHDSK requires this context in MITS. Connects the disk controller to the 88-4PIO command interface at index 0. | MITS 88-PIO / 88-4PIO provides this context in 88-4PIO. Addressable parallel interfaces on the 88-4PIO board. | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#PioContext",
+    "relUrl": "/plugin_basics/context_catalog#PioContext"
+  },"111": {
+    "doc": "Context catalog",
+    "title": "PitContext",
+    "content": "Drive PC interval timers from the system clock. net.emustudio.plugins.device.pcpit.api.PitContext defined in device/pc-pit.jar. Java source . To use the interface from another plugin, include device:pc-pit in Plugin-Dependencies. PitContext context = applicationApi.getContextPool().get(pluginID, PitContext.class); . Providers . | Intel 8253 PIT (device/pc-pit.jar), registration 0 | . Consumers . | IBM PC/XT motherboard (device/ibm-xt-board.jar) · first accessible · device:pc-pit | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#PitContext",
+    "relUrl": "/plugin_basics/context_catalog#PitContext"
+  },"112": {
+    "doc": "Context catalog",
+    "title": "RamMemoryContext",
+    "content": "Store Random Access Machine instructions and labels. net.emustudio.plugins.memory.ram.api.RamMemoryContext defined in memory/ram-mem.jar. Java source . To use the interface from another plugin, include memory:ram-mem in Plugin-Dependencies. RamMemoryContext context = applicationApi.getContextPool().get(pluginID, RamMemoryContext.class); . Providers . | RAM Program Tape (memory/ram-mem.jar), registration 0 | . Consumers . | RAM Machine Assembler (compiler/ramc-ram.jar) · first accessible · optional · memory:ram-mem | Random Access Machine (RAM) (cpu/ram-cpu.jar) · first accessible · memory:ram-mem | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#RamMemoryContext",
+    "relUrl": "/plugin_basics/context_catalog#RamMemoryContext"
+  },"113": {
+    "doc": "Context catalog",
+    "title": "RaspMemoryContext",
+    "content": "Store Random-Access Stored Program words and labels. net.emustudio.plugins.memory.rasp.api.RaspMemoryContext defined in memory/rasp-mem.jar. Java source . To use the interface from another plugin, include memory:rasp-mem in Plugin-Dependencies. RaspMemoryContext context = applicationApi.getContextPool().get(pluginID, RaspMemoryContext.class); . Providers . | RASP Memory (memory/rasp-mem.jar), registration 0 | . Consumers . | Random Access Stored Program (RASP) (cpu/rasp-cpu.jar) · first accessible · memory:rasp-mem | RASP Machine Assembler (compiler/raspc-rasp.jar) · first accessible · optional · memory:rasp-mem | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#RaspMemoryContext",
+    "relUrl": "/plugin_basics/context_catalog#RaspMemoryContext"
+  },"114": {
+    "doc": "Context catalog",
+    "title": "SpeakerContext",
+    "content": "Deliver PC speaker gate and timer signals. net.emustudio.plugins.device.pcspeaker.api.SpeakerContext defined in device/pc-speaker.jar. Java source . To use the interface from another plugin, include device:pc-speaker in Plugin-Dependencies. SpeakerContext context = applicationApi.getContextPool().get(pluginID, SpeakerContext.class); . Providers . | PC Speaker (device/pc-speaker.jar), registration 0 | . Consumers . | IBM PC/XT motherboard (device/ibm-xt-board.jar) · first accessible · device:pc-speaker | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#SpeakerContext",
+    "relUrl": "/plugin_basics/context_catalog#SpeakerContext"
+  },"115": {
+    "doc": "Context catalog",
+    "title": "VideoContext",
+    "content": "Access CGA or MDA video memory, ports, and keyboard attachment. net.emustudio.plugins.device.pcvideo.api.VideoContext defined in device/pc-video.jar. Java source . To use the interface from another plugin, include device:pc-video in Plugin-Dependencies. VideoContext context = applicationApi.getContextPool().get(pluginID, VideoContext.class); . Providers . | PC Display (device/pc-video.jar), registration 0 | . Consumers . | IBM PC/XT motherboard (device/ibm-xt-board.jar) · first accessible · device:pc-video | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#VideoContext",
+    "relUrl": "/plugin_basics/context_catalog#VideoContext"
+  },"116": {
+    "doc": "Context catalog",
+    "title": "XtCheckContext",
+    "content": "Observe the IBM PC/XT motherboard&#39;s parity and channel-check signals. net.emustudio.plugins.device.ibmxt.api.XtCheckContext defined in device/ibm-xt-board.jar. Java source . To use the interface from another plugin, include device:ibm-xt-board in Plugin-Dependencies. XtCheckContext context = applicationApi.getContextPool().get(pluginID, XtCheckContext.class); . Providers . | IBM PC/XT motherboard (device/ibm-xt-board.jar), registration 0 | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#XtCheckContext",
+    "relUrl": "/plugin_basics/context_catalog#XtCheckContext"
+  },"117": {
+    "doc": "Context catalog",
+    "title": "ZxSpectrumBus",
+    "content": "Route ZX Spectrum memory accesses, port I/O, and timing signals. net.emustudio.plugins.device.zxspectrum.bus.api.ZxSpectrumBus defined in device/zxspectrum-bus.jar. Java source . To use the interface from another plugin, include device:zxspectrum-bus in Plugin-Dependencies. ZxSpectrumBus context = applicationApi.getContextPool().get(pluginID, ZxSpectrumBus.class); . Providers . | ZX Spectrum Bus (device/zxspectrum-bus.jar), registration 0 | . Consumers . | Kempston Joystick (device/kempston-joystick.jar) · first accessible · device:zxspectrum-bus | ZX Spectrum ULA (device/zxspectrum-ula.jar) · first accessible · device:zxspectrum-bus | . ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog#ZxSpectrumBus",
+    "relUrl": "/plugin_basics/context_catalog#ZxSpectrumBus"
+  },"118": {
+    "doc": "Context catalog",
+    "title": "Context catalog",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/developer/plugin_basics/context_catalog",
+    "relUrl": "/plugin_basics/context_catalog"
   }
 }
