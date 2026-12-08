@@ -2,12 +2,22 @@
 layout: default
 homepage: true
 description: "Write, run, and debug programs on vintage and teaching computers with emuStudio. Run an Intel 8080 Hello world! program on a MITS Altair 8800."
+computers:
+    - { name: MITS Altair 8800, guide: altair8800 }
+    - { name: ZX Spectrum, guide: zxspectrum48k }
+    - { name: Space Invaders, guide: spaceinvaders }
+    - { name: IBM PC/XT (5160), guide: ibmpcxt }
+    - { name: BrainDuck, guide: brainduck }
+    - { name: RAM, guide: ram }
+    - { name: RASP, guide: rasp }
+    - { name: SSEM (Baby), guide: ssem }
 ---
 
 {% include analytics.html category="root" %}
 
 {% assign quickstart = '/documentation/user/introduction/#run-your-first-program' | relative_url %}
 {% assign release = site.data.downloads.downloads | first %}
+{% assign snapshot = site.data.downloads.snapshot %}
 
 <section class="jumbotron home-intro" aria-labelledby="home-title">
     <div class="row align-items-center">
@@ -20,6 +30,7 @@ description: "Write, run, and debug programs on vintage and teaching computers w
                 <a class="btn btn-primary" href="{{ base }}download/">Download emuStudio {{ release.version }}</a>
                 <a class="btn btn-outline-primary" href="{{ quickstart }}">Quickstart</a>
             </div>
+            <a class="d-inline-block mt-2" href="{{ '/download/#development-build' | relative_url }}">Try emuStudio {{ snapshot.version }}</a>
         </div>
         <figure class="col-lg-6 home-preview">
             <div class="home-terminal">
@@ -29,7 +40,19 @@ description: "Write, run, and debug programs on vintage and teaching computers w
             <figcaption>MITS Altair 8800 with an ADM-3A terminal in emuStudio {{ release.version }}</figcaption>
         </figure>
     </div>
+    <div class="home-computers">
+        <div class="home-computers-window">
+            {% for copy in (1..2) %}
+                <ul class="home-computers-list list-unstyled"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+                    {% for computer in page.computers %}
+                        <li><a href="{{ base }}documentation/user/{{ computer.guide }}/"{% if copy == 2 %} tabindex="-1"{% endif %}>{{ computer.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            {% endfor %}
+        </div>
+    </div>
 </section>
+<script src="{{ base }}js/home-computers.js" defer></script>
 
 <section class="home-section" aria-labelledby="getting-started-title">
     <h2 id="getting-started-title">Getting started</h2>

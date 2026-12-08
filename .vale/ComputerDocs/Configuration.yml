@@ -1,0 +1,8 @@
+extends: occurrence
+message: 'Add a Configuration section with a table of supported settings, or state that the plugin has no plugin-specific configuration keys.'
+level: error
+scope: >-
+  doc(section:has(> h2:matches(^Configuration$)):is(
+  :has(table), :has(p:matches((?i)no (plugin-specific )?(configuration (keys|items|settings)|settings)))) > h2)
+token: '(?s).'
+min: 1

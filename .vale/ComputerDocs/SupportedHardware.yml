@@ -1,0 +1,9 @@
+extends: occurrence
+message: 'Add a Supported in emuStudio section with a schema screenshot, a short explanation, and a hardware table. Give each preset its own subsection when there are multiple presets.'
+level: error
+scope: >-
+  doc(section:has(> h2:matches(^Supported in emuStudio$)):is(
+  :has(> h2 + :is(p:has(img), figure:has(img), img, p:matches(^!\x5b.*\x5d\x28\x7b\x7b.*\x7d\x7d.*\x29))
+  + p:not(:has(img)):not(:matches(^!\x5b)) ~ table), :has(> section:has(> h3))) > h2)
+token: '(?s).'
+min: 1

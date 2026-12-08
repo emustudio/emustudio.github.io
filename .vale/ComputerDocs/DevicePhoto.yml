@@ -1,0 +1,8 @@
+extends: occurrence
+message: 'Include a photo of the original hardware after the device introduction.'
+level: error
+scope: >-
+  doc(section:has(> h1 + p:not(:has(img)):not(:matches(^!\x5b)) ~
+  :is(p:has(img), figure:has(img), img, p:matches(^!\x5b.*\x5d\x28\x7b\x7b.*\x7d\x7d.*\x29))) > h1)
+token: '(?s).'
+min: 1

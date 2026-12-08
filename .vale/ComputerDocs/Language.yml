@@ -1,0 +1,6 @@
+extends: occurrence
+message: 'Add a Language section with examples of the syntax and language constructs.'
+level: error
+scope: 'doc(section:has(> h2:matches(^Language$)):has(pre, p:contains("example") code) > h2)'
+token: '(?s).'
+min: 1

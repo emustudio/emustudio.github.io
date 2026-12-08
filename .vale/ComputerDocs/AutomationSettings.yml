@@ -1,0 +1,8 @@
+extends: occurrence
+message: 'Document supported headless settings per plugin in sections or a settings table.'
+level: error
+scope: >-
+  doc(section:has(> h1):is(
+  :has(:is(h2, h3):matches((?i)settings|configuration)), :has(table th:matches((?i)setting|option|key))) > h1)
+token: '(?s).'
+min: 1

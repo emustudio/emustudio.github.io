@@ -12,7 +12,7 @@ permalink: /ibmpcxt/
 # IBM PC/XT (5160)
 
 The IBM PC/XT (5160) computer emulates IBM's 1983 personal computer, so you can boot and run PC DOS. This page lists
-what you need before the first boot, describes the preset hardware, and points to the guides for each task.
+what you need before the first boot, describes the supported hardware, and points to the guides for each task.
 
 ![PC DOS 2.00 running in the emuStudio IBM 5153 monitor]({{ site.baseurl }}/assets/ibmpcxt/pc-dos-cga.png){: style="max-width: 720px; width: 100%; height: auto;" }
 
@@ -29,25 +29,29 @@ To open the virtual computer, choose **IBM PC/XT (5160)** in the
 > [Get the BIOS and system diskette]({{ site.baseurl }}/ibmpcxt/software#get-the-bios-and-system-diskette)
 > lists files that work.
 
-## Review the preset hardware
+## Supported hardware
 
-The emuStudio preset models an IBM PC/XT (5160) equipped with a CGA color display.
+The IBM PC/XT preset has the following hardware and configuration options.
 
-- **CPU:** [Intel 8088]({{ site.baseurl }}/ibmpcxt/i8086-cpu) at 4.773 MHz
-- **Coprocessor:** [Intel 8087]({{ site.baseurl }}/ibmpcxt/i8087-coprocessor), always enabled
-- **Memory:** 640 KiB of conventional RAM
-- **Motherboard:** [System BIOS and XT keyboard]({{ site.baseurl }}/ibmpcxt/ibm-xt-board)
-- **Display:** [CGA adapter]({{ site.baseurl }}/ibmpcxt/pc-video) with an IBM 5153 color monitor
-- **Floppy drives:** [Four drives, A: to D:]({{ site.baseurl }}/ibmpcxt/pc-floppy), each set to 360 KiB by default
-- **Fixed disk:** [IBM Xebec adapter]({{ site.baseurl }}/ibmpcxt/pc-disk), enabled by its option ROM. Booting also requires a bootable disk image.
-- **Sound:** [PC Speaker]({{ site.baseurl }}/ibmpcxt/pc-speaker)
-- **Controllers:** [Intel 8259A PIC]({{ site.baseurl }}/ibmpcxt/pc-pic), [Intel 8253 PIT]({{ site.baseurl }}/ibmpcxt/pc-pit),
-  and [Intel 8237A DMA]({{ site.baseurl }}/ibmpcxt/pc-dma)
+- The preset runs the [Intel 8088]({{ site.baseurl }}/ibmpcxt/i8086-cpu) at 4.773 MHz. emuStudio also emulates the Intel 8086.
+- The optional [Intel 8087 math coprocessor]({{ site.baseurl }}/ibmpcxt/i8087-coprocessor) is off by default.
+  Select **Install Intel 8087** in its device settings and reopen the computer to enable it.
+- The [IBM PC/XT motherboard]({{ site.baseurl }}/ibmpcxt/ibm-xt-board) loads the system BIOS ROM and provides
+  640 KiB of conventional RAM, an Intel 8255 PPI, and an XT keyboard interface.
+- The [CGA display]({{ site.baseurl }}/ibmpcxt/pc-video) uses an IBM 5153 color monitor by default.
+  [Switch to MDA]({{ site.baseurl }}/ibmpcxt/pc-video#switch-the-adapter-to-mda) to use an IBM 5151 monochrome monitor.
+- The [NEC uPD765 diskette controller]({{ site.baseurl }}/ibmpcxt/pc-floppy) supports four drives, A: through D:.
+  Each drive defaults to 360 KiB and also supports 160, 180, and 320 KiB images.
+- The [IBM Xebec fixed-disk adapter]({{ site.baseurl }}/ibmpcxt/pc-disk) supports two drives with 5, 10, 15, or 25 MB images.
+  Each drive defaults to 10 MB. Booting from fixed disk requires the Xebec option ROM and a bootable image in Drive 0.
+- The [PC speaker]({{ site.baseurl }}/ibmpcxt/pc-speaker) plays sound from DOS programs.
+- The [Intel 8259A PIC]({{ site.baseurl }}/ibmpcxt/pc-pic), [Intel 8253 PIT]({{ site.baseurl }}/ibmpcxt/pc-pit),
+  and [Intel 8237A DMA controller]({{ site.baseurl }}/ibmpcxt/pc-dma) handle interrupts, timing, and direct memory access.
+- Two **8250 serial ports**, COM1 and COM2, each connect to a VT100 terminal by default. Both ports also support
+  raw file input and output or a local `LOOPBACK` mode.
+- Three **parallel printer ports** at `3BCh`, `378h`, and `278h` can capture printer output to files.
 
-You can adjust this setup in two ways. For a monochrome display,
-[switch the adapter to MDA]({{ site.baseurl }}/ibmpcxt/pc-video#switch-the-adapter-to-mda), which uses an
-IBM 5151 monitor. For persistent storage,
-[install PC DOS on a fixed disk]({{ site.baseurl }}/ibmpcxt/software#install-pc-dos-on-a-fixed-disk).
+For persistent storage, [install PC DOS on a fixed disk]({{ site.baseurl }}/ibmpcxt/software#install-pc-dos-on-a-fixed-disk).
 
 ## Find the right guide
 

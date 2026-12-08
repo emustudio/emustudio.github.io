@@ -1,0 +1,6 @@
+extends: occurrence
+message: 'Start the title with Assembler or Compiler and the plugin name, then introduce the plugin.'
+level: error
+scope: 'doc(h1:matches(^(Assembler|Compiler) .+$):has(+ p))'
+token: '(?s).'
+min: 1

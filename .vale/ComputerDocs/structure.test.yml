@@ -1,0 +1,95 @@
+- name: accepts a preset schema with a Liquid URL
+  rule: HardwareVariant.yml
+  input: |
+    # IBM PC/XT (5160)
+
+    ## Supported in emuStudio
+
+    ### PC/XT
+
+    ![Schema]({{ site.baseurl }}/assets/ibmpcxt/schema.png){:style="width: 100%"}
+
+    The schema shows how the components connect.
+
+    | Item | Notes |
+    | --- | --- |
+    | CPU | Intel 8088 |
+  want: ''
+
+- name: flags an incomplete preset even when another preset is complete
+  rule: HardwareVariant.yml
+  input: |
+    # MITS Altair 8800
+
+    ## Supported in emuStudio
+
+    ### Intel 8080
+
+    ![Schema](8080.png)
+
+    The schema shows how the components connect.
+
+    | Item | Notes |
+    | --- | --- |
+    | CPU | Intel 8080 |
+
+    ### Zilog Z80
+
+    This preset uses a Z80.
+  contains: ComputerDocs.HardwareVariant
+
+- name: ignores a heading and links inside a fenced example
+  rule: OriginalManuals.yml
+  input: |
+    # IBM PC/XT (5160)
+
+    ```markdown
+    ## Original manuals
+
+    - [Reference](https://example.com)
+    ```
+  contains: ComputerDocs.OriginalManuals
+
+- name: flags a section after the original manuals
+  rule: ManualsLast.yml
+  input: |
+    # IBM PC/XT (5160)
+
+    ## Original manuals
+
+    - [Technical reference](https://example.com)
+
+    ## A later section
+  contains: ComputerDocs.ManualsLast
+
+- name: rejects the software combobox before the category combobox
+  rule: SoftwarePickers.yml
+  input: |
+    # Original software for IBM PC/XT (5160)
+
+    <select><option>Select software</option></select>
+    <select><option>Select category</option></select>
+  contains: ComputerDocs.SoftwarePickers
+
+- name: accepts separately wrapped comboboxes in order
+  rule: SoftwarePickers.yml
+  input: |
+    # Original software for IBM PC/XT (5160)
+
+    <div><select><option>Select category</option></select></div>
+    <div><select><option>Select software</option></select></div>
+  want: ''
+
+- name: requires a settings table separate from screenshot callouts
+  rule: SettingsCallouts.yml
+  input: |
+    # PC Floppy Disk
+
+    ## Configuration
+
+    ![Settings]({{ site.baseurl }}/assets/ibmpcxt/settings.png)
+
+    | Number | Control |
+    | --- | --- |
+    | 1 | Attach image |
+  contains: ComputerDocs.SettingsCallouts

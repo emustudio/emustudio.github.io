@@ -1,0 +1,8 @@
+extends: occurrence
+message: 'Add a Status panel section with an annotated screenshot followed by a table explaining the numbered controls.'
+level: error
+scope: >-
+  doc(section:has(> h2:matches(^Status panel$)):has(>
+  :is(p:has(img), figure:has(img), img, p:matches(^!\x5b.*\x5d\x28\x7b\x7b.*\x7d\x7d.*\x29)) ~ table) > h2)
+token: '(?s).'
+min: 1

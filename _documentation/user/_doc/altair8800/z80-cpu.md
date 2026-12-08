@@ -49,13 +49,6 @@ contains `settings = { }`, remove that inline table before adding `[CPU.settings
 | `frequency_khz` | `4000` | Positive integer | Target CPU clock in kHz.
 |---
 
-## Recording executed instructions
-
-Open **Emulator → Recording** to capture recent instructions or prepare a recording that writes to a file.
-Recorded instructions include their sequence, opcode bytes and disassembly captured before execution, before/after
-register values, raw flags, memory accesses and completion status. Z80 register snapshots include
-alternate registers. See [Instruction recording]({{ site.baseurl }}/application/debugger-analysis#record-executed-instructions).
-
 ## Testing the CPU
 
 Use the ZEXALL and ZEXDOC executables below on the Altair. For Spectrum tape tests, see

@@ -1,0 +1,6 @@
+extends: existence
+message: 'Link each item in the Original manuals list to its source.'
+level: error
+scope: 'doc(section:has(> h2:matches(^Original manuals$)) > ul li:not(:has(a)))'
+nonword: true
+raw: ['(?s).+']

@@ -1,0 +1,8 @@
+extends: occurrence
+message: 'Open with Automation for [computer name] and an introduction. Include a headless example with a screenshot or animation.'
+level: error
+scope: >-
+  doc(section:has(> h1:matches(^Automation for .+$) + p):has(pre, p code):has(
+  img, video, p:matches(^!\x5b.*\x5d\x28\x7b\x7b.*\x7d\x7d.*\x29)) > h1)
+token: '(?s).'
+min: 1

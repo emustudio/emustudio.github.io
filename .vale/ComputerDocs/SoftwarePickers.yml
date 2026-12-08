@@ -1,0 +1,10 @@
+extends: occurrence
+message: 'Add a Select category combobox followed by a software combobox.'
+level: error
+scope: >-
+  doc(section:has(> h1):is(
+  :has(label:matches(^Select category$) + select ~ select),
+  :has(select:has(option:matches(^Select category$)) ~ select),
+  :has(*:has(> select:has(option:matches(^Select category$))) ~ *:has(> select))) > h1)
+token: '(?s).'
+min: 1
