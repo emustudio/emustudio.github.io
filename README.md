@@ -98,7 +98,7 @@ bundle exec rake build:docs
 ### Lint documentation prose
 
 [Install Vale](https://docs.vale.sh/topics/installation) and make sure `vale` is on your `PATH`.
-The prose task loads the rules and vocabulary from `.vale/` and reports warnings and suggestions.
+The prose task loads the rules and vocabulary from `.vale/` and reports all findings.
 Run it from the repository root.
 
 ```bash
@@ -108,7 +108,7 @@ bundle exec rake 'lint:prose[developer]'
 ```
 
 GitHub Actions runs `bundle exec rake lint` and Vale when a pull request opens and whenever commits are pushed to it.
-Read the Vale job log for prose warnings and suggestions.
+The Vale job reports all findings and fails on errors except for computer guide structure violations already present in the base revision.
 
 ## Tools
 

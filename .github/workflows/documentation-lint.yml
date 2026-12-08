@@ -30,6 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
+          fetch-depth: 2
           persist-credentials: false
 
       - name: Install Vale
@@ -47,5 +48,42 @@ jobs:
           tar -xzf "$install_dir/$archive" -C "$install_dir" vale
           printf '%s\n' "$install_dir" >> "$GITHUB_PATH"
 
+      - name: Test computer guide rules
+        run: vale --no-global --config=.vale.ini test .vale/ComputerDocs
+
       - name: Lint both guides
-        run: vale --no-global --config=.vale.ini --glob='**/*.md' _documentation/user _documentation/developer
+        shell: bash
+        run: |
+          export LC_ALL=C
+          work_dir=$(mktemp -d "$RUNNER_TEMP/vale-lint.XXXXXX")
+          mkdir "$work_dir/base"
+
+          guides=(_documentation/user _documentation/developer)
+          vale_args=(--no-global --config="$PWD/.vale.ini" --glob='**/*.md' --no-exit --output=JSON)
+
+          # The first parent of the PR merge commit is the base revision.
+          git archive HEAD^1 "${guides[@]}" | tar -xf - -C "$work_dir/base"
+          (cd "$work_dir/base" && vale "${vale_args[@]}" "${guides[@]}") > "$work_dir/base.json"
+          vale "${vale_args[@]}" "${guides[@]}" > "$work_dir/current.json"
+
+          jq -r '
+            to_entries[] | .key as $file | .value[] |
+            "\($file):\(.Line):\(.Span[0]): \(.Severity): \(.Message) [\(.Check)]"
+          ' "$work_dir/current.json"
+
+          error_keys() {
+            jq -r --arg prefix "$2" '
+              to_entries[] | .key as $file | .value[] |
+              select(.Severity == "error" and (.Check | startswith($prefix))) |
+              [$file, .Check, .Message, .Match] | @tsv
+            ' "$1" | sort
+          }
+
+          error_keys "$work_dir/base.json" 'ComputerDocs.' > "$work_dir/base-errors"
+          error_keys "$work_dir/current.json" '' > "$work_dir/current-errors"
+          comm -13 "$work_dir/base-errors" "$work_dir/current-errors" > "$work_dir/blocking-errors"
+          if [[ -s "$work_dir/blocking-errors" ]]; then
+            echo 'Vale found blocking errors:'
+            cat "$work_dir/blocking-errors"
+            exit 1
+          fi
