@@ -14,11 +14,15 @@ The Spectrum bus applies the virtual computer's memory layout and timing. The ex
 PAL 48K models. Choose a bundled virtual computer to use the timing and peripherals of another model.
 [Models and ROM setup]({{ site.baseurl }}/zxspectrum48k/models)
 
-## Set ROM paths
+![Original ZX Spectrum printed circuit board]({{ site.baseurl }}/assets/zxspectrum48k/spectrum-motherboard.jpg)
 
-In **Edit computer**, select **ZX Spectrum Bus**, then choose the file for each **ROM** row. The computer's TOML
-file stores the paths as `rom0FileName` through `rom3FileName` in the `zxspectrum-bus` device settings. Keep the
-bundled `model` value for the virtual computer you selected.
+[Photo by Bill Bertram](https://commons.wikimedia.org/wiki/File:PCB_Spectrum.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+## Original manuals
+
+- [Sinclair ZX Spectrum BASIC Programming manual](https://www.worldofspectrum.net/ZXBasicManual/index.html)
+- [Sinclair and Amstrad user guides and service manuals](https://worldofspectrum.org/faq/resources/documents.htm)
+- [ZX Spectrum model, bus, timing, and peripheral reference](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum)
 
 ## Memory contention
 
@@ -118,3 +122,19 @@ long as interrupts are enabled (`EI`).
 
 On a 48K Spectrum, the ULA does not place an IM 2 vector on the bus during the interrupt acknowledge cycle. The
 floating bus value at frame boundary is `0xFF`, so IM 2 handlers typically see vector `0xFF`.
+
+## Configuration
+
+<span id="set-rom-paths"></span>
+
+In **Edit computer**, select **ZX Spectrum Bus**, then choose the file for each **ROM** row. The computer's TOML
+file stores the paths as `rom0FileName` through `rom3FileName` in the `zxspectrum-bus` device settings. Keep the
+bundled `model` value for the virtual computer you selected.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `model` | `"ZX_SPECTRUM_48K"` | Spectrum model. Values are `"ZX_SPECTRUM_48K"`, `"ZX_SPECTRUM_16K"`, `"ZX_SPECTRUM_48K_ISSUE_2"`, `"ZX_SPECTRUM_48K_ISSUE_3"`, `"ZX_SPECTRUM_48K_NTSC"`, `"ZX_SPECTRUM_PLUS"`, `"ZX_SPECTRUM_128K"`, `"ZX_SPECTRUM_PLUS_2"`, `"ZX_SPECTRUM_PLUS_2A"`, `"ZX_SPECTRUM_PLUS_2B"`, `"ZX_SPECTRUM_PLUS_3"`, `"TIMEX_TC2048"`, `"PENTAGON_128K"`, `"DIDAKTIK_GAMA_89"`. |
+| `rom0FileName` | `""` | ROM 0 (16 KiB). Type is string. |
+| `rom1FileName` | `""` | ROM 1 (16 KiB). Type is string. |
+| `rom2FileName` | `""` | ROM 2 (16 KiB). Type is string. |
+| `rom3FileName` | `""` | ROM 3 (16 KiB). Type is string. |

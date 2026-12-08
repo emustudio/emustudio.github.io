@@ -51,7 +51,7 @@ jobs:
       - name: Test computer guide rules
         run: >-
           vale --no-global --config=.vale.ini
-          --path=_documentation/user/_doc/brainduck/examples.md
+          --path=_documentation/user/_doc/brainduck/software.md
           test .vale/ComputerDocs
 
       - name: Lint both guides

@@ -24,10 +24,39 @@ The 88-DCDD hardware contained three parts:
     - the first one performed communication operations between the bus and CPU
     - the second one performed communication with the disk drives
 
-## Original manual
+<span id="original-manual"></span>
 
-[MITS Altair Floppy Disk Documentation (88-DCDD, PDF)][manual]{:target="_blank"} covers drive operation,
-installation, controller programming, and schematics.
+## Original manuals
+
+- [MITS Altair Floppy Disk Documentation (88-DCDD, PDF)][manual]{:target="_blank"}
+
+<span id="open-and-use-the-device"></span>
+
+## 88-DCDD Window
+
+In **Emulator → Peripheral devices**, select `88-dcdd` and choose **Show device…**:
+
+![88-DCDD runtime window with numbered drive selection, flags, position and mounted image]({{ site.baseurl }}/assets/altair8800/88-dcdd-gui.png){: style="max-width: 604px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Drives A–P**. Select the drive whose state appears below. |
+| <span class="circle">2</span> | **Flags**. Inspect the selected drive’s status bits. |
+| <span class="circle">3</span> | **Position**. Read the current track, sector, and byte position. |
+| <span class="circle">4</span> | **Mounted image**. Read the path of the selected drive’s disk image. |
+
+Choose a drive button to inspect that drive. Green indicates that the guest selected the drive. Red indicates an
+unselected drive. The **Port 1** display shows a letter when its corresponding status bit is 0:
+
+- `R` (bit 7) means data is available to read from Port 3.
+- `Z` (bit 6) means the head is at track 0.
+- `I` (bit 5) is the hardware's interrupt-enabled indicator. The emulator leaves this bit at 1.
+- `H` (bit 2) means the head is loaded.
+- `M` (bit 1) means head movement is allowed.
+- `W` (bit 0) means the drive is ready for write data on Port 3.
+
+**Port 2** displays the current sector number and shows `(SR0)` when the sector-true bit is 0.
 
 ## Diskette formats
 
@@ -65,97 +94,6 @@ Feature highlights are:
 - [x] CPU ports can be set manually
 - [x] GUI showing disk activity in runtime
 - [x] Interrupts are supported
-
-## Open and use the device
-
-In **Emulator → Peripheral devices**, select `88-dcdd` and choose **Show device…**:
-
-![88-DCDD runtime window with numbered drive selection, flags, position and mounted image]({{ site.baseurl }}/assets/altair8800/88-dcdd-gui.png){: style="max-width: 604px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Drives A–P**. Select the drive whose state appears below. |
-| <span class="circle">2</span> | **Flags**. Inspect the selected drive’s status bits. |
-| <span class="circle">3</span> | **Position**. Read the current track, sector, and byte position. |
-| <span class="circle">4</span> | **Mounted image**. Read the path of the selected drive’s disk image. |
-
-Choose a drive button to inspect that drive. Green indicates that the guest selected the drive. Red indicates an
-unselected drive. The **Port 1** display shows a letter when its corresponding status bit is 0:
-
-- `R` (bit 7) means data is available to read from Port 3.
-- `Z` (bit 6) means the head is at track 0.
-- `I` (bit 5) is the hardware's interrupt-enabled indicator. The emulator leaves this bit at 1.
-- `H` (bit 2) means the head is loaded.
-- `M` (bit 1) means head movement is allowed.
-- `W` (bit 0) means the drive is ready for write data on Port 3.
-
-**Port 2** displays the current sector number and shows `(SR0)` when the sector-true bit is 0.
-
-## Mounting disk images
-
-1. Make a writable copy of the disk image. The plugin opens the image for reading and writing.
-2. Select `88-dcdd` in the device list, choose **Show settings…**, and open **Drive settings**.
-3. Select drive **A** for a boot disk. Browse to the image and set **32 sectors per track** and **137 bytes per sector**
-   for a standard 8-inch image.
-4. Choose **Mount**, then **Save**. Follow the [Altair software guide]({{ site.baseurl }}/altair8800/software) for
-   the boot procedure for your system.
-
-Use the [88-MDS]({{ site.baseurl }}/altair8800/88-mds) for 5.25-inch Altair minidisks. The two controllers
-share the default ports `08h`–`0Ah`.
-
-![88-DCDD Drive settings with Create CP/M Image between Browse and Unmount]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-drive-settings.png?capture=3){: style="max-width: 641px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Drive selector**. Choose which of the sixteen drives to configure. |
-| <span class="circle">2</span> | **Image**. Enter the selected drive’s disk-image path. |
-| <span class="circle">3</span> | **Browse**. Choose a disk image. |
-| <span class="circle">4</span> | **Create CP/M Image**. Create a blank CP/M disk image. |
-| <span class="circle">5</span> | **Mount / Unmount**. Insert or eject the selected drive's image. |
-| <span class="circle">6</span> | **Unmount all**. Unmount every drive. |
-| <span class="circle">7</span> | **Sectors per track**. Set the image’s track geometry. |
-| <span class="circle">8</span> | **Sector size**. Set the number of bytes in each sector. |
-| <span class="circle">9</span> | **Set default**. Restore the standard geometry. |
-| <span class="circle">10</span> | **Save**. Apply and save the drive settings. |
-
-### Create a blank CP/M image {#create-cpm-image}
-
-1. In **Drive settings**, select the drive and set its geometry. A standard 8-inch image uses 32 sectors per track
-   and 137 bytes per sector.
-2. Choose **Create CP/M Image**. The list shows formats that match the drive geometry. Choose the format your
-   CP/M system expects, then select a new filename. emuStudio refuses to overwrite an existing file.
-3. If the drive is empty, the new path appears in **Image**. Choose **Mount**, then **Save**, to use the disk.
-   If a disk is already mounted, it stays in the drive. Use **Browse** on an empty drive to select the new image.
-
-The new image is a data disk. Boot CP/M from a separate system disk.
-
-## CPU port settings {#cpu-ports-settings}
-
-A control board of Altair disk communicates with CPU through its ports. There are three ports overall, each for
-different function. By default, the port mapping to CPU port numbers is as follows:
-
-- Port 1: `0x08` - in: disk status information, out: select disk
-- Port 2: `0x09` - in: get number of sector, out: disk settings
-- Port 3: `0x0A` - in: read data, out: write data
-
-Open **Connection with CPU** in the settings window to change the port mapping. Choose distinct addresses that are
-free on the CPU and match the guest software. After changing the interrupt vector, close and reopen the virtual computer
-so the device uses the new vector.
-
-![88-DCDD CPU connection settings with numbered CPU ports, interrupt support, vector, default mapping and Save]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-connection-with-cpu.png){: style="max-width: 643px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Port 1**. Set the drive-selection and status port. |
-| <span class="circle">2</span> | **Port 2**. Set the control port. |
-| <span class="circle">3</span> | **Port 3**. Set the data port. |
-| <span class="circle">4</span> | **Interrupts supported**. Allow the device to send interrupts when the guest enables them. |
-| <span class="circle">5</span> | **Interrupt vector**. Choose the RST vector sent to the CPU. |
-| <span class="circle">6</span> | **Set default**. Restore the standard port mapping and interrupt vector. |
-| <span class="circle">7</span> | **Save**. Apply and save the CPU connection settings. |
 
 ## Programming
 
@@ -623,7 +561,76 @@ described [here][cpm-tools2]{:target="_blank"},
 The tool skips the first entry of each directory sector when allocating entries under `DATE_STAMPER`. It does
 not read or update timestamps in `!!!TIME&.DAT`.
 
-## Computer config file {#configuration-file}
+## Configuration
+
+### Mounting disk images
+
+1. Make a writable copy of the disk image. The plugin opens the image for reading and writing.
+2. Select `88-dcdd` in the device list, choose **Show settings…**, and open **Drive settings**.
+3. Select drive **A** for a boot disk. Browse to the image and set **32 sectors per track** and **137 bytes per sector**
+   for a standard 8-inch image.
+4. Choose **Mount**, then **Save**. Follow the [Altair software guide]({{ site.baseurl }}/altair8800/software) for
+   the boot procedure for your system.
+
+Use the [88-MDS]({{ site.baseurl }}/altair8800/88-mds) for 5.25-inch Altair minidisks. The two controllers
+share the default ports `08h`–`0Ah`.
+
+![88-DCDD Drive settings with Create CP/M Image between Browse and Unmount]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-drive-settings.png?capture=3){: style="max-width: 641px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Drive selector**. Choose which of the sixteen drives to configure. |
+| <span class="circle">2</span> | **Image**. Enter the selected drive’s disk-image path. |
+| <span class="circle">3</span> | **Browse**. Choose a disk image. |
+| <span class="circle">4</span> | **Create CP/M Image**. Create a blank CP/M disk image. |
+| <span class="circle">5</span> | **Mount / Unmount**. Insert or eject the selected drive's image. |
+| <span class="circle">6</span> | **Unmount all**. Unmount every drive. |
+| <span class="circle">7</span> | **Sectors per track**. Set the image’s track geometry. |
+| <span class="circle">8</span> | **Sector size**. Set the number of bytes in each sector. |
+| <span class="circle">9</span> | **Set default**. Restore the standard geometry. |
+| <span class="circle">10</span> | **Save**. Apply and save the drive settings. |
+
+### Create a blank CP/M image {#create-cpm-image}
+
+1. In **Drive settings**, select the drive and set its geometry. A standard 8-inch image uses 32 sectors per track
+   and 137 bytes per sector.
+2. Choose **Create CP/M Image**. The list shows formats that match the drive geometry. Choose the format your
+   CP/M system expects, then select a new filename. emuStudio refuses to overwrite an existing file.
+3. If the drive is empty, the new path appears in **Image**. Choose **Mount**, then **Save**, to use the disk.
+   If a disk is already mounted, it stays in the drive. Use **Browse** on an empty drive to select the new image.
+
+The new image is a data disk. Boot CP/M from a separate system disk.
+
+<span id="cpu-ports-settings"></span>
+
+### CPU port settings
+
+A control board of Altair disk communicates with CPU through its ports. There are three ports overall, each for
+different function. By default, the port mapping to CPU port numbers is as follows:
+
+- Port 1: `0x08` - in: disk status information, out: select disk
+- Port 2: `0x09` - in: get number of sector, out: disk settings
+- Port 3: `0x0A` - in: read data, out: write data
+
+Open **Connection with CPU** in the settings window to change the port mapping. Choose distinct addresses that are
+free on the CPU and match the guest software. After changing the interrupt vector, close and reopen the virtual computer
+so the device uses the new vector.
+
+![88-DCDD CPU connection settings with numbered CPU ports, interrupt support, vector, default mapping and Save]({{ site.baseurl }}/assets/altair8800/88-dcdd-settings-connection-with-cpu.png){: style="max-width: 643px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Port 1**. Set the drive-selection and status port. |
+| <span class="circle">2</span> | **Port 2**. Set the control port. |
+| <span class="circle">3</span> | **Port 3**. Set the data port. |
+| <span class="circle">4</span> | **Interrupts supported**. Allow the device to send interrupts when the guest enables them. |
+| <span class="circle">5</span> | **Interrupt vector**. Choose the RST vector sent to the CPU. |
+| <span class="circle">6</span> | **Set default**. Restore the standard port mapping and interrupt vector. |
+| <span class="circle">7</span> | **Save**. Apply and save the CPU connection settings. |
+
+<span id="configuration-file"></span>
 
 The following table shows the plugin settings:
 

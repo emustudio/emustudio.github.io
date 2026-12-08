@@ -32,9 +32,40 @@ starting there. To see or change it, open **Emulator → Peripheral devices**, s
 and open the [**Connection with CPU**](#connection-with-cpu) tab. If you edit the computer config file, use
 [`basePort`](#configuration-file).
 
-## Original manual
+<span id="original-manual"></span>
 
-[MITS 88-PIO Parallel I/O Board Documentation (1975, PDF)][manual]{:target="_blank"} covers the original board.
+## Original manuals
+
+- [MITS 88-PIO Parallel I/O Board Documentation (1975, PDF)][manual]{:target="_blank"}
+
+<span id="open-and-use-the-device"></span>
+
+## 88-PIO Window
+
+In **Emulator → Peripheral devices**, select `88-pio` and choose **Show device…**. Use the 88-4PIO window to inspect
+the connected peripheral and the selected channel’s status.
+
+![88-4PIO status window with numbered attached device, channel and registers]({{ site.baseurl }}/assets/altair8800/88-pio-gui.png){: style="max-width: 507px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Attached device**. Identify the board’s connected peripheral. |
+| <span class="circle">2</span> | **Channel**. Select the PIA channel to inspect. |
+| <span class="circle">3</span> | **Registers**. Inspect data, direction, control, and handshake state for the selected channel. |
+
+The original 88-PIO uses separate input and output latches instead of PIA channels:
+
+![Original 88-PIO window with numbered latches and manual handshake controls]({{ site.baseurl }}/assets/altair8800/88-pio-8212-gui.png){: style="max-width: 503px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Attached device**. Identify the peripheral connected to the original 88-PIO board. |
+| <span class="circle">2</span> | **Latches and status**. Inspect the input/output latches and handshake flags. |
+| <span class="circle">3</span> | **Input byte**. Enter a byte to present at the input. |
+| <span class="circle">4</span> | **Strobe input**. Latch the entered byte as a new peripheral input. |
+| <span class="circle">5</span> | **Output device ready**. Set the peripheral’s output-ready handshake input. |
 
 ## Original 88-PIO
 
@@ -98,34 +129,9 @@ A connected peripheral can exchange data and handshake signals with the board. T
 [MITS hard-disk controller]({{ site.baseurl }}/altair8800/88-hdsk#mits-hard-disk-mode), select **88-4PIO** with at least
 two populated PIAs and connect `88-hdsk` to `88-pio` in the computer schema.
 
-## Open and use the device
+## Configuration
 
-In **Emulator → Peripheral devices**, select `88-pio` and choose **Show device…**. Use the 88-4PIO window to inspect
-the connected peripheral and the selected channel’s status.
-
-![88-4PIO status window with numbered attached device, channel and registers]({{ site.baseurl }}/assets/altair8800/88-pio-gui.png){: style="max-width: 507px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Attached device**. Identify the board’s connected peripheral. |
-| <span class="circle">2</span> | **Channel**. Select the PIA channel to inspect. |
-| <span class="circle">3</span> | **Registers**. Inspect data, direction, control, and handshake state for the selected channel. |
-
-The original 88-PIO uses separate input and output latches instead of PIA channels:
-
-![Original 88-PIO window with numbered latches and manual handshake controls]({{ site.baseurl }}/assets/altair8800/88-pio-8212-gui.png){: style="max-width: 503px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Attached device**. Identify the peripheral connected to the original 88-PIO board. |
-| <span class="circle">2</span> | **Latches and status**. Inspect the input/output latches and handshake flags. |
-| <span class="circle">3</span> | **Input byte**. Enter a byte to present at the input. |
-| <span class="circle">4</span> | **Strobe input**. Latch the entered byte as a new peripheral input. |
-| <span class="circle">5</span> | **Output device ready**. Set the peripheral’s output-ready handshake input. |
-
-## Settings dialog
+### Settings dialog
 
 Select `88-pio` in the device list and click **Show settings...**. Its three tabs are shown below.
 
@@ -163,7 +169,7 @@ Select `88-pio` in the device list and click **Show settings...**. Its three tab
 | <span class="circle">2</span> | **Set default**. Restore the standard interrupt vector. |
 | <span class="circle">3</span> | **Save**. Save the vector; reopen the virtual computer to apply it. |
 
-## Computer config file {#configuration-file}
+<span id="configuration-file"></span>
 
 Set these keys in the existing `[DEVICE.settings]` table for `88-pio` in the computer config file.
 

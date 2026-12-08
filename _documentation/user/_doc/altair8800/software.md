@@ -8,21 +8,122 @@ permalink: /altair8800/software
 
 {% include analytics.html category="Altair8800" %}
 
-# Original software for Altair8800
+# Original software for MITS Altair8800
 
-Choose a setup by CPU, disk controller, and guest software. Set up the matching Altair configuration, boot the disk or load the program image, then run the guest commands from its terminal.
+Boot a disk operating system, run an interpreter, or try a CP/M application on the Altair. Choose a setup that matches the CPU and disk controller the program expects.
 
-The following sites provide disk images, memory images, source code and manuals:
+- [Peter Schorn’s Altair and CP/M software archive](https://schorn.ch/altair_3.php)
+- [Altair Clone downloads](https://altairclone.com/downloads/)
+- [DeRamp’s Altair software collection](https://deramp.com/downloads/altair/software/)
 
-- Peter Schorn: [original Altair8800 software][schorn-software]{:target="_blank"},
-  [operating systems][schorn-os]{:target="_blank"}, [programming languages][schorn-langs]{:target="_blank"},
-  [office applications][schorn-office]{:target="_blank"}, [games and tools][schorn-games]{:target="_blank"}.
-- [Altair clone downloads][aclone]{:target="_blank"}.
-- [DeRamp Altair software archive][deramp]{:target="_blank"} and [manuals][manuals]{:target="_blank"}.
+<div data-software-guide markdown="1">
+  <div class="software-picker">
+    <label for="software-category">Select category</label>
+    <select id="software-category">
+      <option value="">Select category</option>
+    </select>
+    <label for="software-entry">Select software</label>
+    <select id="software-entry">
+      <option value="">Select software</option>
+    </select>
+  </div>
 
-Choose the setup for the software you want to run. The 8080 setups use one 64 KiB bank with a common boundary of
-`0x0000`. Stop emulation before changing settings or loading images. After changing bank settings, save and reopen
-the virtual computer. Reset before loading a bootloader or applying a memory patch. Select bank 0 for a manual bootloader load.
+<article id="run-cpm22" data-category="Operating systems" data-software="CP/M 2.2" markdown="1">
+
+## How to run CP/M 2.2 in MITS Altair8800
+
+Digital Research CP/M 2.2 runs the command prompt and software such as BASIC and WordStar.
+
+![CP/M 2.2 in emuStudio]({{ site.baseurl }}/assets/altair8800/software-cpm22.png)
+
+The Altair boots through a disk bootstrap at `0xFF00`. This disk also uses SIMH host services.
+
+- Open **MITS Altair8800 (Z80)**. Use one 64 KiB bank, common boundary `0x0000`, and the default SIMH pseudo connections.
+- Pair 88-SIO status ports `0x10`, `0x14`, `0x16`, `0x18` with data ports `0x11`, `0x15`, `0x17`, `0x19`. Open the connected terminal.
+- Set drive A: to 32 sectors per track and 137 bytes per sector. Mount `cpm2.dsk` from [Schorn’s CP/M 2.2 archive][pkg-cpm2]{:target="_blank"}.
+- Reset, then load `media/altair8800/boot/mdbl.bin` at `0xFF00` in bank 0. Jump to `0xFF00` and run.
+- At `A>`, enter `DIR` to check the disk.
+
+</article>
+
+<article id="run-cpm3" data-category="Operating systems" data-software="CP/M 3" markdown="1">
+
+## How to run CP/M 3 in MITS Altair8800
+
+CP/M 3 uses banked memory and adds commands such as `HELP`.
+
+![CP/M 3 in emuStudio]({{ site.baseurl }}/assets/altair8800/software-cpm3.png)
+
+The Altair uses the same disk bootstrap as CP/M 2.2. The CP/M 3 BIOS needs the additional memory banks.
+
+- Open **MITS Altair8800 (Z80)**. Set eight 64 KiB banks and common boundary `0xC000`. Save and reopen the computer.
+- Pair 88-SIO status ports `0x10`, `0x14`, `0x16`, `0x18` with data ports `0x11`, `0x15`, `0x17`, `0x19`. Open the connected terminal with half-duplex disabled.
+- Set 88-DCDD drive A: to 32 sectors per track and 137 bytes per sector. Mount `cpm3.dsk` from [Schorn’s CP/M 3 archive][pkg-cpm3]{:target="_blank"}.
+- Reset. In bank 0, load `media/altair8800/boot/mdbl.bin` at `0xFF00`. Jump to `0xFF00` and run.
+- At `A>`, enter `DIR` or `HELP`.
+
+</article>
+
+<article id="run-altair-dos" data-category="Operating systems" data-software="Altair DOS 1.0" markdown="1">
+
+## How to run Altair DOS 1.0 in MITS Altair8800
+
+MITS Altair DOS provides an editor, assembler, linker, and disk commands.
+
+![Altair DOS 1.0 in emuStudio]({{ site.baseurl }}/assets/altair8800/software-altairdos.png)
+
+Use the 8080 preset and MITS disk bootstrap, the same boot path as the original Altair.
+
+- Open **MITS Altair8800** with one 64 KiB bank and common boundary `0x0000`. Open the ADM-3A terminal.
+- Set 88-DCDD drive A: to 32 sectors per track and 137 bytes per sector. Mount `altdos.dsk` from the [original Altair software archive][pkg-altsw]{:target="_blank"}.
+- Reset, then load [`DBL.HEX`][clone-dbl]{:target="_blank"} at offset 0. Jump to `0xFF00` and run.
+- Enter `64`, `N`, `0`, `3`, and `2` at the startup prompts, in order.
+- At the `.` prompt, enter `MNT 0`, then `DIR 0`.
+
+</article>
+
+<article id="run-ladder" data-category="Games" data-software="Ladder" markdown="1">
+
+## How to run Ladder in MITS Altair8800
+
+Ladder is a CP/M terminal game. Climb platforms and avoid falling barrels.
+
+![Ladder opening menu in emuStudio VT100]({{ site.baseurl }}/assets/altair8800/software-ladder.png)
+
+The game uses terminal cursor controls, so use a VT100 terminal. Schorn's CP/M 2.2 boot disk includes the game and its data file.
+
+- Open **MITS Altair8800 (Z80)**. Use one 64 KiB bank, common boundary `0x0000`, and the default SIMH pseudo connections.
+- Connect a **VT100** to 88-SIO in both directions. Pair status ports `0x10`, `0x14`, `0x16`, and `0x18` with data ports `0x11`, `0x15`, `0x17`, and `0x19`.
+- Set the 88-DCDD drive to 32 sectors per track and 137 bytes per sector. Mount `cpm2.dsk` from [Schorn's archive][pkg-cpm2]{:target="_blank"} in drive A:.
+- Reset and load `media/altair8800/boot/mdbl.bin` into bank 0 at `0xFF00`. Jump to `0xFF00` and run.
+- Open the VT100 window. At the `A>` prompt, type `LADDER` and press **Enter**.
+
+</article>
+
+<article id="run-mits-disk-basic" data-category="Non-gaming software" data-software="MITS Disk BASIC" markdown="1">
+
+## How to run MITS Disk BASIC in MITS Altair8800
+
+MITS Disk BASIC 4.1 runs directly on an 8080 Altair.
+
+![MITS Disk BASIC in emuStudio]({{ site.baseurl }}/assets/altair8800/software-disk-basic.png)
+
+The original interpreter boots from an 88-DCDD disk. Reserve the top 4 KiB when the interpreter asks for the memory available to BASIC.
+
+- Open **MITS Altair8800** with one 64 KiB bank, common boundary `0x0000`, and the default ADM-3A connected to 88-SIO.
+- Mount `mbasic.dsk` from the [original Altair software archive][pkg-altsw]{:target="_blank"} in 88-DCDD drive A:. Set 32 sectors per track and 137 bytes per sector.
+- Reset and load [`DBL.HEX`][clone-dbl]{:target="_blank"} with offset 0. Jump to `0xFF00` and run.
+- Answer the startup prompts with `61440`, `C`, `0`, `3`, and `2`, in order.
+- At `OK`, enter `PRINT 2 + 3` and check for `5`.
+
+</article>
+
+</div>
+
+<script src="{{ site.baseurl }}/assets/software-picker.js" defer></script>
+
+<details markdown="1">
+<summary>Detailed setup, more programs, and troubleshooting</summary>
 
 ## Z80 CP/M 2.2 with 88-DCDD
 
@@ -750,3 +851,5 @@ answers use bytes or kilobytes as specified; reapply standalone console patches 
 [pkg-games]: https://schorn.ch/cpm/zip/games.zip
 [pkg-tools]: https://schorn.ch/cpm/zip/tools.zip
 [pkg-cpmplus]: https://schorn.ch/cpm/zip/cpmplus.zip
+
+</details>

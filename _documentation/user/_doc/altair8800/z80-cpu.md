@@ -8,9 +8,13 @@ permalink: /altair8800/z80-cpu
 
 {% include analytics.html category="Altair8800" %}
 
-# Zilog Z80 CPU emulator
+# CPU Zilog Z80
 
-The `z80-cpu` plugin emulates an 8-bit Zilog Z80 with a 16-bit address space (64 KiB). Its features include:
+The `z80-cpu` plugin emulates an 8-bit Zilog Z80 with a 16-bit address space (64 KiB).
+
+![Early Zilog Z80 microprocessor]({{ site.baseurl }}/assets/altair8800/zilog-z80.jpg)
+
+[Photo by Gennadiy Shvets](https://commons.wikimedia.org/wiki/File:Zilog_Z80.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/).
 
 - Documented and undocumented instructions. Each extra `DD` or `FD` prefix in a chain adds four T-states before
   the instruction executes.
@@ -29,25 +33,27 @@ it the full 16-bit address. Reading a port with no attached device returns `FFh`
 > [MITS Altair8800]({{ site.baseurl }}/altair8800/) and
 > [ZX Spectrum 48K]({{ site.baseurl }}/zxspectrum48k/).
 
-## CPU status panel
+<span id="cpu-status-panel"></span>
 
-The **Set 1** and **Set 2** tabs show the main and alternate registers and flags. The panel also displays
-`PC`, `SP`, `IX`, `IY`, `I`, `R` and the current run state.
+## Status panel
 
-- **CPU Frequency** sets the target clock in kHz. Pause or stop emulation before changing it.
-  The change lasts for the current session; edit `frequency_khz` to make it persistent.
-- **Runtime frequency** shows the measured execution rate.
+<figure class="guide-screenshot" style="--screenshot-width: 380px">
+  <img src="{{ site.baseurl }}/assets/altair8800/z80-status.png" alt="Z80 status panel showing the main register set">
+  <span class="circle" style="left: 29%; top: 6%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 91%; top: 22%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 91%; top: 43%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 91%; top: 63%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 91%; top: 86%;" aria-hidden="true">5</span>
+</figure>
 
-## Computer config file {#configuration-file}
-
-These settings belong in the CPU's `[CPU.settings]` section of the computer config file. If its `[CPU]` section
-contains `settings = { }`, remove that inline table before adding `[CPU.settings]`.
-
-|---
-| Name | Default value | Valid values | Description
-|-|-|-|-
-| `frequency_khz` | `4000` | Positive integer | Target CPU clock in kHz.
-|---
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Set 1 and Set 2**. Switch between the main and alternate registers. |
+| <span class="circle">2</span> | **Registers**. Read the 8-bit registers and register pairs in hexadecimal. |
+| <span class="circle">3</span> | **Flags**. Inspect the individual bits in the selected flags register. |
+| <span class="circle">4</span> | **Special registers**. Read `PC`, `SP`, `IX`, `IY`, `I`, and `R`. |
+| <span class="circle">5</span> | **Run control**. Pause before changing the target CPU frequency in kHz. Read the measured rate below it. |
 
 ## Testing the CPU
 
@@ -119,5 +125,15 @@ jp 0100h
 
 The standalone launcher writes directly to Altair port `11h`. Use the CP/M route for a complete operating-system
 environment.
+
+<span id="configuration-file"></span>
+
+## Configuration
+
+Set `[CPU.settings]` in the computer configuration.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `frequency_khz` | `4000` | CPU frequency (kHz). Type is integer. |
 
 [zexall]: https://github.com/agn453/ZEXALL

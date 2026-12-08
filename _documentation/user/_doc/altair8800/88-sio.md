@@ -24,22 +24,15 @@ The following image shows MITS 88-2SIO board.
 
 ![Serial board MITS 88-SIO-2]({{ site.baseurl }}/assets/altair8800/88-sio-2.png)
 
-## Original manual
+<span id="original-manual"></span>
 
-[MITS 88-SIO Serial I/O Board Documentation (1975, PDF)][manual]{:target="_blank"} covers board operation,
-schematics, address selection, and baud-rate selection for the single-channel serial board.
+## Original manuals
 
-## Features
+- [MITS 88-SIO Serial I/O Board Documentation (1975, PDF)][manual]{:target="_blank"}
 
-The plugin emulates only basic functionality of the board (e.g. it does not emulate transfer rate). It has the following
-features:
+## 88-SIO Window
 
-- allows to connect one device
-- CPU ports are configurable
-- supports input/output interrupts
-- has a GUI
-
-GUI can be seen here:
+Open the device window to monitor the serial interface.
 
 ![GUI of 88-SIO]({{ site.baseurl }}/assets/altair8800/88-sio.png){: style="max-width: 700px; width: 100%; height: auto;" }
 
@@ -53,83 +46,15 @@ GUI can be seen here:
 
 The window shows attached device, control channel and data buffer.
 
-## Settings
+## Features
 
-Select `88-sio` in the device list and click **Show settings...**. The dialog has three tabs, described below.
-Click **Save** to persist and apply all tabs; press **Esc** to discard edits.
+The plugin emulates only basic functionality of the board (e.g. it does not emulate transfer rate). It has the following
+features:
 
-### General settings
-
-The 88-sio plugin can transform transferred bytes to suit the connected device or guest software. These options
-extend the original board's behavior:
-
-![88-SIO CPU ports settings]({{ site.baseurl }}/assets/altair8800/88-sio-settings1.png){: style="max-width: 484px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **TTY mode**. Clear the high bit of each received byte. |
-| <span class="circle">2</span> | **ANSI mode**. Clear the high bit of each transmitted byte. |
-| <span class="circle">3</span> | **Uppercase input**. Convert received letters to uppercase. |
-| <span class="circle">4</span> | **Delete mapping**. Choose the byte sent for the Delete key. |
-| <span class="circle">5</span> | **Backspace mapping**. Choose the byte sent for Backspace. |
-| <span class="circle">6</span> | **Save**. Apply and save these conversions. |
-
-### CPU Ports settings
-
-MITS 88-SIO board in emuStudio is attached to CPU through several ports. In order to support various Altair8800
-configurations
-and thus using wider variety of original software, the device control and data channels are connected to multiple CPU
-ports.
-This makes effectively an impression as if there existed multiple 88-sio cards connected to the same device.
-
-The bundled Altair configurations use these CPU ports:
-
-- Control channel (or "status port"): `0x10`, `0x14`, `0x16`, `0x18` (most commonly used: `0x10` for terminal)
-- Data channel (or "data port"): `0x11`, `0x15`, `0x17`, `0x19` (most commonly used: `0x11` for terminal)
-
-Other S-100 serial boards served the Altair and its compatible computers. Examples include the
-[CompuPro Support Board][compupro-1]{:target="_blank"} (status port `0x5C`, data
-port `0x5D`),
-[CompuPro Interfacer][compupro-if4]{:target="_blank"} (manual [here][compupro-if4-manual]{:target="_blank"}, consuming 8
-CPU ports),
-[Cromemco TU-ART board][cromemco]{:target="_blank"}, [IMS C00480 4-line board][ims-c00480]{:target="_blank"},
-[IMS I/O board][ims-io-board]{:target="_blank"}, [IMSAI SIO Board][imsai-sio]{:target="_blank"},
-[Intersystems 6-SIO][intersystems-6-sio]{:target="_blank"}, etc.
-
-Open **Show settings… → Connection with CPU** to change the emulated 88-SIO's port aliases.
-
-![88-SIO CPU ports settings]({{ site.baseurl }}/assets/altair8800/88-sio-settings2.png?capture=2){: style="max-width: 484px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Status-port aliases**. These CPU ports expose the same status/control channel. |
-| <span class="circle">2</span> | **Add status port**. Add a status/control-port alias. |
-| <span class="circle">3</span> | **Remove status port**. Remove the selected alias. |
-| <span class="circle">4</span> | **Default status ports**. Restore the standard status/control mapping. |
-| <span class="circle">5</span> | **Data-port aliases**. These CPU ports expose the same data channel. |
-| <span class="circle">6</span> | **Add data port**. Add a data-port alias. |
-| <span class="circle">7</span> | **Remove data port**. Remove the selected alias. |
-| <span class="circle">8</span> | **Default data ports**. Restore the standard data mapping. |
-| <span class="circle">9</span> | **Save**. Apply and save both port lists. |
-
-### Interrupts settings
-
-88-sio supports input and output interrupts. When enabled, an input interrupt signals that data has arrived from the
-connected device; an output interrupt signals that data has been sent to it. The Settings window controls interrupt
-support and the input and output vectors:
-
-![88-SIO CPU ports settings]({{ site.baseurl }}/assets/altair8800/88-sio-settings3.png){: style="max-width: 484px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Interrupts supported**. Enable serial interrupts when supported by the CPU. |
-| <span class="circle">2</span> | **Input vector**. Choose the RST vector for received input. |
-| <span class="circle">3</span> | **Output vector**. Choose the RST vector for output readiness. |
-| <span class="circle">4</span> | **Set default**. Restore the standard interrupt vectors. |
-| <span class="circle">5</span> | **Save**. Apply and save the interrupt settings. |
+- allows to connect one device
+- CPU ports are configurable
+- supports input/output interrupts
+- has a GUI
 
 ## Programming
 
@@ -383,7 +308,87 @@ print:
     jmp print ; and repeat from the beginning
 ```
 
-## Computer config file {#configuration-file}
+## Configuration
+
+### Settings
+
+Select `88-sio` in the device list and click **Show settings...**. The dialog has three tabs, described below.
+Click **Save** to persist and apply all tabs; press **Esc** to discard edits.
+
+### General settings
+
+The 88-sio plugin can transform transferred bytes to suit the connected device or guest software. These options
+extend the original board's behavior:
+
+![88-SIO CPU ports settings]({{ site.baseurl }}/assets/altair8800/88-sio-settings1.png){: style="max-width: 484px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **TTY mode**. Clear the high bit of each received byte. |
+| <span class="circle">2</span> | **ANSI mode**. Clear the high bit of each transmitted byte. |
+| <span class="circle">3</span> | **Uppercase input**. Convert received letters to uppercase. |
+| <span class="circle">4</span> | **Delete mapping**. Choose the byte sent for the Delete key. |
+| <span class="circle">5</span> | **Backspace mapping**. Choose the byte sent for Backspace. |
+| <span class="circle">6</span> | **Save**. Apply and save these conversions. |
+
+### CPU Ports settings
+
+MITS 88-SIO board in emuStudio is attached to CPU through several ports. In order to support various Altair8800
+configurations
+and thus using wider variety of original software, the device control and data channels are connected to multiple CPU
+ports.
+This makes effectively an impression as if there existed multiple 88-sio cards connected to the same device.
+
+The bundled Altair configurations use these CPU ports:
+
+- Control channel (or "status port"): `0x10`, `0x14`, `0x16`, `0x18` (most commonly used: `0x10` for terminal)
+- Data channel (or "data port"): `0x11`, `0x15`, `0x17`, `0x19` (most commonly used: `0x11` for terminal)
+
+Other S-100 serial boards served the Altair and its compatible computers. Examples include the
+[CompuPro Support Board][compupro-1]{:target="_blank"} (status port `0x5C`, data
+port `0x5D`),
+[CompuPro Interfacer][compupro-if4]{:target="_blank"} (manual [here][compupro-if4-manual]{:target="_blank"}, consuming 8
+CPU ports),
+[Cromemco TU-ART board][cromemco]{:target="_blank"}, [IMS C00480 4-line board][ims-c00480]{:target="_blank"},
+[IMS I/O board][ims-io-board]{:target="_blank"}, [IMSAI SIO Board][imsai-sio]{:target="_blank"},
+[Intersystems 6-SIO][intersystems-6-sio]{:target="_blank"}, etc.
+
+Open **Show settings… → Connection with CPU** to change the emulated 88-SIO's port aliases.
+
+![88-SIO CPU ports settings]({{ site.baseurl }}/assets/altair8800/88-sio-settings2.png?capture=2){: style="max-width: 484px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Status-port aliases**. These CPU ports expose the same status/control channel. |
+| <span class="circle">2</span> | **Add status port**. Add a status/control-port alias. |
+| <span class="circle">3</span> | **Remove status port**. Remove the selected alias. |
+| <span class="circle">4</span> | **Default status ports**. Restore the standard status/control mapping. |
+| <span class="circle">5</span> | **Data-port aliases**. These CPU ports expose the same data channel. |
+| <span class="circle">6</span> | **Add data port**. Add a data-port alias. |
+| <span class="circle">7</span> | **Remove data port**. Remove the selected alias. |
+| <span class="circle">8</span> | **Default data ports**. Restore the standard data mapping. |
+| <span class="circle">9</span> | **Save**. Apply and save both port lists. |
+
+### Interrupts settings
+
+88-sio supports input and output interrupts. When enabled, an input interrupt signals that data has arrived from the
+connected device; an output interrupt signals that data has been sent to it. The Settings window controls interrupt
+support and the input and output vectors:
+
+![88-SIO CPU ports settings]({{ site.baseurl }}/assets/altair8800/88-sio-settings3.png){: style="max-width: 484px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Interrupts supported**. Enable serial interrupts when supported by the CPU. |
+| <span class="circle">2</span> | **Input vector**. Choose the RST vector for received input. |
+| <span class="circle">3</span> | **Output vector**. Choose the RST vector for output readiness. |
+| <span class="circle">4</span> | **Set default**. Restore the standard interrupt vectors. |
+| <span class="circle">5</span> | **Save**. Apply and save the interrupt settings. |
+
+<span id="configuration-file"></span>
 
 The following table shows all the possible settings of MITS 88-SIO plugin:
 

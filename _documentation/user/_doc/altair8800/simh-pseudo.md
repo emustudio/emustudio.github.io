@@ -14,11 +14,9 @@ This device is originally implemented as permanently connected to 88-SIO device 
 is a separate device. It listens to custom, non-standard commands from operating system thus simplifies communication between emulator (host) and
 running guest system. This device is required if you want to run CP/M operating system images made for `simh` emulator.
 
-## Connections and configuration
+## Original manuals
 
-Connect the plugin to an `8080-cpu` or `z80-cpu` context, `byte-mem`, and `88-ptr-ptp`. All three connections are
-required at initialization, including the paper tape device when the guest does not use tape commands. The CPU port
-is fixed at `FEh`. There are no plugin-specific configuration keys.
+- [SIMH AltairZ80 emulator documentation and source](https://github.com/simh/simh/tree/master/AltairZ80)
 
 ## Open the device and its settings
 
@@ -556,5 +554,13 @@ Elapsed: 42 ms
 ```
 
 The actual elapsed time depends on the configured CPU clock frequency.
+
+## Configuration
+
+<span id="connections-and-configuration"></span>
+
+Connect the plugin to an `8080-cpu` or `z80-cpu` context, `byte-mem`, and `88-ptr-ptp`. All three connections are
+required at initialization, including the paper tape device when the guest does not use tape commands. The CPU port
+is fixed at `FEh`. There are no plugin-specific configuration keys.
 
 [simh]: http://simh.trailing-edge.com/

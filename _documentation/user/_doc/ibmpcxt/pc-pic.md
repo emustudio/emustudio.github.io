@@ -19,6 +19,47 @@ requests on eight IRQ lines and supplies a vector when the 8088 acknowledges an 
 *Intel P8259A from a PC/XT. Photo by [Nixdorf][pic-photo]{:target="_blank"}, resized.
 [CC BY-SA 3.0][pic-photo-license]{:target="_blank"}.*
 
+## Original manuals
+
+- [IBM Personal Computer XT Technical Reference, system board and interrupt routing (PDF)][ibm-pic]{:target="_blank"}
+- [IBM hardware interrupt assignments (PDF)][ibm-irqs]{:target="_blank"}
+- [Intel 8259A datasheet (PDF)][intel-pic]{:target="_blank"}
+
+<span id="inspect-pic-status"></span>
+
+## PC PIC Window
+
+On the **Emulator** tab, select **Intel 8259A PIC** and click **Show device...**. The window refreshes every
+100 ms while open. Each register shows its hex value and a `1` for each set IRQ bit. You can use the emulator
+controls while the window is open.
+
+<figure class="guide-screenshot" style="--screenshot-width: 630px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-pic-status.png" alt="PIC status showing the vector base, register values in hex, and individual bits from IRQ 7 through IRQ 0">
+  <span class="circle" style="left: 23%; top: 11%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 21%; top: 47%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 21%; top: 62%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 21%; top: 77%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Vector base**. Read the base interrupt vector. |
+| <span class="circle">2</span> | **IRR**. Inspect pending interrupt requests. |
+| <span class="circle">3</span> | **IMR**. Inspect the mask bits for IRQ 0 through IRQ 7. |
+| <span class="circle">4</span> | **ISR**. Inspect the interrupt levels currently in service. |
+
+| Field | What it shows |
+|:------|:--------------|
+| **Vector base** | Vector for IRQ 0. The remaining IRQ vectors follow in order. |
+| **Request (IRR)** | Pending requests, including masked IRQs. |
+| **Mask (IMR)** | Disabled lines. A set bit blocks delivery and leaves the pending bit intact. |
+| **In service (ISR)** | Acknowledged lines waiting for EOI. Automatic EOI leaves these bits clear. |
+
+Bit `n` in IRR, IMR, or ISR corresponds to IRQ `n`. For example, `40h` marks IRQ 6. The plugin resets to base
+`08h`, IRR/IMR/ISR `00h`, fixed priority starting at IRQ 0, IRR readback, and manual EOI. The BIOS can then change
+these values.
+
 ## How an interrupt reaches the CPU
 
 ![PIT channel 0, the keyboard, the Xebec fixed-disk adapter, and the floppy controller feed separate IRQ lines into the 8259A. The PIC signals the 8088, which acknowledges it and uses the returned vector to look up the handler.]({{ site.baseurl }}/assets/ibmpcxt/pc-pic-routing.svg){: style="max-width: 556px; width: 100%; height: auto;" }
@@ -32,14 +73,6 @@ requests on eight IRQ lines and supplies a vector when the 8088 acknowledges an 
 4. The CPU loads the handler address from the interrupt vector table at physical `00000h`. Each four-byte entry
    stores offset first, then segment. The handler services the device, sends End of Interrupt (**EOI**) to the PIC
    in manual EOI mode, and returns with `IRET`.
-
-## Original manuals
-
-- [IBM Personal Computer XT Technical Reference, system board and interrupt routing (PDF)][ibm-pic]{:target="_blank"}
-  shows the 8259A in the PC/XT and its connections.
-  [IBM hardware interrupt assignments (PDF)][ibm-irqs]{:target="_blank"} lists the original IRQ assignments.
-- [Intel 8259A datasheet (PDF)][intel-pic]{:target="_blank"} covers register bits, initialization, priorities, and
-  interrupt acknowledgement.
 
 ## IRQ assignments
 
@@ -59,25 +92,6 @@ emuStudio PC/XT preset. The disk plugins can change their IRQ settings.
 
 The original PC/XT also makes IRQ 2–7 available on the expansion bus. A typical serial adapter uses IRQ 3 or 4,
 and the IBM printer adapter uses IRQ 7 when its interrupt is enabled. NMI uses CPU vector `02h` and bypasses the PIC.
-
-## Inspect PIC status
-
-On the **Emulator** tab, select **Intel 8259A PIC** and click **Show device...**. The window refreshes every
-100 ms while open. Each register shows its hex value and a `1` for each set IRQ bit. You can use the emulator
-controls while the window is open.
-
-![PIC status showing the vector base, register values in hex, and individual bits from IRQ 7 through IRQ 0]({{ site.baseurl }}/assets/ibmpcxt/pc-pic-status.png?capture=7a48278d){: style="max-width: 529px; width: 100%; height: auto;" }
-
-| Field | What it shows |
-|:------|:--------------|
-| **Vector base** | Vector for IRQ 0. The remaining IRQ vectors follow in order. |
-| **Request (IRR)** | Pending requests, including masked IRQs. |
-| **Mask (IMR)** | Disabled lines. A set bit blocks delivery and leaves the pending bit intact. |
-| **In service (ISR)** | Acknowledged lines waiting for EOI. Automatic EOI leaves these bits clear. |
-
-Bit `n` in IRR, IMR, or ISR corresponds to IRQ `n`. For example, `40h` marks IRQ 6. The plugin resets to base
-`08h`, IRR/IMR/ISR `00h`, fixed priority starting at IRQ 0, IRR readback, and manual EOI. The BIOS can then change
-these values.
 
 ## I/O ports and initialization
 
@@ -206,6 +220,10 @@ The editor loads the example at physical `01000h`. The vector stores segment `00
 of `tick`. The handler shares `BX` with the main loop. In a general-purpose handler, preserve registers the
 interrupted code owns and acknowledge the device before sending PIC EOI. `IRET` restores the CPU flags,
 including the interrupt flag. A software `INT 60h` calls the handler directly and bypasses PIC acknowledgement.
+
+## Configuration
+
+This plugin has no plugin-specific configuration keys.
 
 [pic-photo]: https://commons.wikimedia.org/wiki/File:Intel_8259A_IRQ_chip.JPG
 [pic-photo-license]: https://creativecommons.org/licenses/by-sa/3.0/

@@ -39,12 +39,32 @@ where bits `LLLLL` denote a "line", which was interpreted as memory "address" - 
 as instruction operand. Bits `III` specify the instruction opcode (3 bits are enough for 7 instructions used by the
 computer). The rest of bits are unused, and thus were often used as data store.
 
-## Load and edit store words
+## Original manuals
+
+- [University of Manchester archive of the Baby and the original program](https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/new.baby.html)
+- [Computer Conservation Society SSEM notes and software archive](https://computerconservationsociety.org/software/ssem/base.htm)
+- [University of Edinburgh SSEM circuit, instruction, and program notes](https://homepages.inf.ed.ac.uk/rni/hase/models/mu_baby/index.html)
+
+<span id="load-and-edit-store-words"></span>
+
+## SSEM memory Window
 
 Open **Emulator → Show memory…**. Use **Load image file…** to load a compiled program or **Erase memory** to clear it.
 The table presents the same word as bits, hexadecimal, decimal, and characters.
 
-![SSEM memory with bit, hexadecimal, decimal and character columns]({{ site.baseurl }}/assets/ssem/ssem-memory.png)
+<figure class="guide-screenshot" style="--screenshot-width: 660px">
+  <img src="{{ site.baseurl }}/assets/ssem/ssem-memory.png" alt="SSEM memory with bit, hexadecimal, decimal and character columns">
+  <span class="circle" style="left: 13%; top: 5%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 51%; top: 33%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 92%; top: 22%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Toolbar**. Load a compiled image or erase the store. |
+| <span class="circle">2</span> | **Bit columns**. Inspect and edit individual bits in a word. |
+| <span class="circle">3</span> | **Hex, Dec, and Char**. View or edit the same word in another format. |
 
 1. Find the line to change. Use the arrow keys to move between cells.
 2. Double-click a bit cell and enter `1` or `0`. Press **Delete** to clear a selected bit.
@@ -52,6 +72,14 @@ The table presents the same word as bits, hexadecimal, decimal, and characters.
 
 Both numeric columns accept signed 32-bit integers. Enter `0x20` for hexadecimal 20, `20` for decimal 20, or
 `020` for octal 20. A character edit uses the first four characters. The plugin bit-reverses the decoded word for storage.
+
+## Configuration
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `imageName0` | — | Compiled SSEM image to load initially. Type is string. |
+| `dataFileName` | — | File of initial data words. Type is string. |
+| `dataAddress` | `0` | First address for initial data words. Type is integer. |
 
 [tube]: https://en.wikipedia.org/wiki/Manchester_Small-Scale_Experimental_Machine#Williams-Kilburn_tube
 [edsac]: https://en.wikipedia.org/wiki/EDSAC

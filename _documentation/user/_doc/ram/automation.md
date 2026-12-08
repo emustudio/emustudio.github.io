@@ -8,11 +8,13 @@ permalink: /ram/automation
 
 {% include analytics.html category="RAM" %}
 
-# Automation
+# Automation for Random Access Machine (RAM)
 
 Run a RAM program from source or boot a compiler-generated `.bram` image. Supply input in a source `<input>` line or
 set `device:1.inputFileName` to a file with one symbol per line. Set `device:2.outputFileName` to choose where to
 record output symbols. See [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings).
+
+![Headless emuStudio run for Random Access Machine (RAM)]({{ site.baseurl }}/assets/ram/headless-automation.png)
 
 ## Example
 
@@ -62,3 +64,28 @@ Each file is a text log. Every row has the format:
 
 `position` is the zero-based symbol position on the tape, and `symbol` is the value written there. A position can occur
 more than once in the log, especially in `storage.out`. RAM tapes are left-bounded, so positions start at 0.
+
+## Headless settings by plugin
+
+Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings). When the same device occurs more than once, use its zero-based position in the device list.
+
+### `ramc-ram`
+
+There are no plugin-specific configuration keys for headless operation.
+
+### `ram-cpu`
+
+There are no plugin-specific configuration keys for headless operation.
+
+### `ram-mem`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `imageName0` | — | Compiled RAM image to load initially. Type is string. |
+
+### `abstract-tape`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `inputFileName` | — | Path to input symbols, one symbol per line. Type is string. |
+| `outputFileName` | — | Path to the symbol output log. Type is string. |

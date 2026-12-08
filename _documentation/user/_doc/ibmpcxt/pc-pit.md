@@ -19,6 +19,48 @@ counters drive the system tick, DMA refresh, and speaker. Each channel has its o
 *The AMD P8253-5 at U26 is the 8253-compatible timer on this IBM 5160 board. Photo by
 [Mister rf][pit-photo]{:target="_blank"}, cropped. [CC BY-SA 4.0][pit-photo-license]{:target="_blank"}.*
 
+## Original manuals
+
+- [IBM Personal Computer XT Technical Reference, system timers (PDF)][ibm-pit]{:target="_blank"}
+- [IBM speaker interface (PDF)][ibm-pit-speaker]{:target="_blank"}
+- [Intel 8253 and 8253-5 datasheet (PDF)][intel-pit]{:target="_blank"}
+- [Intel timing diagrams (PDF)][intel-pit-timing]{:target="_blank"}
+
+<span id="inspect-timer-status"></span>
+
+## PC PIT Window
+
+On the **Emulator** tab, select **Intel 8253 PIT** and click **Show device...**. The window refreshes every
+100 ms and stays open while you run or step the emulator.
+
+<figure class="guide-screenshot" style="--screenshot-width: 600px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-pit-live-status.png" alt="PIT status window showing decimal, hexadecimal, and binary counts stacked for each channel">
+  <span class="circle" style="left: 15%; top: 8%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 39%; top: 24%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 63%; top: 24%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 94%; top: 24%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Channel**. Identify the counter on each row. |
+| <span class="circle">2</span> | **Mode**. Read the programmed timer mode. |
+| <span class="circle">3</span> | **Counting**. Check whether the channel counts in binary or BCD. |
+| <span class="circle">4</span> | **Count**. Read the live counter in decimal, hexadecimal, or binary. |
+
+| Field | What it shows |
+|:------|:--------------|
+| **Channel** | Counter 0, 1, or 2. |
+| **Mode** | Active mode, `0`–`5`. Encodings 6 and 7 display as 2 and 3. |
+| **Counting** | Binary or packed BCD, as programmed by the guest. |
+| **Count** | **Dec** shows the numeric count. **Hex** and **Bin** show the 16-bit register value, with packed digits in BCD mode. |
+
+The status window leaves guest latches and the byte-read sequence intact.
+
+At emuStudio reset, the counters start unloaded in mode 0, with binary low-byte-then-high-byte access and no
+latched values. The BIOS can reprogram them before guest software starts.
+
 ## How the timer connects
 
 ![The motherboard supplies the PIT clock to all three counters. Channel 0 drives PIC IRQ 0, channel 1 requests DMA channel 0 refresh, and channel 2 feeds the speaker. PPI port 61h bit 0 controls the channel 2 gate.]({{ site.baseurl }}/assets/ibmpcxt/pc-pit-routing.svg){: style="max-width: 556px; width: 100%; height: auto;" }
@@ -36,32 +78,6 @@ is about **1,193,182 Hz**, derived from the motherboard crystal.
 For channels 0 and 1, emuStudio routes a terminal-count event at the end of each period in modes 2 and 3, or when
 the count first expires in a one-shot or strobe mode. The channel 2 speaker and port readback use the output level
 itself. The same channel 2 output can change while the speaker is muted.
-
-## Original manuals
-
-- [IBM Personal Computer XT Technical Reference, system timers (PDF)][ibm-pit]{:target="_blank"} describes the
-  three channel assignments. [IBM speaker interface (PDF)][ibm-pit-speaker]{:target="_blank"} shows the channel 2 circuit.
-- [Intel 8253 and 8253-5 datasheet (PDF)][intel-pit]{:target="_blank"} covers the control word, counting modes,
-  and electrical interface. [Intel timing diagrams (PDF)][intel-pit-timing]{:target="_blank"} show gate and output timing.
-
-## Inspect timer status
-
-On the **Emulator** tab, select **Intel 8253 PIT** and click **Show device...**. The window refreshes every
-100 ms and stays open while you run or step the emulator.
-
-![PIT status window showing decimal, hexadecimal, and binary counts stacked for each channel]({{ site.baseurl }}/assets/ibmpcxt/pc-pit-live-status.png){: style="max-width: 526px; width: 100%; height: auto;" }
-
-| Field | What it shows |
-|:------|:--------------|
-| **Channel** | Counter 0, 1, or 2. |
-| **Mode** | Active mode, `0`–`5`. Encodings 6 and 7 display as 2 and 3. |
-| **Counting** | Binary or packed BCD, as programmed by the guest. |
-| **Count** | **Dec** shows the numeric count. **Hex** and **Bin** show the 16-bit register value, with packed digits in BCD mode. |
-
-The status window leaves guest latches and the byte-read sequence intact.
-
-At emuStudio reset, the counters start unloaded in mode 0, with binary low-byte-then-high-byte access and no
-latched values. The BIOS can reprogram them before guest software starts.
 
 ## Program a counter
 
@@ -173,6 +189,10 @@ emuStudio exposes **OUT 2** on `62h` bit 4 while the speaker data bit is clear, 
 On the original IBM 5160, use bit 5 in either case. For a repeating tone, see the
 [speaker example]({{ site.baseurl }}/ibmpcxt/pc-speaker#program-a-440-hz-tone). For a timer interrupt handler, see the
 [PIC example]({{ site.baseurl }}/ibmpcxt/pc-pic#program-a-timer-interrupt).
+
+## Configuration
+
+This plugin has no plugin-specific configuration keys.
 
 [pit-photo]: https://commons.wikimedia.org/wiki/File:IBM_XT_5160_motherboard.jpg
 [pit-photo-license]: https://creativecommons.org/licenses/by-sa/4.0/

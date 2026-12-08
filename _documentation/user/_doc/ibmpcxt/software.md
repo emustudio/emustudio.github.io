@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Software and examples
+title: Original software
 nav_order: 1
 parent: IBM PC/XT (5160)
 permalink: /ibmpcxt/software
@@ -8,14 +8,68 @@ permalink: /ibmpcxt/software
 
 {% include analytics.html category="IBMPCXT" %}
 
-# Software and examples
+# Original software for IBM PC/XT (5160)
 
-Choose a task to get started.
+Boot DOS with a system BIOS and diskette, or compile an 8086 assembly example directly into memory. Most early DOS programs can run from a bootable or data disk image.
 
-- [Boot PC DOS from floppy](#boot-pc-dos-from-floppy) to get to the DOS prompt.
-- [Install PC DOS on a fixed disk](#install-pc-dos-on-a-fixed-disk) to keep files between sessions.
-- [Find and run 8086 and 8088 DOS software](#find-and-run-8086-and-8088-dos-software) from a diskette or fixed disk image.
-- [Run an assembly example or write your own](#run-and-write-8086-programs) without setting up DOS.
+- [PCjs IBM PC and XT software archive](https://www.pcjs.org/software/pcx86/)
+- [GLaBIOS releases](https://github.com/640-KB/GLaBIOS/releases/latest)
+- [Embarcadero’s Turbo Pascal 3.02 archive](https://altd.embarcadero.com/download/museum/tp302.zip)
+
+<div data-software-guide markdown="1">
+  <div class="software-picker">
+    <label for="software-category">Select category</label>
+    <select id="software-category">
+      <option value="">Select category</option>
+    </select>
+    <label for="software-entry">Select software</label>
+    <select id="software-entry">
+      <option value="">Select software</option>
+    </select>
+  </div>
+
+<article id="run-pc-dos" data-category="Operating systems" data-software="PC DOS 2.00" markdown="1">
+
+## How to run PC DOS 2.00 in IBM PC/XT (5160)
+
+IBM PC DOS 2.00 provides a command prompt and file utilities.
+
+![PC DOS 2.00 in emuStudio]({{ site.baseurl }}/assets/ibmpcxt/pc-dos-cga.png)
+
+The IBM or GLaBIOS system ROM boots a raw DOS diskette through drive A:, as on a physical PC/XT.
+
+- Copy a legally obtained PC DOS 2.00 diskette image to your working directory. Use a raw image.
+- Open **IBM PC/XT (5160)**. In **IBM PC/XT motherboard** settings, select an IBM XT BIOS or compatible GLaBIOS ROM and click **Save**.
+- In **PC Floppy Disk** settings, select **A:**, choose the correct capacity, mount the image, and keep it write-protected.
+- Open **PC Display**. Click **Reset**, then **Run**.
+- Press **Enter** at both startup prompts, then type `VER` at `A>`.
+
+</article>
+
+<article id="run-calculator" data-category="Non-gaming software" data-software="Calculator" markdown="1">
+
+## How to run Calculator in IBM PC/XT (5160)
+
+The bundled 8086 example calculates with two integers from 0 to 255 and one of the four basic arithmetic operators.
+
+![emuStudio captures the PC/XT calculator result, minus two]({{ site.baseurl }}/assets/ibmpcxt/headless-automation.png)
+
+The assembler loads the program directly into RAM. The system BIOS provides keyboard and display services, so no DOS diskette is needed.
+
+- Open **IBM PC/XT (5160)**. In **IBM PC/XT motherboard** settings, select a compatible system BIOS ROM and click **Save**.
+- Open `examples/ibm-pc-xt/calculator.asm` in the source editor.
+- Click **Save & Compile source file**.
+- Open **PC Display** and click **Run**.
+- Focus the display, type `5-7`, then press **Enter**. Check for `Result: -2`.
+
+</article>
+
+</div>
+
+<script src="{{ site.baseurl }}/assets/software-picker.js" defer></script>
+
+<details markdown="1">
+<summary>Detailed setup, more programs, and troubleshooting</summary>
 
 ## Boot PC DOS from floppy
 
@@ -353,3 +407,5 @@ Use the symptom to check the BIOS, disk image, or emulator state.
 [lotus-123]: https://www.pcjs.org/software/pcx86/app/lotus/123/1a/
 [digits]: https://github.com/ccharon/digits
 [mtools]: https://www.gnu.org/software/mtools/
+
+</details>

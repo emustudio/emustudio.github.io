@@ -22,7 +22,18 @@ ZX Spectrum's host-to-emulator interaction. The ULA handles:
 
 All ULA functions are accessed through a single I/O port: **port `0xFE`** (254 decimal).
 
-## Display window
+![Ferranti 6C001E7 ZX Spectrum ULA]({{ site.baseurl }}/assets/zxspectrum48k/ferranti-ula.jpg)
+
+[Photo by Karlovarak](https://commons.wikimedia.org/wiki/File:ULA6C001E7_FERRANTI.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Original manuals
+
+- [Sinclair ZX Spectrum BASIC Programming manual](https://www.worldofspectrum.net/ZXBasicManual/index.html)
+- [ZX Spectrum model, bus, timing, and peripheral reference](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum)
+
+<span id="display-window"></span>
+
+## ZX Spectrum ULA Window
 
 When the emulation is running, the ZX Spectrum display can be opened from the device list. It shows the 256×192 pixel
 screen with border, an on-screen keyboard overlay, and a toolbar with controls.
@@ -217,3 +228,10 @@ Canceling the file dialog or closing the display with a recording in progress di
 
 Video records the native screen and border at the emulated frame rate. Window resizing and the keyboard overlay
 do not affect the recording. Encoding runs while recording, so Save only finishes the MP4 and adds the audio.
+
+## Configuration
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `audioOutputFileName` | — | Beeper audio output file. Type is string. |
+| `outputFileName` | — | Screen output file. Type is string. |

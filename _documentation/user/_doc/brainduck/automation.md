@@ -8,9 +8,11 @@ permalink: /brainduck/automation
 
 {% include analytics.html category="BrainDuck" %}
 
-# Automation
+# Automation for BrainDuck
 
 Run BrainDuck interactively to use the VT100 window, or run it headlessly with terminal files. The same compiler loads both runs.
+
+![Headless emuStudio run for BrainDuck]({{ site.baseurl }}/assets/brainduck/headless-automation.png)
 
 ## Non-interactive mode
 
@@ -56,3 +58,54 @@ additional information about the emulation progress:
 [INFO] Normal stop
 [INFO] Emulation completed
 ```
+
+## Headless settings by plugin
+
+Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings). When the same device occurs more than once, use its zero-based position in the device list.
+
+### `brainc-brainduck`
+
+There are no plugin-specific configuration keys for headless operation.
+
+### `brainduck-cpu`
+
+There are no plugin-specific configuration keys for headless operation.
+
+### `byte-mem`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `banksCount` | `1` | Number of banks. Type is integer. |
+| `commonBoundary` | `0` | Common memory boundary. Type is integer. |
+| `imageAddress0` | — | Image address 0. Type is integer. |
+| `imageAddress1` | — | Image address 1. Type is integer. |
+| `imageAddress2` | — | Image address 2. Type is integer. |
+| `imageAddress3` | — | Image address 3. Type is integer. |
+| `imageBank0` | `0` | Image bank 0. Type is integer. |
+| `imageBank1` | `0` | Image bank 1. Type is integer. |
+| `imageBank2` | `0` | Image bank 2. Type is integer. |
+| `imageBank3` | `0` | Image bank 3. Type is integer. |
+| `imageName0` | — | Image file 0. Type is string. |
+| `imageName1` | — | Image file 1. Type is string. |
+| `imageName2` | — | Image file 2. Type is string. |
+| `imageName3` | — | Image file 3. Type is string. |
+| `memorySize` | `65536` | Memory size (bytes). Type is integer. |
+| `ROMfrom0` | — | ROM start address 0. Type is integer. |
+| `ROMfrom1` | — | ROM start address 1. Type is integer. |
+| `ROMfrom2` | — | ROM start address 2. Type is integer. |
+| `ROMfrom3` | — | ROM start address 3. Type is integer. |
+| `ROMto0` | — | ROM end address 0. Type is integer. |
+| `ROMto1` | — | ROM end address 1. Type is integer. |
+| `ROMto2` | — | ROM end address 2. Type is integer. |
+| `ROMto3` | — | ROM end address 3. Type is integer. |
+| `size` | `"64K"` | Memory size. Type is string. |
+
+### `vt100-terminal`
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `columns` | `80` | Columns. Type is integer. |
+| `inputFileName` | `"vt100-terminal.in"` | Input file. Type is string. |
+| `inputReadDelayMillis` | `0` | Input delay (ms). Type is integer. |
+| `outputFileName` | `"vt100-terminal.out"` | Output file. Type is string. |
+| `rows` | `24` | Rows. Type is integer. |

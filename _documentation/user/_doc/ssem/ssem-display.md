@@ -17,7 +17,19 @@ separate plugins provide memory and display.
  
 [At this link][crt]{:target="_blank"} can be seen the original computer.
 
-## Open the display
+![Monitor and control panel in the Manchester Baby replica]({{ site.baseurl }}/assets/ssem/ssem.jpg)
+
+[Photo by Ben.Green](https://commons.wikimedia.org/wiki/File:CRT_memory.jpg), released into the public domain.
+
+## Original manuals
+
+- [University of Manchester archive of the Baby and the original program](https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/new.baby.html)
+- [Computer Conservation Society SSEM notes and software archive](https://computerconservationsociety.org/software/ssem/base.htm)
+- [University of Edinburgh SSEM circuit, instruction, and program notes](https://homepages.inf.ed.ac.uk/rni/hase/models/mu_baby/index.html)
+
+<span id="open-the-display"></span>
+
+## SSEM CRT Window
 
 GUI window of the SSEM display in emuStudio is depicted below:
 
@@ -29,6 +41,10 @@ GUI window of the SSEM display in emuStudio is depicted below:
 | <span class="circle">1</span> | **Store display**. Each row represents a store line; lit dots show set bits in the 32-bit words. |
 
 The display shows memory contents. To edit them, use the [ssem-mem][ssem-mem] window.
+
+## Configuration
+
+This plugin has no plugin-specific configuration keys.
 
 [crt]: http://www.davidsharp.com/baby/
 [ssem-mem]: {{ site.baseurl }}/ssem/ssem-mem

@@ -19,6 +19,45 @@ transfer bytes between devices and memory while the CPU yields the bus. Channel 
 *AMD P8237A-5 at U28 on an original IBM 5160 board. Photo by [Mister rf][dma-photo]{:target="_blank"}, cropped.
 [CC BY-SA 4.0][dma-photo-license]{:target="_blank"}.*
 
+## Original manuals
+
+- [IBM Personal Computer XT Technical Reference, DMA and refresh (PDF)][ibm-dma]{:target="_blank"}
+- [IBM motherboard block diagram (PDF)][ibm-dma-board]{:target="_blank"}
+- [Intel 8237A datasheet (PDF)][intel-dma]{:target="_blank"}
+
+<span id="inspect-dma-status"></span>
+
+## PC DMA Window
+
+On the **Emulator** tab, select **Intel 8237A DMA** and click **Show device...**. The table refreshes every 100 ms
+while open. You can run, pause, or step the emulator with the window open.
+
+<figure class="guide-screenshot" style="--screenshot-width: 600px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-dma-status.png" alt="DMA status table showing each channel's page and offset, count register, mask, and terminal count">
+  <span class="circle" style="left: 15%; top: 14%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 34%; top: 14%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 57%; top: 14%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 94%; top: 15%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Channel**. Identify a DMA channel. |
+| <span class="circle">2</span> | **Page and offset**. Read the current transfer address. |
+| <span class="circle">3</span> | **Count register**. Read the remaining transfer count register. |
+| <span class="circle">4</span> | **Masked and terminal count**. Check whether the channel is masked and whether it reached terminal count. |
+
+| Field | What it shows |
+|:------|:--------------|
+| **Page:offset** | The high address nibble and current 16-bit address. `2:8000` is physical `28000h`. |
+| **Count register** | The raw current counter. While a transfer is active, it encodes the remaining byte count minus one. |
+| **Masked** | Whether the channel is blocked from starting a bus grant. The controller-wide disable bit can block an unmasked channel. |
+| **Terminal count** | Whether the count wrapped through zero since the last guest status read or clear. The live display leaves the flag intact. |
+
+At emuStudio reset, the pages, addresses, counts and modes are zero, all channels are masked, and the shared byte
+pointer selects the low byte. The guest BIOS normally programs DMA before using it.
+
 ## How a transfer works
 
 ![The 8088 programs the DMA registers and grants the bus. The page registers supply the high address bits. The 8237A controls RAM access for refresh, floppy and fixed disk, with channel 1 unassigned in the preset.]({{ site.baseurl }}/assets/ibmpcxt/pc-dma-routing.svg){: style="max-width: 556px; width: 100%; height: auto;" }
@@ -33,30 +72,6 @@ transfer bytes between devices and memory while the CPU yields the bus. Channel 
 
 emuStudio models five CPU clocks per data byte and four per refresh grant. [PIT channel 1]({{ site.baseurl }}/ibmpcxt/pc-pit)
 requests DMA channel 0 refresh. The DMA controller advances its registers and models bus occupancy for refresh.
-
-## Original manuals
-
-- [IBM Personal Computer XT Technical Reference, DMA and refresh (PDF)][ibm-dma]{:target="_blank"} describes
-  bus timing and channel use. [IBM motherboard block diagram (PDF)][ibm-dma-board]{:target="_blank"} shows the
-  address latch and page register.
-- [Intel 8237A datasheet (PDF)][intel-dma]{:target="_blank"} covers the register layout, signal timing, and transfer modes.
-
-## Inspect DMA status
-
-On the **Emulator** tab, select **Intel 8237A DMA** and click **Show device...**. The table refreshes every 100 ms
-while open. You can run, pause, or step the emulator with the window open.
-
-![DMA status table showing each channel's page and offset, count register, mask, and terminal count]({{ site.baseurl }}/assets/ibmpcxt/pc-dma-status.png?v=1939679b2f1d){: style="max-width: 470px; width: 100%; height: auto;" }
-
-| Field | What it shows |
-|:------|:--------------|
-| **Page:offset** | The high address nibble and current 16-bit address. `2:8000` is physical `28000h`. |
-| **Count register** | The raw current counter. While a transfer is active, it encodes the remaining byte count minus one. |
-| **Masked** | Whether the channel is blocked from starting a bus grant. The controller-wide disable bit can block an unmasked channel. |
-| **Terminal count** | Whether the count wrapped through zero since the last guest status read or clear. The live display leaves the flag intact. |
-
-At emuStudio reset, the pages, addresses, counts and modes are zero, all channels are masked, and the shared byte
-pointer selects the low byte. The guest BIOS normally programs DMA before using it.
 
 ## Channels and page registers
 
@@ -175,6 +190,10 @@ See the [Xebec sector read]({{ site.baseurl }}/ibmpcxt/pc-disk#program-a-sector-
 On success the sector occupies `28000h`–`281FFh`. DMA channel 3 shows `2:8200`, count `FFFFh` and **Masked**.
 The first status read at `08h` has bit 3 set. Clear any earlier TC flags before a new operation if a driver
 uses status to identify completion. To write the sector, use mode `4Bh` (RAM → device) and Xebec command `0Ah`.
+
+## Configuration
+
+This plugin has no plugin-specific configuration keys.
 
 [dma-photo]: https://commons.wikimedia.org/wiki/File:IBM_XT_5160_motherboard.jpg
 [dma-photo-license]: https://creativecommons.org/licenses/by-sa/4.0/

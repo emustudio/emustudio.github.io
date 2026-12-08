@@ -15,7 +15,15 @@ The following port protocol describes SIMH mode. HDSK is a synthetic host-backed
 software, not a physical MITS multi-port controller. It uses port `FDh` and transfers sector data directly between a
 disk image and guest memory.
 
-## Open and use the device
+## Original manuals
+
+- [MITS hard-disk installation and operating manuals](https://altairclone.com/altair_manuals.htm)
+- [Datakeeper controller and Pertec drive photographs](https://deramp.com/downloads/mfe_archive/010-S100%20Computers%20and%20Boards/00-MITS/30-Disk%20Storage%20Devices/25-88-HDSK%20Hard%20Disk/Images/)
+- [SIMH AltairZ80 hardware reference](https://schorn.ch/altair.html)
+
+<span id="open-and-use-the-device"></span>
+
+## 88-HDSK Window
 
 In **Emulator → Peripheral devices**, select `88-hdsk` and choose **Show device…**. In SIMH mode, the window shows sixteen drives:
 
@@ -40,58 +48,6 @@ MITS mode shows four units, each with a removable (`R`) and fixed (`F`) platter:
 | <span class="circle">2</span> | **Activity**. Inspect controller status and the most recent command. |
 | <span class="circle">3</span> | **Geometry and position**. Read the selected disk’s parameters and current position. |
 | <span class="circle">4</span> | **Mounted image**. Read the path and protection state of the selected image. |
-
-## Settings dialog
-
-Select `88-hdsk` in the device list and click **Show settings...**.
-
-### SIMH drive settings
-
-![SIMH HDSK drive settings with numbered drive selection, image, media actions, parameters and Save]({{ site.baseurl }}/assets/altair8800/88-hdsk-settings-drive-settings.png){: style="max-width: 643px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Drive selector**. Choose a SIMH drive or a MITS unit’s removable (**R**) or fixed (**F**) platter. |
-| <span class="circle">2</span> | **Image**. Enter the disk-image path. |
-| <span class="circle">3</span> | **Browse**. Choose an existing disk image. |
-| <span class="circle">4</span> | **Create**. Create an image for the selected drive. |
-| <span class="circle">5</span> | **Unmount**. Remove the selected image when saving. |
-| <span class="circle">6</span> | **Unmount all**. Remove all controller images when saving. |
-| <span class="circle">7</span> | **Read-only**. Prevent writes to the selected image. |
-| <span class="circle">8</span> | **Sectors per track**. Set SIMH geometry; MITS geometry is fixed. |
-| <span class="circle">9</span> | **Sector size**. Set SIMH sector size; MITS uses 256-byte sectors. |
-| <span class="circle">10</span> | **Set default**. Restore the standard geometry where editable. |
-| <span class="circle">11</span> | **Save**. Apply and save the selected images and geometry. |
-
-### MITS drive settings
-
-![MITS HDSK drive settings with numbered platter selection, read-only protection and fixed parameters]({{ site.baseurl }}/assets/altair8800/88-hdsk-mits-settings-drive-settings.png){: style="max-width: 707px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Drive selector**. Choose a SIMH drive or a MITS unit’s removable (**R**) or fixed (**F**) platter. |
-| <span class="circle">2</span> | **Image**. Enter the disk-image path. |
-| <span class="circle">3</span> | **Browse**. Choose an existing disk image. |
-| <span class="circle">4</span> | **Create**. Create an image for the selected drive. |
-| <span class="circle">5</span> | **Unmount**. Remove the selected image when saving. |
-| <span class="circle">6</span> | **Unmount all**. Remove all controller images when saving. |
-| <span class="circle">7</span> | **Read-only**. Prevent writes to the selected image. |
-| <span class="circle">8</span> | **Sectors per track**. Set SIMH geometry; MITS geometry is fixed. |
-| <span class="circle">9</span> | **Sector size**. Set SIMH sector size; MITS uses 256-byte sectors. |
-| <span class="circle">10</span> | **Set default**. Restore the standard geometry where editable. |
-| <span class="circle">11</span> | **Save**. Apply and save the selected images and geometry. |
-
-### Controller selection
-
-![HDSK controller settings with numbered controller model and connection requirements]({{ site.baseurl }}/assets/altair8800/88-hdsk-settings-controller.png){: style="max-width: 643px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Controller**. Select the SIMH interface or the MITS controller behind 88-4PIO. The two models need different connections. |
-| <span class="circle">2</span> | **Save**. Save the model selection; reopen the virtual computer to initialize the selected controller. |
 
 ## Command packet
 
@@ -185,7 +141,61 @@ The controller stages transfers through four 256-byte buffers and implements see
 transfers, interface-register access and formatting. Reset clears the controller state while retaining mounted media.
 The device window shows the selected unit and activity; the settings dialog controls startup images and write protection.
 
-## Computer config file {#configuration-file}
+## Configuration
+
+### Settings dialog
+
+Select `88-hdsk` in the device list and click **Show settings...**.
+
+### SIMH drive settings
+
+![SIMH HDSK drive settings with numbered drive selection, image, media actions, parameters and Save]({{ site.baseurl }}/assets/altair8800/88-hdsk-settings-drive-settings.png){: style="max-width: 643px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Drive selector**. Choose a SIMH drive or a MITS unit’s removable (**R**) or fixed (**F**) platter. |
+| <span class="circle">2</span> | **Image**. Enter the disk-image path. |
+| <span class="circle">3</span> | **Browse**. Choose an existing disk image. |
+| <span class="circle">4</span> | **Create**. Create an image for the selected drive. |
+| <span class="circle">5</span> | **Unmount**. Remove the selected image when saving. |
+| <span class="circle">6</span> | **Unmount all**. Remove all controller images when saving. |
+| <span class="circle">7</span> | **Read-only**. Prevent writes to the selected image. |
+| <span class="circle">8</span> | **Sectors per track**. Set SIMH geometry; MITS geometry is fixed. |
+| <span class="circle">9</span> | **Sector size**. Set SIMH sector size; MITS uses 256-byte sectors. |
+| <span class="circle">10</span> | **Set default**. Restore the standard geometry where editable. |
+| <span class="circle">11</span> | **Save**. Apply and save the selected images and geometry. |
+
+### MITS drive settings
+
+![MITS HDSK drive settings with numbered platter selection, read-only protection and fixed parameters]({{ site.baseurl }}/assets/altair8800/88-hdsk-mits-settings-drive-settings.png){: style="max-width: 707px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Drive selector**. Choose a SIMH drive or a MITS unit’s removable (**R**) or fixed (**F**) platter. |
+| <span class="circle">2</span> | **Image**. Enter the disk-image path. |
+| <span class="circle">3</span> | **Browse**. Choose an existing disk image. |
+| <span class="circle">4</span> | **Create**. Create an image for the selected drive. |
+| <span class="circle">5</span> | **Unmount**. Remove the selected image when saving. |
+| <span class="circle">6</span> | **Unmount all**. Remove all controller images when saving. |
+| <span class="circle">7</span> | **Read-only**. Prevent writes to the selected image. |
+| <span class="circle">8</span> | **Sectors per track**. Set SIMH geometry; MITS geometry is fixed. |
+| <span class="circle">9</span> | **Sector size**. Set SIMH sector size; MITS uses 256-byte sectors. |
+| <span class="circle">10</span> | **Set default**. Restore the standard geometry where editable. |
+| <span class="circle">11</span> | **Save**. Apply and save the selected images and geometry. |
+
+### Controller selection
+
+![HDSK controller settings with numbered controller model and connection requirements]({{ site.baseurl }}/assets/altair8800/88-hdsk-settings-controller.png){: style="max-width: 643px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Controller**. Select the SIMH interface or the MITS controller behind 88-4PIO. The two models need different connections. |
+| <span class="circle">2</span> | **Save**. Save the model selection; reopen the virtual computer to initialize the selected controller. |
+
+<span id="configuration-file"></span>
 
 Set these keys in the existing `[DEVICE.settings]` table for `88-hdsk` in the computer config file.
 

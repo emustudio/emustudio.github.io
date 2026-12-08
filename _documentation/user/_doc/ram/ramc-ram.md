@@ -14,7 +14,13 @@ Write RAM programs with direct and indirect register access, tape input and outp
 
 Source code files end with `.ram` extension; compiler output uses extension `.bram`.
 
-## Compile from the command line
+## Original manuals
+
+- [Stephen Cook and Robert Reckhow, Time Bounded Random Access Machines (1973)](https://www.cs.toronto.edu/~sacook/homepage/rams.pdf)
+
+<span id="compile-from-the-command-line"></span>
+
+## Command line
 
 Run the compiler from the emuStudio installation directory:
 
@@ -26,14 +32,22 @@ On Windows, replace the classpath separators `:` with `;`. Options are `--output
 Without `--output`, the compiler uses the input filename with the `.bram` extension. This compiles a file;
 it does not start a virtual computer. Use [automation]({{ site.baseurl }}/application/automation) to compile and run.
 
-## Numeric limits
+## Language
+
+### Numeric limits
+
+The example uses a value within the signed 32-bit range.
+
+```text
+<input> 2147483647
+```
 
 This implementation uses signed 32-bit integers (`-2147483648` through `2147483647`) for numeric values. Arithmetic
 can overflow this range; it does not provide the unbounded integers of the theoretical machine. Integer division
 truncates toward zero. Avoid dividing by zero, which stops execution with an error. Register indices must be
 non-negative.
 
-## Language syntax
+### Language syntax
 
 A program written for RAM consists of two sections, which can be intermixed and repeated in any order, but
 the preferred order is as follows:
@@ -44,7 +58,7 @@ INPUT section
 INSTRUCTIONS section
 ```
 
-### Input section
+#### Input section
 
 The `INPUT` section defines the input tape with one or more lines of the form:
 
@@ -65,7 +79,7 @@ For example, the input section might be:
 
 This defines five inputs: `1`, `2`, `3`, `hello`, and `world!`. Floating-point values are not supported.
 
-### Instructions section
+#### Instructions section
 
 There exist many variations of RAM instructions, unfortunately, the syntax is not very unified. The reason might be
 that RAM is not a real machine.
@@ -116,7 +130,7 @@ The following table describes all possible instructions, usable in the RAM simul
 
 Jump instructions take a label, rather than a numeric register index. The compiler resolves it to a program address.
 
-### Code example
+#### Code example
 
 For example, this is a valid program:
 

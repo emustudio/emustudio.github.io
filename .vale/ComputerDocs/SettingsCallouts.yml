@@ -2,8 +2,10 @@ extends: occurrence
 message: 'In Configuration, add the settings screenshot and a table of its numbered controls. List the configuration keys in a separate table or state that the plugin has none.'
 level: error
 scope: >-
-  doc(section:has(> h2:matches(^Configuration$)):has(>
+  doc(section:has(> h2:matches(^Configuration$)):has(
   :is(p:has(img), figure:has(img), img, p:matches(^!\x5b.*\x5d\x28\x7b\x7b.*\x7d\x7d.*\x29))
-  ~ table:is(:has(~ table), :has(~ p:matches((?i)no (plugin-specific )?(configuration (keys|items|settings)|settings))))) > h2)
+  ~ table:has(th:matches(^(Mark|Number)$))):is(
+  :has(table:not(:has(th:matches(^(Mark|Number)$))) th:matches(^(Name|Setting|Key|Property)$)),
+  :has(p:matches((?i)no (plugin-specific )?(configuration (keys|items|settings)|settings)))) > h2)
 token: '(?s).'
 min: 1

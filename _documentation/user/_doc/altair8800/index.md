@@ -45,19 +45,54 @@ Basic configuration of MITS Altair 8800 was:
 |Original software| [Altair DOS][ados]{:target="_blank"}, [CP/M][cpm]{:target="_blank"}, [Altair BASIC][basic]{:target="_blank"}
 |---
 
-## Altair8800 for emuStudio
+## Supported in emuStudio
 
-In emuStudio, the Altair 8800 virtual computer has two computer configurations, one with an Intel 8080 CPU and one with a Zilog Z80 CPU.
-Some behavior was inspired by [simh] emulator. Computer schema for emuStudio (Intel 8080):
+### MITS Altair8800
 
-![Computer schema of MITS Altair8800 (with Intel 8080)]({{ site.baseurl }}/assets/altair8800/altair-8080-schema.png?capture=2){:style="max-width:569px; width:100%"}
+![Computer schema for MITS Altair8800]({{ site.baseurl }}/assets/computer-schemas/MITSAltair8800.png)
 
-Computer schema for emuStudio (Zilog Z80):
+The schema shows the compiler, processor, memory, and devices connected in the bundled preset.
 
-![Computer schema of MITS Altair8800 (with Zilog Z80)]({{ site.baseurl }}/assets/altair8800/altair-z80-schema.png?capture=2){:style="max-width:569px; width:100%"}
+| Item | Notes |
+| --- | --- |
+| [`as-8080`]({{ site.baseurl }}/altair8800/as-8080) | Assembles Intel 8080 source into memory. |
+| [`8080-cpu`]({{ site.baseurl }}/altair8800/8080-cpu) | Emulates the Intel 8080, the 8-bit processor used in the Altair 8800. It executes 8080 instructions, handles interrupts and port I/O, and lets you inspect registers and flags, step through code, or adjust the clock speed. |
+| [`byte-mem`]({{ site.baseurl }}/altair8800/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`88-dcdd`]({{ site.baseurl }}/altair8800/88-dcdd) | Emulates the MITS 88-DCDD floppy controller for the Altair 8800. Mount floppy images to boot systems such as Altair DOS or CP/M. The drive window lets you select a drive and inspect its state. |
+| [`88-sio`]({{ site.baseurl }}/altair8800/88-sio) | Emulates the MITS 88-SIO serial board between the Altair CPU and a serial terminal. Configure CPU port aliases, character conversions, and interrupt settings to match the guest software. |
+| [`adm3a-terminal`]({{ site.baseurl }}/altair8800/adm3a-terminal) | Connects an emulated ADM-3A terminal to the serial interface. |
+| [`88-pio`]({{ site.baseurl }}/altair8800/88-pio) | Emulates the MITS 88-PIO parallel latches or the Motorola 6820-based 88-4PIO interface. Attach a parallel peripheral and use the device window to view registers and test handshakes. |
+| [`88-ptr-ptp`]({{ site.baseurl }}/altair8800/88-ptr-ptp) | Emulates the Altair paper tape reader and punch. The configurable CPU ports default to 12h and 13h for SIMH compatibility. The reader feeds bytes from a host file to an Altair program. The punch saves bytes written by the program to a host file. |
+| [`88-hdsk`]({{ site.baseurl }}/altair8800/88-hdsk) | Provides the configured hard-disk interface. |
+| [`altair8800-frontpanel`]({{ site.baseurl }}/altair8800/altair8800-frontpanel) | Enter programs with the address and data switches, control the CPU, and watch the bus lamps. |
 
-Each plugin is described in further sections.
+### MITS Altair8800 (Z80)
 
+![Computer schema for MITS Altair8800 (Z80)]({{ site.baseurl }}/assets/computer-schemas/MITSAltair8800Z80.png)
+
+The schema shows the compiler, processor, memory, and devices connected in the bundled preset.
+
+| Item | Notes |
+| --- | --- |
+| [`as-z80`]({{ site.baseurl }}/altair8800/as-z80) | Assembles Z80 source into memory. |
+| [`z80-cpu`]({{ site.baseurl }}/altair8800/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
+| [`byte-mem`]({{ site.baseurl }}/altair8800/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
+| [`88-dcdd`]({{ site.baseurl }}/altair8800/88-dcdd) | Emulates the MITS 88-DCDD floppy controller for the Altair 8800. Mount floppy images to boot systems such as Altair DOS or CP/M. The drive window lets you select a drive and inspect its state. |
+| [`88-sio`]({{ site.baseurl }}/altair8800/88-sio) | Emulates the MITS 88-SIO serial board between the Altair CPU and a serial terminal. Configure CPU port aliases, character conversions, and interrupt settings to match the guest software. |
+| [`adm3a-terminal`]({{ site.baseurl }}/altair8800/adm3a-terminal) | Connects an emulated ADM-3A terminal to the serial interface. |
+| [`88-pio`]({{ site.baseurl }}/altair8800/88-pio) | Emulates the MITS 88-PIO parallel latches or the Motorola 6820-based 88-4PIO interface. Attach a parallel peripheral and use the device window to view registers and test handshakes. |
+| [`88-ptr-ptp`]({{ site.baseurl }}/altair8800/88-ptr-ptp) | Emulates the Altair paper tape reader and punch. The configurable CPU ports default to 12h and 13h for SIMH compatibility. The reader feeds bytes from a host file to an Altair program. The punch saves bytes written by the program to a host file. |
+| [`simh-pseudo`]({{ site.baseurl }}/altair8800/simh-pseudo) | Provides the SIMH host services used by compatible guest software. |
+| [`88-hdsk`]({{ site.baseurl }}/altair8800/88-hdsk) | Provides the configured hard-disk interface. |
+
+The [88-MDS minidisk controller]({{ site.baseurl }}/altair8800/88-mds) and [VT100 terminal]({{ site.baseurl }}/altair8800/vt100-terminal) can be added to a custom setup. See [the software guide]({{ site.baseurl }}/altair8800/software) for configurations that need them.
+
+## Original manuals
+
+- [MITS Altair 8800 Operator’s Manual](https://vtda.org/docs/computing/MITS/MITS_Altari8800OperatorsManual_1975.pdf)
+- [Altair 8800 assembly, theory of operation, and schematics](https://archive.retro.co.za/mirrors/ccc/www.classiccmp.org/dunfield/altair/altair6.htm)
+- [MITS hardware, disk, BASIC, DOS, and CP/M manuals](https://altairclone.com/altair_manuals.htm)
+- [SIMH simulator source and hardware references](https://github.com/simh/simh)
 
 [simh]: http://simh.trailing-edge.com/
 [s100]: https://en.wikipedia.org/wiki/S-100_bus

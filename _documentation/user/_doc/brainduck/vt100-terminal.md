@@ -34,13 +34,15 @@ VT100-terminal plugin for emuStudio implements a substantial portion of the VT10
 - Keyboard input; binary codes can be entered with special dialog
 - Automation support (file-based I/O for headless mode)
 
-## Original manual
+<span id="original-manual"></span>
 
-[Digital Equipment Corporation VT100 User Guide (EK-VT100-UG-001, August 1978, PDF)][manual]{:target="_blank"}
-describes keyboard operation, setup, and host control sequences. Chapter 3 contains the programmer's reference.
-The tables below describe the sequences and extensions supported by the emuStudio plugin.
+## Original manuals
 
-## Open the display
+- [Digital Equipment Corporation VT100 User Guide (EK-VT100-UG-001, August 1978, PDF)][manual]{:target="_blank"}
+
+<span id="open-the-display"></span>
+
+## VT100 Window
 
 On the **Emulator** tab, double-click `vt100-terminal` in the device list.
 
@@ -320,7 +322,16 @@ When the CPU is waiting for input, a red status icon appears in the bottom-left 
 button next to it allows entering raw ASCII codes via a dialog — useful for sending control characters or binary values
 that are not easily typed on the host keyboard.
 
-## VT100-terminal Settings
+## Known limitations
+
+- DCS, OSC, SOS, PM, and APC string payloads are parsed or discarded but have no effect.
+- Bell (`BEL`) does not produce audible sound.
+- Truecolor requests (`38;2;r;g;b` and `48;2;r;g;b`) leave colors unchanged.
+- Shift Out / Shift In do not switch character sets.
+
+## Configuration
+
+### VT100-terminal Settings
 
 Select `vt100-terminal` in the device list and click **Show settings…**.
 
@@ -340,20 +351,7 @@ Select `vt100-terminal` in the device list and click **Show settings…**.
 | <span class="circle">9</span> | **Input delay**. Set the delay between bytes read from the input file. |
 | <span class="circle">10</span> | **Save**. Apply and save the terminal settings. |
 
-## Automation / headless mode
-
-In headless automation, the terminal reads bytes from the input file and writes guest bytes to the output file in
-order, including control bytes and `80h`–`FFh`. emuStudio closes both files on shutdown. Set distinct input and
-output paths in the terminal settings.
-
-## Known limitations
-
-- DCS, OSC, SOS, PM, and APC string payloads are parsed or discarded but have no effect.
-- Bell (`BEL`) does not produce audible sound.
-- Truecolor requests (`38;2;r;g;b` and `48;2;r;g;b`) leave colors unchanged.
-- Shift Out / Shift In do not switch character sets.
-
-## Computer config file {#configuration-file}
+<span id="configuration-file"></span>
 
 Set these keys in the existing `[DEVICE.settings]` table for `vt100-terminal` in the computer config file.
 Relative file paths resolve against emuStudio's working directory. Reopen the virtual computer to apply edits made to the file.

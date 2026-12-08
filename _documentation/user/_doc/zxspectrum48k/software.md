@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Software and examples
+title: Original software
 nav_order: 1
 parent: ZX Spectrum 48K
 permalink: /zxspectrum48k/software
@@ -8,16 +8,167 @@ permalink: /zxspectrum48k/software
 
 {% include analytics.html category="ZXSpectrum48K" %}
 
-# Software and examples
+# Original software for ZX Spectrum
 
-Run a bundled assembly example, load a bundled test tape or disk, or try software from an online archive.
+Load original programs from TAP and TZX cassette files. Some Spectrum variants also accept disk images through their disk controller.
 
-ZX Spectrum software in TAP and TZX format can be found at various online archives:
+- [World of Spectrum software archive](https://worldofspectrum.org/)
+- [Spectrum Computing software archive](https://spectrumcomputing.co.uk/)
+- [Czech and Slovak Spectrum archive](https://cs.speccy.cz/archiv/)
 
-- [Speccy.cz][speccy]{:target="_blank"} — Czech and Slovak ZX Spectrum and Didaktik archive
-- [World of Spectrum][wos]{:target="_blank"} — comprehensive ZX Spectrum archive
-- [Planet Emu][planetemu]{:target="_blank"} — ZX Spectrum tape images
+<div data-software-guide markdown="1">
+  <div class="software-picker">
+    <label for="software-category">Select category</label>
+    <select id="software-category">
+      <option value="">Select category</option>
+    </select>
+    <label for="software-entry">Select software</label>
+    <select id="software-entry">
+      <option value="">Select software</option>
+    </select>
+  </div>
 
+<article id="run-manic-miner" data-category="Games" data-software="Manic Miner" markdown="1">
+
+## How to run Manic Miner in ZX Spectrum
+
+Collect keys in each cavern before the air runs out.
+
+![Manic Miner in emuStudio]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-manic-miner.png)
+
+The tape image loads through Sinclair BASIC just as a cassette did on the original 48K machine.
+
+- Download the TAP or TZX from the [Manic Miner archive][manic-miner]{:target="_blank"} and extract the tape image.
+- Configure a **Sinclair ZX Spectrum 48K Issue 3** preset with a 16 KiB 48K ROM, then open it.
+- Open **ZX Spectrum ULA** and click **Run** to boot BASIC.
+- Open **Audio Tape Player**, select the extracted file, and click **Load**.
+- Focus the display and enter `LOAD ""`. Press **J**, then **Ctrl+P** twice, then **Enter**.
+- Click **Play** in the tape player and wait for the game to finish loading.
+
+</article>
+
+<article id="run-jet-set-willy" data-category="Games" data-software="Jet Set Willy" markdown="1">
+
+## How to run Jet Set Willy in ZX Spectrum
+
+Explore Willy’s mansion and collect items left after a party.
+
+![Jet Set Willy in emuStudio]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-jet-set-willy.png)
+
+The tape image loads through Sinclair BASIC just as a cassette did on the original 48K machine.
+
+- Download the TAP or TZX from the [Jet Set Willy archive][jet-set-willy]{:target="_blank"} and extract the tape image.
+- Configure a **Sinclair ZX Spectrum 48K Issue 3** preset with a 16 KiB 48K ROM, then open it.
+- Open **ZX Spectrum ULA** and click **Run** to boot BASIC.
+- Open **Audio Tape Player**, select the extracted file, and click **Load**.
+- Focus the display and enter `LOAD ""`. Press **J**, then **Ctrl+P** twice, then **Enter**.
+- Click **Play** in the tape player and wait for the game to finish loading.
+- Use the archive’s color code sheet if the game requests a code.
+
+</article>
+
+<article id="run-head-over-heels" data-category="Games" data-software="Head over Heels" markdown="1">
+
+## How to run Head over Heels in ZX Spectrum
+
+Switch between Head and Heels to solve isometric room puzzles.
+
+![Head over Heels in emuStudio]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-head-over-heels.png)
+
+The tape image loads through Sinclair BASIC just as a cassette did on the original 48K machine.
+
+- Download the TAP or TZX from the [Head over Heels archive][head-over-heels]{:target="_blank"} and extract the tape image.
+- Configure a **Sinclair ZX Spectrum 48K Issue 3** preset with a 16 KiB 48K ROM, then open it.
+- Open **ZX Spectrum ULA** and click **Run** to boot BASIC.
+- Open **Audio Tape Player**, select the extracted file, and click **Load**.
+- Focus the display and enter `LOAD ""`. Press **J**, then **Ctrl+P** twice, then **Enter**.
+- Click **Play** in the tape player and wait for the game to finish loading.
+
+</article>
+
+<article id="run-kontrabant" data-category="Games" data-software="Kontrabant" markdown="1">
+
+## How to run Kontrabant in ZX Spectrum
+
+Find the parts for a computer in a Slovenian text adventure.
+
+![Kontrabant in emuStudio]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-kontrabant.png)
+
+The tape image loads through Sinclair BASIC just as a cassette did on the original 48K machine.
+
+- Download the TAP or TZX from the [Kontrabant archive][kontrabant]{:target="_blank"} and extract the tape image.
+- Configure a **Sinclair ZX Spectrum 48K Issue 3** preset with a 16 KiB 48K ROM, then open it.
+- Open **ZX Spectrum ULA** and click **Run** to boot BASIC.
+- Open **Audio Tape Player**, select the extracted file, and click **Load**.
+- Focus the display and enter `LOAD ""`. Press **J**, then **Ctrl+P** twice, then **Enter**.
+- Click **Play** in the tape player and wait for the game to finish loading.
+- Wait for the Slovenian welcome screen, press **A**, then enter `VEN` to go outside.
+
+</article>
+
+<article id="run-tetris-2" data-category="Games" data-software="Tetris 2" markdown="1">
+
+## How to run Tetris 2 in ZX Spectrum
+
+Tetris 2 is a falling-block puzzle from Fuxoft with a two-player mode.
+
+![Tetris 2 in emuStudio]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-tetris2.png)
+
+The original game loads from a cassette. In emuStudio, the tape player supplies the same signal from a TAP or TZX image.
+
+- Download the [Tetris 2 ZIP][tetris2]{:target="_blank"} and extract its TAP or TZX image.
+- Configure **Sinclair ZX Spectrum 48K Issue 3** with a 16 KiB 48K ROM. Open the computer.
+- Open **ZX Spectrum ULA** and click **Run** to boot BASIC.
+- Open **Audio Tape Player**, select the extracted tape, and click **Load**.
+- Focus the display, press **J**, press **Ctrl+P** twice, then press **Enter** to run `LOAD ""`.
+- Click **Play** in the tape player and wait for the game to begin.
+
+</article>
+
+<article id="run-quadrax" data-category="Games" data-software="Quadrax" markdown="1">
+
+## How to run Quadrax in ZX Spectrum
+
+Guide two explorers through rooms filled with switches and platforms.
+
+![Quadrax in emuStudio]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-quadrax.png)
+
+The original game loads from a cassette. In emuStudio, the tape player supplies the same signal from a TAP or TZX image.
+
+- Download the [Quadrax ZIP][quadrax]{:target="_blank"} and extract its TAP or TZX image.
+- Configure **Sinclair ZX Spectrum 48K Issue 3** with a 16 KiB 48K ROM. Open the computer.
+- Open **ZX Spectrum ULA** and click **Run** to boot BASIC.
+- Open **Audio Tape Player**, select the extracted tape, and click **Load**.
+- Focus the display, press **J**, press **Ctrl+P** twice, then press **Enter** to run `LOAD ""`.
+- Click **Play** in the tape player and wait for the game to begin.
+
+</article>
+
+<article id="run-towdie" data-category="Games" data-software="Towdie" markdown="1">
+
+## How to run Towdie in ZX Spectrum
+
+Explore a storybook kingdom in this arcade adventure from DSA Computer Graphics.
+
+![Towdie in emuStudio]({{ site.baseurl }}/assets/zxspectrum48k/gameplay-towdie.png)
+
+The original game loads from a cassette. In emuStudio, the tape player supplies the same signal from a TAP or TZX image.
+
+- Download the [Towdie ZIP][towdie]{:target="_blank"} and extract its TAP or TZX image.
+- Configure **Sinclair ZX Spectrum 48K Issue 3** with a 16 KiB 48K ROM. Open the computer.
+- Open **ZX Spectrum ULA** and click **Run** to boot BASIC.
+- Open **Audio Tape Player**, select the extracted tape, and click **Load**.
+- Focus the display, press **J**, press **Ctrl+P** twice, then press **Enter** to run `LOAD ""`.
+- Click **Play** in the tape player and wait for the game to begin.
+
+</article>
+
+</div>
+
+<script src="{{ site.baseurl }}/assets/software-picker.js" defer></script>
+
+<details markdown="1">
+<summary>Detailed setup, more programs, and troubleshooting</summary>
 
 ## Requirements
 
@@ -410,3 +561,5 @@ tests need their corresponding devices. Downloaded local filenames may be shorte
 [minfo-download]: https://zxe.io/depot/software/ZX%20Spectrum/Minfo%20%282011-08-20%29%28Bobrowski%2C%20Jan%29%5B%21%5D.tap
 
 [suite-fixes]: https://github.com/emustudio/emuStudio/issues/433
+
+</details>

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Software for SSEM
+title: Original software
 nav_order: 1
 parent: SSEM
 permalink: /ssem/software
@@ -8,9 +8,49 @@ permalink: /ssem/software
 
 {% include analytics.html category="SSEM" %}
 
-# Software for SSEM
+# Original software for Small Scale Experimental Machine (SSEM)
 
-Start with the programs bundled with emuStudio. Step through a calculation to inspect the store, or run a graphical example in the CRT display. Historical programs and competition entries follow.
+Run reconstructions of the Manchester Baby’s original programs or try a modern example that animates its 32-word store.
+
+- [Computer Conservation Society SSEM software archive](https://computerconservationsociety.org/software/ssem/base.htm)
+- [University of Manchester's original Baby program and reconstruction notes](https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/new.baby.html)
+- [Bundled SSEM source programs](https://github.com/emustudio/emuStudio/tree/develop/plugins/compiler/as-ssem/src/main/examples)
+
+<div data-software-guide markdown="1">
+  <div class="software-picker">
+    <label for="software-category">Select category</label>
+    <select id="software-category">
+      <option value="">Select category</option>
+    </select>
+    <label for="software-entry">Select software</label>
+    <select id="software-entry">
+      <option value="">Select software</option>
+    </select>
+  </div>
+
+<article id="run-store-display" data-category="Examples" data-software="Store display" markdown="1">
+
+## How to run Store display in Small Scale Experimental Machine (SSEM)
+
+The bundled display program animates letters in the Manchester Baby’s store.
+
+![Store display in emuStudio]({{ site.baseurl }}/assets/ssem/ssem-display.png)
+
+The assembler writes words directly into the 32-word store. The CRT shows those words as light and dark bits.
+
+- Open **SSEM (Baby)** from the computer chooser.
+- Open `examples/ssem/ssem.ssem` in the source editor and click **Save & Compile source file**.
+- Open **SSEM CRT** under peripheral devices.
+- Click **Run** and watch the letters change on the CRT.
+
+</article>
+
+</div>
+
+<script src="{{ site.baseurl }}/assets/software-picker.js" defer></script>
+
+<details markdown="1">
+<summary>Detailed setup, more programs, and troubleshooting</summary>
 
 ## Run a bundled example
 
@@ -144,3 +184,5 @@ a text `.snp` file, needs conversion. If a listing executes the historical subtr
 [gobaby]: https://github.com/jcla1/gobaby/tree/master/examples
 [reference]: https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/ssemref.html
 [ccs]: https://www.computerconservationsociety.org/software/ssem/base.htm
+
+</details>
