@@ -27,8 +27,10 @@ Both branches are protected from deletion.
 The website is released under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). The website uses Jekyll
 templates which might be released under different licenses:
 
-- [just-the-docs](https://github.com/pmarsceill/just-the-docs)
+- [just-the-docs](https://github.com/pmarsceill/just-the-docs) ([MIT License][mit-license])
 - [scotch-io](https://github.com/scotch-io/scotch-io.github.io)
+
+[mit-license]: https://opensource.org/licenses/MIT
 
 ## Prerequisites
 

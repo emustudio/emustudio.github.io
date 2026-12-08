@@ -38,11 +38,12 @@ Use the actual filename when setting the plugin's `path` in a computer configura
 
 ## Plugin structure
 
-emuStudio reads `META-INF/emustudio/plugin.toml` from the plugin JAR and instantiates the class named in `pluginClass`.
+emuStudio reads `META-INF/emustudio/plugin.toml` from the plugin JAR to show the plugin in the computer editor
+before it creates an instance of the class named in `pluginClass`.
 
 - Define the plugin's `title`, `description`, `documentationUrl`, `version`, and `copyright` in the descriptor.
   emuStudio uses this file as the sole source of plugin metadata.
-- The root class must implement [CPU][cpu]{:target="_blank"}, [Device][device]{:target="_blank"},
+- The root class must be public and concrete. It must implement [CPU][cpu]{:target="_blank"}, [Device][device]{:target="_blank"},
   [Memory][memory]{:target="_blank"}, or [Compiler][compiler]{:target="_blank"}.
 - Set `type` to `cpu`, `device`, `memory`, or `compiler` to match the interface.
 - Provide a public constructor with parameters `long`, [ApplicationApi][applicationApi]{:target="_blank"}, and [PluginSettings][pluginSettings]{:target="_blank"}, in that order. emuStudio passes these values when it creates the plugin.
@@ -51,6 +52,8 @@ This device example uses `AbstractPlugin` to keep the constructor arguments avai
 
 {:.code-example}
 ```java
+package org.example.terminal;
+
 public class SamplePlugin extends AbstractPlugin implements Device {
 
     public SamplePlugin(long pluginId, ApplicationApi applicationApi, PluginSettings settings) {
@@ -70,14 +73,18 @@ use `PluginDescriptor.forClass(...)` when the class is available or `PluginDescr
 - Use `applicationApi` to access host services such as the context pool, dialogs, and shared Swing controls.
 - Use `settings` to read plugin settings and save user choices.
 
+Use the [MachineControl][machineControl]{:target="_blank"} service from `applicationApi.getMachineControl()` for controls
+that start, pause, step, or reset the CPU. Submit commands after initialization and handle their asynchronous results.
+
 See [Loading and initialization]({{ site.baseurl }}/plugin_basics/loading) for when to set up the plugin and
 register or look up [plugin contexts]({{ site.baseurl }}/plugin_basics/context).
 
 ### Plugin descriptor
 
 Put the descriptor at `src/main/resources/META-INF/emustudio/plugin.toml` in a Gradle module. Use a short
-`title` and describe what the user can do with the plugin in `description`. Set `documentationUrl`
-when a user guide is available. The Schema Editor searches the title, purpose, category, JAR name, and tags.
+`title` and describe what the user can do with the plugin in `description`. Computer Information shows the description
+and uses `documentationUrl` for its **User documentation** button. The Schema Editor searches the title, purpose,
+category, JAR name, and tags.
 
 ```toml
 pluginClass = "org.example.terminal.SamplePlugin"
@@ -111,7 +118,8 @@ Declare each static context registration in `provides` and each static lookup in
 array for a side with no contexts. Omit a list when the contract depends on a setting or on runtime behavior.
 Set `optional = true` on a lookup the plugin can skip when no provider is accessible. See
 [Plugin contexts]({{ site.baseurl }}/plugin_basics/context) for indexes and connection direction, and the
-[Context catalog]({{ site.baseurl }}/plugin_basics/context_catalog) for examples.
+[Context catalog]({{ site.baseurl }}/plugin_basics/context_catalog) for examples. Keep these declarations in sync with
+the plugin's calls to the context pool. See [PluginDescriptor][pluginDescriptor]{:target="_blank"} for the full contract.
 
 Declare editable instance settings under `settings`. Use the same keys the plugin reads from
 `PluginSettings`. Give each entry a `label` and a `type`, with a `default` or `choices` where applicable.
@@ -147,8 +155,8 @@ Computer Information and automation logs read the metadata from the descriptor i
 
 Use `PluginSettings` for options users set per computer, such as a display scale or input file. Store them under
 unprefixed keys in the plugin's settings table in the computer config file. Use typed getters and supply defaults for missing `Optional`
-values so the plugin can start with an empty settings table. Use `getArray()` for lists of strings and
-`getSubSettings()` for groups of related options.
+values so the plugin can start with an empty settings table. Match the defaults declared in the plugin descriptor.
+Use `getArray()` for lists of strings and `getSubSettings()` for groups of related options.
 
 Call `set(key, value)` after validating and accepting a change. It saves immediately on the calling thread.
 Pass `null` to remove a setting and let the next read use the default.
@@ -171,6 +179,9 @@ During automatic emulation, emuStudio calls
 after reset in both windowed and headless runs. Load configured input, open output logs, or start workers here.
 Keep this work independent of `showGUI()`. Complete the future once the plugin is ready for the first guest instruction.
 Complete it exceptionally if setup fails.
+
+Use `inputFileName` and `outputFileName` for a plugin's primary automation files when it has them. Give additional
+files names that describe what they contain.
 
 At the end of the run, emuStudio calls
 [`Plugin.stopAutomation()`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#stopAutomation%28%29)
@@ -281,6 +292,8 @@ if the launcher needs a different variable name.
 [device]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/device/Device.html
 [memory]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/memory/Memory.html
 [compiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.html
+[pluginDescriptor]: https://github.com/emustudio/emuLib/blob/3b1cb8bd659821a959aa2deeb1a802d0ee285f57/src/main/java/net/emustudio/emulib/plugin/PluginDescriptor.java
+[machineControl]: https://github.com/emustudio/emuLib/blob/3220ca5d080bcfc51dcb7a6879b99931c1dce8f5/src/main/java/net/emustudio/emulib/application/MachineControl.java
 [abstractPlugin]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/AbstractPlugin.html
 [gui]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/ui/GUI.html
 [dialogBase]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/components/DialogBase.html

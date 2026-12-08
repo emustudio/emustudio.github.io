@@ -23,7 +23,8 @@ plugin and the expected plugin JAR path.
 
 emuStudio instantiates only the plugin roots selected in the computer config file. For example, a Z80 virtual computer can use
 `Context8080` from `8080-cpu.jar` while instantiating only the Z80 CPU. The loader reads the class name and type
-from each selected JAR's `META-INF/emustudio/plugin.toml` and verifies that the class implements the declared type.
+from each selected JAR's [plugin descriptor]({{ site.baseurl }}/plugin_basics/#plugin-descriptor) and verifies that the class
+implements the declared type.
 
 ### Constructor
 

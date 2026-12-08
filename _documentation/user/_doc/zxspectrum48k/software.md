@@ -29,7 +29,7 @@ See the [Automation]({{ site.baseurl }}/zxspectrum48k/automation) page for detai
 
 ## Bundled examples
 
-emuStudio includes three programs in `examples/zx-spectrum/`. Assemble them with `as-z80`. They start at `0x8000`.
+Find the bundled programs in `examples/zx-spectrum/`. Assemble them with `as-z80`. They start at `0x8000`.
 In the editor, **Save & Compile source file** loads the program and resets the CPU to its entry point. Open the ULA display,
 then click **Run**. Stop execution before compiling another example. Click **Stop** when you finish a program that keeps running.
 

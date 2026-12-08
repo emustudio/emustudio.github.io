@@ -19,18 +19,18 @@ rescue StandardError
   # Fall back to the default versions when offline.
 end
 
-gem 'rake'
 gem 'asciidoctor'
 gem 'pygments.rb'
+gem 'rake'
 
 group :jekyll_plugins do
+  gem 'asciidoctor-diagram'
   gem 'jekyll', versions['jekyll']
-  gem 'jekyll-sitemap', versions['jekyll-sitemap']
   gem 'jekyll-asciidoc', '~> 3.0'
   gem 'jekyll-octicons'
-  gem 'asciidoctor-diagram'
+  gem 'jekyll-sitemap', versions['jekyll-sitemap']
 end
 
 gem 'kramdown', versions['kramdown']
 gem 'rouge', versions['rouge']
-gem "webrick", "~> 1.7"
+gem 'webrick', '~> 1.7'
