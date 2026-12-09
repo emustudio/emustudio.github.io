@@ -12,8 +12,7 @@ permalink: /roadmap/
 <div class="jumbotron">
 <h1>Roadmap</h1>
 <p>The latest release is <a href="{{ release.release.href }}">emuStudio {{ release.version }}</a>.</p>
-<p>Follow the <a href="{{ snapshot.milestone }}">0.52 milestone</a> for work planned for the next release,
-or try the <a href="{{ '/download/#development-build' | relative_url }}">{{ snapshot.version }} development build</a>.</p>
+<p>Follow the <a href="{{ snapshot.milestone }}">0.52 milestone</a> for work planned for the next release.</p>
 </div>
 
 Follow [open milestones]({{ site.data.roadmap.github_url }}/milestones) and [issues]({{ site.data.roadmap.github_url }}/issues)

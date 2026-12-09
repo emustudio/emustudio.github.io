@@ -1,6 +1,4 @@
 snapshot:
-  version: '0.52-SNAPSHOT'
-  build_guide: 'https://github.com/emustudio/emuStudio/blob/develop/README.md#building-and-contributing'
   milestone: 'https://github.com/emustudio/emuStudio/milestone/7'
 
 downloads:
