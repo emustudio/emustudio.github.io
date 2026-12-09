@@ -90,9 +90,11 @@ Capture returns false when stopped or failed; `getFailure()` supplies the failur
 instead of blocking emulation. `stop(null)` or `close()` discards the recording.
 
 For Swing displays, [`RecordingControls`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/components/RecordingControls.html)
-handles the record button, save chooser, and background completion. After creating the session, call
-`recordingStarted()`. On stop, detach the frame and audio inputs, then call `stop(session, true)` to prompt for a file
-or `stop(session, false)` to discard. The plugin supplies frame pacing and audio.
+handles the record button, save chooser, and background work. Call `start(createSession, attach)` on the event-dispatch
+thread. The factory creates the session in the background, and the callback attaches the frame and audio inputs on the
+event-dispatch thread. On stop, detach those inputs, then call `stop(session, true)` to prompt for a file or
+`stop(session, false)` to discard. When the window closes, call `discardPendingStart()` to discard a session that is
+still being created. The plugin supplies frame pacing and audio.
 
 ## Bits utilities
 

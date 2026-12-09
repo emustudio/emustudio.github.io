@@ -98,6 +98,7 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/AbstractListModel.html" title="class or interface in javax.swing" class="external-link">AbstractListModel</a>&lt;T&gt;
 implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/ComboBoxModel.html" title="class or interface in javax.swing" class="external-link">ComboBoxModel</a>&lt;T&gt;</span></div>
 <div class="block">Combo box model keeping the 10 most recently added items, most recent first.
+Access the model on the Swing event dispatch thread when it is attached to a component.
 <p>
 The first added item becomes selected; later additions do not change the selection.</div>
 <dl class="notes">
