@@ -258,17 +258,17 @@
   },
   {
     "name": "Context8086",
-    "interface": "net.emustudio.plugins.cpu.i8086.api.Context8086",
+    "interface": "net.emustudio.plugins.cpu.intel8086.api.Context8086",
     "purpose": "Attach the PC/XT bus and access Intel 8086 or 8088 CPU services.",
-    "jar": "cpu/i8086-cpu.jar",
-    "reference": "https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/i8086-cpu/src/main/java/net/emustudio/plugins/cpu/i8086/api/Context8086.java",
-    "dependency": "cpu:i8086-cpu",
+    "jar": "cpu/8086-cpu.jar",
+    "reference": "https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8086-cpu/src/main/java/net/emustudio/plugins/cpu/intel8086/api/Context8086.java",
+    "dependency": "cpu:8086-cpu",
     "example": "Context8086 context = applicationApi.getContextPool().get(pluginID, Context8086.class);",
     "provides": [
       {
-        "plugin": "Intel 8088 / 8086",
-        "jar": "cpu/i8086-cpu.jar",
-        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/i8086-cpu",
+        "plugin": "Intel 8086 / 8088",
+        "jar": "cpu/8086-cpu.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/8086-cpu",
         "index": 0,
         "dependency": ""
       }
@@ -279,7 +279,7 @@
         "jar": "device/ibm-xt-board.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
         "index": -1,
-        "dependency": "cpu:i8086-cpu"
+        "dependency": "cpu:8086-cpu"
       }
     ],
     "notes": []
@@ -331,7 +331,7 @@
       {
         "plugin": "Intel 8087",
         "jar": "device/i8087.jar",
-        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/i8086-cpu",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/8086-cpu",
         "index": 0,
         "dependency": ""
       }
@@ -372,9 +372,9 @@
         "dependency": ""
       },
       {
-        "plugin": "Intel 8088 / 8086",
-        "jar": "cpu/i8086-cpu.jar",
-        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/i8086-cpu",
+        "plugin": "Intel 8086 / 8088",
+        "jar": "cpu/8086-cpu.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/8086-cpu",
         "index": 0,
         "dependency": ""
       },
@@ -712,9 +712,9 @@
         "dependency": ""
       },
       {
-        "plugin": "Intel 8088 / 8086",
-        "jar": "cpu/i8086-cpu.jar",
-        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/i8086-cpu",
+        "plugin": "Intel 8086 / 8088",
+        "jar": "cpu/8086-cpu.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/8086-cpu",
         "index": -1,
         "cellType": "java.lang.Byte",
         "dependency": ""

@@ -33,7 +33,7 @@ The [emuStudio preset diagram]({{ site.baseurl }}/assets/computer-schemas/IBMPCX
 | Item | Notes |
 | --- | --- |
 | [`as-8086`]({{ site.baseurl }}/ibmpcxt/as-8086) | Assembles 8086-family programs and boot sectors. |
-| [`i8086-cpu`]({{ site.baseurl }}/ibmpcxt/i8086-cpu) | Runs as an Intel 8088 at 4.773 MHz. |
+| [`8086-cpu`]({{ site.baseurl }}/ibmpcxt/8086-cpu) | Runs as an Intel 8088 at 4.773 MHz. |
 | [`byte-mem`]({{ site.baseurl }}/altair8800/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
 | [`pc-pic`]({{ site.baseurl }}/ibmpcxt/pc-pic) | Programmable interrupt controller for 808x and ISA computers. |
 | [`pc-pit`]({{ site.baseurl }}/ibmpcxt/pc-pit) | Three-channel programmable interval timer. |
