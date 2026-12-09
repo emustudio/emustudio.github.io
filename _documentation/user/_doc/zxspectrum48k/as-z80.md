@@ -27,13 +27,16 @@ The assembler can be run independently:
 
 - on Linux:
 ```
-> bin/as-z80 [--output output_file.hex] [source_file.asm]
+> bin/as-z80 [-I directory] [--output output_file.hex] source_file.asm
 ```
 
 - on Windows:
 ```
-> bin\as-z80.bat [--output output_file.hex] [source_file.asm]
+> bin\as-z80.bat [-I directory] [--output output_file.hex] source_file.asm
 ```
+
+See the [shared command-line reference]({{ site.baseurl }}/altair8800/as-z80#command-line)
+for include search paths.
 
 ## Load an assembled program from tape
 

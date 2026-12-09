@@ -35,15 +35,19 @@ Without `--output`, the assembler writes the result beside the source, replacing
 
 - on Linux:
 ```
-> bin/as-z80 [--output output_file.hex] source_file.asm
+> bin/as-z80 [-I directory] [--output output_file.hex] source_file.asm
 ```
 
 - on Windows:
 ```
-> bin\as-z80.bat [--output output_file.hex] source_file.asm
+> bin\as-z80.bat [-I directory] [--output output_file.hex] source_file.asm
 ```
 
 Place options before the source file. You can run `--help` or `--version` on its own.
+
+Use `-I directory` or `--inc=directory` to add a search directory for `INCLUDE` and `INCBIN`.
+The search starts with the last added directory and ends with the working directory.
+Use `--inc` on its own to clear the list before adding directories.
 
 ```
 Options:
@@ -279,7 +283,7 @@ left to right. Use parentheses to make the intended grouping explicit.
 
 ### Defining data
 
-Use `DB` to emit bytes, `DW` to emit words, and `DS` to allocate zero-filled storage. Negative integers use
+Use `DB` to emit bytes and `DW` to emit words. Negative integers use
 [two's complement][twocompl]{:target="_blank"}.
 
 |---
@@ -287,7 +291,6 @@ Use `DB` to emit bytes, `DW` to emit words, and `DS` to allocate zero-filled sto
 |-|-
 | `DB item[, item…]`  | Emit bytes. A number can range from −128 to 255. A string in either quote style emits one byte per character. |
 | `DW item[, item…]`  | Emit 16-bit [little-endian][littleendian]{:target="_blank"} words. A number can range from −32768 to 65535. A quoted one- or two-character item fills the word from the low byte. |
-| `DS count`  | Emit `count` zero bytes. The count must be nonnegative. Loading the output clears those bytes in memory. |
 |---
 
 You can also write `DB INC A` to emit instruction bytes. Put an instruction on its own `DB` line because mixing it
@@ -314,6 +317,8 @@ CODE: DB INC A         ; 3C
 BUF:  DS 4             ; 00000000
 ```
 
+{% include assembler-directives.md %}
+
 ### Including other source files
 
 Use `INCLUDE` to assemble source from another file at the point where it is included.
@@ -325,11 +330,11 @@ INCLUDE "filename"
 
 Use a relative or absolute path in single or double quotes. A relative path starts in the directory of the file containing the
 `INCLUDE` directive. For example, if `main.asm` includes `lib/io.asm` and `lib/io.asm` includes `ports.asm`, the
-assembler reads `lib/ports.asm`. The assembler rejects circular includes.
+assembler looks for `lib/ports.asm` first. If the file is absent there, it uses the include search paths.
+The assembler rejects circular includes.
 
 Included source shares the program's symbols and current address. Its instructions, data, and directives such as
-`ORG` affect the address of the source that follows. The assembler expands includes before evaluating `IF`.
-Files included inside an `IF 0` block still need to exist and parse.
+`ORG` affect the address of the source that follows.
 
 #### Example
 
@@ -441,6 +446,7 @@ new value will be used.
 ### Conditional assembly
 
 Use `IF` and `ENDIF` to emit a block only when its expression evaluates to a nonzero value. Blocks can nest.
+A zero condition skips the body, including file reads, macro calls, and symbol declarations.
 
 {:.code-example}
 ```
@@ -454,16 +460,6 @@ enabled EQU 1
 
 The assembler can resolve a forward constant such as `enabled`. A condition that depends on the address
 after its own block is ambiguous because including the block can change that address.
-
-Labels defined inside the `if` block occupy the namespace even if the if-expression evaluates to 0. Hence, the following
-code yields an error (`Label already defined`):
-
-```
-if 0
-  label1: ld (bc), a
-endif
-label1: halt
-```
 
 For example, the address assigned to `variable` below depends on whether the block emits a byte.
 
@@ -514,15 +510,14 @@ ENDM
 
 ### END pseudo-instruction
 
-Use the optional `END` directive to mark the end of the source. After it, only comments and blank lines are allowed.
-
-The following example won't compile:
+Use `END` to stop assembly. An active `END` also stops assembly when it appears in an included file, a macro,
+or a repeat block. This example emits only the bytes for `LD A, 0`.
 
 {:.code-example}
 ```
 LD A, 0
 END
-HALT   ; no code allowed, just comments!
+HALT   ; skipped
 ```
 
 ### Compile in emuStudio
