@@ -198,7 +198,9 @@ emuStudio. If the factory is unavailable, skip window creation. Use `gui.styleTa
 Create and update controls on the event-dispatch thread. Use a `SwingWorker` for tasks such as loading a large file.
 
 Use [DialogBase][dialogBase]{:target="_blank"} for plugin dialogs. It refreshes their layout against the native window
-insets each time they appear, including modal dialogs and dialogs reopened after disposal. For other Swing windows,
+insets each time they appear, including modal dialogs and dialogs reopened after disposal. Escape closes the dialog
+when the focused control leaves the key available. Override `shouldCloseOnEscape()` for windows that forward Escape
+to an emulated keyboard. For other Swing windows,
 call `GUI.relayoutOnShow(window)` once on the EDT before showing the window for the first time. The helper prevents
 temporary gaps around the contents while preserving the window size.
 
