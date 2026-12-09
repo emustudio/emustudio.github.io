@@ -35,6 +35,25 @@ The assembler can be run independently:
 > bin\as-z80.bat [--output output_file.hex] [source_file.asm]
 ```
 
+## Load an assembled program from tape
+
+Save this program as `border.asm`. It changes the border to red and returns to BASIC.
+
+```asm
+    ORG 8000h
+    LD A, 2
+    OUT (0FEh), A
+    RET
+```
+
+1. Choose `tap` or `tzx` beside **Save & Compile source file**, then compile.
+2. Open the tape in [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player). In Spectrum BASIC, enter
+   `CLEAR 32767`, then `LOAD "" CODE`. Start playback to load the program at `8000h`.
+3. Enter `RANDOMIZE USR 32768`. The border turns red.
+
+Use [`SAVE TAP`]({{ site.baseurl }}/altair8800/as-z80#save-part-of-a-program) to put several ranges on one tape. For
+example, append a screen as one CODE block and the program as another. See the [output format reference]({{ site.baseurl }}/altair8800/as-z80#output-files) for tape names and TZX timings.
+
 ## Language
 
 Use the [shared language reference]({{ site.baseurl }}/altair8800/as-z80#language) for symbols, expressions, directives, and macros. The example below places the program at address `8000h` and gives the ULA port a name.
