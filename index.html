@@ -16,7 +16,6 @@ computers:
 {% include analytics.html category="root" %}
 
 {% assign release = site.data.downloads.downloads | first %}
-{% assign snapshot = site.data.downloads.snapshot %}
 
 <section class="jumbotron home-intro" aria-labelledby="home-title">
     <div class="row align-items-center">
@@ -26,9 +25,7 @@ computers:
             <h1 id="home-title">emuStudio</h1>
             <p class="lead">Write, run, and debug programs on vintage computers with emuStudio.</p>
             <div class="home-actions">
-                <a class="btn btn-primary" href="{{ base }}download/">Download emuStudio {{ release.version }}</a>
-                <a class="btn btn-primary" href="{{ '/download/#development-build' | relative_url }}">Download emuStudio {{ snapshot.version }}</a>
-                <a class="btn btn-outline-primary" href="{{ '/documentation/user/' | relative_url }}">User guide</a>
+                <a class="btn btn-primary" href="{{ '/download/' | relative_url }}">Download emuStudio</a>
             </div>
         </div>
         <figure class="col-lg-6 home-preview">

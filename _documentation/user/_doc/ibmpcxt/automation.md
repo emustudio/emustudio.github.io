@@ -108,7 +108,7 @@ Use the keys in the corresponding compiler, CPU, memory, or device settings tabl
 
 There are no plugin-specific configuration keys for headless operation.
 
-### `i8086-cpu`
+### `8086-cpu`
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |

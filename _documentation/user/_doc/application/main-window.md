@@ -30,7 +30,8 @@ Use **File** and **Edit** for the full command lists, and **Project** to view th
 
 1. Open a file that the selected virtual computer's compiler supports.
 2. Save modified include files so the compiler reads their current contents from disk. Stop the emulator if it is running.
-3. Choose **Save & Compile source file**. Check the output pane for the result and any reported source locations.
+3. If the compiler offers several output formats, choose an extension beside **Save & Compile source file**. Compile
+   and check the output pane for the result and any reported source locations.
 4. On success, switch to **Emulator**. The compiler has loaded its output and emuStudio has reset the CPU.
 
 The 8080 and Z80 assemblers write the addresses they generate. The BrainDuck, RAM, RASP and SSEM compilers clear

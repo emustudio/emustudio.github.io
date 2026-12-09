@@ -38,6 +38,28 @@ The assembler can be run independently:
 See the [shared command-line reference]({{ site.baseurl }}/altair8800/as-z80#command-line)
 for include search paths.
 
+## Load an assembled program from tape
+
+Save this program as `border.asm`. It changes the border to red and returns to BASIC.
+
+```asm
+    ORG 8000h
+    LD A, 2
+    OUT (0FEh), A
+    RET
+```
+
+1. Choose `tap` or `tzx` beside **Save & Compile source file**, then compile.
+2. Close emuStudio, then [open the Spectrum again]({{ site.baseurl }}/application/opening-computer) with its 48K ROM
+   configured. In **Emulator → Peripheral devices**, select **ZX Spectrum ULA** and click **Show device…**.
+   Click **Run** and wait for the BASIC prompt before loading the tape.
+3. Open `border.tap` or `border.tzx` in [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player).
+   In Spectrum BASIC, enter `CLEAR 32767`, then `LOAD "" CODE`. Click **Play** to load the program at `8000h`.
+4. Enter `RANDOMIZE USR 32768`. The border turns red.
+
+Use [`SAVE TAP`]({{ site.baseurl }}/altair8800/as-z80#save-part-of-a-program) to put several ranges on one tape. For
+example, append a screen as one CODE block and the program as another. See the [output format reference]({{ site.baseurl }}/altair8800/as-z80#output-files) for tape names and TZX timings.
+
 ## Language
 
 Use the [shared language reference]({{ site.baseurl }}/altair8800/as-z80#language) for symbols, expressions, directives, and macros. The example below places the program at address `8000h` and gives the ULA port a name.
