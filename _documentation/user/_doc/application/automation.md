@@ -42,8 +42,13 @@ files, values defined in the program source, or data the guest requests from the
 
 The CPU runs either a source file you supply or code already loaded by the computer configuration.
 
-With `--input-file` option, emuStudio compiles the source file and loads it into memory before the CPU runs. The file is
-compiled only when automation runs.
+With `--input-file`, emuStudio compiles the source file and loads it into memory before the CPU runs. Add `--format`
+after `automation` to choose the output file type for that run. For example, `--format bin` writes raw bytes beside
+the source with the 8080 or Z80 assembler. Both default to `hex` and also accept `tap`, `tzx`, and `prl`. Use `prl`
+to write an `.rsx` file for CP/M Plus. See [Assembler output files]({{ site.baseurl }}/altair8800/as-z80#output-files).
+
+For custom TZX timings, add `--format tzx --set compiler.tzxTurbo=true` to the run. For example,
+`--set compiler.tzxPilotPulse=2200` sets the data block's pilot pulse to 2200 T-states.
 
 Omit `--input-file` to boot from a memory image or device media. Device media boot requires the guest's bootstrap code
 in ROM or RAM.
