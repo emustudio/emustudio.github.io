@@ -47,9 +47,12 @@ Save this program as `border.asm`. It changes the border to red and returns to B
 ```
 
 1. Choose `tap` or `tzx` beside **Save & Compile source file**, then compile.
-2. Open the tape in [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player). In Spectrum BASIC, enter
-   `CLEAR 32767`, then `LOAD "" CODE`. Start playback to load the program at `8000h`.
-3. Enter `RANDOMIZE USR 32768`. The border turns red.
+2. Close emuStudio, then [open the Spectrum again]({{ site.baseurl }}/application/opening-computer) with its 48K ROM
+   configured. In **Emulator → Peripheral devices**, select **ZX Spectrum ULA** and click **Show device…**.
+   Click **Run** and wait for the BASIC prompt before loading the tape.
+3. Open `border.tap` or `border.tzx` in [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player).
+   In Spectrum BASIC, enter `CLEAR 32767`, then `LOAD "" CODE`. Click **Play** to load the program at `8000h`.
+4. Enter `RANDOMIZE USR 32768`. The border turns red.
 
 Use [`SAVE TAP`]({{ site.baseurl }}/altair8800/as-z80#save-part-of-a-program) to put several ranges on one tape. For
 example, append a screen as one CODE block and the program as another. See the [output format reference]({{ site.baseurl }}/altair8800/as-z80#output-files) for tape names and TZX timings.
