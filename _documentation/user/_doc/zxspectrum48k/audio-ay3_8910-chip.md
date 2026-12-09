@@ -34,13 +34,10 @@ The plugin provides:
 - **Volume control** — 4-bit per-channel amplitude or envelope-driven volume
 - **Stereo output** — mixed to stereo PCM at 48 kHz sample rate
 
-
-### Original manual
+## Original manuals
 
 [General Instrument AY-3-8910/8912/8913 datasheet (PDF)][datasheet]{:target="_blank"} covers the chip's pins,
 registers, sound generation, and electrical characteristics.
-
-## Original manuals
 
 - [General Instrument AY-3-8910 data sheet archive](https://www.bitsavers.org/components/generalInstrument/)
 
