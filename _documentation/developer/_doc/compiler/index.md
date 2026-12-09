@@ -14,8 +14,12 @@ Implement [Compiler][compiler]{:target="_blank"} on a [plugin root]({{ site.base
 Extend [AbstractCompiler][abstractCompiler]{:target="_blank"} to use the standard output-path handling
 and compiler messages.
 
-1. Return the accepted source file types from `getSourceFileTypes()` and the default output extension from
-   `getOutputExtension()`.
+1. Return the accepted source file types from `getSourceFileTypes()` and the supported output file types from
+   [`getOutputFileTypes()`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.html#getOutputFileTypes%28%29).
+   Return a `List<FileType>` in order of preference. Put the default type first and list the preferred extension
+   first for each type. For Intel HEX output, return
+   `List.of(new FileType("Intel HEX", "hex"))`. If you extend `AbstractCompiler`, return the default extension
+   without a dot from `getOutputExtension()`, such as `"hex"`.
 2. In `compile(Path input, Path output)`, read the source, parse it, and check errors before writing output.
    Report errors with a filename, line, and column so the editor can take users to the problem.
 3. If the compiler can load programs, look up the memory context in `initialize()`. For byte output, use
