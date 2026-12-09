@@ -33,7 +33,8 @@ opcode bytes, and labels. The CPU plugin determines the columns.
 3. When source mappings are available, double-click an instruction or right-click and choose **Go to source**.
 
 After a successful compile, move the source caret to a mapped line to inspect its instruction. The listing can open
-mapped source from the 8080, Z80, RAM, RASP, SSEM, and BrainDuck compilers, including 8080 and Z80 include files.
+mapped source from the 8080, Z80, 8086, RAM, RASP, SSEM, and BrainDuck compilers. Source navigation also
+opens include files for the 8080, Z80, and 8086 assemblers.
 Source navigation requires the source files and instruction bytes to match the compilation. Recompile after changing
 the source. A raw binary image provides disassembly without compiler source mappings.
 
