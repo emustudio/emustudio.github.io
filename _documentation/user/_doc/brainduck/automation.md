@@ -102,6 +102,8 @@ There are no plugin-specific configuration keys for headless operation.
 
 ### `vt100-terminal`
 
+The bundled BrainDuck computer configuration sets the terminal to 130 columns and 50 rows.
+
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
 | `columns` | `80` | Columns. Type is integer. |

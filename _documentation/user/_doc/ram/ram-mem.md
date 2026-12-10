@@ -34,7 +34,7 @@ RAM program memory holds instructions, and the storage tape holds data registers
 
 1. Compile your source file or choose **Load image file…** in the memory window to load a compiled program.
 2. Open **Emulator → Show memory…** to inspect program addresses, labels, and decoded instructions.
-3. Use **Erase memory** to clear the program. To change an instruction, edit the source and compile again.
+3. Use **Clear memory** to clear the program. To change an instruction, edit the source and compile again.
 
 See [Abstract tapes]({{ '/ram/abstract-tape' | relative_url }}) for the storage, input, and output tapes.
 

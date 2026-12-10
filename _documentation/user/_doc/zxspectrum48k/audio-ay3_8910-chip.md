@@ -282,17 +282,17 @@ points = ["500,320", "320,320"]
 
 Use `settings = {}` for the Sinclair default. To set the wiring in the computer config file, enter the register-select address,
 data-write address, comma-separated readback ports, and mask as four strings in `portWiring`. The Amstrad
-preset uses the following setting in the AY device entry.
++2A, +2B, and +3 presets use these settings in the AY device entry.
 
 ```toml
-settings = { portWiring = ["0xFFFD", "0xBFFD", "0xFFFD, 0xBFFD", "0xC002"] }
+settings = { portWiring = ["0xFFFD", "0xBFFD", "0xFFFD, 0xBFFD", "0xC002"], ioPortAInput = 255 }
 ```
 
 | Setting | Default | Description |
 | --- | --- | --- |
 | `outputFileName` | — | Audio output file. Type is string. |
 | `portWiring` | `["0xFFFD","0xBFFD","0xFFFD","0xC002"]` | AY port wiring. Type is list. |
-| `ioPortAInput` | — | Disconnected AY port A input. Type is integer. |
+| `ioPortAInput` | `-1` | Byte returned by disconnected AY port A in input mode, from `0` to `255`. Use `-1` for normal register readback. |
 
 [datasheet]: https://amigan.yatho.com/AY-3-8910.pdf
 [hardware-photo]: https://commons.wikimedia.org/wiki/File:AY-3-8910.jpg

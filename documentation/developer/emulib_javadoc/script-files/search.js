@@ -147,7 +147,7 @@ function createMatcher(term, camelCase) {
     var pattern = "";
     var upperCase = [];
     term.trim().split(/\s+/).forEach(function(w, index, array) {
-        var tokens = w.split(/(?=[\p{Lu},.()<>?[/])/u);
+        var tokens = w.split(/(?=[\p{Lu},.()<>?[\/])/u);
         for (var i = 0; i < tokens.length; i++) {
             var s = tokens[i];
             // ',' and '?' are the only delimiters commonly followed by space in java signatures
@@ -173,7 +173,7 @@ function createMatcher(term, camelCase) {
 }
 // Unicode regular expressions do not allow certain characters to be escaped
 function escapeUnicodeRegex(pattern) {
-    return pattern.replace(/[[\]{}()*+?.\\^$|\s]/g, '\\$&');
+    return pattern.replace(/[\[\]{}()*+?.\\^$|\s]/g, '\\$&');
 }
 function findMatch(matcher, input, startOfName, endOfName, prefixLength) {
     var from = startOfName;

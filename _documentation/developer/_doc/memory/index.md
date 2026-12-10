@@ -56,7 +56,8 @@ from a debugger view should produce no guest access events.
 
 ## Shared GUI actions
 
-Memory plugins with Swing interfaces should run file and other blocking work outside the event-dispatch thread
+Implement the clear-and-refresh, image load, and dump actions that your memory plugin offers in its own Swing interface.
+Run file and other blocking work outside the event-dispatch thread
 (e.g. with a `SwingWorker`), disabling the triggering action until the work and its result handling finish.
 
 [memory]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/memory/Memory.html

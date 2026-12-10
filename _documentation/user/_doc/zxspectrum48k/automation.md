@@ -41,7 +41,7 @@ The virtual computer uses the clock speed of the selected model. The PAL 48K exa
 ## Tape automation
 
 Set `device:audiotape-player.inputFileName` with [`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings)
-to play one TAP or TZX file at startup. Use `automationEvents` for a sequence.
+to play one TAP or TZX file at startup. Use `automationEvents` for a sequence. Set only one of these options per run.
 
 The [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player) loads and plays tapes using configured
 events. The `auto` command starts the sequence in both windowed and headless runs. During regular emulation,
@@ -108,6 +108,9 @@ There are no plugin-specific configuration keys for headless operation.
 
 ### `z80-cpu`
 
+The **ZX Spectrum 48K + AY** preset sets `frequency_khz` to `3500`. The other bundled Spectrum presets use
+[their model’s clock]({{ site.baseurl }}/zxspectrum48k/z80-cpu#clock-and-bus-timing) when they open.
+
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
 | `frequency_khz` | `4000` | CPU frequency (kHz). Type is integer. |
@@ -171,7 +174,7 @@ There are no plugin-specific configuration keys for headless operation.
 | --- | --- | --- |
 | `outputFileName` | — | Audio output file. Type is string. |
 | `portWiring` | `["0xFFFD","0xBFFD","0xFFFD","0xC002"]` | AY port wiring. Type is list. |
-| `ioPortAInput` | — | Disconnected AY port A input. Type is integer. |
+| `ioPortAInput` | `-1` | Byte returned by disconnected AY port A in input mode, from `0` to `255`. Use `-1` for normal register readback. |
 
 ### `kempston-joystick`
 

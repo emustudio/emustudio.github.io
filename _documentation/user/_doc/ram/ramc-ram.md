@@ -122,7 +122,7 @@ The following table describes all possible instructions, usable in the RAM simul
 | `DIV`       | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ / _i_ | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ / _R<sub>i</sub>_ | _R<sub>0</sub>_ &larr; _R<sub>0</sub>_ / _M[R<sub>i</sub>]_
 |---
 | `JMP label` | | _IP_ &larr; address of _label_ |
-| `JZ label` | | *if* _R<sub>0</sub>_ == 0 *then* _IP_ &larr; address of _label_ |
+| `JZ label` | | *if* _R<sub>0</sub>_ is unset, contains `0`, or contains empty text, *then* _IP_ &larr; address of _label_ |
 | `JGTZ label` | | *if* _R<sub>0</sub>_ > 0 *then* _IP_ &larr; address of _label_ |
 |---
 | `HALT`      | | halts the simulation |

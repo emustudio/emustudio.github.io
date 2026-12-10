@@ -447,6 +447,14 @@ new value will be used.
 
 Use `IF` and `ENDIF` to emit a block only when its expression evaluates to a nonzero value. Blocks can nest.
 A zero condition skips the body, including file reads, macro calls, and symbol declarations.
+For example, this block emits only `05h` and defines `item` once.
+
+```
+IF 0
+item: DB 1
+ENDIF
+item: DB 5
+```
 
 {:.code-example}
 ```
@@ -458,7 +466,8 @@ ENDIF
 enabled EQU 1
 ```
 
-The assembler can resolve a forward constant such as `enabled`. A condition that depends on the address
+The assembler can resolve a forward constant such as `enabled`. Use `$` in the condition to refer to the
+current assembly address. A condition that depends on the address
 after its own block is ambiguous because including the block can change that address.
 
 For example, the address assigned to `variable` below depends on whether the block emits a byte.

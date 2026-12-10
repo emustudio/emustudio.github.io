@@ -24,7 +24,7 @@ memory and writes results back to it. Inputs and outputs use the separate tapes.
 
 ## RASP memory Window
 
-Open **Emulator → Show memory…**. Use **Load image file…** to load a compiled program or **Erase memory** to clear it.
+Open **Emulator → Show memory…**. Use **Load image file…** to load a compiled program or **Clear memory** to clear it.
 
 <figure class="guide-screenshot" style="--screenshot-width: 300px">
   <img src="{{ site.baseurl }}/assets/rasp/rasp-memory.png" alt="RASP memory showing addresses and numeric words">
@@ -41,7 +41,7 @@ Open **Emulator → Show memory…**. Use **Load image file…** to load a compi
 | <span class="circle">3</span> | **Numeric value**. Edit the word in the selected row. |
 
 1. Stop or pause execution, then find the address to change.
-2. Double-click its numeric value, enter the new word, and press Enter.
+2. Double-click **Numeric Value**, enter a nonnegative integer, and press Enter. Invalid values leave the word unchanged.
 3. Check the updated value before resuming.
 
 {: .warning}

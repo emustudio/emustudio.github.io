@@ -64,7 +64,7 @@ The Spectrum bus connects the CPU to memory, the ULA, and the other devices in t
 | [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
 | [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
 | [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
-| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Emulates the General Instrument AY-3-8910 programmable sound generator. The ZX Spectrum 48K + AY configuration uses it for three-channel sound. Guest programs control tones, noise, and envelopes through the chip's registers. |
+| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Provides three-channel sound through the General Instrument AY-3-8910. Guest programs control tones, noise, and envelopes through the chip’s registers. |
 | [`kempston-joystick`]({{ site.baseurl }}/zxspectrum48k/kempston-joystick) | Connects host keyboard and gamepad input to the ZX Spectrum Kempston joystick port. |
 
 ### Sinclair ZX Spectrum 16K
@@ -156,7 +156,7 @@ The Spectrum bus connects the CPU to memory, the ULA, and the other devices in t
 | [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
 | [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
 | [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
-| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Emulates the General Instrument AY-3-8910 programmable sound generator. The ZX Spectrum 48K + AY configuration uses it for three-channel sound. Guest programs control tones, noise, and envelopes through the chip's registers. |
+| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Provides three-channel sound through the General Instrument AY-3-8910. Guest programs control tones, noise, and envelopes through the chip’s registers. |
 
 ### Amstrad ZX Spectrum +2
 
@@ -172,7 +172,7 @@ The Spectrum bus connects the CPU to memory, the ULA, and the other devices in t
 | [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
 | [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
 | [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
-| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Emulates the General Instrument AY-3-8910 programmable sound generator. The ZX Spectrum 48K + AY configuration uses it for three-channel sound. Guest programs control tones, noise, and envelopes through the chip's registers. |
+| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Provides three-channel sound through the General Instrument AY-3-8910. Guest programs control tones, noise, and envelopes through the chip’s registers. |
 
 ### Amstrad ZX Spectrum +2A
 
@@ -188,7 +188,7 @@ The Spectrum bus connects the CPU to memory, the ULA, and the other devices in t
 | [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
 | [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
 | [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
-| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Emulates the General Instrument AY-3-8910 programmable sound generator. The ZX Spectrum 48K + AY configuration uses it for three-channel sound. Guest programs control tones, noise, and envelopes through the chip's registers. |
+| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Provides three-channel sound through the General Instrument AY-3-8910. Guest programs control tones, noise, and envelopes through the chip’s registers. |
 
 ### Amstrad ZX Spectrum +2B
 
@@ -204,7 +204,7 @@ The Spectrum bus connects the CPU to memory, the ULA, and the other devices in t
 | [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
 | [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
 | [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
-| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Emulates the General Instrument AY-3-8910 programmable sound generator. The ZX Spectrum 48K + AY configuration uses it for three-channel sound. Guest programs control tones, noise, and envelopes through the chip's registers. |
+| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Provides three-channel sound through the General Instrument AY-3-8910. Guest programs control tones, noise, and envelopes through the chip’s registers. |
 
 ### Amstrad ZX Spectrum +3
 
@@ -220,7 +220,7 @@ The Spectrum bus connects the CPU to memory, the ULA, and the other devices in t
 | [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
 | [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
 | [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
-| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Emulates the General Instrument AY-3-8910 programmable sound generator. The ZX Spectrum 48K + AY configuration uses it for three-channel sound. Guest programs control tones, noise, and envelopes through the chip's registers. |
+| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Provides three-channel sound through the General Instrument AY-3-8910. Guest programs control tones, noise, and envelopes through the chip’s registers. |
 | [`zxspectrum-plus3-disk`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-plus3-disk) | Internal ZX Spectrum +3 floppy drive. Mounts standard and extended DSK images with write protection. |
 
 ### Timex TC2048
@@ -252,7 +252,7 @@ The Spectrum bus connects the CPU to memory, the ULA, and the other devices in t
 | [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-ula) | Provides video, keyboard, and beeper I/O. |
 | [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus) | Routes memory and port requests among the Z80, RAM, ROM, ULA, and other ZX Spectrum devices. |
 | [`audiotape-player`]({{ site.baseurl }}/zxspectrum48k/audiotape-player) | Plays TAP and TZX cassette images. |
-| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Emulates the General Instrument AY-3-8910 programmable sound generator. The ZX Spectrum 48K + AY configuration uses it for three-channel sound. Guest programs control tones, noise, and envelopes through the chip's registers. |
+| [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum48k/audio-ay3_8910-chip) | Provides three-channel sound through the General Instrument AY-3-8910. Guest programs control tones, noise, and envelopes through the chip’s registers. |
 | [`zxspectrum-beta128`]({{ site.baseurl }}/zxspectrum48k/zxspectrum-beta128) | Pentagon Beta 128 disk controller. Mounts writable TRD images for use with TR-DOS. |
 
 ### Didaktik Gama ’89

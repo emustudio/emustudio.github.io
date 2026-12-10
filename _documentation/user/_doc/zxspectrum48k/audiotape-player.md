@@ -291,6 +291,7 @@ The following table describes available configuration keys:
 | Key | Type | Default | Description
 |-|-|-|-
 | `showGuiAtStartup` | Boolean | `false` | Whether to automatically open the tape player window when the emulation starts. Can also be set from the settings dialog in the GUI.
+| `inputFileName` | String | (empty) | Path to one TAP or TZX file to play when automation starts. Set either this key or `automationEvents`. |
 | `automationEvents` | Array of strings | (empty) | Saved event sequence started with **Play** in the **Events** tab. Each event has the format `TYPE:parameter`. See [Automation events format](#automation-events-format) below.
 |---
 

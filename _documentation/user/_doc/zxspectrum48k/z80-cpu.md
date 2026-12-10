@@ -44,9 +44,17 @@ The shared Z80 panel uses the same controls on the Spectrum. The target clock de
 
 ## Clock and bus timing
 
-The bundled Spectrum computer configuration sets `frequency_khz` to `3500` (3.5 MHz). At each frame boundary the ULA
-requests an interrupt through the [Spectrum bus]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus), which holds
-`/INT` low for 32 T-states.
+At each frame boundary, the ULA requests an interrupt through the
+[Spectrum bus]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus). The CPU clock and the time that `/INT` stays low
+depend on the selected virtual computer.
+
+| Virtual computer | CPU clock (kHz) | Interrupt pulse (T-states) |
+| --- | ---: | ---: |
+| Sinclair PAL 16K and 48K models, ZX Spectrum+, Timex TC2048, Didaktik Gama ’89 | 3500 | 32 |
+| Sinclair ZX Spectrum 48K NTSC | 3528 | 32 |
+| Sinclair ZX Spectrum 128K, Amstrad ZX Spectrum +2 | 3547 | 36 |
+| Amstrad ZX Spectrum +2A, +2B, +3 | 3547 | 32 |
+| Pentagon 128K (1991) | 3584 | 36 |
 
 The bus adds delays for [memory contention]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus#memory-contention)
 and [I/O contention]({{ site.baseurl }}/zxspectrum48k/zxspectrum-bus#io-port-contention). It uses the full
@@ -56,7 +64,8 @@ See [Z80 test suites]({{ site.baseurl }}/zxspectrum48k/software#z80-test-suites)
 
 ## Configuration
 
-Set `[CPU.settings]` in the computer configuration. The **ZX Spectrum 48K + AY** preset sets the clock to 3500 kHz.
+Set `[CPU.settings]` in the computer config file. The **ZX Spectrum 48K + AY** preset uses the configured CPU clock
+and ships with `frequency_khz = 3500`. The other bundled Spectrum presets set their model’s clock when they open.
 
 | Setting | Default | Description |
 | --- | --- | --- |

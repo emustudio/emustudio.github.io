@@ -33,7 +33,7 @@ Open **Emulator → Show memory…** to browse bytes, inspect banks, and load im
 | <span class="circle">4</span> | **Selected byte**. Read the address, numeric values, symbol, and label for the selected cell. |
 
 Use **Load image file...** to load binary or Intel HEX data, **Go to address** to select a cell, and **Find sequence**
-to search for text or bytes. **Find next** and **Find previous** move between matches. **ASCII mode** switches between
+to search for text or bytes. **Find next** and **Find previous** move between matches. **Toggle ASCII mode** switches between
 characters and byte values. **Erase memory** clears the content, and **Settings** opens bank, ROM and startup-image
 settings.
 
