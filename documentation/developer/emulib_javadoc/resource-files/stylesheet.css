@@ -1708,6 +1708,7 @@ main h2 {
 }
 
 main h3,
+/* aislop-ignore-next-line ai-slop/unused-css -- Javadoc emits this class on API pages. */
 body.class-declaration-page .details h3 {
     font-size: 1.2em;
 }
@@ -1716,6 +1717,7 @@ main h4 {
     font-size: 1.1em;
 }
 
+/* aislop-ignore-next-line ai-slop/unused-css -- Javadoc emits this class on the serialized form page. */
 section.serialized-class-details {
     padding: 0.75rem;
 }

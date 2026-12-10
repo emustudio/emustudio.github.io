@@ -56,6 +56,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#getPluginDescriptor()" tabindex="0">getPluginDescriptor()</a></li>
 <li><a href="#initialize()" tabindex="0">initialize()</a></li>
 <li><a href="#reset()" tabindex="0">reset()</a></li>
 <li><a href="#startAutomation()" tabindex="0">startAutomation()</a></li>
@@ -63,11 +64,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#destroy()" tabindex="0">destroy()</a></li>
 <li><a href="#showSettings(javax.swing.JFrame)" tabindex="0">showSettings(JFrame)</a></li>
 <li><a href="#isShowSettingsSupported()" tabindex="0">isShowSettingsSupported()</a></li>
-<li><a href="#getTitle()" tabindex="0">getTitle()</a></li>
-<li><a href="#getDescription()" tabindex="0">getDescription()</a></li>
-<li><a href="#getDocumentationUrl()" tabindex="0">getDocumentationUrl()</a></li>
-<li><a href="#getVersion()" tabindex="0">getVersion()</a></li>
-<li><a href="#getCopyright()" tabindex="0">getCopyright()</a></li>
 <li><a href="#isAutomationSupported()" tabindex="0">isAutomationSupported()</a></li>
 </ol>
 </li>
@@ -98,7 +94,7 @@ CONTRACT:
 Each plugin must meet several requirements:
 <p>
 - this interface, or its derivative, must be implemented by one and only one class (so-called "root class")
-- the plugin JAR declares the root class and plugin type in <a href="PluginDescriptor.html#RESOURCE">"META-INF/emustudio/plugin.toml"</a>
+- the plugin JAR declares the root class, type, and metadata in <a href="PluginDescriptor.html#RESOURCE">"META-INF/emustudio/plugin.toml"</a>
 - the root class has to have single constructor with 3 parameters (see below).
 <p>
 The constructor signature has to look like this:
@@ -142,30 +138,10 @@ yet. Plugin contexts can be safely obtained within <a href="#initialize()"><code
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Destroys all plugin resources (unregister contexts, stop threads, dispose windows).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getCopyright()" class="member-name-link">getCopyright</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getPluginDescriptor()" class="member-name-link">getPluginDescriptor</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Get the copyright text from the plugin descriptor.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getDescription()" class="member-name-link">getDescription</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Get the short description from the plugin descriptor.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getDocumentationUrl()" class="member-name-link">getDocumentationUrl</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Get the plugin's user documentation URL from the plugin descriptor.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getTitle()" class="member-name-link">getTitle</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Get the runtime title of this plugin.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getVersion()" class="member-name-link">getVersion</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Get the version from the plugin descriptor.</div>
+<div class="block">Returns the descriptor declared by this plugin's root class.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#initialize()" class="member-name-link">initialize</a>()</code></div>
@@ -216,6 +192,27 @@ yet. Plugin contexts can be safely obtained within <a href="#initialize()"><code
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="getPluginDescriptor()">
+<h3>getPluginDescriptor</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></span>&nbsp;<span class="element-name">getPluginDescriptor</span>()</div>
+<div class="block">Returns the descriptor declared by this plugin's root class.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the plugin descriptor</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if the root class has no valid descriptor</dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list-long">
+<li><a href="PluginDescriptor.html#forClass(java.lang.Class)"><code>PluginDescriptor.forClass(Class)</code></a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="initialize()">
 <h3>initialize</h3>
@@ -295,71 +292,6 @@ Called when the user closes the emulator.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>true if the plugin has a GUI for settings; false otherwise</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getTitle()">
-<h3>getTitle</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getTitle</span>()</div>
-<div class="block">Get the runtime title of this plugin. Defaults to the title in the plugin descriptor.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>run-time title of the plugin</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getDescription()">
-<h3>getDescription</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getDescription</span>()</div>
-<div class="block">Get the short description from the plugin descriptor.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>plugin description</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getDocumentationUrl()">
-<h3>getDocumentationUrl</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getDocumentationUrl</span>()</div>
-<div class="block">Get the plugin's user documentation URL from the plugin descriptor.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>documentation URL, or an empty string if none is available</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getVersion()">
-<h3>getVersion</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getVersion</span>()</div>
-<div class="block">Get the version from the plugin descriptor. Missing version metadata returns <code>"(unknown)"</code>.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>version string</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getCopyright()">
-<h3>getCopyright</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getCopyright</span>()</div>
-<div class="block">Get the copyright text from the plugin descriptor. Missing copyright metadata returns <code>"(unknown)"</code>.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>copyright string</dd>
 </dl>
 </div>
 </section>

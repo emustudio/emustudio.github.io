@@ -101,7 +101,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations">@NotThreadSafe
 </span><span class="modifiers">public abstract class </span><span class="element-name type-name-label">DialogBase</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/JDialog.html" title="class or interface in javax.swing" class="external-link">JDialog</a></span></div>
-<div class="block">Base class for emuStudio dialogs.
+<div class="block">Base class for emuStudio dialogs. Construct, show and hide dialogs on the Swing event dispatch thread.
 <p>
 Subclasses implement <a href="#initializeComponents()"><code>initializeComponents()</code></a> and call <a href="#buildContent()"><code>buildContent()</code></a> as the last statement
 of their constructor. The dialog is packed, centered on its parent, disposed on close, and closed by ESC
@@ -191,12 +191,12 @@ of their constructor. The dialog is packed, centered on its parent, disposed on 
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#buildContent()" class="member-name-link">buildContent</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds content from <a href="#initializeComponents()"><code>initializeComponents()</code></a>, packs and centers the dialog, and installs ESC handling.</div>
+<div class="block">Adds content from <a href="#initializeComponents()"><code>initializeComponents()</code></a>, packs and centers the dialog.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dispose()" class="member-name-link">dispose</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Disposes the dialog and removes the ESC key listeners.</div>
+<div class="block">Disposes the dialog.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/swing/JComponent.html" title="class or interface in javax.swing" class="external-link">JComponent</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#initializeComponents()" class="member-name-link">initializeComponents</a>()</code></div>
@@ -272,7 +272,7 @@ of their constructor. The dialog is packed, centered on its parent, disposed on 
 <h3>dispose</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispose</span>()</div>
-<div class="block">Disposes the dialog and removes the ESC key listeners. Calls from outside the EDT queue disposal on the EDT.</div>
+<div class="block">Disposes the dialog. Calls from outside the EDT queue disposal on the EDT.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Window.html#dispose()" title="class or interface in java.awt" class="external-link">dispose</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Window.html" title="class or interface in java.awt" class="external-link">Window</a></code></dd>
@@ -285,8 +285,7 @@ of their constructor. The dialog is packed, centered on its parent, disposed on 
 <h3>setVisible</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setVisible</span><wbr><span class="parameters">(boolean&nbsp;visible)</span></div>
-<div class="block">Shows or hides the dialog. Showing a visible modeless dialog brings it to the front.
-Showing a disposed dialog restores ESC key listeners removed by <a href="#dispose()"><code>dispose()</code></a>.</div>
+<div class="block">Shows or hides the dialog. Showing a visible modeless dialog brings it to the front.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Dialog.html#setVisible(boolean)" title="class or interface in java.awt" class="external-link">setVisible</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Dialog.html" title="class or interface in java.awt" class="external-link">Dialog</a></code></dd>
@@ -314,7 +313,7 @@ Showing a disposed dialog restores ESC key listeners removed by <a href="#dispos
 <h3>buildContent</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">buildContent</span>()</div>
-<div class="block">Adds content from <a href="#initializeComponents()"><code>initializeComponents()</code></a>, packs and centers the dialog, and installs ESC handling.
+<div class="block">Adds content from <a href="#initializeComponents()"><code>initializeComponents()</code></a>, packs and centers the dialog.
 Must be the last statement of the subclass constructor.</div>
 </div>
 </section>
