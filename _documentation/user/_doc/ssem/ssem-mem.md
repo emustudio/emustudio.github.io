@@ -49,7 +49,7 @@ computer). The rest of bits are unused, and thus were often used as data store.
 
 ## SSEM memory Window
 
-Open **Emulator → Show memory…**. Use **Load image file…** to load a compiled program or **Erase memory** to clear it.
+Open **Emulator → Show memory…**. Use **Load image file…** to load a compiled program or **Clean memory** to clear it.
 The table presents the same word as bits, hexadecimal, decimal, and characters.
 
 <figure class="guide-screenshot" style="--screenshot-width: 660px">

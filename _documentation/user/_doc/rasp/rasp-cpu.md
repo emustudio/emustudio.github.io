@@ -35,10 +35,10 @@ In the following image, you can see the status panel of `rasp-cpu`.
 |:--:|:--|
 | <span class="circle">1</span> | **R0**. Inspect the accumulator. |
 | <span class="circle">2</span> | **IP**. Inspect the next instruction address. |
-| <span class="circle">3</span> | **Next input**. Preview the next input symbol. |
-| <span class="circle">4</span> | **Last output**. Inspect the most recently written output symbol. |
+| <span class="circle">3</span> | **Next Input**. Preview the next input symbol. |
+| <span class="circle">4</span> | **Last Output**. Inspect the most recently written output symbol. |
 
-**Internal status** shows `R0` (the accumulator) and `IP` (the instruction pointer). `IP` is the memory address of the next
+**Internal state** shows `R0` (the accumulator) and `IP` (the instruction pointer). `IP` is the memory address of the next
 instruction.
 
 The input/output section shows the next unread symbol ("next input") and the last symbol written to the output tape

@@ -68,10 +68,7 @@ bottom-left corner:
 |:--:|:--|
 | <span class="circle">1</span> | **Terminal display**. Read the virtual computer’s output and type input when prompted. |
 | <span class="circle">2</span> | **Input indicator**. A red indicator means the virtual computer is waiting for input. |
-| <span class="circle">3</span> | **ASCII input**. Enter space-separated byte values instead of typing characters. |
-
-Next to the icon, there is a blue "ASC" button. This button can be used for entering binary values as input. A special
-little dialog will appear asking the user to enter space-separated numbers, representing ASCII codes of the input.
+| <span class="circle">3</span> | **Input by ASCII code**. Open a dialog to enter space-separated byte values. |
 
 While its window is visible, the display repaints at approximately 60 Hz with double-buffering to avoid flicker.
 A block cursor tracks the current write position.
@@ -360,10 +357,11 @@ Relative file paths resolve against emuStudio's working directory. Reopen the vi
 |Name | Default value | Valid values | Description
 |-|-|-|-
 |`inputFileName`       | `vt100-terminal.in`  | Path to readable file | File for reading input (when redirected)
-|`outputFileName`      | `vt100-terminal.out` | Path to writable file | File created or truncated for writing output (when redirected)
+|`outputFileName`      | `vt100-terminal.out` | Path to a writable file different from the input | File created or truncated for writing output (when redirected)
 |`inputReadDelayMillis`| 0                    | >= 0 | How long the terminal should wait until it reads next input character from the file (in milliseconds)
 |`columns`             | 80                   | > 0  | Number of terminal columns 
 |`rows`                | 24                   | > 0  | Number of terminal rows
+|`windowTitle`         | `""`                 | String | Custom title for the terminal window. Leave empty to display **VT100 Terminal**. |
 |---
 
 [vt100-image]: https://commons.wikimedia.org/w/index.php?curid=29457452

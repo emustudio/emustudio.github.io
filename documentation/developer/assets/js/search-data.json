@@ -529,7 +529,7 @@
   },"88": {
     "doc": "Writing a memory",
     "title": "Shared GUI actions",
-    "content": "Memory plugins with Swing interfaces should run file and other blocking work outside the event-dispatch thread (e.g. with a SwingWorker), disabling the triggering action until the work and its result handling finish. ",
+    "content": "Implement the clear-and-refresh, image load, and dump actions that your memory plugin offers in its own Swing interface. Run file and other blocking work outside the event-dispatch thread (e.g. with a SwingWorker), disabling the triggering action until the work and its result handling finish. ",
     "url": "https://www.emustudio.net/documentation/developer/memory/#shared-gui-actions",
     "relUrl": "/memory/#shared-gui-actions"
   },"89": {
@@ -685,13 +685,13 @@
   },"114": {
     "doc": "Utility classes",
     "title": "Video and audio recording",
-    "content": "net.emustudio.emulib.recording.RecordingSession records MP4 video with stereo PCM audio. It owns H.264 encoding, audio buffering, the bounded worker queue and temporary file cleanup. Plugins supply native frames, their timing, and already mixed signed 16-bit little-endian stereo PCM. JCodec is an emuLib runtime dependency; plugins use only the emuLib API. RecordingSession session = new RecordingSession(width, height, 1, 60, 48_000); session.captureVideo(frame); // inputs are copied session.captureAudio(stereoPcm, length); session.stop(outputPath); // save MP4; call off the UI thread . Dimensions must be positive and even. The third and fourth constructor arguments define the rational frame rate as videoRate / videoScale; Spectrum can use its frame T-states and CPU frequency without rounding to 50 fps. Capture returns false when stopped or failed; getFailure() supplies the failure. Queue overload fails recording instead of blocking emulation. stop(null) or close() discards the recording. For Swing displays, RecordingControls handles the record button, save chooser, and background completion. After creating the session, call recordingStarted(). On stop, detach the frame and audio inputs, then call stop(session, true) to prompt for a file or stop(session, false) to discard. The plugin supplies frame pacing and audio. ",
+    "content": "net.emustudio.emulib.recording.RecordingSession records MP4 video with stereo PCM audio. It owns H.264 encoding, audio buffering, the bounded worker queue and temporary file cleanup. Plugins supply native frames, their timing, and already mixed signed 16-bit little-endian stereo PCM. JCodec is an emuLib runtime dependency; plugins use only the emuLib API. RecordingSession session = new RecordingSession(width, height, 1, 60, 48_000); session.captureVideo(frame); // inputs are copied session.captureAudio(stereoPcm, length); session.stop(outputPath); // save MP4; call off the UI thread . Dimensions must be positive and even. The third and fourth constructor arguments define the rational frame rate as videoRate / videoScale; Spectrum can use its frame T-states and CPU frequency without rounding to 50 fps. Capture returns false when stopped or failed; getFailure() supplies the failure. Queue overload fails recording instead of blocking emulation. stop(null) or close() discards the recording. For Swing displays, RecordingControls handles the record button, save chooser, and background work. Call start(createSession, attach) on the event-dispatch thread. The factory creates the session in the background, and the callback attaches the frame and audio inputs on the event-dispatch thread. On stop, detach those inputs, then call stop(session, true) to prompt for a file or stop(session, false) to discard. When the window closes, call discardPendingStart() to discard a session that is still being created. The plugin supplies frame pacing and audio. ",
     "url": "https://www.emustudio.net/documentation/developer/plugin_basics/utility_classes#video-and-audio-recording",
     "relUrl": "/plugin_basics/utility_classes#video-and-audio-recording"
   },"115": {
     "doc": "Utility classes",
     "title": "Bits utilities",
-    "content": "Use Bits to transform an integer value extracted from an instruction. Edigen uses it for operations such as reversing the byte order of a decoded operand before formatting it. ",
+    "content": "Use Bits to transform an integer value extracted from an instruction. An Edigen-generated disassembler applies operand transforms such as byte-order reversal and formats the result for display. ",
     "url": "https://www.emustudio.net/documentation/developer/plugin_basics/utility_classes#bits-utilities",
     "relUrl": "/plugin_basics/utility_classes#bits-utilities"
   },"116": {

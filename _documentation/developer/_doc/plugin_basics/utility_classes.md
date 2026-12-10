@@ -98,8 +98,9 @@ still being created. The plugin supplies frame pacing and audio.
 
 ## Bits utilities
 
-Use [Bits][emulib_bits]{:target="_blank"} to transform an integer value extracted from an instruction. Edigen uses it
-for operations such as reversing the byte order of a decoded operand before formatting it.
+Use [Bits][emulib_bits]{:target="_blank"} to transform an integer value extracted from an instruction.
+An [Edigen-generated disassembler]({{ site.baseurl }}/cpu/disassembler) applies operand transforms such as
+byte-order reversal and formats the result for display.
 
 ## Number utilities
 

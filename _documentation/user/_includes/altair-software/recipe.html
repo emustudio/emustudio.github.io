@@ -23,6 +23,10 @@
 {% else -%}
 {{ program.loading }}
 
+{% if program.setup_image -%}
+<img src="{{ '/assets/altair8800/' | append: program.setup_image | relative_url }}" alt="Computer schema for {{ program.name | escape }}" width="767" loading="lazy">
+
+{% endif -%}
 {% if program.status -%}
 {: .note}
 {{ program.status }}

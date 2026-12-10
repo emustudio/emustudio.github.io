@@ -278,9 +278,9 @@ Select `vt100-terminal` in the device list and click **Show settings…**.
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `columns` | `80` | Columns. Type is integer. |
-| `inputFileName` | `"vt100-terminal.in"` | Input file. Type is string. |
-| `inputReadDelayMillis` | `0` | Input delay (ms). Type is integer. |
-| `outputFileName` | `"vt100-terminal.out"` | Output file. Type is string. |
-| `rows` | `24` | Rows. Type is integer. |
-| `windowTitle` | `""` | Window title. Type is string. |
+| `columns` | `80` | Number of character columns. Use a positive integer. |
+| `inputFileName` | `"vt100-terminal.in"` | Path to the file supplying bytes in headless mode. |
+| `inputReadDelayMillis` | `0` | Delay between input bytes in milliseconds. Use a nonnegative integer. |
+| `outputFileName` | `"vt100-terminal.out"` | Path to the file receiving output in headless mode. Use a different path from the input file. |
+| `rows` | `24` | Number of character rows. Use a positive integer. |
+| `windowTitle` | `""` | Custom title for the terminal window. Leave empty to display **VT100 Terminal**. |
