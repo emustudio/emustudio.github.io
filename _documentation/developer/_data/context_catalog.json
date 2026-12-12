@@ -330,13 +330,13 @@
     "notes": []
   },
   {
-    "name": "Context8086$Bus",
+    "name": "Context8086.Bus",
     "interface": "net.emustudio.plugins.cpu.intel8086.api.Context8086$Bus",
     "purpose": "See the interface reference for its contract.",
     "jar": "cpu/8086-cpu.jar",
     "reference": "https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8086-cpu/src/main/java/net/emustudio/plugins/cpu/intel8086/api/Context8086.java",
     "dependency": "cpu:8086-cpu",
-    "example": "Context8086$Bus context = applicationApi.getContextPool().get(pluginID, Context8086$Bus.class);",
+    "example": "Context8086.Bus context = applicationApi.getContextPool().get(pluginID, Context8086.Bus.class);",
     "provides": [
       {
         "plugin": "PC/XT Board",
