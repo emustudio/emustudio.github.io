@@ -76,16 +76,18 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><a href="antlr/package-summary.html">net.emustudio.emulib.plugin.compiler.antlr</a></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><a href="../annotations/package-summary.html">net.emustudio.emulib.plugin.annotations</a></div>
+<div class="col-first even-row-color"><a href="payload/package-summary.html">net.emustudio.emulib.plugin.compiler.payload</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><a href="../cpu/package-summary.html">net.emustudio.emulib.plugin.cpu</a></div>
+<div class="col-first odd-row-color"><a href="../annotations/package-summary.html">net.emustudio.emulib.plugin.annotations</a></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><a href="../debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></div>
+<div class="col-first even-row-color"><a href="../cpu/package-summary.html">net.emustudio.emulib.plugin.cpu</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><a href="../device/package-summary.html">net.emustudio.emulib.plugin.device</a></div>
+<div class="col-first odd-row-color"><a href="../debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><a href="../memory/package-summary.html">net.emustudio.emulib.plugin.memory</a></div>
+<div class="col-first even-row-color"><a href="../device/package-summary.html">net.emustudio.emulib.plugin.device</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><a href="../memory/package-summary.html">net.emustudio.emulib.plugin.memory</a></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </div>
 </li>
@@ -100,54 +102,66 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">Compiler base.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="AbstractCompiler.Factory.html" title="interface in net.emustudio.emulib.plugin.compiler">AbstractCompiler.Factory</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
-<div class="block">Compiler plugin constructor.</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="AbstractCompilerContext.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompilerContext</a>&lt;C&gt;</div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Thread-safe listener registration and publication for compiler contexts.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab5"><a href="CompileException.html" title="class in net.emustudio.emulib.plugin.compiler">CompileException</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab5">
-<div class="block">Compilation error at a source position.</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a>&lt;Payload&gt;</div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Immutable data from a successful build, independent of the files it produced.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Compiler.html" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first odd-row-color class-summary class-summary-tab5"><a href="CompileException.html" title="class in net.emustudio.emulib.plugin.compiler">CompileException</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab5">
+<div class="block">A failed build, optionally associated with a source position.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Compiler.html" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">Compiler plugin root interface.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Compiler.IncludeReference.html" title="class in net.emustudio.emulib.plugin.compiler">Compiler.IncludeReference</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Compiler.IncludeReference.html" title="class in net.emustudio.emulib.plugin.compiler">Compiler.IncludeReference</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">A resolved include and the half-open UTF-16 range of its filename in the editor text.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a></div>
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="CompilerContext.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext</a>&lt;C&gt;</div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="block">Publishes successful builds of one payload type from a connected compiler.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="CompilerContext.CompiledProgramListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener</a>&lt;C&gt;</div>
 <div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="block">Determines whether a published program can be loaded and loads it on request.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">Compiler listener.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="CompilerMessage.html" title="class in net.emustudio.emulib.plugin.compiler">CompilerMessage</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="CompilerMessage.html" title="class in net.emustudio.emulib.plugin.compiler">CompilerMessage</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Messages are passed to compiler listeners when the compiler wishes to say something.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="CompilerMessage.Type.html" title="enum class in net.emustudio.emulib.plugin.compiler">CompilerMessage.Type</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab3">&nbsp;</div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="IncludePaths.html" title="class in net.emustudio.emulib.plugin.compiler">IncludePaths</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first even-row-color class-summary class-summary-tab3"><a href="CompilerMessage.Type.html" title="enum class in net.emustudio.emulib.plugin.compiler">CompilerMessage.Type</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab3">&nbsp;</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="IncludePaths.html" title="class in net.emustudio.emulib.plugin.compiler">IncludePaths</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Path resolution for compilers that accept both slash styles in relative includes.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="LexicalAnalyzer.html" title="interface in net.emustudio.emulib.plugin.compiler">LexicalAnalyzer</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="LexicalAnalyzer.html" title="interface in net.emustudio.emulib.plugin.compiler">LexicalAnalyzer</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">Lexical analyzer.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Position in the source code.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="SourceCodePosition.ColumnUnit.html" title="enum class in net.emustudio.emulib.plugin.compiler">SourceCodePosition.ColumnUnit</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab3">
+<div class="col-first even-row-color class-summary class-summary-tab3"><a href="SourceCodePosition.ColumnUnit.html" title="enum class in net.emustudio.emulib.plugin.compiler">SourceCodePosition.ColumnUnit</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab3">
 <div class="block">Column units for compiler source mappings; adapters translate to UTF-16 using captured text.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="SourceToken.html" title="class in net.emustudio.emulib.plugin.compiler">SourceToken</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="SourceToken.html" title="class in net.emustudio.emulib.plugin.compiler">SourceToken</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Immutable lexical token with an optional declaration name or include path.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Token.html" title="interface in net.emustudio.emulib.plugin.compiler">Token</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Token.html" title="interface in net.emustudio.emulib.plugin.compiler">Token</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">Interface that identifies a token.</div>
 </div>
 </div>

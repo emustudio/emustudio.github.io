@@ -83,9 +83,10 @@ def describe_jars(distribution):
 def lookup_example(interface, required):
     name = interface.rsplit(".", 1)[-1]
     requirement = required[0] if required else {}
-    index = requirement.get("index", -1)
-    suffix = f", {index}" if index >= 0 else ""
+    port = requirement.get("port")
     pool = "applicationApi.getContextPool()"
+    if port is not None:
+        return f'{name} context = {pool}.get(pluginID, {name}.class, "{port}");'
     if name == "MemoryContext" and requirement.get("cellType"):
         cell = requirement["cellType"].rsplit(".", 1)[-1]
         return (
@@ -98,8 +99,8 @@ def lookup_example(interface, required):
     ):
         read = requirement["readType"].rsplit(".", 1)[-1]
         write = requirement["writeType"].rsplit(".", 1)[-1]
-        return f"DeviceContext<{read}, {write}> context = {pool}.getDevice(pluginID, {read}.class, {write}.class{suffix});"
-    return f"{name} context = {pool}.get(pluginID, {name}.class{suffix});"
+        return f"DeviceContext<{read}, {write}> context = {pool}.getDevice(pluginID, {read}.class, {write}.class);"
+    return f"{name} context = {pool}.get(pluginID, {name}.class);"
 
 
 def catalog(distribution, guide):
@@ -147,7 +148,7 @@ def catalog(distribution, guide):
 
         for direction in ("provides", "requires", "notes"):
             entries[direction].sort(
-                key=lambda row: (row["plugin"].casefold(), row.get("index", -1))
+                key=lambda row: (row["plugin"].casefold(), row.get("port", ""))
             )
             for row in entries[direction]:
                 row["dependency"] = (
