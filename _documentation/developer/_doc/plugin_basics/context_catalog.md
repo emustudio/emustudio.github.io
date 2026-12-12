@@ -42,7 +42,8 @@ See [Plugin contexts]({{ site.baseurl }}/plugin_basics/context) for the lookup a
   <h3>Providers</h3>
   <ul>
     {% for plugin in context.provides %}
-    <li>{{ plugin.plugin | escape }} (<code>{{ plugin.jar | escape }}</code>), registration {{ plugin.index }}
+    <li>{{ plugin.plugin | escape }} (<code>{{ plugin.jar | escape }}</code>)
+      · port <code>{{ plugin.port | default: 'default' | escape }}</code>
       {% include context_endpoint_types.html endpoint=plugin %}
       {% if plugin.dependency != '' %}· <code>{{ plugin.dependency | escape }}</code>{% endif %}</li>
     {% endfor %}
@@ -53,7 +54,7 @@ See [Plugin contexts]({{ site.baseurl }}/plugin_basics/context) for the lookup a
   <ul>
     {% for plugin in context.requires %}
     <li>{{ plugin.plugin | escape }} (<code>{{ plugin.jar | escape }}</code>)
-      {% if plugin.index == -1 %}· first accessible{% else %}· index {{ plugin.index }}{% endif %}
+      {% if plugin.port %}· port <code>{{ plugin.port | escape }}</code>{% else %}· first accessible{% endif %}
       {% include context_endpoint_types.html endpoint=plugin %}
       {% if plugin.optional %}· optional{% endif %}
       {% if plugin.dependency != '' %}· <code>{{ plugin.dependency | escape }}</code>{% endif %}</li>
@@ -65,7 +66,8 @@ See [Plugin contexts]({{ site.baseurl }}/plugin_basics/context) for the lookup a
   <ul>
     {% for note in context.notes %}
     <li><a href="{{ note.guide | escape }}">{{ note.plugin | escape }}</a> {{ note.direction | escape }} this context
-      in {{ note.mode | escape }}. {{ note.purpose | escape }}</li>
+      in {{ note.mode | escape }}{% if note.port %} on port <code>{{ note.port | escape }}</code>{% endif %}.
+      {{ note.purpose | escape }}</li>
     {% endfor %}
   </ul>
   {% endif %}

@@ -60,6 +60,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#addCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" tabindex="0">addCompilerListener(CompilerListener)</a></li>
 <li><a href="#removeCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" tabindex="0">removeCompilerListener(CompilerListener)</a></li>
 <li><a href="#compile(java.nio.file.Path,java.util.Optional)" tabindex="0">compile(Path, Optional)</a></li>
+<li><a href="#loadProgram(net.emustudio.emulib.plugin.compiler.CompiledProgram)" tabindex="0">loadProgram(CompiledProgram)</a></li>
+<li><a href="#outputPath(java.nio.file.Path,net.emustudio.emulib.io.FileType)" tabindex="0">outputPath(Path, FileType)</a></li>
 <li><a href="#createLexer()" tabindex="0">createLexer()</a></li>
 <li><a href="#findIncludes(java.nio.file.Path,java.lang.String)" tabindex="0">findIncludes(Path, String)</a></li>
 <li><a href="#getSourcePositionColumnUnit()" tabindex="0">getSourcePositionColumnUnit()</a></li>
@@ -167,6 +169,17 @@ Compilers usually extend <a href="AbstractCompiler.html" title="class in net.emu
 <div class="block">Determine if automation is supported.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#loadProgram(net.emustudio.emulib.plugin.compiler.CompiledProgram)" class="member-name-link">loadProgram</a><wbr>(<a href="CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a>&lt;?&gt;&nbsp;program)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Loads a program published by this compiler through the listener that accepted it.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#outputPath(java.nio.file.Path,net.emustudio.emulib.io.FileType)" class="member-name-link">outputPath</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;inputPath,
+ <a href="../../io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a>&nbsp;type)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">Resolves an output path using the preferred extension of the selected type.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#removeCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" class="member-name-link">removeCompilerListener</a><wbr>(<a href="CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a>&nbsp;listener)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Removes compiler listener.</div>
@@ -222,13 +235,40 @@ Compilers usually extend <a href="AbstractCompiler.html" title="class in net.emu
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&gt;&nbsp;outputPath)</span></div>
 <div class="block">Compile given input file.
 <p>
-If output path is not given, it is derived by replacing the source file extension of the input path.
-Usually a successfully compiled program is loaded in memory.</div>
+If output path is not given, it is derived by replacing the source file extension of the input path.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>inputPath</code> - input file path (source code)</dd>
 <dd><code>outputPath</code> - optional output file path</dd>
+<dt>Throws:</dt>
+<dd><code><a href="CompileException.html" title="class in net.emustudio.emulib.plugin.compiler">CompileException</a></code> - if compilation fails</dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="loadProgram(net.emustudio.emulib.plugin.compiler.CompiledProgram)">
+<h3>loadProgram</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">loadProgram</span><wbr><span class="parameters">(<a href="CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a>&lt;?&gt;&nbsp;program)</span></div>
+<div class="block">Loads a program published by this compiler through the listener that accepted it.
+A queued load can still use its snapshot after another build.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>program</code> - the published snapshot</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if this compiler has no load target for the snapshot</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="outputPath(java.nio.file.Path,net.emustudio.emulib.io.FileType)">
+<h3>outputPath</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></span>&nbsp;<span class="element-name">outputPath</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;inputPath,
+ <a href="../../io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a>&nbsp;type)</span></div>
+<div class="block">Resolves an output path using the preferred extension of the selected type.</div>
 </div>
 </section>
 </li>

@@ -6,54 +6,53 @@
     "jar": "device/abstract-tape.jar",
     "reference": "https://github.com/emustudio/emuStudio/blob/develop/plugins/device/abstract-tape/src/main/java/net/emustudio/plugins/device/abstracttape/api/AbstractTapeContext.java",
     "dependency": "device:abstract-tape",
-    "example": "AbstractTapeContext context = applicationApi.getContextPool().get(pluginID, AbstractTapeContext.class, 0);",
+    "example": "AbstractTapeContext context = applicationApi.getContextPool().get(pluginID, AbstractTapeContext.class, \"input\");",
     "provides": [
       {
         "plugin": "Abstract tape",
         "jar": "device/abstract-tape.jar",
         "guide": "https://www.emustudio.net/documentation/user/ram/abstract-tape",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "Random Access Machine (RAM)",
+        "plugin": "RAM CPU",
         "jar": "cpu/ram-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/ram/ram-cpu",
-        "index": 0,
-        "label": "Storage tape",
-        "dependency": "device:abstract-tape"
-      },
-      {
-        "plugin": "Random Access Machine (RAM)",
-        "jar": "cpu/ram-cpu.jar",
-        "guide": "https://www.emustudio.net/documentation/user/ram/ram-cpu",
-        "index": 1,
+        "port": "input",
         "label": "Input tape",
         "dependency": "device:abstract-tape"
       },
       {
-        "plugin": "Random Access Machine (RAM)",
+        "plugin": "RAM CPU",
         "jar": "cpu/ram-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/ram/ram-cpu",
-        "index": 2,
+        "port": "output",
         "label": "Output tape",
         "dependency": "device:abstract-tape"
       },
       {
-        "plugin": "Random Access Stored Program (RASP)",
+        "plugin": "RAM CPU",
+        "jar": "cpu/ram-cpu.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ram/ram-cpu",
+        "port": "storage",
+        "label": "Storage tape",
+        "dependency": "device:abstract-tape"
+      },
+      {
+        "plugin": "RASP CPU",
         "jar": "cpu/rasp-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/rasp/rasp-cpu",
-        "index": 0,
+        "port": "input",
         "label": "Input tape",
         "dependency": "device:abstract-tape"
       },
       {
-        "plugin": "Random Access Stored Program (RASP)",
+        "plugin": "RASP CPU",
         "jar": "cpu/rasp-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/rasp/rasp-cpu",
-        "index": 1,
+        "port": "output",
         "label": "Output tape",
         "dependency": "device:abstract-tape"
       }
@@ -70,17 +69,16 @@
     "example": "BrainCPUContext context = applicationApi.getContextPool().get(pluginID, BrainCPUContext.class);",
     "provides": [
       {
-        "plugin": "BrainDuck CPU",
+        "plugin": "BrainDuck",
         "jar": "cpu/brainduck-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/brainduck/cpu",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [],
     "notes": [
       {
-        "plugin": "VT100 Terminal",
+        "plugin": "VT100",
         "jar": "device/vt100-terminal.jar",
         "guide": "https://www.emustudio.net/documentation/user/brainduck/terminal",
         "direction": "requires",
@@ -89,34 +87,6 @@
         "dependency": "cpu:brainduck-cpu"
       }
     ]
-  },
-  {
-    "name": "Bus8080",
-    "interface": "net.emustudio.plugins.cpu.intel8080.api.Bus8080",
-    "purpose": "Read Altair front panel bus signals and attach port devices.",
-    "jar": "cpu/8080-cpu.jar",
-    "reference": "https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/api/Bus8080.java",
-    "dependency": "cpu:8080-cpu",
-    "example": "Bus8080 context = applicationApi.getContextPool().get(pluginID, Bus8080.class);",
-    "provides": [
-      {
-        "plugin": "Intel 8080 CPU",
-        "jar": "cpu/8080-cpu.jar",
-        "guide": "https://www.emustudio.net/documentation/user/altair8800/8080-cpu",
-        "index": 0,
-        "dependency": ""
-      }
-    ],
-    "requires": [
-      {
-        "plugin": "Altair 8800 Front Panel",
-        "jar": "device/altair8800-frontpanel.jar",
-        "guide": "https://www.emustudio.net/documentation/user/altair8800/",
-        "index": -1,
-        "dependency": "cpu:8080-cpu"
-      }
-    ],
-    "notes": []
   },
   {
     "name": "ByteMemoryContext",
@@ -128,27 +98,108 @@
     "example": "ByteMemoryContext context = applicationApi.getContextPool().get(pluginID, ByteMemoryContext.class);",
     "provides": [
       {
-        "plugin": "Byte-cell based operating memory",
+        "plugin": "Byte memory",
         "jar": "memory/byte-mem.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/byte-mem",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "BrainDuck CPU",
+        "plugin": "BrainDuck",
         "jar": "cpu/brainduck-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/brainduck/cpu",
-        "index": -1,
         "dependency": "memory:byte-mem"
       },
       {
-        "plugin": "SIMH pseudo device",
+        "plugin": "SIMH",
         "jar": "device/simh-pseudo.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/simh-pseudo",
-        "index": -1,
         "dependency": "memory:byte-mem"
+      }
+    ],
+    "notes": []
+  },
+  {
+    "name": "CompilerContext",
+    "interface": "net.emustudio.emulib.plugin.compiler.CompilerContext",
+    "purpose": "See the interface reference for its contract.",
+    "jar": "lib/emulib-13.0.0-SNAPSHOT.jar",
+    "reference": "/emulib_javadoc/net/emustudio/emulib/plugin/compiler/CompilerContext.html",
+    "dependency": "",
+    "example": "CompilerContext context = applicationApi.getContextPool().get(pluginID, CompilerContext.class);",
+    "provides": [
+      {
+        "plugin": "8080 ASM",
+        "jar": "compiler/as-8080.jar",
+        "guide": "https://www.emustudio.net/documentation/user/altair8800/as-8080",
+        "dependency": ""
+      },
+      {
+        "plugin": "8086 ASM",
+        "jar": "compiler/as-8086.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/as-8086",
+        "dependency": ""
+      },
+      {
+        "plugin": "Brainfuck",
+        "jar": "compiler/brainc-brainduck.jar",
+        "guide": "https://www.emustudio.net/documentation/user/brainduck/compiler",
+        "dependency": ""
+      },
+      {
+        "plugin": "RAM ASM",
+        "jar": "compiler/ramc-ram.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ram/ramc-ram",
+        "dependency": ""
+      },
+      {
+        "plugin": "RASP ASM",
+        "jar": "compiler/raspc-rasp.jar",
+        "guide": "https://www.emustudio.net/documentation/user/rasp/raspc-rasp",
+        "dependency": ""
+      },
+      {
+        "plugin": "SSEM ASM",
+        "jar": "compiler/as-ssem.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ssem/as-ssem",
+        "dependency": ""
+      },
+      {
+        "plugin": "Z80 ASM",
+        "jar": "compiler/as-z80.jar",
+        "guide": "https://www.emustudio.net/documentation/user/altair8800/as-z80",
+        "dependency": ""
+      }
+    ],
+    "requires": [
+      {
+        "plugin": "Byte memory",
+        "jar": "memory/byte-mem.jar",
+        "guide": "https://www.emustudio.net/documentation/user/altair8800/byte-mem",
+        "optional": true,
+        "dependency": ""
+      },
+      {
+        "plugin": "RAM Tape",
+        "jar": "memory/ram-mem.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ram/ram-mem",
+        "optional": true,
+        "dependency": ""
+      },
+      {
+        "plugin": "RASP Memory",
+        "jar": "memory/rasp-mem.jar",
+        "guide": "https://www.emustudio.net/documentation/user/rasp/rasp-mem",
+        "optional": true,
+        "dependency": ""
+      },
+      {
+        "plugin": "SSEM Memory",
+        "jar": "memory/ssem-mem.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ssem/ssem-mem",
+        "optional": true,
+        "dependency": ""
       }
     ],
     "notes": []
@@ -163,95 +214,91 @@
     "example": "Context8080 context = applicationApi.getContextPool().get(pluginID, Context8080.class);",
     "provides": [
       {
-        "plugin": "Intel 8080 CPU",
+        "plugin": "8080 CPU",
         "jar": "cpu/8080-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/8080-cpu",
-        "index": 0,
         "dependency": ""
       },
       {
-        "plugin": "Zilog Z80 CPU",
-        "jar": "cpu/z80-cpu.jar",
-        "guide": "https://www.emustudio.net/documentation/user/altair8800/z80-cpu",
-        "index": 0,
+        "plugin": "Spectrum Bus",
+        "jar": "device/zxspectrum-bus.jar",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
         "dependency": "cpu:8080-cpu"
       },
       {
-        "plugin": "ZX Spectrum Bus",
-        "jar": "device/zxspectrum-bus.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
-        "index": 0,
+        "plugin": "Z80 CPU",
+        "jar": "cpu/z80-cpu.jar",
+        "guide": "https://www.emustudio.net/documentation/user/altair8800/z80-cpu",
         "dependency": "cpu:8080-cpu"
       }
     ],
     "requires": [
       {
-        "plugin": "Altair PTR/PTP",
-        "jar": "device/88-ptr-ptp.jar",
-        "guide": "https://www.emustudio.net/documentation/user/altair8800/88-ptr-ptp",
-        "index": -1,
+        "plugin": "Altair Panel",
+        "jar": "device/altair8800-frontpanel.jar",
+        "guide": "https://www.emustudio.net/documentation/user/altair8800/",
         "dependency": "cpu:8080-cpu"
       },
       {
-        "plugin": "Audio AY-3-8910 Chip",
+        "plugin": "Altair PTR/PTP",
+        "jar": "device/88-ptr-ptp.jar",
+        "guide": "https://www.emustudio.net/documentation/user/altair8800/88-ptr-ptp",
+        "dependency": "cpu:8080-cpu"
+      },
+      {
+        "plugin": "AY-3-8910",
         "jar": "device/audio-ay3_8910-chip.jar",
         "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/audio-ay3_8910-chip",
-        "index": -1,
+        "dependency": "cpu:8080-cpu"
+      },
+      {
+        "plugin": "Invaders I/O",
+        "jar": "device/spaceinvaders-display.jar",
+        "guide": "https://www.emustudio.net/documentation/user/spaceinvaders/#open-and-use-the-device",
         "dependency": "cpu:8080-cpu"
       },
       {
         "plugin": "MITS 88-DCDD",
         "jar": "device/88-dcdd.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/88-dcdd",
-        "index": -1,
         "dependency": "cpu:8080-cpu"
       },
       {
         "plugin": "MITS 88-MDS",
         "jar": "device/88-mds.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/88-mds",
-        "index": -1,
         "dependency": "cpu:8080-cpu"
       },
       {
         "plugin": "MITS 88-SIO",
         "jar": "device/88-sio.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/88-sio",
-        "index": -1,
         "dependency": "cpu:8080-cpu"
       },
       {
-        "plugin": "SIMH pseudo device",
+        "plugin": "SIMH",
         "jar": "device/simh-pseudo.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/simh-pseudo",
-        "index": -1,
-        "dependency": "cpu:8080-cpu"
-      },
-      {
-        "plugin": "Space Invaders display",
-        "jar": "device/spaceinvaders-display.jar",
-        "guide": "https://www.emustudio.net/documentation/user/spaceinvaders/#open-and-use-the-device",
-        "index": -1,
         "dependency": "cpu:8080-cpu"
       }
     ],
     "notes": [
       {
-        "plugin": "Altair HDSK / MITS MHDSK",
-        "jar": "device/88-hdsk.jar",
-        "guide": "https://www.emustudio.net/documentation/user/altair8800/88-hdsk",
-        "direction": "requires",
-        "mode": "SIMH",
-        "purpose": "Attaches the disk controller to Altair CPU port FDh.",
-        "dependency": "cpu:8080-cpu"
-      },
-      {
-        "plugin": "MITS 88-PIO / 88-4PIO",
+        "plugin": "88-PIO/4PIO",
         "jar": "device/88-pio.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/88-pio",
         "direction": "requires",
         "mode": "Both board modes",
         "purpose": "CPU I/O ports and interrupts used by either 88-PIO board mode.",
+        "dependency": "cpu:8080-cpu"
+      },
+      {
+        "plugin": "Altair HDSK",
+        "jar": "device/88-hdsk.jar",
+        "guide": "https://www.emustudio.net/documentation/user/altair8800/88-hdsk",
+        "direction": "requires",
+        "mode": "SIMH",
+        "purpose": "Attaches the disk controller to Altair CPU port FDh.",
         "dependency": "cpu:8080-cpu"
       }
     ]
@@ -266,20 +313,45 @@
     "example": "Context8086 context = applicationApi.getContextPool().get(pluginID, Context8086.class);",
     "provides": [
       {
-        "plugin": "Intel 8086 / 8088",
+        "plugin": "8086/8088",
         "jar": "cpu/8086-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/8086-cpu",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "IBM PC/XT motherboard",
+        "plugin": "PC/XT Board",
         "jar": "device/ibm-xt-board.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
-        "index": -1,
         "dependency": "cpu:8086-cpu"
+      }
+    ],
+    "notes": []
+  },
+  {
+    "name": "Context8086$Bus",
+    "interface": "net.emustudio.plugins.cpu.intel8086.api.Context8086$Bus",
+    "purpose": "See the interface reference for its contract.",
+    "jar": "cpu/8086-cpu.jar",
+    "reference": "https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8086-cpu/src/main/java/net/emustudio/plugins/cpu/intel8086/api/Context8086.java",
+    "dependency": "cpu:8086-cpu",
+    "example": "Context8086$Bus context = applicationApi.getContextPool().get(pluginID, Context8086$Bus.class);",
+    "provides": [
+      {
+        "plugin": "PC/XT Board",
+        "jar": "device/ibm-xt-board.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
+        "dependency": "cpu:8086-cpu"
+      }
+    ],
+    "requires": [
+      {
+        "plugin": "8086/8088",
+        "jar": "cpu/8086-cpu.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/8086-cpu",
+        "optional": true,
+        "dependency": ""
       }
     ],
     "notes": []
@@ -294,26 +366,23 @@
     "example": "ContextZ80 context = applicationApi.getContextPool().get(pluginID, ContextZ80.class);",
     "provides": [
       {
-        "plugin": "Zilog Z80 CPU",
-        "jar": "cpu/z80-cpu.jar",
-        "guide": "https://www.emustudio.net/documentation/user/altair8800/z80-cpu",
-        "index": 0,
-        "dependency": ""
-      },
-      {
-        "plugin": "ZX Spectrum Bus",
+        "plugin": "Spectrum Bus",
         "jar": "device/zxspectrum-bus.jar",
         "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
-        "index": 0,
         "dependency": "cpu:z80-cpu"
+      },
+      {
+        "plugin": "Z80 CPU",
+        "jar": "cpu/z80-cpu.jar",
+        "guide": "https://www.emustudio.net/documentation/user/altair8800/z80-cpu",
+        "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "ZX Spectrum Bus",
+        "plugin": "Spectrum Bus",
         "jar": "device/zxspectrum-bus.jar",
         "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
-        "index": -1,
         "dependency": "cpu:z80-cpu"
       }
     ],
@@ -323,27 +392,25 @@
     "name": "Coprocessor8087",
     "interface": "net.emustudio.plugins.device.i8087.api.Coprocessor8087",
     "purpose": "Dispatch 8087 numeric instructions from the PC/XT bus.",
-    "jar": "device/i8087.jar",
-    "reference": "https://github.com/emustudio/emuStudio/blob/develop/plugins/device/i8087/src/main/java/net/emustudio/plugins/device/i8087/api/Coprocessor8087.java",
-    "dependency": "device:i8087",
+    "jar": "device/i8087-coprocessor.jar",
+    "reference": "https://github.com/emustudio/emuStudio/blob/develop/plugins/device/i8087-coprocessor/src/main/java/net/emustudio/plugins/device/i8087/api/Coprocessor8087.java",
+    "dependency": "device:i8087-coprocessor",
     "example": "Coprocessor8087 context = applicationApi.getContextPool().get(pluginID, Coprocessor8087.class);",
     "provides": [
       {
         "plugin": "Intel 8087",
-        "jar": "device/i8087.jar",
+        "jar": "device/i8087-coprocessor.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/8086-cpu",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "IBM PC/XT motherboard",
+        "plugin": "PC/XT Board",
         "jar": "device/ibm-xt-board.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
-        "index": -1,
         "optional": true,
-        "dependency": "device:i8087"
+        "dependency": "device:i8087-coprocessor"
       }
     ],
     "notes": []
@@ -358,76 +425,66 @@
     "example": "CPUContext context = applicationApi.getContextPool().get(pluginID, CPUContext.class);",
     "provides": [
       {
-        "plugin": "BrainDuck CPU",
-        "jar": "cpu/brainduck-cpu.jar",
-        "guide": "https://www.emustudio.net/documentation/user/brainduck/cpu",
-        "index": 0,
-        "dependency": ""
-      },
-      {
-        "plugin": "Intel 8080 CPU",
+        "plugin": "8080 CPU",
         "jar": "cpu/8080-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/8080-cpu",
-        "index": 0,
         "dependency": ""
       },
       {
-        "plugin": "Intel 8086 / 8088",
+        "plugin": "8086/8088",
         "jar": "cpu/8086-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/8086-cpu",
-        "index": 0,
         "dependency": ""
       },
       {
-        "plugin": "Random Access Machine (RAM)",
+        "plugin": "BrainDuck",
+        "jar": "cpu/brainduck-cpu.jar",
+        "guide": "https://www.emustudio.net/documentation/user/brainduck/cpu",
+        "dependency": ""
+      },
+      {
+        "plugin": "RAM CPU",
         "jar": "cpu/ram-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/ram/ram-cpu",
-        "index": 0,
         "dependency": ""
       },
       {
-        "plugin": "Random Access Stored Program (RASP)",
+        "plugin": "RASP CPU",
         "jar": "cpu/rasp-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/rasp/rasp-cpu",
-        "index": 0,
+        "dependency": ""
+      },
+      {
+        "plugin": "Spectrum Bus",
+        "jar": "device/zxspectrum-bus.jar",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
         "dependency": ""
       },
       {
         "plugin": "SSEM CPU",
         "jar": "cpu/ssem-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/ssem/ssem-cpu",
-        "index": 0,
         "dependency": ""
       },
       {
-        "plugin": "Zilog Z80 CPU",
+        "plugin": "Z80 CPU",
         "jar": "cpu/z80-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/z80-cpu",
-        "index": 0,
-        "dependency": ""
-      },
-      {
-        "plugin": "ZX Spectrum Bus",
-        "jar": "device/zxspectrum-bus.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "Audio Tape Player",
-        "jar": "device/audiotape-player.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/audiotape-player",
-        "index": -1,
+        "plugin": "Byte memory",
+        "jar": "memory/byte-mem.jar",
+        "guide": "https://www.emustudio.net/documentation/user/altair8800/byte-mem",
+        "optional": true,
         "dependency": ""
       },
       {
-        "plugin": "Byte-cell based operating memory",
-        "jar": "memory/byte-mem.jar",
-        "guide": "https://www.emustudio.net/documentation/user/altair8800/byte-mem",
-        "index": -1,
-        "optional": true,
+        "plugin": "Tape Player",
+        "jar": "device/audiotape-player.jar",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/audiotape-player",
         "dependency": ""
       }
     ],
@@ -443,10 +500,9 @@
     "example": "DeviceContext<Byte, Byte> context = applicationApi.getContextPool().getDevice(pluginID, Byte.class, Byte.class);",
     "provides": [
       {
-        "plugin": "LSI ADM-3A terminal",
+        "plugin": "ADM-3A",
         "jar": "device/adm3A-terminal.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/adm3a-terminal",
-        "index": 0,
         "writeType": "java.lang.Byte",
         "readType": "java.lang.Byte",
         "dependency": ""
@@ -455,25 +511,30 @@
         "plugin": "MITS 88-SIO",
         "jar": "device/88-sio.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/88-sio",
-        "index": 0,
         "writeType": "java.lang.Byte",
         "readType": "java.lang.Byte",
         "dependency": ""
       },
       {
-        "plugin": "VT100 Terminal",
-        "jar": "device/vt100-terminal.jar",
-        "guide": "https://www.emustudio.net/documentation/user/brainduck/terminal",
-        "index": 0,
-        "writeType": "java.lang.Byte",
+        "plugin": "PC Serial Port",
+        "jar": "device/pc-serial.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-serial",
         "readType": "java.lang.Byte",
+        "writeType": "java.lang.Byte",
         "dependency": ""
       },
       {
-        "plugin": "ZX Spectrum Bus",
+        "plugin": "Spectrum Bus",
         "jar": "device/zxspectrum-bus.jar",
         "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
-        "index": 0,
+        "writeType": "java.lang.Byte",
+        "readType": "java.lang.Byte",
+        "dependency": ""
+      },
+      {
+        "plugin": "VT100",
+        "jar": "device/vt100-terminal.jar",
+        "guide": "https://www.emustudio.net/documentation/user/brainduck/terminal",
         "writeType": "java.lang.Byte",
         "readType": "java.lang.Byte",
         "dependency": ""
@@ -481,37 +542,35 @@
     ],
     "requires": [
       {
-        "plugin": "Audio Tape Player",
-        "jar": "device/audiotape-player.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/audiotape-player",
-        "index": -1,
-        "writeType": "java.lang.Byte",
+        "plugin": "ADM-3A",
+        "jar": "device/adm3A-terminal.jar",
+        "guide": "https://www.emustudio.net/documentation/user/altair8800/adm3a-terminal",
         "readType": "java.lang.Byte",
+        "writeType": "java.lang.Byte",
+        "optional": true,
         "dependency": ""
       },
       {
         "plugin": "MITS 88-SIO",
         "jar": "device/88-sio.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/88-sio",
-        "index": -1,
         "writeType": "java.lang.Byte",
         "readType": "java.lang.Byte",
         "optional": true,
+        "dependency": ""
+      },
+      {
+        "plugin": "Tape Player",
+        "jar": "device/audiotape-player.jar",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/audiotape-player",
+        "writeType": "java.lang.Byte",
+        "readType": "java.lang.Byte",
         "dependency": ""
       }
     ],
     "notes": [
       {
-        "plugin": "LSI ADM-3A terminal",
-        "jar": "device/adm3A-terminal.jar",
-        "guide": "https://www.emustudio.net/documentation/user/altair8800/adm3a-terminal",
-        "direction": "requires",
-        "mode": "Configured device index",
-        "purpose": "Serial board channel selected by deviceIndex.",
-        "dependency": ""
-      },
-      {
-        "plugin": "MITS 88-PIO / 88-4PIO",
+        "plugin": "88-PIO/4PIO",
         "jar": "device/88-pio.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/88-pio",
         "direction": "provides",
@@ -520,7 +579,7 @@
         "dependency": ""
       },
       {
-        "plugin": "MITS 88-PIO / 88-4PIO",
+        "plugin": "88-PIO/4PIO",
         "jar": "device/88-pio.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/88-pio",
         "direction": "requires",
@@ -529,7 +588,16 @@
         "dependency": ""
       },
       {
-        "plugin": "VT100 Terminal",
+        "plugin": "PC Serial Port",
+        "jar": "device/pc-serial.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-serial",
+        "direction": "requires",
+        "mode": "Terminal",
+        "purpose": "Connects this COM port to a single byte-wide terminal.",
+        "dependency": ""
+      },
+      {
+        "plugin": "VT100",
         "jar": "device/vt100-terminal.jar",
         "guide": "https://www.emustudio.net/documentation/user/brainduck/terminal",
         "direction": "requires",
@@ -549,33 +617,29 @@
     "example": "DmaContext context = applicationApi.getContextPool().get(pluginID, DmaContext.class);",
     "provides": [
       {
-        "plugin": "Intel 8237A DMA",
+        "plugin": "8237A DMA",
         "jar": "device/pc-dma.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-dma",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "IBM PC/XT motherboard",
-        "jar": "device/ibm-xt-board.jar",
-        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
-        "index": -1,
-        "dependency": "device:pc-dma"
-      },
-      {
-        "plugin": "PC Floppy Disk",
+        "plugin": "PC Floppy",
         "jar": "device/pc-floppy.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-floppy",
-        "index": -1,
         "dependency": "device:pc-dma"
       },
       {
         "plugin": "PC Hard Disk",
         "jar": "device/pc-disk.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-disk",
-        "index": -1,
+        "dependency": "device:pc-dma"
+      },
+      {
+        "plugin": "PC/XT Board",
+        "jar": "device/ibm-xt-board.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
         "dependency": "device:pc-dma"
       }
     ],
@@ -591,19 +655,17 @@
     "example": "FloppyContext context = applicationApi.getContextPool().get(pluginID, FloppyContext.class);",
     "provides": [
       {
-        "plugin": "PC Floppy Disk",
+        "plugin": "PC Floppy",
         "jar": "device/pc-floppy.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-floppy",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "IBM PC/XT motherboard",
+        "plugin": "PC/XT Board",
         "jar": "device/ibm-xt-board.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
-        "index": -1,
         "dependency": "device:pc-floppy"
       }
     ],
@@ -619,26 +681,23 @@
     "example": "MemoryContext<Byte> context = applicationApi.getContextPool().getMemory(pluginID, Byte.class);",
     "provides": [
       {
-        "plugin": "Byte-cell based operating memory",
+        "plugin": "Byte memory",
         "jar": "memory/byte-mem.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/byte-mem",
-        "index": 0,
         "cellType": "java.lang.Byte",
         "dependency": ""
       },
       {
-        "plugin": "IBM PC/XT motherboard",
+        "plugin": "PC/XT Board",
         "jar": "device/ibm-xt-board.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
-        "index": 0,
         "cellType": "java.lang.Byte",
         "dependency": ""
       },
       {
-        "plugin": "RAM Program Tape",
+        "plugin": "RAM Tape",
         "jar": "memory/ram-mem.jar",
         "guide": "https://www.emustudio.net/documentation/user/ram/ram-mem",
-        "index": 0,
         "cellType": "net.emustudio.plugins.memory.ram.api.RamInstruction",
         "dependency": ""
       },
@@ -646,76 +705,51 @@
         "plugin": "RASP Memory",
         "jar": "memory/rasp-mem.jar",
         "guide": "https://www.emustudio.net/documentation/user/rasp/rasp-mem",
-        "index": 0,
         "cellType": "java.lang.Integer",
         "dependency": ""
       },
       {
-        "plugin": "SSEM memory (Williams–Kilburn Tube)",
-        "jar": "memory/ssem-mem.jar",
-        "guide": "https://www.emustudio.net/documentation/user/ssem/ssem-mem",
-        "index": 0,
+        "plugin": "Spectrum Bus",
+        "jar": "device/zxspectrum-bus.jar",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
         "cellType": "java.lang.Byte",
         "dependency": ""
       },
       {
-        "plugin": "ZX Spectrum Bus",
-        "jar": "device/zxspectrum-bus.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
-        "index": 0,
+        "plugin": "SSEM Memory",
+        "jar": "memory/ssem-mem.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ssem/ssem-mem",
         "cellType": "java.lang.Byte",
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "BrainDuck Compiler",
-        "jar": "compiler/brainc-brainduck.jar",
-        "guide": "https://www.emustudio.net/documentation/user/brainduck/compiler",
-        "index": -1,
-        "cellType": "java.lang.Byte",
-        "optional": true,
-        "dependency": ""
-      },
-      {
-        "plugin": "IBM PC/XT motherboard",
-        "jar": "device/ibm-xt-board.jar",
-        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
-        "index": -1,
-        "cellType": "java.lang.Byte",
-        "dependency": ""
-      },
-      {
-        "plugin": "Intel 8080 Assembler",
-        "jar": "compiler/as-8080.jar",
-        "guide": "https://www.emustudio.net/documentation/user/altair8800/as-8080",
-        "index": -1,
-        "cellType": "java.lang.Byte",
-        "optional": true,
-        "dependency": ""
-      },
-      {
-        "plugin": "Intel 8080 CPU",
+        "plugin": "8080 CPU",
         "jar": "cpu/8080-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/8080-cpu",
-        "index": -1,
         "cellType": "java.lang.Byte",
         "dependency": ""
       },
       {
-        "plugin": "Intel 8086 Assembler",
-        "jar": "compiler/as-8086.jar",
-        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/as-8086",
-        "index": -1,
+        "plugin": "8086/8088",
+        "jar": "cpu/8086-cpu.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/8086-cpu",
+        "cellType": "java.lang.Byte",
+        "dependency": ""
+      },
+      {
+        "plugin": "Byte memory",
+        "jar": "memory/byte-mem.jar",
+        "guide": "https://www.emustudio.net/documentation/user/altair8800/byte-mem",
         "cellType": "java.lang.Byte",
         "optional": true,
         "dependency": ""
       },
       {
-        "plugin": "Intel 8086 / 8088",
-        "jar": "cpu/8086-cpu.jar",
-        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/8086-cpu",
-        "index": -1,
+        "plugin": "Invaders I/O",
+        "jar": "device/spaceinvaders-display.jar",
+        "guide": "https://www.emustudio.net/documentation/user/spaceinvaders/#open-and-use-the-device",
         "cellType": "java.lang.Byte",
         "dependency": ""
       },
@@ -723,15 +757,13 @@
         "plugin": "PC Display",
         "jar": "device/pc-video.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-video",
-        "index": -1,
         "cellType": "java.lang.Byte",
         "dependency": ""
       },
       {
-        "plugin": "PC Floppy Disk",
+        "plugin": "PC Floppy",
         "jar": "device/pc-floppy.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-floppy",
-        "index": -1,
         "cellType": "java.lang.Byte",
         "dependency": ""
       },
@@ -739,72 +771,48 @@
         "plugin": "PC Hard Disk",
         "jar": "device/pc-disk.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-disk",
-        "index": -1,
         "cellType": "java.lang.Byte",
         "dependency": ""
       },
       {
-        "plugin": "Space Invaders display",
-        "jar": "device/spaceinvaders-display.jar",
-        "guide": "https://www.emustudio.net/documentation/user/spaceinvaders/#open-and-use-the-device",
-        "index": -1,
+        "plugin": "PC/XT Board",
+        "jar": "device/ibm-xt-board.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
         "cellType": "java.lang.Byte",
         "dependency": ""
       },
       {
-        "plugin": "SSEM Assembler",
-        "jar": "compiler/as-ssem.jar",
-        "guide": "https://www.emustudio.net/documentation/user/ssem/as-ssem",
-        "index": -1,
+        "plugin": "Spectrum Bus",
+        "jar": "device/zxspectrum-bus.jar",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
         "cellType": "java.lang.Byte",
-        "optional": true,
         "dependency": ""
       },
       {
         "plugin": "SSEM CPU",
         "jar": "cpu/ssem-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/ssem/ssem-cpu",
-        "index": -1,
         "cellType": "java.lang.Byte",
         "dependency": ""
       },
       {
-        "plugin": "SSEM CRT display",
+        "plugin": "SSEM CRT",
         "jar": "device/ssem-display.jar",
         "guide": "https://www.emustudio.net/documentation/user/ssem/ssem-display",
-        "index": -1,
         "cellType": "java.lang.Byte",
         "dependency": ""
       },
       {
-        "plugin": "Zilog Z80 Assembler",
-        "jar": "compiler/as-z80.jar",
-        "guide": "https://www.emustudio.net/documentation/user/altair8800/as-z80",
-        "index": -1,
-        "cellType": "java.lang.Byte",
-        "optional": true,
-        "dependency": ""
-      },
-      {
-        "plugin": "Zilog Z80 CPU",
+        "plugin": "Z80 CPU",
         "jar": "cpu/z80-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/z80-cpu",
-        "index": -1,
-        "cellType": "java.lang.Byte",
-        "dependency": ""
-      },
-      {
-        "plugin": "ZX Spectrum Bus",
-        "jar": "device/zxspectrum-bus.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
-        "index": -1,
         "cellType": "java.lang.Byte",
         "dependency": ""
       }
     ],
     "notes": [
       {
-        "plugin": "Altair HDSK / MITS MHDSK",
+        "plugin": "Altair HDSK",
         "jar": "device/88-hdsk.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/88-hdsk",
         "direction": "requires",
@@ -815,28 +823,53 @@
     ]
   },
   {
+    "name": "OpcodeMemory",
+    "interface": "net.emustudio.plugins.cpu.zilogZ80.api.OpcodeMemory",
+    "purpose": "See the interface reference for its contract.",
+    "jar": "cpu/z80-cpu.jar",
+    "reference": "https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/z80-cpu/src/main/java/net/emustudio/plugins/cpu/zilogZ80/api/OpcodeMemory.java",
+    "dependency": "cpu:z80-cpu",
+    "example": "OpcodeMemory context = applicationApi.getContextPool().get(pluginID, OpcodeMemory.class);",
+    "provides": [
+      {
+        "plugin": "Spectrum Bus",
+        "jar": "device/zxspectrum-bus.jar",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
+        "dependency": "cpu:z80-cpu"
+      }
+    ],
+    "requires": [
+      {
+        "plugin": "Z80 CPU",
+        "jar": "cpu/z80-cpu.jar",
+        "guide": "https://www.emustudio.net/documentation/user/altair8800/z80-cpu",
+        "optional": true,
+        "dependency": ""
+      }
+    ],
+    "notes": []
+  },
+  {
     "name": "PaperTapeContext",
     "interface": "net.emustudio.plugins.device.mits88tap.api.PaperTapeContext",
     "purpose": "Operate the Altair paper tape reader and punch.",
     "jar": "device/88-ptr-ptp.jar",
     "reference": "https://github.com/emustudio/emuStudio/blob/develop/plugins/device/88-ptr-ptp/src/main/java/net/emustudio/plugins/device/mits88tap/api/PaperTapeContext.java",
     "dependency": "device:88-ptr-ptp",
-    "example": "PaperTapeContext context = applicationApi.getContextPool().get(pluginID, PaperTapeContext.class, 0);",
+    "example": "PaperTapeContext context = applicationApi.getContextPool().get(pluginID, PaperTapeContext.class);",
     "provides": [
       {
         "plugin": "Altair PTR/PTP",
         "jar": "device/88-ptr-ptp.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/88-ptr-ptp",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "SIMH pseudo device",
+        "plugin": "SIMH",
         "jar": "device/simh-pseudo.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/simh-pseudo",
-        "index": 0,
         "dependency": "device:88-ptr-ptp"
       }
     ],
@@ -855,16 +888,14 @@
         "plugin": "PC Hard Disk",
         "jar": "device/pc-disk.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-disk",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "IBM PC/XT motherboard",
+        "plugin": "PC/XT Board",
         "jar": "device/ibm-xt-board.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
-        "index": -1,
         "dependency": "device:pc-disk"
       }
     ],
@@ -880,33 +911,41 @@
     "example": "PicContext context = applicationApi.getContextPool().get(pluginID, PicContext.class);",
     "provides": [
       {
-        "plugin": "Intel 8259A PIC",
+        "plugin": "8259A PIC",
         "jar": "device/pc-pic.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-pic",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "IBM PC/XT motherboard",
-        "jar": "device/ibm-xt-board.jar",
-        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
-        "index": -1,
-        "dependency": "device:pc-pic"
-      },
-      {
-        "plugin": "PC Floppy Disk",
+        "plugin": "PC Floppy",
         "jar": "device/pc-floppy.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-floppy",
-        "index": -1,
         "dependency": "device:pc-pic"
       },
       {
         "plugin": "PC Hard Disk",
         "jar": "device/pc-disk.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-disk",
-        "index": -1,
+        "dependency": "device:pc-pic"
+      },
+      {
+        "plugin": "PC Parallel Printer",
+        "jar": "device/pc-parallel.jar",
+        "guide": "",
+        "dependency": "device:pc-pic"
+      },
+      {
+        "plugin": "PC Serial Port",
+        "jar": "device/pc-serial.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-serial",
+        "dependency": "device:pc-pic"
+      },
+      {
+        "plugin": "PC/XT Board",
+        "jar": "device/ibm-xt-board.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
         "dependency": "device:pc-pic"
       }
     ],
@@ -919,28 +958,27 @@
     "jar": "device/88-pio.jar",
     "reference": "https://github.com/emustudio/emuStudio/blob/develop/plugins/device/88-pio/src/main/java/net/emustudio/plugins/device/mits88pio/api/PioContext.java",
     "dependency": "device:88-pio",
-    "example": "PioContext context = applicationApi.getContextPool().get(pluginID, PioContext.class, 0);",
+    "example": "PioContext context = applicationApi.getContextPool().get(pluginID, PioContext.class);",
     "provides": [],
     "requires": [],
     "notes": [
       {
-        "plugin": "Altair HDSK / MITS MHDSK",
-        "jar": "device/88-hdsk.jar",
-        "guide": "https://www.emustudio.net/documentation/user/altair8800/88-hdsk",
-        "direction": "requires",
-        "mode": "MITS",
-        "index": 0,
-        "purpose": "Connects the disk controller to the 88-4PIO command interface at index 0.",
-        "dependency": "device:88-pio"
-      },
-      {
-        "plugin": "MITS 88-PIO / 88-4PIO",
+        "plugin": "88-PIO/4PIO",
         "jar": "device/88-pio.jar",
         "guide": "https://www.emustudio.net/documentation/user/altair8800/88-pio",
         "direction": "provides",
         "mode": "88-4PIO",
         "purpose": "Addressable parallel interfaces on the 88-4PIO board.",
         "dependency": ""
+      },
+      {
+        "plugin": "Altair HDSK",
+        "jar": "device/88-hdsk.jar",
+        "guide": "https://www.emustudio.net/documentation/user/altair8800/88-hdsk",
+        "direction": "requires",
+        "mode": "MITS",
+        "purpose": "Connects the disk controller to the accessible 88-4PIO command interface.",
+        "dependency": "device:88-pio"
       }
     ]
   },
@@ -954,19 +992,17 @@
     "example": "PitContext context = applicationApi.getContextPool().get(pluginID, PitContext.class);",
     "provides": [
       {
-        "plugin": "Intel 8253 PIT",
+        "plugin": "8253 PIT",
         "jar": "device/pc-pit.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-pit",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "IBM PC/XT motherboard",
+        "plugin": "PC/XT Board",
         "jar": "device/ibm-xt-board.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
-        "index": -1,
         "dependency": "device:pc-pit"
       }
     ],
@@ -982,27 +1018,17 @@
     "example": "RamMemoryContext context = applicationApi.getContextPool().get(pluginID, RamMemoryContext.class);",
     "provides": [
       {
-        "plugin": "RAM Program Tape",
+        "plugin": "RAM Tape",
         "jar": "memory/ram-mem.jar",
         "guide": "https://www.emustudio.net/documentation/user/ram/ram-mem",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "RAM Machine Assembler",
-        "jar": "compiler/ramc-ram.jar",
-        "guide": "https://www.emustudio.net/documentation/user/ram/ramc-ram",
-        "index": -1,
-        "optional": true,
-        "dependency": "memory:ram-mem"
-      },
-      {
-        "plugin": "Random Access Machine (RAM)",
+        "plugin": "RAM CPU",
         "jar": "cpu/ram-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/ram/ram-cpu",
-        "index": -1,
         "dependency": "memory:ram-mem"
       }
     ],
@@ -1021,24 +1047,14 @@
         "plugin": "RASP Memory",
         "jar": "memory/rasp-mem.jar",
         "guide": "https://www.emustudio.net/documentation/user/rasp/rasp-mem",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "Random Access Stored Program (RASP)",
+        "plugin": "RASP CPU",
         "jar": "cpu/rasp-cpu.jar",
         "guide": "https://www.emustudio.net/documentation/user/rasp/rasp-cpu",
-        "index": -1,
-        "dependency": "memory:rasp-mem"
-      },
-      {
-        "plugin": "RASP Machine Assembler",
-        "jar": "compiler/raspc-rasp.jar",
-        "guide": "https://www.emustudio.net/documentation/user/rasp/raspc-rasp",
-        "index": -1,
-        "optional": true,
         "dependency": "memory:rasp-mem"
       }
     ],
@@ -1057,16 +1073,14 @@
         "plugin": "PC Speaker",
         "jar": "device/pc-speaker.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-speaker",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "IBM PC/XT motherboard",
+        "plugin": "PC/XT Board",
         "jar": "device/ibm-xt-board.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
-        "index": -1,
         "dependency": "device:pc-speaker"
       }
     ],
@@ -1085,16 +1099,14 @@
         "plugin": "PC Display",
         "jar": "device/pc-video.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-video",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "IBM PC/XT motherboard",
+        "plugin": "PC/XT Board",
         "jar": "device/ibm-xt-board.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
-        "index": -1,
         "dependency": "device:pc-video"
       }
     ],
@@ -1110,14 +1122,72 @@
     "example": "XtCheckContext context = applicationApi.getContextPool().get(pluginID, XtCheckContext.class);",
     "provides": [
       {
-        "plugin": "IBM PC/XT motherboard",
+        "plugin": "PC/XT Board",
         "jar": "device/ibm-xt-board.jar",
         "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [],
+    "notes": []
+  },
+  {
+    "name": "XtExpansionContext",
+    "interface": "net.emustudio.plugins.device.ibmxt.api.XtExpansionContext",
+    "purpose": "See the interface reference for its contract.",
+    "jar": "device/ibm-xt-board.jar",
+    "reference": "https://github.com/emustudio/emuStudio/blob/develop/plugins/device/ibm-xt-board/src/main/java/net/emustudio/plugins/device/ibmxt/api/XtExpansionContext.java",
+    "dependency": "device:ibm-xt-board",
+    "example": "XtExpansionContext context = applicationApi.getContextPool().get(pluginID, XtExpansionContext.class);",
+    "provides": [
+      {
+        "plugin": "PC/XT Board",
+        "jar": "device/ibm-xt-board.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
+        "dependency": ""
+      }
+    ],
+    "requires": [
+      {
+        "plugin": "PC Parallel Printer",
+        "jar": "device/pc-parallel.jar",
+        "guide": "",
+        "dependency": "device:ibm-xt-board"
+      },
+      {
+        "plugin": "PC Serial Port",
+        "jar": "device/pc-serial.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-serial",
+        "dependency": "device:ibm-xt-board"
+      }
+    ],
+    "notes": []
+  },
+  {
+    "name": "XtKeyboardContext",
+    "interface": "net.emustudio.plugins.device.pcvideo.api.XtKeyboardContext",
+    "purpose": "See the interface reference for its contract.",
+    "jar": "device/pc-video.jar",
+    "reference": "https://github.com/emustudio/emuStudio/blob/develop/plugins/device/pc-video/src/main/java/net/emustudio/plugins/device/pcvideo/api/XtKeyboardContext.java",
+    "dependency": "device:pc-video",
+    "example": "XtKeyboardContext context = applicationApi.getContextPool().get(pluginID, XtKeyboardContext.class);",
+    "provides": [
+      {
+        "plugin": "PC/XT Board",
+        "jar": "device/ibm-xt-board.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
+        "dependency": "device:pc-video"
+      }
+    ],
+    "requires": [
+      {
+        "plugin": "PC Display",
+        "jar": "device/pc-video.jar",
+        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-video",
+        "optional": true,
+        "dependency": ""
+      }
+    ],
     "notes": []
   },
   {
@@ -1130,26 +1200,35 @@
     "example": "ZxSpectrumBus context = applicationApi.getContextPool().get(pluginID, ZxSpectrumBus.class);",
     "provides": [
       {
-        "plugin": "ZX Spectrum Bus",
+        "plugin": "Spectrum Bus",
         "jar": "device/zxspectrum-bus.jar",
         "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
-        "index": 0,
         "dependency": ""
       }
     ],
     "requires": [
       {
-        "plugin": "Kempston Joystick",
-        "jar": "device/kempston-joystick.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/",
-        "index": -1,
+        "plugin": "Beta 128 Disk",
+        "jar": "device/zxspectrum-beta128.jar",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-beta128",
         "dependency": "device:zxspectrum-bus"
       },
       {
-        "plugin": "ZX Spectrum ULA",
+        "plugin": "Kempston",
+        "jar": "device/kempston-joystick.jar",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/",
+        "dependency": "device:zxspectrum-bus"
+      },
+      {
+        "plugin": "Spectrum ULA",
         "jar": "device/zxspectrum-ula.jar",
         "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-ula",
-        "index": -1,
+        "dependency": "device:zxspectrum-bus"
+      },
+      {
+        "plugin": "ZX Spectrum +3 Disk",
+        "jar": "device/zxspectrum-plus3-disk.jar",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-plus3-disk",
         "dependency": "device:zxspectrum-bus"
       }
     ],

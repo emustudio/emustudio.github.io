@@ -64,10 +64,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates new instance.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.Factory.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.compiler">AbstractCompiler.Factory</a> - Interface in <a href="net/emustudio/emulib/plugin/compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompilerContext&lt;C&gt;</a> - Class in <a href="net/emustudio/emulib/plugin/compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></dt>
 <dd>
-<div class="block">Compiler plugin constructor.</div>
+<div class="block">Thread-safe listener registration and publication for compiler contexts.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html#%3Cinit%3E(java.lang.Class)" class="member-name-link">AbstractCompilerContext(Class)</a> - Constructor for class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompilerContext</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a> - Class in <a href="net/emustudio/emulib/plugin/cpu/package-summary.html">net.emustudio.emulib.plugin.cpu</a></dt>
 <dd>
 <div class="block">Publishes CPU context state for synchronous operations scheduled by the host.</div>
@@ -129,6 +131,12 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Adds an item to the front.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html#addCompiledProgramListener(net.emustudio.emulib.plugin.compiler.CompilerContext.CompiledProgramListener)" class="member-name-link">addCompiledProgramListener(CompilerContext.CompiledProgramListener)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompilerContext</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompilerContext.html#addCompiledProgramListener(net.emustudio.emulib.plugin.compiler.CompilerContext.CompiledProgramListener)" class="member-name-link">addCompiledProgramListener(CompilerContext.CompiledProgramListener)</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompilerContext.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext</a></dt>
+<dd>
+<div class="block">Registers a listener that can load future successful builds.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#addCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" class="member-name-link">addCompilerListener(CompilerListener)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompiler</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Compiler.html#addCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" class="member-name-link">addCompilerListener(CompilerListener)</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Compiler.html" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></dt>
@@ -165,6 +173,12 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Adds passed cycles listener</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html#addPublicationListener(java.util.function.BiConsumer)" class="member-name-link">addPublicationListener(BiConsumer)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompilerContext</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompilerContext.html#addPublicationListener(java.util.function.BiConsumer)" class="member-name-link">addPublicationListener(BiConsumer)</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompilerContext.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext</a></dt>
+<dd>
+<div class="block">Observes future publications.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/DecodedInstruction.html#address()" class="member-name-link">address()</a> - Method in interface net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/DecodedInstruction.html" title="interface in net.emustudio.emulib.plugin.cpu">DecodedInstruction</a></dt>
 <dd>
 <div class="block">Logical instruction start, in the CPU's address units.</div>
@@ -191,6 +205,12 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Returns all entries currently in the engine.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/application/AmbiguousContextException.html" class="type-name-link" title="class in net.emustudio.emulib.application">AmbiguousContextException</a> - Exception Class in <a href="net/emustudio/emulib/application/package-summary.html">net.emustudio.emulib.application</a></dt>
+<dd>
+<div class="block">Raised when an explicit port lookup matches several context registrations.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/application/AmbiguousContextException.html#%3Cinit%3E(java.lang.String)" class="member-name-link">AmbiguousContextException(String)</a> - Constructor for exception class net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/AmbiguousContextException.html" title="class in net.emustudio.emulib.application">AmbiguousContextException</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/LexicalAnalyzer.html#analyze(java.lang.String)" class="member-name-link">analyze(String)</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/LexicalAnalyzer.html" title="interface in net.emustudio.emulib.plugin.compiler">LexicalAnalyzer</a></dt>
 <dd>
 <div class="block">Analyze an entire source snapshot and return immutable tokens.</div>
@@ -217,6 +237,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Determine if notifications of memory changes are globally enabled or disabled.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/Artifact.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler.payload">Artifact</a> - Class in <a href="net/emustudio/emulib/plugin/compiler/payload/package-summary.html">net.emustudio.emulib.plugin.compiler.payload</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/Artifact.html#%3Cinit%3E(java.nio.file.Path,net.emustudio.emulib.io.FileType)" class="member-name-link">Artifact(Path, FileType)</a> - Constructor for class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/Artifact.html" title="class in net.emustudio.emulib.plugin.compiler.payload">Artifact</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/ui/Dialogs.html#ask(java.lang.String,java.lang.String)" class="member-name-link">ask(String, String)</a> - Method in interface net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/Dialogs.html" title="interface in net.emustudio.emulib.application.ui">Dialogs</a></dt>
 <dd>
 <div class="block">Asks a yes/no/cancel question.</div>
@@ -294,6 +318,20 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html#BYTE" class="member-name-link">BYTE</a> - Enum constant in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html" title="enum class in net.emustudio.emulib.plugin.debugger">PackedStep.AccessFormat</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/ByteBlock.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteBlock</a> - Class in <a href="net/emustudio/emulib/plugin/compiler/payload/package-summary.html">net.emustudio.emulib.plugin.compiler.payload</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/ByteBlock.html#%3Cinit%3E(int,byte%5B%5D)" class="member-name-link">ByteBlock(int, byte[])</a> - Constructor for class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/ByteBlock.html" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteBlock</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteCode</a> - Class in <a href="net/emustudio/emulib/plugin/compiler/payload/package-summary.html">net.emustudio.emulib.plugin.compiler.payload</a></dt>
+<dd>
+<div class="block">Addressed data for byte-wide memory.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html#%3Cinit%3E(int,byte%5B%5D)" class="member-name-link">ByteCode(int, byte[])</a> - Constructor for class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteCode</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html#%3Cinit%3E(java.util.List)" class="member-name-link">ByteCode(List)</a> - Constructor for class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteCode</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html#%3Cinit%3E(java.util.Map)" class="member-name-link">ByteCode(Map)</a> - Constructor for class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteCode</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ByteMemoryExpressions.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">ByteMemoryExpressions</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
 <dd>
 <div class="block">Optional expression functions for debuggers with a CPU-visible byte memory view.</div>
@@ -324,6 +362,8 @@ interface, that can be useful in the programming of the own memory context.</div
 <div class="block">Queries opt-in after begin and before guest effects; a successful result authorizes this step's block.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html#CANCEL" class="member-name-link">CANCEL</a> - Enum constant in enum class net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html" title="enum class in net.emustudio.emulib.application.ui">Dialogs.Answer</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompilerContext.CompiledProgramListener.html#canLoadProgram(net.emustudio.emulib.plugin.compiler.CompiledProgram)" class="member-name-link">canLoadProgram(CompiledProgram)</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompilerContext.CompiledProgramListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/settings/CannotUpdateSettingException.html" class="type-name-link" title="class in net.emustudio.emulib.application.settings">CannotUpdateSettingException</a> - Exception Class in <a href="net/emustudio/emulib/application/settings/package-summary.html">net.emustudio.emulib.application.settings</a></dt>
 <dd>
@@ -427,10 +467,18 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Compile given input file.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram&lt;Payload&gt;</a> - Class in <a href="net/emustudio/emulib/plugin/compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></dt>
+<dd>
+<div class="block">Immutable data from a successful build, independent of the files it produced.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html#%3Cinit%3E(Payload,java.util.OptionalInt,java.util.List,java.util.Map,net.emustudio.emulib.plugin.compiler.SourceCodePosition.ColumnUnit,java.util.List)" class="member-name-link">CompiledProgram(Payload, OptionalInt, List, Map, SourceCodePosition.ColumnUnit, List)</a> - Constructor for class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/CompileException.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler">CompileException</a> - Exception Class in <a href="net/emustudio/emulib/plugin/compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></dt>
 <dd>
-<div class="block">Compilation error at a source position.</div>
+<div class="block">A failed build, optionally associated with a source position.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompileException.html#%3Cinit%3E(java.lang.String)" class="member-name-link">CompileException(String)</a> - Constructor for exception class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompileException.html" title="class in net.emustudio.emulib.plugin.compiler">CompileException</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/CompileException.html#%3Cinit%3E(net.emustudio.emulib.plugin.compiler.SourceCodePosition,java.lang.String)" class="member-name-link">CompileException(SourceCodePosition, String)</a> - Constructor for exception class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompileException.html" title="class in net.emustudio.emulib.plugin.compiler">CompileException</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/CompileException.html#%3Cinit%3E(net.emustudio.emulib.plugin.compiler.SourceCodePosition,java.lang.String,java.lang.Throwable)" class="member-name-link">CompileException(SourceCodePosition, String, Throwable)</a> - Constructor for exception class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompileException.html" title="class in net.emustudio.emulib.plugin.compiler">CompileException</a></dt>
@@ -446,6 +494,14 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/plugin/compiler/Compiler.IncludeReference.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler">Compiler.IncludeReference</a> - Class in <a href="net/emustudio/emulib/plugin/compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></dt>
 <dd>
 <div class="block">A resolved include and the half-open UTF-16 range of its filename in the editor text.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompilerContext.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext&lt;C&gt;</a> - Interface in <a href="net/emustudio/emulib/plugin/compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></dt>
+<dd>
+<div class="block">Publishes successful builds of one payload type from a connected compiler.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompilerContext.CompiledProgramListener.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener&lt;C&gt;</a> - Interface in <a href="net/emustudio/emulib/plugin/compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></dt>
+<dd>
+<div class="block">Determines whether a published program can be loaded and loads it on request.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/CompilerListener.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a> - Interface in <a href="net/emustudio/emulib/plugin/compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></dt>
 <dd>
@@ -525,8 +581,6 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/ui/components/RecordingControls.SessionFactory.html#create()" class="member-name-link">create()</a> - Method in interface net.emustudio.emulib.ui.components.<a href="net/emustudio/emulib/ui/components/RecordingControls.SessionFactory.html" title="interface in net.emustudio.emulib.ui.components">RecordingControls.SessionFactory</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.Factory.html#create(long,net.emustudio.emulib.application.ApplicationApi,net.emustudio.emulib.application.settings.PluginSettings)" class="member-name-link">create(long, ApplicationApi, PluginSettings)</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.Factory.html" title="interface in net.emustudio.emulib.plugin.compiler">AbstractCompiler.Factory</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Compiler.html#createLexer()" class="member-name-link">createLexer()</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Compiler.html" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></dt>
 <dd>
 <div class="block">Creates a lexical analyzer.</div>
@@ -568,6 +622,8 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">An instruction decoder interface.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/application/ContextPool.html#DEFAULT_PORT" class="member-name-link">DEFAULT_PORT</a> - Static variable in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginSetting.html#defaultValue()" class="member-name-link">defaultValue()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.html" title="class in net.emustudio.emulib.plugin">PluginSetting</a></dt>
 <dd>
 <div class="block">Returns a copy of the declared default, or null when the user must enter a value.</div>
@@ -805,13 +861,15 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/ContextPool.html#get(long,java.lang.Class)" class="member-name-link">get(long, Class)</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></dt>
 <dd>
-<div class="block">Get first accessible registered context.</div>
+<div class="block">Gets the first accessible default-port context from another plugin through an ordinary connection.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/application/ContextPool.html#get(long,java.lang.Class,int)" class="member-name-link">get(long, Class, int)</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></dt>
+<dt><a href="net/emustudio/emulib/application/ContextPool.html#get(long,java.lang.Class,java.lang.String)" class="member-name-link">get(long, Class, String)</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></dt>
 <dd>
-<div class="block">Get registered context of a plugin connected to the requesting plugin.</div>
+<div class="block">Resolves another plugin's context through the requesting plugin's explicitly selected local port.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.Block.html#getAddress()" class="member-name-link">getAddress()</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Block.html" title="class in net.emustudio.emulib.io">FileLoader.Block</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/ByteBlock.html#getAddress()" class="member-name-link">getAddress()</a> - Method in class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/ByteBlock.html" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteBlock</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/CPU.html#getAddressSpaceSize()" class="member-name-link">getAddressSpaceSize()</a> - Method in interface net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></dt>
 <dd>
@@ -822,6 +880,12 @@ interface, that can be useful in the programming of the own memory context.</div
 <div class="block">Returns the active computer's live annotations, or null when unavailable.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/settings/PluginSettings.html#getArray(java.lang.String)" class="member-name-link">getArray(String)</a> - Method in interface net.emustudio.emulib.application.settings.<a href="net/emustudio/emulib/application/settings/PluginSettings.html" title="interface in net.emustudio.emulib.application.settings">PluginSettings</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html#getArtifacts()" class="member-name-link">getArtifacts()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a></dt>
+<dd>
+<div class="block">Files actually written by the build.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html#getBlocks()" class="member-name-link">getBlocks()</a> - Method in class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteCode</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/settings/PluginSettings.html#getBoolean(java.lang.String)" class="member-name-link">getBoolean(String)</a> - Method in interface net.emustudio.emulib.application.settings.<a href="net/emustudio/emulib/application/settings/PluginSettings.html" title="interface in net.emustudio.emulib.application.settings">PluginSettings</a></dt>
 <dd>&nbsp;</dd>
@@ -836,6 +900,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html#getColumn()" class="member-name-link">getColumn()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a></dt>
 <dd>
 <div class="block">Gets column</div>
+</dd>
+<dt><a href="net/emustudio/emulib/application/ContextPool.html#getCompiler(long,java.lang.Class)" class="member-name-link">getCompiler(long, Class)</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></dt>
+<dd>
+<div class="block">Gets an accessible compiler context for the given payload type.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/ApplicationApi.html#getContextPool()" class="member-name-link">getContextPool()</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ApplicationApi.html" title="interface in net.emustudio.emulib.application">ApplicationApi</a></dt>
 <dd>
@@ -855,6 +923,8 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Returns BIN/HEX bytes, or a Spectrum data packet (flag, data, checksum) of TAP, TZX 0x10 and TZX 0x11 blocks.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/ByteBlock.html#getData()" class="member-name-link">getData()</a> - Method in class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/ByteBlock.html" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteBlock</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.SpectrumHeader.html#getDataLength()" class="member-name-link">getDataLength()</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.SpectrumHeader.html" title="class in net.emustudio.emulib.io">FileLoader.SpectrumHeader</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/CPU.html#getDebuggerColumns(net.emustudio.emulib.plugin.cpu.Decoder)" class="member-name-link">getDebuggerColumns(Decoder)</a> - Method in interface net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></dt>
@@ -871,11 +941,7 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/ContextPool.html#getDevice(long,java.lang.Class,java.lang.Class)" class="member-name-link">getDevice(long, Class, Class)</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></dt>
 <dd>
-<div class="block">Looks up the first accessible device and checks its declared value types.</div>
-</dd>
-<dt><a href="net/emustudio/emulib/application/ContextPool.html#getDevice(long,java.lang.Class,java.lang.Class,int)" class="member-name-link">getDevice(long, Class, Class, int)</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></dt>
-<dd>
-<div class="block">Looks up a device registered under <a href="net/emustudio/emulib/plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device"><code>DeviceContext</code></a> and checks its declared read and write types.</div>
+<div class="block">Looks up the first accessible device registered under <a href="net/emustudio/emulib/plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device"><code>DeviceContext</code></a> and checks its declared read and write types.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/ApplicationApi.html#getDialogs()" class="member-name-link">getDialogs()</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ApplicationApi.html" title="interface in net.emustudio.emulib.application">ApplicationApi</a></dt>
 <dd>
@@ -884,6 +950,8 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/application/settings/PluginSettings.html#getDouble(java.lang.String)" class="member-name-link">getDouble(String)</a> - Method in interface net.emustudio.emulib.application.settings.<a href="net/emustudio/emulib/application/settings/PluginSettings.html" title="interface in net.emustudio.emulib.application.settings">PluginSettings</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/ui/components/CachedComboBoxModel.html#getElementAt(int)" class="member-name-link">getElementAt(int)</a> - Method in class net.emustudio.emulib.ui.components.<a href="net/emustudio/emulib/ui/components/CachedComboBoxModel.html" title="class in net.emustudio.emulib.ui.components">CachedComboBoxModel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html#getEntryPoint()" class="member-name-link">getEntryPoint()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.html#getExpressionsHelp()" class="member-name-link">getExpressionsHelp()</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging</a></dt>
 <dd>
@@ -902,6 +970,8 @@ interface, that can be useful in the programming of the own memory context.</div
 <div class="block">Gets file name</div>
 </dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.Block.html#getFormat()" class="member-name-link">getFormat()</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Block.html" title="class in net.emustudio.emulib.io">FileLoader.Block</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/Artifact.html#getFormat()" class="member-name-link">getFormat()</a> - Method in class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/Artifact.html" title="class in net.emustudio.emulib.plugin.compiler.payload">Artifact</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/CompilerMessage.html#getFormattedMessage()" class="member-name-link">getFormattedMessage()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompilerMessage.html" title="class in net.emustudio.emulib.plugin.compiler">CompilerMessage</a></dt>
 <dd>&nbsp;</dd>
@@ -953,10 +1023,6 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Get 0-based starting offset in UTF-16 code units (Java String indices).</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#getOutputExtension()" class="member-name-link">getOutputExtension()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompiler</a></dt>
-<dd>
-<div class="block">Output file extension (without dot), used when output path is not given.</div>
-</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Compiler.html#getOutputFileTypes()" class="member-name-link">getOutputFileTypes()</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Compiler.html" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></dt>
 <dd>
 <div class="block">Output file types in preferred order.</div>
@@ -965,6 +1031,16 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.SpectrumHeader.html#getParameter2()" class="member-name-link">getParameter2()</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.SpectrumHeader.html" title="class in net.emustudio.emulib.io">FileLoader.SpectrumHeader</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/Artifact.html#getPath()" class="member-name-link">getPath()</a> - Method in class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/Artifact.html" title="class in net.emustudio.emulib.plugin.compiler.payload">Artifact</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html#getPayload()" class="member-name-link">getPayload()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html#getPayloadClass()" class="member-name-link">getPayloadClass()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompilerContext</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompilerContext.html#getPayloadClass()" class="member-name-link">getPayloadClass()</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompilerContext.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext</a></dt>
+<dd>
+<div class="block">The payload type this context was registered to provide.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/AbstractPlugin.html#getPluginDescriptor()" class="member-name-link">getPluginDescriptor()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/AbstractPlugin.html" title="class in net.emustudio.emulib.plugin">AbstractPlugin</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/Plugin.html#getPluginDescriptor()" class="member-name-link">getPluginDescriptor()</a> - Method in interface net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/Plugin.html" title="interface in net.emustudio.emulib.plugin">Plugin</a></dt>
@@ -1009,12 +1085,18 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Get source file types supported by the compiler.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html#getSourceMappings()" class="member-name-link">getSourceMappings()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html#getSourceName()" class="member-name-link">getSourceName()</a> - Method in class net.emustudio.emulib.plugin.compiler.antlr.<a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">CharArrayCharStream</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html#getSourcePositionColumnUnit()" class="member-name-link">getSourcePositionColumnUnit()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Compiler.html#getSourcePositionColumnUnit()" class="member-name-link">getSourcePositionColumnUnit()</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Compiler.html" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></dt>
 <dd>
 <div class="block">Coordinate convention of this compiler's memory source-position annotations.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html#getSourceTexts()" class="member-name-link">getSourceTexts()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.Block.html#getSpectrumHeader()" class="member-name-link">getSpectrumHeader()</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Block.html" title="class in net.emustudio.emulib.io">FileLoader.Block</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/CPU.html#getStatusPanel()" class="member-name-link">getStatusPanel()</a> - Method in interface net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></dt>
@@ -1121,8 +1203,6 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html#index()" class="member-name-link">index()</a> - Method in class net.emustudio.emulib.plugin.compiler.antlr.<a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">CharArrayCharStream</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/PluginContext.html#index()" class="member-name-link">index()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginContext.html" title="class in net.emustudio.emulib.plugin">PluginContext</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#info(java.lang.String)" class="member-name-link">info(String)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompiler</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/CompilerMessage.Type.html#INFO" class="member-name-link">INFO</a> - Enum constant in enum class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompilerMessage.Type.html" title="enum class in net.emustudio.emulib.plugin.compiler">CompilerMessage.Type</a></dt>
@@ -1143,7 +1223,7 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/IntelHEX.html" class="type-name-link" title="class in net.emustudio.emulib.io">IntelHEX</a> - Class in <a href="net/emustudio/emulib/io/package-summary.html">net.emustudio.emulib.io</a></dt>
 <dd>
-<div class="block">Program code of 16-bit Intel HEX files (I8HEX): built by compilers, written into a file, parsed or loaded into memory.</div>
+<div class="block">Program code of 16-bit Intel HEX files (I8HEX), built by compilers or read from a file.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/io/IntelHEX.html#%3Cinit%3E()" class="member-name-link">IntelHEX()</a> - Constructor for class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/IntelHEX.html" title="class in net.emustudio.emulib.io">IntelHEX</a></dt>
 <dd>&nbsp;</dd>
@@ -1299,10 +1379,14 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Loads an icon from a resource.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/io/IntelHEX.html#loadIntoMemory(net.emustudio.emulib.plugin.memory.MemoryContext)" class="member-name-link">loadIntoMemory(MemoryContext)</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/IntelHEX.html" title="class in net.emustudio.emulib.io">IntelHEX</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#loadProgram(net.emustudio.emulib.plugin.compiler.CompiledProgram)" class="member-name-link">loadProgram(CompiledProgram)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompiler</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/Compiler.html#loadProgram(net.emustudio.emulib.plugin.compiler.CompiledProgram)" class="member-name-link">loadProgram(CompiledProgram)</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Compiler.html" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></dt>
 <dd>
-<div class="block">Writes the program into memory.</div>
+<div class="block">Loads a program published by this compiler through the listener that accepted it.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompilerContext.CompiledProgramListener.html#loadProgram(net.emustudio.emulib.plugin.compiler.CompiledProgram)" class="member-name-link">loadProgram(CompiledProgram)</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompilerContext.CompiledProgramListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginSetting.Type.html#LOCAL_DATE" class="member-name-link">LOCAL_DATE</a> - Enum constant in enum class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginSetting.Type.html#LOCAL_DATE_TIME" class="member-name-link">LOCAL_DATE_TIME</a> - Enum constant in enum class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></dt>
@@ -1422,6 +1506,8 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/plugin/compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a> - package net.emustudio.emulib.plugin.compiler</dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/antlr/package-summary.html">net.emustudio.emulib.plugin.compiler.antlr</a> - package net.emustudio.emulib.plugin.compiler.antlr</dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/package-summary.html">net.emustudio.emulib.plugin.compiler.payload</a> - package net.emustudio.emulib.plugin.compiler.payload</dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/package-summary.html">net.emustudio.emulib.plugin.cpu</a> - package net.emustudio.emulib.plugin.cpu</dt>
 <dd>&nbsp;</dd>
@@ -1550,10 +1636,6 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Sets signal level (TZX 0x2B).</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/compiler/CompilerListener.html#onSourceRead(java.nio.file.Path,java.lang.String)" class="member-name-link">onSourceRead(Path, String)</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a></dt>
-<dd>
-<div class="block">Called during compilation when a source file is read.</div>
-</dd>
 <dt><a href="net/emustudio/emulib/io/TapeListener.html#onStandardData(byte%5B%5D)" class="member-name-link">onStandardData(byte[])</a> - Method in interface net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/TapeListener.html" title="interface in net.emustudio.emulib.io">TapeListener</a></dt>
 <dd>
 <div class="block">Standard-speed ROM data block (TAP block or TZX 0x10): pilot tone (8063 pulses if flag &lt; 0x80, otherwise
@@ -1579,6 +1661,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginDescriptor.Category.html#OTHER" class="member-name-link">OTHER</a> - Enum constant in enum class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/Compiler.html#outputPath(java.nio.file.Path,net.emustudio.emulib.io.FileType)" class="member-name-link">outputPath(Path, FileType)</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Compiler.html" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></dt>
+<dd>
+<div class="block">Resolves an output path using the preferred extension of the selected type.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html#ownerId" class="member-name-link">ownerId</a> - Variable in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a></dt>
 <dd>&nbsp;</dd>
 </dl>
@@ -1712,6 +1798,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Plugin settings (hierarchical key-value store).</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/PluginContext.html#port()" class="member-name-link">port()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginContext.html" title="class in net.emustudio.emulib.plugin">PluginContext</a></dt>
+<dd>
+<div class="block">Returns the explicit port, or empty for a default registration or a first-accessible lookup.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/CompileException.html#position" class="member-name-link">position</a> - Variable in exception class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompileException.html" title="class in net.emustudio.emulib.plugin.compiler">CompileException</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/SleepUtils.html#preciseSleepNanos(long)" class="member-name-link">preciseSleepNanos(long)</a> - Static method in class net.emustudio.emulib.<a href="net/emustudio/emulib/SleepUtils.html" title="class in net.emustudio.emulib">SleepUtils</a></dt>
@@ -1727,6 +1817,12 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/plugin/PluginDescriptor.html#provides()" class="member-name-link">provides()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></dt>
 <dd>
 <div class="block">An absent list means registration can depend on configuration or run-time behavior.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html#publish(net.emustudio.emulib.plugin.compiler.CompiledProgram,java.util.function.Consumer)" class="member-name-link">publish(CompiledProgram, Consumer)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompilerContext</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#publishProgram(net.emustudio.emulib.plugin.compiler.AbstractCompilerContext,net.emustudio.emulib.plugin.compiler.CompiledProgram)" class="member-name-link">publishProgram(AbstractCompilerContext, CompiledProgram)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompiler</a></dt>
+<dd>
+<div class="block">Publishes a successful build through a context owned by this compiler.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html#put(net.emustudio.emulib.application.annotations.MemoryAnnotations.Entry)" class="member-name-link">put(MemoryAnnotations.Entry)</a> - Method in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations</a></dt>
 <dd>&nbsp;</dd>
@@ -1763,7 +1859,7 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#readSource(java.nio.file.Path)" class="member-name-link">readSource(Path)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompiler</a></dt>
 <dd>
-<div class="block">Reads UTF-8 source and reports the exact text to the compilation listeners.</div>
+<div class="block">Reads UTF-8 source and captures the exact content supplied to the compiler.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/ui/Dialogs.html#readString(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">readString(String, String, String)</a> - Method in interface net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/Dialogs.html" title="interface in net.emustudio.emulib.application.ui">Dialogs</a></dt>
 <dd>&nbsp;</dd>
@@ -1795,6 +1891,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Updates the button after capture starts on the Swing event dispatch thread.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/application/ContextPool.html#register(long,java.lang.String,net.emustudio.emulib.plugin.Context,java.lang.Class)" class="member-name-link">register(long, String, Context, Class)</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></dt>
+<dd>
+<div class="block">Registers a context on an explicit port.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/ContextPool.html#register(long,net.emustudio.emulib.plugin.Context,java.lang.Class)" class="member-name-link">register(long, Context, Class)</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></dt>
 <dd>
 <div class="block">Register plugin context.</div>
@@ -1816,6 +1916,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html#release(int)" class="member-name-link">release(int)</a> - Method in class net.emustudio.emulib.plugin.compiler.antlr.<a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">CharArrayCharStream</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html#remove(long,long)" class="member-name-link">remove(long, long)</a> - Method in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html#removeCompiledProgramListener(net.emustudio.emulib.plugin.compiler.CompilerContext.CompiledProgramListener)" class="member-name-link">removeCompiledProgramListener(CompilerContext.CompiledProgramListener)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompilerContext</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/CompilerContext.html#removeCompiledProgramListener(net.emustudio.emulib.plugin.compiler.CompilerContext.CompiledProgramListener)" class="member-name-link">removeCompiledProgramListener(CompilerContext.CompiledProgramListener)</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompilerContext.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#removeCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" class="member-name-link">removeCompilerListener(CompilerListener)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompiler</a></dt>
 <dd>&nbsp;</dd>
@@ -1856,6 +1960,16 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html#replaceOwner(long,java.util.Collection)" class="member-name-link">replaceOwner(long, Collection)</a> - Method in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations</a></dt>
 <dd>
 <div class="block">Replaces all entries for an owner in one atomic update.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html#replacesMemory()" class="member-name-link">replacesMemory()</a> - Method in class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteCode</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html#replacing(java.util.Map)" class="member-name-link">replacing(Map)</a> - Static method in class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteCode</a></dt>
+<dd>
+<div class="block">Creates an image that replaces the writable content of the target memory.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/application/ContextPool.html#requirePortId(java.lang.String)" class="member-name-link">requirePortId(String)</a> - Static method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></dt>
+<dd>
+<div class="block">Validates and returns a context port ID.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginDescriptor.html#requires()" class="member-name-link">requires()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></dt>
 <dd>
@@ -1938,10 +2052,6 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/Unchecked.html#run(net.emustudio.emulib.Unchecked.RunnableWhichCanThrow)" class="member-name-link">run(Unchecked.RunnableWhichCanThrow)</a> - Static method in class net.emustudio.emulib.<a href="net/emustudio/emulib/Unchecked.html" title="class in net.emustudio.emulib">Unchecked</a></dt>
 <dd>
 <div class="block">Runs the action; checked exceptions are rethrown unchanged.</div>
-</dd>
-<dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#runCommandLine(java.lang.String,java.lang.String%5B%5D,net.emustudio.emulib.plugin.compiler.AbstractCompiler.Factory)" class="member-name-link">runCommandLine(String, String[], AbstractCompiler.Factory)</a> - Static method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompiler</a></dt>
-<dd>
-<div class="block">Command-line runner for compilers.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/AccurateFrequencyRunner.html#runNoSleep(java.util.function.Supplier,java.util.function.Supplier)" class="member-name-link">runNoSleep(Supplier, Supplier)</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AccurateFrequencyRunner.html" title="class in net.emustudio.emulib.plugin.cpu">AccurateFrequencyRunner</a></dt>
 <dd>
@@ -2087,6 +2197,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.ColumnUnit.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.compiler">SourceCodePosition.ColumnUnit</a> - Enum Class in <a href="net/emustudio/emulib/plugin/compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></dt>
 <dd>
 <div class="block">Column units for compiler source mappings; adapters translate to UTF-16 using captured text.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#sourceTexts()" class="member-name-link">sourceTexts()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompiler</a></dt>
+<dd>
+<div class="block">Returns the exact source text read during this build.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/SourceToken.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler">SourceToken</a> - Class in <a href="net/emustudio/emulib/plugin/compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></dt>
 <dd>

@@ -100,7 +100,6 @@ provides = []
 
 [[requires]]
 interface = "net.emustudio.emulib.plugin.device.DeviceContext"
-index = -1
 readType = "java.lang.Byte"
 writeType = "java.lang.Byte"
 
@@ -117,7 +116,7 @@ roles. Devices with no declared category appear under **Other**. Add tags for tr
 Declare each static context registration in `provides` and each static lookup in `requires`. Use an empty
 array for a side with no contexts. Omit a list when the contract depends on a setting or on runtime behavior.
 Set `optional = true` on a lookup the plugin can skip when no provider is accessible. See
-[Plugin contexts]({{ site.baseurl }}/plugin_basics/context) for indexes and connection direction, and the
+[Plugin contexts]({{ site.baseurl }}/plugin_basics/context) for named ports and connection direction, and the
 [Context catalog]({{ site.baseurl }}/plugin_basics/context_catalog) for examples. Keep these declarations in sync with
 the plugin's calls to the context pool. See [PluginDescriptor][pluginDescriptor]{:target="_blank"} for the full contract.
 
