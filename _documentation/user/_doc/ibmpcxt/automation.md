@@ -233,7 +233,6 @@ There are no plugin-specific configuration keys for headless operation.
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `enabled` | `true` | Serial port enabled. Type is boolean. |
 | `port` | `"COM1"` | Serial port. Values are `"COM1"`, `"COM2"`. |
 | `mode` | `"TERMINAL"` | Connection. Values are `"TERMINAL"`, `"FILES"`, `"LOOPBACK"`. |
 | `inputFileName` | `""` | Raw input file. Type is string. |
