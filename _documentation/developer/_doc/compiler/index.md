@@ -9,7 +9,7 @@ permalink: /compiler/
 
 # Writing a compiler
 
-A compiler plugin reads source text, writes a program file, and can load the result into the virtual computer.
+A compiler plugin reads source text, writes a program file, and can publish the result for loading into the virtual computer.
 Implement [Compiler][compiler]{:target="_blank"} on a [plugin root]({{ site.baseurl }}/plugin_basics/#plugin-structure).
 Extend [AbstractCompiler][abstractCompiler]{:target="_blank"} to use the standard output-path handling
 and compiler messages.
@@ -17,34 +17,33 @@ and compiler messages.
 1. Return the accepted source file types from `getSourceFileTypes()` and the supported output file types from
    [`getOutputFileTypes()`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.html#getOutputFileTypes%28%29).
    Return a `List<FileType>` in order of preference. Put the default type first and list the preferred extension
-   first for each type. For Intel HEX output, return
-   `List.of(new FileType("Intel HEX", "hex"))`. If you extend `AbstractCompiler`, return the default extension
-   without a dot from `getOutputExtension()`, such as `"hex"`.
+   first for each type. For Intel HEX output, return `List.of(new FileType("Intel HEX", "hex"))`.
 2. In `compile(Path input, Path output)`, read the source, parse it, and check errors before writing output.
    Report errors with a filename, line, and column so the editor can take users to the problem.
-3. If the compiler can load programs, look up the memory context in `initialize()`. For byte output, use
-   `getMemory(pluginID, Byte.class)`. If memory is optional, catch `ContextNotFoundException` and still write
-   the program file.
+3. If the compiler supports loading, register a [CompilerContext][compiler-context]{:target="_blank"} for the
+   payload type. After a successful build, use `publishProgram(context, program)` to publish a
+   [CompiledProgram][compiled-program]{:target="_blank"}. A connected plugin can accept the payload and load it
+   when emuStudio requests it. File output works independently of the connection.
 
 The [Z80 assembler][z80-assembler]{:target="_blank"} uses ANTLR to parse the source. Its passes expand includes and
-macros, resolve labels, check operands, and generate bytes. It writes the resulting
-[`IntelHEX`]({{ site.baseurl }}/plugin_basics/utility_classes#intel-hex-file-generator) to a file, sets the program start
-address, and loads the bytes when it has a memory context.
+macros, resolve labels, check operands, and generate bytes. It writes the chosen output format and publishes a
+`ByteCode` payload with the entry point when available. The memory plugin loads that payload on request.
 
-Use `AbstractCompiler.runCommandLine(...)` if the compiler also runs as a standalone tool. See
-[Incorporating a plugin in emuStudio]({{ site.baseurl }}/plugin_basics/#incorporating-a-plugin-in-emustudio) to package a
-launcher.
+In a standalone launcher, attach a compiler listener to report messages and call
+`compile(Path, Optional<Path>)` on the compiler. Pass `Optional.empty()` to use the default output
+path. Return a failure status on `CompileException`. See the [Z80 launcher][z80-launcher]{:target="_blank"} for an
+example and [Incorporating a plugin in emuStudio]({{ site.baseurl }}/plugin_basics/#incorporating-a-plugin-in-emustudio)
+for packaging.
 
 ## Source reads and debugger mappings
 
 Read the main source file and each include through [`AbstractCompiler.readSource(Path)`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#readSource%28java.nio.file.Path%29).
-It reads UTF-8 and reports the exact text to the application, including line endings. If you implement `Compiler`
-directly, send the same text through `CompilerListener.onSourceRead()`.
+It reads UTF-8 and preserves the exact text, including line endings. Pass the map from `sourceTexts()` to
+`CompiledProgram` with its source mappings. If you implement `Compiler` directly, capture the same path-to-text
+map while reading each file.
 
-After loading the compiled program, publish its source positions through `applicationApi.getAnnotations()`. Use one
-`replaceOwner(pluginID, entries)` call for the full set of mappings. This replaces only your compiler's annotations.
-Keep the previous mappings if compilation fails. The application uses the reported text and new mappings for source
-navigation after a successful compilation and CPU reset.
+The application uses the snapshot's text and source mappings for source navigation after loading and resetting the
+CPU. A failed build leaves the mappings for the loaded program in place.
 
 ### Source-position coordinates
 
@@ -76,6 +75,9 @@ Add token metadata when your language supports these editor features.
 
 [compiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.html
 [abstractCompiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/AbstractCompiler.html
+[compiler-context]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/CompilerContext.html
+[compiled-program]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/CompiledProgram.html
 [lexical-analyzer]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/LexicalAnalyzer.html
 [antlr-lexical-analyzer]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/antlr/AntlrLexicalAnalyzer.html
 [z80-assembler]: https://github.com/emustudio/emuStudio/blob/develop/plugins/compiler/as-z80/src/main/java/net/emustudio/plugins/compiler/asZ80/AssemblerZ80.java
+[z80-launcher]: https://github.com/emustudio/emuStudio/blob/develop/plugins/compiler/as-z80/src/main/java/net/emustudio/plugins/compiler/asZ80/Runner.java
