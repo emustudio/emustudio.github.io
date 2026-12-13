@@ -48,9 +48,8 @@ navigation after a successful compilation and CPU reset.
 
 ### Source-position coordinates
 
-Override `getSourcePositionColumnUnit()` when you publish source positions. Use `CODE_POINT` if the parser counts
-Unicode code points, as the bundled ANTLR assemblers do. Use `UTF16` if it counts Java `String` code units. Use
-one-based line numbers and zero-based columns, with each tab counting as one column.
+Use one-based line numbers and zero-based Unicode code-point columns in `SourceCodePosition`. Each tab counts as
+one column. emuStudio converts source positions to UTF-16 offsets when moving the editor caret.
 
 Use the path of the file that contains the source position, including for errors and annotations in included files.
 A point annotation covers one generated cell. Mark a range if the mapping covers more cells. The application checks
