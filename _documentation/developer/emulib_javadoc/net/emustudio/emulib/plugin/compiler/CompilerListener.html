@@ -57,7 +57,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#onStart()" tabindex="0">onStart()</a></li>
-<li><a href="#onSourceRead(java.nio.file.Path,java.lang.String)" tabindex="0">onSourceRead(Path, String)</a></li>
 <li><a href="#onMessage(net.emustudio.emulib.plugin.compiler.CompilerMessage)" tabindex="0">onMessage(CompilerMessage)</a></li>
 <li><a href="#onFinish()" tabindex="0">onFinish()</a></li>
 </ol>
@@ -105,14 +104,8 @@ loadScripts(document, 'script');</script>
 <div class="block">Called when the compiler emits a message.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#onSourceRead(java.nio.file.Path,java.lang.String)" class="member-name-link">onSourceRead</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;path,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#onStart()" class="member-name-link">onStart</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Called during compilation when a source file is read.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#onStart()" class="member-name-link">onStart</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Called when a compilation begins.</div>
 </div>
 </div>
@@ -135,17 +128,6 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onStart</span>()</div>
 <div class="block">Called when a compilation begins.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="onSourceRead(java.nio.file.Path,java.lang.String)">
-<h3>onSourceRead</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onSourceRead</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;path,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
-<div class="block">Called during compilation when a source file is read. The text is delivered as
-supplied to the parser, including its original line endings.</div>
 </div>
 </section>
 </li>

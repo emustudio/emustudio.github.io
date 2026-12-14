@@ -26,11 +26,11 @@ hex.setNextAddress(0x100); // optional; sparse output can set addresses explicit
 hex.add(program);
 
 hex.generate(Path.of("output-file.hex"));
-hex.loadIntoMemory(memory); // MemoryContext<Byte>
 ```
 
-If the compiler also loads programs into the virtual computer, use the same `IntelHEX` object to write the bytes
-to a `MemoryContext<Byte>`. See [File loaders]({{ site.baseurl }}/plugin_basics/file_loaders) for reading existing files.
+To publish the addressed bytes from a compiler, use `new ByteCode(hex.getCode())` as the payload for its
+[compiled program]({{ site.baseurl }}/compiler/). See [File loaders]({{ site.baseurl }}/plugin_basics/file_loaders)
+for reading and loading existing files.
 
 ## Audio playback
 

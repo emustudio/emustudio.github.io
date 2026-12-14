@@ -10,6 +10,7 @@ net.emustudio.emulib.plugin
 net.emustudio.emulib.plugin.annotations
 net.emustudio.emulib.plugin.compiler
 net.emustudio.emulib.plugin.compiler.antlr
+net.emustudio.emulib.plugin.compiler.payload
 net.emustudio.emulib.plugin.cpu
 net.emustudio.emulib.plugin.debugger
 net.emustudio.emulib.plugin.device

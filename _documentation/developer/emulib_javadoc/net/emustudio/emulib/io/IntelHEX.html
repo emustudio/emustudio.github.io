@@ -66,7 +66,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#setNextAddress(int)" tabindex="0">setNextAddress(int)</a></li>
 <li><a href="#getCode()" tabindex="0">getCode()</a></li>
 <li><a href="#findProgramLocation()" tabindex="0">findProgramLocation()</a></li>
-<li><a href="#loadIntoMemory(net.emustudio.emulib.plugin.memory.MemoryContext)" tabindex="0">loadIntoMemory(MemoryContext)</a></li>
 <li><a href="#generate(java.nio.file.Path)" tabindex="0">generate(Path)</a></li>
 <li><a href="#parse(java.nio.file.Path)" tabindex="0">parse(Path)</a></li>
 </ol>
@@ -87,7 +86,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations">@NotThreadSafe
 </span><span class="modifiers">public class </span><span class="element-name type-name-label">IntelHEX</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Program code of 16-bit Intel HEX files (I8HEX): built by compilers, written into a file, parsed or loaded into memory.
+<div class="block">Program code of 16-bit Intel HEX files (I8HEX), built by compilers or read from a file.
 <p>
 File format is described here: <a href="https://en.wikipedia.org/wiki/Intel_HEX">Intel HEX</a></div>
 </div>
@@ -134,19 +133,14 @@ File format is described here: <a href="https://en.wikipedia.org/wiki/Intel_HEX"
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/NavigableMap.html" title="class or interface in java.util" class="external-link">NavigableMap</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Byte.html" title="class or interface in java.lang" class="external-link">Byte</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCode()" class="member-name-link">getCode</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#loadIntoMemory(net.emustudio.emulib.plugin.memory.MemoryContext)" class="member-name-link">loadIntoMemory</a><wbr>(<a href="../plugin/memory/MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Byte.html" title="class or interface in java.lang" class="external-link">Byte</a>&gt;&nbsp;memory)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Writes the program into memory.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="IntelHEX.html" title="class in net.emustudio.emulib.io">IntelHEX</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#parse(java.nio.file.Path)" class="member-name-link">parse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="IntelHEX.html" title="class in net.emustudio.emulib.io">IntelHEX</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#parse(java.nio.file.Path)" class="member-name-link">parse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Parses an Intel HEX file.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setNextAddress(int)" class="member-name-link">setNextAddress</a><wbr>(int&nbsp;address)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setNextAddress(int)" class="member-name-link">setNextAddress</a><wbr>(int&nbsp;address)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the address where the next byte will be added.</div>
 </div>
 </div>
@@ -228,19 +222,6 @@ File format is described here: <a href="https://en.wikipedia.org/wiki/Intel_HEX"
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the lowest address of the program, or 0 if the program is empty</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="loadIntoMemory(net.emustudio.emulib.plugin.memory.MemoryContext)">
-<h3>loadIntoMemory</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">loadIntoMemory</span><wbr><span class="parameters">(<a href="../plugin/memory/MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Byte.html" title="class or interface in java.lang" class="external-link">Byte</a>&gt;&nbsp;memory)</span></div>
-<div class="block">Writes the program into memory.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>memory</code> - target memory</dd>
 </dl>
 </div>
 </section>

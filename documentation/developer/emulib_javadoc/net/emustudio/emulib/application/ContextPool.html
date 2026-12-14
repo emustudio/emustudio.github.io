@@ -53,15 +53,23 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#DEFAULT_PORT" tabindex="0">DEFAULT_PORT</a></li>
+</ol>
+</li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#requirePortId(java.lang.String)" tabindex="0">requirePortId(String)</a></li>
 <li><a href="#register(long,net.emustudio.emulib.plugin.Context,java.lang.Class)" tabindex="0">register(long, Context, Class)</a></li>
+<li><a href="#register(long,java.lang.String,net.emustudio.emulib.plugin.Context,java.lang.Class)" tabindex="0">register(long, String, Context, Class)</a></li>
 <li><a href="#unregister(long,java.lang.Class)" tabindex="0">unregister(long, Class)</a></li>
-<li><a href="#get(long,java.lang.Class,int)" tabindex="0">get(long, Class, int)</a></li>
+<li><a href="#get(long,java.lang.Class,java.lang.String)" tabindex="0">get(long, Class, String)</a></li>
 <li><a href="#get(long,java.lang.Class)" tabindex="0">get(long, Class)</a></li>
 <li><a href="#getMemory(long,java.lang.Class)" tabindex="0">getMemory(long, Class)</a></li>
-<li><a href="#getDevice(long,java.lang.Class,java.lang.Class,int)" tabindex="0">getDevice(long, Class, Class, int)</a></li>
+<li><a href="#getCompiler(long,java.lang.Class)" tabindex="0">getCompiler(long, Class)</a></li>
 <li><a href="#getDevice(long,java.lang.Class,java.lang.Class)" tabindex="0">getDevice(long, Class, Class)</a></li>
 </ol>
 </li>
@@ -86,44 +94,57 @@ A plugin registers its contexts in its constructor and obtains contexts of other
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#DEFAULT_PORT" class="member-name-link">DEFAULT_PORT</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default &lt;T extends <a href="../plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>&gt;<br>T</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#get(long,java.lang.Class)" class="member-name-link">get</a><wbr>(long&nbsp;pluginID,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>&lt;T extends <a href="../plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>&gt;<br>T</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#get(long,java.lang.Class)" class="member-name-link">get</a><wbr>(long&nbsp;pluginID,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;contextInterface)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Get first accessible registered context.</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Gets the first accessible default-port context from another plugin through an ordinary connection.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>&lt;T extends <a href="../plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>&gt;<br>T</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#get(long,java.lang.Class,int)" class="member-name-link">get</a><wbr>(long&nbsp;pluginID,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#get(long,java.lang.Class,java.lang.String)" class="member-name-link">get</a><wbr>(long&nbsp;pluginID,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;contextInterface,
- int&nbsp;index)</code></div>
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;localPortID)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Get registered context of a plugin connected to the requesting plugin.</div>
+<div class="block">Resolves another plugin's context through the requesting plugin's explicitly selected local port.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default &lt;R,<wbr>W&gt;&nbsp;<a href="../plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext</a><wbr>&lt;R,<wbr>W&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getDevice(long,java.lang.Class,java.lang.Class)" class="member-name-link">getDevice</a><wbr>(long&nbsp;pluginID,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;R&gt;&nbsp;readType,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;W&gt;&nbsp;writeType)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default &lt;C&gt;&nbsp;<a href="../plugin/compiler/CompilerContext.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext</a><wbr>&lt;C&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getCompiler(long,java.lang.Class)" class="member-name-link">getCompiler</a><wbr>(long&nbsp;pluginID,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C&gt;&nbsp;payloadClass)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Looks up the first accessible device and checks its declared value types.</div>
+<div class="block">Gets an accessible compiler context for the given payload type.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>&lt;R,<wbr>W&gt;&nbsp;<a href="../plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext</a><wbr>&lt;R,<wbr>W&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getDevice(long,java.lang.Class,java.lang.Class,int)" class="member-name-link">getDevice</a><wbr>(long&nbsp;pluginID,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getDevice(long,java.lang.Class,java.lang.Class)" class="member-name-link">getDevice</a><wbr>(long&nbsp;pluginID,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;R&gt;&nbsp;readType,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;W&gt;&nbsp;writeType,
- int&nbsp;index)</code></div>
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;W&gt;&nbsp;writeType)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Looks up a device registered under <a href="../plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device"><code>DeviceContext</code></a> and checks its declared read and write types.</div>
+<div class="block">Looks up the first accessible device registered under <a href="../plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device"><code>DeviceContext</code></a> and checks its declared read and write types.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default &lt;C&gt;&nbsp;<a href="../plugin/memory/MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a><wbr>&lt;C&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getMemory(long,java.lang.Class)" class="member-name-link">getMemory</a><wbr>(long&nbsp;pluginID,
@@ -132,11 +153,24 @@ A plugin registers its contexts in its constructor and obtains contexts of other
 <div class="block">Get first accessible memory context with given cell type.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#register(long,net.emustudio.emulib.plugin.Context,java.lang.Class)" class="member-name-link">register</a><wbr>(long&nbsp;pluginID,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#register(long,java.lang.String,net.emustudio.emulib.plugin.Context,java.lang.Class)" class="member-name-link">register</a><wbr>(long&nbsp;pluginID,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;portID,
  <a href="../plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>&nbsp;context,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>&gt;&nbsp;contextInterface)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Registers a context on an explicit port.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#register(long,net.emustudio.emulib.plugin.Context,java.lang.Class)" class="member-name-link">register</a><wbr>(long&nbsp;pluginID,
+ <a href="../plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>&nbsp;context,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>&gt;&nbsp;contextInterface)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Register plugin context.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#requirePortId(java.lang.String)" class="member-name-link">requirePortId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;portId)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1">
+<div class="block">Validates and returns a context port ID.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#unregister(long,java.lang.Class)" class="member-name-link">unregister</a><wbr>(long&nbsp;pluginID,
@@ -153,16 +187,49 @@ A plugin registers its contexts in its constructor and obtains contexts of other
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="DEFAULT_PORT">
+<h3>DEFAULT_PORT</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">DEFAULT_PORT</span></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../constant-values.html#net.emustudio.emulib.application.ContextPool.DEFAULT_PORT">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="requirePortId(java.lang.String)">
+<h3>requirePortId</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">requirePortId</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;portId)</span></div>
+<div class="block">Validates and returns a context port ID.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="register(long,net.emustudio.emulib.plugin.Context,java.lang.Class)">
 <h3>register</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">register</span><wbr><span class="parameters">(long&nbsp;pluginID,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">register</span><wbr><span class="parameters">(long&nbsp;pluginID,
  <a href="../plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>&nbsp;context,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>&gt;&nbsp;contextInterface)</span></div>
 <div class="block">Register plugin context.
@@ -170,7 +237,7 @@ A plugin registers its contexts in its constructor and obtains contexts of other
 Context interface is the "key" under which the context object is registered. Lookup is by exact interface, so
 register memory under <a href="../plugin/memory/MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory"><code>MemoryContext</code></a> for <a href="#getMemory(long,java.lang.Class)"><code>getMemory(long, Class)</code></a>, and devices under <a href="../plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device"><code>DeviceContext</code></a>
 for lookup by their declared value types.
-Contexts registered under the same interface (by any plugin) are indexed from 0 in registration order.</div>
+Registers on <a href="#DEFAULT_PORT"><code>DEFAULT_PORT</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>pluginID</code> - owner plugin ID</dd>
@@ -178,7 +245,24 @@ Contexts registered under the same interface (by any plugin) are indexed from 0 
 <dd><code>contextInterface</code> - context interface implemented by the context object</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if contextInterface is not an interface or context does not implement it</dd>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if the context is already registered</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if the owner already registered a context on the default port and exact interface</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="register(long,java.lang.String,net.emustudio.emulib.plugin.Context,java.lang.Class)">
+<h3>register</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">register</span><wbr><span class="parameters">(long&nbsp;pluginID,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;portID,
+ <a href="../plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>&nbsp;context,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>&gt;&nbsp;contextInterface)</span></div>
+<div class="block">Registers a context on an explicit port. The same context may be registered on distinct ports.</div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the port ID or context interface is invalid</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if the owner already registered a context on this port and exact interface</dd>
 </dl>
 </div>
 </section>
@@ -201,25 +285,19 @@ Contexts registered under the same interface (by any plugin) are indexed from 0 
 </section>
 </li>
 <li>
-<section class="detail" id="get(long,java.lang.Class,int)">
+<section class="detail" id="get(long,java.lang.Class,java.lang.String)">
 <h3>get</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="type-parameters">&lt;T extends <a href="../plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(long&nbsp;pluginID,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;contextInterface,
- int&nbsp;index)</span>
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;localPortID)</span>
                    throws <span class="exceptions"><a href="ContextNotFoundException.html" title="class in net.emustudio.emulib.application">ContextNotFoundException</a></span></div>
-<div class="block">Get registered context of a plugin connected to the requesting plugin.</div>
+<div class="block">Resolves another plugin's context through the requesting plugin's explicitly selected local port.</div>
 <dl class="notes">
-<dt>Type Parameters:</dt>
-<dd><span id="get(long,java.lang.Class,int)-type-param-T"><code>T</code> - context type</span></dd>
-<dt>Parameters:</dt>
-<dd><code>pluginID</code> - requesting plugin ID</dd>
-<dd><code>contextInterface</code> - context interface</dd>
-<dd><code>index</code> - 0-based index of the context object, or -1 for the first accessible one</dd>
-<dt>Returns:</dt>
-<dd>plugin context</dd>
 <dt>Throws:</dt>
-<dd><code><a href="ContextNotFoundException.html" title="class in net.emustudio.emulib.application">ContextNotFoundException</a></code> - if the context does not exist or the plugin is not allowed to get it</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the port ID or context interface is invalid</dd>
+<dd><code><a href="ContextNotFoundException.html" title="class in net.emustudio.emulib.application">ContextNotFoundException</a></code> - if no connected registration matches</dd>
+<dd><code><a href="AmbiguousContextException.html" title="class in net.emustudio.emulib.application">AmbiguousContextException</a></code> - if more than one connected registration matches</dd>
 </dl>
 </div>
 </section>
@@ -228,10 +306,10 @@ Contexts registered under the same interface (by any plugin) are indexed from 0 
 <section class="detail" id="get(long,java.lang.Class)">
 <h3>get</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="type-parameters">&lt;T extends <a href="../plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(long&nbsp;pluginID,
+<div class="member-signature"><span class="type-parameters">&lt;T extends <a href="../plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(long&nbsp;pluginID,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;contextInterface)</span>
-                           throws <span class="exceptions"><a href="ContextNotFoundException.html" title="class in net.emustudio.emulib.application">ContextNotFoundException</a></span></div>
-<div class="block">Get first accessible registered context. Same as <code>get(pluginID, contextInterface, -1)</code>.</div>
+                   throws <span class="exceptions"><a href="ContextNotFoundException.html" title="class in net.emustudio.emulib.application">ContextNotFoundException</a></span></div>
+<div class="block">Gets the first accessible default-port context from another plugin through an ordinary connection.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><span id="get(long,java.lang.Class)-type-param-T"><code>T</code> - context type</span></dd>
@@ -269,29 +347,23 @@ Contexts registered under the same interface (by any plugin) are indexed from 0 
 </section>
 </li>
 <li>
-<section class="detail" id="getDevice(long,java.lang.Class,java.lang.Class,int)">
-<h3>getDevice</h3>
+<section class="detail" id="getCompiler(long,java.lang.Class)">
+<h3>getCompiler</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="type-parameters">&lt;R,<wbr>W&gt;</span>&nbsp;<span class="return-type"><a href="../plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext</a>&lt;R,<wbr>W&gt;</span>&nbsp;<span class="element-name">getDevice</span><wbr><span class="parameters">(long&nbsp;pluginID,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;R&gt;&nbsp;readType,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;W&gt;&nbsp;writeType,
- int&nbsp;index)</span>
-                            throws <span class="exceptions"><a href="ContextNotFoundException.html" title="class in net.emustudio.emulib.application">ContextNotFoundException</a></span></div>
-<div class="block">Looks up a device registered under <a href="../plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device"><code>DeviceContext</code></a> and checks its declared read and write types.
-Use the device-specific interface to look up endpoints with parameterized value types.</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="type-parameters">&lt;C&gt;</span>&nbsp;<span class="return-type"><a href="../plugin/compiler/CompilerContext.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext</a>&lt;C&gt;</span>&nbsp;<span class="element-name">getCompiler</span><wbr><span class="parameters">(long&nbsp;pluginID,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C&gt;&nbsp;payloadClass)</span>
+                                    throws <span class="exceptions"><a href="ContextNotFoundException.html" title="class in net.emustudio.emulib.application">ContextNotFoundException</a></span></div>
+<div class="block">Gets an accessible compiler context for the given payload type.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
-<dd><span id="getDevice(long,java.lang.Class,java.lang.Class,int)-type-param-R"><code>R</code> - read value type</span></dd>
-<dd><span id="getDevice(long,java.lang.Class,java.lang.Class,int)-type-param-W"><code>W</code> - write value type</span></dd>
+<dd><span id="getCompiler(long,java.lang.Class)-type-param-C"><code>C</code> - payload type</span></dd>
 <dt>Parameters:</dt>
 <dd><code>pluginID</code> - requesting plugin ID</dd>
-<dd><code>readType</code> - expected read value class</dd>
-<dd><code>writeType</code> - expected write value class</dd>
-<dd><code>index</code> - index in device registration order, or -1 for the first accessible device</dd>
+<dd><code>payloadClass</code> - expected payload class</dd>
 <dt>Returns:</dt>
-<dd>the accessible device with the specified value types</dd>
+<dd>compiler context for the requested payload type</dd>
 <dt>Throws:</dt>
-<dd><code><a href="ContextNotFoundException.html" title="class in net.emustudio.emulib.application">ContextNotFoundException</a></code> - if the device is unavailable or either declared value type differs</dd>
+<dd><code><a href="ContextNotFoundException.html" title="class in net.emustudio.emulib.application">ContextNotFoundException</a></code> - if no accessible compiler context provides this payload type</dd>
 </dl>
 </div>
 </section>
@@ -300,14 +372,24 @@ Use the device-specific interface to look up endpoints with parameterized value 
 <section class="detail" id="getDevice(long,java.lang.Class,java.lang.Class)">
 <h3>getDevice</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="type-parameters">&lt;R,<wbr>W&gt;</span>&nbsp;<span class="return-type"><a href="../plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext</a>&lt;R,<wbr>W&gt;</span>&nbsp;<span class="element-name">getDevice</span><wbr><span class="parameters">(long&nbsp;pluginID,
+<div class="member-signature"><span class="type-parameters">&lt;R,<wbr>W&gt;</span>&nbsp;<span class="return-type"><a href="../plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext</a>&lt;R,<wbr>W&gt;</span>&nbsp;<span class="element-name">getDevice</span><wbr><span class="parameters">(long&nbsp;pluginID,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;R&gt;&nbsp;readType,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;W&gt;&nbsp;writeType)</span>
-                                    throws <span class="exceptions"><a href="ContextNotFoundException.html" title="class in net.emustudio.emulib.application">ContextNotFoundException</a></span></div>
-<div class="block">Looks up the first accessible device and checks its declared value types.</div>
+                            throws <span class="exceptions"><a href="ContextNotFoundException.html" title="class in net.emustudio.emulib.application">ContextNotFoundException</a></span></div>
+<div class="block">Looks up the first accessible device registered under <a href="../plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device"><code>DeviceContext</code></a> and checks its declared read and write types.
+Use the device-specific interface to look up endpoints with parameterized value types.</div>
 <dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="getDevice(long,java.lang.Class,java.lang.Class)-type-param-R"><code>R</code> - read value type</span></dd>
+<dd><span id="getDevice(long,java.lang.Class,java.lang.Class)-type-param-W"><code>W</code> - write value type</span></dd>
+<dt>Parameters:</dt>
+<dd><code>pluginID</code> - requesting plugin ID</dd>
+<dd><code>readType</code> - expected read value class</dd>
+<dd><code>writeType</code> - expected write value class</dd>
+<dt>Returns:</dt>
+<dd>the accessible device with the specified value types</dd>
 <dt>Throws:</dt>
-<dd><code><a href="ContextNotFoundException.html" title="class in net.emustudio.emulib.application">ContextNotFoundException</a></code></dd>
+<dd><code><a href="ContextNotFoundException.html" title="class in net.emustudio.emulib.application">ContextNotFoundException</a></code> - if the device is unavailable or either declared value type differs</dd>
 </dl>
 </div>
 </section>

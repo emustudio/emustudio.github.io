@@ -8,7 +8,7 @@ permalink: /ibmpcxt/pc-serial
 
 # Device PC Serial Port
 
-The PC serial port provides IBM PC/XT software with an emulated 8250 UART. The bundled preset connects COM1 and COM2 to separate VT100 terminals.
+The PC serial port provides IBM PC/XT software with an emulated 8250 UART. Each serial port is active when included in the virtual computer. The bundled preset connects COM1 and COM2 to separate VT100 terminals.
 
 ![8250 UART soldered to a serial interface card]({{ site.baseurl }}/assets/ibmpcxt/8250-uart.jpg)
 
@@ -27,27 +27,24 @@ The PC serial port provides IBM PC/XT software with an emulated 8250 UART. The b
 
 Open **Show settings…** for the selected serial port. For terminal mode, use the connected VT100 window to interact with the guest program.
 
-<figure class="guide-screenshot" style="--screenshot-width: 575px">
+<figure class="guide-screenshot" style="--screenshot-width: 439px">
   <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-serial-settings.png" alt="Serial port settings for COM1 with terminal, file, and loopback options">
-  <span class="circle" style="left: 13%; top: 18%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 89%; top: 34%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 89%; top: 46%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 89%; top: 65%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 88%; top: 88%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 85%; top: 12%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 85%; top: 27%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 72%; top: 50%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 80%; top: 88%;" aria-hidden="true">4</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **Enabled**. Turn this UART on or off. |
-| <span class="circle">2</span> | **Serial port**. Choose COM1 or COM2. |
-| <span class="circle">3</span> | **Connection**. Select Terminal, Files, or Loopback. |
-| <span class="circle">4</span> | **Raw input and output files**. Set the byte streams for Files mode. |
-| <span class="circle">5</span> | **Save**. Save the settings and reopen the computer. |
+| <span class="circle">1</span> | **Serial port**. Choose COM1 or COM2. |
+| <span class="circle">2</span> | **Connection**. Select Terminal, Files, or Loopback. |
+| <span class="circle">3</span> | **Raw input and output files**. Set the byte streams for Files mode. |
+| <span class="circle">4</span> | **Save**. Save the settings and reopen the computer. |
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `enabled` | `true` | Enable the UART. |
 | `port` | `"COM1"` | Select `"COM1"` or `"COM2"`. |
 | `mode` | `"TERMINAL"` | Select `"TERMINAL"`, `"FILES"`, or `"LOOPBACK"`. |
 | `inputFileName` | Empty | Optional raw input file used in Files mode. |

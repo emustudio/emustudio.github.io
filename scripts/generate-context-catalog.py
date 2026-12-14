@@ -80,14 +80,18 @@ def describe_jars(distribution):
     return jars, definitions
 
 
-def lookup_example(interface, required):
-    name = interface.rsplit(".", 1)[-1]
+def source_type_name(binary_name):
+    return binary_name.rsplit(".", 1)[-1].replace("$", ".")
+
+
+def lookup_example(name, required):
     requirement = required[0] if required else {}
-    index = requirement.get("index", -1)
-    suffix = f", {index}" if index >= 0 else ""
+    port = requirement.get("port")
     pool = "applicationApi.getContextPool()"
+    if port is not None:
+        return f'{name} context = {pool}.get(pluginID, {name}.class, "{port}");'
     if name == "MemoryContext" and requirement.get("cellType"):
-        cell = requirement["cellType"].rsplit(".", 1)[-1]
+        cell = source_type_name(requirement["cellType"])
         return (
             f"MemoryContext<{cell}> context = {pool}.getMemory(pluginID, {cell}.class);"
         )
@@ -96,10 +100,10 @@ def lookup_example(interface, required):
         and requirement.get("readType")
         and requirement.get("writeType")
     ):
-        read = requirement["readType"].rsplit(".", 1)[-1]
-        write = requirement["writeType"].rsplit(".", 1)[-1]
-        return f"DeviceContext<{read}, {write}> context = {pool}.getDevice(pluginID, {read}.class, {write}.class{suffix});"
-    return f"{name} context = {pool}.get(pluginID, {name}.class{suffix});"
+        read = source_type_name(requirement["readType"])
+        write = source_type_name(requirement["writeType"])
+        return f"DeviceContext<{read}, {write}> context = {pool}.getDevice(pluginID, {read}.class, {write}.class);"
+    return f"{name} context = {pool}.get(pluginID, {name}.class);"
 
 
 def catalog(distribution, guide):
@@ -123,7 +127,7 @@ def catalog(distribution, guide):
     ):
         (artifact,) = definitions[interface]
         kind, filename = artifact.split("/", 1)
-        name = interface.rsplit(".", 1)[-1]
+        name = source_type_name(interface)
         source_path = interface.replace(".", "/").split("$")[0] + ".java"
         api_path = (
             "emulib_javadoc/" + interface.replace(".", "/").replace("$", ".") + ".html"
@@ -147,7 +151,7 @@ def catalog(distribution, guide):
 
         for direction in ("provides", "requires", "notes"):
             entries[direction].sort(
-                key=lambda row: (row["plugin"].casefold(), row.get("index", -1))
+                key=lambda row: (row["plugin"].casefold(), row.get("port", ""))
             )
             for row in entries[direction]:
                 row["dependency"] = (
@@ -171,7 +175,7 @@ def catalog(distribution, guide):
             "jar": artifact,
             "reference": link,
             "dependency": dependency,
-            "example": lookup_example(interface, required),
+            "example": lookup_example(name, required),
             **entries,
         }
 
