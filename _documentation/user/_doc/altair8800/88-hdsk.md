@@ -49,6 +49,32 @@ MITS mode shows four units, each with a removable (`R`) and fixed (`F`) platter:
 | <span class="circle">3</span> | **Geometry and position**. Read the selected disk’s parameters and current position. |
 | <span class="circle">4</span> | **Mounted image**. Read the path and protection state of the selected image. |
 
+## Copy CP/M files
+
+Select a mounted image in the **88-HDSK** window. In **CP/M files**, select the format that matches the guest.
+
+| Format | Image geometry | Guest |
+|---|---|---|
+| **MITS CP/M 2.2** | 4,988,928 bytes, 406 cylinders, two surfaces, 24 sectors per surface per cylinder, 256 bytes per sector | [Mike Douglas's 88-HDSK CP/M 2.2](https://deramp.com/downloads/altair/software/hard_disk/CPM/) |
+| **SIMH CP/M 2.2 (8 MiB)** | 8 MiB, 2,048 tracks, 32 sectors per track, 128 bytes per sector | [AltairZ80 CP/M 2.2](https://schorn.ch/altair_4.php) |
+
+![88-HDSK CP/M file list with two files selected and the refresh, download, upload, and delete toolbar]({{ site.baseurl }}/assets/altair8800/88-hdsk-cpm-files.png){: loading="lazy" }
+
+The list shows each file's CP/M user area. Use Ctrl+Click or Shift+Click to select multiple files.
+
+| Toolbar action | What it does |
+|---|---|
+| **Refresh CP/M files** | Read the mounted image again after the guest changes the directory. |
+| **Download selected files** | Copy the selection to a host folder. Files from user area 0 go directly into the folder. Other files go into a folder named for their user area, such as `user-1`. Existing host files are kept. |
+| **Upload files from host** | Choose one or more files with CP/M 8.3 names. Uploads go to user area 0 and keep any existing file with the same name. |
+| **Delete selected files** | Delete the selected files from their listed user areas after confirmation. |
+
+To upload or delete, pause the CPU at the CP/M prompt. Resume and warm boot CP/M with Ctrl+C before using the changed disk in the guest. Read-only mounts allow browsing and downloading.
+
+To start with an empty CP/M disk, open **Show settings…**, select a drive or platter, and click **Create CP/M image**. In SIMH mode, set the drive to 32 sectors per track and 128 bytes per sector first. Click **Save** to mount the new image, then select its format in **CP/M files**.
+
+For example, after uploading `HELLO.TXT`, use `TYPE B:HELLO.TXT` when the MITS guest uses the fixed platter as drive B:. With the standard SIMH CP/M 2.2 guest, the first 88-HDSK image is drive I:, so use `TYPE I:HELLO.TXT`.
+
 ## Command packet
 
 Write one command byte followed by its packet bytes to port `FDh`. Read the same port for the command result.
@@ -206,7 +232,7 @@ Set these keys in the existing `[DEVICE.settings]` table for `88-hdsk` in the co
 | `image0` … `image15` | Omitted (drive unmounted) | File path | Startup image: SIMH uses drives 0–15 and creates missing files; MITS uses platter slots 0–7 and requires an existing image of exactly 4,988,928 bytes
 | `sectorSize0` … `sectorSize15` | 128 | 128, 256, 512, 1024 | Physical sector size in bytes; SIMH only
 | `sectorsPerTrack0` … `sectorsPerTrack15` | 32 | 1–255 | Physical sectors per track; SIMH only
-| `readOnly0` … `readOnly7` | `false` | `true`, `false` | Write protection for MITS platter slots; ignored in SIMH mode
+| `readOnly0` … `readOnly15` | `false` | `true`, `false` | Write protection for SIMH drives 0–15 or MITS platter slots 0–7
 |---
 
 Relative paths resolve against the host working directory. GUI mounts apply to the current session. Use the settings dialog or edit the computer configuration for
