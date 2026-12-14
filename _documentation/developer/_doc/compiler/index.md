@@ -69,7 +69,7 @@ Add token metadata when your language supports these editor features.
 | Editor feature | What to provide |
 |---|---|
 | Indent a block | Mark its boundaries with `Token.BLOCK_START` and `Token.BLOCK_END`. |
-| Navigate to a declaration | Mark it with `Token.SYMBOL_DEFINITION` and return its name without the trailing colon. |
+| Highlight a declaration | Return `Token.LABEL`. Keep the trailing colon in an address label so the debugger can use it as a fold boundary. |
 | Toggle comments | Return the opening delimiter and any closing delimiter from `getLineCommentStartAndEnd()`. |
 | Open an included file | Return an `IncludeReference` from `Compiler.findIncludes(Path, String)`. Give the filename's UTF-16 range and resolve it using the same rules as compilation. |
 
