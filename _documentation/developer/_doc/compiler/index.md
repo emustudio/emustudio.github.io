@@ -47,9 +47,8 @@ CPU. A failed build leaves the mappings for the loaded program in place.
 
 ### Source-position coordinates
 
-Override `getSourcePositionColumnUnit()` when you publish source positions. Use `CODE_POINT` if the parser counts
-Unicode code points, as the bundled ANTLR assemblers do. Use `UTF16` if it counts Java `String` code units. Use
-one-based line numbers and zero-based columns, with each tab counting as one column.
+Use one-based line numbers and zero-based Unicode code-point columns in `SourceCodePosition`. Each tab counts as
+one column. emuStudio converts source positions to UTF-16 offsets when moving the editor caret.
 
 Use the path of the file that contains the source position, including for errors and annotations in included files.
 A point annotation covers one generated cell. Mark a range if the mapping covers more cells. The application checks
@@ -69,7 +68,7 @@ Add token metadata when your language supports these editor features.
 | Editor feature | What to provide |
 |---|---|
 | Indent a block | Mark its boundaries with `Token.BLOCK_START` and `Token.BLOCK_END`. |
-| Navigate to a declaration | Mark it with `Token.SYMBOL_DEFINITION` and return its name without the trailing colon. |
+| Highlight a declaration | Return `Token.LABEL`. Keep the trailing colon in an address label so the debugger can use it as a fold boundary. |
 | Toggle comments | Return the opening delimiter and any closing delimiter from `getLineCommentStartAndEnd()`. |
 | Open an included file | Return an `IncludeReference` from `Compiler.findIncludes(Path, String)`. Give the filename's UTF-16 range and resolve it using the same rules as compilation. |
 
