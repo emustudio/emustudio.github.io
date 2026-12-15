@@ -12,24 +12,42 @@ reading_page: true
 <div class="jumbotron">
   <h1>Download emuStudio</h1>
   <p>
-    emuStudio {{ release.version }} is the latest release, with launchers for Linux and Windows.
+    emuStudio {{ release.version }} is the latest stable release.
   </p>
   {% include download.html %}
 </div>
 
-## Installation & run
+## Install and launch
 
-Unpack the TAR or ZIP archive into a directory you can write to. It contains the computer config files, plugin JARs, and examples
-for that release.
+### ZIP and TAR archives
 
-Install Java 11 or later, then run the launcher from the unpacked directory:
+Install Java 11 or later, then unpack the archive into a directory you can write to. Use the TAR archive on Linux
+to preserve executable permissions. Run the launcher from the unpacked directory.
 
 - On Linux, run <code class="download-launcher">./emuStudio</code>.
 
 - On Windows, run <code class="download-launcher">emuStudio.bat</code>.
 
-On macOS, [build the native app from source](https://github.com/emustudio/emuStudio/blob/develop/README.md#building-and-contributing)
-on an Apple Silicon or Intel Mac, then open <code class="download-launcher">emuStudio.app</code>.
+### Packages with bundled Java
+
+Check the assets for your version on [GitHub Releases](https://github.com/emustudio/emuStudio/releases).
+Use these steps when a package is available for your platform.
+
+- **Linux portable archive.** Extract the archive and run `emuStudio/bin/emuStudio`. The same launcher accepts
+  terminal commands such as `automation --help`.
+- **Linux Flatpak.** When emuStudio is available on Flathub, install it from your software center or run
+  `flatpak install flathub net.emustudio.emuStudio`. To install a downloaded bundle, run
+  `flatpak install --user FILE.flatpak`, replacing `FILE.flatpak` with its filename. Launch emuStudio from the app menu.
+- **Windows.** Run the EXE installer and open emuStudio from the Start menu. To open a computer config file from
+  File Explorer, choose emuStudio from **Open with**.
+- **macOS.** Open the DMG that matches your Mac (Apple Silicon or Intel), then drag emuStudio into Applications
+  and open it from Finder. For an unnotarized build, follow
+  [Apple's first-launch guidance](https://support.apple.com/en-us/102445).
+
+On macOS, you can also [build the native app from source](https://github.com/emustudio/emuStudio/blob/develop/README.md#building-and-contributing).
+
+See [Examples and media]({{ site.baseurl }}/documentation/user/application/#examples-and-media) for where each package
+keeps your working copies.
 
 ## Software for virtual computers {#software-for-emulated-computers}
 

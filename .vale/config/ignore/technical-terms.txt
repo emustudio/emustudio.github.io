@@ -14,6 +14,7 @@ datasheet
 Didaktik
 Edigen
 Esc
+Flatpak
 framebuffer
 gamepad
 Gradle

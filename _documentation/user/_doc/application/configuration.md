@@ -12,9 +12,20 @@ permalink: /application/configuration-file
 
 Use `emuStudio.toml` for application settings and the computer config files in `config/` for individual virtual computers. Set the configuration and plugin roots when you need a separate profile or plugin installation.
 
-emuStudio reads application settings from `emuStudio.toml` at startup. By default it uses the current working directory;
-run the launcher from the extracted installation directory to use its settings. The schema and source editors write
-their preferences back to this file while emuStudio is running.
+emuStudio reads `emuStudio.toml` at startup. The schema and source editors save their preferences to that file.
+
+Packages with bundled Java save application settings and computer config files in your account after the first
+desktop launch.
+
+| Platform | Default settings folder |
+|---|---|
+| Linux portable archive | `$XDG_CONFIG_HOME/emustudio`, usually `~/.config/emustudio` |
+| Linux Flatpak | `~/.var/app/net.emustudio.emuStudio/config/emustudio` |
+| Windows | `%APPDATA%\emuStudio` |
+| macOS | `~/Library/Application Support/emuStudio` |
+
+Command-line runs use the bundled settings until the first desktop launch creates your own copies. The ZIP and TAR
+releases without bundled Java use the settings in the unpacked folder.
 
 ## Configuration and plugin roots
 
@@ -25,9 +36,9 @@ Set separate roots for application settings and plugins to use portable profiles
 | Configuration | `--config-dir DIR` | `EMUSTUDIO_CONFIG_DIR` | `emuStudio.toml` and computer config files in `config/` |
 | Plugins | `--plugins-dir DIR` | `EMUSTUDIO_PLUGINS_DIR` | `compiler/`, `cpu/`, `memory/`, and `device/` plugin directories |
 
-For each root, the command-line option takes precedence over its environment variable. If neither is set, emuStudio
-uses the current working directory. Relative plugin paths in a computer configuration resolve below the plugin root;
-absolute paths remain unchanged. You can also use these options after the `automation` subcommand.
+For each root, the command-line option takes precedence over its environment variable. By default, emuStudio uses the
+settings folder above and loads plugins from the package. Relative plugin paths in a computer configuration resolve
+below the plugin root. You can also use these options after `automation`.
 
 Each computer configuration is stored in its own computer config file in `config/`. Manage its plugins and connections with the
 [Open virtual computer dialog]({{ site.baseurl }}/application/opening-computer) or the

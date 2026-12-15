@@ -18,10 +18,23 @@ See [Logging]({{ '/application/logging' | relative_url }}) for startup and plugi
 
 ## Install and launch emuStudio
 
-1. [Download emuStudio](/download/) and unpack the archive. Use TAR on Linux to preserve execution permissions.
-2. Install Java 11 or later.
-3. Run the launcher from the unpacked directory. Run `./emuStudio` on Linux or `emuStudio.bat` on Windows.
-4. Select a virtual computer when the chooser opens.
+Follow the [installation steps for your package](/download/#install-and-launch). Select a virtual computer when the
+chooser opens.
+
+## Examples and media
+
+On the first desktop launch from a package with bundled Java, emuStudio copies `examples/` and `media/` into the
+`emuStudio` folder under Documents. Open and edit the copies there. Updates preserve your existing files. On Windows,
+emuStudio uses your current Documents location, including a redirected folder.
+If you use Flatpak, put your own source and media files in the same folder so emuStudio can open them.
+
+The original files stay with the package. Look in the Windows installation folder, in `Contents/Resources/`
+inside the macOS app, or in `emuStudio/lib/app/` in the portable Linux archive. The Flatpak keeps its originals
+in `/app/share/emustudio/` inside the sandbox. The ZIP and TAR releases without bundled Java keep the originals in
+the unpacked archive.
+
+On Linux, look under `/usr/share/emustudio/` for a distribution package or `/usr/local/share/emustudio/` for a local
+system installation.
 
 ## Command-line arguments
 
