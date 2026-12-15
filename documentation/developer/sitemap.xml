@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
+<loc>https://www.emustudio.net/documentation/developer/compiler/ast/</loc>
+</url>
+<url>
 <loc>https://www.emustudio.net/documentation/developer/plugin_basics/context</loc>
 </url>
 <url>
@@ -19,6 +22,9 @@
 <loc>https://www.emustudio.net/documentation/developer/getting_started/documenting</loc>
 </url>
 <url>
+<loc>https://www.emustudio.net/documentation/developer/compiler/editor/</loc>
+</url>
+<url>
 <loc>https://www.emustudio.net/documentation/developer/cpu/engine</loc>
 </url>
 <url>
@@ -26,6 +32,9 @@
 </url>
 <url>
 <loc>https://www.emustudio.net/documentation/developer/getting_started/gitflow</loc>
+</url>
+<url>
+<loc>https://www.emustudio.net/documentation/developer/compiler/grammar/</loc>
 </url>
 <url>
 <loc>https://www.emustudio.net/documentation/developer/plugin_basics/</loc>
@@ -52,10 +61,22 @@
 <loc>https://www.emustudio.net/documentation/developer/plugin_basics/loading</loc>
 </url>
 <url>
+<loc>https://www.emustudio.net/documentation/developer/compiler/output/</loc>
+</url>
+<url>
+<loc>https://www.emustudio.net/documentation/developer/compiler/pipeline/</loc>
+</url>
+<url>
 <loc>https://www.emustudio.net/documentation/developer/cpu/rootclass</loc>
 </url>
 <url>
 <loc>https://www.emustudio.net/documentation/developer/cpu/runstate</loc>
+</url>
+<url>
+<loc>https://www.emustudio.net/documentation/developer/compiler/setup/</loc>
+</url>
+<url>
+<loc>https://www.emustudio.net/documentation/developer/compiler/testing/</loc>
 </url>
 <url>
 <loc>https://www.emustudio.net/documentation/developer/plugin_basics/utility_classes</loc>
