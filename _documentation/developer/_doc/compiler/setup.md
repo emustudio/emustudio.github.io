@@ -64,6 +64,7 @@ apply from: "$rootDir/gradle/conventions/antlr-compiler-conventions.gradle"
 Put the [grammar files]({{ site.baseurl }}/compiler/grammar/) under `src/main/antlr` and the hand-written
 Java classes in `src/main/java/example/miniz80`. The shared convention gives the generated classes the
 same package and generates the lexer, parser, and visitors before Java compilation.
+The MiniZ80 examples use the Java 11 toolchain configured by that convention.
 
 Set `pluginClass = "example.miniz80.MiniZ80Compiler"` in the descriptor. In that class, return
 `List.of(new FileType("Assembly source", "asm"))` from `getSourceFileTypes()` and Intel HEX from

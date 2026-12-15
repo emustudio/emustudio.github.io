@@ -20,7 +20,8 @@ For `start: jr done`, make one line with a label named `start` and a jump that r
 Keep the reference unresolved until after assigning addresses. Give both the reference and the instruction a
 position so errors can point to the operand and debugger mappings can point to the instruction.
 
-Put these classes in `src/main/java/example/miniz80`. This example groups the small AST in one file.
+Put these Java 11 classes in `src/main/java/example/miniz80`. Each node stores its values in final fields.
+This example groups the small AST in one file.
 The [bundled Z80 assembler][z80-ast]{:target="_blank"} groups its larger AST by instructions, expressions,
 and directives.
 
@@ -34,24 +35,84 @@ import java.util.Optional;
 import net.emustudio.emulib.plugin.compiler.SourceCodePosition;
 
 final class Ast {
-    record Program(List<Line> lines) {
-        Program {
-            lines = List.copyOf(lines);
+    static final class Program {
+        final List<Line> lines;
+
+        Program(List<Line> lines) {
+            this.lines = List.copyOf(lines);
         }
     }
 
-    record Line(Optional<Symbol> label, Optional<Statement> statement) {}
-    record Symbol(String name, SourceCodePosition position) {}
-    record NumberLiteral(int value, SourceCodePosition position) {}
+    static final class Line {
+        final Optional<Symbol> label;
+        final Optional<Statement> statement;
 
-    sealed interface Statement permits Origin, DataByte, Jump, Halt {
-        SourceCodePosition position();
+        Line(Optional<Symbol> label, Optional<Statement> statement) {
+            this.label = label;
+            this.statement = statement;
+        }
     }
 
-    record Origin(NumberLiteral address, SourceCodePosition position) implements Statement {}
-    record DataByte(NumberLiteral value, SourceCodePosition position) implements Statement {}
-    record Jump(Symbol target, SourceCodePosition position) implements Statement {}
-    record Halt(SourceCodePosition position) implements Statement {}
+    static final class Symbol {
+        final String name;
+        final SourceCodePosition position;
+
+        Symbol(String name, SourceCodePosition position) {
+            this.name = name;
+            this.position = position;
+        }
+    }
+
+    static final class NumberLiteral {
+        final int value;
+        final SourceCodePosition position;
+
+        NumberLiteral(int value, SourceCodePosition position) {
+            this.value = value;
+            this.position = position;
+        }
+    }
+
+    abstract static class Statement {
+        final SourceCodePosition position;
+
+        Statement(SourceCodePosition position) {
+            this.position = position;
+        }
+    }
+
+    static final class Origin extends Statement {
+        final NumberLiteral address;
+
+        Origin(NumberLiteral address, SourceCodePosition position) {
+            super(position);
+            this.address = address;
+        }
+    }
+
+    static final class DataByte extends Statement {
+        final NumberLiteral value;
+
+        DataByte(NumberLiteral value, SourceCodePosition position) {
+            super(position);
+            this.value = value;
+        }
+    }
+
+    static final class Jump extends Statement {
+        final Symbol target;
+
+        Jump(Symbol target, SourceCodePosition position) {
+            super(position);
+            this.target = target;
+        }
+    }
+
+    static final class Halt extends Statement {
+        Halt(SourceCodePosition position) {
+            super(position);
+        }
+    }
 }
 ```
 
@@ -69,6 +130,7 @@ package example.miniz80;
 import java.nio.file.Path;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import net.emustudio.emulib.Numbers;
 import net.emustudio.emulib.plugin.compiler.CompileException;
@@ -83,7 +145,7 @@ final class CreateProgramVisitor extends MiniZ80ParserBaseVisitor<Ast.Statement>
     }
 
     Ast.Program create(MiniZ80Parser.ProgramContext program) {
-        return new Ast.Program(program.line().stream().map(this::line).toList());
+        return new Ast.Program(program.line().stream().map(this::line).collect(Collectors.toList()));
     }
 
     private Ast.Line line(MiniZ80Parser.LineContext context) {

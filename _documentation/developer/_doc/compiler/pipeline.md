@@ -60,36 +60,45 @@ import java.util.TreeMap;
 import net.emustudio.emulib.plugin.compiler.CompileException;
 
 final class MiniAssembler {
-    private record PlacedStatement(int address, Ast.Statement statement) {}
+    private static final class PlacedStatement {
+        final int address;
+        final Ast.Statement statement;
+
+        PlacedStatement(int address, Ast.Statement statement) {
+            this.address = address;
+            this.statement = statement;
+        }
+    }
 
     static NavigableMap<Integer, Byte> assemble(Ast.Program program) {
         Map<String, Integer> symbols = new HashMap<>();
         var statements = new ArrayList<PlacedStatement>();
         int address = 0;
 
-        for (Ast.Line line : program.lines()) {
-            if (line.label().isPresent()) {
-                Ast.Symbol label = line.label().get();
+        for (Ast.Line line : program.lines) {
+            if (line.label.isPresent()) {
+                Ast.Symbol label = line.label.get();
                 if (address > 0xFFFF) {
-                    throw new CompileException(label.position(), "Label is outside the address space");
+                    throw new CompileException(label.position, "Label is outside the address space");
                 }
-                if (symbols.putIfAbsent(label.name(), address) != null) {
-                    throw new CompileException(label.position(), "Duplicate label: " + label.name());
+                if (symbols.putIfAbsent(label.name, address) != null) {
+                    throw new CompileException(label.position, "Duplicate label: " + label.name);
                 }
             }
 
-            if (line.statement().isEmpty()) {
+            if (line.statement.isEmpty()) {
                 continue;
             }
-            Ast.Statement statement = line.statement().get();
-            if (statement instanceof Ast.Origin origin) {
-                address = checkedValue(origin.address(), 0xFFFF);
+            Ast.Statement statement = line.statement.get();
+            if (statement instanceof Ast.Origin) {
+                Ast.Origin origin = (Ast.Origin) statement;
+                address = checkedValue(origin.address, 0xFFFF);
                 continue;
             }
 
             int size = statement instanceof Ast.Jump ? 2 : 1;
             if (address + size > 0x10000) {
-                throw new CompileException(statement.position(), "Statement exceeds the address space");
+                throw new CompileException(statement.position, "Statement exceeds the address space");
             }
             statements.add(new PlacedStatement(address, statement));
             address += size;
@@ -97,37 +106,47 @@ final class MiniAssembler {
 
         var code = new TreeMap<Integer, Byte>();
         for (PlacedStatement placed : statements) {
-            byte[] bytes = switch (placed.statement()) {
-                case Ast.DataByte data -> new byte[] {(byte) checkedValue(data.value(), 0xFF)};
-                case Ast.Jump jump -> new byte[] {0x18, displacement(jump, placed.address(), symbols)};
-                case Ast.Halt halt -> new byte[] {0x76};
-                case Ast.Origin origin -> throw new IllegalStateException("ORG has no encoding");
-            };
+            byte[] bytes = encode(placed, symbols);
             for (int i = 0; i < bytes.length; i++) {
-                if (code.putIfAbsent(placed.address() + i, bytes[i]) != null) {
-                    throw new CompileException(placed.statement().position(), "Output overlaps earlier bytes");
+                if (code.putIfAbsent(placed.address + i, bytes[i]) != null) {
+                    throw new CompileException(placed.statement.position, "Output overlaps earlier bytes");
                 }
             }
         }
         return code;
     }
 
-    private static int checkedValue(Ast.NumberLiteral literal, int max) {
-        if (literal.value() < 0 || literal.value() > max) {
-            throw new CompileException(literal.position(), "Value must be between 0 and " + max);
+    private static byte[] encode(PlacedStatement placed, Map<String, Integer> symbols) {
+        Ast.Statement statement = placed.statement;
+        if (statement instanceof Ast.DataByte) {
+            Ast.DataByte data = (Ast.DataByte) statement;
+            return new byte[] {(byte) checkedValue(data.value, 0xFF)};
         }
-        return literal.value();
+        if (statement instanceof Ast.Jump) {
+            return new byte[] {0x18, displacement((Ast.Jump) statement, placed.address, symbols)};
+        }
+        if (statement instanceof Ast.Halt) {
+            return new byte[] {0x76};
+        }
+        throw new IllegalStateException("Statement has no encoding: " + statement.getClass().getSimpleName());
+    }
+
+    private static int checkedValue(Ast.NumberLiteral literal, int max) {
+        if (literal.value < 0 || literal.value > max) {
+            throw new CompileException(literal.position, "Value must be between 0 and " + max);
+        }
+        return literal.value;
     }
 
     private static byte displacement(Ast.Jump jump, int address, Map<String, Integer> symbols) {
-        Ast.Symbol target = jump.target();
-        Integer destination = symbols.get(target.name());
+        Ast.Symbol target = jump.target;
+        Integer destination = symbols.get(target.name);
         if (destination == null) {
-            throw new CompileException(target.position(), "Undefined label: " + target.name());
+            throw new CompileException(target.position, "Undefined label: " + target.name);
         }
         int displacement = (short) (destination - (address + 2));
         if (displacement < -128 || displacement > 127) {
-            throw new CompileException(target.position(), "Relative jump is out of range");
+            throw new CompileException(target.position, "Relative jump is out of range");
         }
         return (byte) displacement;
     }
