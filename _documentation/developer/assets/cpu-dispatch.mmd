@@ -1,0 +1,38 @@
+---
+config:
+  theme: neutral
+  htmlLabels: false
+  deterministicIds: true
+  flowchart:
+    curve: linear
+    padding: 12
+    nodeSpacing: 20
+    rankSpacing: 14
+---
+flowchart TB
+    accTitle: CPU interpreter dispatch techniques
+    accDescr: Switch and opcode-table dispatch return to central code between instructions. With token and direct threading, the current handler jumps to the next handler.
+
+    subgraph switch["Centralized switch"]
+        direction LR
+        caseA["Case A"] --> central["Return to loop<br/>Switch on B"] --> caseB["Case B"]
+    end
+
+    subgraph opcode["Opcode table"]
+        direction LR
+        callA["Handler A"] --> table["Return to loop<br/>Call table[B]"] --> callB["Handler B"]
+    end
+
+    subgraph token["Token threading"]
+        direction LR
+        tokenA["Handler A"] --> lookup["Read token B<br/>Look up table[B]"] -->|jump| tokenB["Handler B"]
+    end
+
+    subgraph direct["Direct threading"]
+        direction LR
+        directA["Handler A"] --> address["Read address<br/>from stream"] -->|jump| directB["Handler B"]
+    end
+
+    switch ~~~ opcode ~~~ token ~~~ direct
+    classDef centralized fill:#e8e8e8,stroke:#555
+    class central,table centralized

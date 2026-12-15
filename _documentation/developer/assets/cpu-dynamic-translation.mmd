@@ -1,0 +1,20 @@
+---
+config:
+  theme: neutral
+  htmlLabels: false
+  deterministicIds: true
+  flowchart:
+    curve: linear
+    padding: 12
+    nodeSpacing: 20
+    rankSpacing: 22
+---
+flowchart TB
+    accTitle: Dynamic translation and block reuse
+    accDescr: Look up a translated block by guest PC, mapping, and CPU mode. A hit runs the cached block. A miss decodes guest instructions, emits host code, caches the block, and then runs it.
+
+    lookup["Look up block by guest PC,<br/>mapping, and CPU mode"] --> cached{"Cached block?"}
+    cached -->|Hit| run["Run block"]
+    cached -->|Miss| translate["Decode guest instructions,<br/>emit host code, and cache block"]
+    translate --> run
+    run --> report["Report guest PC<br/>and stop reason"]
