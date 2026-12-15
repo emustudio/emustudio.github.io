@@ -1,0 +1,34 @@
+---
+config:
+  theme: neutral
+  htmlLabels: false
+  deterministicIds: true
+  layout: elk
+  elk:
+    mergeEdges: true
+    nodePlacementStrategy: BRANDES_KOEPF
+    nodePlacementAlignment: BALANCED
+  flowchart:
+    curve: linear
+    padding: 11
+    nodeSpacing: 14
+    rankSpacing: 36
+---
+flowchart TB
+    accTitle: Software techniques for executing a guest instruction set
+    accDescr: CPU emulation branches into interpretation and binary translation. Interpretation includes decode and dispatch, predecoding, and direct, indirect, or token threading. Translation can be static or dynamic.
+
+    cpu("CPU emulation") --- interpreter("Interpretation") & translator("Binary translation")
+    interpreter --- decode("Decode and<br/>dispatch") & predecode("Decode in<br/>advance") & thread("Threaded<br/>dispatch")
+    translator --- static("Static<br/>Before execution") & dynamic("Dynamic<br/>At run time")
+    thread --- direct("Direct") & indirect("Indirect") & token("Token")
+
+    classDef topNode fill:#324761,stroke:#324761,color:#fff,font-weight:600
+    classDef family fill:#e0e9f4,stroke:#617892,color:#17283d,font-weight:600
+    classDef technique fill:#f1f5f9,stroke:#93a4b8,color:#17283d
+    classDef variant fill:#fff,stroke:#93a4b8,color:#17283d
+    class cpu topNode
+    class interpreter,translator family
+    class decode,predecode,thread,static,dynamic technique
+    class direct,indirect,token variant
+    linkStyle default fill:none,stroke:#63758a,stroke-width:1.6px

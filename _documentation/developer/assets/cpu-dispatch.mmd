@@ -3,36 +3,31 @@ config:
   theme: neutral
   htmlLabels: false
   deterministicIds: true
-  flowchart:
-    curve: linear
-    padding: 12
-    nodeSpacing: 20
-    rankSpacing: 14
+  block:
+    padding: 14
 ---
-flowchart TB
-    accTitle: CPU interpreter dispatch techniques
-    accDescr: Switch and opcode-table dispatch return to central code between instructions. With token and direct threading, the current handler jumps to the next handler.
+block
+    columns 4
+    switch["Centralized<br/>switch"] caseA("Case A") choose("Shared loop<br/>switches on B") caseB("Case B")
+    opcode["Opcode<br/>table"] callA("Handler A") table("Shared loop<br/>calls table[B]") callB("Handler B")
+    token["Token<br/>threading"] tokenA("Handler A") lookup("Look up B<br/>by token") tokenB("Handler B")
+    indirect["Indirect<br/>threading"] indirectA("Handler A") entry("Read B's address<br/>from its entry") indirectB("Handler B")
+    direct["Direct<br/>threading"] directA("Handler A") address("Read B's address<br/>from the stream") directB("Handler B")
 
-    subgraph switch["Centralized switch"]
-        direction LR
-        caseA["Case A"] --> central["Return to loop<br/>Switch on B"] --> caseB["Case B"]
-    end
+    caseA --> choose
+    choose --> caseB
+    callA --> table
+    table --> callB
+    tokenA --> lookup
+    lookup --> tokenB
+    indirectA --> entry
+    entry --> indirectB
+    directA --> address
+    address --> directB
 
-    subgraph opcode["Opcode table"]
-        direction LR
-        callA["Handler A"] --> table["Return to loop<br/>Call table[B]"] --> callB["Handler B"]
-    end
-
-    subgraph token["Token threading"]
-        direction LR
-        tokenA["Handler A"] --> lookup["Read token B<br/>Look up table[B]"] -->|jump| tokenB["Handler B"]
-    end
-
-    subgraph direct["Direct threading"]
-        direction LR
-        directA["Handler A"] --> address["Read address<br/>from stream"] -->|jump| directB["Handler B"]
-    end
-
-    switch ~~~ opcode ~~~ token ~~~ direct
-    classDef centralized fill:#e8e8e8,stroke:#555
-    class central,table centralized
+    classDef technique fill:#324761,stroke:#324761,color:#fff,font-weight:600
+    classDef dispatch fill:#e0e9f4,stroke:#617892,color:#17283d
+    classDef handler fill:#f1f5f9,stroke:#93a4b8,color:#17283d
+    class switch,opcode,token,indirect,direct technique
+    class choose,table,lookup,entry,address dispatch
+    class caseA,caseB,callA,callB,tokenA,tokenB,indirectA,indirectB,directA,directB handler

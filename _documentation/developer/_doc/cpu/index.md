@@ -30,23 +30,23 @@ in the accumulator and the text in the debugger.
 
 ## Choose an execution technique
 
-Start with the behavior the virtual computer needs. The execution technique determines how the engine selects and
-runs operations. The timing model determines when a connected device sees them. A table-driven interpreter can use
-either instruction totals or bus-cycle timing.
+Choose how to execute guest instructions, where to advance guest time, and what the virtual computer must expose
+to the debugger. You can make these decisions independently. The bundled 8080 and Z80 both interpret instructions
+with opcode tables. The 8080 Run loop reports instruction totals to devices, while the Z80 advances guest time at
+bus accesses and internal cycles.
 
-| Technique | When to use it | Where to implement it |
-|:----------|:---------------|:----------------------|
-| Centralized switch dispatch | An instruction set is small or you are bringing up the first instructions. | In the engine, switch on the opcode from a byte or instruction object, as BrainDuck and RAM do. |
-| Opcode-table dispatch | There are many opcodes, including prefix groups. | In the engine, index a table and call the selected handler, as the bundled 8080 and Z80 do. |
-| Threaded dispatch | Profiling shows substantial overhead in a native interpreter's central dispatch loop. | In the native engine, let each handler jump to the next handler. Keep the same instruction boundaries at the plugin interface. |
-| Cycle-level interpreter | Video, interrupts, or a shared bus depend on the order and timing of individual accesses. | In the engine's memory and I/O helpers, advance the guest clock at the access boundaries, as the Z80 does. |
-| Decode caching and instruction fusion | Repeated decoding or dispatch takes measurable time. | Cache decoded operations or combine safe sequences into a single operation, as BrainDuck does. |
-| Dynamic binary translation | Profiling shows enough time spent interpreting repeated code to justify generating code at runtime. | Keep an interpreter for Step and put translation and cache management behind the same CPU plugin entry points. |
+![Software techniques for running a guest CPU. Interpretation includes decode and dispatch, decoding in advance, and direct, indirect, or token threading. Binary translation can happen before execution or at runtime.]({{ site.baseurl }}/assets/cpu-execution-techniques.svg)
 
-The [engine guide]({{ site.baseurl }}/cpu/engine) shows what each approach must preserve. Use
-[Profiling a CPU emulator]({{ site.baseurl }}/cpu/profiling) to find which part of the engine limits performance. Add
-[optional machine debugging]({{ site.baseurl }}/cpu/debugging) when you need watches, guest-access recording, or
-observed instruction flow.
+An interpreter calls existing handlers. It can decode instructions as it goes, cache decoded fields for reuse, or
+dispatch by jumping from one handler to the next. A binary translator generates code from guest instructions before
+they run or when they are first encountered. An engine can interpret rarely used code, translate frequently executed
+blocks, and keep the same Run and Step operations at the plugin boundary.
+
+Start with [decode and dispatch]({{ site.baseurl }}/cpu/engine#fetch-decode-and-execute). BrainDuck and RAM show
+how to select a handler with a switch. When you need higher throughput, use the
+[profiling decision table]({{ site.baseurl }}/cpu/profiling#choose-an-emulation-technique-from-the-profile) to
+choose a technique based on where the engine spends time. Add [optional machine debugging]({{ site.baseurl }}/cpu/debugging)
+when you need watches, guest-access recording, or observed instruction flow.
 
 ## Testing instructions
 

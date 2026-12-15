@@ -3,18 +3,30 @@ config:
   theme: neutral
   htmlLabels: false
   deterministicIds: true
+  layout: elk
   flowchart:
     curve: linear
-    padding: 12
-    nodeSpacing: 20
-    rankSpacing: 22
+    padding: 10
+    nodeSpacing: 30
+    rankSpacing: 26
 ---
 flowchart TB
-    accTitle: Dynamic translation and block reuse
-    accDescr: Look up a translated block by guest PC, mapping, and CPU mode. A hit runs the cached block. A miss decodes guest instructions, emits host code, caches the block, and then runs it.
+    accTitle: Cached dynamic translation dispatcher
+    accDescr: At a guest execution boundary, service due events and check for interrupts. Look up or translate the block, execute within the guest cycle budget, and report the resulting PC, elapsed cycles, and stop reason.
 
-    lookup["Look up block by guest PC,<br/>mapping, and CPU mode"] --> cached{"Cached block?"}
-    cached -->|Hit| run["Run block"]
-    cached -->|Miss| translate["Decode guest instructions,<br/>emit host code, and cache block"]
+    boundary("Service due events<br/>and check interrupts") --> lookup("Look up block by PC,<br/>mapping, and CPU mode")
+    lookup --> cached{"Cache hit?"}
+    cached -->|Yes| run("Execute within<br/>guest cycle budget")
+    cached -->|No| translate("Decode, emit, and<br/>cache new block")
     translate --> run
-    run --> report["Report guest PC<br/>and stop reason"]
+    run --> report("Report guest PC,<br/>cycles, and stop reason")
+
+    classDef boundaryStyle fill:#324761,stroke:#324761,color:#fff
+    classDef decision fill:#fff,stroke:#617892,color:#17283d,font-weight:600
+    classDef budget fill:#e0e9f4,stroke:#617892,color:#17283d,font-weight:600
+    classDef operation fill:#f1f5f9,stroke:#93a4b8,color:#17283d
+    class boundary,report boundaryStyle
+    class lookup,translate operation
+    class cached decision
+    class run budget
+    linkStyle default fill:none,stroke:#63758a,stroke-width:1.6px

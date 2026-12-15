@@ -262,36 +262,47 @@ number of emulated guest instructions.
 
 ## Choose an emulation technique from the profile
 
-Choose the simplest technique that meets the measured budget and preserves the guest behavior your virtual computer
-needs. Use the same guest work to compare candidates. The dispatch and timing choices are independent, so a CPU
-can use opcode-table dispatch with bus-cycle timing.
+### Calculate the budget and experiment threshold
 
-| What the profile or timing test shows | Technique to choose | What to verify |
-|:--------------------------------------|:--------------------|:---------------|
-| The CPU meets its budget and dispatch takes little time, or a switch dispatch prototype is as fast as the alternatives for this instruction set. | **Centralized switch dispatch** for a new interpreter. Keep the current working dispatch for an existing engine. | A representative guest mix meets the speed and latency targets. Time spent in the frequency runner while it maintains the configured clock is expected. |
-| Selecting handlers or decoding opcode groups takes measurable time, and an indexed lookup reduces that cost in the Java engine. | **Opcode-table dispatch**, with separate tables for prefix groups as needed. | Compare switch and table versions with the same handlers. Check all encodings, including prefixes and unsupported opcodes. |
-| A native interpreter spends significant CPU time at its central dispatch site, and opcode bytes must remain the executable representation. | **Token threading**. Jump from each handler using a lookup of the next opcode token. | Wall time and host cycles per guest instruction improve on the same program. Keep guest fetch side effects and debugger stops. Use branch counters as supporting evidence. |
-| Native token threading still spends measurable time looking up the next handler, and code runs repeatedly from stable guest bytes. | **Direct threading**. Prepare a stream of handler addresses and operands. | Include the time to build and invalidate the stream. Verify writes, bank switches, and debugger edits update the executable representation. |
-| Fetch and decode dominate but handler selection is cheap. The same addresses and instruction bytes recur. | **Decode caching**. Reuse decoded opcodes, operands, and lengths. | Count cache hits and misses separately from timing. Check that the cache pays for the added lookup and sees changed bytes. |
-| Repeated short sequences account for many dispatches, and combining their operations preserves observable effects. | **Instruction fusion**. Combine the measured sequence into one handler. | Count the original guest instructions. Compare guest cycles, faults, breakpoints, memory effects, and single-step behavior with the interpreter. |
-| Repeated longer blocks remain expensive after interpreter improvements, and their reuse can repay code generation. | **Dynamic binary translation**. Compile one common block shape first. | Measure translation and execution separately, then include both in end-to-end runs. Verify cache invalidation and guest state on block exits. |
-| Instruction totals produce correct device behavior, and per-cycle callbacks are costly in the profile. | **Instruction-level timing** if device and interrupt tests pass at instruction boundaries. | Guest cycle totals and device output match. Retain intermediate timing where a device observes it. |
-| A guest fails a bus, interrupt, or video timing test even though instruction cycle totals agree. | **Bus-cycle or clock-level interpretation**, using smaller internal operations when execution must pause between phases. | Compare an ordered trace of accesses and cycle numbers with the hardware requirements. Check the paced run after adding the required timing. |
-| Memory mapping, allocations, recording, or device calls dominate below dispatch. | **Keep the current CPU technique** and fix the expensive path shown in the profile. | The full virtual computer improves with the required devices and capture mode enabled. |
+Treat the cutoffs as starting heuristics. Compare equal guest work. Count synchronous device and debugger work
+toward the budget, excluding pacing waits. For hot spots, count each CPU sample once.
 
-Estimate how much the measured cost can affect the whole run. If decoding accounts for 25% of CPU time and a cache
-cuts that part in half, the estimated speedup is `1 / (0.75 + 0.25 / 2) ≈ 1.14×` before cache overhead. Use the
-experiment to measure the actual result. A larger win may come from the memory or device path.
+| Measure | Calculation | Starting rule |
+|:--------|:------------|:--------------|
+| Load per guest interval | `host work (ns) / (10⁹ × guest cycles / guest Hz)` | Aim for 95th-percentile load `≤ 0.80`. Above `1.00`, the interval misses its deadline. |
+| Candidate gain | `1 − candidate median / baseline median` | Alternate versions over at least five fresh runs each. Aim for `max(5%, 2 × relative noise)`. |
+| Relative noise | `median(abs(baseline run − baseline median)) / baseline median` | Repeat if timings drift or overlap substantially. |
+| Estimated gain | `p × (1 − 1/s)` for CPU time share `p` and local speedup `s` | Halving a `25%` hot spot saves `12.5%` of total CPU time before overhead. |
 
-For dynamic translation, divide the cost of translating a block by the time saved each time it runs. If
-translation takes `100,000 ns` and the block drops from `400 ns` interpreted to `150 ns` translated, it takes
-`100,000 / (400 − 150) = 400` executions to break even before lookup and invalidation costs. A workload that
-reuses the block less often favors the interpreter for that block.
+At 3.5 MHz, 70,000 guest cycles give a 20 ms budget. At 17 ms of host work, load is `0.85`. Save 1 ms to reach `0.80`.
 
-Before adopting a new engine path, run the same guest program through the reference and candidate. Compare final
-state, ordered memory and device accesses, elapsed guest cycles, stop reasons, and recorded instruction boundaries
-where the virtual computer exposes them. Then repeat the normal paced run to confirm the improvement addresses
-the original symptom.
+### Match the measurements to a technique
+
+Shares below are percentages of CPU samples. Dispatch share measures handler selection itself.
+
+| Measured signal | Technique to try | Compare or verify |
+|:----------------|:-----------------|:------------------|
+| Load `≤ 0.80` and dispatch `< 15%`. | **Centralized switch dispatch** for a new engine. Keep existing dispatch if it meets the budget. | Load on the slowest representative workload. |
+| Java opcode selection `≥ 15%`. | **Opcode-table dispatch**. | Switch vs. table with identical handlers. |
+| Native dispatch `≥ 20%` with opcode tokens. | **Token threading**. | Host time and branch misses per guest instruction. |
+| Hot token lookup and repeated execution of stable code. | **Direct threading**, or **indirect threading** if shared entries reduce stream updates. | Build, update, and execute time combined. |
+| Repeated decoding `≥ 15%` and hit rate above break-even. | **Decode caching**. | Lookup, miss, and invalidation cost. |
+| Flag work `≥ 10%` and `≥ 50%` of produced flags overwritten before a read. | **Lazy flag evaluation**. | Deferred cost and flag values at guest and debugger reads. |
+| One short sequence covers `≥ 10%` of guest instructions without overlapping occurrences. | **Instruction fusion**. | Time per original guest instruction. |
+| Runtime compilation misses the startup budget and reachable code and mappings are known ahead of time. | **Static binary translation**. | Startup with loading, validation, and fallback. |
+| Hot blocks execute at least `2×` their break-even count per cache lifetime. | **Dynamic binary translation**. | Translation cost and state at block exits. |
+| Device tests pass with instruction totals and per-cycle callbacks account for `≥ 10%`. | **Instruction-level timing**. | Guest cycle totals and device output. |
+| A reproducible timing mismatch occurs between instruction boundaries. | **Bus-cycle or clock-level timing**. | Access order and guest cycle numbers. |
+| Dispatch gain falls below the threshold and memory, devices, or recording dominate. | **Keep the CPU technique** and optimize the measured path. | Paced run with the required devices and recording mode. |
+
+### Calculate cache and translation break-even
+
+| Experiment | Break-even calculation | Worked example |
+|:-----------|:-----------------------|:---------------|
+| Decode cache | `hit rate = (lookup + insertion + invalidation) / (decode avoided + insertion)`. Lookup and invalidation are per attempt, insertion per miss, and decode avoided per hit. | Decode `12 ns`, lookup `3 ns`, insertion `5 ns`, invalidation `1 ns`. Break-even is `9 / 17 ≈ 53%` hits. |
+| Dynamic translation | `executions = (translation + cleanup) / (interpreted time − translated time)`. Translated time includes lookup and guards and must be lower. | Build and cleanup `100,000 ns`, interpreter `400 ns`, translated `150 ns`. Break-even is `400` executions. Aim for `800` before eviction or invalidation. |
+
+Check guest state, access order, cycle counts, and debugger stops. Confirm the gain and budget in the normal paced run.
 
 [jcmd]: https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html
 [jmc]: https://openjdk.org/projects/jmc/

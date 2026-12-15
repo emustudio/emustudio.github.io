@@ -69,6 +69,12 @@ Even parity      00h contains zero set bits
 The handler returns seven guest cycles. In the [bundled 8080 engine][engine-8080]{:target="_blank"}, `I_ADI`
 computes the same flags with a lookup table and reads through the engine's bus helper.
 
+Computing flags in the handler gives you a reference implementation. If profiling shows that flag computation
+costs enough to optimize, try lazy evaluation. Store the operation, operands, result, and any flags the operation
+preserves. A following jump that tests zero only needs the zero flag. Compute pending flags before any instruction
+overwrites the information you still need, and supply their correct values when the guest, debugger, or interrupt
+entry sequence reads the flag register. Keep those observation boundaries when fusing or translating instructions.
+
 ## Centralized switch dispatch
 
 Use a `switch` to select a handler when the opcode set is small. The [RAM engine][engine-ram]{:target="_blank"}
@@ -90,25 +96,42 @@ When adding an opcode to either plugin, update the table, the engine handler, an
 The table selects executable code. Edigen supplies the mnemonic and instruction length for the debugger listing.
 Test both against the same encoding. See [Instruction decoder]({{ site.baseurl }}/cpu/disassembler).
 
+### Decode a prefixed Z80 instruction
+
+In the two-byte form of `RES b,r`, `CBh` selects the CB table. The highest two bits of the next byte are
+`10` for `RES`. The following three bits select which bit to clear, and the lowest three bits select the operand.
+
+![Two-byte Z80 RES encoding, numbered from bit 7 to bit 0 in each byte. The first byte is the hexadecimal CB prefix. In the second byte, bits 7 and 6 are 10, bits 5 to 3 select the bit to clear, and bits 2 to 0 select the operand.]({{ site.baseurl }}/assets/z80-res-encoding.svg)
+
+For `CB 86`, the second byte is `10000110` in binary. The bit field is `000` and the operand field is `110`, so
+the CPU clears bit 0 of the byte addressed by `HL`. With `CB 80`, operand code `000` selects register `B`.
+Both entries call `I_RES_N_R` in the [bundled Z80 dispatch table][dispatch-z80]{:target="_blank"}. The handler
+extracts `(opcode >>> 3) & 7` and `opcode & 7`, then clears the requested bit with `value & ~(1 << bit)`. It preserves
+the flags and accounts for memory accesses when the operand is `(HL)`. The `DD CB` and `FD CB` forms use their own
+tables and consume an index displacement before the final opcode.
+
 ## Threaded dispatch
 
-In a threaded interpreter, each instruction handler ends by selecting and jumping to the next handler. The guest
-instruction stream can be represented in two ways. [Dispatch techniques][dispatch-techniques]{:target="_blank"}
-and the [GCC reference for label addresses][gcc-labels]{:target="_blank"} show the underlying control transfers.
+In a threaded interpreter, each instruction handler ends by selecting and jumping to the next handler. The
+representation of the instruction stream determines how it finds that handler. See
+[Dispatch techniques][dispatch-techniques]{:target="_blank"} and the
+[direct and indirect threading examples][gforth-threading]{:target="_blank"}.
 
 | Variant | What the instruction stream holds | What a handler does next |
 |:--------|:----------------------------------|:-------------------------|
 | Token threading | Opcodes or compact indices into a handler table. | Read the next token, look up its handler address, and jump to it. |
+| Indirect threading | References to entries containing handler addresses. | Read the next entry's address, load the handler address from it, and jump. |
 | Direct threading | Handler addresses and decoded operands. | Read the next handler address from the stream and jump to it. |
 
 The arrows show how the host gets from guest instruction A to guest instruction B. Switch dispatch and opcode-table
 dispatch revisit one central branch or call site. Threaded dispatch places the jump in the instruction handler.
 
-![Four dispatch paths from instruction A to B. Switch and opcode-table dispatch return to a central loop. Token threading looks up the next handler, and direct threading reads its address from the stream.]({{ site.baseurl }}/assets/cpu-dispatch.svg)
+![Dispatch paths from instruction A to B. Switch and opcode-table dispatch return to a central loop. Token, indirect, and direct threading jump to the next handler using a table lookup, an entry reference, or a handler address.]({{ site.baseurl }}/assets/cpu-dispatch.svg)
 
 A native engine can implement these jumps with GNU C's computed `goto`. For direct threading, build the separate
 stream from guest memory and retain a mapping back to guest addresses. Guest writes and debugger edits must invalidate
-affected entries. Use this representation wherever the engine can preserve observable instruction fetches.
+affected entries. Use this representation wherever the engine can preserve observable instruction fetches. See the
+[GCC reference for label addresses][gcc-labels]{:target="_blank"}.
 
 To integrate a threaded engine, give it a Run entry point with a bounded instruction or cycle budget. Check for
 interrupts, pause, breakpoints, and tracing at guest instruction boundaries. Return the resulting guest PC and
@@ -134,18 +157,26 @@ target supports that behavior.
 
 ## Emulating accurate timing
 
-Use guest cycles to advance the virtual computer and host time to pace Run. Convert frequency to cycles per second
-to calculate the target elapsed time.
+Use guest cycles to advance the CPU and devices along one virtual timeline. At each execution boundary, let devices
+process events due by that guest time. Check for eligible interrupts before fetching the next instruction. A halted CPU
+can still receive a timer interrupt, so keep advancing the devices while the CPU waits for an interrupt. If your model
+knows the next event and the guest has no work before then, it can advance directly to that event.
+
+Use a separate host clock to pace Run. Calculate an accumulated deadline from the start of the timing interval,
+so time spent executing the instructions counts toward their wall-clock duration.
 
 ```text
 guest time (seconds) = elapsed guest cycles / clock frequency (Hz)
+host deadline        = host start time + guest time (seconds)
 
 4 cycles / 3,500,000 Hz = 0.000001143 seconds ≈ 1.14 microseconds
 3,500 cycles / 3,500,000 Hz = 0.001 seconds = 1 millisecond
 ```
 
-After 3,500 guest cycles at 3.5 MHz, the Run loop should be about one millisecond into that run. If it is ahead,
-the frequency runner waits. The virtual computer still advances by the same 3,500 cycles.
+After 3,500 guest cycles at 3.5 MHz, the target host time is one millisecond after the interval started. If the
+engine reaches that point after 0.7 milliseconds, it has 0.3 milliseconds left to wait. If it arrives late, it
+continues without waiting. In emuStudio, `AccurateFrequencyRunner` uses time slots for host pacing, while the CPU
+engine reports elapsed guest cycles to the connected devices.
 
 ### Count cycles per instruction
 
@@ -203,19 +234,32 @@ the guest's memory, timing, and debugger behavior. Keep the single-instruction p
 
 ## Translate blocks at runtime
 
-A dynamic translator decodes a block of guest instructions, lowers it to operations such as register reads and
-arithmetic, then emits host code. For a Java CPU plugin, one possible target is JVM bytecode. Cache the generated
-code by guest PC and the mapping and CPU mode it assumes. Run it from `executeInternal()` through the same memory,
-device, and cycle accounting used by the interpreter. The [QEMU translator guide][qemu-tcg]{:target="_blank"}
+Binary translation has a pipeline similar to a compiler. Decode the guest machine code, lower it to operations such
+as register reads and arithmetic, then emit executable code. A static translator does this ahead of time. It needs to
+identify reachable code, which is difficult when guest programs jump to computed addresses, generate code, or modify
+instructions. A dynamic translator discovers code as it runs. For a Java CPU plugin, one possible target is JVM bytecode.
+
+For dynamic translation, cache each block by guest PC, CPU mode, and the memory mapping it assumes. A bank switch
+can change which ROM supplies `8000h` without changing a byte of either ROM. Use the mapped memory identity or a
+mapping version in the cache key, or invalidate the affected entries when the mapping changes. Also invalidate
+blocks when writes or debugger edits change the instruction bytes they use. The [QEMU translator guide][qemu-tcg]{:target="_blank"}
 describes the general block and invalidation model.
 
-![Dynamic translation flow. A cache hit runs an existing block. A miss decodes guest instructions, emits host code, and caches the block before running it. Both paths report the resulting guest PC and stop reason.]({{ site.baseurl }}/assets/cpu-dynamic-translation.svg)
+![Cached translation dispatcher. Service events at the guest boundary and check interrupts. Find or translate the block, execute within its cycle budget, then report the resulting PC, elapsed cycles, and stop reason.]({{ site.baseurl }}/assets/cpu-dynamic-translation.svg)
 
-Start with blocks that end at control flow or an operation that needs the interpreter. Keep enough guest state at
-each instruction boundary to report the correct PC on a fault and resume there when required. End or bypass blocks
-when an interrupt is due, a breakpoint must be checked, or a requested recording needs per-instruction events.
-Invalidate translated code when any instruction bytes it depends on change. Bound block length so Run responds to
-pause and stop requests. Retain the interpreter as the reference for Step and for comparing optimized results.
+Run the translated path from `executeInternal()` through the same memory, device, and cycle accounting as the
+interpreter. At each boundary, service due events and check stops and eligible interrupts before entering guest code.
+If the next device event is six guest cycles away and the block needs twelve, use a shorter block or return to the
+interpreter. At instruction granularity, deliver the event at the first instruction boundary at or after its deadline.
+When an event can change a bus access within an instruction, resume with bus-cycle timing so the device advances
+before that access. For an example of limiting blocks around timer deadlines and I/O, see
+[QEMU instruction counting][qemu-icount]{:target="_blank"}.
+
+Start with blocks that end at a branch, call, return, or operation that needs the interpreter. Preserve enough guest
+state to report the correct PC on a fault. Exit for memory or I/O operations that can change the next deadline, and
+allow breakpoint checks and per-instruction recording at the boundaries the debugger requires. Retain the interpreter
+for Step. If profiling later shows that several blocks usually execute in the same order, a trace can translate that
+path together. Give it an exit to the correct guest PC when a branch leaves the trace.
 
 [frequency-runner]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/AccurateFrequencyRunner.html
 [engine-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/EmulatorEngine.java
@@ -224,7 +268,10 @@ pause and stop requests. Retain the interpreter as the reference for Step and fo
 [engine-brainduck]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/brainduck-cpu/src/main/java/net/emustudio/plugins/cpu/brainduck/EmulatorEngine.java
 [profiler-brainduck]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/brainduck-cpu/src/main/java/net/emustudio/plugins/cpu/brainduck/Profiler.java
 [engine-z80]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/z80-cpu/src/main/java/net/emustudio/plugins/cpu/zilogZ80/EmulatorEngine.java
+[dispatch-z80]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/z80-cpu/src/main/resources/net/emustudio/plugins/cpu/zilogZ80/dispatch-tables.txt
 [z80-manual]: https://www.zilog.com/docs/z80/um0080.pdf#page=22
 [qemu-tcg]: https://www.qemu.org/docs/master/devel/tcg.html
+[qemu-icount]: https://www.qemu.org/docs/master/devel/tcg-icount.html
 [dispatch-techniques]: https://www.cs.toronto.edu/~matz/dissertation/matzDissertation-latex2html/node6.html
+[gforth-threading]: https://gforth.org/manual/Threading.html
 [gcc-labels]: https://gcc.gnu.org/onlinedocs/gcc/Labels-as-Values.html
