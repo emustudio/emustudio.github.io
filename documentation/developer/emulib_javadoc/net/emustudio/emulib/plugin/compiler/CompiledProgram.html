@@ -57,7 +57,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(Payload,java.util.OptionalInt,java.util.List,java.util.Map,net.emustudio.emulib.plugin.compiler.SourceCodePosition.ColumnUnit,java.util.List)" tabindex="0">CompiledProgram(Payload, OptionalInt, List, Map, SourceCodePosition.ColumnUnit, List)</a></li>
+<li><a href="#%3Cinit%3E(Payload,java.util.OptionalInt,java.util.List,java.util.Map,java.util.List)" tabindex="0">CompiledProgram(Payload, OptionalInt, List, Map, List)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -66,7 +66,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#getEntryPoint()" tabindex="0">getEntryPoint()</a></li>
 <li><a href="#getSourceMappings()" tabindex="0">getSourceMappings()</a></li>
 <li><a href="#getSourceTexts()" tabindex="0">getSourceTexts()</a></li>
-<li><a href="#getSourcePositionColumnUnit()" tabindex="0">getSourcePositionColumnUnit()</a></li>
 <li><a href="#getArtifacts()" tabindex="0">getArtifacts()</a></li>
 </ol>
 </li>
@@ -103,11 +102,10 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(Payload,java.util.OptionalInt,java.util.List,java.util.Map,net.emustudio.emulib.plugin.compiler.SourceCodePosition.ColumnUnit,java.util.List)" class="member-name-link">CompiledProgram</a><wbr>(<a href="#type-param-Payload" title="type parameter in CompiledProgram">Payload</a>&nbsp;payload,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(Payload,java.util.OptionalInt,java.util.List,java.util.Map,java.util.List)" class="member-name-link">CompiledProgram</a><wbr>(<a href="#type-param-Payload" title="type parameter in CompiledProgram">Payload</a>&nbsp;payload,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a>&nbsp;entryPoint,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a>&gt;&nbsp;sourceMappings,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;sourceTexts,
- <a href="SourceCodePosition.ColumnUnit.html" title="enum class in net.emustudio.emulib.plugin.compiler">SourceCodePosition.ColumnUnit</a>&nbsp;sourcePositionColumnUnit,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="payload/Artifact.html" title="class in net.emustudio.emulib.plugin.compiler.payload">Artifact</a>&gt;&nbsp;artifacts)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 </div>
@@ -138,12 +136,9 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../../application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSourceMappings()" class="member-name-link">getSourceMappings</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="SourceCodePosition.ColumnUnit.html" title="enum class in net.emustudio.emulib.plugin.compiler">SourceCodePosition.ColumnUnit</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSourcePositionColumnUnit()" class="member-name-link">getSourcePositionColumnUnit</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSourceTexts()" class="member-name-link">getSourceTexts</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSourceTexts()" class="member-name-link">getSourceTexts</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -162,14 +157,13 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(Payload,java.util.OptionalInt,java.util.List,java.util.Map,net.emustudio.emulib.plugin.compiler.SourceCodePosition.ColumnUnit,java.util.List)">
-<h3 id="&lt;init&gt;(java.lang.Object,java.util.OptionalInt,java.util.List,java.util.Map,net.emustudio.emulib.plugin.compiler.SourceCodePosition.ColumnUnit,java.util.List)">CompiledProgram</h3>
+<section class="detail" id="&lt;init&gt;(Payload,java.util.OptionalInt,java.util.List,java.util.Map,java.util.List)">
+<h3 id="&lt;init&gt;(java.lang.Object,java.util.OptionalInt,java.util.List,java.util.Map,java.util.List)">CompiledProgram</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CompiledProgram</span><wbr><span class="parameters">(<a href="#type-param-Payload" title="type parameter in CompiledProgram">Payload</a>&nbsp;payload,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a>&nbsp;entryPoint,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a>&gt;&nbsp;sourceMappings,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;sourceTexts,
- <a href="SourceCodePosition.ColumnUnit.html" title="enum class in net.emustudio.emulib.plugin.compiler">SourceCodePosition.ColumnUnit</a>&nbsp;sourcePositionColumnUnit,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="payload/Artifact.html" title="class in net.emustudio.emulib.plugin.compiler.payload">Artifact</a>&gt;&nbsp;artifacts)</span></div>
 </div>
 </section>
@@ -211,14 +205,6 @@ loadScripts(document, 'script');</script>
 <h3>getSourceTexts</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">getSourceTexts</span>()</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getSourcePositionColumnUnit()">
-<h3>getSourcePositionColumnUnit</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="SourceCodePosition.ColumnUnit.html" title="enum class in net.emustudio.emulib.plugin.compiler">SourceCodePosition.ColumnUnit</a></span>&nbsp;<span class="element-name">getSourcePositionColumnUnit</span>()</div>
 </div>
 </section>
 </li>

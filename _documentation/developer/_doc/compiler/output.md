@@ -54,13 +54,10 @@ Pass the mappings with the build so the host can use them for the loaded program
 
 ### Source-position coordinates
 
-Use one-based line numbers and zero-based columns in `SourceCodePosition`. Each tab counts as one column.
-For diagnostics, count Unicode code points so the editor can move to the reported column. If the parser
-returns a UTF-16 index within the line, use `lineText.codePointCount(0, column)` to convert it.
-
-For source mappings, return the unit you use from [`getSourcePositionColumnUnit()`][column-unit]{:target="_blank"}.
-Return `SourceCodePosition.ColumnUnit.CODE_POINT` when you reuse the diagnostic coordinates. If your mappings
-store UTF-16 columns, declare `UTF16`.
+Use [`SourceCodePosition.of(line, column, fileName)`][source-position]{:target="_blank"} for both
+diagnostics and debugger source mappings. Lines start at 1. Columns count Unicode code points from 0, and a
+tab counts as one column. If your parser gives a UTF-16 offset within the line, use
+`lineText.codePointCount(0, offset)` to get the column.
 
 Use the path of the file that contains the position, including for errors and mappings in includes. The host
 resolves these positions against the reported text and skips positions it cannot resolve. Editor token offsets
@@ -73,4 +70,4 @@ always use UTF-16.
 [byte-code]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/payload/ByteCode.html
 [read-source]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#readSource%28java.nio.file.Path%29
 [annotation]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html
-[column-unit]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.html#getSourcePositionColumnUnit%28%29
+[source-position]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/SourceCodePosition.html#of%28int,int,java.lang.String%29

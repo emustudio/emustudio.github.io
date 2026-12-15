@@ -24,7 +24,7 @@ publication. Keep input and output in a temporary directory.
 | Forward reference and nonzero origin | The [sample program]({{ site.baseurl }}/compiler/pipeline/#assign-addresses-and-emit-bytes) emits `18 01 00 76` at `0100h`. |
 | Invalid operand or missing include | Compilation throws `CompileException`, reports the source position, and publishes no program. Test a failed build after a successful one to check that the previous result is cleared. |
 | Include with a source mapping | The build contains the included file's exact text, and the mapped address resolves to that file and line. |
-| Editor input with a tab or supplementary Unicode character | Highlighting and include links use UTF-16 offsets. Diagnostics use code-point columns and mappings use the compiler's declared unit. |
+| Editor input with a tab or supplementary Unicode character | Highlighting and include links use UTF-16 offsets. Diagnostics and source mappings both use Unicode code-point columns. |
 
 See the [Z80 end-to-end tests][z80-tests]{:target="_blank"} for examples that compare output bytes and check
 failures.

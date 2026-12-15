@@ -30,8 +30,8 @@ so the debugger can match the loaded program to its source.
 
 ### Source-position coordinates
 
-[Declare the compiler's column unit]({{ site.baseurl }}/compiler/output/#source-position-coordinates) and use the same
-coordinates for source mappings throughout the build.
+[Use code-point columns]({{ site.baseurl }}/compiler/output/#source-position-coordinates) for diagnostics
+and debugger source mappings.
 
 ## Lexical analyzer
 

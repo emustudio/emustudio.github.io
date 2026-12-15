@@ -5,7 +5,7 @@
 <title>Token (emuLib 13.0.0-SNAPSHOT API)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="description" content="declaration: package: net.emustudio.emulib.plugin.compiler, interface: Token">
+<meta name="description" content="declaration: package: net.emustudio.emulib.plugin.compiler, class: Token">
 <meta name="generator" content="javadoc/ClassWriter">
 <link rel="stylesheet" type="text/css" href="../../../../../resource-files/jquery-ui.min.css">
 <link rel="stylesheet" type="text/css" href="../../../../../resource-files/stylesheet.css">
@@ -54,6 +54,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
+<li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
@@ -68,17 +69,18 @@ loadScripts(document, 'script');</script>
 <li><a href="#LABEL" tabindex="0">LABEL</a></li>
 <li><a href="#BLOCK_START" tabindex="0">BLOCK_START</a></li>
 <li><a href="#BLOCK_END" tabindex="0">BLOCK_END</a></li>
-<li><a href="#SYMBOL_DEFINITION" tabindex="0">SYMBOL_DEFINITION</a></li>
-<li><a href="#INCLUDE_PATH" tabindex="0">INCLUDE_PATH</a></li>
 <li><a href="#WHITESPACE" tabindex="0">WHITESPACE</a></li>
 <li><a href="#ERROR" tabindex="0">ERROR</a></li>
 <li><a href="#EOF" tabindex="0">EOF</a></li>
 </ol>
 </li>
+<li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
+<ol class="toc-list">
+<li><a href="#%3Cinit%3E(int,int,java.lang.String)" tabindex="0">Token(int, int, String)</a></li>
+</ol>
+</li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#getReferencedFile()" tabindex="0">getReferencedFile()</a></li>
-<li><a href="#getSymbolName()" tabindex="0">getSymbolName()</a></li>
 <li><a href="#getType()" tabindex="0">getType()</a></li>
 <li><a href="#getOffset()" tabindex="0">getOffset()</a></li>
 <li><a href="#getText()" tabindex="0">getText()</a></li>
@@ -89,17 +91,18 @@ loadScripts(document, 'script');</script>
 <main role="main">
 <!-- ======== START OF CLASS DATA ======== -->
 <div class="header">
-<h1 title="Interface Token" class="title">Interface Token</h1>
+<h1 title="Class Token" class="title">Class Token</h1>
+</div>
+<div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance">net.emustudio.emulib.plugin.compiler.Token</div>
 </div>
 <section class="class-description" id="class-description">
-<dl class="notes">
-<dt>All Known Implementing Classes:</dt>
-<dd><code><a href="antlr/AntlrLexicalAnalyzer.EmuToken.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">AntlrLexicalAnalyzer.EmuToken</a>, <a href="SourceToken.html" title="class in net.emustudio.emulib.plugin.compiler">SourceToken</a></code></dd>
-</dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">Token</span></div>
-<div class="block">Interface that identifies a token.</div>
+<div class="type-signature"><span class="annotations">@Immutable
+</span><span class="modifiers">public class </span><span class="element-name type-name-label">Token</span>
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+<div class="block">Immutable lexical token.</div>
 </div>
 </section>
 <section class="summary">
@@ -142,49 +145,39 @@ loadScripts(document, 'script');</script>
 <div class="block">Token is an identifier (e.g.</div>
 </div>
 <div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#INCLUDE_PATH" class="member-name-link">INCLUDE_PATH</a></code></div>
+<div class="col-second even-row-color"><code><a href="#LABEL" class="member-name-link">LABEL</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">A token naming another source file.</div>
+<div class="block">Token marks a label or another declaration, such as a constant or macro name.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#LABEL" class="member-name-link">LABEL</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#LITERAL" class="member-name-link">LITERAL</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Token is an label identifier.</div>
-</div>
-<div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#LITERAL" class="member-name-link">LITERAL</a></code></div>
-<div class="col-last even-row-color">
 <div class="block">Token is a literal (e.g.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#OPERATOR" class="member-name-link">OPERATOR</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#OPERATOR" class="member-name-link">OPERATOR</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Token is a operator (e.g.</div>
 </div>
-<div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#PREPROCESSOR" class="member-name-link">PREPROCESSOR</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#PREPROCESSOR" class="member-name-link">PREPROCESSOR</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Token is a preprocessor keyword.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#REGISTER" class="member-name-link">REGISTER</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#REGISTER" class="member-name-link">REGISTER</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Token is a CPU register.</div>
 </div>
-<div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#RESERVED" class="member-name-link">RESERVED</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#RESERVED" class="member-name-link">RESERVED</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Token is a reserved word.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#SEPARATOR" class="member-name-link">SEPARATOR</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">Token is a separator (e.g.</div>
-</div>
 <div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#SYMBOL_DEFINITION" class="member-name-link">SYMBOL_DEFINITION</a></code></div>
+<div class="col-second even-row-color"><code><a href="#SEPARATOR" class="member-name-link">SEPARATOR</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">A symbol declaration identified by source analysis.</div>
+<div class="block">Token is a separator (e.g.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#WHITESPACE" class="member-name-link">WHITESPACE</a></code></div>
@@ -194,45 +187,53 @@ loadScripts(document, 'script');</script>
 </div>
 </section>
 </li>
+<!-- ======== CONSTRUCTOR SUMMARY ======== -->
+<li>
+<section class="constructor-summary" id="constructor-summary">
+<h2>Constructor Summary</h2>
+<div class="caption"><span>Constructors</span></div>
+<div class="summary-table two-column-summary">
+<div class="table-header col-first">Constructor</div>
+<div class="table-header col-last">Description</div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(int,int,java.lang.String)" class="member-name-link">Token</a><wbr>(int&nbsp;type,
+ int&nbsp;offset,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getOffset()" class="member-name-link">getOffset</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOffset()" class="member-name-link">getOffset</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get 0-based starting offset in UTF-16 code units (Java String indices).</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getReferencedFile()" class="member-name-link">getReferencedFile</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Referenced source file path, or null when the token is not an include path.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getSymbolName()" class="member-name-link">getSymbolName</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Symbol spelling, excluding punctuation, or null when this token has no symbol metadata.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getText()" class="member-name-link">getText</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getText()" class="member-name-link">getText</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get token value.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getType()" class="member-name-link">getType</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getType()" class="member-name-link">getType</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Get token type.</div>
 </div>
 </div>
 </div>
 </div>
+<div class="inherited-list">
+<h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
+<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
 </section>
 </li>
 </ul>
@@ -248,7 +249,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="RESERVED">
 <h3>RESERVED</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">RESERVED</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">RESERVED</span></div>
 <div class="block">Token is a reserved word.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -265,7 +266,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="PREPROCESSOR">
 <h3>PREPROCESSOR</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">PREPROCESSOR</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">PREPROCESSOR</span></div>
 <div class="block">Token is a preprocessor keyword.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -282,7 +283,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="REGISTER">
 <h3>REGISTER</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">REGISTER</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">REGISTER</span></div>
 <div class="block">Token is a CPU register.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -299,7 +300,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="SEPARATOR">
 <h3>SEPARATOR</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">SEPARATOR</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">SEPARATOR</span></div>
 <div class="block">Token is a separator (e.g. ' ', tab, '\n', ...).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -316,7 +317,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="OPERATOR">
 <h3>OPERATOR</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">OPERATOR</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">OPERATOR</span></div>
 <div class="block">Token is a operator (e.g. +, -, *, /, ...).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -333,7 +334,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="COMMENT">
 <h3>COMMENT</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">COMMENT</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">COMMENT</span></div>
 <div class="block">Token is a comment. Most assemblers used semicolon (";") as start of a comment.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -350,7 +351,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="LITERAL">
 <h3>LITERAL</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">LITERAL</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">LITERAL</span></div>
 <div class="block">Token is a literal (e.g. number, string, char, ...).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -367,7 +368,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="IDENTIFIER">
 <h3>IDENTIFIER</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">IDENTIFIER</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">IDENTIFIER</span></div>
 <div class="block">Token is an identifier (e.g. name of variable, name of macro...).</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -384,8 +385,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="LABEL">
 <h3>LABEL</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">LABEL</span></div>
-<div class="block">Token is an label identifier.</div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">LABEL</span></div>
+<div class="block">Token marks a label or another declaration, such as a constant or macro name.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -401,7 +402,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="BLOCK_START">
 <h3>BLOCK_START</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">BLOCK_START</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">BLOCK_START</span></div>
 <div class="block">Opening and closing tokens of a foldable source block.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -418,7 +419,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="BLOCK_END">
 <h3>BLOCK_END</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">BLOCK_END</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">BLOCK_END</span></div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -431,44 +432,10 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="SYMBOL_DEFINITION">
-<h3>SYMBOL_DEFINITION</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">SYMBOL_DEFINITION</span></div>
-<div class="block">A symbol declaration identified by source analysis.</div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="tag-list">
-<li><a href="../../../../../constant-values.html#net.emustudio.emulib.plugin.compiler.Token.SYMBOL_DEFINITION">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="INCLUDE_PATH">
-<h3>INCLUDE_PATH</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">INCLUDE_PATH</span></div>
-<div class="block">A token naming another source file.</div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="tag-list">
-<li><a href="../../../../../constant-values.html#net.emustudio.emulib.plugin.compiler.Token.INCLUDE_PATH">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="WHITESPACE">
 <h3>WHITESPACE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">WHITESPACE</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">WHITESPACE</span></div>
 <div class="block">Token is a whitespace</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -485,7 +452,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="ERROR">
 <h3>ERROR</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">ERROR</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">ERROR</span></div>
 <div class="block">Token is of unknown type.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -502,7 +469,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="EOF">
 <h3>EOF</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">EOF</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">EOF</span></div>
 <div class="block">Token represents end-of-file. This token should be the last found token.</div>
 <dl class="notes">
 <dt>See Also:</dt>
@@ -518,38 +485,37 @@ loadScripts(document, 'script');</script>
 </ul>
 </section>
 </li>
+<!-- ========= CONSTRUCTOR DETAIL ======== -->
+<li>
+<section class="constructor-details" id="constructor-detail">
+<h2>Constructor Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="&lt;init&gt;(int,int,java.lang.String)">
+<h3>Token</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Token</span><wbr><span class="parameters">(int&nbsp;type,
+ int&nbsp;offset,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="getReferencedFile()">
-<h3>getReferencedFile</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getReferencedFile</span>()</div>
-<div class="block">Referenced source file path, or null when the token is not an include path.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getSymbolName()">
-<h3>getSymbolName</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getSymbolName</span>()</div>
-<div class="block">Symbol spelling, excluding punctuation, or null when this token has no symbol metadata.</div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="getType()">
 <h3>getType</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">getType</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getType</span>()</div>
 <div class="block">Get token type.
 <p>
-The token type mus be one of the pre-defined constants located inside this interface (e.g. <code>RESERVED</code>,
-<code>PREPROCESSOR</code>, etc.).</div>
+The token type is one of the constants in this class.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>type of the token</dd>
@@ -561,7 +527,7 @@ The token type mus be one of the pre-defined constants located inside this inter
 <section class="detail" id="getOffset()">
 <h3>getOffset</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">getOffset</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getOffset</span>()</div>
 <div class="block">Get 0-based starting offset in UTF-16 code units (Java String indices).</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -574,7 +540,7 @@ The token type mus be one of the pre-defined constants located inside this inter
 <section class="detail" id="getText()">
 <h3>getText</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getText</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getText</span>()</div>
 <div class="block">Get token value.</div>
 <dl class="notes">
 <dt>Returns:</dt>
