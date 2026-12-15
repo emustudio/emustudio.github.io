@@ -42,6 +42,12 @@ DeviceContext<Byte, Byte> connected = pool.getDevice(pluginId, Byte.class, Byte.
 connected.writeData(0, (byte) 0x41);
 ```
 
+Attach port devices with `attachDevice(port, device)`. If a device decodes the full I/O address,
+override `canRead(port)` and `canWrite(port)` for the operations it responds to. Both methods
+default to `true`. Attach the device at each low-byte slot it can respond to. The ZX Spectrum bus lets
+several devices share a slot. It combines matching reads with bitwise AND and sends writes to every
+matching device.
+
 ## Audio and recording resources
 
 Choose an [audio utility]({{ site.baseurl }}/plugin_basics/utility_classes#audio-playback) based on the input.

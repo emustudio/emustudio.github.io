@@ -1,0 +1,20 @@
+---
+config:
+  theme: neutral
+  htmlLabels: false
+  deterministicIds: true
+  block:
+    padding: 8
+---
+block
+    columns 9
+    bit["Bit"] b7["7"] b6["6"] b5["5"] b4["4"] b3["3"] b2["2"] b1["1"] b0["0"]
+    first["1st"] prefix["CBh prefix · 11001011"]:8
+    second["2nd"] res["10 · RES"]:2 number["bbb · Bit number"]:3 operand["rrr · Operand"]:3
+
+    classDef heading fill:none,stroke:none,color:#40566e,font-weight:600
+    classDef fixed fill:#324761,stroke:#324761,color:#fff
+    classDef variable fill:#e0e9f4,stroke:#617892,color:#17283d
+    class bit,b7,b6,b5,b4,b3,b2,b1,b0,first,second heading
+    class prefix,res fixed
+    class number,operand variable

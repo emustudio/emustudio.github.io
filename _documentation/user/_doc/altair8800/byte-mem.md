@@ -293,5 +293,5 @@ bytes written by any earlier complete blocks. To run a Spectrum ROM loader with 
 [Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player).
 
 [pluginInitialize]: /documentation/developer/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#initialize()
-[developerDoc]: /documentation/developer/introduction/
+[developerDoc]: /documentation/developer/getting_started/
 [memoryBanks]: {{ site.baseurl }}/altair8800/byte-mem#memory-bank-switching

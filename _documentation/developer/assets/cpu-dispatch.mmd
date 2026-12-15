@@ -1,0 +1,33 @@
+---
+config:
+  theme: neutral
+  htmlLabels: false
+  deterministicIds: true
+  block:
+    padding: 14
+---
+block
+    columns 4
+    switch["Centralized<br/>switch"] caseA("Case A") choose("Shared loop<br/>switches on B") caseB("Case B")
+    opcode["Opcode<br/>table"] callA("Handler A") table("Shared loop<br/>calls table[B]") callB("Handler B")
+    token["Token<br/>threading"] tokenA("Handler A") lookup("Look up B<br/>by token") tokenB("Handler B")
+    indirect["Indirect<br/>threading"] indirectA("Handler A") entry("Read B's address<br/>from its entry") indirectB("Handler B")
+    direct["Direct<br/>threading"] directA("Handler A") address("Read B's address<br/>from the stream") directB("Handler B")
+
+    caseA --> choose
+    choose --> caseB
+    callA --> table
+    table --> callB
+    tokenA --> lookup
+    lookup --> tokenB
+    indirectA --> entry
+    entry --> indirectB
+    directA --> address
+    address --> directB
+
+    classDef technique fill:#324761,stroke:#324761,color:#fff,font-weight:600
+    classDef dispatch fill:#e0e9f4,stroke:#617892,color:#17283d
+    classDef handler fill:#f1f5f9,stroke:#93a4b8,color:#17283d
+    class switch,opcode,token,indirect,direct technique
+    class choose,table,lookup,entry,address dispatch
+    class caseA,caseB,callA,callB,tokenA,tokenB,indirectA,indirectB,directA,directB handler

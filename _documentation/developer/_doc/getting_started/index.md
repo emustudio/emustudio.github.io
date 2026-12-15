@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Getting started
-nav_order: 2
+nav_order: 1
 has_children: true
 permalink: /getting_started/
 ---
@@ -9,6 +9,8 @@ permalink: /getting_started/
 {% include analytics.html category="developer_getting_started" %}
 
 # Getting started
+
+Use this guide to build emuStudio from source or develop plugins for virtual computers.
 
 emuStudio is a Java Swing application with a virtual computer editor, source code editor, and debugger. At startup,
 the user selects a computer configuration. The application loads and connects plugin instances according to that
@@ -81,6 +83,26 @@ by the [Spectrum](/documentation/user/zxspectrum48k/) and [Space Invaders](/docu
   specified in a declarative way.
 - [emuStudio website][website-github]{:target="_blank"}
 
+## Publications
+
+|---
+| emuStudio version | Year | Reference
+|-|-|-
+| 0.40 | 2020 | [Development of ATmega 328P micro-controller emulator for educational purposes][atmega-2020]{:target="_blank"}
+|---
+| 0.39 | 2017 | [RASP Abstract Machine Emulator — Extending the emuStudio Platform][rasp-2017]{:target="_blank"}
+|---
+| 0.38 | 2012 | [An instruction decoder and disassembler generator for EmuStudio platform][edigen-2012]{:target="_blank"} - Proceeding of the Faculty of Electrical Engineering and Informatics of the Technical University of Košice. Page 660-663. ISBN 978-80-553-0890-6
+|---
+| 0.36-rc1 | 2010 | [Preserving host independent emulation speed][cse-2010]{:target="_blank"}
+|---
+| 0.36-rc1 | 2010 | [Standardization of computer emulation][standard-2010]{:target="_blank"}
+|---
+| 0.36-rc1 | 2010 | [Communication model of emuStudio emulation platform][model-2010]{:target="_blank"}
+|---
+| 3.6b1 | 2008 | [Software-based CPU emulation][emulation-2008]{:target="_blank"}
+|===
+
 
 [vonNeumann]: https://en.wikipedia.org/wiki/Von_Neumann_architecture
 
@@ -91,3 +113,11 @@ by the [Spectrum](/documentation/user/zxspectrum48k/) and [Space Invaders](/docu
 [edigen-github-gradle]: https://github.com/emustudio/edigen-gradle-plugin
 [cpu-testsuite-github]: https://github.com/emustudio/cpu-testsuite
 [website-github]: https://github.com/emustudio/emustudio.github.io
+
+[atmega-2020]: https://www.researchgate.net/publication/349929732_Development_of_ATmega_328P_micro-controller_emulator_for_educational_purposes
+[rasp-2017]: https://www.researchgate.net/publication/320277321_RASP_ABSTRACT_MACHINE_EMULATOR_-_EXTENDING_THE_EMUSTUDIO_PLATFORM
+[edigen-2012]: https://dusan.medved.website.tuke.sk/APVV/APVV-0385-07/clanky/Bena4.pdf
+[standard-2010]: https://ieeexplore.ieee.org/document/5423733
+[model-2010]: https://www.researchgate.net/publication/220482121_Communication_model_of_emuStudio_emulation_platform
+[emulation-2008]: http://www.aei.tuke.sk/papers/2008/4/08_Simonak.pdf
+[cse-2010]: {{ site.baseurl }}/assets/published/preserving-speed.pdf

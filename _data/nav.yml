@@ -2,6 +2,6 @@ main:
   - { url: '/screenshots', text: 'Screenshots' }
   - { url: '/download', text: 'Download' }
   - { url: '/documentation/user/introduction/', text: 'Documentation' }
-  - { url: '/documentation/developer/introduction', text: 'Developer' }
+  - { url: '/documentation/developer/getting_started/', text: 'Developer' }
   - { url: '/roadmap', text: 'Roadmap' }
   - { url: '/about', text: 'About' }

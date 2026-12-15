@@ -8,67 +8,86 @@ permalink: /cpu/debugging
 
 # Optional machine debugging
 
-A CPU plugin can implement `Debugging` alongside `CPU`. emuStudio owns breakpoints, watches, recording, and execution
-control. The plugin supplies its machine's values, such as processor registers or symbolic tape cells.
+`Debugging` is an optional interface on the CPU plugin root. The plugin defines the machine's expressions and
+reports what the CPU executes. emuStudio uses those reports for breakpoints, watches, recording, and execution control.
 
 ## Debugging interface
 
-Implement [Debugging][debugging]{:target="_blank"} on the CPU plugin root to supply machine-specific expressions
-and report executed instructions. emuStudio already manages watches, breakpoints, and recordings.
+In [Debugging][debugging]{:target="_blank"}, `compile(source)` binds names and functions to the machine.
+The returned expression's `test()` and `display()` read the current state without changing it.
+`getExpressionsHelp()` returns a plain-text reference for the accepted syntax, names, and functions.
 
-In `compile()`, parse the expression and resolve names without reading the current virtual computer state. Read the state
-when the returned expression is tested or displayed. Use `ExpressionParser` to share the expression syntax and
-`ByteMemoryExpressions` for byte memory. In `getExpressionsHelp()`, list the syntax, registers or other names,
-and functions the Watches panel accepts.
+`observe(observer, capture)` installs one observer. Closing the returned handle detaches it. The capture mode
+determines what the plugin collects during execution.
 
-| Capture mode | What to provide |
-|---|---|
-| `INSTRUCTION` | The decoded instruction and resulting address. |
-| `ACCESSES` | The same instruction details plus guest accesses. |
-| `FULL` | The instruction details, guest accesses, and a recorded `StepView`. |
+| Capture mode | Instruction and resulting address, when available | Ordered guest accesses | Recorded `StepView` |
+|---|---|---|---|
+| `INSTRUCTION` | Yes | — | — |
+| `ACCESSES` | Yes | Yes | — |
+| `FULL` | Yes | Yes | Yes |
+
+Plugins can share expression syntax through `ExpressionParser`. `ByteMemoryExpressions` supplies expressions for
+byte-addressed memory.
 
 ## Engine integration
 
-1. Call `beforeStep()` before the instruction changes the virtual computer state. If it returns `true`, stop before executing it.
-2. Capture the decoded instruction before executing it. After the attempt, call `afterStep()` with whether it
-   completed and the resulting program counter when available. Stop if that callback returns `true`.
-3. For an interrupt or a failure without a decoded instruction, report only the details you have. Include a
-   `StepView` only in `FULL` mode.
+Run and Step share the same execution callbacks on the CPU worker.
 
-[DebuggingSupport][debugging-support]{:target="_blank"} can manage the observer and capture mode. Use the CPU's
-[memory mapping]({{ site.baseurl }}/memory/#cell-type-size-and-annotations) for inspection and keep those reads
-out of the guest access log. Record a guest write attempt even when the target rejects it.
+- `beforeStep()` runs at the instruction boundary, before any guest effects. A return value of `true` requests a
+  stop and leaves the guest PC and state at that boundary.
+- The decoded instruction describes the encoding before execution. This preserves the dispatched bytes when an
+  instruction overwrites itself. Guest reads, writes, and I/O are collected at their point of execution.
+- `afterStep(completed, instruction, nextAddress, capture)` closes the execution attempt, including a fault.
+  `completed` reports whether the attempt completed. The decoded instruction and resulting PC are optional and
+  must reflect the facts available. An interrupt-only step has no decoded instruction. In `FULL` mode, its
+  `StepView` can describe the interrupt.
+- A return value of `true` from `afterStep()` requests a stop at the resulting boundary. An existing guest stop
+  or fault takes precedence.
 
-Plugin controls apply register and memory edits directly, including while the CPU is running. Keep Swing work on
-its event-dispatch thread.
+Inspection follows the [CPU's memory mapping]({{ site.baseurl }}/memory/#cell-type-size-and-annotations) and
+produces no guest access events. Guest accesses retain their order, including repeated accesses to the same
+address. A rejected guest write still counts as a write attempt.
+
+Plugin controls apply register and memory edits directly, including while the CPU is running. Swing work runs on
+the event-dispatch thread.
+
+[DebuggingSupport][debugging-support]{:target="_blank"} handles observer registration and capture mode.
+Its `begin()` returns `false` when `beforeStep()` requests a stop. The [8080 engine][engine-8080]{:target="_blank"}
+pairs its machine-specific `begin(PC)` with `end(completed, PC)` in a `finally` block.
 
 ## Values and recorded presentation
 
-Use `ValueView` for the text and formats shown in a watch. Use `StepView` for a recorded instruction's summary and
-details, such as a register's before and after values. Capture the values during execution so a later display can
-use them independently of the loaded virtual computer.
+`ValueView` describes a watch value and its display formats. `StepView` is an immutable record of a step's summary
+and details. It contains the captured values needed to render the step without the original virtual computer.
 
-To link an access to an earlier write, tag the write row and put a `NavLink` with the same tag on the access row.
+If `ADI 01h` changes `A` from `FFh` to `00h`, the recorded details can show both values. An `A` watch reads the
+accumulator each time the expression is evaluated.
+
+An access row's `NavLink` identifies an earlier write row by its tag.
 
 ## Failure behavior
 
-Report an invalid watch or an instrumentation failure through the debugger so the user can correct it.
-Keep emulation running unless an observer requested a stop. During recording, deliver the requested events even
-when writing the recording slows execution.
+Invalid expressions are reported as watch errors. Instrumentation failures are diagnostic and leave guest
+execution in control. When decoding fails, the step can still report completion and the resulting PC if known,
+with the decoded instruction field empty. The plugin delivers the requested events even when writing a recording
+slows execution.
 
 ## Runtime instruction flow
 
-Report the PC produced by execution, including after branches, calls, and returns. The debugger adds these
-transitions to its graph. A successful CPU reset clears the graph and keeps annotations.
+The debugger builds its runtime graph from completed decoded instructions and their actual resulting addresses.
+For a conditional jump at `0102h`, the edge goes to the jump target when the condition is true and to the
+fall-through address when it is false. A successful CPU reset clears the graph and keeps annotations.
 
 ### Optimized execution
 
-Use [ExecutedBlock][executed-block]{:target="_blank"} only when `DebuggingSupport.begin()` allows execution and
-`canBatchInstructions()` permits instruction-only batching. Report the executed transitions, including the final
-instruction and its resulting PC, in `endBlock()`. Report fresh information after reset or when the observer changes.
+Batching is available in `INSTRUCTION` mode after `DebuggingSupport.begin()` allows execution and
+`canBatchInstructions()` confirms observer opt-in. `endBlock()` delivers an [ExecutedBlock][executed-block]{:target="_blank"}
+with actual instruction and transition facts, including the final instruction and the edge to its resulting PC.
+Unchanged facts may be omitted after delivery to the same observer. A reset or a new observer requires fresh facts.
 
-Use individual steps when batching would hide a stop, a fault, a device access, or requested details. Keep blocks
-short enough for pause and stop requests to take effect promptly.
+Blocks must preserve stop behavior at instruction boundaries and allow prompt pauses and stops. A block ends
+before an instruction whose fault or device access would be hidden by batching. `ACCESSES` and `FULL` always
+report individual steps. The BrainDuck engine, for example, ends a block before I/O or a possible failure.
 
 ## Reference
 
@@ -80,3 +99,4 @@ See [Debugging][debugging]{:target="_blank"}, [StepView][step-view]{:target="_bl
 [executed-block]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/debugger/ExecutedBlock.html
 [step-view]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/debugger/StepView.html
 [decoded]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/DecodedInstruction.html
+[engine-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/EmulatorEngine.java
