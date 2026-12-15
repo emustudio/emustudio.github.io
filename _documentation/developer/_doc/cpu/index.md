@@ -43,7 +43,8 @@ either instruction totals or bus-cycle timing.
 | Decode caching and instruction fusion | Repeated decoding or dispatch takes measurable time. | Cache decoded operations or combine safe sequences into a single operation, as BrainDuck does. |
 | Dynamic binary translation | Profiling shows enough time spent interpreting repeated code to justify generating code at runtime. | Keep an interpreter for Step and put translation and cache management behind the same CPU plugin entry points. |
 
-The [engine guide]({{ site.baseurl }}/cpu/engine) shows what each approach must preserve. Add
+The [engine guide]({{ site.baseurl }}/cpu/engine) shows what each approach must preserve. Use
+[Profiling a CPU emulator]({{ site.baseurl }}/cpu/profiling) to find which part of the engine limits performance. Add
 [optional machine debugging]({{ site.baseurl }}/cpu/debugging) when you need watches, guest-access recording, or
 observed instruction flow.
 
