@@ -304,6 +304,41 @@ Shares below are percentages of CPU samples. Dispatch share measures handler sel
 
 Check guest state, access order, cycle counts, and debugger stops. Confirm the gain and budget in the normal paced run.
 
+### Worked example from the 8080 harness
+
+This run used the bundled `0.52-SNAPSHOT` 8080 plugin on an Apple M2 Max under Linux with `Amazon Corretto 21.0.11`.
+The JVM used a fixed 256 MiB heap and could run on performance cores 4–11. Runs with JFR off used the documented
+5 million warm-up trips and 50 million measured trips. The JFR run used 500 million measured trips to capture
+about 24 seconds of `ADI`, `STA`, and `JMP`.
+
+| Measure | Observed result |
+|:--------|:----------------|
+| Packaged engine time | `15.69 ns/guest instruction` median, with a range of `15.66–15.98 ns`. |
+| Share of the 2 MHz instruction budget | `15.69 / 5,000 ≈ 0.31%` for the isolated loop at its median speed. |
+| JFR execution samples in the measured loop | `1,100 / 2,039` (`53.9%`) ended in `ByteMemory.read()`. `916 / 2,039` (`44.9%`) included `EmulatorEngine.readWord()` in the stack. These groups can overlap. |
+| JFR allocation weight in the measured loop | `99.99%` came from the `Byte[]` allocation in `ByteMemory.read(int, int)` under `readWord()`. |
+
+Filter the JFR events to stacks containing `CpuProfile.execute()`. Count each execution sample once per group, and
+sum `jdk.ObjectAllocationSample.weight` by allocation site. The profile points to **keeping opcode-table dispatch
+and testing the operand-read path first**. A dispatch frame higher in the stack also covers work done by its handlers.
+
+To test the read path, rebuild two temporary copies of the same engine source. Keep the opcode table intact. In the
+variant, replace `memory.read(address, 2)` inside `readWord()` with two single-byte reads, keeping the bus captures
+and little-endian result. Prepend the corresponding class directory to the harness classpath for each run. These
+are the results from alternating fresh JVM runs with profiling off.
+
+| Rebuilt engine | Median host time | Range |
+|:---------------|:-----------------|:------|
+| Bulk read returning `Byte[]` | `15.61 ns/guest instruction` | `14.63–15.83 ns` |
+| Two single-byte reads | `10.00 ns/guest instruction` | `9.99–10.07 ns` |
+
+The rebuilt bulk-read control had relative noise of `0.21 / 15.61 ≈ 1.35%`, so the gain threshold was
+`max(5%, 2 × 1.35%) = 5%`.
+The read variant cut time by `1 − 10.00 / 15.61 ≈ 35.9%` and passed the harness's guest result check. Its follow-up
+recording contained no bulk-array allocation samples in the measured loop. This result applies to the flat-memory
+harness. Before adopting the change in a CPU plugin, check bulk and single-byte access behavior on its real memory
+and repeat the paced workload with its devices and debugger settings.
+
 [jcmd]: https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html
 [jmc]: https://openjdk.org/projects/jmc/
 [async-profiler]: https://github.com/async-profiler/async-profiler/blob/master/docs/GettingStarted.md
