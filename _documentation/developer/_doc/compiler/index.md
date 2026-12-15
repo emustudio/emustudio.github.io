@@ -17,7 +17,7 @@ file. The [bundled Z80 assembler][z80-assembler]{:target="_blank"} shows how the
 
 1. [Set up the compiler plugin]({{ site.baseurl }}/compiler/setup/) so emuStudio can discover it and call it.
 2. [Write the ANTLR grammar]({{ site.baseurl }}/compiler/grammar/) to recognize tokens, lines, and operands.
-3. [Build the abstract syntax tree]({{ site.baseurl }}/compiler/ast/) with Java records and a parser visitor.
+3. [Build the abstract syntax tree]({{ site.baseurl }}/compiler/ast/) with Java node classes and a parser visitor.
 4. [Parse and assemble source]({{ site.baseurl }}/compiler/pipeline/) to resolve labels, encode bytes, and write Intel HEX.
 5. [Write and publish a build]({{ site.baseurl }}/compiler/output/) to offer the result for loading.
 6. [Support the editor]({{ site.baseurl }}/compiler/editor/) with highlighting, comment commands, and include navigation.
