@@ -38,10 +38,11 @@ Use these steps when a package is available for your platform.
 - **Linux Flatpak.** When emuStudio is available on Flathub, install it from your software center or run
   `flatpak install flathub net.emustudio.emuStudio`. To install a downloaded bundle, run
   `flatpak install --user FILE.flatpak`, replacing `FILE.flatpak` with its filename. Launch emuStudio from the app menu.
-- **Windows.** Run the EXE installer and open emuStudio from the Start menu.
-- **macOS.** Open the DMG that matches your Mac (Apple Silicon or Intel), then drag emuStudio into Applications
-  and open it from Finder. For an unnotarized build, follow
-  [Apple's first-launch guidance](https://support.apple.com/en-us/102445).
+- **Windows.** Run the EXE installer. It installs emuStudio for your user account without administrator rights.
+  Open emuStudio from the Start menu.
+- **macOS.** Open the PKG that matches your Mac (Apple Silicon or Intel) and follow the installer. Open emuStudio
+  from Applications. For an unnotarized build, follow
+  [Apple's guidance for apps from unknown developers](https://support.apple.com/en-us/102445).
 
 On macOS, you can also [build the native app from source](https://github.com/emustudio/emuStudio/blob/develop/README.md#building-and-contributing).
 

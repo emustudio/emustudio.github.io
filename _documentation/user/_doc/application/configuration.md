@@ -14,16 +14,18 @@ Use `emuStudio.toml` for application settings and the computer config files in `
 
 emuStudio reads `emuStudio.toml` at startup. The schema and source editors save their preferences to that file.
 
-On first launch, packages with bundled Java copy application settings and computer config files to your account.
+The Windows and macOS installers copy application settings and computer config files to your account. The Flatpak
+copies them after each install or update. Each copy adds missing files and keeps the files you changed.
 
-| Platform | Default settings folder |
+| Package | Default settings folder |
 |---|---|
-| Linux portable archive | `$XDG_CONFIG_HOME/emustudio`, usually `~/.config/emustudio` |
+| Windows installer | `%APPDATA%\emuStudio` |
+| macOS installer | `~/Library/Application Support/emuStudio` |
 | Linux Flatpak | `~/.var/app/net.emustudio.emuStudio/config/emustudio` |
-| Windows | `%APPDATA%\emuStudio` |
-| macOS | `~/Library/Application Support/emuStudio` |
+| Linux portable archive | `emuStudio/lib/app` in the unpacked folder |
 
-The ZIP and TAR releases without bundled Java use the settings in the unpacked folder.
+If the settings folder is missing, for example for another account on the same Mac, emuStudio uses the settings
+bundled with the application. The ZIP and TAR releases without bundled Java use the settings in the unpacked folder.
 
 ## Configuration and plugin roots
 

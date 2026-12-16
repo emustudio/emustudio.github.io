@@ -23,15 +23,15 @@ chooser opens.
 
 ## Examples and media
 
-On the first GUI launch from a package with bundled Java, emuStudio copies `examples/` and `media/` into the
-`emuStudio` folder under Documents. Open and edit the copies there. Updates preserve your existing files. On Windows,
-emuStudio uses your current Documents location, including a redirected folder.
+The Windows and macOS installers copy `examples/` and `media/` into the `emuStudio` folder under Documents. The
+Flatpak copies them after each install or update. Open and edit the copies there. Updates add new files and keep the
+files you changed. On Windows, the installer uses your current Documents location, including a redirected folder.
 If you use Flatpak, put your own source and media files in the same folder so emuStudio can open them.
 
-The original files stay with the package. Look in the Windows installation folder, in `Contents/Resources/`
-inside the macOS app, or in `emuStudio/lib/app/` in the portable Linux archive. The Flatpak keeps its originals
-in `/app/share/emustudio/` inside the sandbox. The ZIP and TAR releases without bundled Java keep the originals in
-the unpacked archive.
+The original files stay with the package. Look in `%LOCALAPPDATA%\emuStudio` on Windows or in `Contents/Resources/`
+inside the macOS app. The Flatpak keeps its originals in `/app/share/emustudio/` inside the sandbox. The portable
+Linux archive keeps examples and media in `emuStudio/lib/app/`; edit them there. The ZIP and TAR releases without
+bundled Java keep them in the unpacked archive.
 
 ## Command-line arguments
 
