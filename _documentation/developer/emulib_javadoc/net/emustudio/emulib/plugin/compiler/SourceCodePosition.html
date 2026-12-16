@@ -53,20 +53,13 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
-<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
-<li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
 <li><a href="#line" tabindex="0">line</a></li>
 <li><a href="#column" tabindex="0">column</a></li>
 <li><a href="#fileName" tabindex="0">fileName</a></li>
-</ol>
-</li>
-<li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
-<ol class="toc-list">
-<li><a href="#%3Cinit%3E(int,int,java.lang.String)" tabindex="0">SourceCodePosition(int, int, String)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -96,28 +89,12 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations">@Immutable
 </span><span class="modifiers">public class </span><span class="element-name type-name-label">SourceCodePosition</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Position in the source code.</div>
+<div class="block">Position in source code. Lines start at 1 and columns count Unicode code points from 0.
+A tab counts as one code point.</div>
 </div>
 </section>
 <section class="summary">
 <ul class="summary-list">
-<!-- ======== NESTED CLASS SUMMARY ======== -->
-<li>
-<section class="nested-class-summary" id="nested-class-summary">
-<h2>Nested Class Summary</h2>
-<div class="caption"><span>Nested Classes</span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Class</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="SourceCodePosition.ColumnUnit.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.compiler">SourceCodePosition.ColumnUnit</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Column units for compiler source mappings; adapters translate to UTF-16 using captured text.</div>
-</div>
-</div>
-</section>
-</li>
 <!-- =========== FIELD SUMMARY =========== -->
 <li>
 <section class="field-summary" id="field-summary">
@@ -130,7 +107,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>final int</code></div>
 <div class="col-second even-row-color"><code><a href="#column" class="member-name-link">column</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Column</div>
+<div class="block">Zero-based Unicode code-point column.</div>
 </div>
 <div class="col-first odd-row-color"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#fileName" class="member-name-link">fileName</a></code></div>
@@ -141,23 +118,6 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><code><a href="#line" class="member-name-link">line</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Line</div>
-</div>
-</div>
-</section>
-</li>
-<!-- ======== CONSTRUCTOR SUMMARY ======== -->
-<li>
-<section class="constructor-summary" id="constructor-summary">
-<h2>Constructor Summary</h2>
-<div class="caption"><span>Constructors</span></div>
-<div class="summary-table two-column-summary">
-<div class="table-header col-first">Constructor</div>
-<div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(int,int,java.lang.String)" class="member-name-link">SourceCodePosition</a><wbr>(int&nbsp;line,
- int&nbsp;column,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;fileName)</code></div>
-<div class="col-last even-row-color">
-<div class="block">Creates new SourceCodePosition object</div>
 </div>
 </div>
 </section>
@@ -235,7 +195,7 @@ loadScripts(document, 'script');</script>
 <h3>column</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">column</span></div>
-<div class="block">Column</div>
+<div class="block">Zero-based Unicode code-point column.</div>
 </div>
 </section>
 </li>
@@ -245,31 +205,6 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">fileName</span></div>
 <div class="block">File name</div>
-</div>
-</section>
-</li>
-</ul>
-</section>
-</li>
-<!-- ========= CONSTRUCTOR DETAIL ======== -->
-<li>
-<section class="constructor-details" id="constructor-detail">
-<h2>Constructor Details</h2>
-<ul class="member-list">
-<li>
-<section class="detail" id="&lt;init&gt;(int,int,java.lang.String)">
-<h3>SourceCodePosition</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SourceCodePosition</span><wbr><span class="parameters">(int&nbsp;line,
- int&nbsp;column,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;fileName)</span></div>
-<div class="block">Creates new SourceCodePosition object</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>line</code> - line</dd>
-<dd><code>column</code> - column</dd>
-<dd><code>fileName</code> - file name (non-null)</dd>
-</dl>
 </div>
 </section>
 </li>
@@ -302,7 +237,7 @@ loadScripts(document, 'script');</script>
 <div class="block">Gets column</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>column</dd>
+<dd>zero-based Unicode code-point column</dd>
 </dl>
 </div>
 </section>
@@ -331,7 +266,7 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>line</code> - line</dd>
-<dd><code>column</code> - column</dd>
+<dd><code>column</code> - zero-based Unicode code-point column</dd>
 <dd><code>fileName</code> - file name (non-null)</dd>
 <dt>Returns:</dt>
 <dd>SourceCodePosition object</dd>

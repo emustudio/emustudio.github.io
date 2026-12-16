@@ -58,9 +58,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#getPayloadClass()" tabindex="0">getPayloadClass()</a></li>
-<li><a href="#addPublicationListener(java.util.function.BiConsumer)" tabindex="0">addPublicationListener(BiConsumer)</a></li>
-<li><a href="#addCompiledProgramListener(net.emustudio.emulib.plugin.compiler.CompilerContext.CompiledProgramListener)" tabindex="0">addCompiledProgramListener(CompilerContext.CompiledProgramListener)</a></li>
+<li><a href="#getCompiledProgram()" tabindex="0">getCompiledProgram()</a></li>
+<li><a href="#addCompiledProgramListener(java.lang.String,net.emustudio.emulib.plugin.compiler.CompilerContext.CompiledProgramListener)" tabindex="0">addCompiledProgramListener(String, CompilerContext.CompiledProgramListener)</a></li>
 <li><a href="#removeCompiledProgramListener(net.emustudio.emulib.plugin.compiler.CompilerContext.CompiledProgramListener)" tabindex="0">removeCompiledProgramListener(CompilerContext.CompiledProgramListener)</a></li>
+<li><a href="#getCompiledProgramListeners()" tabindex="0">getCompiledProgramListeners()</a></li>
 </ol>
 </li>
 </ol>
@@ -104,7 +105,7 @@ extends <a href="../Context.html" title="interface in net.emustudio.emulib.plugi
 <div class="col-first even-row-color"><code>static interface&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="CompilerContext.CompiledProgramListener.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener</a>&lt;<a href="CompilerContext.CompiledProgramListener.html#type-param-C" title="type parameter in CompilerContext.CompiledProgramListener">C</a>&gt;</code></div>
 <div class="col-last even-row-color">
-<div class="block">Determines whether a published program can be loaded and loads it on request.</div>
+<div class="block">A target that the host can offer after compilation.</div>
 </div>
 </div>
 </section>
@@ -121,23 +122,29 @@ extends <a href="../Context.html" title="interface in net.emustudio.emulib.plugi
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#addCompiledProgramListener(net.emustudio.emulib.plugin.compiler.CompilerContext.CompiledProgramListener)" class="member-name-link">addCompiledProgramListener</a><wbr>(<a href="CompilerContext.CompiledProgramListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener</a>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;&nbsp;listener)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#addCompiledProgramListener(java.lang.String,net.emustudio.emulib.plugin.compiler.CompilerContext.CompiledProgramListener)" class="member-name-link">addCompiledProgramListener</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ <a href="CompilerContext.CompiledProgramListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener</a>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;&nbsp;listener)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Registers a listener that can load future successful builds.</div>
+<div class="block">Registers a load target.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#addPublicationListener(java.util.function.BiConsumer)" class="member-name-link">addPublicationListener</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiConsumer.html" title="class or interface in java.util.function" class="external-link">BiConsumer</a>&lt;<a href="CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;listener)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getCompiledProgram()" class="member-name-link">getCompiledProgram</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Observes future publications.</div>
+<div class="block">Returns the last compiled program.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a><wbr>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getPayloadClass()" class="member-name-link">getPayloadClass</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="CompilerContext.CompiledProgramListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener</a>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getCompiledProgramListeners()" class="member-name-link">getCompiledProgramListeners</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Returns a registration-order snapshot of the listeners and their target names.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a><wbr>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getPayloadClass()" class="member-name-link">getPayloadClass</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">The payload type this context was registered to provide.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#removeCompiledProgramListener(net.emustudio.emulib.plugin.compiler.CompilerContext.CompiledProgramListener)" class="member-name-link">removeCompiledProgramListener</a><wbr>(<a href="CompilerContext.CompiledProgramListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener</a>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;&nbsp;listener)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#removeCompiledProgramListener(net.emustudio.emulib.plugin.compiler.CompilerContext.CompiledProgramListener)" class="member-name-link">removeCompiledProgramListener</a><wbr>(<a href="CompilerContext.CompiledProgramListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener</a>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;&nbsp;listener)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -165,26 +172,27 @@ extends <a href="../Context.html" title="interface in net.emustudio.emulib.plugi
 </section>
 </li>
 <li>
-<section class="detail" id="addPublicationListener(java.util.function.BiConsumer)">
-<h3>addPublicationListener</h3>
+<section class="detail" id="getCompiledProgram()">
+<h3>getCompiledProgram</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a></span>&nbsp;<span class="element-name">addPublicationListener</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiConsumer.html" title="class or interface in java.util.function" class="external-link">BiConsumer</a>&lt;<a href="CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;listener)</span></div>
-<div class="block">Observes future publications. The second argument indicates whether a compatible load listener accepted the build.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>listener</code> - receives the program and load availability</dd>
-<dt>Returns:</dt>
-<dd>operation that removes the publication listener</dd>
-</dl>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;&gt;</span>&nbsp;<span class="element-name">getCompiledProgram</span>()</div>
+<div class="block">Returns the last compiled program.
+Any unsuccessful compilation clears this.</div>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="addCompiledProgramListener(net.emustudio.emulib.plugin.compiler.CompilerContext.CompiledProgramListener)">
+<section class="detail" id="addCompiledProgramListener(java.lang.String,net.emustudio.emulib.plugin.compiler.CompilerContext.CompiledProgramListener)">
 <h3>addCompiledProgramListener</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">addCompiledProgramListener</span><wbr><span class="parameters">(<a href="CompilerContext.CompiledProgramListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener</a>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;&nbsp;listener)</span></div>
-<div class="block">Registers a listener that can load future successful builds.</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">addCompiledProgramListener</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ <a href="CompilerContext.CompiledProgramListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener</a>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;&nbsp;listener)</span></div>
+<div class="block">Registers a load target. The host can display the name after “Load to”.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>name</code> - non-blank target name</dd>
+<dd><code>listener</code> - the load target</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -193,6 +201,15 @@ extends <a href="../Context.html" title="interface in net.emustudio.emulib.plugi
 <h3>removeCompiledProgramListener</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">removeCompiledProgramListener</span><wbr><span class="parameters">(<a href="CompilerContext.CompiledProgramListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener</a>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;&nbsp;listener)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getCompiledProgramListeners()">
+<h3>getCompiledProgramListeners</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="CompilerContext.CompiledProgramListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener</a>&lt;<a href="#type-param-C" title="type parameter in CompilerContext">C</a>&gt;, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">getCompiledProgramListeners</span>()</div>
+<div class="block">Returns a registration-order snapshot of the listeners and their target names.</div>
 </div>
 </section>
 </li>

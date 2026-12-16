@@ -1,0 +1,45 @@
+---
+displayMode: compact
+config:
+  theme: base
+  deterministicIds: true
+  themeVariables:
+    primaryTextColor: "#17283d"
+    titleColor: "#17283d"
+    taskBkgColor: "#e5edf6"
+    taskBorderColor: "#8499b1"
+    taskTextColor: "#17283d"
+    taskTextDarkColor: "#17283d"
+    activeTaskBkgColor: "#bad0e9"
+    activeTaskBorderColor: "#52769d"
+    sectionBkgColor: "#f1f5f9"
+    gridColor: "#a6b5c7"
+  gantt:
+    barHeight: 32
+    barGap: 10
+    topPadding: 44
+    leftPadding: 92
+    rightPadding: 16
+    fontSize: 14
+    sectionFontSize: 14
+    numberSectionStyles: 1
+---
+gantt
+    accTitle: Z80 bus timing for LD (HL), 2Ah
+    accDescr: The M1 opcode fetch occupies T-states 0 to 4, the operand read 4 to 7, and the write 7 to 10. Two wait states on the read move the write to 9 to 12.
+    title LD (HL), 2Ah in T-states
+    dateFormat mm:ss
+    axisFormat %-S
+    tickInterval 1second
+    todayMarker off
+
+    %% One chart second represents one Z80 T-state.
+    section Base timing
+    M1 fetch 36h :fetch, 00:00, 4s
+    Read 2Ah :read, after fetch, 3s
+    Write 2Ah :write, after read, 3s
+
+    section With waits
+    M1 fetch 36h :waitFetch, 00:00, 4s
+    Read 2Ah + 2 waits :active, waitRead, after waitFetch, 5s
+    Write 2Ah :waitWrite, after waitRead, 3s
