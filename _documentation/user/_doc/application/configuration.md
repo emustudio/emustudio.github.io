@@ -14,8 +14,7 @@ Use `emuStudio.toml` for application settings and the computer config files in `
 
 emuStudio reads `emuStudio.toml` at startup. The schema and source editors save their preferences to that file.
 
-Packages with bundled Java save application settings and computer config files in your account after the first
-desktop launch.
+On first launch, packages with bundled Java copy application settings and computer config files to your account.
 
 | Platform | Default settings folder |
 |---|---|
@@ -24,8 +23,7 @@ desktop launch.
 | Windows | `%APPDATA%\emuStudio` |
 | macOS | `~/Library/Application Support/emuStudio` |
 
-Command-line runs use the bundled settings until the first desktop launch creates your own copies. The ZIP and TAR
-releases without bundled Java use the settings in the unpacked folder.
+The ZIP and TAR releases without bundled Java use the settings in the unpacked folder.
 
 ## Configuration and plugin roots
 
