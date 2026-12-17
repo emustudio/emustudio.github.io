@@ -27,8 +27,10 @@ programs or data on **B:**.
   512-byte sectors.
 - Ports `3F2h` (digital output register), `3F4h` (main status register), and `3F5h` (data). IRQ 6 and DMA
   channel 2 by default, or programmed I/O (PIO).
-- Read, write, format, seek, and sense commands of the uPD765. The Scan commands are not supported.
-- No mechanical timing. Seeks finish at once, and the motor bits only light the drive lamps.
+- Read, write, format, seek, and sense commands of the uPD765, with the result bytes of the data sheet. The Scan
+  commands are not supported.
+- No mechanical or data timing. Seeks finish at once, the motor bits only light the drive lamps, and a slow DMA
+  channel or PIO program never causes an overrun.
 
 ## Original manuals
 
@@ -165,7 +167,7 @@ you can watch a running guest. To open it, select **PC Floppy** on the **Emulato
 | <span class="circle">4</span> | **Output register**. The last value written to `3F2h`. `1Ch` is decoded in [Decode the output register](#decode-the-output-register). |
 | <span class="circle">5</span> | **Command**. Low five bits of the last command byte. `06h` is Read Data. |
 | <span class="circle">6</span> | **Result bytes**. Unread result bytes at `3F5h`. 0 means the guest read all seven bytes of the last result. |
-| <span class="circle">7</span> | **Cylinder**, **Head**, **Sector**. The cylinder of the last Seek or Recalibrate, and the head and sector ID of the last sector transferred. |
+| <span class="circle">7</span> | **Cylinder**, **Head**, **Sector**. The cylinder of the last Seek or Recalibrate, and the head and sector ID of the last sector transferred or reported by Read ID. |
 | <span class="circle">8</span> | **Next image sector**. The image sector after the last span read from or written to the image file. 0 after mounting or a reset of the virtual computer. |
 | <span class="circle">9</span> | **Mounted image**. Image path, disk size, geometry, and **Write-protected** or **Writable**. An empty drive shows **No image mounted**. |
 
@@ -218,13 +220,10 @@ explains each step.
    bits set. The parameters select unit 0, head 0, cylinder 0, head 0, sector 1, 512-byte sectors (`N` = 2), `EOT` = 8,
    gap length `2Ah`, and data length `FFh`. The controller loads image sectors 0–7, and DMA channel 2 moves the
    first 512 bytes to `0000:7C00h`.
-6. **Read the result.** The terminal count of DMA channel 2 ends the transfer, and the controller raises IRQ 6 with
-   the main status register at `D0h`. Read seven bytes from `3F5h`: `00h 00h 00h 00h 00h 01h 02h`, that is `ST0`,
-   `ST1`, `ST2`, `C`, `H`, `R`, `N`. The main status register returns to `80h`.
-
-{: .note }
-> After a transfer that ends on terminal count, a real uPD765 reports the next sector in `R` (`02h` here).
-> emuStudio reports the last sector transferred (`01h`).
+6. **Read the result.** The terminal count of DMA channel 2 ends the command after sector 1, and the controller
+   raises IRQ 6 with the main status register at `D0h`. Read seven bytes from `3F5h`: `00h 00h 00h 00h 00h 02h 02h`,
+   that is `ST0`, `ST1`, `ST2`, `C`, `H`, `R`, `N`. `R` = 2 names the sector after the one transferred. The main
+   status register returns to `80h`.
 
 ### Ports
 
@@ -235,7 +234,7 @@ controller. Use 8-bit `IN AL, DX` and `OUT DX, AL`. Only three ports are active.
 |:-----|:---------|:-----|:------|
 | `3F2h` | Digital output register (DOR) | `FFh` | Drive select, reset, IRQ and DMA enable, and motors. |
 | `3F4h` | Main status register (MSR) | Controller phase and transfer direction. | Ignored. |
-| `3F5h` | Data | PIO read data or the next result byte. `FFh` when neither is available or DMA is active. | Command and parameter bytes, or PIO write data. Ignored during reset, a pending result, or DMA. |
+| `3F5h` | Data | PIO read data or the next result byte. `FFh` when neither is available or DMA is active. | Command and parameter bytes, or PIO write data. Ignored during reset, a pending result, DMA, or a command that waits for a diskette. |
 | `3F0h`, `3F1h`, `3F3h`, `3F6h`, `3F7h` | Not implemented | `FFh` | Ignored. |
 
 ### Digital output register bits
@@ -250,8 +249,8 @@ controller. Use 8-bit `IN AL, DX` and `OUT DX, AL`. Only three ports are active.
 | 6 | `40h` | Motor of **C:**. |
 | 7 | `80h` | Motor of **D:**. |
 
-Writing bit 2 clear cancels a running DMA transfer, clears command input and queued results, sets cylinder, head,
-and sector of all drives to 0, and restores DMA mode. Setting bit 2 again queues four Sense Interrupt results,
+Writing bit 2 clear cancels a running DMA transfer or a command that waits for a diskette, clears command input and
+queued results, sets cylinder, head, and sector of all drives to 0, and restores DMA mode. Setting bit 2 again queues four Sense Interrupt results,
 `C0h 00h` through `C3h 00h`, and raises one IRQ if bit 3 is set. Send `08h` once per queued result.
 
 On IBM hardware, the motor bit gates drive selection and software waits for the motor to spin up. In emuStudio the
@@ -272,7 +271,7 @@ the drive and turn on its motor anyway.
 |:----|:-----------------|:-----------|
 | `80h` | Idle or held in reset | Write a command byte after releasing reset. |
 | `90h` | Waiting for more command bytes | Write the remaining parameters. |
-| `10h` | DMA transfer | Wait for the IRQ. |
+| `10h` | DMA transfer, or a media command on an empty drive | Wait for the IRQ. Reset the controller if it doesn't come, see [Empty drives](#empty-drives). |
 | `B0h` | PIO write | Write a data byte. |
 | `F0h` | PIO read | Read a data byte. |
 | `D0h` | Result phase | Read all result bytes. Command writes are ignored until then. |
@@ -284,54 +283,123 @@ result bytes. Limit the number of polls so that a failed transfer can't stall th
 
 The controller decodes the low five bits of the first byte. Bit 7 is **MT** (multi-track), bit 6 **MFM**, and bit 5
 **SK** (skip deleted data). `HU` holds the head in bit 2 and the unit in bits 1–0. `C`, `H`, `R`, and `N` are
-cylinder, head, sector ID, and sector size code. Only `N` = 2 (512 bytes) is accepted.
+cylinder, head, sector ID, and sector size code. Every sector of an image has `N` = 2 (512 bytes).
 
 | Opcode | Command | Bytes after the opcode | Result |
 |:-------|:--------|:-----------------------|:-------|
-| `02h` | Read Track | `HU C H R N EOT GPL DTL` | Reads the same sectors as Read Data. Seven result bytes. |
+| `02h` | Read Track | `HU C H R N EOT GPL DTL` | Reads the data of `EOT` sectors in track order, starting with sector 1 after the index hole. Seven result bytes. |
 | `03h` | Specify | `SRT/HUT HLT/ND` | No result. Bit 0 of the last byte selects PIO (1) or DMA (0). The timing fields have no effect. |
 | `04h` | Sense Drive Status | `HU` | One byte, `ST3`. |
 | `05h`, `09h` | Write Data, Write Deleted Data | `HU C H R N EOT GPL DTL` | Both write sector data. Seven result bytes. |
-| `06h`, `0Ch` | Read Data, Read Deleted Data | `HU C H R N EOT GPL DTL` | Both read sector data. Seven result bytes. |
+| `06h` | Read Data | `HU C H R N EOT GPL DTL` | Reads sector data. Seven result bytes. |
+| `0Ch` | Read Deleted Data | `HU C H R N EOT GPL DTL` | Finds only normal sectors, see [Read deleted data](#read-deleted-data). Seven result bytes. |
 | `07h` | Recalibrate | `HU` | Sets the cylinder to 0 and raises the IRQ. Read the status with Sense Interrupt. |
 | `08h` | Sense Interrupt | None | The oldest queued `ST0 PCN` pair, or a single `80h` when none is queued. |
-| `0Ah` | Read ID | `HU` | Seven result bytes for sector 1 at the current cylinder. |
+| `0Ah` | Read ID | `HU` | Seven result bytes with the ID of the next sector under the head. After a recalibrate it is sector 1, then 2, and so on. |
 | `0Dh` | Format Track | `HU N SC GPL D` | Takes `SC` four-byte `C H R N` IDs in the data phase and fills each sector with byte `D`. Seven result bytes. |
 | `0Fh` | Seek | `HU NCN` | Sets the cylinder to `NCN` and raises the IRQ. Read the status with Sense Interrupt. |
 | `10h` | Version | None | `80h`. The original uPD765 has no Version command. |
 | `11h`, `19h`, `1Dh` | Scan Equal, Scan Low or Equal, Scan High or Equal | Eight parameter bytes | `80h`. |
 | Other | Not supported | None | `80h`. |
 
-A data command needs a mounted image, `C` equal to the current cylinder of the drive, and `H`, `R`, and `N` valid for
-the disk size. The `H` byte selects the head. From sector `R`, the controller transfers `EOT − R + 1` sectors, plus
-`EOT` more on head 1 when MT is set on a double-sided diskette. `EOT` is limited to the track size.
-
 Format Track writes its IDs in order. An invalid ID stops the command, and the sectors before it stay filled.
+
+### Sector search and sequencing
+
+A data command reads or writes sectors one after another, as the uPD765 does. It works in three steps:
+
+1. **Select the head.** Bit 2 of `HU` selects the head. The `H` byte doesn't move the head, it only takes part in the
+   ID comparison.
+2. **Find the sector.** The controller searches the track at the present cylinder of the drive for the ID `C H R N`.
+   Each sector of an image has the ID of its own position: the present cylinder, the selected head, `R` from 1 to the
+   number of sectors per track, and `N` = 2.
+3. **Move to the next sector.** After each sector, the controller increments `R`. After sector `EOT` it ends the
+   command, or with MT set on head 0 it continues with sector 1 on head 1.
+
+`EOT` can be above the last sector of the track, and `R` can start above `EOT`. In both cases the controller reads on
+until the next `R` isn't on the track and then ends with No data.
+
+The command also ends at terminal count, which the DMA channel signals with its last byte. The controller ends the
+command after the sector in progress, with a normal result. PIO has no terminal count, so a PIO command always runs
+to `EOT`.
+
+### Read a whole track
+
+Read Track starts at the index hole and returns the data of each sector in track order, from sector 1 on. After the
+last sector it continues with sector 1 again. The command ends after `EOT` sectors, at terminal count, or at the
+second index hole, which comes after two full turns of the diskette. `R` doesn't change, MT and SK are ignored, and
+`N` sets the bytes taken from each sector: 128 for `N` = 0, 256 for `N` = 1, and 512 otherwise. A real uPD765 reads
+on past the data field for `N` above 2.
+
+The controller compares the ID of each sector with `C H R N`. If none matches, it sets No data, but it still
+transfers the data.
+
+### Read deleted data
+
+A raw image has no place for the deleted-data address mark, so every sector is a normal sector, and Write Deleted
+Data writes normal sectors. Read Deleted Data handles normal sectors as the uPD765 does, depending on the SK bit:
+
+- **SK = 0.** The controller transfers the first sector, sets Control mark (`ST2` = `40h`), and ends the command.
+  `R` stays at that sector.
+- **SK = 1.** The controller skips every sector up to `EOT` without transferring data and ends with Control mark and
+  End of cylinder.
 
 ### Result and status bytes
 
 Data commands, Read ID, and Format Track return seven bytes, `ST0 ST1 ST2 C H R N`, and raise the IRQ when DOR bit 3
-is set. `C`, `H`, and `R` name the last sector transferred. Seek, Recalibrate, and reset queue their status for
-Sense Interrupt instead.
+is set. Seek, Recalibrate, and reset queue their status for Sense Interrupt instead.
+
+After a data command, `C`, `H`, and `R` name the sector after the last one transferred, as in Table 2 of the data
+sheet. A failed search leaves them at the sector the controller looked for. The table assumes that `H` equals the
+selected head:
+
+| How the command ends | `C` | `H` | `R` | `ST0` and `ST1` |
+|:---------------------|:----|:----|:----|:----------------|
+| Terminal count before sector `EOT` | `C` | `H` | `R` + 1 | Normal end |
+| Terminal count in sector `EOT`, MT clear | `C` + 1 | `H` | 1 | Normal end |
+| Terminal count in sector `EOT` of head 0, MT set | `C` | 1 | 1 | Normal end |
+| Terminal count in sector `EOT` of head 1, MT set | `C` + 1 | 0 | 1 | Normal end |
+| Sector `EOT` done without terminal count, MT clear | `C` | `H` | `EOT` | `40h`, End of cylinder `80h` |
+| Sector `EOT` of head 1 done without terminal count, MT set | `C` | 0 | 1 | `44h`, End of cylinder `80h` |
+
+The status bytes report these conditions:
 
 | Register | Bits | Meaning |
 |:---------|:-----|:--------|
 | `ST0` | 7–6 | Interrupt code. `00` = normal end, `01` = error, `10` = invalid command or nothing queued, `11` = reset. |
 | `ST0` | 5 | Seek end. Set after Seek and Recalibrate. |
 | `ST0` | 4 | Equipment check on hardware. Always 0 here. |
-| `ST0` | 3 | Not ready. Set when the drive has no image. |
-| `ST0` | 2, 1–0 | Head and unit. |
+| `ST0` | 3 | Not ready. Always 0, because the adapter ties the READY input of the uPD765 high. |
+| `ST0` | 2, 1–0 | Head and unit. The head is 1 after a multi-track command moved to head 1. |
+| `ST1` | 7 | End of cylinder. The command transferred sector `EOT` without terminal count. |
 | `ST1` | 5 | Data error. Here it reports a host file I/O error. |
-| `ST1` | 4 | Overrun. Here it reports a refused or empty DMA transfer, or missing Format Track IDs. |
-| `ST1` | 2 | No data. No image, a changed image, or an invalid address, size, or format ID. |
+| `ST1` | 4 | Overrun. Here it reports a refused DMA transfer or missing Format Track IDs. |
+| `ST1` | 2 | No data. The sector wasn't found, the image changed during the command, or a format ID doesn't fit the image. |
 | `ST1` | 1 | Not writable. The image is write-protected. |
-| `ST1` | 7, 6, 3, 0 | End of cylinder (7) and missing address mark (0) on hardware. Always 0 here. |
-| `ST2` | 7–0 | Always 0 here. On hardware it reports data field, cylinder, and scan errors. |
+| `ST1` | 0 | Missing address mark. The track has no sectors: a cylinder above 39, or head 1 of a single-sided diskette. Comes with No data. |
+| `ST1` | 6, 3 | Not used. Always 0. |
+| `ST2` | 6 | Control mark. Read Deleted Data found a normal sector. |
+| `ST2` | 4 | Wrong cylinder. `C` differs from the cylinder of the track. Comes with No data. |
+| `ST2` | 7, 5, 3–0 | Always 0 here. On hardware they report data field and scan errors. |
 | `ST3` | 7 | Drive fault on hardware. Always 0 here. |
-| `ST3` | 6, 5, 4, 3 | Write-protected, ready (image mounted), track 0, and double-sided. Write-protected and double-sided need a mounted image. |
+| `ST3` | 6, 5, 4, 3 | Write-protected, ready, track 0, and double-sided. Ready is always 1. Write-protected and double-sided need a mounted image. |
 | `ST3` | 2, 1–0 | Head and unit from the command. |
 
-A Seek outside the disk still ends normally. The next data command then fails with No data.
+A Seek outside the disk still ends normally. The next data command then fails with Missing address mark and No data
+(`ST1` = `05h`).
+
+### Empty drives
+
+The IBM adapter ties the READY input of the uPD765 high, so the controller can't tell that a drive is empty. A Read,
+Write, Read Track, Read ID, or Format Track command for an empty drive waits for a sector that never passes under
+the head:
+
+1. The main status register stays at `10h`. No result comes, and the controller raises no IRQ.
+2. The program times out and resets the controller with DOR bit 2. BIOS `INT 13h` does this after about two seconds.
+3. The reset ends the command. Mount an image before you send the command again. Mounting an image while the command
+   waits doesn't resume it.
+
+Sense Drive Status still answers for an empty drive, with Ready set.
 
 ### Programming considerations
 
@@ -339,8 +407,8 @@ A Seek outside the disk still ends normally. The next data command then fails wi
 |:-----|:-----------|
 | Read or write from DOS programs | Use BIOS `INT 13h`. The BIOS handles DMA, retries, and status bytes. |
 | Transfer by DMA | Send Specify with `ND` = 0 and set DOR bit 3. Program the [8237A]({{ site.baseurl }}/ibmpcxt/pc-dma) with mode device to memory for reads, or memory to device for writes and formats. Set the byte count minus one and unmask the channel before the command. Keep the buffer inside one 64 KiB DMA page. |
-| Wait for DMA | A transfer waits while the channel is masked. If the main status register stays at `10h`, check the DMA setup. A terminal count can end a transfer early, so a short write can change part of a sector. |
-| Transfer by PIO | Send Specify with `ND` = 1 and poll the main status register for each byte. DOR bit 3 can stay clear. There is no interrupt per byte, and no terminal count, so set `EOT` to the last sector you want to move. |
+| Wait for DMA | A transfer waits while the channel is masked. If the main status register stays at `10h`, check the DMA setup and whether the drive has a diskette. A terminal count can end a write inside a sector. The controller then fills the rest of that sector with zeros. |
+| Transfer by PIO | Send Specify with `ND` = 1 and poll the main status register for each byte. With DOR bit 3 set, the controller also raises the IRQ for each byte. PIO has no terminal count, so set `EOT` to the last sector you want to move. A PIO command that reaches `EOT` ends with End of cylinder, which is its normal end. |
 | Handle the IRQ | Read the result bytes, or send Sense Interrupt after Seek, Recalibrate, and reset. Send EOI to the [8259A PIC]({{ site.baseurl }}/ibmpcxt/pc-pic) before the handler returns. |
 
 ### Read the first sector using PIO
@@ -352,8 +420,8 @@ This example reads cylinder 0, head 0, sector 1 of **A:** without DMA or interru
 2. Send `08` four times and read two bytes each time. Expect `C0 00`, `C1 00`, `C2 00`, and `C3 00`.
 3. Send Specify `03 DF 03` to select PIO. Next, send Read Data `46 00 00 00 01 02 01 2A FF`, which sets `EOT` = 1.
 4. The main status register shows `F0`. Read 512 bytes from `3F5`. The main status register changes to `D0`.
-5. Read the seven result bytes `00 00 00 00 00 01 02`. The main status register returns to `80`, and the sector is in
-   your buffer.
+5. Read the seven result bytes `40 80 00 00 00 01 02`. `40` and `80` report End of cylinder, the normal end of a PIO
+   read, and `R` stays at `EOT`. The main status register returns to `80`, and the sector is in your buffer.
 
 ## Configuration
 
