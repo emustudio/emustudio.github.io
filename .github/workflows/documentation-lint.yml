@@ -69,7 +69,7 @@ jobs:
       - name: Check rendered software recipes
         shell: bash
         run: |
-          for guide in altair8800 ibmpcxt zxspectrum48k; do
+          for guide in altair8800 ibmpcxt zxspectrum; do
             vale --no-global --config=.vale.ini --ext=.html \
               --path="_documentation/user/_doc/$guide/software.md" \
               --filter='.Name matches "^ComputerDocs[.]SoftwareRecipe(Heading)?$"' \

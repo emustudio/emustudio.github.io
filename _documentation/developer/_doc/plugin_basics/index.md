@@ -3,6 +3,7 @@ layout: default
 title: Plugin basics
 nav_order: 3
 has_children: true
+has_toc: false
 permalink: /plugin_basics/
 ---
 

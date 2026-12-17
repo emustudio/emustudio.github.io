@@ -33,7 +33,7 @@ There are also some "interactive" features:
 - Intuitive control using keystrokes, and nice visual presentation of the data
 
 This operating memory is used in the [MITS Altair8800]({{ site.baseurl }}/altair8800/) and
-[ZX Spectrum 48K]({{ site.baseurl }}/zxspectrum48k/) emulators. However, it is possible to develop
+[ZX Spectrum]({{ site.baseurl }}/zxspectrum/) emulators. However, it is possible to develop
 other emulators that can benefit from it.
 
 ## Original manuals
@@ -290,7 +290,7 @@ Intel HEX images carry their own addresses; binary images use `imageAddressN`. E
 header to its declared address. The TZX memory loader accepts standard-speed (`10h`) and turbo-speed (`11h`) data
 blocks. Loading succeeds with the target bank active. If loading fails, emuStudio restores the previous bank and keeps
 bytes written by any earlier complete blocks. To run a Spectrum ROM loader with tape timing, use the
-[Audio Tape Player]({{ site.baseurl }}/zxspectrum48k/audiotape-player).
+[Tape Player]({{ site.baseurl }}/zxspectrum/audiotape-player).
 
 [pluginInitialize]: /documentation/developer/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#initialize()
 [developerDoc]: /documentation/developer/getting_started/

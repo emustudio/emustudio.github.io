@@ -13,7 +13,7 @@ permalink: /application/opening-computer
 Choose a bundled virtual computer or one you configured. Its computer config file lists the plugins, their settings, and their connections. The chooser previews the computer schema before you open it.
 
 Available virtual computers include [MITS Altair8800]({{ site.baseurl }}/altair8800/),
-[ZX Spectrum 48K]({{ site.baseurl }}/zxspectrum48k/),
+[ZX Spectrum]({{ site.baseurl }}/zxspectrum/),
 [Space Invaders]({{ site.baseurl }}/spaceinvaders/),
 [IBM PC/XT (5160)]({{ site.baseurl }}/ibmpcxt/),
 [BrainDuck]({{ site.baseurl }}/brainduck/),

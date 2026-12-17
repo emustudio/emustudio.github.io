@@ -38,7 +38,8 @@
    ```
 
 1. Open **IBM PC/XT (5160)** with the preset’s **CGA** display.
-1. Open `hello.asm` in the **Source code editor** and click **Save & Compile source file**. Check for `Program starts at 0x7C00`.
+1. Open `hello.asm` in the **Source code editor** and click **Compile**. The **Compiler output** panel shows `hello.hex · Entry point 0x7C00`.
+1. Click **Load to memory**. The panel shows **Loaded to memory**, and the CPU will start at `7C00h`.
 1. In **Emulator**, double-click **PC Display** and click **Run**. Check for `Hello from emuStudio!`.
 
 ### Boot from a diskette
@@ -52,7 +53,7 @@
    ```
 
 1. Download [GLaBIOS 0.4.2 for the XT 5160 (8088)](https://github.com/640-KB/GLaBIOS/releases/download/v0.4.2/GLABIOS_0.4.2_8X.ROM).
-1. If you compiled in the editor, close the virtual computer. Open **IBM PC/XT (5160)** and select **Emulator**.
-1. In **IBM PC/XT motherboard** → **Show settings…**, browse to the BIOS under **System BIOS ROM** and click **Save**.
-1. In **PC Floppy Disk** settings, select **A:** and **360 KiB**, browse to `hello.img`, keep **Write-protect image** selected, and click **Save**.
+1. If you used **Load to memory** in this session, exit emuStudio first. Until you exit, **Reset** starts the CPU at the loaded entry point `7C00h` instead of the BIOS. Open **IBM PC/XT (5160)** and select **Emulator**.
+1. In **PC/XT Board** → **Show settings...**, browse to the BIOS under **BIOS ROM** and click **Save**.
+1. In **PC Floppy** settings, select **A:** and **360 KiB**, browse to `hello.img`, keep **Write-protect image** selected, and click **Save**.
 1. Double-click **PC Display**. Click **Reset**, then **Run**, and check for the greeting after the BIOS finishes its self-test.

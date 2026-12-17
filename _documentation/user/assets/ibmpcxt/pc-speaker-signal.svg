@@ -1,45 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="556" height="354" viewBox="0 0 556 354" role="img" aria-labelledby="title description">
-  <title id="title">PC/XT speaker signal</title>
-  <desc id="description">The 8088 writes the 8255A PPI and 8253 timer. PPI bit 0 drives the timer gate. PPI bit 1 enables the PC speaker plugin, which samples timer OUT 2 and sends PCM to host audio.</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0l8 4-8 4z" fill="#586b84"/>
-    </marker>
-  </defs>
-  <rect width="556" height="354" fill="#f7f9fc"/>
-  <g fill="none" stroke="#586b84" stroke-width="1.25" marker-end="url(#arrow)">
-    <path d="M244 83v14H121v17"/>
-    <path d="M312 83v14h123v17"/>
-    <path d="M215 142h126"/>
-    <path d="M121 169v68h65"/>
-    <path d="M435 169v68h-65"/>
-    <path d="M278 265v38"/>
-  </g>
-  <g fill="#fff" stroke="#6e8099" stroke-width="1.15">
-    <rect x="207" y="46" width="142" height="37" rx="9"/>
-    <rect x="27" y="114" width="188" height="55" rx="9"/>
-    <rect x="341" y="114" width="188" height="55" rx="9"/>
-    <rect x="209" y="303" width="138" height="33" rx="8"/>
-  </g>
-  <rect x="186" y="212" width="184" height="53" rx="11" fill="#e8effa" stroke="#456c9d" stroke-width="1.3"/>
-  <g fill="#202a39" font-family="DejaVu Sans, sans-serif" text-anchor="middle">
-    <text x="278" y="31" font-size="23">PC/XT speaker signal</text>
-    <g font-size="15" font-weight="600">
-      <text x="278" y="70">8088</text>
-      <text x="121" y="137">8255A PPI</text>
-      <text x="435" y="137">8253 timer</text>
-      <text x="278" y="235">PC speaker plugin</text>
-    </g>
-    <g font-size="12">
-      <text x="121" y="155">Port B at 61h</text>
-      <text x="435" y="155">Channel 2 at 42h / 43h</text>
-      <text x="278" y="134" fill="#354963">Bit 0 → GATE 2</text>
-      <text x="112" y="202" text-anchor="end" fill="#354963">Bit 1</text>
-      <text x="112" y="218" text-anchor="end" fill="#354963">Speaker data</text>
-      <text x="444" y="210" text-anchor="start" fill="#354963">OUT 2</text>
-      <text x="278" y="253">Samples the signal</text>
-      <text x="288" y="287" text-anchor="start" fill="#354963">48 kHz mono PCM</text>
-    </g>
-    <text x="278" y="325" font-size="14">Host audio</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556 506" width="556" height="506" role="img" aria-labelledby="t d">
+<title id="t">PC speaker signal for a 440 Hz tone</title>
+<desc id="d">PIT channel 2 runs mode 3 with reload 2712. Port 61h bit 0 drives GATE 2. OUT 2 and port 61h bit 1 feed an AND gate whose output is the speaker line. Port 62h bit 5 reads OUT 2 and bit 4 reads the inverted speaker line. The timeline shows four periods of 2.27 ms: the gate stays high, OUT 2 toggles every 1.136 ms, and clearing bit 1 at 4.55 ms mutes the speaker while OUT 2 keeps running. The host sample swings between plus and minus 2600 during the tone and stays at 0 when muted.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#586b84"/></marker></defs>
+<rect width="556" height="506" fill="#f7f9fc"/>
+<text x="278" y="24" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#1f2d3d">Speaker signal path for a 440 Hz tone</text>
+<rect x="250" y="38" width="152" height="28" rx="6" fill="#ffffff" stroke="#6e8099" stroke-width="1.5"/>
+<text x="326" y="57" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="12" text-anchor="middle" fill="#1f2d3d">61h bit 1 = data</text>
+<polyline points="326,66 326,82" fill="none" stroke="#586b84" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="16" y="80" width="150" height="64" rx="6" fill="#e8effa" stroke="#456c9d" stroke-width="1.5"/>
+<text x="91" y="101" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2d3d">8253 channel 2</text>
+<text x="91" y="118" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="middle" fill="#1f2d3d">mode 3, reload 2712</text>
+<text x="91" y="134" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="middle" fill="#1f2d3d">1,193,250 Hz ÷ 2712</text>
+<rect x="16" y="176" width="150" height="28" rx="6" fill="#ffffff" stroke="#6e8099" stroke-width="1.5"/>
+<text x="91" y="195" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="middle" fill="#1f2d3d">61h bit 0 = GATE 2</text>
+<polyline points="91,176 91,146" fill="none" stroke="#586b84" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="166,112 298,112" fill="none" stroke="#586b84" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="250" y="106" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="middle" fill="#1f2d3d">OUT 2</text>
+<rect x="300" y="84" width="52" height="56" rx="6" fill="#e8effa" stroke="#456c9d" stroke-width="1.5"/>
+<text x="326" y="116" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2d3d">AND</text>
+<polyline points="352,112 428,112" fill="none" stroke="#586b84" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="390" y="106" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="middle" fill="#1f2d3d">line</text>
+<rect x="430" y="84" width="110" height="56" rx="6" fill="#ffffff" stroke="#6e8099" stroke-width="1.5"/>
+<text x="485" y="106" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" text-anchor="middle" font-weight="bold" fill="#1f2d3d">Speaker</text>
+<text x="485" y="124" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" text-anchor="middle" fill="#1f2d3d">host audio</text>
+<circle cx="210" cy="112" r="3" fill="#586b84"/>
+<polyline points="210,112 210,174" fill="none" stroke="#586b84" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="180" y="176" width="150" height="28" rx="6" fill="#ffffff" stroke="#6e8099" stroke-width="1.5"/>
+<text x="255" y="195" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="middle" fill="#1f2d3d">62h bit 5 = OUT 2</text>
+<circle cx="400" cy="112" r="3" fill="#586b84"/>
+<polyline points="400,112 400,174" fill="none" stroke="#586b84" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="356" y="176" width="184" height="28" rx="6" fill="#ffffff" stroke="#6e8099" stroke-width="1.5"/>
+<text x="448" y="195" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="middle" fill="#1f2d3d">62h bit 4 = NOT line</text>
+<text x="16" y="234" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#1f2d3d">Timeline: gate high, bit 1 cleared at 4.55 ms (mute)</text>
+<line x1="350" y1="244" x2="350" y2="452" stroke="#6e8099" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="170,246 215,246 215,246 260,246 260,246 305,246 305,246 350,246 350,246 395,246 395,246 440,246 440,246 485,246 485,246 530,246" fill="none" stroke="#456c9d" stroke-width="2"/>
+<text x="16" y="259" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" text-anchor="start" fill="#1f2d3d">61h bit 0 (gate)</text>
+<polyline points="170,280 215,280 215,296 260,296 260,280 305,280 305,296 350,296 350,280 395,280 395,296 440,296 440,280 485,280 485,296 530,296" fill="none" stroke="#456c9d" stroke-width="2"/>
+<text x="16" y="293" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" text-anchor="start" fill="#1f2d3d">OUT 2 = 62h bit 5</text>
+<polyline points="170,314 215,314 215,314 260,314 260,314 305,314 305,314 350,314 350,330 395,330 395,330 440,330 440,330 485,330 485,330 530,330" fill="none" stroke="#456c9d" stroke-width="2"/>
+<text x="16" y="327" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" text-anchor="start" fill="#1f2d3d">61h bit 1 (data)</text>
+<polyline points="170,348 215,348 215,364 260,364 260,348 305,348 305,364 350,364 350,364 395,364 395,364 440,364 440,364 485,364 485,364 530,364" fill="none" stroke="#456c9d" stroke-width="2"/>
+<text x="16" y="361" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" text-anchor="start" fill="#1f2d3d">Speaker line</text>
+<polyline points="170,398 215,398 215,382 260,382 260,398 305,398 305,382 350,382 350,382 395,382 395,382 440,382 440,382 485,382 485,382 530,382" fill="none" stroke="#456c9d" stroke-width="2"/>
+<text x="16" y="395" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" text-anchor="start" fill="#1f2d3d">62h bit 4</text>
+<polyline points="170,416 215,416 215,440 260,440 260,416 305,416 305,440 350,440 350,428 395,428 395,428 440,428 440,428 485,428 485,428 530,428" fill="none" stroke="#456c9d" stroke-width="2"/>
+<line x1="170" y1="428" x2="350" y2="428" stroke="#6e8099" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="16" y="432" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" text-anchor="start" fill="#1f2d3d">Host sample</text>
+<text x="193" y="413" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="middle" fill="#1f2d3d">+2600</text>
+<text x="237" y="453" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="middle" fill="#1f2d3d">−2600</text>
+<text x="440" y="423" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="middle" fill="#1f2d3d">0</text>
+<line x1="170" y1="458" x2="530" y2="458" stroke="#586b84" stroke-width="1.5"/>
+<line x1="170" y1="454" x2="170" y2="462" stroke="#586b84" stroke-width="1.5"/>
+<text x="170" y="476" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="middle" fill="#1f2d3d">0</text>
+<line x1="260" y1="454" x2="260" y2="462" stroke="#586b84" stroke-width="1.5"/>
+<text x="260" y="476" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="middle" fill="#1f2d3d">2.27</text>
+<line x1="350" y1="454" x2="350" y2="462" stroke="#586b84" stroke-width="1.5"/>
+<text x="350" y="476" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="middle" fill="#1f2d3d">4.55</text>
+<line x1="440" y1="454" x2="440" y2="462" stroke="#586b84" stroke-width="1.5"/>
+<text x="440" y="476" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="middle" fill="#1f2d3d">6.82</text>
+<line x1="530" y1="454" x2="530" y2="462" stroke="#586b84" stroke-width="1.5"/>
+<text x="540" y="476" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="11" text-anchor="end" fill="#1f2d3d">9.09 ms</text>
+<text x="278" y="496" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" text-anchor="middle" fill="#1f2d3d">Half period 1.136 ms = 1356 ticks of 0.838 µs. Full period 2.27 ms = 440 Hz.</text>
 </svg>

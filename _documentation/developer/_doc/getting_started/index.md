@@ -71,7 +71,7 @@ On Windows, run `gradlew.bat` with the same tasks. If Gradle cannot find JDK 11,
 Open `application/build/install/emuStudio/`, or unpack one of the archives in
 `application/build/distributions/`. From the resulting emuStudio directory, run `./emuStudio` on Linux or
 `emuStudio.bat` on Windows. The installation includes bundled configurations and examples. Supply the ROMs required
-by the [Spectrum](/documentation/user/zxspectrum48k/) and [Space Invaders](/documentation/user/spaceinvaders/) guides.
+by the [Spectrum](/documentation/user/zxspectrum/) and [Space Invaders](/documentation/user/spaceinvaders/) guides.
 
 ## GitHub repositories
 

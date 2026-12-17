@@ -46,9 +46,9 @@ categories:
         partition: true
         format: true
         steps:
-          - "In **PC Floppy Disk** settings, select **A:**, click **Unmount**, then click **Save**."
+          - "In **PC Floppy** settings, select **A:**, click **Unmount**, then click **Save**."
           - "Click **Reset**, then **Run**. Focus the display and press **Enter** at the date and time prompts."
-          - 'At `E>`, enter `ECHO PERSISTED > E:\PERSIST.TXT`. Close and reopen the same virtual computer and run it again.'
+          - 'At `E>`, enter `ECHO PERSISTED > E:\PERSIST.TXT`. Exit emuStudio and open **IBM PC/XT (5160)** again. In **Emulator**, double-click **PC Display** and click **Run**.'
           - 'Press **Enter** at the date and time prompts. At `E>`, enter `TYPE E:\PERSIST.TXT` and check for `PERSISTED`.'
 
       - id: ms-dos
@@ -66,7 +66,7 @@ categories:
         name: Snake
         introduction: Snake starts you with three segments and a star to collect. The snake keeps moving between turns, so you have to plan an exit before reaching a wall or curling back towards your tail. Each star adds a segment, and reaching 32 wins the round. The bundled 8086 example draws the whole playfield with colored characters in CGA text mode.
         alt: Snake during play, with a star on the board and the current length in the score line
-        loading: emuStudio assembles the source into RAM and starts it there. The game reads the XT keyboard and draws to CGA directly, so it can start without booting DOS.
+        loading: The editor compiles the source, and **Load to memory** places it in RAM, where it starts. The game reads the XT keyboard and draws to CGA directly, so it can start without booting DOS.
         source: snake.asm
         steps:
           - "Press **Space** to start. Steer with **W**, **A**, **S**, **D**, or the arrow keys."
@@ -185,38 +185,38 @@ categories:
         name: Calculator
         introduction: The bundled calculator takes two whole numbers from 0 to 255 and evaluates one operation. It accepts spaces around the operator, so `12 * 34` gives the same answer as `12*34`. The inputs fit in one byte each, but multiplication can produce a result as large as 65,025. Division keeps only the whole-number quotient, so `17 / 5` gives `3`.
         alt: The calculator evaluates 5 minus 7 and displays minus 2
-        loading: The editor assembles the program into RAM. It reads the XT keyboard and writes to CGA directly, so it can run without booting DOS.
+        loading: The editor compiles the program, and **Load to memory** places it in RAM. It reads the XT keyboard and writes to CGA directly, so it can run without booting DOS.
         source: calculator.asm
         steps:
           - "Type `5-7` and press **Enter**. Check for `Result: -2`."
-          - "Use **Backspace** to edit the input or **Esc** to cancel. Compile and run again for another calculation."
+          - "Use **Backspace** to edit the input or **Esc** to cancel. Click **Reset**, then **Run**, for another calculation."
 
       - id: reverse-text
         name: Reverse Text
         introduction: This assembly demo reads up to 60 characters and prints them in reverse order. It flips the whole line, including its spaces and punctuation. For example, `A B!` comes back as `!B A`. The CGA screen shows both lines, so you can see exactly what changed.
         alt: Reverse Text turns Hello into olleH
-        loading: The editor assembles the example and places it in RAM. The program displays its own prompt on CGA and reads keystrokes directly from the XT keyboard.
+        loading: The editor compiles the example, and **Load to memory** places it in RAM. The program displays its own prompt on CGA and reads keystrokes directly from the XT keyboard.
         source: reverse_text.asm
         steps:
           - "Type `Hello` and press **Enter**. Check for `olleH`."
-          - "Use **Backspace** to edit the input or **Esc** to cancel. Compile and run again for another line."
+          - "Use **Backspace** to edit the input or **Esc** to cancel. Click **Reset**, then **Run**, for another line."
 
       - id: max-char-count
         name: Max Character Count
         introduction: This assembly example finds the most frequent character in a line of up to 60 characters and reports how often it occurs. Spaces and punctuation count too, and uppercase and lowercase letters count separately. If two characters tie, the one that appeared first wins. For example, `baba` reports `b` with a count of `2`.
         alt: Max Character Count reports that a appears three times in banana
-        loading: The editor loads the assembled program into RAM. The program handles input from the XT keyboard and displays the result directly on CGA.
+        loading: The editor compiles the program, and **Load to memory** places it in RAM. The program handles input from the XT keyboard and displays the result directly on CGA.
         source: max_char_count.asm
         steps:
           - "Type `banana` and press **Enter**. Check for character `a` with a count of `3`."
-          - "Use **Backspace** to edit the input or **Esc** to cancel. Compile and run again for another line."
+          - "Use **Backspace** to edit the input or **Esc** to cancel. Click **Reset**, then **Run**, for another line."
 
       - id: hello
         name: Hello from emuStudio
         anchors: [assemble-and-run-your-own-program, run-it-from-the-editor, go-further]
         introduction: This short 8086 program clears the CGA screen and prints a yellow greeting on a blue background. The entire program fits in a 512-byte boot sector, including the two bytes that mark the end of the sector as bootable. It makes a simple test diskette because the greeting appears as soon as the program starts, with no operating system to load.
         alt: Hello from emuStudio appears in yellow on a blue background on the CGA display
-        loading: The editor can assemble the program straight into RAM at `7C00h`. On a physical XT, the BIOS reads a boot sector into that address from drive A. Mount a diskette image to try that route in emuStudio.
+        loading: The editor can compile the program and load it straight into RAM at `7C00h`. On a physical XT, the BIOS reads a boot sector into that address from drive A. Mount a diskette image to try that route in emuStudio.
         custom: hello.html
 
   - name: System firmware

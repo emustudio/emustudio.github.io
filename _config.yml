@@ -53,7 +53,12 @@ permalink: pretty
 timezone: Europe/Prague
 
 quiet: false
-defaults: [ ]
+# Redirect stubs for renamed guides stay out of the sitemap.
+defaults:
+  - scope:
+      path: "documentation/user/zxspectrum48k"
+    values:
+      sitemap: false
 
 # Markdown Processors
 rdiscount:

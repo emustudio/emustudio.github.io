@@ -1,57 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="556" height="354" viewBox="0 0 556 354" role="img" aria-labelledby="title description">
-  <title id="title">PC/XT timer routing</title>
-  <desc id="description">The 8088 programs three 8253 channels and the motherboard clocks all of them. The 8255A PPI controls GATE 2. Channel 0 drives PIC IRQ 0, channel 1 requests DMA channel 0 refresh, and channel 2 drives the speaker path.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="556" height="384" viewBox="0 0 556 384" role="img" aria-labelledby="t d">
+  <title id="t">PC/XT timer channel wiring</title>
+  <desc id="d">The CPU clock of 4,773 kHz divided by 4 gives 1,193,250 Hz for all three 8253 channels. Channel 0 at port 40h runs mode 3 with reload 65,536, has its gate tied high, and raises IRQ 0 every 54.9 ms. Channel 1 at port 41h runs mode 2 with reload 18, has its gate tied high, and requests a DMA channel 0 refresh every 15.08 µs. Channel 2 at port 42h has its gate on port 61h bit 0. An AND gate combines OUT 2 with port 61h bit 1 to drive the speaker, for example at 440 Hz with reload 2,712. Port 62h bit 5 reads OUT 2 before the AND gate.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0l8 4-8 4z" fill="#586b84"/>
     </marker>
   </defs>
-  <rect width="556" height="354" fill="#f7f9fc"/>
-  <rect x="14" y="137" width="528" height="112" rx="11" fill="#e8effa" stroke="#456c9d" stroke-width="1.3"/>
-  <g fill="none" stroke="#586b84" stroke-width="1.25" marker-end="url(#arrow)">
-    <path d="M103 96v41"/>
-    <path d="M278 96v41"/>
-    <path d="M453 96v95"/>
-    <path d="M103 230v57"/>
-    <path d="M278 230v57"/>
-    <path d="M453 230v57"/>
-  </g>
-  <g fill="#fff" stroke="#6e8099" stroke-width="1.15">
-    <rect x="30" y="48" width="146" height="48" rx="9"/>
-    <rect x="205" y="48" width="146" height="48" rx="9"/>
-    <rect x="380" y="48" width="146" height="48" rx="9"/>
-    <rect x="30" y="191" width="146" height="39" rx="8"/>
-    <rect x="205" y="191" width="146" height="39" rx="8"/>
-    <rect x="380" y="191" width="146" height="39" rx="8"/>
-    <rect x="30" y="287" width="146" height="48" rx="8"/>
-    <rect x="205" y="287" width="146" height="48" rx="8"/>
-    <rect x="380" y="287" width="146" height="48" rx="8"/>
-  </g>
-  <g fill="#202a39" font-family="DejaVu Sans, sans-serif" text-anchor="middle">
-    <text x="278" y="32" font-size="23">PC/XT timer routing</text>
-    <g font-size="14" font-weight="600">
-      <text x="103" y="69">8088</text>
-      <text x="278" y="69">Board clock</text>
-      <text x="453" y="69">8255A PPI</text>
-      <text x="278" y="169">8253 programmable interval timer</text>
-      <text x="103" y="215">Channel 0</text>
-      <text x="278" y="215">Channel 1</text>
-      <text x="453" y="215">Channel 2</text>
-      <text x="103" y="308">8259A PIC</text>
-      <text x="278" y="308">8237A DMA</text>
-      <text x="453" y="308">PC speaker</text>
-    </g>
-    <g font-size="12">
-      <text x="103" y="86">Ports 40h–43h</text>
-      <text x="278" y="86">CPU clock ÷ 4</text>
-      <text x="453" y="86">Port 61h bit 0</text>
-      <text x="463" y="122" text-anchor="start" fill="#354963">GATE 2</text>
-      <text x="113" y="271" text-anchor="start" fill="#354963">OUT 0</text>
-      <text x="288" y="271" text-anchor="start" fill="#354963">OUT 1</text>
-      <text x="463" y="271" text-anchor="start" fill="#354963">OUT 2</text>
-      <text x="103" y="325">System tick, IRQ 0</text>
-      <text x="278" y="325">Refresh, channel 0</text>
-      <text x="453" y="325">Tone generation</text>
-    </g>
-  </g>
+  <rect width="556" height="384" fill="#f7f9fc"/>
+  <text x="278" y="24" font-family="DejaVu Sans, Verdana, sans-serif" font-size="15" font-weight="700" fill="#202a39" text-anchor="middle">Three channels, one clock</text>
+  <text x="67" y="52" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#586b84" text-anchor="middle">Input clock</text>
+  <text x="223" y="52" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#586b84" text-anchor="middle">8253 channels</text>
+  <text x="441" y="52" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#586b84" text-anchor="middle">Output goes to</text>
+  <rect x="12" y="62" width="110" height="212" rx="6" fill="#e8effa" stroke="#456c9d" stroke-width="1.5"/>
+  <text x="67" y="128" font-family="DejaVu Sans, Verdana, sans-serif" font-size="14" font-weight="700" fill="#202a39" text-anchor="middle">CLK</text>
+  <text x="67" y="152" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#202a39" text-anchor="middle">CPU clock</text>
+  <text x="67" y="170" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#202a39" text-anchor="middle">4,773 kHz ÷ 4</text>
+  <text x="67" y="194" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" fill="#202a39" text-anchor="middle">1,193,250 Hz</text>
+  <text x="67" y="218" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#202a39" text-anchor="middle">0.838 µs</text>
+  <text x="67" y="234" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" fill="#202a39" text-anchor="middle">per tick</text>
+  <rect x="150" y="62" width="146" height="60" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="160" y="80" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="700" fill="#202a39">Channel 0 · 40h</text>
+  <text x="160" y="98" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#202a39">mode 3, N = 65,536</text>
+  <text x="160" y="114" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" fill="#586b84">gate tied high</text>
+  <path d="M122 92h26" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="150" y="138" width="146" height="60" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="160" y="156" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="700" fill="#202a39">Channel 1 · 41h</text>
+  <text x="160" y="174" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#202a39">mode 2, N = 18</text>
+  <text x="160" y="190" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" fill="#586b84">gate tied high</text>
+  <path d="M122 168h26" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="150" y="214" width="146" height="60" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="160" y="232" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="700" fill="#202a39">Channel 2 · 42h</text>
+  <text x="160" y="250" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#202a39">mode 3, N = 2,712</text>
+  <text x="160" y="266" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" fill="#586b84">gate: 61h bit 0</text>
+  <path d="M122 244h26" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M296 92h40" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="316" y="87" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#586b84" text-anchor="middle">OUT 0</text>
+  <rect x="338" y="70" width="206" height="44" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="348" y="88" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" fill="#202a39">IRQ 0 → INT 08h</text>
+  <text x="348" y="105" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#202a39">18.2 Hz, every 54.9 ms</text>
+  <path d="M296 168h40" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="316" y="163" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#586b84" text-anchor="middle">OUT 1</text>
+  <rect x="338" y="146" width="206" height="44" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="348" y="164" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" fill="#202a39">DMA channel 0 refresh</text>
+  <text x="348" y="181" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#202a39">66.3 kHz, every 15.08 µs</text>
+  <path d="M296 230H418" stroke="#586b84" stroke-width="1.5" fill="none"/>
+  <text x="372" y="224" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#586b84" text-anchor="middle">OUT 2</text>
+  <path d="M420 218h18a22 22 0 0 1 0 44h-18z" fill="#fff" stroke="#456c9d" stroke-width="1.5"/>
+  <text x="436" y="244" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" font-weight="700" fill="#202a39" text-anchor="middle">AND</text>
+  <path d="M460 240h14" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="476" y="218" width="68" height="44" rx="6" fill="#e8effa" stroke="#456c9d" stroke-width="1.5"/>
+  <text x="510" y="236" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" fill="#202a39" text-anchor="middle">Speaker</text>
+  <text x="510" y="253" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#202a39" text-anchor="middle">440 Hz</text>
+  <circle cx="333" cy="230" r="3" fill="#586b84"/>
+  <path d="M333 230V298" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="170" y="300" width="110" height="42" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="225" y="318" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39" text-anchor="middle">61h bit 0</text>
+  <text x="225" y="334" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" fill="#586b84" text-anchor="middle">gate 2 input</text>
+  <rect x="294" y="300" width="78" height="42" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="333" y="318" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39" text-anchor="middle">62h bit 5</text>
+  <text x="333" y="334" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" fill="#586b84" text-anchor="middle">reads OUT 2</text>
+  <rect x="380" y="300" width="84" height="42" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="422" y="318" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39" text-anchor="middle">61h bit 1</text>
+  <text x="422" y="334" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" fill="#586b84" text-anchor="middle">speaker data</text>
+  <path d="M225 300V276" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M400 300V252" stroke="#586b84" stroke-width="1.5" fill="none"/>
+  <path d="M400 252H418" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="278" y="366" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#586b84" text-anchor="middle">Frequency = 1,193,250 Hz ÷ N.  Speaker = OUT 2 AND 61h bit 1.</text>
 </svg>

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Automation
+description: "Run the IBM PC/XT without windows: boot PC DOS, type keys from a file, capture the screen as text, and override plugin settings for one run."
 nav_order: 2
 parent: IBM PC/XT (5160)
 permalink: /ibmpcxt/automation
@@ -10,40 +11,80 @@ permalink: /ibmpcxt/automation
 
 # Automation for IBM PC/XT (5160)
 
+Headless [automation]({{ site.baseurl }}/application/automation) runs the IBM PC/XT without windows, so scripts can
+test programs and disk images. A run boots the BIOS or starts an assembled program, types keys from a text file,
+and writes the final text screen to another file. This page walks through four complete runs, explains how to check
+the result, and then lists every setting that `--set` can override.
+
 ![Headless emuStudio run for IBM PC/XT (5160)]({{ site.baseurl }}/assets/ibmpcxt/headless-automation.png)
 
-## Boot and capture screen text
+Every example runs from the emuStudio installation directory, and relative paths resolve from the directory where you
+start emuStudio. Put these files there first:
 
-Use [automation]({{ site.baseurl }}/application/automation) with `--no-gui` to boot the PC/XT and capture its
-final screen text. The example uses a GLaBIOS ROM saved as `xt-bios.bin` and a bootable 360 KiB diskette image saved
-as `pcdos.img`. Relative paths are resolved from the directory where you run emuStudio.
+- `xt-bios.bin`: the system BIOS ROM, for example GLaBIOS. A headless run fails if this file is missing, even when
+  the program never calls the BIOS.
+- `pcdos.img`: a 180 KiB PC DOS 2.00 system diskette, for the DOS examples.
 
-```bash
-./emuStudio automation --no-gui --computer-name 'IBM PC/XT (5160)' \
-  --set 'device:ibm-xt-board.firmwareFileName="xt-bios.bin"' \
-  --set 'device:pc-floppy.imageFileName="pcdos.img"' \
-  --set 'device:pc-video.outputFileName="screen.txt"' \
-  --waitmax 15000
-```
+[Get the BIOS and the system diskette]({{ site.baseurl }}/ibmpcxt/software#get-the-bios-and-system-diskette)
 
-For a different [floppy size]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes), set the sector count
-to the image size in bytes divided by 512. For a 180 KiB image, add `--set device:pc-floppy.sectors=360`.
-The default for a 360 KiB image is 720 sectors.
+<span id="boot-and-capture-screen-text"></span>
 
-`--waitmax` limits the run in milliseconds. When DOS is waiting for input, automation stops at the limit and
-reports `TIMED_OUT`. At shutdown, `screen.txt` contains the final visible text rows in UTF-8.
-In graphics mode the text file is empty. Set `device:pc-video.display="MDA"` to
-capture a monochrome run.
+## Boot PC DOS and capture the screen
 
-The floppy settings above apply to drive **A:**. Append the drive letter for **B:**, **C:**, or **D:**.
-For example, set `device:pc-floppy.imageFileNameB` to supply drive **B:**'s image and
-`device:pc-floppy.sectorsB` to set its geometry.
+This run boots PC DOS from drive **A:**, answers the date and time prompts, lists the diskette, and saves the screen.
+
+1. Write the keystrokes to `keys.txt`. The two `\n` escapes press Enter at the date and time prompts. Then `dir\n`
+   types the command and presses Enter.
+
+   ```bash
+   printf '%s' '\n\ndir\n' > keys.txt
+   ```
+
+1. Start the run. `sectors=360` matches the 180 KiB image.
+
+   ```bash
+   ./emuStudio automation --no-gui --computer-name 'IBM PC/XT (5160)' \
+     --set 'device:pc-floppy.imageFileName="pcdos.img"' \
+     --set 'device:pc-floppy.sectors=360' \
+     --set 'device:ibm-xt-board.inputFileName="keys.txt"' \
+     --set 'device:pc-video.outputFileName="screen.txt"' \
+     --waitmax 30000
+   ```
+
+1. Wait for the run to end. DOS never halts, so the run lasts the full 30 seconds of `--waitmax`.
+   `logs/automation.log` ends with `Run result: TIMED_OUT`, and the exit status is `0`.
+1. Open `screen.txt`. The last rows show the end of the directory listing and the next prompt:
+
+   ```text
+   BASIC    COM    16256   3-08-83  12:00p
+   BASICA   COM    25984   3-08-83  12:00p
+          23 File(s)     31232 bytes free
+
+   A>
+   ```
+
+`screen.txt` holds the 25 rows of the 80×25 text screen at the moment the run ends. emuStudio removes trailing
+spaces from each row and writes the characters as UTF-8. The file is empty when the program has switched to a
+graphics mode or turned the picture off. To capture a monochrome run, add
+`--set 'device:pc-video.display="MDA"'`.
+
+Next, adapt the floppy settings to your images:
+
+- **Image size**: set `sectors` to the image size in bytes divided by 512. The default is `720` (360 KiB).
+  [Supported disk sizes]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes)
+- **Other drives**: the keys without a suffix configure **A:**. Append `B`, `C`, or `D` for the other drives, as in
+  `imageFileNameB` and `sectorsB`.
+- **Writing**: images are write-protected by default. Set `readOnly=false` (or `readOnlyB`, and so on) to let the
+  guest write to the image file.
 
 ## Send keystrokes
 
-Save your keystrokes as plain ASCII text and set `device:ibm-xt-board.inputFileName` to that file.
-emuStudio types printable characters using the US keyboard layout. Each line ending presses Enter,
-including a final newline at the end of the file.
+The [boot example](#boot-pc-dos-and-capture-the-screen) used an input file. This section explains its format and
+timing.
+
+Save the keys as plain ASCII text and set `device:ibm-xt-board.inputFileName` to that file. emuStudio types each
+character on the US keyboard layout and adds Shift for capitals and symbols. A character without a key on that
+layout stops the run with an error. Each line ending presses Enter, and a CR LF pair counts as one Enter.
 
 | Escape | Key or action |
 |:-------|:--------------|
@@ -52,198 +93,252 @@ including a final newline at the end of the file.
 | `\t` | Tab |
 | `\b` | Backspace |
 | `\e` | Esc |
-| `\xHH` | One raw XT set-1 scan-code byte written with two hex digits. For example, `\x3B\xBB` presses and releases F1. |
+| `\xHH` | One raw XT scan-code byte, written as two hex digits. `\x3B` presses F1 and `\xBB` releases it, so `\x3B\xBB` taps F1. |
 
-This example presses Enter twice at the PC DOS date and time prompts.
+Typing starts after `device:ibm-xt-board.inputDelayMillis` milliseconds of emulated time from reset. The default is
+`2500`. After that, emuStudio sends one scan code every 20 ms of emulated time, and an ordinary key sends two: press
+and release.
 
-```bash
-printf '%s' '\n\n' > enter.txt
-```
-
-Add `--set 'device:ibm-xt-board.inputFileName="enter.txt"'` to the boot command. Set
-`device:ibm-xt-board.inputDelayMillis` to start input after the boot prompts appear. It counts emulated
-milliseconds from reset and defaults to 2500. Use the screen capture to tune the delay and allow enough time
-with `--waitmax` for all keystrokes to reach the guest.
+{: .tip }
+> If keys go missing, raise `inputDelayMillis` so typing starts after the prompt appears, and raise `--waitmax` so
+> the last key arrives before the run ends. The screen capture shows how far the guest got.
 
 ## Run a bundled assembly example
 
-Use `--input-file` to compile an example and start at its entry point. The headless PC/XT preset needs the path
-to a system BIOS ROM. The example below runs the calculator with scripted input and captures its result.
+`--input-file` assembles a source file, loads it at its entry point, and runs it. This run feeds `5-7` to the
+bundled calculator and captures its answer.
 
-From a writable emuStudio installation directory containing `xt-bios.bin`, write `5-7` followed by a
-newline to a text file and run the calculator.
+1. Write the calculator input:
 
-```bash
-printf '%s\n' '5-7' > calculator.txt
+   ```bash
+   printf '%s\n' '5-7' > calculator.txt
+   ```
 
-./emuStudio automation --no-gui --computer-name 'IBM PC/XT (5160)' \
-  --input-file examples/ibm-pc-xt/calculator.asm \
-  --set 'device:ibm-xt-board.firmwareFileName="xt-bios.bin"' \
-  --set 'device:ibm-xt-board.inputFileName="calculator.txt"' \
-  --set 'device:ibm-xt-board.inputDelayMillis=100' \
-  --set 'device:pc-video.display="CGA"' \
-  --set 'device:pc-video.outputFileName="screen.txt"' \
-  --waitmax 5000
-```
+1. Run the example. The calculator needs no boot prompts, so input starts after 100 ms.
 
-The calculator ends with `NORMAL_STOP`. Open `screen.txt` to see `Result: -2`. To automate another example,
-change the source path and supply the keys for that program.
+   ```bash
+   ./emuStudio automation --no-gui --computer-name 'IBM PC/XT (5160)' \
+     --input-file examples/ibm-pc-xt/calculator.asm \
+     --set 'device:ibm-xt-board.inputFileName="calculator.txt"' \
+     --set 'device:ibm-xt-board.inputDelayMillis=100' \
+     --set 'device:pc-video.outputFileName="screen.txt"' \
+     --waitmax 5000
+   ```
 
-[Bundled examples and controls]({{ site.baseurl }}/ibmpcxt/software#run-a-bundled-assembly-example)
+1. Check the result. The program halts, so the log shows `Run result: NORMAL_STOP` and the exit status is `0`.
+   `screen.txt` starts with:
+
+   ```text
+   Calculator: 0-255 operands, + - * /, then Enter.
+   5-7
+   Result: -2
+   ```
+
+To automate another example, change the source path and write the keys that program expects. `--program-location`
+starts the program at another address. Breakpoints are ignored without the GUI.
+
+[Bundled examples and controls]({{ site.baseurl }}/ibmpcxt/software#run-a-bundled-assembly-example) ·
+[Assemble and run without the GUI]({{ site.baseurl }}/ibmpcxt/as-8086#assemble-and-run-without-the-gui)
 
 ## Attach or boot from a fixed disk
 
-Set `device:pc-disk.firmwareFileName` to the IBM Xebec option ROM and `device:pc-disk.imageFileName` to
-the raw disk image. To boot a prepared fixed disk, leave `device:pc-floppy.imageFileName` empty.
+A fixed disk needs two settings: the IBM Xebec option ROM in `device:pc-disk.firmwareFileName` and the raw disk image
+in `device:pc-disk.imageFileName`. Without the ROM, the run fails with `Set firmwareFileName for the Xebec adapter`.
 
-For another [fixed-disk size]({{ site.baseurl }}/ibmpcxt/pc-disk#supported-disk-sizes), set
-`device:pc-disk.sectors` to the image size in bytes divided by 512. The default is 20,808 sectors.
-Set the drive's `readOnly` to `true` to protect its image.
+This run boots DOS from the diskette and lists a fixed disk prepared with FDISK and FORMAT. With four floppy drives
+in the preset, DOS 2.00 calls the fixed disk **E:**, so the key file types `dir e:`.
+
+```bash
+printf '%s' '\n\ndir e:\n' > keys.txt
+
+./emuStudio automation --no-gui --computer-name 'IBM PC/XT (5160)' \
+  --set 'device:pc-floppy.imageFileName="pcdos.img"' \
+  --set 'device:pc-floppy.sectors=360' \
+  --set 'device:pc-disk.firmwareFileName="xebec.rom"' \
+  --set 'device:pc-disk.imageFileName="fixed.img"' \
+  --set 'device:ibm-xt-board.inputFileName="keys.txt"' \
+  --set 'device:pc-video.outputFileName="screen.txt"' \
+  --waitmax 30000
+```
+
+The run ends with `TIMED_OUT` and exit status `0`. The GLaBIOS summary at the top of `screen.txt` reports the disk
+as `C:     [ 10 MB ]`, but DOS lists it as drive E:
+
+```text
+A>dir e:
+
+ Volume in drive E has no label
+ Directory of  E:\
+
+COMMAND  COM    17664   3-08-83  12:00p
+        1 File(s)  10543104 bytes free
+
+A>
+```
+
+To boot from the fixed disk instead, leave `device:pc-floppy.imageFileName` empty. Then adjust the disk settings as
+needed:
+
+- **Image size**: set `sectors` to the image size in bytes divided by 512. The default is `20808` (10 MB).
+  [Supported disk sizes]({{ site.baseurl }}/ibmpcxt/pc-disk#supported-disk-sizes)
+- **Second drive**: append `1` to the keys, as in `imageFileName1`, `sectors1`, and `readOnly1`.
+- **Writing**: fixed-disk images are writable by default. Set `readOnly=true` to protect the image file.
+
+[Install PC DOS on a fixed disk]({{ site.baseurl }}/ibmpcxt/software#install-pc-dos-on-a-fixed-disk)
+
+## Check the result
+
+A script can check a run in three places: the exit status, the log, and any output files.
+
+| Exit status | Run result |
+|:--|:--|
+| `0` | `NORMAL_STOP` (the CPU halted with interrupts disabled), `BREAKPOINT`, or `TIMED_OUT` |
+| `1` | `ADDRESS_FALLOUT`, `BAD_INSTRUCTION`, `CANCELLED`, or `FAILED`, including invalid settings and missing files |
+| `2` | Invalid command-line options |
+
+{: .warning }
+> A run that reaches `--waitmax` still exits with `0`. To tell `TIMED_OUT` from `NORMAL_STOP`, read the
+> `Run result:` line in `logs/automation.log` or check the captured screen.
+
+emuStudio writes `logs/automation.log` in the working directory. Its last lines name the instruction where the run
+stopped, for example `Instruction location = 0x010F`, and the run result.
+
+[Exit status and log]({{ site.baseurl }}/application/automation#exit-status-and-log)
+
+## Choose a --set target
+
+`--set TARGET.KEY=VALUE` overrides one plugin setting for one run and leaves the computer configuration unchanged.
+Repeat the option for more settings. `VALUE` is a TOML literal, so quote strings with `"` and wrap the whole
+argument in single quotes for the shell.
+
+`TARGET` is `compiler`, `cpu`, `memory`, or `device:` followed by a device name or a zero-based index. The PC/XT
+preset defines these devices:
+
+| Index | Device target | Plugin |
+|:--|:--|:--|
+| 0 | `device:pc-pic` | `pc-pic` |
+| 1 | `device:pc-pit` | `pc-pit` |
+| 2 | `device:pc-dma` | `pc-dma` |
+| 3 | `device:pc-floppy` | `pc-floppy` |
+| 4 | `device:pc-disk` | `pc-disk` |
+| 5 | `device:pc-video` | `pc-video` |
+| 6 | `device:pc-speaker` | `pc-speaker` |
+| 7 | `device:ibm-xt-board` | `ibm-xt-board` |
+| 8 | `device:i8087` | `i8087-coprocessor` |
+| 9 | `device:pc-parallel` | `pc-parallel` |
+| 10 | `device:pc-serial-com1` | `pc-serial` |
+| 11 | `device:pc-serial-com2` | `pc-serial` |
+| 12 | `device:vt100-com1` | `vt100-terminal` |
+| 13 | `device:vt100-com2` | `vt100-terminal` |
+
+For example, `--set 'device:pc-video.display="MDA"'` and `--set 'device:5.display="MDA"'` both switch the display
+adapter to MDA for one run.
+
+{: .note }
+> A key that the plugin does not read stops the run with exit status `1` and an error such as
+> `--set pc-speaker.enabled is not used by this plugin in this run`. `cpu.frequency_khz` is rejected too. Change the
+> CPU frequency in the computer configuration file instead.
+
+[Override plugin settings]({{ site.baseurl }}/application/automation#override-plugin-settings)
 
 ## Headless settings by plugin
 
-Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings). When the same device occurs more than once, use its zero-based position in the device list.
+The tables below list the keys that each plugin reads. **Plugin default** applies when the computer configuration
+omits the key, and **Preset value** shows what the IBM PC/XT (5160) preset sets. A dash means the preset leaves the
+plugin default in place.
 
-### `as-8086`
+### Plugins without settings
 
-There are no plugin-specific configuration keys for headless operation.
+`as-8086`, `pc-pic`, `pc-pit`, and `pc-dma` read no settings. Any `--set` for them stops the run.
 
 ### `8086-cpu`
 
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `frequency_khz` | — | CPU frequency (kHz). Type is integer. |
-| `model` | `"8088"` | CPU model. Values are `"8086"`, `"8088"`. |
+| Setting | Plugin default | Preset value | Purpose and accepted values |
+|:--|:--|:--|:--|
+| `model` | `"8088"` | `"8088"` | CPU model: `"8086"` or `"8088"`. |
+| `frequency_khz` | `4773` (8088), `5000` (8086) | `4773` | Clock frequency in kHz. Set it in the configuration file; `--set` rejects it. |
 
 ### `byte-mem`
 
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `banksCount` | `1` | Number of banks. Type is integer. |
-| `commonBoundary` | `0` | Common memory boundary. Type is integer. |
-| `imageAddress0` | — | Image address 0. Type is integer. |
-| `imageAddress1` | — | Image address 1. Type is integer. |
-| `imageAddress2` | — | Image address 2. Type is integer. |
-| `imageAddress3` | — | Image address 3. Type is integer. |
-| `imageBank0` | `0` | Image bank 0. Type is integer. |
-| `imageBank1` | `0` | Image bank 1. Type is integer. |
-| `imageBank2` | `0` | Image bank 2. Type is integer. |
-| `imageBank3` | `0` | Image bank 3. Type is integer. |
-| `imageName0` | — | Image file 0. Type is string. |
-| `imageName1` | — | Image file 1. Type is string. |
-| `imageName2` | — | Image file 2. Type is string. |
-| `imageName3` | — | Image file 3. Type is string. |
-| `memorySize` | `65536` | Memory size (bytes). Type is integer. |
-| `ROMfrom0` | — | ROM start address 0. Type is integer. |
-| `ROMfrom1` | — | ROM start address 1. Type is integer. |
-| `ROMfrom2` | — | ROM start address 2. Type is integer. |
-| `ROMfrom3` | — | ROM start address 3. Type is integer. |
-| `ROMto0` | — | ROM end address 0. Type is integer. |
-| `ROMto1` | — | ROM end address 1. Type is integer. |
-| `ROMto2` | — | ROM end address 2. Type is integer. |
-| `ROMto3` | — | ROM end address 3. Type is integer. |
-| `size` | `"64K"` | Memory size. Type is string. |
-
-### `pc-pic`
-
-There are no plugin-specific configuration keys for headless operation.
-
-### `pc-pit`
-
-There are no plugin-specific configuration keys for headless operation.
-
-### `pc-dma`
-
-There are no plugin-specific configuration keys for headless operation.
+| Setting | Plugin default | Preset value | Purpose and accepted values |
+|:--|:--|:--|:--|
+| `size` | — | `"1M"` | Memory size as an integer or a string with a `K` or `M` suffix. Takes precedence over `memorySize`. The PC/XT board needs `"1M"`. |
+| `memorySize` | `65536` | — | Memory size in bytes, used when `size` is missing. |
+| `banksCount` | `1` | — | Number of memory banks. |
+| `commonBoundary` | `0` | — | Address where the memory shared by all banks starts. |
+| `imageNameN` | — | — | Binary image to load at start. `N` is `0`, `1`, `2`, and so on, without gaps. |
+| `imageAddressN` | — | — | Load address of image `N`. Required for raw binary images. |
+| `imageBankN` | `0` | — | Bank of image `N`. |
+| `ROMfromN`, `ROMtoN` | — | — | First and last address of read-only range `N`. |
 
 ### `pc-floppy`
 
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `dmaChannel` | `2` | DMA channel. Values are `0`, `1`, `2`, `3`. |
-| `irq` | `6` | IRQ. Values are `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`. |
-| `imageFileName` | `""` | Disk image file. Type is string. |
-| `imageFileNameB` | `""` | Disk image file B. Type is string. |
-| `imageFileNameC` | `""` | Disk image file C. Type is string. |
-| `imageFileNameD` | `""` | Disk image file D. Type is string. |
-| `readOnly` | `true` | Read only. Type is boolean. |
-| `readOnlyB` | `true` | Read only B. Type is boolean. |
-| `readOnlyC` | `true` | Read only C. Type is boolean. |
-| `readOnlyD` | `true` | Read only D. Type is boolean. |
-| `sectors` | `720` | Disk size (sectors). Values are `320`, `360`, `640`, `720`. |
-| `sectorsB` | `720` | Disk size (sectors) B. Values are `320`, `360`, `640`, `720`. |
-| `sectorsC` | `720` | Disk size (sectors) C. Values are `320`, `360`, `640`, `720`. |
-| `sectorsD` | `720` | Disk size (sectors) D. Values are `320`, `360`, `640`, `720`. |
+| Setting | Plugin default | Preset value | Purpose and accepted values |
+|:--|:--|:--|:--|
+| `imageFileName` | `""` | `""` | Drive A: image file. The file size must equal `sectors` × 512. |
+| `sectors` | `720` | `720` | Drive A: size in sectors: `320`, `360`, `640`, or `720`. |
+| `readOnly` | `true` | `true` | Write-protects the drive A: image. |
+| `imageFileNameB`, `sectorsB`, `readOnlyB` | as for A: | as for A: | The same settings for drive B:. Use the suffix `C` or `D` for drives C: and D:. |
+| `irq` | `6` | — | Interrupt line, `0` through `7`. |
+| `dmaChannel` | `2` | — | DMA channel, `0` through `3`. |
 
 ### `pc-disk`
 
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `firmwareFileName` | `""` | Option ROM image. Type is string. |
-| `imageFileName` | `""` | Disk image file. Type is string. |
-| `imageFileName1` | `""` | Disk image file 1. Type is string. |
-| `readOnly` | `false` | Read only. Type is boolean. |
-| `readOnly1` | `false` | Read only 1. Type is boolean. |
-| `sectors` | `20808` | Disk size (sectors). Values are `10404`, `20808`, `31212`, `51000`. |
-| `sectors1` | `20808` | Disk size (sectors) 1. Values are `10404`, `20808`, `31212`, `51000`. |
-| `irq` | `5` | Interrupt channel. Type is integer. |
-| `dmaChannel` | `3` | DMA channel. Type is integer. |
+| Setting | Plugin default | Preset value | Purpose and accepted values |
+|:--|:--|:--|:--|
+| `firmwareFileName` | `""` | `""` | Xebec option ROM. Required when an image is set. The file must be 512 bytes to 32 KiB in multiples of 512, start with `55 AA`, and have a valid checksum. |
+| `imageFileName` | `""` | `""` | Drive 0 image file. |
+| `sectors` | `20808` | `20808` | Drive 0 size in sectors: `10404`, `20808`, `31212`, or `51000`. |
+| `readOnly` | `false` | `false` | Write-protects the drive 0 image. |
+| `imageFileName1`, `sectors1`, `readOnly1` | as for drive 0 | as for drive 0 | The same settings for drive 1. |
+| `irq` | `5` | — | Interrupt line. |
+| `dmaChannel` | `3` | — | DMA channel. |
 
 ### `pc-video`
 
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `display` | `"CGA"` | Display adapter. Values are `"CGA"`, `"MDA"`. |
-| `outputFileName` | `""` | Screen text output file. Type is string. |
+| Setting | Plugin default | Preset value | Purpose and accepted values |
+|:--|:--|:--|:--|
+| `display` | `"CGA"` | `"CGA"` | Display adapter: `"CGA"` or `"MDA"`. |
+| `outputFileName` | `""` | — | File that receives the final text screen when the run ends. |
 
 ### `pc-speaker`
 
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `enabled` | `true` | Enabled. Type is boolean. |
-| `volumePercent` | `100` | Volume from 0 to 100 percent. Type is integer. |
+| Setting | Plugin default | Preset value | Purpose and accepted values |
+|:--|:--|:--|:--|
+| `volumePercent` | `100` | — | Volume from `0` to `100` percent. |
 
 ### `ibm-xt-board`
 
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `firmwareFileName` | `"xt-bios.bin"` | BIOS image. Type is string. |
-| `inputDelayMillis` | `2500` | Keyboard input delay (ms). Type is integer. |
-| `inputFileName` | `""` | Keyboard input file. Type is string. |
-| `conventionalRamKiB` | `640` | Conventional RAM in KiB. Type is integer. |
-
-### `i8087-coprocessor`
-
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `enabled` | `true` | Enabled. Type is boolean. |
+| Setting | Plugin default | Preset value | Purpose and accepted values |
+|:--|:--|:--|:--|
+| `firmwareFileName` | `"xt-bios.bin"` | `"xt-bios.bin"` | System BIOS ROM of 8, 16, 32, 40, or 64 KiB. Headless runs need the file. |
+| `conventionalRamKiB` | `640` | — | Conventional RAM in KiB, `64` to `640` in steps of 64. |
+| `inputFileName` | `""` | — | Keyboard input file. See [Send keystrokes](#send-keystrokes). |
+| `inputDelayMillis` | `2500` | — | Emulated milliseconds from reset before typing starts. Must not be negative. |
 
 ### `pc-parallel`
 
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `enabled3bc` | `true` | Port 3BCh enabled. Type is boolean. |
-| `enabled378` | `true` | Port 378h enabled. Type is boolean. |
-| `enabled278` | `true` | Port 278h enabled. Type is boolean. |
-| `captureFile3bc` | `""` | Port 3BCh capture file. Type is string. |
-| `captureFile378` | `""` | Port 378h capture file. Type is string. |
-| `captureFile278` | `""` | Port 278h capture file. Type is string. |
+| Setting | Plugin default | Preset value | Purpose and accepted values |
+|:--|:--|:--|:--|
+| `enabled3bc`, `enabled378`, `enabled278` | `true` | `true` | Enables the printer port at `3BCh`, `378h`, or `278h`. |
+| `captureFile3bc`, `captureFile378`, `captureFile278` | `""` | — | File that collects the bytes printed on that port. New output is appended. |
 
 ### `pc-serial`
 
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `port` | `"COM1"` | Serial port. Values are `"COM1"`, `"COM2"`. |
-| `mode` | `"TERMINAL"` | Connection. Values are `"TERMINAL"`, `"FILES"`, `"LOOPBACK"`. |
-| `inputFileName` | `""` | Raw input file. Type is string. |
-| `outputFileName` | `""` | Raw output file. Type is string. |
+| Setting | Plugin default | Preset value | Purpose and accepted values |
+|:--|:--|:--|:--|
+| `port` | `"COM1"` | `"COM1"` (`pc-serial-com1`), `"COM2"` (`pc-serial-com2`) | Serial port: `"COM1"` or `"COM2"`. |
+| `mode` | `"TERMINAL"` | `"TERMINAL"` | `"TERMINAL"` connects the VT100 terminal, `"FILES"` uses the files below, and `"LOOPBACK"` returns each sent byte to the port. |
+| `inputFileName` | `""` | — | In `"FILES"` mode, bytes the guest receives. |
+| `outputFileName` | `""` | — | In `"FILES"` mode, bytes the guest sends. The file is overwritten. |
 
 ### `vt100-terminal`
 
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `columns` | `80` | Columns. Type is integer. |
-| `inputFileName` | `"vt100-terminal.in"` | Input file. Type is string. |
-| `inputReadDelayMillis` | `0` | Input delay (ms). Type is integer. |
-| `outputFileName` | `"vt100-terminal.out"` | Output file. Type is string. |
-| `rows` | `24` | Rows. Type is integer. |
+| Setting | Plugin default | Preset value | Purpose and accepted values |
+|:--|:--|:--|:--|
+| `inputFileName` | `"vt100-terminal.in"` | `""` | Headless keyboard input for the terminal. |
+| `outputFileName` | `"vt100-terminal.out"` | `""` | Headless terminal output. Nothing is written when it is blank. |
+| `inputReadDelayMillis` | `0` | — | Real-time pause after each input byte, in milliseconds. |
+| `columns` | `80` | — | Terminal width in characters. |
+| `rows` | `24` | — | Terminal height in rows. |
+| `windowTitle` | `"VT100 Terminal"` | `"COM1 Terminal"` (`vt100-com1`), `"COM2 Terminal"` (`vt100-com2`) | Title of the terminal window. |

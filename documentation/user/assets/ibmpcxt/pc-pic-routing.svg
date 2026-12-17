@@ -1,50 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="556" height="334" viewBox="0 0 556 334" role="img" aria-labelledby="title description">
-  <title id="title">PC/XT interrupt routing</title>
-  <desc id="description">The system timer, keyboard, fixed disk adapter, and floppy controller raise IRQs 0, 1, 5, and 6 by default. The 8259A signals the 8088. The 8088 acknowledges the PIC and uses the returned vector to find the handler in the interrupt vector table.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="556" height="388" viewBox="0 0 556 388" role="img" aria-labelledby="t d">
+  <title id="t">PC/XT IRQ lines and interrupt vectors</title>
+  <desc id="d">Eight IRQ lines enter the 8259A PIC: IRQ 0 from PIT channel 0, IRQ 1 from the keyboard, IRQ 2 free, IRQ 3 from COM2, IRQ 4 from COM1, IRQ 5 from the fixed disk, IRQ 6 from the floppy controller, and IRQ 7 from the printer port. With vector base 08h they become INT 08h to INT 0Fh, whose handler addresses are stored at 00020h to 0003Ch.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0l8 4-8 4z" fill="#586b84"/>
     </marker>
   </defs>
-  <rect width="556" height="334" fill="#f7f9fc"/>
-  <g fill="none" stroke="#586b84" stroke-width="1.25" marker-end="url(#arrow)">
-    <path d="M79 100v32h129v27"/>
-    <path d="M211 100v21h37v38"/>
-    <path d="M345 100v21h-37v38"/>
-    <path d="M477 100v32H348v27"/>
-    <path d="M247 219v51"/>
-    <path d="M307 270v-51"/>
-    <path d="M340 291h55"/>
-  </g>
-  <g fill="#fff" stroke="#6e8099" stroke-width="1.15">
-    <rect x="17" y="53" width="124" height="47" rx="8"/>
-    <rect x="149" y="53" width="124" height="47" rx="8"/>
-    <rect x="283" y="53" width="124" height="47" rx="8"/>
-    <rect x="415" y="53" width="124" height="47" rx="8"/>
-    <rect x="216" y="270" width="124" height="43" rx="8"/>
-    <rect x="395" y="270" width="144" height="43" rx="8"/>
-  </g>
-  <rect x="188" y="159" width="180" height="60" rx="10" fill="#e8effa" stroke="#456c9d" stroke-width="1.3"/>
-  <g fill="#202a39" font-family="DejaVu Sans, sans-serif" text-anchor="middle">
-    <text x="278" y="32" font-size="23">PC/XT interrupt routing</text>
-    <g font-size="14" font-weight="600">
-      <text x="79" y="73">8253 timer</text>
-      <text x="211" y="73">XT keyboard</text>
-      <text x="345" y="73">Xebec adapter</text>
-      <text x="477" y="73" font-size="13">Floppy adapter</text>
-      <text x="278" y="182">8259A PIC</text>
-      <text x="278" y="297">8088</text>
+  <rect width="556" height="388" fill="#f7f9fc"/>
+  <g font-family="DejaVu Sans, Verdana, sans-serif" fill="#202a39">
+    <text x="278" y="24" font-size="15" font-weight="700" text-anchor="middle">IRQ lines and vectors with base 08h</text>
+    <g font-size="12" fill="#586b84">
+      <text x="16" y="58">Device and I/O ports</text>
+      <text x="402" y="58" text-anchor="middle">CPU vector</text>
+      <text x="500" y="58" text-anchor="middle">IVT entry</text>
     </g>
-    <g font-size="12">
-      <text x="79" y="90">IRQ 0</text>
-      <text x="211" y="90">IRQ 1</text>
-      <text x="345" y="90">IRQ 5</text>
-      <text x="477" y="90">IRQ 6</text>
-      <text x="278" y="200">IRR · IMR · ISR · Priority</text>
-      <text x="237" y="244" text-anchor="end" fill="#354963">INTR and vector</text>
-      <text x="317" y="244" text-anchor="start" fill="#354963">INTA</text>
-      <text x="467" y="289">Interrupt vector table</text>
-      <text x="467" y="306">Handler address</text>
-    </g>
+  </g>
+  <rect x="244" y="40" width="80" height="288" rx="6" fill="#e8effa" stroke="#456c9d" stroke-width="1.5"/>
+  <text x="284" y="60" font-family="DejaVu Sans, Verdana, sans-serif" font-size="14" font-weight="700" fill="#202a39" text-anchor="middle">8259A</text>
+  <rect x="16" y="72" width="200" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="26" y="89" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" fill="#202a39">PIT channel 0</text>
+  <text x="206" y="88" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#586b84" text-anchor="end">40h–43h</text>
+  <path d="M216 84h26" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="256" y="88" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">IR0</text>
+  <path d="M324 84h36" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="362" y="72" width="80" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="402" y="89" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">INT 08h</text>
+  <text x="500" y="89" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">00020h</text>
+  <rect x="16" y="104" width="200" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="26" y="121" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" fill="#202a39">Keyboard</text>
+  <text x="206" y="120" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#586b84" text-anchor="end">60h</text>
+  <path d="M216 116h26" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="256" y="120" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">IR1</text>
+  <path d="M324 116h36" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="362" y="104" width="80" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="402" y="121" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">INT 09h</text>
+  <text x="500" y="121" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">00024h</text>
+  <rect x="16" y="136" width="200" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="26" y="153" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" fill="#586b84">Free</text>
+  <text x="206" y="152" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#586b84" text-anchor="end">expansion bus</text>
+  <path d="M216 148h26" stroke="#586b84" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+  <text x="256" y="152" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">IR2</text>
+  <path d="M324 148h36" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="362" y="136" width="80" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="402" y="153" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">INT 0Ah</text>
+  <text x="500" y="153" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">00028h</text>
+  <rect x="16" y="168" width="200" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="26" y="185" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" fill="#202a39">COM2</text>
+  <text x="206" y="184" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#586b84" text-anchor="end">2F8h</text>
+  <path d="M216 180h26" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="256" y="184" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">IR3</text>
+  <path d="M324 180h36" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="362" y="168" width="80" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="402" y="185" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">INT 0Bh</text>
+  <text x="500" y="185" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">0002Ch</text>
+  <rect x="16" y="200" width="200" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="26" y="217" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" fill="#202a39">COM1</text>
+  <text x="206" y="216" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#586b84" text-anchor="end">3F8h</text>
+  <path d="M216 212h26" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="256" y="216" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">IR4</text>
+  <path d="M324 212h36" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="362" y="200" width="80" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="402" y="217" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">INT 0Ch</text>
+  <text x="500" y="217" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">00030h</text>
+  <rect x="16" y="232" width="200" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="26" y="249" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" fill="#202a39">Fixed disk</text>
+  <text x="206" y="248" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#586b84" text-anchor="end">320h–323h</text>
+  <path d="M216 244h26" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="256" y="248" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">IR5</text>
+  <path d="M324 244h36" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="362" y="232" width="80" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="402" y="249" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">INT 0Dh</text>
+  <text x="500" y="249" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">00034h</text>
+  <rect x="16" y="264" width="200" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="26" y="281" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" fill="#202a39">Floppy</text>
+  <text x="206" y="280" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#586b84" text-anchor="end">3F0h–3F7h</text>
+  <path d="M216 276h26" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="256" y="280" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">IR6</text>
+  <path d="M324 276h36" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="362" y="264" width="80" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="402" y="281" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">INT 0Eh</text>
+  <text x="500" y="281" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">00038h</text>
+  <rect x="16" y="296" width="200" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="26" y="313" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" fill="#202a39">Printer</text>
+  <text x="206" y="312" font-family="DejaVu Sans Mono, monospace" font-size="11" fill="#586b84" text-anchor="end">3BCh/378h/278h</text>
+  <path d="M216 308h26" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="256" y="312" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">IR7</text>
+  <path d="M324 308h36" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="362" y="296" width="80" height="24" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="402" y="313" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">INT 0Fh</text>
+  <text x="500" y="313" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#202a39" text-anchor="middle">0003Ch</text>
+  <path d="M310 78v236" stroke="#456c9d" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <g font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#202a39">
+    <text x="16" y="354">Priority: IR0 highest, IR7 lowest (arrow). Vector = 08h + IRQ.</text>
+    <text x="16" y="374">IVT entry = vector × 4, holding the handler offset, then segment.</text>
   </g>
 </svg>

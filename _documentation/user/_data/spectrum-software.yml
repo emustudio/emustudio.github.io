@@ -68,7 +68,7 @@
       roms: ["plus2-0.rom", "plus2-1.rom"]
       loader: "Tape Loader"
       introduction: "František Fuka’s falling-block puzzle has a two-player mode with separate wells and scores. Build complete horizontal lines before the blocks reach the top. The menu lets you choose independent play, change the controls, and select 128K music. On the +2, you can hear the AY soundtrack while both players use the same keyboard."
-      loading: "The +2 loads the tape from its startup menu, the same way it reads the cassette in its built-in deck. In emuStudio, Audio Tape Player supplies the tape signal."
+      loading: "The +2 loads the tape from its startup menu, the same way it reads the cassette in its built-in deck. In emuStudio, Tape Player supplies the tape signal."
       screenshot: "software/tetris-2-plus2.png"
       alt: "The Tetris 2 menu showing independent players and 128K music"
       file: "Tetris2.tap"
@@ -135,7 +135,7 @@
       method: "tape"
       model: "Sinclair ZX Spectrum 16K"
       introduction: "William Tang’s game sends Horace through traffic to rent skis. First get across the road and back with your skis, then steer through the slalom gates on the mountain. Horace starts with a cash allowance, and road accidents cost money, so reaching the snow is a challenge of its own."
-      loading: "The game fits in the original 16 KiB of RAM. Sinclair BASIC loads the image through Audio Tape Player, just as the real machine reads a cassette through its EAR socket."
+      loading: "The game fits in the original 16 KiB of RAM. Sinclair BASIC loads the image through Tape Player, just as the real machine reads a cassette through its EAR socket."
       screenshot: "software/horace-goes-skiing.png"
       alt: "Horace waiting to cross the road to the ski rental shop"
       file: "HSKIING.TAP"
@@ -155,7 +155,7 @@
       roms: ["plus2a-0.rom", "plus2a-1.rom", "plus2a-2.rom", "plus2a-3.rom"]
       loader: "Loader"
       introduction: "Artonapilos’s Spectrum adaptation recreates the arcade game’s four stages. Climb the girders and dodge barrels on the way to Pauline. The author devised colour effects to keep the large sprites and scenery readable on the Spectrum. On the +2B, extended memory adds a high-score table, and the AY chip plays the music."
-      loading: "Use the +2B startup loader with the tape image. Audio Tape Player supplies the cassette signal that the physical +2B would read from its built-in deck."
+      loading: "Use the +2B startup loader with the tape image. Tape Player supplies the cassette signal that the physical +2B would read from its built-in deck."
       screenshot: "software/donkey-kong-plus2b.png"
       alt: "Donkey Kong’s opening girders and ladders on the Spectrum +2B"
       file: "dk-spectrum.tap"
@@ -190,7 +190,7 @@
       model: "Didaktik Gama ’89"
       roms: ["dgama89.rom"]
       introduction: "This brick-breaking game comes from the Didaktik Gama introductory cassette. It shows what Gama BASIC can do with a bat, a ball, and a wall of bricks. The opening screen presents the game as a programming example, and the Slovak instructions explain how to speed up the bat for a long return."
-      loading: "Load the standalone Múr tape from the archive. Gama BASIC reads the standard cassette signal through Audio Tape Player."
+      loading: "Load the standalone Múr tape from the archive. Gama BASIC reads the standard cassette signal through Tape Player."
       screenshot: "software/didaktik-mur.png"
       alt: "Múr running on the Didaktik Gama with the paddle under the coloured bricks"
       file: "didaktik_gama89_tape_MUR_game.tap"
@@ -223,7 +223,7 @@
       file: "ay_ode_to_joy.asm"
       introduction: "Hear the opening of Beethoven’s “Ode to Joy” in three voices. The AY chip can produce three independent tones, so the melody and its accompaniment can sound at the same time. The waveform monitor shows the combined signal from those voices as the arrangement progresses."
       loading: "The assembler loads the demo into RAM at `0x8000`. The 48K + AY preset supplies the three-channel AY chip found in later Spectrums and external 48K sound interfaces."
-      device: "Audio AY-3-8910 Chip"
+      device: "AY-3-8910"
       screenshot: "software/ay-ode-to-joy.png"
       alt: "Mixed output from the Ode to Joy demo in emuStudio's AY waveform monitor"
       prepare:
@@ -256,7 +256,7 @@
       screenshot: "software/sjasmplus-relocation.png"
       alt: "A green SjASMPlus wordmark scrolling across the Spectrum screen"
       steps:
-        - "At **Enter address**, click **Stop** in Audio Tape Player. Focus the display, type `32768`, and press **Enter**. Click **Play** to restart the tape. BASIC searches for the code block."
+        - "At **Enter address**, click **Stop** in Tape Player. Focus the display, type `32768`, and press **Enter**. Click **Play** to restart the tape. BASIC searches for the code block."
         - "Wait for the scrolling wordmark. Click **Stop** in the emulator when you finish."
       links:
         - label: "SjASMPlus source and documentation"
@@ -284,7 +284,7 @@
       roms: ["128-0.rom", "128-1.rom"]
       loader: "Tape Loader"
       introduction: "The Gasman’s 1997 demo collects AY tunes in an on-screen jukebox. It opens with an animated title before presenting a list of tracks. The 128K Spectrum’s sound chip supplies the music, so you can use this tape to hear several pieces on the same machine without loading each one separately."
-      loading: "The 128K cassette loader starts the demo’s menu. Audio Tape Player supplies the cassette signal, and the 128K preset supplies the AY sound chip."
+      loading: "The 128K cassette loader starts the demo’s menu. Tape Player supplies the cassette signal, and the 128K preset supplies the AY sound chip."
       screenshot: "software/acoustic-dreams.png"
       alt: "The Acoustic Dreams music demo in the Sinclair ZX Spectrum 128K preset"
       file: "Acoustic Dreams (1997)(Gasman)(48K-128K).tap"
@@ -831,10 +831,10 @@
         - "Choose the `dk-spectrum.dsk` download."
       steps:
         - "In **Open virtual computer**, select **Amstrad ZX Spectrum +3** and click **Edit computer**."
-        - "In **ZX Spectrum Bus → Settings**, use **Browse…** to set **ROM 0** through **ROM 3** to `plus3-0.rom`, `plus3-1.rom`, `plus3-2.rom`, and `plus3-3.rom`, in that order."
+        - "In **Spectrum Bus → Settings**, use **Browse…** to set **ROM 0** through **ROM 3** to `plus3-0.rom`, `plus3-1.rom`, `plus3-2.rom`, and `plus3-3.rom`, in that order."
         - "Click **Save & Close**, then **Open computer**."
         - "In **Emulator → Peripheral devices**, open **ZX Spectrum +3 Disk**. Click **Mount…** and select `dk-spectrum.dsk`."
-        - "Open **ZX Spectrum ULA** and click **Run**. Highlight **Loader** in the boot menu and press **Enter**."
+        - "Open **Spectrum ULA** and click **Run**. Highlight **Loader** in the boot menu and press **Enter**."
         - "Press any key after loading. At the controls screen, press **1** for keyboard and **Enter** to start."
 
     - id: "int-skip-trd"
@@ -847,11 +847,11 @@
       alt: "Int Skip result screen on the emuStudio Pentagon 128K"
       steps:
         - "In **Open virtual computer**, select **Pentagon 128K (1991)** and click **Edit computer**."
-        - "In **ZX Spectrum Bus → Settings**, browse to `pentagon-0.rom` for **ROM 0 (16 KiB)** and `pentagon-1.rom` for **ROM 1 (16 KiB)**."
+        - "In **Spectrum Bus → Settings**, browse to `pentagon-0.rom` for **ROM 0 (16 KiB)** and `pentagon-1.rom` for **ROM 1 (16 KiB)**."
         - "Select **Beta 128 Disk** and browse to `trdos.rom` for **TR-DOS ROM**."
         - "Click **Save & Close**, then **Open computer**."
         - "In **Emulator → Peripheral devices**, open **Beta 128 Disk**, click **Mount…**, and select `media/zx-spectrum/int-skip/int_skip.trd` from the emuStudio installation."
-        - "Open **ZX Spectrum ULA** and click **Run**. In the boot menu, press **Shift+6** until **TR-DOS** is highlighted, then press **Enter**."
+        - "Open **Spectrum ULA** and click **Run**. In the boot menu, press **Shift+6** until **TR-DOS** is highlighted, then press **Enter**."
         - "At the `A>` prompt, press **R** to enter `RUN`, then press **Enter**. Read the result screen and click **Stop** to end the final loop."
       links:
         - label: "Upstream source and test notes"

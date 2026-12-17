@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Device "pc-pit"
-description: "Program the PC/XT Intel 8253 timer, including counter ports, latch commands, gate inputs, and all six timing modes."
+description: "Read the 8253 PIT status window, calculate reload values, and program the PC/XT timer channels, latches, gates, and modes."
 nav_order: 12
 parent: IBM PC/XT (5160)
 permalink: /ibmpcxt/pc-pit
@@ -11,13 +11,24 @@ permalink: /ibmpcxt/pc-pit
 
 # Intel 8253 PIT
 
-The `pc-pit` plugin emulates the PC/XT's Intel 8253 programmable interval timer. Its three independent 16-bit
-counters drive the system tick, DMA refresh, and speaker. Each channel has its own reload value, gate and output.
+The `pc-pit` plugin emulates the Intel 8253 programmable interval timer (PIT) of the PC/XT. Its three 16-bit
+counters run at 1,193,250 Hz in the preset. They produce the 18.2 Hz system tick, the memory refresh requests,
+and the speaker tone.
 
 ![Original IBM 5160 motherboard detail showing the AMD P8253-5 timer at U26, directly above the 8259A interrupt controller]({{ site.baseurl }}/assets/ibmpcxt/pc-pit-8253-photo.jpg){: style="max-width: 470px; width: 100%; height: auto;" }
 
 *The AMD P8253-5 at U26 is the 8253-compatible timer on this IBM 5160 board. Photo by
 [Mister rf][pit-photo]{:target="_blank"}, cropped. [CC BY-SA 4.0][pit-photo-license]{:target="_blank"}.*
+
+The plugin implements the full 8253 programming model, wired as on the XT board:
+
+- **Three channels** with data ports `40h`, `41h`, and `42h` and control port `43h`.
+- **All six modes**, 0–5, with binary or BCD counting.
+- **Latch command** for stable two-byte reads.
+- **Clock from the CPU**: the board advances the counters once every 4 CPU cycles.
+- **Fixed wiring**: channel 0 raises IRQ 0, channel 1 requests DMA refresh, and channel 2 drives the speaker.
+- **Limits**: a new reload takes effect at once, port `43h` reads `FFh`, and 8254 read-back commands are
+  ignored.
 
 ## Original manuals
 
@@ -28,150 +39,205 @@ counters drive the system tick, DMA refresh, and speaker. Each channel has its o
 
 <span id="inspect-timer-status"></span>
 
-## PC PIT Window
+## 8253 PIT Window
 
-On the **Emulator** tab, select **Intel 8253 PIT** and click **Show device...**. The window refreshes every
-100 ms and stays open while you run or step the emulator.
+The status window shows the mode and live count of each channel. To open it:
 
-<figure class="guide-screenshot" style="--screenshot-width: 600px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-pit-live-status.png" alt="PIT status window showing decimal, hexadecimal, and binary counts stacked for each channel">
-  <span class="circle" style="left: 15%; top: 8%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 39%; top: 24%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 63%; top: 24%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 94%; top: 24%;" aria-hidden="true">4</span>
+1. On the **Emulator** tab, select **8253 PIT** in the peripheral devices list.
+2. Click **Show device...**.
+
+The **8253 PIT status** window opens. It refreshes every 100 ms and stays open while you run or step the emulator.
+Reading the window does not disturb latched counts or the byte order of guest reads.
+
+<figure class="guide-screenshot" style="--screenshot-width: 526px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-pit-live-status.png" alt="8253 PIT status window. Channel 0: mode 3 Square wave, Binary, count 24844, hex 610Ch. Channel 1: mode 2 Rate generator, Binary, count 11, hex 000Bh. Channel 2: mode 3 Square wave, Binary, count 1154, hex 0482h. Close button">
+  <span class="circle" style="left: 8.1%; top: 25.7%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 36.1%; top: 25.7%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 59.4%; top: 25.7%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 81.7%; top: 20.1%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 38%; top: 48.2%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 80.3%; top: 65.1%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 80.8%; top: 91%;" aria-hidden="true">7</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **Channel**. Identify the counter on each row. |
-| <span class="circle">2</span> | **Mode**. Read the programmed timer mode. |
-| <span class="circle">3</span> | **Counting**. Check whether the channel counts in binary or BCD. |
-| <span class="circle">4</span> | **Count**. Read the live counter in decimal, hexadecimal, or binary. |
+| <span class="circle">1</span> | **Channel**. One row per counter: 0, 1, and 2. |
+| <span class="circle">2</span> | **Mode**. Channel 0 runs `3 · Square wave`, the BIOS setting for the system tick. |
+| <span class="circle">3</span> | **Counting**. **Binary** on all three channels. **BCD** appears after a control word with bit 0 set. |
+| <span class="circle">4</span> | **Count**. The same value as **Dec**, **Hex**, and **Bin**. Channel 0 is at 24844 (`610Ch`): 12,422 ticks, about 10.4 ms, before **OUT 0** changes level. |
+| <span class="circle">5</span> | Channel 1 runs `2 · Rate generator` and counts 18 down to 1. At count 11, the next refresh request comes in 11 ticks, about 9.2 µs. |
+| <span class="circle">6</span> | Channel 2, the speaker channel, holds 1154 (`0482h`) in mode 3. |
+| <span class="circle">7</span> | **Close**. Closes the window. |
 
-| Field | What it shows |
-|:------|:--------------|
-| **Channel** | Counter 0, 1, or 2. |
-| **Mode** | Active mode, `0`–`5`. Encodings 6 and 7 display as 2 and 3. |
-| **Counting** | Binary or packed BCD, as programmed by the guest. |
-| **Count** | **Dec** shows the numeric count. **Hex** and **Bin** show the 16-bit register value, with packed digits in BCD mode. |
+### Check that a channel is running
 
-The status window leaves guest latches and the byte-read sequence intact.
+Watch the **Count** column for a few refreshes. A running channel shows a new value at each refresh. A count that
+stays the same means one of these:
 
-At emuStudio reset, the counters start unloaded in mode 0, with binary low-byte-then-high-byte access and no
-latched values. The BIOS can reprogram them before guest software starts.
+- The channel has a control word but no reload yet.
+- In modes 0, 2, 3, and 4, the gate is low. Only channel 2 has a controllable gate, `61h` bit 0.
+- In modes 1 and 5, no rising gate edge has started the count yet.
+- In modes 0, 1, 4, and 5, the count has expired and shows 0.
 
-## How the timer connects
+In mode 3, the count drops by 2 per tick. For an even reload `N`, it runs from `N` down to 2 twice per period: once
+while **OUT** is high and once while it is low. Channel 0 therefore shows only even values.
 
-![The motherboard supplies the PIT clock to all three counters. Channel 0 drives PIC IRQ 0, channel 1 requests DMA channel 0 refresh, and channel 2 feeds the speaker. PPI port 61h bit 0 controls the channel 2 gate.]({{ site.baseurl }}/assets/ibmpcxt/pc-pit-routing.svg){: style="max-width: 556px; width: 100%; height: auto;" }
+## Calculate a reload value
 
-emuStudio advances all three channels once per four CPU clocks, including clocks spent on DMA bus cycles. At the
-preset's 4.773 MHz this gives a PIT input of **1,193,250 Hz**, about **0.838 µs per tick**. The original XT's input
-is about **1,193,182 Hz**, derived from the motherboard crystal.
+Each channel divides its input clock by a reload value `N`. In modes 2 and 3, the output repeats every `N` ticks:
 
-| Channel / data port | Gate and output in the PC/XT |
-|:--------------------|:-----------------------------|
-| 0 / `40h` | Gate tied high. Timer events raise IRQ 0 through the [8259A PIC]({{ site.baseurl }}/ibmpcxt/pc-pic). The IBM BIOS uses mode 3 with a reload of 65,536, about 18.2 ticks per second. |
-| 1 / `41h` | Gate tied high. Timer events request RAM refresh on [DMA channel 0]({{ site.baseurl }}/ibmpcxt/pc-dma). The IBM BIOS uses mode 2 with a reload of 18, one request about every 15.1 µs. |
-| 2 / `42h` | Port `61h` bit 0 drives the gate. **OUT 2** goes to the [speaker path]({{ site.baseurl }}/ibmpcxt/pc-speaker), which `61h` bit 1 enables. Guest software chooses the timer mode and reload. |
+- Frequency = 1,193,250 Hz / `N`
+- Period = `N` × 0.838 µs
 
-For channels 0 and 1, emuStudio routes a terminal-count event at the end of each period in modes 2 and 3, or when
-the count first expires in a one-shot or strobe mode. The channel 2 speaker and port readback use the output level
-itself. The same channel 2 output can change while the speaker is muted.
+The input is always one quarter of the CPU clock. At the preset CPU clock of 4,773 kHz, that is 4,773,000 / 4 =
+1,193,250 Hz. The original XT derives 1,193,182 Hz from its 14.31818 MHz crystal, so the same reload gives nearly the
+same timing. The BIOS programs channels 0 and 1, and software programs channel 2 for each tone:
+
+| Channel | Use | Mode | Reload `N` | Frequency | Period |
+|:--------|:----|:-----|:-----------|:----------|:-------|
+| 0 | System tick, IRQ 0 | 3 | 65,536, written as `0000h` | 18.2 Hz | 54.9 ms |
+| 1 | Memory refresh, DMA channel 0 | 2 | 18 | 66.3 kHz | 15.08 µs |
+| 2 | Speaker, A4 tone | 3 | 2,712 = `0A98h` | 440.0 Hz | 2.27 ms |
+
+For example, a 440 Hz tone needs `N` = 1,193,250 / 440 = 2,711.9. Round to 2,712, which is `0A98h`, and write the
+low byte `98h` before the high byte `0Ah`.
+
+## How the channels connect
+
+The three channels share one clock but have different gates and outputs on the XT board.
+
+![The CPU clock divided by 4 gives 1,193,250 Hz for all three channels. Channel 0 has its gate tied high and its output raises IRQ 0 every 54.9 ms. Channel 1 has its gate tied high and requests a DMA channel 0 refresh every 15.08 µs. Channel 2 has its gate on port 61h bit 0; an AND gate combines its output with port 61h bit 1 to drive the speaker and can be read back on port 62h bit 5.]({{ site.baseurl }}/assets/ibmpcxt/pc-pit-routing.svg){: style="max-width: 556px; width: 100%; height: auto;" }
+
+| Channel | Data port | Gate | Output goes to |
+|:--------|:----------|:-----|:---------------|
+| 0 | `40h` | Tied high. | IRQ 0 on the [8259A PIC]({{ site.baseurl }}/ibmpcxt/pc-pic), once per period in modes 2 and 3, or when the count expires in the other modes. |
+| 1 | `41h` | Tied high. | A refresh request on [DMA channel 0]({{ site.baseurl }}/ibmpcxt/pc-dma), with the same timing as channel 0. |
+| 2 | `42h` | Port `61h` bit 0. Low after reset. | The [speaker]({{ site.baseurl }}/ibmpcxt/pc-speaker), through an AND gate with `61h` bit 1. Port `62h` bit 5 reads the output level directly. |
+
+Because `62h` bit 5 reads **OUT 2** before the AND gate, software can use channel 2 as a silent timer: keep `61h`
+bit 1 clear and poll bit 5.
 
 ## Program a counter
 
-Use byte I/O. Write a control word to `43h`, then write the reload at the channel's data port (`40h`, `41h`, or
-`42h`). Read the current count from the same data port using the configured byte order. In emuStudio, reads of
-`43h` return `FFh`.
+A channel starts counting after one control word and its reload bytes. For example, the BIOS starts the system
+tick like this:
 
-| Bits at `43h` | Meaning |
-|:--------------|:--------|
-| 7–6 | Channel select. `00` = 0, `01` = 1, `10` = 2. `11` is reserved on the 8253. emuStudio ignores that selection, including 8254 read-back commands. |
-| 5–4 | Access format. `00` = latch the current count, `01` = low byte only, `10` = high byte only, `11` = low byte then high byte. |
-| 3–1 | Operating mode (`000`–`101`). `110` selects mode 2 and `111` selects mode 3. These bits are ignored for a latch command. |
+1. Write `36h` to `43h`. `36h` = `00 11 011 0b`: channel 0, low byte then high byte, mode 3, binary.
+2. Write the reload low byte, `00h`, to `40h`.
+3. Write the reload high byte, `00h`, to `40h`. The reload `0000h` means 65,536.
+
+After the third write, the **8253 PIT status** window shows channel 0 in `3 · Square wave`, and IRQ 0 arrives every
+54.9 ms.
+
+```asm
+mov al, 36h      ; channel 0, low/high, mode 3, binary
+out 43h, al
+xor al, al
+out 40h, al      ; low byte
+out 40h, al      ; high byte: reload 65,536
+```
+
+The control word at `43h` has four fields:
+
+| Bits | Meaning |
+|:-----|:--------|
+| 7–6 | Channel: `00` = 0, `01` = 1, `10` = 2. `11` is ignored, including 8254 read-back commands. |
+| 5–4 | Access: `00` = latch the count, `01` = low byte only, `10` = high byte only, `11` = low byte then high byte. |
+| 3–1 | Mode `000`–`101`. `110` selects mode 2 and `111` selects mode 3. Ignored for a latch command. |
 | 0 | `0` = binary, `1` = four packed BCD digits. Ignored for a latch command. |
 
-| Reload format | What the write loads |
-|:--------------|:---------------------|
-| Low byte only | Supplied byte in bits 7–0, with a zero high byte. |
-| High byte only | Supplied byte in bits 15–8, with a zero low byte. |
-| Low then high | Both bytes to the same port. The first is buffered and the second applies the combined reload. |
-| All written bytes zero | 65,536 ticks in binary or 10,000 ticks in BCD. |
+The access field decides how the data port bytes form the reload:
 
-For example, packed BCD `0125h` represents 125 ticks. Use decimal digits `0`–`9` in each nibble. emuStudio installs
-the reload on the final byte write. Modes 1 and 5 then wait for a fresh gate edge. The physical timer synchronizes
-writes to its clock. A reload written during a running period in modes 2 or 3 normally takes effect at the next period.
+| Access | What the write loads |
+|:-------|:---------------------|
+| Low byte only | The byte in bits 7–0, with a zero high byte. |
+| High byte only | The byte in bits 15–8, with a zero low byte. For example, `10h` loads 4,096. |
+| Low then high | Two bytes to the same port. The plugin applies the reload after the second byte. |
+| All bytes zero | 65,536 ticks in binary, or 10,000 ticks in BCD. |
+
+In BCD, each nibble holds one decimal digit, so `0125h` loads 125 ticks. A control word stops the channel until
+its reload is complete and discards a pending latch or half-written reload. The plugin starts counting from the new
+reload at once. In modes 2 and 3, the original chip finishes the current period or half-period first. Modes 1 and 5
+wait for a rising gate edge after the reload.
 
 ### Read a stable count
 
-1. Finish any previous read of the same counter. With two-byte access, read both bytes in each transaction.
-2. Write `00h`, `40h`, or `80h` to `43h` to latch channel 0, 1, or 2 respectively. The counter keeps running.
-3. Read the channel's data port in the configured byte order. With two-byte access, the low and high bytes
-   come from the same snapshot. A second latch command is ignored until the earlier snapshot is consumed.
+A two-byte read can tear if a tick falls between the bytes. Latch the count first:
 
-In emuStudio a new mode control word discards a pending latch and partial write, resets byte order to the first
-byte, and leaves the channel waiting for a complete reload. Coordinate access if another routine uses the same
-channel. Two live reads can return a mixed value if a timer tick falls between them.
+1. Finish any earlier read of the same channel, so the next byte read is the low byte.
+2. Write `00h`, `40h`, or `80h` to `43h` to latch channel 0, 1, or 2. The channel keeps counting.
+3. Read the data port twice: low byte, then high byte. Both bytes come from the same snapshot.
 
-Mode 3 reads show the count within the current half-period. With a reload of five, emuStudio reads `5, 3, 1` while
-**OUT** is high and `4, 2` while it is low. Use mode 0 or 2 for a count that drops by one per tick.
+```asm
+mov al, 00h      ; latch channel 0
+out 43h, al
+in al, 40h       ; low byte
+mov ah, al
+in al, 40h       ; high byte
+xchg al, ah      ; AX = latched count
+```
+
+A second latch command is ignored until the first snapshot is read. In mode 3, the latched value is the displayed
+count, which steps by 2.
 
 ## Modes and gate behavior
 
-The table gives emuStudio's timer behavior. In modes 1 and 5, load the count before pulsing the gate low then high
-to trigger the countdown. In modes 2 and 3, use a reload of at least two ticks.
+The six modes differ in how **OUT** behaves and in how the gate starts or pauses the count. In modes 1 and 5, load
+the count first, then pulse the gate low and high to start. Only channel 2 can do that, so only channel 2 can use
+modes 1 and 5. In modes 2 and 3, use a reload of at least 2.
 
-| Mode | Output and gate behavior |
-|:-----|:-------------------------|
-| `0` — Terminal count | Starts low, counts while **GATE** is high, then goes high at zero and stays high. A low gate pauses the count. |
-| `1` — Hardware one-shot | Idles high. A rising gate starts counting from the reload value and drives **OUT** low until zero. A falling gate leaves the countdown running and another rising edge restarts it. |
-| `2` — Rate generator | Repeats with **OUT** low for the final tick of each period. A low gate forces **OUT** high and stops counting. A rising gate restarts the period. |
-| `3` — Square wave | Repeats high then low, with `ceil(N/2)` high ticks and `floor(N/2)` low ticks for reload `N`. A low gate stops counting and forces **OUT** high. A rising gate restarts the high phase. |
-| `4` — Software strobe | A completed reload starts the countdown with **OUT** high. At zero, **OUT** goes low for one tick while the gate is high, then returns high. A low gate pauses the timer. |
-| `5` — Hardware strobe | Idles high until a rising gate starts or restarts the countdown. At zero, **OUT** goes low for one tick, then returns high. The gate can fall while counting. |
+| Mode | Window label | Output and gate behavior |
+|:-----|:-------------|:-------------------------|
+| `0` | **0 · Interrupt on terminal count** | Starts low, counts while the gate is high, goes high at zero and stays high. A low gate pauses the count. |
+| `1` | **1 · Hardware one-shot** | Idles high. A rising gate starts the count and drives **OUT** low until zero. Another rising edge restarts it. |
+| `2` | **2 · Rate generator** | Repeats every `N` ticks, with **OUT** low only while the count is 1. A low gate forces **OUT** high and stops counting. A rising gate restarts the period. |
+| `3` | **3 · Square wave** | Repeats every `N` ticks: high for `ceil(N/2)` ticks, low for `floor(N/2)`. A low gate forces **OUT** high and stops counting. A rising gate restarts the high phase. |
+| `4` | **4 · Software strobe** | Starts after the reload with **OUT** high. At zero, **OUT** goes low for one tick, then returns high. A low gate pauses the count. |
+| `5` | **5 · Hardware strobe** | Idles high until a rising gate starts or restarts the count. At zero, **OUT** goes low for one tick, then returns high. |
 
-![Timing diagram comparing mode 2 with its one-tick low pulse and mode 3 with three high ticks and two low ticks, both using a reload of five]({{ site.baseurl }}/assets/ibmpcxt/pc-pit-periods.svg){: style="max-width: 556px; width: 100%; height: auto;" }
+The diagram compares the two periodic modes with the same reload of 5. The count values are those the window and a
+latched read show.
 
-In modes 2 and 3 the period is `N / PIT input frequency` and the output frequency is `PIT input frequency / N`.
-In emuStudio, counts in the other modes display zero after expiry. For the original chip's clock-edge timing, see
-the Intel diagrams under **Original manuals**.
+![Timing diagram over 10 ticks for reload 5. Mode 2 counts 5, 4, 3, 2, 1 and drives OUT low only during count 1. Mode 3 shows counts 5, 3, 1 with OUT high for 3 ticks, then 4, 2 with OUT low for 2 ticks. Both repeat every 5 ticks, 4.19 µs at 1,193,250 Hz.]({{ site.baseurl }}/assets/ibmpcxt/pc-pit-periods.svg){: style="max-width: 556px; width: 100%; height: auto;" }
+
+For the original chip's clock-edge timing, see the Intel timing diagrams under [Original manuals](#original-manuals).
 
 ## Time an interval on channel 2
 
-Use channel 2 for a local delay so the BIOS tick and DMA refresh keep their configured rates. This standalone
-emuStudio example latches a stopped count of `1000h` into `BX`, opens the gate, then polls **OUT 2** in mode 0.
-The interval is about **3.43 ms** at the preset clock. `DX=0` means the timer expired and `DX=1` means the poll
-timed out. The example changes only bits 0–1 of `61h` and leaves the speaker muted.
+Channel 2 can time a delay without changing the system tick or memory refresh. This standalone example loads
+mode 0 with reload `1000h` (4,096 ticks, 3.43 ms), latches the stopped count into `BX`, opens the gate, and polls
+**OUT 2** on `62h` bit 5. The speaker stays silent because `61h` bit 1 stays clear.
 
 ```asm
 org 1000h
 start: in al, 61h
-       and al, 0FCh
+       and al, 0FCh                ; gate 2 low, speaker data off
        out 61h, al
 
-       mov al, 0B0h
+       mov al, 0B0h                ; channel 2, low/high, mode 0, binary
        out 43h, al
        xor al, al
        out 42h, al
        mov al, 10h
-       out 42h, al
+       out 42h, al                 ; reload 1000h
 
-       mov al, 80h
+       mov al, 80h                 ; latch channel 2
        out 43h, al
        in al, 42h
        mov bl, al
        in al, 42h
-       mov bh, al
+       mov bh, al                  ; BX = 1000h
 
        in al, 61h
-       or al, 01h
+       or al, 01h                  ; gate 2 high: start counting
        out 61h, al
        mov dx, 1
        mov cx, 0FFFFh
 wait_out:
        in al, 62h
-       test al, 10h
+       test al, 20h                ; bit 5 = OUT 2
        jnz elapsed
        loop wait_out
        jmp stop
@@ -185,8 +251,8 @@ stop:  in al, 61h
 end start
 ```
 
-emuStudio exposes **OUT 2** on `62h` bit 4 while the speaker data bit is clear, and on bit 5 while it is set.
-On the original IBM 5160, use bit 5 in either case. For a repeating tone, see the
+After the final `HLT`, `BX` = `1000h` and `DX` = `0000h`. `DX` = `0001h` would mean the poll loop ended before
+**OUT 2** went high. For a repeating tone, see the
 [speaker example]({{ site.baseurl }}/ibmpcxt/pc-speaker#program-a-440-hz-tone). For a timer interrupt handler, see the
 [PIC example]({{ site.baseurl }}/ibmpcxt/pc-pic#program-a-timer-interrupt).
 

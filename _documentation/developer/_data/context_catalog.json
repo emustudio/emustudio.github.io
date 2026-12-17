@@ -222,7 +222,7 @@
       {
         "plugin": "Spectrum Bus",
         "jar": "device/zxspectrum-bus.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/zxspectrum-bus",
         "dependency": "cpu:8080-cpu"
       },
       {
@@ -248,7 +248,7 @@
       {
         "plugin": "AY-3-8910",
         "jar": "device/audio-ay3_8910-chip.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/audio-ay3_8910-chip",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/audio-ay3_8910-chip",
         "dependency": "cpu:8080-cpu"
       },
       {
@@ -368,7 +368,7 @@
       {
         "plugin": "Spectrum Bus",
         "jar": "device/zxspectrum-bus.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/zxspectrum-bus",
         "dependency": "cpu:z80-cpu"
       },
       {
@@ -382,7 +382,7 @@
       {
         "plugin": "Spectrum Bus",
         "jar": "device/zxspectrum-bus.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/zxspectrum-bus",
         "dependency": "cpu:z80-cpu"
       }
     ],
@@ -457,7 +457,7 @@
       {
         "plugin": "Spectrum Bus",
         "jar": "device/zxspectrum-bus.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/zxspectrum-bus",
         "dependency": ""
       },
       {
@@ -484,7 +484,7 @@
       {
         "plugin": "Tape Player",
         "jar": "device/audiotape-player.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/audiotape-player",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/audiotape-player",
         "dependency": ""
       }
     ],
@@ -526,7 +526,7 @@
       {
         "plugin": "Spectrum Bus",
         "jar": "device/zxspectrum-bus.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/zxspectrum-bus",
         "writeType": "java.lang.Byte",
         "readType": "java.lang.Byte",
         "dependency": ""
@@ -562,7 +562,7 @@
       {
         "plugin": "Tape Player",
         "jar": "device/audiotape-player.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/audiotape-player",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/audiotape-player",
         "writeType": "java.lang.Byte",
         "readType": "java.lang.Byte",
         "dependency": ""
@@ -711,7 +711,7 @@
       {
         "plugin": "Spectrum Bus",
         "jar": "device/zxspectrum-bus.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/zxspectrum-bus",
         "cellType": "java.lang.Byte",
         "dependency": ""
       },
@@ -784,7 +784,7 @@
       {
         "plugin": "Spectrum Bus",
         "jar": "device/zxspectrum-bus.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/zxspectrum-bus",
         "cellType": "java.lang.Byte",
         "dependency": ""
       },
@@ -834,7 +834,7 @@
       {
         "plugin": "Spectrum Bus",
         "jar": "device/zxspectrum-bus.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/zxspectrum-bus",
         "dependency": "cpu:z80-cpu"
       }
     ],
@@ -1113,25 +1113,6 @@
     "notes": []
   },
   {
-    "name": "XtCheckContext",
-    "interface": "net.emustudio.plugins.device.ibmxt.api.XtCheckContext",
-    "purpose": "Observe the IBM PC/XT motherboard's parity and channel-check signals.",
-    "jar": "device/ibm-xt-board.jar",
-    "reference": "https://github.com/emustudio/emuStudio/blob/develop/plugins/device/ibm-xt-board/src/main/java/net/emustudio/plugins/device/ibmxt/api/XtCheckContext.java",
-    "dependency": "device:ibm-xt-board",
-    "example": "XtCheckContext context = applicationApi.getContextPool().get(pluginID, XtCheckContext.class);",
-    "provides": [
-      {
-        "plugin": "PC/XT Board",
-        "jar": "device/ibm-xt-board.jar",
-        "guide": "https://www.emustudio.net/documentation/user/ibmpcxt/ibm-xt-board",
-        "dependency": ""
-      }
-    ],
-    "requires": [],
-    "notes": []
-  },
-  {
     "name": "XtExpansionContext",
     "interface": "net.emustudio.plugins.device.ibmxt.api.XtExpansionContext",
     "purpose": "See the interface reference for its contract.",
@@ -1202,7 +1183,7 @@
       {
         "plugin": "Spectrum Bus",
         "jar": "device/zxspectrum-bus.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-bus",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/zxspectrum-bus",
         "dependency": ""
       }
     ],
@@ -1210,25 +1191,25 @@
       {
         "plugin": "Beta 128 Disk",
         "jar": "device/zxspectrum-beta128.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-beta128",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/zxspectrum-beta128",
         "dependency": "device:zxspectrum-bus"
       },
       {
         "plugin": "Kempston",
         "jar": "device/kempston-joystick.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/",
         "dependency": "device:zxspectrum-bus"
       },
       {
         "plugin": "Spectrum ULA",
         "jar": "device/zxspectrum-ula.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-ula",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/zxspectrum-ula",
         "dependency": "device:zxspectrum-bus"
       },
       {
         "plugin": "ZX Spectrum +3 Disk",
         "jar": "device/zxspectrum-plus3-disk.jar",
-        "guide": "https://www.emustudio.net/documentation/user/zxspectrum48k/zxspectrum-plus3-disk",
+        "guide": "https://www.emustudio.net/documentation/user/zxspectrum/zxspectrum-plus3-disk",
         "dependency": "device:zxspectrum-bus"
       }
     ],

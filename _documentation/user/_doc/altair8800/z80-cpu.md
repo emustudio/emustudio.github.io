@@ -31,7 +31,7 @@ it the full 16-bit address. Reading a port with no attached device returns `FFh`
 {: .note }
 > This CPU plugin is shared across multiple virtual computers, for example in 
 > [MITS Altair8800]({{ site.baseurl }}/altair8800/) and
-> [ZX Spectrum 48K]({{ site.baseurl }}/zxspectrum48k/).
+> [ZX Spectrum]({{ site.baseurl }}/zxspectrum/).
 
 <span id="cpu-status-panel"></span>
 
@@ -58,7 +58,7 @@ it the full 16-bit address. Reading a port with no attached device returns `FFh`
 ## Testing the CPU
 
 Use the ZEXALL and ZEXDOC executables below on the Altair. For Spectrum tape tests, see
-[Z80 test suites]({{ site.baseurl }}/zxspectrum48k/software#z80-test-suites) in the ZX Spectrum 48K guide.
+[Z80 test suites]({{ site.baseurl }}/zxspectrum/software#z80-test-suites) in the ZX Spectrum guide.
 
 ### ZEXALL tests
 

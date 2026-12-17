@@ -34,7 +34,6 @@ PURPOSES = {
     "RaspMemoryContext": "Store Random-Access Stored Program words and labels.",
     "SpeakerContext": "Deliver PC speaker gate and timer signals.",
     "VideoContext": "Access CGA or MDA video memory, ports, and keyboard attachment.",
-    "XtCheckContext": "Observe the IBM PC/XT motherboard's parity and channel-check signals.",
     "ZxSpectrumBus": "Route ZX Spectrum memory accesses, port I/O, and timing signals.",
 }
 

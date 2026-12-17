@@ -1,167 +1,178 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="724" viewBox="0 0 880 724" role="img" aria-labelledby="title description">
-  <title id="title">IBM PC/XT 5160 hardware wiring</title>
-  <desc id="description">The 8088, optional 8087, system ROM, RAM, DMA controller, timer, interrupt controller and 8255A connect to shared system buses. The buffered I/O channel carries address, data, control, interrupt and DMA signals to the adapter cards. The XT keyboard uses motherboard clock and shift-register logic, which feeds the 8255A and raises IRQ1. The speaker driver combines the timer output with the 8255A speaker-data bit.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="716" viewBox="0 0 880 716" role="img" aria-labelledby="t d">
+  <title id="t">IBM PC/XT (5160) bus map in emuStudio</title>
+  <desc id="d">Left: the 8088 CPU, the optional 8087, and the system board chips with their I/O ports: 8259A PIC at 20h to 21h, 8253 PIT at 40h to 43h with channel 0 on IRQ 0 and channel 1 on DMA 0, 8237A DMA at 00h to 0Fh with page registers 81h to 83h and 87h, 8255A PPI at 60h to 63h with the keyboard on IRQ 1, and the NMI mask at A0h. Center: the system bus. Right: the cards. Video is MDA at 3B0h to 3BFh with RAM at B0000h, or CGA at 3D0h to 3DFh with RAM at B8000h. The floppy controller uses 3F0h to 3F7h, IRQ 6, DMA 2. The Xebec fixed disk uses 320h to 323h, IRQ 5, DMA 3, and a ROM at C8000h. COM1 uses 3F8h, IRQ 4. COM2 uses 2F8h, IRQ 3. The printer ports 3BCh, 378h, and 278h use IRQ 7. IRQ 2 and DMA 1 are free. Bottom: the memory map with RAM from 00000h to 9FFFFh, MDA RAM B0000h to B0FFFh, CGA RAM B8000h to BBFFFh, Xebec ROM C8000h to C9FFFh, and an 8 KiB BIOS from FE000h to FFFFFh.</desc>
   <defs>
-    <marker id="signal-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 0l8 4-8 4z" fill="#79502d"/>
-    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#eef1f5"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#c9d1dc" stroke-width="3"/>
+    </pattern>
     <style>
-      .board { fill: #eef4fa; stroke: #afc0d2; }
-      .device { fill: #fff; stroke: #7890aa; }
-      .adapter { fill: #edf4ff; stroke: #7890aa; }
-      .bus { fill: none; stroke: #2e5b89; stroke-width: 2; }
-      .channel { fill: none; stroke: #2e5b89; stroke-width: 4; }
-      .signal { fill: none; stroke: #79502d; stroke-width: 1.5; marker-end: url(#signal-arrow); }
-      .cable { fill: none; stroke: #657587; stroke-width: 1.5; }
-      text { font-family: DejaVu Sans, sans-serif; text-anchor: middle; fill: #202a39; }
-      .heading { font-size: 15px; font-weight: 700; }
-      .label { font-size: 15px; font-weight: 600; }
-      .compact { font-size: 13px; font-weight: 600; }
-      .detail { font-size: 12px; }
-      .signal-label { fill: #684021; font-size: 11px; }
-      .bus-label { fill: #264f79; font-size: 13px; font-weight: 600; }
+      text { font-family: DejaVu Sans, Verdana, sans-serif; fill: #202a39; }
+      .h1 { font-size: 16px; font-weight: 700; }
+      .col { font-size: 12px; fill: #586b84; text-anchor: middle; font-weight: 600; }
+      .name { font-size: 13px; font-weight: 700; }
+      .det { font-size: 11.5px; fill: #3d4a5c; }
+      .note { font-size: 11.5px; fill: #3d4a5c; }
+      .port { font-family: DejaVu Sans Mono, Consolas, monospace; font-size: 12px; fill: #1f4f82; font-weight: 700; }
+      .mono { font-family: DejaVu Sans Mono, Consolas, monospace; font-size: 11.5px; fill: #1f4f82; }
+      .chip { fill: #ffffff; stroke: #7890aa; stroke-width: 1.2; }
+      .card { fill: #edf4ff; stroke: #7890aa; stroke-width: 1.2; }
+      .opt { fill: #ffffff; stroke: #7890aa; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .stub { stroke: #2e5b89; stroke-width: 3; }
+      .irq rect { fill: #fdebd3; stroke: #c77a2a; }
+      .irq text { fill: #7a4210; font-size: 11px; font-weight: 700; text-anchor: middle; }
+      .dma rect { fill: #dff2e1; stroke: #4c9a5a; }
+      .dma text { fill: #23602f; font-size: 11px; font-weight: 700; text-anchor: middle; }
+      .seg { stroke: #7890aa; stroke-width: 1.2; }
+      .segname { font-size: 12px; font-weight: 700; text-anchor: middle; }
+      .segmono { font-family: DejaVu Sans Mono, Consolas, monospace; font-size: 11px; fill: #1f4f82; text-anchor: middle; }
     </style>
   </defs>
 
-  <rect width="880" height="724" fill="#f7f9fc"/>
-  <path class="board" d="M30 12h633a14 14 0 0 1 14 14v125h185a12 12 0 0 1 12 12v66a12 12 0 0 1-12 12H677v234a14 14 0 0 1-14 14H30a14 14 0 0 1-14-14V26a14 14 0 0 1 14-14Z"/>
-  <text class="heading" x="36" y="39" style="text-anchor: start">IBM 5160 system board</text>
-  <text class="heading" x="780" y="39">External devices</text>
+  <rect width="880" height="716" fill="#f7f9fc"/>
+  <text class="h1" x="16" y="28">IBM PC/XT (5160): what a program sees on the bus</text>
 
-  <!-- Each tap represents the applicable lines of the shared bus bundle. -->
-  <g class="bus">
-    <path d="M100 121v35m154-35v35m160-35v35m166-35v35"/>
-    <path d="M100 234v44m154-44v44m160-44v44m166-44v44"/>
-    <path d="M649 195h49"/>
+  <text class="col" x="178" y="58">System board</text>
+  <text class="col" x="380" y="58">System bus</text>
+  <text class="col" x="654" y="58">Expansion cards</text>
+
+  <!-- Stubs: board chips and cards to the bus -->
+  <g class="stub">
+    <path d="M340 97h16M340 157h16M340 217h16M340 277h16M340 337h16M340 397h16M340 457h16"/>
+    <path d="M404 107h40M404 177h40M404 237h40M404 307h40M404 387h40"/>
   </g>
+
+  <!-- Bus -->
+  <rect x="356" y="72" width="48" height="410" rx="6" fill="#2e5b89"/>
+  <text x="380" y="277" transform="rotate(-90 380 277)" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #ffffff">A0–A19 · D0–D7 · IRQ 2–7 · DRQ/DACK 1–3</text>
+
+  <!-- Left column: CPU, 8087, board chips -->
+  <rect class="chip" x="16" y="72" width="324" height="50" rx="7"/>
+  <text class="name" x="28" y="92">8088 CPU</text>
+  <text class="det" x="328" y="92" text-anchor="end">starts at FFFF0h</text>
+  <text class="det" x="28" y="111">4.77 MHz · 20-bit address · 8-bit data</text>
+
+  <rect class="opt" x="16" y="132" width="324" height="50" rx="7"/>
+  <text class="name" x="28" y="152">8087 FPU</text>
+  <text class="det" x="328" y="152" text-anchor="end">optional, preset off</text>
+  <text class="det" x="28" y="171">INT → NMI, gated by port A0h bit 7</text>
+
+  <rect class="chip" x="16" y="192" width="324" height="50" rx="7"/>
+  <text class="name" x="28" y="212">8259A PIC</text>
+  <text class="port" x="328" y="212" text-anchor="end">20h–21h</text>
+  <text class="det" x="28" y="231">IRQ 0–7 → CPU INTR · vectors 08h–0Fh</text>
+
+  <rect class="chip" x="16" y="252" width="324" height="50" rx="7"/>
+  <text class="name" x="28" y="272">8253 PIT</text>
+  <text class="port" x="328" y="272" text-anchor="end">40h–43h</text>
+  <text class="det" x="28" y="294">ch 0 →</text>
+  <g class="irq"><rect x="76" y="281" width="46" height="17" rx="8"/><text x="99" y="294">IRQ 0</text></g>
+  <text class="det" x="132" y="294">ch 1 →</text>
+  <g class="dma"><rect x="180" y="281" width="50" height="17" rx="8"/><text x="205" y="294">DMA 0</text></g>
+  <text class="det" x="238" y="294">ch 2 → speaker</text>
+
+  <rect class="chip" x="16" y="312" width="324" height="50" rx="7"/>
+  <text class="name" x="28" y="332">8237A DMA</text>
+  <text class="port" x="328" y="332" text-anchor="end">00h–0Fh</text>
+  <text class="det" x="28" y="351">page registers</text>
+  <text class="mono" x="124" y="351">81h–83h, 87h</text>
+  <text class="det" x="216" y="351">· channel 0 refresh</text>
+
+  <rect class="chip" x="16" y="372" width="324" height="50" rx="7"/>
+  <text class="name" x="28" y="392">8255A PPI</text>
+  <text class="port" x="328" y="392" text-anchor="end">60h–63h</text>
+  <text class="det" x="28" y="414">keyboard →</text>
+  <g class="irq"><rect x="104" y="401" width="46" height="17" rx="8"/><text x="127" y="414">IRQ 1</text></g>
+  <text class="det" x="156" y="414">· SW1 · speaker gate</text>
+
+  <rect class="chip" x="16" y="432" width="324" height="50" rx="7"/>
+  <text class="name" x="28" y="452">NMI mask</text>
+  <text class="port" x="328" y="452" text-anchor="end">A0h</text>
+  <text class="det" x="28" y="471">write bit 7 = 1 to enable NMI</text>
+
+  <!-- Right column: cards -->
+  <rect class="card" x="444" y="72" width="420" height="70" rx="7"/>
+  <text class="name" x="456" y="92">Video card: MDA or CGA</text>
+  <text class="det" x="852" y="92" text-anchor="end">no IRQ, no DMA</text>
+  <text class="det" x="456" y="112">MDA</text>
+  <text class="port" x="496" y="112">3B0h–3BFh</text>
+  <text class="det" x="580" y="112">RAM</text>
+  <text class="mono" x="614" y="112">B0000h–B0FFFh</text>
+  <text class="det" x="456" y="131">CGA</text>
+  <text class="port" x="496" y="131">3D0h–3DFh</text>
+  <text class="det" x="580" y="131">RAM</text>
+  <text class="mono" x="614" y="131">B8000h–BBFFFh</text>
+
+  <rect class="card" x="444" y="152" width="420" height="50" rx="7"/>
+  <text class="name" x="456" y="172">uPD765 floppy controller</text>
+  <text class="port" x="852" y="172" text-anchor="end">3F0h–3F7h</text>
+  <g class="irq"><rect x="456" y="181" width="46" height="17" rx="8"/><text x="479" y="194">IRQ 6</text></g>
+  <g class="dma"><rect x="508" y="181" width="50" height="17" rx="8"/><text x="533" y="194">DMA 2</text></g>
+
+  <rect class="card" x="444" y="212" width="420" height="50" rx="7"/>
+  <text class="name" x="456" y="232">Xebec fixed disk adapter</text>
+  <text class="port" x="852" y="232" text-anchor="end">320h–323h</text>
+  <g class="irq"><rect x="456" y="241" width="46" height="17" rx="8"/><text x="479" y="254">IRQ 5</text></g>
+  <g class="dma"><rect x="508" y="241" width="50" height="17" rx="8"/><text x="533" y="254">DMA 3</text></g>
+  <text class="det" x="566" y="254">option ROM</text>
+  <text class="mono" x="640" y="254">C8000h–C9FFFh</text>
+
+  <rect class="card" x="444" y="272" width="420" height="70" rx="7"/>
+  <text class="name" x="456" y="292">8250 serial ports</text>
+  <text class="det" x="456" y="312">COM1</text>
+  <text class="port" x="500" y="312">3F8h–3FFh</text>
+  <g class="irq"><rect x="584" y="300" width="46" height="17" rx="8"/><text x="607" y="313">IRQ 4</text></g>
+  <text class="det" x="456" y="332">COM2</text>
+  <text class="port" x="500" y="332">2F8h–2FFh</text>
+  <g class="irq"><rect x="584" y="320" width="46" height="17" rx="8"/><text x="607" y="333">IRQ 3</text></g>
+
+  <rect class="card" x="444" y="352" width="420" height="70" rx="7"/>
+  <text class="name" x="456" y="372">Parallel printer ports</text>
+  <text class="port" x="456" y="392">3BCh–3BEh  378h–37Ah  278h–27Ah</text>
+  <g class="irq"><rect x="456" y="400" width="46" height="17" rx="8"/><text x="479" y="413">IRQ 7</text></g>
+  <text class="det" x="508" y="413">shared, raised when control bit 4 = 1</text>
+
+  <rect class="opt" x="444" y="432" width="420" height="50" rx="7"/>
+  <text class="name" x="456" y="452">Free lines</text>
+  <g class="irq"><rect x="456" y="460" width="46" height="17" rx="8"/><text x="479" y="473">IRQ 2</text></g>
+  <g class="dma"><rect x="508" y="460" width="50" height="17" rx="8"/><text x="533" y="473">DMA 1</text></g>
+  <text class="det" x="566" y="473">no bundled card uses them</text>
+
+  <!-- Memory map -->
+  <text class="name" x="16" y="522">Memory map: 1 MiB, not to scale</text>
   <g>
-    <rect x="36" y="156" width="613" height="78" rx="8" fill="#e1ebf7" stroke="#7890aa"/>
-    <path class="bus" d="M51 169h150m283 0h150M51 195h150m283 0h150M51 221h150m283 0h150"/>
-    <text class="bus-label" x="342" y="174">20-bit address bus</text>
-    <text class="bus-label" x="342" y="200">8-bit data bus</text>
-    <text class="bus-label" x="342" y="226">Control bus</text>
+    <rect class="seg" x="16" y="534" width="280" height="56" fill="#e3f1e5"/>
+    <rect class="seg" x="296" y="534" width="48" height="56" fill="url(#hatch)"/>
+    <rect class="seg" x="344" y="534" width="96" height="56" fill="#edf4ff"/>
+    <rect class="seg" x="440" y="534" width="28" height="56" fill="url(#hatch)"/>
+    <rect class="seg" x="468" y="534" width="96" height="56" fill="#edf4ff"/>
+    <rect class="seg" x="564" y="534" width="40" height="56" fill="url(#hatch)"/>
+    <rect class="seg" x="604" y="534" width="110" height="56" fill="#fff4d6"/>
+    <rect class="seg" x="714" y="534" width="40" height="56" fill="url(#hatch)"/>
+    <rect class="seg" x="754" y="534" width="110" height="56" fill="#fff4d6"/>
   </g>
+  <text class="segname" x="156" y="556">Conventional RAM, 640 KiB</text>
+  <text class="segmono" x="156" y="576">00000h–9FFFFh</text>
+  <text class="segname" x="392" y="556">MDA RAM</text>
+  <text class="segmono" x="392" y="576">B0000h–B0FFFh</text>
+  <text class="segname" x="516" y="556">CGA RAM</text>
+  <text class="segmono" x="516" y="576">B8000h–BBFFFh</text>
+  <text class="segname" x="659" y="556">Xebec ROM</text>
+  <text class="segmono" x="659" y="576">C8000h–C9FFFh</text>
+  <text class="segname" x="809" y="556">BIOS, 8 KiB</text>
+  <text class="segmono" x="809" y="576">FE000h–FFFFFh</text>
 
-  <!-- On-board signals in addition to the system-bus taps. -->
-  <g>
-    <path class="signal" d="M254 326v44H100v-44"/>
-    <text class="signal-label" x="177" y="363">Refresh request · DRQ0</text>
-    <path class="signal" d="M318 306h32"/>
-    <text class="signal-label" x="334" y="300">IRQ0</text>
-    <path class="signal" d="M536 326v21H304v-21"/>
-    <rect x="330" y="339" width="117" height="16" rx="3" fill="#eef4fa"/>
-    <text class="signal-label" x="388" y="351">PB0 → timer gate 2</text>
-    <path d="M464 341v12" fill="none" stroke="#eef4fa" stroke-width="5"/>
-    <path class="signal" d="M511 394h-47v-68"/>
-    <text class="signal-label" x="487" y="388">IRQ1</text>
-    <path class="signal" d="M556 370v-44"/>
-    <text class="signal-label" x="542" y="364">PA</text>
-    <path class="signal" d="M584 326v44"/>
-    <text class="signal-label" x="615" y="354">PB6–7</text>
-    <path class="signal" d="M277 326v120h234"/>
-    <text class="signal-label" x="387" y="439">Timer output 2</text>
-    <path class="signal" d="M644 307h16v151h-11"/>
-    <text class="signal-label" x="664" y="417" style="text-anchor: start">PB1</text>
-    <path d="M654 385h12m-12 61h12" fill="none" stroke="#eef4fa" stroke-width="5"/>
-    <path class="cable" d="M649 385h49m-49 61h49"/>
-    <text class="detail" x="780" y="361">5-pin DIN · clock and data</text>
-  </g>
+  <text class="note" x="16" y="614">• Interrupt vectors start at 00000h and the BIOS data area at 00400h. RAM size is configurable from 64 to 640 KiB.</text>
+  <text class="note" x="16" y="634">• Only the selected display maps its RAM. The firmware ends at FFFFFh, so an 8 KiB GLaBIOS starts at FE000h.</text>
+  <text class="note" x="16" y="654">• The CPU starts at FFFF:0000 = FFFF0h, 16 bytes below the top of the BIOS.</text>
 
-  <!-- System-board devices and their direct peripherals. -->
-  <g class="device">
-    <rect x="36" y="73" width="128" height="48" rx="8"/>
-    <rect x="190" y="73" width="128" height="48" rx="8"/>
-    <rect x="350" y="73" width="128" height="48" rx="8"/>
-    <rect x="516" y="73" width="128" height="48" rx="8"/>
-    <rect x="36" y="278" width="128" height="48" rx="8"/>
-    <rect x="190" y="278" width="128" height="48" rx="8"/>
-    <rect x="350" y="278" width="128" height="48" rx="8"/>
-    <rect x="516" y="278" width="128" height="48" rx="8"/>
-    <rect x="511" y="370" width="138" height="42" rx="8"/>
-    <rect x="511" y="422" width="138" height="48" rx="8"/>
-    <rect x="698" y="370" width="164" height="35" rx="8"/>
-    <rect x="698" y="422" width="164" height="48" rx="8"/>
-  </g>
-  <g class="label">
-    <text x="100" y="94">Intel 8088</text>
-    <text x="254" y="94">Intel 8087</text>
-    <text x="414" y="94">System RAM</text>
-    <text x="580" y="94">System ROM</text>
-    <text x="100" y="299">8237A DMA</text>
-    <text x="254" y="299">8253 timer</text>
-    <text x="414" y="299">8259A PIC</text>
-    <text x="580" y="299">8255A PPI</text>
-    <text x="580" y="388">Keyboard logic</text>
-    <text x="580" y="442">Speaker driver</text>
-    <text x="780" y="392">XT keyboard</text>
-    <text x="780" y="451">PC speaker</text>
-  </g>
-  <g class="detail">
-    <text x="100" y="111">4.77 MHz</text>
-    <text x="254" y="111">Optional socket</text>
-    <text x="414" y="111">Dynamic RAM</text>
-    <text x="580" y="111">BIOS and BASIC</text>
-    <text x="100" y="316">Bus master</text>
-    <text x="254" y="316">Three channels</text>
-    <text x="414" y="316">INTR to 8088</text>
-    <text x="580" y="316">Ports A, B and C</text>
-    <text x="580" y="403" font-size="11">Shift register and latch</text>
-    <text x="580" y="458">Gate and amplifier</text>
-  </g>
-
-  <!-- The buffered expansion channel includes IRQ and DMA lines. -->
-  <path class="channel" d="M780 220v68h90v253H30"/>
-  <rect class="adapter" x="698" y="171" width="164" height="49" rx="8"/>
-  <text class="compact" x="780" y="191">I/O channel interface</text>
-  <text class="detail" x="780" y="208">Buffers and bus control</text>
-  <text class="bus-label" x="440" y="515">8-bit I/O channel · eight expansion slots</text>
-  <text class="detail" x="440" y="532">Address, data and control · IRQ lines to PIC · DMA request and acknowledge lines</text>
-  <path class="bus" d="M96 541v24m137-24v24m137-24v24m137-24v24m137-24v24m137-24v24"/>
-
-  <g class="adapter">
-    <rect x="32" y="565" width="128" height="51" rx="8"/>
-    <rect x="169" y="565" width="128" height="51" rx="8"/>
-    <rect x="306" y="565" width="128" height="51" rx="8"/>
-    <rect x="443" y="565" width="128" height="51" rx="8"/>
-    <rect x="580" y="565" width="128" height="51" rx="8"/>
-    <rect x="717" y="565" width="128" height="51" rx="8"/>
-  </g>
-  <g class="compact">
-    <text x="96" y="586">Display adapter</text>
-    <text x="233" y="586" font-size="12">Diskette adapter</text>
-    <text x="370" y="586" font-size="12">Fixed-disk adapter</text>
-    <text x="507" y="586">Printer adapter</text>
-    <text x="644" y="586">Serial adapter</text>
-    <text x="781" y="586">Serial adapter</text>
-  </g>
-  <g class="detail">
-    <text x="96" y="604">CGA or MDA</text>
-    <text x="233" y="604">IRQ6 · DMA 2</text>
-    <text x="370" y="604">IRQ5 · DMA 3</text>
-    <text x="507" y="604">Parallel port</text>
-    <text x="644" y="604">COM1 · IRQ4</text>
-    <text x="781" y="604">COM2 · IRQ3</text>
-  </g>
-
-  <path class="cable" d="M96 616v48m137-48v48m137-48v48m137-48v48m137-48v48m137-48v48"/>
-  <g class="detail">
-    <text x="683" y="644">RS-232</text>
-    <text x="820" y="644">RS-232</text>
-  </g>
-  <g class="device">
-    <rect x="32" y="664" width="128" height="37" rx="8"/>
-    <rect x="169" y="664" width="128" height="37" rx="8"/>
-    <rect x="306" y="664" width="128" height="37" rx="8"/>
-    <rect x="443" y="664" width="128" height="37" rx="8"/>
-    <rect x="580" y="664" width="128" height="37" rx="8"/>
-    <rect x="717" y="664" width="128" height="37" rx="8"/>
-  </g>
-  <g class="compact">
-    <text x="96" y="688">Monitor</text>
-    <text x="233" y="688">Diskette drive</text>
-    <text x="370" y="688">Fixed disk</text>
-    <text x="507" y="688">Printer</text>
-    <text x="644" y="688">VT100 terminal</text>
-    <text x="781" y="688">VT100 terminal</text>
-  </g>
+  <!-- Legend -->
+  <g class="irq"><rect x="16" y="676" width="46" height="17" rx="8"/><text x="39" y="689">IRQ n</text></g>
+  <text class="note" x="68" y="689">8259A input</text>
+  <g class="dma"><rect x="160" y="676" width="50" height="17" rx="8"/><text x="185" y="689">DMA n</text></g>
+  <text class="note" x="216" y="689">8237A channel</text>
+  <text class="port" x="326" y="689">3F8h</text>
+  <text class="note" x="366" y="689">I/O port</text>
+  <rect x="440" y="676" width="28" height="17" fill="url(#hatch)" stroke="#7890aa"/>
+  <text class="note" x="476" y="689">unmapped: reads return FFh, writes are ignored</text>
 </svg>

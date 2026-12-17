@@ -3,6 +3,7 @@ layout: default
 title: Writing a CPU
 nav_order: 5
 has_children: true
+has_toc: false
 permalink: /cpu/
 ---
 

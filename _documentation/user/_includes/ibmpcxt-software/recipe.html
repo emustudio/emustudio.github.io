@@ -29,7 +29,7 @@
 {% if program.source -%}
 1. Open **IBM PC/XT (5160)**. Use the preset’s **CGA** display.
 1. Copy `examples/ibm-pc-xt/{{ program.source }}` from the emuStudio installation to a writable folder and open the copy in the **Source code editor**.
-1. Click **Save & Compile source file**.
+1. Click **Compile**, then click **Load to memory** in the **Compiler output** panel. The panel shows **Loaded to memory**.
 1. Switch to **Emulator**, double-click **PC Display**, and click **Run**. Click inside the monitor to give it keyboard focus.
 {% else -%}
 {% if program.original_bios -%}
@@ -45,14 +45,14 @@
 1. Get a raw 8 KiB IBM Xebec option ROM from your adapter. Make a new image with Python 3 using `python3 -c "open('xt-fixed.img', 'xb').truncate(10653696)"`.
 {% endif -%}
 1. Open **IBM PC/XT (5160)** and select **Emulator**.
-1. Select **IBM PC/XT motherboard** → **Show settings…**. Browse to the BIOS under **System BIOS ROM**, then click **Save**.
-1. In **PC Floppy Disk** → **Show settings…**, select **A:**, set **Disk size** to **{{ disk_a.size }}**, browse to the {{ disk_a.name }}, leave **Write-protect image** selected, and click **Save**.
+1. Select **PC/XT Board** → **Show settings...**. Browse to the BIOS under **BIOS ROM**, then click **Save**.
+1. In **PC Floppy** → **Show settings...**, select **A:**, set **Disk size** to **{{ disk_a.size }}**, browse to the {{ disk_a.name }}, leave **Write-protect image** selected, and click **Save**.
 {% if disk_b -%}
-1. In **PC Floppy Disk** settings, select **B:**, set **Disk size** to **{{ disk_b.size }}**, and browse to {{ disk_b.name }}. {% if disk_b.writable %}Clear **Write-protect image**{% else %}Keep **Write-protect image** selected{% endif %} and click **Save**.
+1. In **PC Floppy** settings, select **B:**, set **Disk size** to **{{ disk_b.size }}**, and browse to {{ disk_b.name }}. {% if disk_b.writable %}Clear **Write-protect image**{% else %}Keep **Write-protect image** selected{% endif %} and click **Save**.
 {% endif -%}
 {% if program.fixed_disk -%}
 1. In **PC Hard Disk** settings, open **Connection with CPU** and browse to the **Option ROM**. In **Drive settings**, select **Drive 0** and **10 MB**, browse to `xt-fixed.img`, and clear **Write-protect image**.
-1. Click **Save**, then close and reopen the virtual computer to load the option ROM.
+1. Click **Save**. Exit emuStudio and open **IBM PC/XT (5160)** again, so the adapter loads the option ROM.
 {% endif -%}
 1. In **Emulator**, double-click **PC Display**. Click **Reset**, then **Run**, and focus the monitor.
 {% if program.startup -%}

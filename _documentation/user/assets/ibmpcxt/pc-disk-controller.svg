@@ -1,51 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="556" height="320" viewBox="0 0 556 320" role="img" aria-labelledby="title description">
-  <title id="title">PC/XT fixed-disk adapter</title>
-  <desc id="description">The 8088 accesses the Xebec ROM and the controller's registers. Disk data pass through the 8237A DMA controller to or from RAM. Completion signals the 8259A PIC. Each of the two drives has its own raw image.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="556" height="538" viewBox="0 0 556 538" role="img" aria-labelledby="title description">
+  <title id="title">Xebec option ROM reads the master boot record</title>
+  <desc id="description">Six numbered steps. 1: program DMA channel 3 for 512 bytes at 0000:7C00h. 2: write 03h to port 322h to select the controller and 03h to 323h to enable DMA and IRQ, then poll 321h for 0Dh. 3: send the command block 08h 00h 00h 00h 01h 05h to port 320h, a Read of one sector at cylinder 0, head 0, sector 0 of Drive 0. 4: unmask DMA channel 3 and IRQ 5, and DMA moves 512 bytes to 0000:7C00h. 5: the controller sets status 2Eh and raises IRQ 5. 6: read the completion byte 00h from 320h, the status becomes 01h, and the ROM writes 00h to 323h.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0l8 4-8 4z" fill="#586b84"/>
     </marker>
   </defs>
-  <rect width="556" height="320" fill="#f7f9fc"/>
+  <rect width="556" height="538" fill="#f7f9fc"/>
+  <text x="278" y="30" font-family="DejaVu Sans, Verdana, sans-serif" font-size="18" fill="#202a39" text-anchor="middle">Xebec option ROM reads the boot sector of Drive 0</text>
   <g fill="none" stroke="#586b84" stroke-width="1.25">
-    <path d="M218 78h-62" marker-end="url(#arrow)"/>
-    <path d="M278 101v40" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-    <path d="M154 168h32" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-    <path d="M370 168h32" marker-end="url(#arrow)"/>
-    <path d="M86 195v25" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-    <path d="M278 195v50m-72 17v-17h144v17"/>
+    <path d="M28 98V151" marker-end="url(#arrow)"/>
+    <path d="M28 178V231" marker-end="url(#arrow)"/>
+    <path d="M28 258V311" marker-end="url(#arrow)"/>
+    <path d="M28 338V391" marker-end="url(#arrow)"/>
+    <path d="M28 418V471" marker-end="url(#arrow)"/>
   </g>
-  <g fill="#fff" stroke="#6e8099" stroke-width="1.15">
-    <rect x="218" y="55" width="120" height="46" rx="9"/>
-    <rect x="18" y="55" width="138" height="46" rx="9"/>
-    <rect x="18" y="141" width="136" height="54" rx="9"/>
-    <rect x="402" y="141" width="136" height="54" rx="9"/>
-    <rect x="18" y="220" width="136" height="37" rx="8"/>
-    <rect x="146" y="262" width="120" height="39" rx="8"/>
-    <rect x="290" y="262" width="120" height="39" rx="8"/>
-  </g>
-  <rect x="186" y="141" width="184" height="54" rx="11" fill="#e8effa" stroke="#456c9d" stroke-width="1.3"/>
-  <g fill="#202a39" font-family="DejaVu Sans, sans-serif" text-anchor="middle">
-    <text x="278" y="32" font-size="23">PC/XT fixed-disk adapter</text>
-    <g font-size="15" font-weight="600">
-      <text x="278" y="84">8088</text>
-      <text x="87" y="75" font-size="12.5">Xebec option ROM</text>
-      <text x="86" y="163">8237A DMA</text>
-      <text x="278" y="163">Xebec controller</text>
-      <text x="470" y="163">8259A PIC</text>
-    </g>
-    <g font-size="12">
-      <text x="87" y="91">C8000h</text>
-      <text x="290" y="124" text-anchor="start" fill="#354963">Ports 320h–323h</text>
-      <text x="86" y="182">Channel 3 by default</text>
-      <text x="278" y="182">Command and result</text>
-      <text x="470" y="182">IRQ 5 by default</text>
-      <text x="290" y="229" text-anchor="start" fill="#354963">One raw image per drive</text>
-    </g>
-    <g font-size="14">
-      <text x="86" y="244">Guest RAM</text>
-      <text x="206" y="286">Drive 0</text>
-      <text x="350" y="286">Drive 1</text>
-    </g>
-  </g>
+  <circle cx="28" cy="85" r="12" fill="#456c9d"/>
+  <text x="28" y="90" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+  <rect x="56" y="50" width="484" height="70" rx="6" fill="#e8effa" stroke="#456c9d" stroke-width="1.5"/>
+  <text x="66" y="70" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="bold" fill="#202a39">Program DMA channel 3</text>
+  <text x="530" y="70" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" fill="#456c9d" text-anchor="end">8237A</text>
+  <text x="66" y="90" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">0Ch←47h  0Bh←47h  06h←00h 7Ch  82h←00h</text>
+  <text x="66" y="107" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">07h←FFh 01h (512 − 1) · buffer 0000:7C00h</text>
+  <circle cx="28" cy="165" r="12" fill="#456c9d"/>
+  <text x="28" y="170" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+  <rect x="56" y="130" width="484" height="70" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="66" y="150" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="bold" fill="#202a39">Select the controller</text>
+  <text x="530" y="150" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" fill="#456c9d" text-anchor="end">322h, 323h</text>
+  <text x="66" y="170" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">OUT 322h,03h · OUT 323h,03h (DMA + IRQ)</text>
+  <text x="66" y="187" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">poll 321h until (status AND 0Fh) = 0Dh</text>
+  <circle cx="28" cy="245" r="12" fill="#456c9d"/>
+  <text x="28" y="250" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+  <rect x="56" y="210" width="484" height="70" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="66" y="230" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="bold" fill="#202a39">Send the command block</text>
+  <text x="530" y="230" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" fill="#456c9d" text-anchor="end">320h</text>
+  <text x="66" y="250" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">08h 00h 00h 00h 01h 05h</text>
+  <text x="66" y="267" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#202a39">Read · drive 0, head 0 · sector 0 · cylinder 0 · 1 sector · control</text>
+  <circle cx="28" cy="325" r="12" fill="#456c9d"/>
+  <text x="28" y="330" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+  <rect x="56" y="290" width="484" height="70" rx="6" fill="#e8effa" stroke="#456c9d" stroke-width="1.5"/>
+  <text x="66" y="310" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="bold" fill="#202a39">Unmask and transfer</text>
+  <text x="530" y="310" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" fill="#456c9d" text-anchor="end">8237A, 8259A</text>
+  <text x="66" y="330" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">OUT 0Ah,03h · IRQ 5 unmasked at port 21h</text>
+  <text x="66" y="347" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#202a39">DMA channel 3 moves 512 bytes to 0000:7C00h</text>
+  <circle cx="28" cy="405" r="12" fill="#456c9d"/>
+  <text x="28" y="410" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+  <rect x="56" y="370" width="484" height="70" rx="6" fill="#e8effa" stroke="#456c9d" stroke-width="1.5"/>
+  <text x="66" y="390" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="bold" fill="#202a39">Completion interrupt</text>
+  <text x="530" y="390" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" fill="#456c9d" text-anchor="end">IRQ 5</text>
+  <text x="66" y="410" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">status 2Eh → IRQ 5 (INT 0Dh) · EOI 20h</text>
+  <text x="66" y="427" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#202a39">IRQ, BUSY, C/D, and I/O set · handler masks channel 3</text>
+  <circle cx="28" cy="485" r="12" fill="#456c9d"/>
+  <text x="28" y="490" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">6</text>
+  <rect x="56" y="450" width="484" height="70" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
+  <text x="66" y="470" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="bold" fill="#202a39">Read the completion byte</text>
+  <text x="530" y="470" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" fill="#456c9d" text-anchor="end">320h, 323h</text>
+  <text x="66" y="490" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">IN 320h → 00h · status 01h · OUT 323h,00h</text>
+  <text x="66" y="507" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#202a39">Bit 5 = drive 0, bit 1 = 0: no error</text>
 </svg>

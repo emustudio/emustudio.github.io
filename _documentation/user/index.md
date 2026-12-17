@@ -9,7 +9,7 @@ Use the [application guide]({{ '/application/' | relative_url }}) for editing, d
 Choose a virtual computer to find its setup instructions, examples, and device reference.
 
 - [MITS Altair 8800]({{ '/altair8800/' | relative_url }})
-- [ZX Spectrum 48K]({{ '/zxspectrum48k/' | relative_url }})
+- [ZX Spectrum]({{ '/zxspectrum/' | relative_url }})
 - [Space Invaders]({{ '/spaceinvaders/' | relative_url }})
 - [IBM PC/XT (5160)]({{ '/ibmpcxt/' | relative_url }})
 - [BrainDuck]({{ '/brainduck/' | relative_url }})
