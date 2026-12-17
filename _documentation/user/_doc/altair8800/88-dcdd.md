@@ -393,7 +393,7 @@ Each format describes how the tool maps CP/M records to raw sectors. This is the
 ```
 # Altair 8" floppy disks for SIMH CP/M 2.2
 #
-# altcpm.dsk    http://cpmarchives.classiccmp.org/cpm/mirrors/www.schorn.ch/cpm/zip/altsw.zip
+# altcpm.dsk    https://simh.trailing-edge.com/kits/ceoaltair.zip
 [[format]]
 id = 'cpm2-simh'
 sectorSize = 137
