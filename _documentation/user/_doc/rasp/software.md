@@ -37,7 +37,8 @@ This program reads the number from the input tape. Add the tape contents to the 
 
 1. Open **Random-Access Stored Program (RASP)** from the computer chooser.
 1. Open a copy of `examples/rasp/factorial.rasp`. Insert `<input> 5` before `org 5`.
-1. Click **Save & Compile source file**, then **Run**.
+1. Click **Save & Compile source file**, then **Load to memory**.
+1. In **Emulator**, click **Run**.
 1. Open the output tape and read `120`.
 
 </article>

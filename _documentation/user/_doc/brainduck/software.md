@@ -34,11 +34,12 @@ The bundled greeting prints a line to the VT100 terminal.
 
 ![BrainDuck headless run displaying Hello, World!]({{ site.baseurl }}/assets/brainduck/headless-automation.png)
 
-Compile the source straight into memory. The program writes to the terminal and needs no input.
+Compile the source, then load it into memory. The program writes to the terminal and needs no input.
 
 1. Open **BrainDuck** from the computer chooser.
 1. Open `examples/brainduck/hello1.b` in the source editor.
 1. Click **Save & Compile source file**.
+1. Click **Load to memory**.
 1. Open the VT100 device window. In **Emulator**, click **Run** and check for `Hello, World!`.
 
 </article>

@@ -94,7 +94,7 @@ file, enter the `byte-mem` offset to load it at. The data appears in the window 
 `byte-mem` offset in `imageAddress`.
 
 To load a program at a CPU address instead, compile it with the [Z80 assembler]({{ site.baseurl }}/zxspectrum/as-z80)
-or use [`--program-location`]({{ site.baseurl }}/zxspectrum/automation).
+and click **Load to memory**, or use [`--program-location`]({{ site.baseurl }}/zxspectrum/automation).
 
 ## Configuration
 

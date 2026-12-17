@@ -118,9 +118,9 @@ This program clears the framebuffer, draws a vertical line at column 112, and li
 **Space** is held. It starts at `2000h`, in writable RAM in the bundled configuration, and leaves interrupts disabled.
 It does not need the arcade ROMs.
 
-1. Stop the game and open a new source file in the editor. Paste the program below and compile it with
-   [`as-8080`]({{ site.baseurl }}/altair8800/as-8080).
-2. Click **Reset**, then use **Jump to location** to set the next instruction address to `0x2000`.
+1. Stop the game and open a new source file in the editor. Paste the program below, compile it with
+   [`as-8080`]({{ site.baseurl }}/altair8800/as-8080), and click **Load to memory**.
+2. Click **Reset**, then use **Jump to address** to set the next instruction address to `0x2000`.
 3. Open the display, click **Run**, then focus the display window and hold/release **Space**.
 
 ```asm

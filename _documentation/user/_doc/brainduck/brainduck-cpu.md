@@ -52,9 +52,9 @@ the middle of the program `[[-]]`, to the `-` instruction, the loop level is 2.
 
 ## Running brainfuck programs
 
-**Save & Compile source file** resets the CPU automatically after compilation. If you load a compiled memory image
-directly or invoke a compiler outside this workflow, reset the CPU before running it. Otherwise, register `P` can
-still point into the new program, and data writes can overwrite its instructions.
+**Load to memory** in the source editor resets the CPU automatically after it loads a compiled program. If you load a
+compiled memory image another way, reset the CPU before running it. Otherwise, register `P` can still point into the
+new program, and data writes can overwrite its instructions.
 
 Reset scans from the program's start address for the first memory cell containing `0`, then places `P` immediately
 after it. In BrainDuck machine code, `0` is the halt instruction that terminates a compiled program.

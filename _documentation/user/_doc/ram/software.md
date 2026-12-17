@@ -33,10 +33,11 @@ The bundled RAM program computes the factorial of the first input symbol.
 
 ![RAM headless factorial run writing 40320 to the output tape]({{ site.baseurl }}/assets/ram/headless-automation.png)
 
-Compiling the program loads the instructions into program memory. RAM reads the supplied input from its input tape.
+Compile the program, then load the instructions into program memory. RAM reads the supplied input from its input tape.
 
 1. Open **Random Access Machine (RAM)** from the computer chooser.
 1. Open `examples/ram/factorial.ram` and click **Save & Compile source file**.
+1. Click **Load to memory**.
 1. In **Emulator**, click **Run**.
 1. Open the output tape and read `40320` for the supplied input `8`.
 

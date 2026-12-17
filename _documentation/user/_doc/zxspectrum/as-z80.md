@@ -45,10 +45,10 @@ finished:
 1. [Open a Spectrum computer]({{ site.baseurl }}/zxspectrum/models#choose-rom-files-in-the-computer-editor) with its
    ROM set, for example **Sinclair ZX Spectrum 48K Issue 3**.
 2. In the editor, create `border.asm` with the program above.
-3. Click **Save & Compile source file**. The output pane reports success. emuStudio loads the bytes at `8000h` and sets
-   the CPU to start there.
-4. In **Emulator → Peripheral devices**, select **Spectrum ULA** and click **Show device…**.
-5. Click **Run**. The border turns red.
+3. Click **Save & Compile source file**. The output pane reports **Compiled** and the entry point `0x8000`.
+4. Click **Load to memory**. emuStudio writes the bytes at `8000h` and sets the CPU to start there.
+5. In **Emulator → Peripheral devices**, select **Spectrum ULA** and click **Show device…**.
+6. Click **Run**. The border turns red.
 
 {: .note }
 The program starts without the ROM start-up, so interrupts are off and the BASIC system variables are not set. To
@@ -94,8 +94,8 @@ routines and return to the BASIC prompt. This version of `border.asm` ends with 
 ```
 
 1. Build `border.tap` with the [command line](#command-line), or choose `tap` beside **Save & Compile source file**
-   and compile. The tape holds one CODE block named `border` that loads at `8000h`.
-2. If you compiled in the editor, close emuStudio, then
+   and compile. The tape holds one CODE block named `border` that loads at `8000h`. Do not click **Load to memory**.
+2. If you clicked **Load to memory** earlier in this session, close emuStudio, then
    [open the Spectrum again]({{ site.baseurl }}/application/opening-computer).
 3. Show the **Spectrum ULA** display and click **Run**. Wait for the `© 1982 Sinclair Research Ltd` message.
 4. In the [Tape Player]({{ site.baseurl }}/zxspectrum/audiotape-player#load-a-tape), select `border.tap` and click
@@ -109,7 +109,7 @@ routines and return to the BASIC prompt. This version of `border.asm` ends with 
    `32768`, and press <kbd>Enter</kbd>. The border turns red and BASIC reports `0 OK`.
 
 {: .note }
-Compiling in the editor makes `8000h` the CPU start address, so **Reset** restarts at `8000h` instead of in the ROM.
+**Load to memory** makes `8000h` the CPU start address, so **Reset** restarts at `8000h` instead of in the ROM.
 Opening the computer again restores the normal start.
 
 {: .tip }

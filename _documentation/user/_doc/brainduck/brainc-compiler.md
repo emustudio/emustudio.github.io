@@ -15,8 +15,9 @@ Compile a brainfuck source file to load it into BrainDuck or produce a binary fr
 The BrainDuck compiler translates brainfuck source into machine code for the BrainDuck CPU. It also supplies tokens
 for syntax highlighting in the source editor.
 
-Click **Save & Compile source file** to compile the current program. The compiler loads the result into memory and
-saves it beside the source as a `.hex` file in [Intel HEX][intelhex]{:target="_blank"} format.
+Click **Save & Compile source file** to compile the current program. The compiler saves the result beside the source
+as a `.hex` file in [Intel HEX][intelhex]{:target="_blank"} format. Click **Load to memory** to clear memory, load the
+program, and reset the CPU.
 
 ## Original manuals
 

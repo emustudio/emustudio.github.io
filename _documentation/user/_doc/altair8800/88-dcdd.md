@@ -376,6 +376,22 @@ You can also use [`cpmtools`](https://www.moria.de/~michael/cpmtools/) with a ma
 
 To prepare a separate data disk in emuStudio, [create a blank CP/M image](#create-cpm-image) in **Drive settings**.
 
+### Save a compiled program to a CP/M disk {#save-to-cpm-disk}
+
+**Load to 88-DCDD** in the source editor saves an assembled program as a CP/M `.COM` file in user area 0 of a
+mounted image. emuStudio enables the button when both conditions hold:
+
+- The program is one continuous block that starts at `0100h`. Begin the source with `org 0100h`.
+- A drive holds a writable image with a **CP/M format** selected in **Drive settings**.
+
+1. Compile the program. The status reads **Compiled**.
+2. Click **Load to 88-DCDD**. The **Save to CP/M disk** dialog opens.
+3. Choose the **Drive**, then check the **Filename**. emuStudio suggests the source name, shortened to eight
+   characters, with the `.COM` extension.
+4. Click **Save**. The status beside **Compiler output** changes to **Loaded to 88-DCDD**.
+
+Saving to the disk leaves the CPU and memory unchanged.
+
 ### Create a blank data disk
 
 Choose the profile your guest expects and give the formatter a new filename:

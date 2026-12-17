@@ -134,9 +134,9 @@ This example reads `5` from the input tape and writes its factorial, `120`, to t
 
 1. Open the **Random-Access Stored Program (RASP)** computer in emuStudio and save the example as `factorial.rasp`
    in the source editor.
-2. Choose **Save & Compile source file**. On success, the compiler replaces the contents of RASP memory, writes
-   `factorial.brasp`, and emuStudio resets the CPU to the entry point.
-3. Switch to **Emulator** and choose **Run**. When the program halts, check for `120` at position 0 of the output tape.
+2. Choose **Save & Compile source file**. On success, the compiler writes `factorial.brasp`.
+3. Click **Load to memory**. emuStudio replaces the contents of RASP memory and resets the CPU to the entry point.
+4. Switch to **Emulator** and choose **Run**. When the program halts, check for `120` at position 0 of the output tape.
 
 {:.code-example}
 ```

@@ -80,7 +80,7 @@ plugins. The bus plugin applies the selected model's ROMs, memory paging, timing
 
 | Core plugin | What it does |
 | --- | --- |
-| [`as-z80`]({{ site.baseurl }}/zxspectrum/as-z80) | Assembles Z80 source and loads the program into memory. |
+| [`as-z80`]({{ site.baseurl }}/zxspectrum/as-z80) | Assembles Z80 source into a memory image or a tape file. |
 | [`z80-cpu`]({{ site.baseurl }}/zxspectrum/z80-cpu) | Runs the Zilog Z80 at the clock set in the computer config file. |
 | [`byte-mem`]({{ site.baseurl }}/zxspectrum/byte-mem) | Holds the RAM banks. |
 | [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum/zxspectrum-bus) | Selects the model and connects the CPU to ROM, RAM, and the devices. |

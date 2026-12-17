@@ -12,8 +12,8 @@ permalink: /rasp/rasp-mem
 
 Inspect the shared program and data words in the RASP memory window. Load a compiled program, select a word to edit it, or clear memory before an experiment.
 
-Compilation loads the program into RASP memory. During execution, the CPU reads instructions and operands from this
-memory and writes results back to it. Inputs and outputs use the separate tapes.
+**Load to memory** in the source editor writes a compiled program into RASP memory. During execution, the CPU reads
+instructions and operands from this memory and writes results back to it. Inputs and outputs use the separate tapes.
 
 ## Original manuals
 

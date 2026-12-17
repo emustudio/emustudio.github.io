@@ -230,7 +230,7 @@ write_ay:              ; A = register, E = value
 To run the example:
 
 1. Open **ZX Spectrum 48K + AY**. Save the example as `ay-tone.asm` and open it in the editor.
-2. Click **Save & Compile source file**. The program loads at `0x8000`.
+2. Click **Save & Compile source file**, then **Load to memory**. The program loads at `0x8000`.
 3. In **Emulator → Peripheral devices**, select **AY-3-8910** and click **Show device…**.
 4. Click **Run**.
 

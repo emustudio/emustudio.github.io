@@ -18,12 +18,13 @@ The bundled greeting prints a line to the VT100 terminal.
 
 ![BrainDuck displaying Hello, World!]({{ site.baseurl }}/assets/brainduck/headless-automation.png)
 
-Compile the program in the source editor to load it into memory. The program runs without keyboard input.
+Compile the program in the source editor, then load it into memory. The program runs without keyboard input.
 
 1. Open the **BrainDuck** virtual computer.
 2. Open `examples/brainduck/hello1.b` in the source editor.
-3. Click **Save & Compile source file** to load the program into memory and reset the CPU.
-4. Open the VT100 terminal window, switch to **Emulator**, and click **Run**.
+3. Click **Save & Compile source file**. The status reads **Compiled**.
+4. Click **Load to memory** to load the program and reset the CPU.
+5. Open the VT100 terminal window, switch to **Emulator**, and click **Run**.
 
 The terminal displays `Hello, World!`. This program needs no input. Use **Step forward** to follow individual
 instructions.
@@ -49,7 +50,7 @@ than to check large factorials. See the [compiler guide]({{ site.baseurl }}/brai
 
 ### Print one letter
 
-Save this as `letter-a.b`, compile it, and run it:
+Save this as `letter-a.b`, compile it, load it into memory, and run it:
 
 ```text
 ++++++++[>++++++++<-]>+.

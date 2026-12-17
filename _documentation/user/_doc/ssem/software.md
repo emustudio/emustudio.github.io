@@ -40,6 +40,7 @@ The assembler writes words directly into the 32-word store. The CRT shows those 
 
 1. Open **SSEM (Baby)** from the computer chooser.
 1. Open `examples/ssem/ssem.ssem` in the source editor and click **Save & Compile source file**.
+1. Click **Load to memory**.
 1. Open **SSEM CRT** under peripheral devices.
 1. Click **Run** and watch the letters change on the CRT.
 
@@ -56,7 +57,8 @@ The assembler writes words directly into the 32-word store. The CRT shows those 
 
 1. Open the **SSEM (Baby)** virtual computer.
 2. Open a `.ssem` file from `examples/ssem/` in your emuStudio installation.
-3. Click **Save & Compile source file**. Compilation loads the program into memory and resets the CPU.
+3. Click **Save & Compile source file**, then **Load to memory**. emuStudio loads the program into memory and resets
+   the CPU.
 4. Switch to **Emulator** and use **Step forward** to follow individual instructions, or **Run** to execute continuously.
 5. Inspect numerical results in the [memory window]({{ site.baseurl }}/ssem/ssem-mem). For graphical examples, open the
    `ssem-display` device window.
