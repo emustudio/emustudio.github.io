@@ -350,7 +350,9 @@ existing images for reading and writing, including when you list or extract file
 
 For a working copy of `altcpm.dsk`, the following commands list the directory, display a text file, copy a host
 file in, and copy it back out. The `cpm://` prefix identifies the end of a copy that is inside the image. Use
-CP/M filenames of up to eight characters with an optional three-character extension.
+CP/M filenames of up to eight characters with an optional three-character extension; the tool rejects longer
+names. Files are read from any user area. If the same name exists in more than one user area, `cat` and copying
+out fail, because each of those is a different file.
 
 ```sh
 bin/88-dcdd -f cpm2-simh -i altcpm-work.dsk cpmfs ls
