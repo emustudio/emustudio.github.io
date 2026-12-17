@@ -350,7 +350,9 @@ existing images for reading and writing, including when you list or extract file
 
 For a working copy of `altcpm.dsk`, the following commands list the directory, display a text file, copy a host
 file in, and copy it back out. The `cpm://` prefix identifies the end of a copy that is inside the image. Use
-CP/M filenames of up to eight characters with an optional three-character extension.
+CP/M filenames of up to eight characters with an optional three-character extension; the tool rejects longer
+names. Files are read from any user area. If the same name exists in more than one user area, `cat` and copying
+out fail, because each of those is a different file.
 
 ```sh
 bin/88-dcdd -f cpm2-simh -i altcpm-work.dsk cpmfs ls
@@ -393,7 +395,7 @@ Each format describes how the tool maps CP/M records to raw sectors. This is the
 ```
 # Altair 8" floppy disks for SIMH CP/M 2.2
 #
-# altcpm.dsk    http://cpmarchives.classiccmp.org/cpm/mirrors/www.schorn.ch/cpm/zip/altsw.zip
+# altcpm.dsk    https://simh.trailing-edge.com/kits/ceoaltair.zip
 [[format]]
 id = 'cpm2-simh'
 sectorSize = 137
@@ -426,7 +428,7 @@ The main section supports the following parameters:
 |`sectorSize`        | | > 0 | Raw sector size in bytes
 |`sectorSkew`        | 1 | optional; > 0 | Sector interleave factor, not a byte offset. Omit when supplying a nonempty `sectorSkewTable`.
 |`sectorSkewTable`   | | optional, one entry per logical sector | Translates each of the `spt` logical sectors to a number from 0 to `driveSpt - 1`. The sector layout may apply further track-specific skew. Supplying both a nonempty table and `sectorSkew` is an error.
-|`sectorOps`         | `dummy` | `altair-floppy-mits`, `altair-floppy-deramp`, `altair-minidisk-deramp`, `dummy` | Sector operations - how to extract data from raw sector when reading, or how to encode data to raw sector when writing. See below for more information.
+|`sectorOps`         | `dummy` | `altair-floppy-mits`, `altair-floppy-deramp`, `altair-minidisk-deramp`, `dummy` | Sector operations - how to extract data from raw sector when reading, or how to encode data to raw sector when writing. Any other value is an error. See below for more information.
 |`bcInterpretsAsUnused`| false | true/false | `BC` is a value in a CP/M file record saying number of used bytes in the last data record for the file (`false`) or number of unused bytes in the record (`true`).
 |`dateFormat`        | `NOT_USED` | `NOT_USED`, `NATIVE`, `NATIVE2`, `DATE_STAMPER` | What type of date format this CP/M filesystem uses. See a description below.
 |---
@@ -556,6 +558,9 @@ Each timestamp has three fields:
 - 2 bytes (little-endian) days starting with 1 at 01-01-1978
 - 1 byte hour in BCD format
 - 1 byte minute in BCD format
+
+The tool shows day 0 as no timestamp. A timestamp whose hour or minute is not a valid BCD time is shown as
+`invalid` and is written back unchanged.
 
 CP/M Plus can use the first timestamp for access time. The tool always reads and writes that field as creation
 time.
