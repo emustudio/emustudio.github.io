@@ -426,7 +426,7 @@ The main section supports the following parameters:
 |`sectorSize`        | | > 0 | Raw sector size in bytes
 |`sectorSkew`        | 1 | optional; > 0 | Sector interleave factor, not a byte offset. Omit when supplying a nonempty `sectorSkewTable`.
 |`sectorSkewTable`   | | optional, one entry per logical sector | Translates each of the `spt` logical sectors to a number from 0 to `driveSpt - 1`. The sector layout may apply further track-specific skew. Supplying both a nonempty table and `sectorSkew` is an error.
-|`sectorOps`         | `dummy` | `altair-floppy-mits`, `altair-floppy-deramp`, `altair-minidisk-deramp`, `dummy` | Sector operations - how to extract data from raw sector when reading, or how to encode data to raw sector when writing. See below for more information.
+|`sectorOps`         | `dummy` | `altair-floppy-mits`, `altair-floppy-deramp`, `altair-minidisk-deramp`, `dummy` | Sector operations - how to extract data from raw sector when reading, or how to encode data to raw sector when writing. Any other value is an error. See below for more information.
 |`bcInterpretsAsUnused`| false | true/false | `BC` is a value in a CP/M file record saying number of used bytes in the last data record for the file (`false`) or number of unused bytes in the record (`true`).
 |`dateFormat`        | `NOT_USED` | `NOT_USED`, `NATIVE`, `NATIVE2`, `DATE_STAMPER` | What type of date format this CP/M filesystem uses. See a description below.
 |---
@@ -556,6 +556,9 @@ Each timestamp has three fields:
 - 2 bytes (little-endian) days starting with 1 at 01-01-1978
 - 1 byte hour in BCD format
 - 1 byte minute in BCD format
+
+The tool shows day 0 as no timestamp. A timestamp whose hour or minute is not a valid BCD time is shown as
+`invalid` and is written back unchanged.
 
 CP/M Plus can use the first timestamp for access time. The tool always reads and writes that field as creation
 time.
