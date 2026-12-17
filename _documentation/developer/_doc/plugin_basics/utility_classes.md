@@ -72,7 +72,7 @@ the plugin. Playback uses only the JDK, with no additional dependency.
 
 ## Video and audio recording
 
-`net.emustudio.emulib.recording.RecordingSession` records MP4 video with stereo PCM audio. It owns H.264
+`net.emustudio.emulib.io.recording.RecordingSession` records MP4 video with stereo PCM audio. It owns H.264
 encoding, audio buffering, the bounded worker queue and temporary file cleanup. Plugins supply native frames,
 their timing, and already mixed signed 16-bit little-endian stereo PCM. JCodec is an emuLib runtime dependency;
 plugins use only the emuLib API.
