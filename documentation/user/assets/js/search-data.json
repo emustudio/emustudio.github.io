@@ -876,154 +876,154 @@
     "relUrl": "/brainduck/automation"
   },"146": {
     "doc": "Automation",
-    "title": "Automation for Random Access Machine (RAM)",
-    "content": "Run a RAM program from source or boot a compiler-generated .bram image. Supply input in a source &lt;input&gt; line or set device:1.inputFileName to a file with one symbol per line. Set device:2.outputFileName to choose where to record output symbols. See per-run settings. ",
-    "url": "https://www.emustudio.net/documentation/user/ram/automation#automation-for-random-access-machine-ram",
-    "relUrl": "/ram/automation#automation-for-random-access-machine-ram"
-  },"147": {
-    "doc": "Automation",
-    "title": "Example",
-    "content": "Run the bundled factorial example from the emuStudio installation directory: ./emuStudio -cf config/RandomAccessMachineRAM.toml --input-file examples/ram/factorial.ram auto --no-gui . | emuStudio loads the computer config file config/RandomAccessMachineRAM.toml | input file for compiler is one of the standard examples | (auto) automatic emulation will be executed | (--no-gui) non-interactive mode will be set | . The console reports progress similar to the following (plugin details and paths depend on the installation): . [INFO] Starting emulation automation... [INFO] Emulating computer: Random Access Machine (RAM) [INFO] Compiling input file: examples/ram/factorial.ram [INFO] Compiler started working. [INFO] Compilation finished. [INFO] Resetting CPU... [INFO] Running emulation... [INFO] Starting logging symbols changes to a file: storage.out [INFO] Starting logging symbols changes to a file: input_tape.out [INFO] Starting logging symbols changes to a file: output_tape.out [INFO] Normal stop [INFO] Emulation completed . The run creates three files in the current working directory: . | input_tape.out: starts with the input symbols loaded during reset | storage.out: contains log of register tape changes during emulation | output_tape.out: records output symbols written by the program | . The bundled example supplies input 8. Its output_tape.out contains 8! = 40320 at position 0: . 0 40320 . Each file is a text log. Every row has the format: . position symbol . position is the zero-based symbol position on the tape, and symbol is the value written there. A position can occur more than once in the log, especially in storage.out. RAM tapes are left-bounded, so positions start at 0. ",
-    "url": "https://www.emustudio.net/documentation/user/ram/automation#example",
-    "relUrl": "/ram/automation#example"
-  },"148": {
-    "doc": "Automation",
-    "title": "Headless settings by plugin",
-    "content": "Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use per-run settings. When the same device occurs more than once, use its zero-based position in the device list. ramc-ram . There are no plugin-specific configuration keys for headless operation. ram-cpu . There are no plugin-specific configuration keys for headless operation. ram-mem . | Setting | Default | Purpose and accepted values | . | imageName0 | — | Compiled RAM image to load initially. Type is string. | . abstract-tape . | Setting | Default | Purpose and accepted values | . | inputFileName | — | Path to input symbols, one symbol per line. Type is string. | . | outputFileName | — | Path to the symbol output log. Type is string. | . ",
-    "url": "https://www.emustudio.net/documentation/user/ram/automation#headless-settings-by-plugin",
-    "relUrl": "/ram/automation#headless-settings-by-plugin"
-  },"149": {
-    "doc": "Automation",
-    "title": "Automation",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/user/ram/automation",
-    "relUrl": "/ram/automation"
-  },"150": {
-    "doc": "Automation",
-    "title": "Automation for Random-Access Stored Program (RASP)",
-    "content": "Run a RASP program from source or boot a compiler-generated .brasp image. Set device:0.inputFileName to read one integer per line and device:1.outputFileName to choose the tape log. To initialize guest data words, use memory.dataFileName and memory.dataAddress. See per-run settings. ",
-    "url": "https://www.emustudio.net/documentation/user/rasp/automation#automation-for-random-access-stored-program-rasp",
-    "relUrl": "/rasp/automation#automation-for-random-access-stored-program-rasp"
-  },"151": {
-    "doc": "Automation",
-    "title": "Example",
-    "content": "The bundled factorial source expects an input value, but does not define an input tape. Copy examples/rasp/factorial.rasp to factorial-input.rasp in the installation directory, then add this line before org 5: . &lt;input&gt; 5 . Run the prepared file from the installation directory: ./emuStudio -cf config/RandomAccessStoredProgramRASP.toml --input-file factorial-input.rasp auto --no-gui . | emuStudio loads the computer config file config/RandomAccessStoredProgramRASP.toml | the input file is the factorial example with its input tape defined | (auto) automatic emulation will be executed | (--no-gui) non-interactive mode will be set | . The console reports progress similar to the following (plugin details and paths depend on the installation): . [INFO] Starting emulation automation... [INFO] Emulating computer: Random-Access Stored Program (RASP) [INFO] Compiling input file: factorial-input.rasp [INFO] Compiler started working. [INFO] Compilation finished. [INFO] Resetting CPU... [INFO] Running emulation... [INFO] Starting logging symbols changes to a file: input_tape.out [INFO] Starting logging symbols changes to a file: output_tape.out [INFO] Normal stop [INFO] Emulation completed . The run creates two files in the current working directory: . | input_tape.out: starts with the input symbols loaded during reset | output_tape.out: records output symbols written by the program | . With input 5, output_tape.out contains 5! = 120 at position 0: . 0 120 . Each file is a text log. Every row has the format: . position symbol . position is the zero-based symbol position on the tape, and symbol is the value written there. A position can occur more than once in a log. RASP tapes are left-bounded, so positions start at 0. ",
-    "url": "https://www.emustudio.net/documentation/user/rasp/automation#example",
-    "relUrl": "/rasp/automation#example"
-  },"152": {
-    "doc": "Automation",
-    "title": "Headless settings by plugin",
-    "content": "Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use per-run settings. When the same device occurs more than once, use its zero-based position in the device list. raspc-rasp . There are no plugin-specific configuration keys for headless operation. rasp-cpu . There are no plugin-specific configuration keys for headless operation. rasp-mem . | Setting | Default | Purpose and accepted values | . | imageName0 | — | Compiled RASP image to load initially. Type is string. | . | dataFileName | — | File of initial data words. Type is string. | . | dataAddress | 0 | First address for initial data words. Type is integer. | . abstract-tape . | Setting | Default | Purpose and accepted values | . | inputFileName | — | Path to input symbols, one symbol per line. Type is string. | . | outputFileName | — | Path to the symbol output log. Type is string. | . ",
-    "url": "https://www.emustudio.net/documentation/user/rasp/automation#headless-settings-by-plugin",
-    "relUrl": "/rasp/automation#headless-settings-by-plugin"
-  },"153": {
-    "doc": "Automation",
-    "title": "Automation",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/user/rasp/automation",
-    "relUrl": "/rasp/automation"
-  },"154": {
-    "doc": "Automation",
-    "title": "Automation for Small Scale Experimental Machine (SSEM)",
-    "content": "Run SSEM from the launcher when you want to automate a program or save its final state. Headless runs write the memory dump and registers to ssem.out in the working directory. Set cpu.outputFileName to choose a different output path. Use memory.imageName0 to boot a .bssem image or memory.dataFileName and memory.dataAddress to supply initial data after compilation. See per-run settings. ",
-    "url": "https://www.emustudio.net/documentation/user/ssem/automation#automation-for-small-scale-experimental-machine-ssem",
-    "relUrl": "/ssem/automation#automation-for-small-scale-experimental-machine-ssem"
-  },"155": {
-    "doc": "Automation",
-    "title": "Example",
-    "content": "Run the bundled addition example from the emuStudio installation directory. This command works without a display./emuStudio -cf config/SSEMBaby.toml --input-file examples/ssem/addition.ssem auto --no-gui . | computer configuration config/SSEMBaby.toml will be loaded | input file for compiler is one of the standard examples | (auto) automatic emulation will be executed | (--no-gui) non-interactive mode will be set | . The console reports compilation and execution progress: . [INFO] Starting emulation automation... [INFO] Emulating computer: SSEM (Baby) [INFO] Compiling input file: examples/ssem/addition.ssem [INFO] Compiler started working. [INFO] Compilation finished. [INFO] Resetting CPU... [INFO] Running emulation... [INFO] Normal stop [INFO] Emulation completed . The addition example computes 5 + 3. The file ssem.out starts with the final accumulator and byte control address, followed by a 32-line memory dump: . ACC=0x8 CI=0x18 . The result is also stored in memory line 31. CI=0x18 corresponds to line 6, containing the stop instruction. ",
-    "url": "https://www.emustudio.net/documentation/user/ssem/automation#example",
-    "relUrl": "/ssem/automation#example"
-  },"156": {
-    "doc": "Automation",
-    "title": "Headless settings by plugin",
-    "content": "Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use per-run settings. When the same device occurs more than once, use its zero-based position in the device list. as-ssem . There are no plugin-specific configuration keys for headless operation. ssem-cpu . | Setting | Default | Purpose and accepted values | . | outputFileName | \"ssem.out\" | Snapshot output file. Type is string. | . ssem-mem . | Setting | Default | Purpose and accepted values | . | imageName0 | — | Compiled SSEM image to load initially. Type is string. | . | dataFileName | — | File of initial data words. Type is string. | . | dataAddress | 0 | First address for initial data words. Type is integer. | . ssem-display . There are no plugin-specific configuration keys for headless operation. ",
-    "url": "https://www.emustudio.net/documentation/user/ssem/automation#headless-settings-by-plugin",
-    "relUrl": "/ssem/automation#headless-settings-by-plugin"
-  },"157": {
-    "doc": "Automation",
-    "title": "Automation",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/user/ssem/automation",
-    "relUrl": "/ssem/automation"
-  },"158": {
-    "doc": "Automation",
-    "title": "Automation for Space Invaders",
-    "content": "Configure the ROM images in byte memory before running Space Invaders in headless mode. Set device:spaceinvaders-display.inputFileName to read held cabinet controls from a file. Set screenOutputFileName on the same device to save the final screen as PNG or audioOutputFileName to capture PCM audio from user-supplied WAV samples. See device files for settings and formats. ",
-    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/automation#automation-for-space-invaders",
-    "relUrl": "/spaceinvaders/automation#automation-for-space-invaders"
-  },"159": {
-    "doc": "Automation",
-    "title": "Capture a framebuffer test",
-    "content": "Save this assembly as beam-test.asm: . org 2000h mvi a, 0ffh sta 2400h hlt . Run the test from the emuStudio installation directory and capture the final frame: ./emuStudio -cf config/SpaceInvaders.toml -i beam-test.asm auto --no-gui \\ --waitmax 5000 --set 'device:spaceinvaders-display.screenOutputFileName=\"frame.png\"' . Open frame.png to see the lit pixels. The small test program runs without game ROMs. ",
-    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/automation#capture-a-framebuffer-test",
-    "relUrl": "/spaceinvaders/automation#capture-a-framebuffer-test"
-  },"160": {
-    "doc": "Automation",
-    "title": "Headless settings by plugin",
-    "content": "Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use per-run settings. When the same device occurs more than once, use its zero-based position in the device list. as-8080 . There are no plugin-specific configuration keys for headless operation. 8080-cpu . | Setting | Default | Purpose and accepted values | . | frequency_khz | 2000 | CPU frequency (kHz). Type is integer. | . byte-mem . | Setting | Default | Purpose and accepted values | . | banksCount | 1 | Number of banks. Type is integer. | . | commonBoundary | 0 | Common memory boundary. Type is integer. | . | imageAddress0 | — | Image address 0. Type is integer. | . | imageAddress1 | — | Image address 1. Type is integer. | . | imageAddress2 | — | Image address 2. Type is integer. | . | imageAddress3 | — | Image address 3. Type is integer. | . | imageBank0 | 0 | Image bank 0. Type is integer. | . | imageBank1 | 0 | Image bank 1. Type is integer. | . | imageBank2 | 0 | Image bank 2. Type is integer. | . | imageBank3 | 0 | Image bank 3. Type is integer. | . | imageName0 | — | Image file 0. Type is string. | . | imageName1 | — | Image file 1. Type is string. | . | imageName2 | — | Image file 2. Type is string. | . | imageName3 | — | Image file 3. Type is string. | . | memorySize | 65536 | Memory size (bytes). Type is integer. | . | ROMfrom0 | — | ROM start address 0. Type is integer. | . | ROMfrom1 | — | ROM start address 1. Type is integer. | . | ROMfrom2 | — | ROM start address 2. Type is integer. | . | ROMfrom3 | — | ROM start address 3. Type is integer. | . | ROMto0 | — | ROM end address 0. Type is integer. | . | ROMto1 | — | ROM end address 1. Type is integer. | . | ROMto2 | — | ROM end address 2. Type is integer. | . | ROMto3 | — | ROM end address 3. Type is integer. | . | size | \"64K\" | Memory size. Type is string. | . spaceinvaders-display . | Setting | Default | Purpose and accepted values | . | audioOutputFileName | — | Audio output file. Type is string. | . | colorOverlay | true | Color overlay. Type is boolean. | . | inputFileName | — | Cabinet controls input file. Type is string. | . | scale | 2 | Display scale. Type is integer. | . | screenOutputFileName | — | Screen output file. Type is string. | . | soundEnabled | — | Enable sound. Type is boolean. | . | soundSamplesDirectory | \"media/space-invaders/sounds\" | Sound samples directory. Type is string. | . ",
-    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/automation#headless-settings-by-plugin",
-    "relUrl": "/spaceinvaders/automation#headless-settings-by-plugin"
-  },"161": {
-    "doc": "Automation",
-    "title": "Automation",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/automation",
-    "relUrl": "/spaceinvaders/automation"
-  },"162": {
-    "doc": "Automation",
     "title": "Automation for IBM PC/XT (5160)",
     "content": "Headless automation runs the IBM PC/XT without windows, so scripts can test programs and disk images. A run boots the BIOS or starts an assembled program, types keys from a text file, and writes the final text screen to another file. This page walks through four complete runs, explains how to check the result, and then lists every setting that --set can override. Every example runs from the emuStudio installation directory, and relative paths resolve from the directory where you start emuStudio. Put these files there first: . | xt-bios.bin: the system BIOS ROM, for example GLaBIOS. A headless run fails if this file is missing, even when the program never calls the BIOS. | pcdos.img: a 180 KiB PC DOS 2.00 system diskette, for the DOS examples. | . Get the BIOS and the system diskette . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/automation#automation-for-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/automation#automation-for-ibm-pcxt-5160"
-  },"163": {
+  },"147": {
     "doc": "Automation",
     "title": "Boot PC DOS and capture the screen",
     "content": "This run boots PC DOS from drive A:, answers the date and time prompts, lists the diskette, and saves the screen. | Write the keystrokes to keys.txt. The two \\n escapes press Enter at the date and time prompts. Then dir\\n types the command and presses Enter. printf '%s' '\\n\\ndir\\n' &gt; keys.txt . | Start the run. sectors=360 matches the 180 KiB image./emuStudio automation --no-gui --computer-name 'IBM PC/XT (5160)' \\ --set 'device:pc-floppy.imageFileName=\"pcdos.img\"' \\ --set 'device:pc-floppy.sectors=360' \\ --set 'device:ibm-xt-board.inputFileName=\"keys.txt\"' \\ --set 'device:pc-video.outputFileName=\"screen.txt\"' \\ --waitmax 30000 . | Wait for the run to end. DOS never halts, so the run lasts the full 30 seconds of --waitmax. logs/automation.log ends with Run result: TIMED_OUT, and the exit status is 0. | Open screen.txt. The last rows show the end of the directory listing and the next prompt: . BASIC COM 16256 3-08-83 12:00p BASICA COM 25984 3-08-83 12:00p 23 File(s) 31232 bytes free A&gt; . | . screen.txt holds the 25 rows of the 80×25 text screen at the moment the run ends. emuStudio removes trailing spaces from each row and writes the characters as UTF-8. The file is empty when the program has switched to a graphics mode or turned the picture off. To capture a monochrome run, add --set 'device:pc-video.display=\"MDA\"'. Next, adapt the floppy settings to your images: . | Image size: set sectors to the image size in bytes divided by 512. The default is 720 (360 KiB). Supported disk sizes | Other drives: the keys without a suffix configure A:. Append B, C, or D for the other drives, as in imageFileNameB and sectorsB. | Writing: images are write-protected by default. Set readOnly=false (or readOnlyB, and so on) to let the guest write to the image file. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/automation#boot-pc-dos-and-capture-the-screen",
     "relUrl": "/ibmpcxt/automation#boot-pc-dos-and-capture-the-screen"
-  },"164": {
+  },"148": {
     "doc": "Automation",
     "title": "Send keystrokes",
     "content": "The boot example used an input file. This section explains its format and timing. Save the keys as plain ASCII text and set device:ibm-xt-board.inputFileName to that file. emuStudio types each character on the US keyboard layout and adds Shift for capitals and symbols. A character without a key on that layout stops the run with an error. Each line ending presses Enter, and a CR LF pair counts as one Enter. | Escape | Key or action | . | \\\\ | Literal backslash | . | \\n or \\r | Enter | . | \\t | Tab | . | \\b | Backspace | . | \\e | Esc | . | \\xHH | One raw XT scan-code byte, written as two hex digits. \\x3B presses F1 and \\xBB releases it, so \\x3B\\xBB taps F1. | . Typing starts after device:ibm-xt-board.inputDelayMillis milliseconds of emulated time from reset. The default is 2500. After that, emuStudio sends one scan code every 20 ms of emulated time, and an ordinary key sends two: press and release. If keys go missing, raise inputDelayMillis so typing starts after the prompt appears, and raise --waitmax so the last key arrives before the run ends. The screen capture shows how far the guest got. ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/automation#send-keystrokes",
     "relUrl": "/ibmpcxt/automation#send-keystrokes"
-  },"165": {
+  },"149": {
     "doc": "Automation",
     "title": "Run a bundled assembly example",
     "content": "--input-file assembles a source file, loads it at its entry point, and runs it. This run feeds 5-7 to the bundled calculator and captures its answer. | Write the calculator input: . printf '%s\\n' '5-7' &gt; calculator.txt . | Run the example. The calculator needs no boot prompts, so input starts after 100 ms./emuStudio automation --no-gui --computer-name 'IBM PC/XT (5160)' \\ --input-file examples/ibm-pc-xt/calculator.asm \\ --set 'device:ibm-xt-board.inputFileName=\"calculator.txt\"' \\ --set 'device:ibm-xt-board.inputDelayMillis=100' \\ --set 'device:pc-video.outputFileName=\"screen.txt\"' \\ --waitmax 5000 . | Check the result. The program halts, so the log shows Run result: NORMAL_STOP and the exit status is 0. screen.txt starts with: . Calculator: 0-255 operands, + - * /, then Enter. 5-7 Result: -2 . | . To automate another example, change the source path and write the keys that program expects. --program-location starts the program at another address. Breakpoints are ignored without the GUI. Bundled examples and controls · Assemble and run without the GUI . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/automation#run-a-bundled-assembly-example",
     "relUrl": "/ibmpcxt/automation#run-a-bundled-assembly-example"
-  },"166": {
+  },"150": {
     "doc": "Automation",
     "title": "Attach or boot from a fixed disk",
     "content": "A fixed disk needs two settings: the IBM Xebec option ROM in device:pc-disk.firmwareFileName and the raw disk image in device:pc-disk.imageFileName. Without the ROM, the run fails with Set firmwareFileName for the Xebec adapter. This run boots DOS from the diskette and lists a fixed disk prepared with FDISK and FORMAT. With four floppy drives in the preset, DOS 2.00 calls the fixed disk E:, so the key file types dir e:. printf '%s' '\\n\\ndir e:\\n' &gt; keys.txt ./emuStudio automation --no-gui --computer-name 'IBM PC/XT (5160)' \\ --set 'device:pc-floppy.imageFileName=\"pcdos.img\"' \\ --set 'device:pc-floppy.sectors=360' \\ --set 'device:pc-disk.firmwareFileName=\"xebec.rom\"' \\ --set 'device:pc-disk.imageFileName=\"fixed.img\"' \\ --set 'device:ibm-xt-board.inputFileName=\"keys.txt\"' \\ --set 'device:pc-video.outputFileName=\"screen.txt\"' \\ --waitmax 30000 . The run ends with TIMED_OUT and exit status 0. The GLaBIOS summary at the top of screen.txt reports the disk as C: [ 10 MB ], but DOS lists it as drive E: . A&gt;dir e: Volume in drive E has no label Directory of E:\\ COMMAND COM 17664 3-08-83 12:00p 1 File(s) 10543104 bytes free A&gt; . To boot from the fixed disk instead, leave device:pc-floppy.imageFileName empty. Then adjust the disk settings as needed: . | Image size: set sectors to the image size in bytes divided by 512. The default is 20808 (10 MB). Supported disk sizes | Second drive: append 1 to the keys, as in imageFileName1, sectors1, and readOnly1. | Writing: fixed-disk images are writable by default. Set readOnly=true to protect the image file. | . Install PC DOS on a fixed disk . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/automation#attach-or-boot-from-a-fixed-disk",
     "relUrl": "/ibmpcxt/automation#attach-or-boot-from-a-fixed-disk"
-  },"167": {
+  },"151": {
     "doc": "Automation",
     "title": "Check the result",
     "content": "A script can check a run in three places: the exit status, the log, and any output files. | Exit status | Run result | . | 0 | NORMAL_STOP (the CPU halted with interrupts disabled), BREAKPOINT, or TIMED_OUT | . | 1 | ADDRESS_FALLOUT, BAD_INSTRUCTION, CANCELLED, or FAILED, including invalid settings and missing files | . | 2 | Invalid command-line options | . A run that reaches --waitmax still exits with 0. To tell TIMED_OUT from NORMAL_STOP, read the Run result: line in logs/automation.log or check the captured screen. emuStudio writes logs/automation.log in the working directory. Its last lines name the instruction where the run stopped, for example Instruction location = 0x010F, and the run result. Exit status and log . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/automation#check-the-result",
     "relUrl": "/ibmpcxt/automation#check-the-result"
-  },"168": {
+  },"152": {
     "doc": "Automation",
     "title": "Choose a –set target",
     "content": "--set TARGET.KEY=VALUE overrides one plugin setting for one run and leaves the computer configuration unchanged. Repeat the option for more settings. VALUE is a TOML literal, so quote strings with \" and wrap the whole argument in single quotes for the shell. TARGET is compiler, cpu, memory, or device: followed by a device name or a zero-based index. The PC/XT preset defines these devices: . | Index | Device target | Plugin | . | 0 | device:pc-pic | pc-pic | . | 1 | device:pc-pit | pc-pit | . | 2 | device:pc-dma | pc-dma | . | 3 | device:pc-floppy | pc-floppy | . | 4 | device:pc-disk | pc-disk | . | 5 | device:pc-video | pc-video | . | 6 | device:pc-speaker | pc-speaker | . | 7 | device:ibm-xt-board | ibm-xt-board | . | 8 | device:i8087 | i8087-coprocessor | . | 9 | device:pc-parallel | pc-parallel | . | 10 | device:pc-serial-com1 | pc-serial | . | 11 | device:pc-serial-com2 | pc-serial | . | 12 | device:vt100-com1 | vt100-terminal | . | 13 | device:vt100-com2 | vt100-terminal | . For example, --set 'device:pc-video.display=\"MDA\"' and --set 'device:5.display=\"MDA\"' both switch the display adapter to MDA for one run. A key that the plugin does not read stops the run with exit status 1 and an error such as --set pc-speaker.enabled is not used by this plugin in this run. cpu.frequency_khz is rejected too. Change the CPU frequency in the computer configuration file instead. Override plugin settings . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/automation#choose-a-set-target",
     "relUrl": "/ibmpcxt/automation#choose-a-set-target"
-  },"169": {
+  },"153": {
     "doc": "Automation",
     "title": "Headless settings by plugin",
     "content": "The tables below list the keys that each plugin reads. Plugin default applies when the computer configuration omits the key, and Preset value shows what the IBM PC/XT (5160) preset sets. A dash means the preset leaves the plugin default in place. Plugins without settings . as-8086, pc-pic, pc-pit, and pc-dma read no settings. Any --set for them stops the run. 8086-cpu . | Setting | Plugin default | Preset value | Purpose and accepted values | . | model | \"8088\" | \"8088\" | CPU model: \"8086\" or \"8088\". | . | frequency_khz | 4773 (8088), 5000 (8086) | 4773 | Clock frequency in kHz. Set it in the configuration file; --set rejects it. | . byte-mem . | Setting | Plugin default | Preset value | Purpose and accepted values | . | size | — | \"1M\" | Memory size as an integer or a string with a K or M suffix. Takes precedence over memorySize. The PC/XT board needs \"1M\". | . | memorySize | 65536 | — | Memory size in bytes, used when size is missing. | . | banksCount | 1 | — | Number of memory banks. | . | commonBoundary | 0 | — | Address where the memory shared by all banks starts. | . | imageNameN | — | — | Binary image to load at start. N is 0, 1, 2, and so on, without gaps. | . | imageAddressN | — | — | Load address of image N. Required for raw binary images. | . | imageBankN | 0 | — | Bank of image N. | . | ROMfromN, ROMtoN | — | — | First and last address of read-only range N. | . pc-floppy . | Setting | Plugin default | Preset value | Purpose and accepted values | . | imageFileName | \"\" | \"\" | Drive A: image file. The file size must equal sectors × 512. | . | sectors | 720 | 720 | Drive A: size in sectors: 320, 360, 640, or 720. | . | readOnly | true | true | Write-protects the drive A: image. | . | imageFileNameB, sectorsB, readOnlyB | as for A: | as for A: | The same settings for drive B:. Use the suffix C or D for drives C: and D:. | . | irq | 6 | — | Interrupt line, 0 through 7. | . | dmaChannel | 2 | — | DMA channel, 0 through 3. | . pc-disk . | Setting | Plugin default | Preset value | Purpose and accepted values | . | firmwareFileName | \"\" | \"\" | Xebec option ROM. Required when an image is set. The file must be 512 bytes to 32 KiB in multiples of 512, start with 55 AA, and have a valid checksum. | . | imageFileName | \"\" | \"\" | Drive 0 image file. | . | sectors | 20808 | 20808 | Drive 0 size in sectors: 10404, 20808, 31212, or 51000. | . | readOnly | false | false | Write-protects the drive 0 image. | . | imageFileName1, sectors1, readOnly1 | as for drive 0 | as for drive 0 | The same settings for drive 1. | . | irq | 5 | — | Interrupt line. | . | dmaChannel | 3 | — | DMA channel. | . pc-video . | Setting | Plugin default | Preset value | Purpose and accepted values | . | display | \"CGA\" | \"CGA\" | Display adapter: \"CGA\" or \"MDA\". | . | outputFileName | \"\" | — | File that receives the final text screen when the run ends. | . pc-speaker . | Setting | Plugin default | Preset value | Purpose and accepted values | . | volumePercent | 100 | — | Volume from 0 to 100 percent. | . ibm-xt-board . | Setting | Plugin default | Preset value | Purpose and accepted values | . | firmwareFileName | \"xt-bios.bin\" | \"xt-bios.bin\" | System BIOS ROM of 8, 16, 32, 40, or 64 KiB. Headless runs need the file. | . | conventionalRamKiB | 640 | — | Conventional RAM in KiB, 64 to 640 in steps of 64. | . | inputFileName | \"\" | — | Keyboard input file. See Send keystrokes. | . | inputDelayMillis | 2500 | — | Emulated milliseconds from reset before typing starts. Must not be negative. | . pc-parallel . | Setting | Plugin default | Preset value | Purpose and accepted values | . | enabled3bc, enabled378, enabled278 | true | true | Enables the printer port at 3BCh, 378h, or 278h. | . | captureFile3bc, captureFile378, captureFile278 | \"\" | — | File that collects the bytes printed on that port. New output is appended. | . pc-serial . | Setting | Plugin default | Preset value | Purpose and accepted values | . | port | \"COM1\" | \"COM1\" (pc-serial-com1), \"COM2\" (pc-serial-com2) | Serial port: \"COM1\" or \"COM2\". | . | mode | \"TERMINAL\" | \"TERMINAL\" | \"TERMINAL\" connects the VT100 terminal, \"FILES\" uses the files below, and \"LOOPBACK\" returns each sent byte to the port. | . | inputFileName | \"\" | — | In \"FILES\" mode, bytes the guest receives. | . | outputFileName | \"\" | — | In \"FILES\" mode, bytes the guest sends. The file is overwritten. | . vt100-terminal . | Setting | Plugin default | Preset value | Purpose and accepted values | . | inputFileName | \"vt100-terminal.in\" | \"\" | Headless keyboard input for the terminal. | . | outputFileName | \"vt100-terminal.out\" | \"\" | Headless terminal output. Nothing is written when it is blank. | . | inputReadDelayMillis | 0 | — | Real-time pause after each input byte, in milliseconds. | . | columns | 80 | — | Terminal width in characters. | . | rows | 24 | — | Terminal height in rows. | . | windowTitle | \"VT100 Terminal\" | \"COM1 Terminal\" (vt100-com1), \"COM2 Terminal\" (vt100-com2) | Title of the terminal window. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/automation#headless-settings-by-plugin",
     "relUrl": "/ibmpcxt/automation#headless-settings-by-plugin"
-  },"170": {
+  },"154": {
     "doc": "Automation",
     "title": "Automation",
     "content": " ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/automation",
     "relUrl": "/ibmpcxt/automation"
+  },"155": {
+    "doc": "Automation",
+    "title": "Automation for Random Access Machine (RAM)",
+    "content": "Run a RAM program from source or boot a compiler-generated .bram image. Supply input in a source &lt;input&gt; line or set device:1.inputFileName to a file with one symbol per line. Set device:2.outputFileName to choose where to record output symbols. See per-run settings. ",
+    "url": "https://www.emustudio.net/documentation/user/ram/automation#automation-for-random-access-machine-ram",
+    "relUrl": "/ram/automation#automation-for-random-access-machine-ram"
+  },"156": {
+    "doc": "Automation",
+    "title": "Example",
+    "content": "Run the bundled factorial example from the emuStudio installation directory: ./emuStudio -cf config/RandomAccessMachineRAM.toml --input-file examples/ram/factorial.ram auto --no-gui . | emuStudio loads the computer config file config/RandomAccessMachineRAM.toml | input file for compiler is one of the standard examples | (auto) automatic emulation will be executed | (--no-gui) non-interactive mode will be set | . The console reports progress similar to the following (plugin details and paths depend on the installation): . [INFO] Starting emulation automation... [INFO] Emulating computer: Random Access Machine (RAM) [INFO] Compiling input file: examples/ram/factorial.ram [INFO] Compiler started working. [INFO] Compilation finished. [INFO] Resetting CPU... [INFO] Running emulation... [INFO] Starting logging symbols changes to a file: storage.out [INFO] Starting logging symbols changes to a file: input_tape.out [INFO] Starting logging symbols changes to a file: output_tape.out [INFO] Normal stop [INFO] Emulation completed . The run creates three files in the current working directory: . | input_tape.out: starts with the input symbols loaded during reset | storage.out: contains log of register tape changes during emulation | output_tape.out: records output symbols written by the program | . The bundled example supplies input 8. Its output_tape.out contains 8! = 40320 at position 0: . 0 40320 . Each file is a text log. Every row has the format: . position symbol . position is the zero-based symbol position on the tape, and symbol is the value written there. A position can occur more than once in the log, especially in storage.out. RAM tapes are left-bounded, so positions start at 0. ",
+    "url": "https://www.emustudio.net/documentation/user/ram/automation#example",
+    "relUrl": "/ram/automation#example"
+  },"157": {
+    "doc": "Automation",
+    "title": "Headless settings by plugin",
+    "content": "Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use per-run settings. When the same device occurs more than once, use its zero-based position in the device list. ramc-ram . There are no plugin-specific configuration keys for headless operation. ram-cpu . There are no plugin-specific configuration keys for headless operation. ram-mem . | Setting | Default | Purpose and accepted values | . | imageName0 | — | Compiled RAM image to load initially. Type is string. | . abstract-tape . | Setting | Default | Purpose and accepted values | . | inputFileName | — | Path to input symbols, one symbol per line. Type is string. | . | outputFileName | — | Path to the symbol output log. Type is string. | . ",
+    "url": "https://www.emustudio.net/documentation/user/ram/automation#headless-settings-by-plugin",
+    "relUrl": "/ram/automation#headless-settings-by-plugin"
+  },"158": {
+    "doc": "Automation",
+    "title": "Automation",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/ram/automation",
+    "relUrl": "/ram/automation"
+  },"159": {
+    "doc": "Automation",
+    "title": "Automation for Random-Access Stored Program (RASP)",
+    "content": "Run a RASP program from source or boot a compiler-generated .brasp image. Set device:0.inputFileName to read one integer per line and device:1.outputFileName to choose the tape log. To initialize guest data words, use memory.dataFileName and memory.dataAddress. See per-run settings. ",
+    "url": "https://www.emustudio.net/documentation/user/rasp/automation#automation-for-random-access-stored-program-rasp",
+    "relUrl": "/rasp/automation#automation-for-random-access-stored-program-rasp"
+  },"160": {
+    "doc": "Automation",
+    "title": "Example",
+    "content": "The bundled factorial source expects an input value, but does not define an input tape. Copy examples/rasp/factorial.rasp to factorial-input.rasp in the installation directory, then add this line before org 5: . &lt;input&gt; 5 . Run the prepared file from the installation directory: ./emuStudio -cf config/RandomAccessStoredProgramRASP.toml --input-file factorial-input.rasp auto --no-gui . | emuStudio loads the computer config file config/RandomAccessStoredProgramRASP.toml | the input file is the factorial example with its input tape defined | (auto) automatic emulation will be executed | (--no-gui) non-interactive mode will be set | . The console reports progress similar to the following (plugin details and paths depend on the installation): . [INFO] Starting emulation automation... [INFO] Emulating computer: Random-Access Stored Program (RASP) [INFO] Compiling input file: factorial-input.rasp [INFO] Compiler started working. [INFO] Compilation finished. [INFO] Resetting CPU... [INFO] Running emulation... [INFO] Starting logging symbols changes to a file: input_tape.out [INFO] Starting logging symbols changes to a file: output_tape.out [INFO] Normal stop [INFO] Emulation completed . The run creates two files in the current working directory: . | input_tape.out: starts with the input symbols loaded during reset | output_tape.out: records output symbols written by the program | . With input 5, output_tape.out contains 5! = 120 at position 0: . 0 120 . Each file is a text log. Every row has the format: . position symbol . position is the zero-based symbol position on the tape, and symbol is the value written there. A position can occur more than once in a log. RASP tapes are left-bounded, so positions start at 0. ",
+    "url": "https://www.emustudio.net/documentation/user/rasp/automation#example",
+    "relUrl": "/rasp/automation#example"
+  },"161": {
+    "doc": "Automation",
+    "title": "Headless settings by plugin",
+    "content": "Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use per-run settings. When the same device occurs more than once, use its zero-based position in the device list. raspc-rasp . There are no plugin-specific configuration keys for headless operation. rasp-cpu . There are no plugin-specific configuration keys for headless operation. rasp-mem . | Setting | Default | Purpose and accepted values | . | imageName0 | — | Compiled RASP image to load initially. Type is string. | . | dataFileName | — | File of initial data words. Type is string. | . | dataAddress | 0 | First address for initial data words. Type is integer. | . abstract-tape . | Setting | Default | Purpose and accepted values | . | inputFileName | — | Path to input symbols, one symbol per line. Type is string. | . | outputFileName | — | Path to the symbol output log. Type is string. | . ",
+    "url": "https://www.emustudio.net/documentation/user/rasp/automation#headless-settings-by-plugin",
+    "relUrl": "/rasp/automation#headless-settings-by-plugin"
+  },"162": {
+    "doc": "Automation",
+    "title": "Automation",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/rasp/automation",
+    "relUrl": "/rasp/automation"
+  },"163": {
+    "doc": "Automation",
+    "title": "Automation for Space Invaders",
+    "content": "Configure the ROM images in byte memory before running Space Invaders in headless mode. Set device:spaceinvaders-display.inputFileName to read held cabinet controls from a file. Set screenOutputFileName on the same device to save the final screen as PNG or audioOutputFileName to capture PCM audio from user-supplied WAV samples. See device files for settings and formats. ",
+    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/automation#automation-for-space-invaders",
+    "relUrl": "/spaceinvaders/automation#automation-for-space-invaders"
+  },"164": {
+    "doc": "Automation",
+    "title": "Capture a framebuffer test",
+    "content": "Save this assembly as beam-test.asm: . org 2000h mvi a, 0ffh sta 2400h hlt . Run the test from the emuStudio installation directory and capture the final frame: ./emuStudio -cf config/SpaceInvaders.toml -i beam-test.asm auto --no-gui \\ --waitmax 5000 --set 'device:spaceinvaders-display.screenOutputFileName=\"frame.png\"' . Open frame.png to see the lit pixels. The small test program runs without game ROMs. ",
+    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/automation#capture-a-framebuffer-test",
+    "relUrl": "/spaceinvaders/automation#capture-a-framebuffer-test"
+  },"165": {
+    "doc": "Automation",
+    "title": "Headless settings by plugin",
+    "content": "Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use per-run settings. When the same device occurs more than once, use its zero-based position in the device list. as-8080 . There are no plugin-specific configuration keys for headless operation. 8080-cpu . | Setting | Default | Purpose and accepted values | . | frequency_khz | 2000 | CPU frequency (kHz). Type is integer. | . byte-mem . | Setting | Default | Purpose and accepted values | . | banksCount | 1 | Number of banks. Type is integer. | . | commonBoundary | 0 | Common memory boundary. Type is integer. | . | imageAddress0 | — | Image address 0. Type is integer. | . | imageAddress1 | — | Image address 1. Type is integer. | . | imageAddress2 | — | Image address 2. Type is integer. | . | imageAddress3 | — | Image address 3. Type is integer. | . | imageBank0 | 0 | Image bank 0. Type is integer. | . | imageBank1 | 0 | Image bank 1. Type is integer. | . | imageBank2 | 0 | Image bank 2. Type is integer. | . | imageBank3 | 0 | Image bank 3. Type is integer. | . | imageName0 | — | Image file 0. Type is string. | . | imageName1 | — | Image file 1. Type is string. | . | imageName2 | — | Image file 2. Type is string. | . | imageName3 | — | Image file 3. Type is string. | . | memorySize | 65536 | Memory size (bytes). Type is integer. | . | ROMfrom0 | — | ROM start address 0. Type is integer. | . | ROMfrom1 | — | ROM start address 1. Type is integer. | . | ROMfrom2 | — | ROM start address 2. Type is integer. | . | ROMfrom3 | — | ROM start address 3. Type is integer. | . | ROMto0 | — | ROM end address 0. Type is integer. | . | ROMto1 | — | ROM end address 1. Type is integer. | . | ROMto2 | — | ROM end address 2. Type is integer. | . | ROMto3 | — | ROM end address 3. Type is integer. | . | size | \"64K\" | Memory size. Type is string. | . spaceinvaders-display . | Setting | Default | Purpose and accepted values | . | audioOutputFileName | — | Audio output file. Type is string. | . | colorOverlay | true | Color overlay. Type is boolean. | . | inputFileName | — | Cabinet controls input file. Type is string. | . | scale | 2 | Display scale. Type is integer. | . | screenOutputFileName | — | Screen output file. Type is string. | . | soundEnabled | — | Enable sound. Type is boolean. | . | soundSamplesDirectory | \"media/space-invaders/sounds\" | Sound samples directory. Type is string. | . ",
+    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/automation#headless-settings-by-plugin",
+    "relUrl": "/spaceinvaders/automation#headless-settings-by-plugin"
+  },"166": {
+    "doc": "Automation",
+    "title": "Automation",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/automation",
+    "relUrl": "/spaceinvaders/automation"
+  },"167": {
+    "doc": "Automation",
+    "title": "Automation for Small Scale Experimental Machine (SSEM)",
+    "content": "Run SSEM from the launcher when you want to automate a program or save its final state. Headless runs write the memory dump and registers to ssem.out in the working directory. Set cpu.outputFileName to choose a different output path. Use memory.imageName0 to boot a .bssem image or memory.dataFileName and memory.dataAddress to supply initial data after compilation. See per-run settings. ",
+    "url": "https://www.emustudio.net/documentation/user/ssem/automation#automation-for-small-scale-experimental-machine-ssem",
+    "relUrl": "/ssem/automation#automation-for-small-scale-experimental-machine-ssem"
+  },"168": {
+    "doc": "Automation",
+    "title": "Example",
+    "content": "Run the bundled addition example from the emuStudio installation directory. This command works without a display./emuStudio -cf config/SSEMBaby.toml --input-file examples/ssem/addition.ssem auto --no-gui . | computer configuration config/SSEMBaby.toml will be loaded | input file for compiler is one of the standard examples | (auto) automatic emulation will be executed | (--no-gui) non-interactive mode will be set | . The console reports compilation and execution progress: . [INFO] Starting emulation automation... [INFO] Emulating computer: SSEM (Baby) [INFO] Compiling input file: examples/ssem/addition.ssem [INFO] Compiler started working. [INFO] Compilation finished. [INFO] Resetting CPU... [INFO] Running emulation... [INFO] Normal stop [INFO] Emulation completed . The addition example computes 5 + 3. The file ssem.out starts with the final accumulator and byte control address, followed by a 32-line memory dump: . ACC=0x8 CI=0x18 . The result is also stored in memory line 31. CI=0x18 corresponds to line 6, containing the stop instruction. ",
+    "url": "https://www.emustudio.net/documentation/user/ssem/automation#example",
+    "relUrl": "/ssem/automation#example"
+  },"169": {
+    "doc": "Automation",
+    "title": "Headless settings by plugin",
+    "content": "Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use per-run settings. When the same device occurs more than once, use its zero-based position in the device list. as-ssem . There are no plugin-specific configuration keys for headless operation. ssem-cpu . | Setting | Default | Purpose and accepted values | . | outputFileName | \"ssem.out\" | Snapshot output file. Type is string. | . ssem-mem . | Setting | Default | Purpose and accepted values | . | imageName0 | — | Compiled SSEM image to load initially. Type is string. | . | dataFileName | — | File of initial data words. Type is string. | . | dataAddress | 0 | First address for initial data words. Type is integer. | . ssem-display . There are no plugin-specific configuration keys for headless operation. ",
+    "url": "https://www.emustudio.net/documentation/user/ssem/automation#headless-settings-by-plugin",
+    "relUrl": "/ssem/automation#headless-settings-by-plugin"
+  },"170": {
+    "doc": "Automation",
+    "title": "Automation",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/ssem/automation",
+    "relUrl": "/ssem/automation"
   },"171": {
     "doc": "Automation",
     "title": "Automation for ZX Spectrum",
@@ -1577,185 +1577,185 @@
     "url": "https://www.emustudio.net/documentation/user/brainduck/",
     "relUrl": "/brainduck/"
   },"263": {
-    "doc": "Introduction",
-    "title": "Introduction",
-    "content": "emuStudio is a toy-computer emulation platform and framework for teaching, programming, and experimentation. It supports the full workflow: write a program, compile it, load it into a virtual computer, then run and debug it. Its plugin API lets developers implement real or abstract computers. Emulators such as MAME and simh preserve computing history. emuStudio also aims to reproduce technical details and historical behavior, with a focus on programming and experimenting with emulated computer. It provides a source editor, debugger, and virtual computer designer. The user guide explains how to use and program each virtual computer. The developer guide explains plugin APIs and implementation contracts. ",
-    "url": "https://www.emustudio.net/documentation/user/introduction/#introduction",
-    "relUrl": "/introduction/#introduction"
-  },"264": {
-    "doc": "Introduction",
-    "title": "Continue exploring",
-    "content": ". | MITS Altair 8800 describes the virtual computer and its devices. | Intel 8080 CPU describes the processor and its status window. | The application guide covers the editor, debugger, and other workflows. | The user guide lists the other virtual computers and their guides. | . ",
-    "url": "https://www.emustudio.net/documentation/user/introduction/#continue-exploring",
-    "relUrl": "/introduction/#continue-exploring"
-  },"265": {
-    "doc": "Introduction",
-    "title": "References",
-    "content": "The following lists a few references on emuStudio online. | Year | Reference | . | 2022 | emuStudio on Reddit | . | 2022 | Twirling bar animation | . | 2022 | emuStudio on 8bitnews | . | 2022 | emuStudio on Gametech wiki | . ",
-    "url": "https://www.emustudio.net/documentation/user/introduction/#references",
-    "relUrl": "/introduction/#references"
-  },"266": {
-    "doc": "Introduction",
-    "title": "Introduction",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/user/introduction/",
-    "relUrl": "/introduction/"
-  },"267": {
-    "doc": "RAM",
-    "title": "Random Access Machine (RAM)",
-    "content": "Open Random Access Machine (RAM) to study algorithms on an abstract register machine. The program lives in its own memory, apart from the data, so you can watch registers and tapes change while the program stays fixed. This page first explains the RAM model and its parts. It then shows how emuStudio builds the virtual computer from plugins. A Random Access Machine (RAM) is an abstract machine for studying the time and space complexity of algorithms on register-based computers. It has the same computational power as a Turing machine, but its directly addressable registers make programs resemble assembly code. Like the Harvard architecture, RAM stores the program separately from data, so a program cannot modify its own instructions. Compare it with RASP, which keeps program and data in the same memory. ",
-    "url": "https://www.emustudio.net/documentation/user/ram/#random-access-machine-ram",
-    "relUrl": "/ram/#random-access-machine-ram"
-  },"268": {
-    "doc": "RAM",
-    "title": "Supported in emuStudio",
-    "content": ". The compiler writes to program memory. The CPU uses separate tapes for input, output, and registers. | Item | Notes | . | ramc-ram | Assembles programs for the abstract Random Access Machine (RAM). Programs can read and write tapes, address registers directly or indirectly, and jump conditionally. The assembler can save a compiled program image. | . | ram-cpu | Runs programs for the abstract Random Access Machine (RAM). It reads instructions from the program tape and uses separate input, output, and register tapes. The status panel shows where execution is in the program. | . | ram-mem | Stores the compiled instruction tape for the abstract RAM machine. Inspect instruction addresses and labels in the memory window, or load a compiled program image. The CPU accesses data registers through a separate storage tape. | . | abstract-tape | Three instances provide the input tape, output tape, and register store. | . ",
-    "url": "https://www.emustudio.net/documentation/user/ram/#supported-in-emustudio",
-    "relUrl": "/ram/#supported-in-emustudio"
-  },"269": {
-    "doc": "RAM",
-    "title": "How RAM works",
-    "content": "A RAM consists of five parts: an input tape, an output tape, registers, program memory, and a control unit. The following figure shows how they connect: . | Input tape (read-only): Holds the input symbols. Each read advances the head to the next symbol; the head never moves back. | Output tape (write-only): Collects the results. Each write advances the head to the next empty cell; the head never moves back. | Registers (read/write): Form the data memory. Registers are numbered from R0 upward, and this number is the register’s address. The head can jump to any register. The tape starts at R0 and is unbounded above. | Program memory (read-only): Holds a finite, numbered sequence of instructions. The number is the instruction’s address. | Control unit: Fetches instructions from program memory and executes them, reading and writing the tapes and registers. | . Register R0 is the accumulator. Most instructions use it as an implicit operand or as the destination for their result. For example, ADD 3 adds R3 to the accumulator, and JZ jumps only when the accumulator is zero. Because RAM is abstract, it ignores the limits of real hardware. The model assumes that: . | every problem fits in memory, and | every value fits in a single register, regardless of its size. | . emuStudio limits register values to signed 32-bit integers. Check the compiler’s numeric limits before using large values. In short, RAM lets you count the steps of an algorithm without modelling hardware details. The next section maps each part of the model to an emuStudio plugin. ",
-    "url": "https://www.emustudio.net/documentation/user/ram/#how-ram-works",
-    "relUrl": "/ram/#how-ram-works"
-  },"270": {
-    "doc": "RAM",
-    "title": "Original manuals",
-    "content": ". | Stephen Cook and Robert Reckhow, Time Bounded Random Access Machines (1973) | . ",
-    "url": "https://www.emustudio.net/documentation/user/ram/#original-manuals",
-    "relUrl": "/ram/#original-manuals"
-  },"271": {
-    "doc": "RAM",
-    "title": "RAM",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/user/ram/",
-    "relUrl": "/ram/"
-  },"272": {
-    "doc": "RASP",
-    "title": "Random-Access Stored Program (RASP)",
-    "content": "Open Random-Access Stored Program (RASP) to study programs that share memory with their data. Step through an example and watch the memory, the input tape, and the output tape change together. This page first explains the RASP model and its parts. It then shows how emuStudio builds the virtual computer from plugins. A Random-Access Stored Program machine (RASP) is an abstract computer for studying the von Neumann architecture without the details of real hardware. It extends the Random Access Machine (RAM) with one key change: the program is stored in the same memory as its data. Because of that, a running program can read and rewrite its own instructions. ",
-    "url": "https://www.emustudio.net/documentation/user/rasp/#random-access-stored-program-rasp",
-    "relUrl": "/rasp/#random-access-stored-program-rasp"
-  },"273": {
-    "doc": "RASP",
-    "title": "Supported in emuStudio",
-    "content": ". The compiler and CPU share program and data memory. The CPU reads and writes through separate tapes. | Item | Notes | . | raspc-rasp | Assembles programs for the abstract Random Access Stored Program (RASP) machine. Use labels and directives to place instructions and data in shared memory, or assemble from the command line to create a program image. | . | rasp-cpu | Runs programs for the abstract Random Access Stored Program (RASP) machine. It fetches instructions and data from shared memory and uses separate tapes for input and output. Editing memory can change both data and instructions. | . | rasp-mem | Stores a RASP program and its data in the same memory. Use the memory window to inspect or edit numeric words and load a compiled program image. Changes can affect either instructions or data. | . | abstract-tape | Two instances provide the input and output tapes. | . ",
-    "url": "https://www.emustudio.net/documentation/user/rasp/#supported-in-emustudio",
-    "relUrl": "/rasp/#supported-in-emustudio"
-  },"274": {
-    "doc": "RASP",
-    "title": "How RASP works",
-    "content": "A RASP consists of four parts: an input tape, an output tape, a shared memory, and a control unit. The following figure shows how they connect: . | Input tape (read-only): Holds the input values. The reading head (R) marks the next value; each read advances it, and it never moves back. | Output tape (write-only): Collects the results. The writing head (W) marks the next empty cell; each write advances it, and it never moves back. | Memory (read/write): Holds both the program and the registers. Each cell has a numeric address. An instruction with an operand occupies two adjacent cells, the opcode followed by the operand; HALT occupies one cell. | Control unit: Fetches instructions from memory and executes them, reading and writing the tapes and memory. | . Memory cell 0 holds register R0, the accumulator. Most instructions use it as an implicit operand or as the destination for their result. For example, ADD 3 adds R3 to the accumulator, and JZ jumps only when the accumulator is zero. Unlike RAM, RASP has no indirect addressing. A program achieves the same effect by storing a new address into the operand cell of a later instruction. Registers and program share memory. Writing to a register whose address overlaps the program changes its instructions or operands. By default, programs start at address 20, which leaves addresses 0–19 free for registers. See the compiler’s ORG section to change it. emuStudio limits values to signed 32-bit integers. Check the compiler’s numeric limits before using large values. In short, RASP shows how a stored-program computer behaves when code and data are just numbers in one memory. The next section maps each part of the model to an emuStudio plugin. ",
-    "url": "https://www.emustudio.net/documentation/user/rasp/#how-rasp-works",
-    "relUrl": "/rasp/#how-rasp-works"
-  },"275": {
-    "doc": "RASP",
-    "title": "Original manuals",
-    "content": ". | Calvin Elgot and Abraham Robinson, Random-Access Stored-Program Machines (1964) | Stephen Cook and Robert Reckhow, Time Bounded Random Access Machines (1973) | . ",
-    "url": "https://www.emustudio.net/documentation/user/rasp/#original-manuals",
-    "relUrl": "/rasp/#original-manuals"
-  },"276": {
-    "doc": "RASP",
-    "title": "RASP",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/user/rasp/",
-    "relUrl": "/rasp/"
-  },"277": {
-    "doc": "SSEM",
-    "title": "Small Scale Experimental Machine (SSEM)",
-    "content": "Open SSEM (Baby) to explore the Manchester Baby’s stored-program design. Compile a bundled example, then inspect the 32-word store and open the CRT to watch its bit patterns. Small Scale Experimental Machine, also known as SSEM, was the world’s very first stored-program computer, nicknamed “Baby”. It was a predecessor of Manchester Mark 1 which led to Ferranti Mark 1, the world’s first commercially available general-purpose computer. The following image shows the SSEM CRT display: . The computer has seven instructions. ",
-    "url": "https://www.emustudio.net/documentation/user/ssem/#small-scale-experimental-machine-ssem",
-    "relUrl": "/ssem/#small-scale-experimental-machine-ssem"
-  },"278": {
-    "doc": "SSEM",
-    "title": "Supported in emuStudio",
-    "content": ". The schema shows the compiler, processor, memory, and devices connected in the bundled preset. | Item | Notes | . | as-ssem | Assembles programs for the Manchester Small-Scale Experimental Machine (SSEM). Use labels and directives to place instructions and data in the store, or run the standalone assembler to produce a binary image. | . | ssem-cpu | Emulates the CPU of the Manchester Small-Scale Experimental Machine, also called the Manchester Baby. Step through instructions and inspect the accumulator, control instruction register, and store in the CPU status panel. | . | ssem-mem | Emulates the Manchester Baby’s 32-word Williams–Kilburn store. The CPU uses this store for both instructions and data. Use the memory window to inspect and edit words. | . | ssem-display | Displays the Manchester Baby’s store as rows of lit and unlit bits on a simulated CRT. Use it alongside the memory window to see how each of the 32 store words is represented and how those patterns change as the CPU runs. | . ",
-    "url": "https://www.emustudio.net/documentation/user/ssem/#supported-in-emustudio",
-    "relUrl": "/ssem/#supported-in-emustudio"
-  },"279": {
-    "doc": "SSEM",
-    "title": "Original manuals",
-    "content": ". | University of Manchester archive of the Baby and the original program | Computer Conservation Society SSEM notes and software archive | University of Edinburgh SSEM circuit, instruction, and program notes | . ",
-    "url": "https://www.emustudio.net/documentation/user/ssem/#original-manuals",
-    "relUrl": "/ssem/#original-manuals"
-  },"280": {
-    "doc": "SSEM",
-    "title": "SSEM",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/user/ssem/",
-    "relUrl": "/ssem/"
-  },"281": {
-    "doc": "Space Invaders",
-    "title": "Space Invaders",
-    "content": "The Space Invaders virtual computer emulates the arcade machine using the Intel 8080 CPU, byte memory, and the spaceinvaders-display device. The device provides a 224 by 256 pixel display, keyboard controls, a hardware shift register, and the interrupts needed by the game. The bundled as-8080 assembler also lets you experiment with your own programs. Photo by Jordiferrer, CC BY-SA 3.0 (resized). ",
-    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/#space-invaders",
-    "relUrl": "/spaceinvaders/#space-invaders"
-  },"282": {
-    "doc": "Space Invaders",
-    "title": "Supported in emuStudio",
-    "content": ". The schema shows the compiler, processor, memory, and devices connected in the bundled preset. | Item | Notes | . | as-8080 | Assembles Intel 8080 source into memory. | . | 8080-cpu | Emulates the Intel 8080, the 8-bit processor used in the Altair 8800. It executes 8080 instructions, handles interrupts and port I/O, and lets you inspect registers and flags, step through code, or adjust the clock speed. | . | byte-mem | Holds the machine’s byte-addressable RAM and any configured image data. | . | spaceinvaders-display | Emulates the Space Invaders arcade computer’s video, controls, hardware shift register, and sound. It draws the framebuffer from byte memory, sends raster interrupts to the 8080 CPU, and maps keyboard input to the cabinet controls. | . ",
-    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/#supported-in-emustudio",
-    "relUrl": "/spaceinvaders/#supported-in-emustudio"
-  },"283": {
-    "doc": "Space Invaders",
-    "title": "Original manuals",
-    "content": ". | Midway Space Invaders upright parts catalog, including board and cabinet diagrams | Intel 8080 programming and hardware manuals | . ",
-    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/#original-manuals",
-    "relUrl": "/spaceinvaders/#original-manuals"
-  },"284": {
-    "doc": "Space Invaders",
-    "title": "Space Invaders",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/",
-    "relUrl": "/spaceinvaders/"
-  },"285": {
     "doc": "IBM PC/XT (5160)",
     "title": "IBM PC/XT (5160)",
     "content": "The IBM PC/XT (5160) preset emulates IBM’s 1983 personal computer: an Intel 8088 at 4.77 MHz, 640 KiB of RAM, a color display, four diskette drives, and a 10 MB fixed disk. It boots a real PC BIOS and PC DOS from image files. This page shows the hardware in the preset, walks through the first boot, and links to the guide for each device. Photo by phreakindee, CC0 1.0. ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/#ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/#ibm-pcxt-5160"
-  },"286": {
+  },"264": {
     "doc": "IBM PC/XT (5160)",
     "title": "Supported in emuStudio",
     "content": ". The schema shows the plugins in the IBM PC/XT (5160) preset. The table lists what each plugin does in this preset and the I/O ports, interrupt lines (IRQ), and DMA channels it uses. The values follow IBM’s standard assignments for the 5160. | Plugin | Role in the preset | Ports, IRQ, DMA, memory | . | as-8086 | Assembles 8086/8088 programs into Intel HEX and loads them into memory. | – | . | 8086-cpu | Intel 8088 at 4,773 kHz. You can switch the model to 8086. | Starts at FFFF0h | . | byte-mem | Provides the 1 MiB address space. | 00000h–FFFFFh | . | ibm-xt-board | Motherboard: 8255A, keyboard, SW1 switches, 640 KiB RAM, system BIOS ROM, NMI mask. | 60h–63h, A0h, IRQ 1 | . | pc-pic | 8259A interrupt controller. Maps IRQ 0–7 to INT 08h–0Fh. | 20h–21h | . | pc-pit | 8253 timer clocked at 1,193,250 Hz: system tick, RAM refresh, speaker tone. | 40h–43h, IRQ 0 | . | pc-dma | 8237A DMA controller with page registers. | 00h–0Fh, 81h–83h, 87h | . | pc-floppy | NEC µPD765 diskette controller with drives A:–D:. | 3F0h–3F7h, IRQ 6, DMA 2 | . | pc-disk | Xebec fixed disk adapter with two drives. | 320h–323h, IRQ 5, DMA 3, ROM at C8000h | . | pc-video | CGA adapter with an IBM 5153 monitor. Switchable to MDA with an IBM 5151. | CGA: 3D0h–3DFh, B8000h | . | pc-speaker | Plays the speaker signal on the host sound card. | Driven by 61h and timer channel 2 | . | i8087-coprocessor | Intel 8087 floating-point unit. | NMI | . | pc-parallel | Three printer ports that capture printed bytes. | 3BCh, 378h, 278h, IRQ 7 | . | pc-serial | Two 8250 serial port chips: COM1 and COM2. | COM1 3F8h IRQ 4, COM2 2F8h IRQ 3 | . | vt100-terminal | Two terminals, COM1 Terminal and COM2 Terminal, attached to the serial ports. | – | . emuStudio does not ship a BIOS or DOS. Supply a system BIOS ROM and a bootable PC DOS diskette image. Get the BIOS and system diskette lists files that work, such as GLaBIOS 0.4.2 and the PC DOS 2.00 system diskette. ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/#supported-in-emustudio",
     "relUrl": "/ibmpcxt/#supported-in-emustudio"
-  },"287": {
+  },"265": {
     "doc": "IBM PC/XT (5160)",
     "title": "Boot PC DOS for the first time",
     "content": "The first boot takes three steps: point the motherboard at a BIOS ROM, insert a DOS diskette into drive A:, and run the computer. The PC DOS 2.00 recipe gives each click in detail. | Choose IBM PC/XT (5160) in the computer chooser. The main window opens on the Emulator tab. | In Peripheral devices, select PC/XT Board, choose Show settings…, browse to the BIOS ROM under BIOS ROM, and click Save. See motherboard configuration. | Select PC Floppy, choose Show settings…, select drive A:, browse to the DOS system diskette image, and click Save. See the diskette guide. | Select PC Display and choose Show device…. The CGA monitor opens. | Click Run in the execution toolbar. The BIOS tests the hardware and prints the POST summary shown in the next section. | Click the monitor to give it keyboard focus. Press Enter at the date prompt and again at the time prompt. DOS shows the A&gt; prompt. | Type ver and press Enter. DOS answers IBM Personal Computer DOS Version 2.00. | . After the A&gt; prompt appears, the computer is ready. The screenshot shows ver followed by dir /w, which lists the 23 files on the PC DOS 2.00 system diskette. ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/#boot-pc-dos-for-the-first-time",
     "relUrl": "/ibmpcxt/#boot-pc-dos-for-the-first-time"
-  },"288": {
+  },"266": {
     "doc": "IBM PC/XT (5160)",
     "title": "Read the POST screen",
     "content": "The power-on self-test (POST) summary is the fastest way to check the configuration. GLaBIOS prints what it found on the motherboard and the expansion cards before it loads DOS. The screenshot shows the default preset with a 10 MB fixed disk image and the Xebec option ROM configured. 1 2 3 4 5 6 | Mark | Explanation | . | 1 | RAM 640 KB OK and CPU 8088. The memory test passed for the RAM set in the motherboard settings, and the CPU runs as an 8088. | . | 2 | Video CGA and FPU 8087. The BIOS reads both from the SW1 switches. | . | 3 | LPT 03BC 0378 0278 and COM 03F8 02F8. The BIOS found three printer ports, so LPT1 is 3BCh, and two serial ports, COM1 at 3F8h and COM2 at 2F8h. | . | 4 | ROM C800 and Size 8 KB. The Xebec fixed disk option ROM is mapped at C8000h. Without it, the BIOS cannot use the fixed disk. | . | 5 | FDD 4, HDD 1, C: 10 MB, and CHS 305 4 17. Four diskette drives and one fixed disk with 305 cylinders, 4 heads, and 17 sectors per track. DOS 2.00 names the fixed disk E:, because drives A:–D: are diskette drives. | . | 6 | DOS has loaded from drive A: and asks for the date. The emulated clock starts at 1-01-1980. | . If a line differs from what you expect, open the device guide linked in that row. ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/#read-the-post-screen",
     "relUrl": "/ibmpcxt/#read-the-post-screen"
-  },"289": {
+  },"267": {
     "doc": "IBM PC/XT (5160)",
     "title": "Find the guide for your task",
     "content": "Each device has its own guide with screenshots of its windows. The table points to the right guide for common tasks. | Task | Guide | . | Boot DOS, run original software, or install DOS on the fixed disk | Original software | . | Insert, swap, or write-protect a diskette image | PC Floppy | . | Attach a fixed disk image and the Xebec option ROM | PC Hard Disk | . | Type on the on-screen keyboard, or switch to the monochrome MDA monitor | PC Display | . | Type keystrokes from a text file, change RAM size, or choose another BIOS | PC/XT motherboard | . | Write and run your own assembly program | Assembler as-8086 | . | Step through code and read CPU registers | CPU | . | Run floating-point code on the 8087 | Intel 8087 | . | Print from DOS to a file | PC Parallel Printer | . | Use DOS from a serial terminal | PC Serial Port | . | Watch interrupts, timers, and DMA transfers | 8259A PIC, 8253 PIT, 8237A DMA | . | Run the computer without a window, for tests or scripts | Automation | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/#find-the-guide-for-your-task",
     "relUrl": "/ibmpcxt/#find-the-guide-for-your-task"
-  },"290": {
+  },"268": {
     "doc": "IBM PC/XT (5160)",
     "title": "Hardware wiring",
     "content": "The wiring diagram shows how the plugins share the 8088’s address, data, and control buses. Each card is labeled with its I/O ports, IRQ line, and DMA channel. Select the diagram to open it at full size. The motherboard chips (8259A, 8253, 8237A, and 8255A) sit on fixed ports below 100h. The expansion cards (display, diskette, fixed disk, printer, and serial) use the 8-bit I/O channel at 200h–3FFh. The two VT100 terminals stand in for external terminals cabled to COM1 and COM2. ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/#hardware-wiring",
     "relUrl": "/ibmpcxt/#hardware-wiring"
-  },"291": {
+  },"269": {
     "doc": "IBM PC/XT (5160)",
     "title": "Original manuals",
     "content": ". | IBM 5160 Guide to Operations and Technical Reference, including adapter documentation and BIOS listings | IBM operating system and BASIC manuals | Intel 8086 family manuals and data sheets | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/#original-manuals",
     "relUrl": "/ibmpcxt/#original-manuals"
-  },"292": {
+  },"270": {
     "doc": "IBM PC/XT (5160)",
     "title": "IBM PC/XT (5160)",
     "content": " ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/",
     "relUrl": "/ibmpcxt/"
+  },"271": {
+    "doc": "Introduction",
+    "title": "Introduction",
+    "content": "emuStudio is a toy-computer emulation platform and framework for teaching, programming, and experimentation. It supports the full workflow: write a program, compile it, load it into a virtual computer, then run and debug it. Its plugin API lets developers implement real or abstract computers. Emulators such as MAME and simh preserve computing history. emuStudio also aims to reproduce technical details and historical behavior, with a focus on programming and experimenting with emulated computer. It provides a source editor, debugger, and virtual computer designer. The user guide explains how to use and program each virtual computer. The developer guide explains plugin APIs and implementation contracts. ",
+    "url": "https://www.emustudio.net/documentation/user/introduction/#introduction",
+    "relUrl": "/introduction/#introduction"
+  },"272": {
+    "doc": "Introduction",
+    "title": "Continue exploring",
+    "content": ". | MITS Altair 8800 describes the virtual computer and its devices. | Intel 8080 CPU describes the processor and its status window. | The application guide covers the editor, debugger, and other workflows. | The user guide lists the other virtual computers and their guides. | . ",
+    "url": "https://www.emustudio.net/documentation/user/introduction/#continue-exploring",
+    "relUrl": "/introduction/#continue-exploring"
+  },"273": {
+    "doc": "Introduction",
+    "title": "References",
+    "content": "The following lists a few references on emuStudio online. | Year | Reference | . | 2022 | emuStudio on Reddit | . | 2022 | Twirling bar animation | . | 2022 | emuStudio on 8bitnews | . | 2022 | emuStudio on Gametech wiki | . ",
+    "url": "https://www.emustudio.net/documentation/user/introduction/#references",
+    "relUrl": "/introduction/#references"
+  },"274": {
+    "doc": "Introduction",
+    "title": "Introduction",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/introduction/",
+    "relUrl": "/introduction/"
+  },"275": {
+    "doc": "RAM",
+    "title": "Random Access Machine (RAM)",
+    "content": "Open Random Access Machine (RAM) to study algorithms on an abstract register machine. The program lives in its own memory, apart from the data, so you can watch registers and tapes change while the program stays fixed. This page first explains the RAM model and its parts. It then shows how emuStudio builds the virtual computer from plugins. A Random Access Machine (RAM) is an abstract machine for studying the time and space complexity of algorithms on register-based computers. It has the same computational power as a Turing machine, but its directly addressable registers make programs resemble assembly code. Like the Harvard architecture, RAM stores the program separately from data, so a program cannot modify its own instructions. Compare it with RASP, which keeps program and data in the same memory. ",
+    "url": "https://www.emustudio.net/documentation/user/ram/#random-access-machine-ram",
+    "relUrl": "/ram/#random-access-machine-ram"
+  },"276": {
+    "doc": "RAM",
+    "title": "Supported in emuStudio",
+    "content": ". The compiler writes to program memory. The CPU uses separate tapes for input, output, and registers. | Item | Notes | . | ramc-ram | Assembles programs for the abstract Random Access Machine (RAM). Programs can read and write tapes, address registers directly or indirectly, and jump conditionally. The assembler can save a compiled program image. | . | ram-cpu | Runs programs for the abstract Random Access Machine (RAM). It reads instructions from the program tape and uses separate input, output, and register tapes. The status panel shows where execution is in the program. | . | ram-mem | Stores the compiled instruction tape for the abstract RAM machine. Inspect instruction addresses and labels in the memory window, or load a compiled program image. The CPU accesses data registers through a separate storage tape. | . | abstract-tape | Three instances provide the input tape, output tape, and register store. | . ",
+    "url": "https://www.emustudio.net/documentation/user/ram/#supported-in-emustudio",
+    "relUrl": "/ram/#supported-in-emustudio"
+  },"277": {
+    "doc": "RAM",
+    "title": "How RAM works",
+    "content": "A RAM consists of five parts: an input tape, an output tape, registers, program memory, and a control unit. The following figure shows how they connect: . | Input tape (read-only): Holds the input symbols. Each read advances the head to the next symbol; the head never moves back. | Output tape (write-only): Collects the results. Each write advances the head to the next empty cell; the head never moves back. | Registers (read/write): Form the data memory. Registers are numbered from R0 upward, and this number is the register’s address. The head can jump to any register. The tape starts at R0 and is unbounded above. | Program memory (read-only): Holds a finite, numbered sequence of instructions. The number is the instruction’s address. | Control unit: Fetches instructions from program memory and executes them, reading and writing the tapes and registers. | . Register R0 is the accumulator. Most instructions use it as an implicit operand or as the destination for their result. For example, ADD 3 adds R3 to the accumulator, and JZ jumps only when the accumulator is zero. Because RAM is abstract, it ignores the limits of real hardware. The model assumes that: . | every problem fits in memory, and | every value fits in a single register, regardless of its size. | . emuStudio limits register values to signed 32-bit integers. Check the compiler’s numeric limits before using large values. In short, RAM lets you count the steps of an algorithm without modelling hardware details. The next section maps each part of the model to an emuStudio plugin. ",
+    "url": "https://www.emustudio.net/documentation/user/ram/#how-ram-works",
+    "relUrl": "/ram/#how-ram-works"
+  },"278": {
+    "doc": "RAM",
+    "title": "Original manuals",
+    "content": ". | Stephen Cook and Robert Reckhow, Time Bounded Random Access Machines (1973) | . ",
+    "url": "https://www.emustudio.net/documentation/user/ram/#original-manuals",
+    "relUrl": "/ram/#original-manuals"
+  },"279": {
+    "doc": "RAM",
+    "title": "RAM",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/ram/",
+    "relUrl": "/ram/"
+  },"280": {
+    "doc": "RASP",
+    "title": "Random-Access Stored Program (RASP)",
+    "content": "Open Random-Access Stored Program (RASP) to study programs that share memory with their data. Step through an example and watch the memory, the input tape, and the output tape change together. This page first explains the RASP model and its parts. It then shows how emuStudio builds the virtual computer from plugins. A Random-Access Stored Program machine (RASP) is an abstract computer for studying the von Neumann architecture without the details of real hardware. It extends the Random Access Machine (RAM) with one key change: the program is stored in the same memory as its data. Because of that, a running program can read and rewrite its own instructions. ",
+    "url": "https://www.emustudio.net/documentation/user/rasp/#random-access-stored-program-rasp",
+    "relUrl": "/rasp/#random-access-stored-program-rasp"
+  },"281": {
+    "doc": "RASP",
+    "title": "Supported in emuStudio",
+    "content": ". The compiler and CPU share program and data memory. The CPU reads and writes through separate tapes. | Item | Notes | . | raspc-rasp | Assembles programs for the abstract Random Access Stored Program (RASP) machine. Use labels and directives to place instructions and data in shared memory, or assemble from the command line to create a program image. | . | rasp-cpu | Runs programs for the abstract Random Access Stored Program (RASP) machine. It fetches instructions and data from shared memory and uses separate tapes for input and output. Editing memory can change both data and instructions. | . | rasp-mem | Stores a RASP program and its data in the same memory. Use the memory window to inspect or edit numeric words and load a compiled program image. Changes can affect either instructions or data. | . | abstract-tape | Two instances provide the input and output tapes. | . ",
+    "url": "https://www.emustudio.net/documentation/user/rasp/#supported-in-emustudio",
+    "relUrl": "/rasp/#supported-in-emustudio"
+  },"282": {
+    "doc": "RASP",
+    "title": "How RASP works",
+    "content": "A RASP consists of four parts: an input tape, an output tape, a shared memory, and a control unit. The following figure shows how they connect: . | Input tape (read-only): Holds the input values. The reading head (R) marks the next value; each read advances it, and it never moves back. | Output tape (write-only): Collects the results. The writing head (W) marks the next empty cell; each write advances it, and it never moves back. | Memory (read/write): Holds both the program and the registers. Each cell has a numeric address. An instruction with an operand occupies two adjacent cells, the opcode followed by the operand; HALT occupies one cell. | Control unit: Fetches instructions from memory and executes them, reading and writing the tapes and memory. | . Memory cell 0 holds register R0, the accumulator. Most instructions use it as an implicit operand or as the destination for their result. For example, ADD 3 adds R3 to the accumulator, and JZ jumps only when the accumulator is zero. Unlike RAM, RASP has no indirect addressing. A program achieves the same effect by storing a new address into the operand cell of a later instruction. Registers and program share memory. Writing to a register whose address overlaps the program changes its instructions or operands. By default, programs start at address 20, which leaves addresses 0–19 free for registers. See the compiler’s ORG section to change it. emuStudio limits values to signed 32-bit integers. Check the compiler’s numeric limits before using large values. In short, RASP shows how a stored-program computer behaves when code and data are just numbers in one memory. The next section maps each part of the model to an emuStudio plugin. ",
+    "url": "https://www.emustudio.net/documentation/user/rasp/#how-rasp-works",
+    "relUrl": "/rasp/#how-rasp-works"
+  },"283": {
+    "doc": "RASP",
+    "title": "Original manuals",
+    "content": ". | Calvin Elgot and Abraham Robinson, Random-Access Stored-Program Machines (1964) | Stephen Cook and Robert Reckhow, Time Bounded Random Access Machines (1973) | . ",
+    "url": "https://www.emustudio.net/documentation/user/rasp/#original-manuals",
+    "relUrl": "/rasp/#original-manuals"
+  },"284": {
+    "doc": "RASP",
+    "title": "RASP",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/rasp/",
+    "relUrl": "/rasp/"
+  },"285": {
+    "doc": "Space Invaders",
+    "title": "Space Invaders",
+    "content": "The Space Invaders virtual computer emulates the arcade machine using the Intel 8080 CPU, byte memory, and the spaceinvaders-display device. The device provides a 224 by 256 pixel display, keyboard controls, a hardware shift register, and the interrupts needed by the game. The bundled as-8080 assembler also lets you experiment with your own programs. Photo by Jordiferrer, CC BY-SA 3.0 (resized). ",
+    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/#space-invaders",
+    "relUrl": "/spaceinvaders/#space-invaders"
+  },"286": {
+    "doc": "Space Invaders",
+    "title": "Supported in emuStudio",
+    "content": ". The schema shows the compiler, processor, memory, and devices connected in the bundled preset. | Item | Notes | . | as-8080 | Assembles Intel 8080 source into memory. | . | 8080-cpu | Emulates the Intel 8080, the 8-bit processor used in the Altair 8800. It executes 8080 instructions, handles interrupts and port I/O, and lets you inspect registers and flags, step through code, or adjust the clock speed. | . | byte-mem | Holds the machine’s byte-addressable RAM and any configured image data. | . | spaceinvaders-display | Emulates the Space Invaders arcade computer’s video, controls, hardware shift register, and sound. It draws the framebuffer from byte memory, sends raster interrupts to the 8080 CPU, and maps keyboard input to the cabinet controls. | . ",
+    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/#supported-in-emustudio",
+    "relUrl": "/spaceinvaders/#supported-in-emustudio"
+  },"287": {
+    "doc": "Space Invaders",
+    "title": "Original manuals",
+    "content": ". | Midway Space Invaders upright parts catalog, including board and cabinet diagrams | Intel 8080 programming and hardware manuals | . ",
+    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/#original-manuals",
+    "relUrl": "/spaceinvaders/#original-manuals"
+  },"288": {
+    "doc": "Space Invaders",
+    "title": "Space Invaders",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/",
+    "relUrl": "/spaceinvaders/"
+  },"289": {
+    "doc": "SSEM",
+    "title": "Small Scale Experimental Machine (SSEM)",
+    "content": "Open SSEM (Baby) to explore the Manchester Baby’s stored-program design. Compile a bundled example, then inspect the 32-word store and open the CRT to watch its bit patterns. Small Scale Experimental Machine, also known as SSEM, was the world’s very first stored-program computer, nicknamed “Baby”. It was a predecessor of Manchester Mark 1 which led to Ferranti Mark 1, the world’s first commercially available general-purpose computer. The following image shows the SSEM CRT display: . The computer has seven instructions. ",
+    "url": "https://www.emustudio.net/documentation/user/ssem/#small-scale-experimental-machine-ssem",
+    "relUrl": "/ssem/#small-scale-experimental-machine-ssem"
+  },"290": {
+    "doc": "SSEM",
+    "title": "Supported in emuStudio",
+    "content": ". The schema shows the compiler, processor, memory, and devices connected in the bundled preset. | Item | Notes | . | as-ssem | Assembles programs for the Manchester Small-Scale Experimental Machine (SSEM). Use labels and directives to place instructions and data in the store, or run the standalone assembler to produce a binary image. | . | ssem-cpu | Emulates the CPU of the Manchester Small-Scale Experimental Machine, also called the Manchester Baby. Step through instructions and inspect the accumulator, control instruction register, and store in the CPU status panel. | . | ssem-mem | Emulates the Manchester Baby’s 32-word Williams–Kilburn store. The CPU uses this store for both instructions and data. Use the memory window to inspect and edit words. | . | ssem-display | Displays the Manchester Baby’s store as rows of lit and unlit bits on a simulated CRT. Use it alongside the memory window to see how each of the 32 store words is represented and how those patterns change as the CPU runs. | . ",
+    "url": "https://www.emustudio.net/documentation/user/ssem/#supported-in-emustudio",
+    "relUrl": "/ssem/#supported-in-emustudio"
+  },"291": {
+    "doc": "SSEM",
+    "title": "Original manuals",
+    "content": ". | University of Manchester archive of the Baby and the original program | Computer Conservation Society SSEM notes and software archive | University of Edinburgh SSEM circuit, instruction, and program notes | . ",
+    "url": "https://www.emustudio.net/documentation/user/ssem/#original-manuals",
+    "relUrl": "/ssem/#original-manuals"
+  },"292": {
+    "doc": "SSEM",
+    "title": "SSEM",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/ssem/",
+    "relUrl": "/ssem/"
   },"293": {
     "doc": "ZX Spectrum",
     "title": "ZX Spectrum",
@@ -2065,7 +2065,7 @@
   },"344": {
     "doc": "Device \"pc-floppy\"",
     "title": "PC Floppy",
-    "content": "PC Floppy emulates the IBM PC/XT 5¼-inch diskette adapter and its NEC uPD765 floppy disk controller. It drives four drives, A: through D:. Each drive holds one raw image file, so you can boot PC DOS from A: and keep programs or data on B:. IBM 5160 diskette adapter. The NEC uPD765 is the large chip near the top. Photo by Mister rf, resized by Wikimedia Commons. CC BY-SA 4.0. | Four drives, A:–D:, each with its own image, disk size, and write protection. The motherboard always reports four drives to the BIOS. | Single-sided and double-sided 40-track diskettes of 160, 180, 320, and 360 KiB, stored as raw images of 512-byte sectors. | Ports 3F2h (digital output register), 3F4h (main status register), and 3F5h (data). IRQ 6 and DMA channel 2 by default, or programmed I/O (PIO). | Read, write, format, seek, and sense commands of the uPD765. The Scan commands are not supported. | No mechanical timing. Seeks finish at once, and the motor bits only light the drive lamps. | . ",
+    "content": "PC Floppy emulates the IBM PC/XT 5¼-inch diskette adapter and its NEC uPD765 floppy disk controller. It drives four drives, A: through D:. Each drive holds one raw image file, so you can boot PC DOS from A: and keep programs or data on B:. IBM 5160 diskette adapter. The NEC uPD765 is the large chip near the top. Photo by Mister rf, resized by Wikimedia Commons. CC BY-SA 4.0. | Four drives, A:–D:, each with its own image, disk size, and write protection. The motherboard always reports four drives to the BIOS. | Single-sided and double-sided 40-track diskettes of 160, 180, 320, and 360 KiB, stored as raw images of 512-byte sectors. | Ports 3F2h (digital output register), 3F4h (main status register), and 3F5h (data). IRQ 6 and DMA channel 2 by default, or programmed I/O (PIO). | Read, write, format, seek, and sense commands of the uPD765, with the result bytes of the data sheet. The Scan commands are not supported. | No mechanical or data timing. Seeks finish at once, the motor bits only light the drive lamps, and a slow DMA channel or PIO program never causes an overrun. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-floppy#pc-floppy",
     "relUrl": "/ibmpcxt/pc-floppy#pc-floppy"
   },"345": {
@@ -2095,13 +2095,13 @@
   },"349": {
     "doc": "Device \"pc-floppy\"",
     "title": "PC Floppy Window",
-    "content": "The PC Floppy window shows the controller registers and the position of one drive. It refreshes every 150 ms, so you can watch a running guest. To open it, select PC Floppy on the Emulator tab and click Show device…. The screenshot shows drive A: after PC DOS 2.00 has read its system diskette. 1 2 3 4 5 6 7 8 9 | Mark | Explanation | . | 1 | Disk selection. Click a drive to view it. A lamp is green while the output register selects that drive and turns on its motor. A: motor on reports the motor bit of the viewed drive. | . | 2 | IRQ, DMA channel, Drive select. IRQ 6 and DMA channel 2 are the configured lines. A: is the drive selected by output register bits 1–0. | . | 3 | Main status. The main status register at 3F4h. 80h means idle: the controller waits for a command. | . | 4 | Output register. The last value written to 3F2h. 1Ch is decoded in Decode the output register. | . | 5 | Command. Low five bits of the last command byte. 06h is Read Data. | . | 6 | Result bytes. Unread result bytes at 3F5h. 0 means the guest read all seven bytes of the last result. | . | 7 | Cylinder, Head, Sector. The cylinder of the last Seek or Recalibrate, and the head and sector ID of the last sector transferred. | . | 8 | Next image sector. The image sector after the last span read from or written to the image file. 0 after mounting or a reset of the virtual computer. | . | 9 | Mounted image. Image path, disk size, geometry, and Write-protected or Writable. An empty drive shows No image mounted. | . Decode the output register . The output register controls the drive motors, the drive selection, and the reset line. Reading 1Ch bit by bit gives the state that GLaBIOS sets before it reads drive A:. | Bits | Value in 1Ch | Meaning | . | 7–5 | 000 | Motors of D:, C:, and B: off. | . | 4 | 1 | Motor of A: on. Together with bits 1–0, it turns the A: lamp green. | . | 3 | 1 | IRQ and DMA requests enabled. | . | 2 | 1 | Controller running, not held in reset. | . | 1–0 | 00 | Drive A: selected. | . Find the image sector . The Position box locates the last transferred sector in the image file. A 180 KiB diskette has 1 head and 9 sectors per track, so cylinder 0, head 0, sector 7 is image sector (0 × 1 + 0) × 9 + (7 − 1) = 6, at byte offset 6 × 512 = 3,072. Next image sector shows 9 instead of 7 because a Read Data command loads every sector from R through the end-of-track sector EOT before the DMA transfer starts. The last command named sector 9 as EOT, so the controller read the track up to image sector 8 and set Next image sector to 9. The DMA channel then ended the transfer in sector 7, which is why Sector shows 7. ",
+    "content": "The PC Floppy window shows the controller registers and the position of one drive. It refreshes every 150 ms, so you can watch a running guest. To open it, select PC Floppy on the Emulator tab and click Show device…. The screenshot shows drive A: after PC DOS 2.00 has read its system diskette. 1 2 3 4 5 6 7 8 9 | Mark | Explanation | . | 1 | Disk selection. Click a drive to view it. A lamp is green while the output register selects that drive and turns on its motor. A: motor on reports the motor bit of the viewed drive. | . | 2 | IRQ, DMA channel, Drive select. IRQ 6 and DMA channel 2 are the configured lines. A: is the drive selected by output register bits 1–0. | . | 3 | Main status. The main status register at 3F4h. 80h means idle: the controller waits for a command. | . | 4 | Output register. The last value written to 3F2h. 1Ch is decoded in Decode the output register. | . | 5 | Command. Low five bits of the last command byte. 06h is Read Data. | . | 6 | Result bytes. Unread result bytes at 3F5h. 0 means the guest read all seven bytes of the last result. | . | 7 | Cylinder, Head, Sector. The cylinder of the last Seek or Recalibrate, and the head and sector ID of the last sector transferred or reported by Read ID. | . | 8 | Next image sector. The image sector after the last span read from or written to the image file. 0 after mounting or a reset of the virtual computer. | . | 9 | Mounted image. Image path, disk size, geometry, and Write-protected or Writable. An empty drive shows No image mounted. | . Decode the output register . The output register controls the drive motors, the drive selection, and the reset line. Reading 1Ch bit by bit gives the state that GLaBIOS sets before it reads drive A:. | Bits | Value in 1Ch | Meaning | . | 7–5 | 000 | Motors of D:, C:, and B: off. | . | 4 | 1 | Motor of A: on. Together with bits 1–0, it turns the A: lamp green. | . | 3 | 1 | IRQ and DMA requests enabled. | . | 2 | 1 | Controller running, not held in reset. | . | 1–0 | 00 | Drive A: selected. | . Find the image sector . The Position box locates the last transferred sector in the image file. A 180 KiB diskette has 1 head and 9 sectors per track, so cylinder 0, head 0, sector 7 is image sector (0 × 1 + 0) × 9 + (7 − 1) = 6, at byte offset 6 × 512 = 3,072. Next image sector shows 9 instead of 7 because a Read Data command loads every sector from R through the end-of-track sector EOT before the DMA transfer starts. The last command named sector 9 as EOT, so the controller read the track up to image sector 8 and set Next image sector to 9. The DMA channel then ended the transfer in sector 7, which is why Sector shows 7. ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-floppy#pc-floppy-window",
     "relUrl": "/ibmpcxt/pc-floppy#pc-floppy-window"
   },"350": {
     "doc": "Device \"pc-floppy\"",
     "title": "Programming reference",
-    "content": "This section is for programs that drive the controller directly instead of through BIOS INT 13h. It starts with the boot read of the BIOS as a worked example, then lists the ports, registers, commands, and result bytes. Read the boot sector like the BIOS . GLaBIOS loads the boot sector of A: in six steps. The diagram shows the bytes it sends, and the list below explains each step. | Reset and specify. Write 08h, then 0Ch to 3F2h. The controller leaves reset and raises IRQ 6. Send Sense Interrupt 08h and read C0h 00h. Then send Specify 03h CFh 02h. Bit 0 of 02h is 0, so data moves by DMA. | Start the motor. OUT 3F2h, 1Ch turns on the motor of A:, enables IRQ and DMA, and selects A:. | Recalibrate. Send 07h 00h. Drive A: returns to cylinder 0 and the controller raises IRQ 6. Sense Interrupt 08h returns ST0 and the present cylinder 00h. Cylinder 0 needs no Seek. | Program DMA channel 2. Write mode 46h (single transfer, device to memory, channel 2) to 0Bh, any byte to 0Ch to clear the byte flip-flop, page 00h to 81h, address 00h 7Ch to 04h, and count FFh 01h (512 − 1) to 05h. Then write 02h to 0Ah to unmask the channel. See PC DMA. | Read Data. Send E6h 00h 00h 00h 01h 02h 08h 2Ah FFh. E6h is Read Data (06h) with the MT, MFM, and SK bits set. The parameters select unit 0, head 0, cylinder 0, head 0, sector 1, 512-byte sectors (N = 2), EOT = 8, gap length 2Ah, and data length FFh. The controller loads image sectors 0–7, and DMA channel 2 moves the first 512 bytes to 0000:7C00h. | Read the result. The terminal count of DMA channel 2 ends the transfer, and the controller raises IRQ 6 with the main status register at D0h. Read seven bytes from 3F5h: 00h 00h 00h 00h 00h 01h 02h, that is ST0, ST1, ST2, C, H, R, N. The main status register returns to 80h. | . After a transfer that ends on terminal count, a real uPD765 reports the next sector in R (02h here). emuStudio reports the last sector transferred (01h). Ports . The motherboard forwards 3F0h–3F7h to the controller. Use 8-bit IN AL, DX and OUT DX, AL. Only three ports are active. | Port | Register | Read | Write | . | 3F2h | Digital output register (DOR) | FFh | Drive select, reset, IRQ and DMA enable, and motors. | . | 3F4h | Main status register (MSR) | Controller phase and transfer direction. | Ignored. | . | 3F5h | Data | PIO read data or the next result byte. FFh when neither is available or DMA is active. | Command and parameter bytes, or PIO write data. Ignored during reset, a pending result, or DMA. | . | 3F0h, 3F1h, 3F3h, 3F6h, 3F7h | Not implemented | FFh | Ignored. | . Digital output register bits . | Bits | Mask | Function | . | 1–0 | 03h | Drive select. 00 = A:, 01 = B:, 10 = C:, 11 = D:. | . | 2 | 04h | 0 holds the controller in reset. 1 lets it run. | . | 3 | 08h | 1 enables IRQ and DMA requests. 0 suppresses the IRQ and prevents new DMA transfers. | . | 4 | 10h | Motor of A:. | . | 5 | 20h | Motor of B:. | . | 6 | 40h | Motor of C:. | . | 7 | 80h | Motor of D:. | . Writing bit 2 clear cancels a running DMA transfer, clears command input and queued results, sets cylinder, head, and sector of all drives to 0, and restores DMA mode. Setting bit 2 again queues four Sense Interrupt results, C0h 00h through C3h 00h, and raises one IRQ if bit 3 is set. Send 08h once per queued result. On IBM hardware, the motor bit gates drive selection and software waits for the motor to spin up. In emuStudio the motor bits only light the lamps, and media commands use the unit in the command bytes. For portable code, select the drive and turn on its motor anyway. Main status register . | Bit | Mask | Meaning | . | 7 | 80h | RQM. The CPU may access 3F5h. | . | 6 | 40h | DIO. 1 means controller to CPU. 0 means CPU to controller. | . | 5 | 20h | NDMA. Set during a PIO data transfer. | . | 4 | 10h | CB. A command, transfer, or result is in progress. | . | 3–0 | 0Fh | Per-drive seek flags on the uPD765. They read as 0 in emuStudio. | . | MSR | Controller state | CPU action | . | 80h | Idle or held in reset | Write a command byte after releasing reset. | . | 90h | Waiting for more command bytes | Write the remaining parameters. | . | 10h | DMA transfer | Wait for the IRQ. | . | B0h | PIO write | Write a data byte. | . | F0h | PIO read | Read a data byte. | . | D0h | Result phase | Read all result bytes. Command writes are ignored until then. | . Before each byte, poll MSR &amp; C0h: wait for 80h before a write and C0h before a read. Bit 5 tells PIO data from result bytes. Limit the number of polls so that a failed transfer can’t stall the program. Commands . The controller decodes the low five bits of the first byte. Bit 7 is MT (multi-track), bit 6 MFM, and bit 5 SK (skip deleted data). HU holds the head in bit 2 and the unit in bits 1–0. C, H, R, and N are cylinder, head, sector ID, and sector size code. Only N = 2 (512 bytes) is accepted. | Opcode | Command | Bytes after the opcode | Result | . | 02h | Read Track | HU C H R N EOT GPL DTL | Reads the same sectors as Read Data. Seven result bytes. | . | 03h | Specify | SRT/HUT HLT/ND | No result. Bit 0 of the last byte selects PIO (1) or DMA (0). The timing fields have no effect. | . | 04h | Sense Drive Status | HU | One byte, ST3. | . | 05h, 09h | Write Data, Write Deleted Data | HU C H R N EOT GPL DTL | Both write sector data. Seven result bytes. | . | 06h, 0Ch | Read Data, Read Deleted Data | HU C H R N EOT GPL DTL | Both read sector data. Seven result bytes. | . | 07h | Recalibrate | HU | Sets the cylinder to 0 and raises the IRQ. Read the status with Sense Interrupt. | . | 08h | Sense Interrupt | None | The oldest queued ST0 PCN pair, or a single 80h when none is queued. | . | 0Ah | Read ID | HU | Seven result bytes for sector 1 at the current cylinder. | . | 0Dh | Format Track | HU N SC GPL D | Takes SC four-byte C H R N IDs in the data phase and fills each sector with byte D. Seven result bytes. | . | 0Fh | Seek | HU NCN | Sets the cylinder to NCN and raises the IRQ. Read the status with Sense Interrupt. | . | 10h | Version | None | 80h. The original uPD765 has no Version command. | . | 11h, 19h, 1Dh | Scan Equal, Scan Low or Equal, Scan High or Equal | Eight parameter bytes | 80h. | . | Other | Not supported | None | 80h. | . A data command needs a mounted image, C equal to the current cylinder of the drive, and H, R, and N valid for the disk size. The H byte selects the head. From sector R, the controller transfers EOT − R + 1 sectors, plus EOT more on head 1 when MT is set on a double-sided diskette. EOT is limited to the track size. Format Track writes its IDs in order. An invalid ID stops the command, and the sectors before it stay filled. Result and status bytes . Data commands, Read ID, and Format Track return seven bytes, ST0 ST1 ST2 C H R N, and raise the IRQ when DOR bit 3 is set. C, H, and R name the last sector transferred. Seek, Recalibrate, and reset queue their status for Sense Interrupt instead. | Register | Bits | Meaning | . | ST0 | 7–6 | Interrupt code. 00 = normal end, 01 = error, 10 = invalid command or nothing queued, 11 = reset. | . | ST0 | 5 | Seek end. Set after Seek and Recalibrate. | . | ST0 | 4 | Equipment check on hardware. Always 0 here. | . | ST0 | 3 | Not ready. Set when the drive has no image. | . | ST0 | 2, 1–0 | Head and unit. | . | ST1 | 5 | Data error. Here it reports a host file I/O error. | . | ST1 | 4 | Overrun. Here it reports a refused or empty DMA transfer, or missing Format Track IDs. | . | ST1 | 2 | No data. No image, a changed image, or an invalid address, size, or format ID. | . | ST1 | 1 | Not writable. The image is write-protected. | . | ST1 | 7, 6, 3, 0 | End of cylinder (7) and missing address mark (0) on hardware. Always 0 here. | . | ST2 | 7–0 | Always 0 here. On hardware it reports data field, cylinder, and scan errors. | . | ST3 | 7 | Drive fault on hardware. Always 0 here. | . | ST3 | 6, 5, 4, 3 | Write-protected, ready (image mounted), track 0, and double-sided. Write-protected and double-sided need a mounted image. | . | ST3 | 2, 1–0 | Head and unit from the command. | . A Seek outside the disk still ends normally. The next data command then fails with No data. Programming considerations . | Task | What to do | . | Read or write from DOS programs | Use BIOS INT 13h. The BIOS handles DMA, retries, and status bytes. | . | Transfer by DMA | Send Specify with ND = 0 and set DOR bit 3. Program the 8237A with mode device to memory for reads, or memory to device for writes and formats. Set the byte count minus one and unmask the channel before the command. Keep the buffer inside one 64 KiB DMA page. | . | Wait for DMA | A transfer waits while the channel is masked. If the main status register stays at 10h, check the DMA setup. A terminal count can end a transfer early, so a short write can change part of a sector. | . | Transfer by PIO | Send Specify with ND = 1 and poll the main status register for each byte. DOR bit 3 can stay clear. There is no interrupt per byte, and no terminal count, so set EOT to the last sector you want to move. | . | Handle the IRQ | Read the result bytes, or send Sense Interrupt after Seek, Recalibrate, and reset. Send EOI to the 8259A PIC before the handler returns. | . Read the first sector using PIO . This example reads cylinder 0, head 0, sector 1 of A: without DMA or interrupts. All values are hexadecimal. | Write 00, then 14 to 3F2. The controller resets and starts with A: selected, its motor on, and IRQ and DMA disabled. | Send 08 four times and read two bytes each time. Expect C0 00, C1 00, C2 00, and C3 00. | Send Specify 03 DF 03 to select PIO. Next, send Read Data 46 00 00 00 01 02 01 2A FF, which sets EOT = 1. | The main status register shows F0. Read 512 bytes from 3F5. The main status register changes to D0. | Read the seven result bytes 00 00 00 00 00 01 02. The main status register returns to 80, and the sector is in your buffer. | . ",
+    "content": "This section is for programs that drive the controller directly instead of through BIOS INT 13h. It starts with the boot read of the BIOS as a worked example, then lists the ports, registers, commands, and result bytes. Read the boot sector like the BIOS . GLaBIOS loads the boot sector of A: in six steps. The diagram shows the bytes it sends, and the list below explains each step. | Reset and specify. Write 08h, then 0Ch to 3F2h. The controller leaves reset and raises IRQ 6. Send Sense Interrupt 08h and read C0h 00h. Then send Specify 03h CFh 02h. Bit 0 of 02h is 0, so data moves by DMA. | Start the motor. OUT 3F2h, 1Ch turns on the motor of A:, enables IRQ and DMA, and selects A:. | Recalibrate. Send 07h 00h. Drive A: returns to cylinder 0 and the controller raises IRQ 6. Sense Interrupt 08h returns ST0 and the present cylinder 00h. Cylinder 0 needs no Seek. | Program DMA channel 2. Write mode 46h (single transfer, device to memory, channel 2) to 0Bh, any byte to 0Ch to clear the byte flip-flop, page 00h to 81h, address 00h 7Ch to 04h, and count FFh 01h (512 − 1) to 05h. Then write 02h to 0Ah to unmask the channel. See PC DMA. | Read Data. Send E6h 00h 00h 00h 01h 02h 08h 2Ah FFh. E6h is Read Data (06h) with the MT, MFM, and SK bits set. The parameters select unit 0, head 0, cylinder 0, head 0, sector 1, 512-byte sectors (N = 2), EOT = 8, gap length 2Ah, and data length FFh. The controller loads image sectors 0–7, and DMA channel 2 moves the first 512 bytes to 0000:7C00h. | Read the result. The terminal count of DMA channel 2 ends the command after sector 1, and the controller raises IRQ 6 with the main status register at D0h. Read seven bytes from 3F5h: 00h 00h 00h 00h 00h 02h 02h, that is ST0, ST1, ST2, C, H, R, N. R = 2 names the sector after the one transferred. The main status register returns to 80h. | . Ports . The motherboard forwards 3F0h–3F7h to the controller. Use 8-bit IN AL, DX and OUT DX, AL. Only three ports are active. | Port | Register | Read | Write | . | 3F2h | Digital output register (DOR) | FFh | Drive select, reset, IRQ and DMA enable, and motors. | . | 3F4h | Main status register (MSR) | Controller phase and transfer direction. | Ignored. | . | 3F5h | Data | PIO read data or the next result byte. FFh when neither is available or DMA is active. | Command and parameter bytes, or PIO write data. Ignored during reset, a pending result, DMA, or a command that waits for a diskette. | . | 3F0h, 3F1h, 3F3h, 3F6h, 3F7h | Not implemented | FFh | Ignored. | . Digital output register bits . | Bits | Mask | Function | . | 1–0 | 03h | Drive select. 00 = A:, 01 = B:, 10 = C:, 11 = D:. | . | 2 | 04h | 0 holds the controller in reset. 1 lets it run. | . | 3 | 08h | 1 enables IRQ and DMA requests. 0 suppresses the IRQ and prevents new DMA transfers. | . | 4 | 10h | Motor of A:. | . | 5 | 20h | Motor of B:. | . | 6 | 40h | Motor of C:. | . | 7 | 80h | Motor of D:. | . Writing bit 2 clear cancels a running DMA transfer or a command that waits for a diskette, clears command input and queued results, sets cylinder, head, and sector of all drives to 0, and restores DMA mode. Setting bit 2 again queues four Sense Interrupt results, C0h 00h through C3h 00h, and raises one IRQ if bit 3 is set. Send 08h once per queued result. On IBM hardware, the motor bit gates drive selection and software waits for the motor to spin up. In emuStudio the motor bits only light the lamps, and media commands use the unit in the command bytes. For portable code, select the drive and turn on its motor anyway. Main status register . | Bit | Mask | Meaning | . | 7 | 80h | RQM. The CPU may access 3F5h. | . | 6 | 40h | DIO. 1 means controller to CPU. 0 means CPU to controller. | . | 5 | 20h | NDMA. Set during a PIO data transfer. | . | 4 | 10h | CB. A command, transfer, or result is in progress. | . | 3–0 | 0Fh | Per-drive seek flags on the uPD765. They read as 0 in emuStudio. | . | MSR | Controller state | CPU action | . | 80h | Idle or held in reset | Write a command byte after releasing reset. | . | 90h | Waiting for more command bytes | Write the remaining parameters. | . | 10h | DMA transfer, or a media command on an empty drive | Wait for the IRQ. Reset the controller if it doesn’t come, see Empty drives. | . | B0h | PIO write | Write a data byte. | . | F0h | PIO read | Read a data byte. | . | D0h | Result phase | Read all result bytes. Command writes are ignored until then. | . Before each byte, poll MSR &amp; C0h: wait for 80h before a write and C0h before a read. Bit 5 tells PIO data from result bytes. Limit the number of polls so that a failed transfer can’t stall the program. Commands . The controller decodes the low five bits of the first byte. Bit 7 is MT (multi-track), bit 6 MFM, and bit 5 SK (skip deleted data). HU holds the head in bit 2 and the unit in bits 1–0. C, H, R, and N are cylinder, head, sector ID, and sector size code. Every sector of an image has N = 2 (512 bytes). | Opcode | Command | Bytes after the opcode | Result | . | 02h | Read Track | HU C H R N EOT GPL DTL | Reads the data of EOT sectors in track order, starting with sector 1 after the index hole. Seven result bytes. | . | 03h | Specify | SRT/HUT HLT/ND | No result. Bit 0 of the last byte selects PIO (1) or DMA (0). The timing fields have no effect. | . | 04h | Sense Drive Status | HU | One byte, ST3. | . | 05h, 09h | Write Data, Write Deleted Data | HU C H R N EOT GPL DTL | Both write sector data. Seven result bytes. | . | 06h | Read Data | HU C H R N EOT GPL DTL | Reads sector data. Seven result bytes. | . | 0Ch | Read Deleted Data | HU C H R N EOT GPL DTL | Finds only normal sectors, see Read deleted data. Seven result bytes. | . | 07h | Recalibrate | HU | Sets the cylinder to 0 and raises the IRQ. Read the status with Sense Interrupt. | . | 08h | Sense Interrupt | None | The oldest queued ST0 PCN pair, or a single 80h when none is queued. | . | 0Ah | Read ID | HU | Seven result bytes with the ID of the next sector under the head. After a recalibrate it is sector 1, then 2, and so on. | . | 0Dh | Format Track | HU N SC GPL D | Takes SC four-byte C H R N IDs in the data phase and fills each sector with byte D. Seven result bytes. | . | 0Fh | Seek | HU NCN | Sets the cylinder to NCN and raises the IRQ. Read the status with Sense Interrupt. | . | 10h | Version | None | 80h. The original uPD765 has no Version command. | . | 11h, 19h, 1Dh | Scan Equal, Scan Low or Equal, Scan High or Equal | Eight parameter bytes | 80h. | . | Other | Not supported | None | 80h. | . Format Track writes its IDs in order. An invalid ID stops the command, and the sectors before it stay filled. Sector search and sequencing . A data command reads or writes sectors one after another, as the uPD765 does. It works in three steps: . | Select the head. Bit 2 of HU selects the head. The H byte doesn’t move the head, it only takes part in the ID comparison. | Find the sector. The controller searches the track at the present cylinder of the drive for the ID C H R N. Each sector of an image has the ID of its own position: the present cylinder, the selected head, R from 1 to the number of sectors per track, and N = 2. | Move to the next sector. After each sector, the controller increments R. After sector EOT it ends the command, or with MT set on head 0 it continues with sector 1 on head 1. | . EOT can be above the last sector of the track, and R can start above EOT. In both cases the controller reads on until the next R isn’t on the track and then ends with No data. The command also ends at terminal count, which the DMA channel signals with its last byte. The controller ends the command after the sector in progress, with a normal result. PIO has no terminal count, so a PIO command always runs to EOT. Read a whole track . Read Track starts at the index hole and returns the data of each sector in track order, from sector 1 on. After the last sector it continues with sector 1 again. The command ends after EOT sectors, at terminal count, or at the second index hole, which comes after two full turns of the diskette. R doesn’t change, MT and SK are ignored, and N sets the bytes taken from each sector: 128 for N = 0, 256 for N = 1, and 512 otherwise. A real uPD765 reads on past the data field for N above 2. The controller compares the ID of each sector with C H R N. If none matches, it sets No data, but it still transfers the data. Read deleted data . A raw image has no place for the deleted-data address mark, so every sector is a normal sector, and Write Deleted Data writes normal sectors. Read Deleted Data handles normal sectors as the uPD765 does, depending on the SK bit: . | SK = 0. The controller transfers the first sector, sets Control mark (ST2 = 40h), and ends the command. R stays at that sector. | SK = 1. The controller skips every sector up to EOT without transferring data and ends with Control mark and End of cylinder. | . Result and status bytes . Data commands, Read ID, and Format Track return seven bytes, ST0 ST1 ST2 C H R N, and raise the IRQ when DOR bit 3 is set. Seek, Recalibrate, and reset queue their status for Sense Interrupt instead. After a data command, C, H, and R name the sector after the last one transferred, as in Table 2 of the data sheet. A failed search leaves them at the sector the controller looked for. The table assumes that H equals the selected head: . | How the command ends | C | H | R | ST0 and ST1 | . | Terminal count before sector EOT | C | H | R + 1 | Normal end | . | Terminal count in sector EOT, MT clear | C + 1 | H | 1 | Normal end | . | Terminal count in sector EOT of head 0, MT set | C | 1 | 1 | Normal end | . | Terminal count in sector EOT of head 1, MT set | C + 1 | 0 | 1 | Normal end | . | Sector EOT done without terminal count, MT clear | C | H | EOT | 40h, End of cylinder 80h | . | Sector EOT of head 1 done without terminal count, MT set | C | 0 | 1 | 44h, End of cylinder 80h | . The status bytes report these conditions: . | Register | Bits | Meaning | . | ST0 | 7–6 | Interrupt code. 00 = normal end, 01 = error, 10 = invalid command or nothing queued, 11 = reset. | . | ST0 | 5 | Seek end. Set after Seek and Recalibrate. | . | ST0 | 4 | Equipment check on hardware. Always 0 here. | . | ST0 | 3 | Not ready. Always 0, because the adapter ties the READY input of the uPD765 high. | . | ST0 | 2, 1–0 | Head and unit. The head is 1 after a multi-track command moved to head 1. | . | ST1 | 7 | End of cylinder. The command transferred sector EOT without terminal count. | . | ST1 | 5 | Data error. Here it reports a host file I/O error. | . | ST1 | 4 | Overrun. Here it reports a refused DMA transfer or missing Format Track IDs. | . | ST1 | 2 | No data. The sector wasn’t found, the image changed during the command, or a format ID doesn’t fit the image. | . | ST1 | 1 | Not writable. The image is write-protected. | . | ST1 | 0 | Missing address mark. The track has no sectors: a cylinder above 39, or head 1 of a single-sided diskette. Comes with No data. | . | ST1 | 6, 3 | Not used. Always 0. | . | ST2 | 6 | Control mark. Read Deleted Data found a normal sector. | . | ST2 | 4 | Wrong cylinder. C differs from the cylinder of the track. Comes with No data. | . | ST2 | 7, 5, 3–0 | Always 0 here. On hardware they report data field and scan errors. | . | ST3 | 7 | Drive fault on hardware. Always 0 here. | . | ST3 | 6, 5, 4, 3 | Write-protected, ready, track 0, and double-sided. Ready is always 1. Write-protected and double-sided need a mounted image. | . | ST3 | 2, 1–0 | Head and unit from the command. | . A Seek outside the disk still ends normally. The next data command then fails with Missing address mark and No data (ST1 = 05h). Empty drives . The IBM adapter ties the READY input of the uPD765 high, so the controller can’t tell that a drive is empty. A Read, Write, Read Track, Read ID, or Format Track command for an empty drive waits for a sector that never passes under the head: . | The main status register stays at 10h. No result comes, and the controller raises no IRQ. | The program times out and resets the controller with DOR bit 2. BIOS INT 13h does this after about two seconds. | The reset ends the command. Mount an image before you send the command again. Mounting an image while the command waits doesn’t resume it. | . Sense Drive Status still answers for an empty drive, with Ready set. Programming considerations . | Task | What to do | . | Read or write from DOS programs | Use BIOS INT 13h. The BIOS handles DMA, retries, and status bytes. | . | Transfer by DMA | Send Specify with ND = 0 and set DOR bit 3. Program the 8237A with mode device to memory for reads, or memory to device for writes and formats. Set the byte count minus one and unmask the channel before the command. Keep the buffer inside one 64 KiB DMA page. | . | Wait for DMA | A transfer waits while the channel is masked. If the main status register stays at 10h, check the DMA setup and whether the drive has a diskette. A terminal count can end a write inside a sector. The controller then fills the rest of that sector with zeros. | . | Transfer by PIO | Send Specify with ND = 1 and poll the main status register for each byte. With DOR bit 3 set, the controller also raises the IRQ for each byte. PIO has no terminal count, so set EOT to the last sector you want to move. A PIO command that reaches EOT ends with End of cylinder, which is its normal end. | . | Handle the IRQ | Read the result bytes, or send Sense Interrupt after Seek, Recalibrate, and reset. Send EOI to the 8259A PIC before the handler returns. | . Read the first sector using PIO . This example reads cylinder 0, head 0, sector 1 of A: without DMA or interrupts. All values are hexadecimal. | Write 00, then 14 to 3F2. The controller resets and starts with A: selected, its motor on, and IRQ and DMA disabled. | Send 08 four times and read two bytes each time. Expect C0 00, C1 00, C2 00, and C3 00. | Send Specify 03 DF 03 to select PIO. Next, send Read Data 46 00 00 00 01 02 01 2A FF, which sets EOT = 1. | The main status register shows F0. Read 512 bytes from 3F5. The main status register changes to D0. | Read the seven result bytes 40 80 00 00 00 01 02. 40 and 80 report End of cylinder, the normal end of a PIO read, and R stays at EOT. The main status register returns to 80, and the sector is in your buffer. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/pc-floppy#programming-reference",
     "relUrl": "/ibmpcxt/pc-floppy#programming-reference"
   },"351": {
@@ -3606,250 +3606,250 @@
     "relUrl": "/brainduck/software"
   },"601": {
     "doc": "Original software",
-    "title": "Original software for Random Access Machine (RAM)",
-    "content": "These assembly-language examples demonstrate register operations, jumps, and sequential input and output on the abstract RAM model. | Bundled RAM program sources | Cook and Reckhow’s original RAM model and example algorithms | . Select category Select category Select software Select software ",
-    "url": "https://www.emustudio.net/documentation/user/ram/software#original-software-for-random-access-machine-ram",
-    "relUrl": "/ram/software#original-software-for-random-access-machine-ram"
-  },"602": {
-    "doc": "Original software",
-    "title": "How to run Factorial in Random Access Machine (RAM)",
-    "content": "The bundled RAM program computes the factorial of the first input symbol. Compile the program, then load the instructions into program memory. RAM reads the supplied input from its input tape. | Open Random Access Machine (RAM) from the computer chooser. | Open examples/ram/factorial.ram and click Save &amp; Compile source file. | Click Load to memory. | In Emulator, click Run. | Open the output tape and read 40320 for the supplied input 8. | . More programs and automation . ",
-    "url": "https://www.emustudio.net/documentation/user/ram/software#how-to-run-factorial-in-random-access-machine-ram",
-    "relUrl": "/ram/software#how-to-run-factorial-in-random-access-machine-ram"
-  },"603": {
-    "doc": "Original software",
-    "title": "Original software",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/user/ram/software",
-    "relUrl": "/ram/software"
-  },"604": {
-    "doc": "Original software",
-    "title": "Original software for Random-Access Stored Program (RASP)",
-    "content": "Use these assembly programs to explore a machine where instructions and data share memory. Read inputs and results on the attached tapes. | Bundled RASP program sources | Elgot and Robinson’s original RASP model and programming examples | . Select category Select category Select software Select software ",
-    "url": "https://www.emustudio.net/documentation/user/rasp/software#original-software-for-random-access-stored-program-rasp",
-    "relUrl": "/rasp/software#original-software-for-random-access-stored-program-rasp"
-  },"605": {
-    "doc": "Original software",
-    "title": "How to run Factorial in Random-Access Stored Program (RASP)",
-    "content": "The bundled RASP program computes a factorial using shared program and data memory. This program reads the number from the input tape. Add the tape contents to the source before compiling. | Open Random-Access Stored Program (RASP) from the computer chooser. | Open a copy of examples/rasp/factorial.rasp. Insert &lt;input&gt; 5 before org 5. | Click Save &amp; Compile source file, then Load to memory. | In Emulator, click Run. | Open the output tape and read 120. | . More programs and automation . ",
-    "url": "https://www.emustudio.net/documentation/user/rasp/software#how-to-run-factorial-in-random-access-stored-program-rasp",
-    "relUrl": "/rasp/software#how-to-run-factorial-in-random-access-stored-program-rasp"
-  },"606": {
-    "doc": "Original software",
-    "title": "Original software",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/user/rasp/software",
-    "relUrl": "/rasp/software"
-  },"607": {
-    "doc": "Original software",
-    "title": "Original software for Small Scale Experimental Machine (SSEM)",
-    "content": "Run reconstructions of the Manchester Baby’s original programs or try a modern example that animates its 32-word store. | Computer Conservation Society SSEM software archive | University of Manchester’s original Baby program and reconstruction notes | Bundled SSEM source programs | . Select category Select category Select software Select software ",
-    "url": "https://www.emustudio.net/documentation/user/ssem/software#original-software-for-small-scale-experimental-machine-ssem",
-    "relUrl": "/ssem/software#original-software-for-small-scale-experimental-machine-ssem"
-  },"608": {
-    "doc": "Original software",
-    "title": "How to run Store display in Small Scale Experimental Machine (SSEM)",
-    "content": "The bundled display program animates letters in the Manchester Baby’s store. The assembler writes words directly into the 32-word store. The CRT shows those words as light and dark bits. | Open SSEM (Baby) from the computer chooser. | Open examples/ssem/ssem.ssem in the source editor and click Save &amp; Compile source file. | Click Load to memory. | Open SSEM CRT under peripheral devices. | Click Run and watch the letters change on the CRT. | . Detailed setup, more programs, and troubleshooting ",
-    "url": "https://www.emustudio.net/documentation/user/ssem/software#how-to-run-store-display-in-small-scale-experimental-machine-ssem",
-    "relUrl": "/ssem/software#how-to-run-store-display-in-small-scale-experimental-machine-ssem"
-  },"609": {
-    "doc": "Original software",
-    "title": "Run a bundled example",
-    "content": ". | Open the SSEM (Baby) virtual computer. | Open a .ssem file from examples/ssem/ in your emuStudio installation. | Click Save &amp; Compile source file, then Load to memory. emuStudio loads the program into memory and resets the CPU. | Switch to Emulator and use Step forward to follow individual instructions, or Run to execute continuously. | Inspect numerical results in the memory window. For graphical examples, open the ssem-display device window. | . Recompile before a fresh run: many examples change their own instructions or overwrite their input data. The bundled source directory includes these programs. Each source file describes its inputs, results, and any timing settings. | Program | What to try | . | addition.ssem | Add two numbers and read the sum in line 31. A good first program to single-step. | . | dec-till-negative.ssem | Follow a countdown loop using a conditional skip and an indirect jump. | . | highest-factor.ssem | Explore a reconstruction of an early factor-finding program. | . | highest-common-factor.ssem | Find the highest common factor of two integers. | . | bcs-division.ssem | Perform integer division; lines 30 and 31 hold the quotient and remainder. | . | square-root.ssem | Approximate a square root by subtracting successive odd numbers. | . | primegen.ssem | Study a prime-number generator that uses self-modifying code. | . | parabola.ssem | Plot a curve in the unused bits of instruction words. | . | medclock.ssem, noodle-timer.ssem | Explore a clock and a timer. Their timing depends on execution speed. | . | ssem.ssem, the-fraj.ssem, nightmare.ssem | Watch text and picture animations in the store display. | . | virpet.ssem | Keep a virtual pet fed by changing its food supply in memory. | . First program: add two numbers . Save this as addition.ssem, then compile and run it: . 00 START 01 LDN 29 ; A = -5 02 SUB 30 ; A = -5 - 3 = -8 03 STO 31 ; Store the negative sum 04 LDN 31 ; A = 8 05 STO 31 ; Store the sum 06 STP 29 NUM 5 30 NUM 3 31 NUM 0 . When the CPU stops, the accumulator and memory line 31 contain 8. Change the values on lines 29 and 30, recompile, and run again. SSEM has no addition instruction, so the program forms a negative sum and negates it. See the assembler guide for the instruction set and source syntax. Store display example . The bundled ssem.ssem animates the text “SSEM” by changing memory words: . | Mark | Explanation | . | 1 | Store display. Each row represents a store line; lit dots show set bits in the 32-bit words. | . Play the SSEM store animation . ",
-    "url": "https://www.emustudio.net/documentation/user/ssem/software#run-a-bundled-example",
-    "relUrl": "/ssem/software#run-a-bundled-example"
-  },"610": {
-    "doc": "Original software",
-    "title": "More program sources",
-    "content": "These sources provide listings, explanations, or software collections. Programs written for other assemblers may need the changes described in the next section. | Manchester’s 1998 competition prizewinners. Listings and author notes for integer division, prime generation, a medieval clock, a parabola, Tom Kilburn’s Nightmare, and the winning noodle timer. Several have already been adapted in the bundled examples. | An Introduction to Programming the “Baby” Mark 1. A worked highest-common-factor program with an assembly listing and a binary snapshot. Its example calculates the HCF of 3,141,593 and 5,214, leaving 79 in line 30. | Neil Croft’s Technical Introduction to Programming the Baby (PDF). A beginner’s guide with addition and subtraction examples, single-stepping exercises, and a discussion of the original 1948 program. Its control-panel instructions refer to David Sharp’s simulator. | gobaby examples. Three compact assembly listings: simple_calc.asm, factor.asm, and primegen.asm. Compare their source syntax with as-ssem before compiling. | SSEM Programmer’s Reference Manual. Instruction details and examples of addition, indirect jumps, instruction modification, and counters stored in spare instruction bits. | Computer Conservation Society’s SSEM collection. Historical context and downloadable simulators. Use it to explore other implementations; their program formats and controls differ from emuStudio’s. | . ",
-    "url": "https://www.emustudio.net/documentation/user/ssem/software#more-program-sources",
-    "relUrl": "/ssem/software#more-program-sources"
-  },"611": {
-    "doc": "Original software",
-    "title": "Adapt programs for emuStudio",
-    "content": "Use the as-ssem syntax when transcribing an external listing. | Give each instruction or data word a line number from 0 to 31. Drop the colon after a snapshot row’s line number (Brendan Campbell’s integer division, Yasuaki Watanabe’s noodle timer). | Drop the standalone word count when converting a snapshot. For example, the leading 22 counts the rows that follow (Manchester’s highest-common-factor snapshot). | Use STP or HLT for a halt. Replace STOP if the source uses that spelling. CMP and SKN are accepted names for the conditional skip (Programmer’s Reference Manual, Appendix A1.1, lines 7 and 9). | Execution begins on line 1 by default. Use line START to set a different initial control line. JMP n reads the control line from memory line n, so store one less than the next line to execute (Manchester’s highest-common-factor assembly listing, lines 0 and 15). | Use NUM for decimal constants and BNUM for complete binary words. SSEM listings show the least significant bit on the left. Keep that order when copying a snapshot row. For example, 0028:10000000000000000000000000000000 becomes 28 BNUM 10000000000000000000000000000000 and stores the value 1 (John Deane’s Medieval Analog Clock, line 28, amended 1948 highest-factor snapshot, Figure 10). | Preserve all 32 bits in graphical or self-modifying programs. Spare instruction bits can hold pictures, counters, or data, so replacing a whole word with a mnemonic can change the program (Frank Hurley’s Tom Kilburn’s Nightmare). | . Compile the adapted .ssem source to produce an emuStudio .bssem image. A snapshot from another simulator, such as a text .snp file, needs conversion. If a listing executes the historical subtraction opcode 101, use the ordinary SUB opcode 001 on those instruction words (Programmer’s Reference Manual, §2.6). ",
-    "url": "https://www.emustudio.net/documentation/user/ssem/software#adapt-programs-for-emustudio",
-    "relUrl": "/ssem/software#adapt-programs-for-emustudio"
-  },"612": {
-    "doc": "Original software",
-    "title": "Original software",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/user/ssem/software",
-    "relUrl": "/ssem/software"
-  },"613": {
-    "doc": "Original software",
-    "title": "Original software for Space Invaders",
-    "content": "Load the four original arcade ROM images to play the game. The assembly example exercises the same display and controls. | Midway cabinet and board documentation | MAME’s Space Invaders ROM names and checksums | emuStudio assembly examples | . Select category Select category Select software Select software ",
-    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/software#original-software-for-space-invaders",
-    "relUrl": "/spaceinvaders/software#original-software-for-space-invaders"
-  },"614": {
-    "doc": "Original software",
-    "title": "How to run Space Invaders in Space Invaders",
-    "content": "The original arcade shooter uses four Intel 8080 program ROMs. Load each 2 KiB ROM into the same address range used by the original arcade board. The display device supplies the interrupts and game controls. | Use legally obtained copies of invaders.h, invaders.g, invaders.f, and invaders.e. | With the virtual computer closed, set memorySize = 65536, banksCount = 1, and commonBoundary = 0 in [MEMORY.settings] in config/SpaceInvaders.toml. | Set imageName0 through imageName3 to your four ROM paths in order. Set imageAddress0 through imageAddress3 to 0, 2048, 4096, and 6144. | Open Space Invaders and then Space Invaders Display. Click Reset, then Run. | Focus the display, press C to insert a coin, and press 1 to start. Move with the arrow keys and fire with Space. | . Detailed setup, more programs, and troubleshooting ",
-    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/software#how-to-run-space-invaders-in-space-invaders",
-    "relUrl": "/spaceinvaders/software#how-to-run-space-invaders-in-space-invaders"
-  },"615": {
-    "doc": "Original software",
-    "title": "Getting started",
-    "content": "emuStudio does not distribute the copyrighted arcade ROMs. Supply legally obtained copies of the four binary images: . | ROM file | Load address | Size | . | invaders.h | 0000h (0) | 2048 bytes | . | invaders.g | 0800h (2048) | 2048 bytes | . | invaders.f | 1000h (4096) | 2048 bytes | . | invaders.e | 1800h (6144) | 2048 bytes | . Configure the ROMs . | Close the virtual computer before editing config/SpaceInvaders.toml. | In [MEMORY.settings], use one 64 KiB bank with memorySize = 65536, banksCount = 1, and commonBoundary = 0. The game needs the full 8080 address space, including addresses beyond the framebuffer. | Uncomment the imageName and imageAddress lines by removing their leading #. Set each imageName to the path of its ROM file. Absolute paths avoid dependence on the launch directory. Keep the addresses shown below and leave the four images assigned to bank 0. | . The image settings belong inside the existing [MEMORY.settings] section; do not add a second section with that name: . imageName0 = \"/path/to/roms/invaders.h\" imageAddress0 = 0 imageName1 = \"/path/to/roms/invaders.g\" imageAddress1 = 2048 imageName2 = \"/path/to/roms/invaders.f\" imageAddress2 = 4096 imageName3 = \"/path/to/roms/invaders.e\" imageAddress3 = 6144 . Replace /path/to/roms/ with your directory. On Windows, TOML literal strings such as imageName0 = 'C:\\roms\\invaders.h' can be used for paths containing backslashes. Keep the template’s ROMfrom and ROMto settings, which protect ROM from writes by the emulated CPU. Start playing . | Launch emuStudio and choose Space Invaders in the computer chooser, or run ./emuStudio -cf config/SpaceInvaders.toml from the installation directory. | Select the Emulator tab and double-click spaceinvaders-display in the device list to open the game window. | Choose Reset, then Run in the execution toolbar. The ROMs are already loaded; no source compilation is needed to play. | Focus the game window, press and release C to insert a coin, then press 1 to start a one-player game. | Use the arrow keys to move and Space to fire. Use Pause and Run in the main window to pause and resume. | . ",
-    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/software#getting-started",
-    "relUrl": "/spaceinvaders/software#getting-started"
-  },"616": {
-    "doc": "Original software",
-    "title": "Troubleshooting",
-    "content": "| Symptom | What to check | . | Space Invaders is missing from the chooser | Check that the installation includes config/SpaceInvaders.toml and the display plugin. | . | Blank display or game does not start | Check that all four ROM settings are uncommented, the paths exist, and the files have the sizes and addresses listed above. Reopen the virtual computer, then Reset and Run. | . | Game stops during the attract screen | Check that memorySize is 65536, rather than 16384. | . | Keys do nothing | Focus the display window, check that the CPU is running, and insert a coin before starting. | . | Display settings have no effect | Click Save in the display settings. If you edited the computer config file directly, close and reopen the virtual computer. | . | Device initialization fails | Keep the template’s connections to both CPU and memory. In a custom schema, CPU ports 1–5 must be free. | . ",
-    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/software#troubleshooting",
-    "relUrl": "/spaceinvaders/software#troubleshooting"
-  },"617": {
-    "doc": "Original software",
-    "title": "Example: draw and read Fire",
-    "content": "This program clears the framebuffer, draws a vertical line at column 112, and lights the upper-left pixel while Space is held. It starts at 2000h, in writable RAM in the bundled configuration, and leaves interrupts disabled. It does not need the arcade ROMs. | Stop the game and open a new source file in the editor. Paste the program below, compile it with as-8080, and click Load to memory. | Click Reset, then use Jump to address to set the next instruction address to 0x2000. | Open the display, click Run, then focus the display window and hold/release Space. | . org 2000h di lxi sp,2400h ; stack grows down into RAM below the framebuffer lxi h,2400h lxi b,1C00h ; clear all 7168 framebuffer bytes clear_screen: mvi m,0 inx h dcx b mov a,b ora c jnz clear_screen lxi h,3200h ; start of column 112: 2400h + 112 * 32 mvi b,32 draw_column: mvi m,0FFh inx h dcr b jnz draw_column poll_fire: in 1 ani 10h jz fire_released mvi a,80h ; bit 7 at 241Fh is the upper-left pixel jmp write_pixel fire_released: xra a write_pixel: sta 241Fh jmp poll_fire . The example writes the whole byte at 241Fh, clearing the other seven pixels in that byte. In a program that shares that byte with other graphics, use the read–modify–write operations instead. ",
-    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/software#example-draw-and-read-fire",
-    "relUrl": "/spaceinvaders/software#example-draw-and-read-fire"
-  },"618": {
-    "doc": "Original software",
-    "title": "Original software",
-    "content": " ",
-    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/software",
-    "relUrl": "/spaceinvaders/software"
-  },"619": {
-    "doc": "Original software",
     "title": "Original software for IBM PC/XT (5160)",
     "content": "Boot DOS, run programs from diskette images, or assemble an 8086 example in the editor. Select a category and a program to see it running in emuStudio, then follow its setup from a freshly opened IBM PC/XT (5160) preset. The recipes use files from these sources: . | PCjs IBM PC and XT software archive: DOS, Lotus 1-2-3, and other diskettes | GLaBIOS releases: an open-source system BIOS | Borland Turbo Pascal 3.02 archive | Digits repository: a small DOS game | . Select category Select category Select software Select software . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#original-software-for-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#original-software-for-ibm-pcxt-5160"
-  },"620": {
+  },"602": {
     "doc": "Original software",
     "title": "How to run PC DOS 2.00 in IBM PC/XT (5160)",
     "content": "IBM released PC DOS 2.00 with the PC/XT in March 1983. Its directories let you keep programs and documents in separate folders on the 10 MB fixed disk, and CONFIG.SYS loads device drivers at startup. The system diskette includes EDLIN for editing text and FDISK and FORMAT for preparing disks. IBM’s March 1983 product notes . The system BIOS starts DOS from the diskette in drive A, just as on a physical PC/XT. emuStudio reads the diskette contents from an image file. | Download GLaBIOS 0.4.2 for the XT 5160 (8088). | Obtain the PC DOS 2.00 system diskette as a 180 KiB raw image. | Open IBM PC/XT (5160) and select Emulator. | Under Peripheral devices, select PC/XT Board and click Show settings…. In IBM PC/XT motherboard settings, click Browse… next to BIOS ROM, select the BIOS file, and click Save. | Select PC Floppy and click Show settings…. In PC Floppy settings, select A:, set Disk size to 180 KiB, and click Browse… next to Image to select the system diskette. Leave Write-protect image selected and click Save. | Double-click PC Display to open the monitor. Click Reset, then Run, and click inside the monitor to give it keyboard focus. | At the date and time prompts, press Enter to accept the values shown. | At A&gt;, enter VER. DOS reports version 2.00. Enter DIR COMMAND.COM to list the command interpreter. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-pc-dos-200-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-pc-dos-200-in-ibm-pcxt-5160"
-  },"621": {
+  },"603": {
     "doc": "Original software",
     "title": "How to run PC DOS 2.00 from a fixed disk in IBM PC/XT (5160)",
     "content": "The original PC/XT shipped with a 10 MB fixed disk. That gave DOS, applications, and documents a permanent home and left the floppy drive free for exchanging files. Once DOS boots from the disk image, the familiar prompt changes to E&gt; on this preset because DOS 2.00 assigns the four floppy drives the first four letters. The IBM Xebec option ROM lets the system BIOS start DOS from a fixed disk, as on a physical XT with an IBM Fixed Disk Adapter. Use the system diskette once to partition, format, and make the fixed disk bootable. | Download GLaBIOS 0.4.2 for the XT 5160 (8088). | Obtain the PC DOS 2.00 system diskette as a 180 KiB raw image. | Get a raw 8 KiB IBM Xebec option ROM from your adapter. Make a new image with Python 3 using python3 -c \"open('xt-fixed.img', 'xb').truncate(10653696)\". | Open IBM PC/XT (5160) and select Emulator. | Select PC/XT Board → Show settings…. Browse to the BIOS under BIOS ROM, then click Save. | In PC Floppy → Show settings…, select A:, set Disk size to 180 KiB, browse to the PC DOS 2.00 system diskette, leave Write-protect image selected, and click Save. | In PC Hard Disk settings, open Connection with CPU and browse to the Option ROM. In Drive settings, select Drive 0 and 10 MB, browse to xt-fixed.img, and clear Write-protect image. | Click Save. Exit emuStudio and open IBM PC/XT (5160) again, so the adapter loads the option ROM. | In Emulator, double-click PC Display. Click Reset, then Run, and focus the monitor. | At the date and time prompts, press Enter to accept the values shown. | At A&gt;, enter FDISK. Select 1. Create DOS Partition, then enter Y to use the whole disk and make the partition active. | Leave the DOS diskette in A: and press a key when FDISK asks for it. If the machine stays at the FDISK screen, click Reset, then Run. | If DOS prompts for the date and time after the restart, press Enter at each prompt. At A&gt;, enter FORMAT E: /S. | When asked to begin formatting E:, press Enter. Wait for System transferred and the A&gt; prompt. | In PC Floppy settings, select A:, click Unmount, then click Save. | Click Reset, then Run. Focus the display and press Enter at the date and time prompts. | At E&gt;, enter ECHO PERSISTED &gt; E:\\PERSIST.TXT. Exit emuStudio and open IBM PC/XT (5160) again. In Emulator, double-click PC Display and click Run. | Press Enter at the date and time prompts. At E&gt;, enter TYPE E:\\PERSIST.TXT and check for PERSISTED. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-pc-dos-200-from-a-fixed-disk-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-pc-dos-200-from-a-fixed-disk-in-ibm-pcxt-5160"
-  },"622": {
+  },"604": {
     "doc": "Original software",
     "title": "How to run MS-DOS 3.30 in IBM PC/XT (5160)",
     "content": "MS-DOS 3.30 is a 1987 release that still runs on the XT’s 8088. It added extended partitions, so a larger fixed disk could hold several DOS drive letters. The companion diskette also includes XCOPY, which can copy a directory and its subdirectories in one command, and the GW-BASIC interpreter. Microsoft’s MS-DOS 3.3 reference . The BIOS boots the system diskette from drive A. Keep the companion diskette handy when a program needs a file from it. | Download GLaBIOS 0.4.2 for the XT 5160 (8088). | Obtain the MS-DOS 3.30 system diskette as a 360 KiB raw image. | Open IBM PC/XT (5160) and select Emulator. | Select PC/XT Board → Show settings…. Browse to the BIOS under BIOS ROM, then click Save. | In PC Floppy → Show settings…, select A:, set Disk size to 360 KiB, browse to the MS-DOS 3.30 system diskette, leave Write-protect image selected, and click Save. | In Emulator, double-click PC Display. Click Reset, then Run, and focus the monitor. | At the date and time prompts, press Enter to accept the values shown. | At A&gt;, enter VER and check for version 3.30. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-ms-dos-330-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-ms-dos-330-in-ibm-pcxt-5160"
-  },"623": {
+  },"605": {
     "doc": "Original software",
     "title": "How to run Snake in IBM PC/XT (5160)",
     "content": "Snake starts you with three segments and a star to collect. The snake keeps moving between turns, so you have to plan an exit before reaching a wall or curling back towards your tail. Each star adds a segment, and reaching 32 wins the round. The bundled 8086 example draws the whole playfield with colored characters in CGA text mode. The editor compiles the source, and Load to memory places it in RAM, where it starts. The game reads the XT keyboard and draws to CGA directly, so it can start without booting DOS. | Open IBM PC/XT (5160). Use the preset’s CGA display. | Copy examples/ibm-pc-xt/snake.asm from the emuStudio installation to a writable folder and open the copy in the Source code editor. | Click Compile, then click Load to memory in the Compiler output panel. The panel shows Loaded to memory. | Switch to Emulator, double-click PC Display, and click Run. Click inside the monitor to give it keyboard focus. | Press Space to start. Steer with W, A, S, D, or the arrow keys. | Eat the stars to reach a length of 32. Press Esc to quit. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-snake-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-snake-in-ibm-pcxt-5160"
-  },"624": {
+  },"606": {
     "doc": "Original software",
     "title": "How to run Digits in IBM PC/XT (5160)",
     "content": "Christian Charon’s sliding puzzle brings the rules of Threes! to the XT’s four-color CGA screen. Each move shifts the tiles together. A 1 and a 2 make 3, while pairs of equal tiles from 3 upward double in value. The next tile enters from the edge the board moved away from, so the preview gives you a chance to plan a merge. The author’s rules and controls . Boot MS-DOS 3.30 in drive A and run the game from a second diskette in drive B. The game uses CGA graphics and saves scores and settings to its own diskette. | Download DIGITS.EXE from the author’s repository. | Create a 360 KiB transfer diskette named digits.img and copy DIGITS.EXE onto it with mcopy -i digits.img DIGITS.EXE ::/. | Download GLaBIOS 0.4.2 for the XT 5160 (8088). | Obtain the MS-DOS 3.30 system diskette as a 360 KiB raw image. | Open IBM PC/XT (5160) and select Emulator. | Select PC/XT Board → Show settings…. Browse to the BIOS under BIOS ROM, then click Save. | In PC Floppy → Show settings…, select A:, set Disk size to 360 KiB, browse to the MS-DOS 3.30 system diskette, leave Write-protect image selected, and click Save. | In PC Floppy settings, select B:, set Disk size to 360 KiB, and browse to digits.img. Clear Write-protect image and click Save. | In Emulator, double-click PC Display. Click Reset, then Run, and focus the monitor. | At the date and time prompts, press Enter to accept the values shown. | At A&gt;, enter B:, then DIGITS. | Select New Game and press Enter. Use the arrow keys to slide tiles and Esc to return to the menu. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-digits-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-digits-in-ibm-pcxt-5160"
-  },"625": {
+  },"607": {
     "doc": "Original software",
     "title": "How to run DEBUG in IBM PC/XT (5160)",
     "content": "DEBUG is the PC DOS machine-code debugger. Its single-letter commands let you inspect registers, display memory, and execute one instruction at a time. The R display below shows the current register values beside the decoded instruction at the address where execution would resume. DEBUG can also assemble short instructions you type at its prompt. Microsoft’s DEBUG reference . PC DOS starts from drive A. Its companion diskette in drive B supplies DEBUG, the same way a two-drive XT loads a utility from a second diskette. | Download GLaBIOS 0.4.2 for the XT 5160 (8088). | Obtain the PC DOS 2.00 system diskette as a 180 KiB raw image. | Obtain the PC DOS 2.00 companion diskette as a 180 KiB raw image. | Open IBM PC/XT (5160) and select Emulator. | Select PC/XT Board → Show settings…. Browse to the BIOS under BIOS ROM, then click Save. | In PC Floppy → Show settings…, select A:, set Disk size to 180 KiB, browse to the PC DOS 2.00 system diskette, leave Write-protect image selected, and click Save. | In PC Floppy settings, select B:, set Disk size to 180 KiB, and browse to PC DOS 2.00 companion diskette. Keep Write-protect image selected and click Save. | In Emulator, double-click PC Display. Click Reset, then Run, and focus the monitor. | At the date and time prompts, press Enter to accept the values shown. | At A&gt;, enter B:DEBUG. At the - prompt, enter R to show the registers. | Enter Q to return to DOS. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-debug-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-debug-in-ibm-pcxt-5160"
-  },"626": {
+  },"608": {
     "doc": "Original software",
     "title": "How to run Turbo Pascal 3.02 in IBM PC/XT (5160)",
     "content": "Borland’s Turbo Pascal combines an editor and compiler in a single DOS program. Version 3.02 dates to September 1986. It can compile a program straight into memory for a quick run, or save it as a DOS .COM file. The editor below shows how little code is needed to print a greeting. Embarcadero’s Turbo Pascal release history . Start PC DOS from drive A and run Turbo Pascal from a writable diskette in drive B. The second diskette holds the editor, compiler, and source files, just as it would on a two-drive XT. | Download and extract Borland’s Turbo Pascal 3.02 archive. | Save a plain-text file named HELLO.PAS in the extracted folder. Enter program Greeting; begin Writeln('Hello from Turbo Pascal!'); end. | Create a 360 KiB transfer diskette named pascal.img. From the extracted folder, run mcopy -i /path/to/pascal.img * ::/. | Download GLaBIOS 0.4.2 for the XT 5160 (8088). | Obtain the PC DOS 2.00 system diskette as a 180 KiB raw image. | Open IBM PC/XT (5160) and select Emulator. | Select PC/XT Board → Show settings…. Browse to the BIOS under BIOS ROM, then click Save. | In PC Floppy → Show settings…, select A:, set Disk size to 180 KiB, browse to the PC DOS 2.00 system diskette, leave Write-protect image selected, and click Save. | In PC Floppy settings, select B:, set Disk size to 360 KiB, and browse to pascal.img. Clear Write-protect image and click Save. | In Emulator, double-click PC Display. Click Reset, then Run, and focus the monitor. | At the date and time prompts, press Enter to accept the values shown. | At A&gt;, enter B:, then TURBO. Press N if asked to include error messages. | Press W, type HELLO.PAS, and press Enter. Press E to open the editor. | Press Ctrl+K, then D to return to the menu. Press R to run the program. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-turbo-pascal-302-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-turbo-pascal-302-in-ibm-pcxt-5160"
-  },"627": {
+  },"609": {
     "doc": "Original software",
     "title": "How to run GW-BASIC in IBM PC/XT (5160)",
     "content": "Microsoft’s GW-BASIC lets you try a calculation at the Ok prompt, then turn it into a program by giving its lines numbers. Retyping an existing line number replaces that line, so you can change the program without leaving the interpreter. The example prints a table of squares with a loop. The same interpreter can draw on the CGA screen and play notes through the PC speaker. Microsoft’s original 1983 GW-BASIC source . The GW-BASIC executable contains the interpreter. Boot MS-DOS from drive A and load it from the companion diskette in drive B. | Download GLaBIOS 0.4.2 for the XT 5160 (8088). | Obtain the MS-DOS 3.30 system diskette as a 360 KiB raw image. | Obtain the MS-DOS 3.30 companion diskette as a 360 KiB raw image. | Open IBM PC/XT (5160) and select Emulator. | Select PC/XT Board → Show settings…. Browse to the BIOS under BIOS ROM, then click Save. | In PC Floppy → Show settings…, select A:, set Disk size to 360 KiB, browse to the MS-DOS 3.30 system diskette, leave Write-protect image selected, and click Save. | In PC Floppy settings, select B:, set Disk size to 360 KiB, and browse to MS-DOS 3.30 companion diskette. Keep Write-protect image selected and click Save. | In Emulator, double-click PC Display. Click Reset, then Run, and focus the monitor. | At the date and time prompts, press Enter to accept the values shown. | At A&gt;, enter B:GWBASIC. | At Ok, enter 10 FOR I=1 TO 5, 20 PRINT I;I*I, and 30 NEXT I on separate lines. | Enter RUN to see the squares. Enter SYSTEM to return to DOS. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-gw-basic-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-gw-basic-in-ibm-pcxt-5160"
-  },"628": {
+  },"610": {
     "doc": "Original software",
     "title": "How to run Lotus 1-2-3 Release 1A in IBM PC/XT (5160)",
     "content": "Lotus 1-2-3 combines a spreadsheet, charts, and tools for sorting or finding records. The same sheet can hold a budget and supply values for a chart. Pressing the slash key opens the command menu. The screen below shows a formula in A3 that uses the values in A1 and A2. Lotus’s original command reference . Boot PC DOS from drive A and run the spreadsheet from the PCjs System diskette in drive B. This archived edition starts from B because its executable omits the original disk’s copy-protection check. | Download GLaBIOS 0.4.2 for the XT 5160 (8088). | Obtain the PC DOS 2.00 system diskette as a 180 KiB raw image. | Obtain the Lotus 1-2-3 Release 1A System diskette as a 320 KiB raw image. | Open IBM PC/XT (5160) and select Emulator. | Select PC/XT Board → Show settings…. Browse to the BIOS under BIOS ROM, then click Save. | In PC Floppy → Show settings…, select A:, set Disk size to 180 KiB, browse to the PC DOS 2.00 system diskette, leave Write-protect image selected, and click Save. | In PC Floppy settings, select B:, set Disk size to 320 KiB, and browse to Lotus 1-2-3 Release 1A System diskette. Keep Write-protect image selected and click Save. | In Emulator, double-click PC Display. Click Reset, then Run, and focus the monitor. | At the date and time prompts, press Enter to accept the values shown. | At A&gt;, enter B:, then 123. Press Enter at the title screen. | In A1, type 12 and press Enter. Press Down to move to A2, type 34, and press Enter. | Press Down to move to A3, type +A1+A2, and press Enter. Check for 46. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-lotus-1-2-3-release-1a-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-lotus-1-2-3-release-1a-in-ibm-pcxt-5160"
-  },"629": {
+  },"611": {
     "doc": "Original software",
     "title": "How to run EDLIN in IBM PC/XT (5160)",
     "content": "EDLIN edits plain-text files through commands at an asterisk prompt. List a range of numbered lines, insert text at a particular line, or replace individual lines. The PC DOS 2.00 copy takes less than 5 KiB on the system diskette. It is enough to write a note like the one below or edit a startup file such as AUTOEXEC.BAT. Microsoft’s EDLIN reference . Run EDLIN from the PC DOS system diskette. Use a second, writable diskette for the file you edit, as you would on a two-drive XT. | Create a blank 360 KiB transfer diskette named notes.img. | Download GLaBIOS 0.4.2 for the XT 5160 (8088). | Obtain the PC DOS 2.00 system diskette as a 180 KiB raw image. | Open IBM PC/XT (5160) and select Emulator. | Select PC/XT Board → Show settings…. Browse to the BIOS under BIOS ROM, then click Save. | In PC Floppy → Show settings…, select A:, set Disk size to 180 KiB, browse to the PC DOS 2.00 system diskette, leave Write-protect image selected, and click Save. | In PC Floppy settings, select B:, set Disk size to 360 KiB, and browse to notes.img. Clear Write-protect image and click Save. | In Emulator, double-click PC Display. Click Reset, then Run, and focus the monitor. | At the date and time prompts, press Enter to accept the values shown. | At A&gt;, enter EDLIN B:NOTE.TXT. At *, enter I, then type Welcome to the PC/XT! and press Enter. | Press Ctrl+C to leave insert mode, then enter 1L to list line 1. | Enter E to save the file and exit. At A&gt;, enter TYPE B:NOTE.TXT to check the saved text. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-edlin-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-edlin-in-ibm-pcxt-5160"
-  },"630": {
+  },"612": {
     "doc": "Original software",
     "title": "How to run FDISK in IBM PC/XT (5160)",
     "content": "FDISK sets aside space for DOS by recording the partition’s location and size in the disk’s partition table. The active flag tells the boot code which partition to try. On an empty disk, the PC DOS 2.00 menu can give the entire drive to DOS and mark the new partition active in one operation. Start FDISK from the PC DOS system diskette. The Xebec option ROM gives DOS access to the attached fixed disk image. | Download GLaBIOS 0.4.2 for the XT 5160 (8088). | Obtain the PC DOS 2.00 system diskette as a 180 KiB raw image. | Get a raw 8 KiB IBM Xebec option ROM from your adapter. Make a new image with Python 3 using python3 -c \"open('xt-fixed.img', 'xb').truncate(10653696)\". | Open IBM PC/XT (5160) and select Emulator. | Select PC/XT Board → Show settings…. Browse to the BIOS under BIOS ROM, then click Save. | In PC Floppy → Show settings…, select A:, set Disk size to 180 KiB, browse to the PC DOS 2.00 system diskette, leave Write-protect image selected, and click Save. | In PC Hard Disk settings, open Connection with CPU and browse to the Option ROM. In Drive settings, select Drive 0 and 10 MB, browse to xt-fixed.img, and clear Write-protect image. | Click Save. Exit emuStudio and open IBM PC/XT (5160) again, so the adapter loads the option ROM. | In Emulator, double-click PC Display. Click Reset, then Run, and focus the monitor. | At the date and time prompts, press Enter to accept the values shown. | At A&gt;, enter FDISK. Select 1. Create DOS Partition, then enter Y to use the whole disk and make the partition active. | Leave the DOS diskette in A: and press a key when FDISK asks for it. If the machine stays at the FDISK screen, click Reset, then Run. | Continue with FORMAT to prepare the partition for files. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-fdisk-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-fdisk-in-ibm-pcxt-5160"
-  },"631": {
+  },"613": {
     "doc": "Original software",
     "title": "How to run FORMAT in IBM PC/XT (5160)",
     "content": "FORMAT gives a DOS partition a root directory and a file allocation table, which DOS uses to keep track of the space occupied by each file. The /S switch also transfers the files needed to start DOS from the disk. The final report shows how much space the newly formatted drive has and how much the system files occupy. Run FORMAT from the PC DOS system diskette after FDISK creates the partition. Keep the same diskette and fixed disk attached. | Finish FDISK and restart from the PC DOS system diskette in A:. | If DOS prompts for the date and time after the restart, press Enter at each prompt. At A&gt;, enter FORMAT E: /S. | When asked to begin formatting E:, press Enter. Wait for System transferred and the A&gt; prompt. | At A&gt;, enter DIR E: to check for COMMAND.COM. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-format-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-format-in-ibm-pcxt-5160"
-  },"632": {
+  },"614": {
     "doc": "Original software",
     "title": "How to run Calculator in IBM PC/XT (5160)",
     "content": "The bundled calculator takes two whole numbers from 0 to 255 and evaluates one operation. It accepts spaces around the operator, so 12 * 34 gives the same answer as 12*34. The inputs fit in one byte each, but multiplication can produce a result as large as 65,025. Division keeps only the whole-number quotient, so 17 / 5 gives 3. The editor compiles the program, and Load to memory places it in RAM. It reads the XT keyboard and writes to CGA directly, so it can run without booting DOS. | Open IBM PC/XT (5160). Use the preset’s CGA display. | Copy examples/ibm-pc-xt/calculator.asm from the emuStudio installation to a writable folder and open the copy in the Source code editor. | Click Compile, then click Load to memory in the Compiler output panel. The panel shows Loaded to memory. | Switch to Emulator, double-click PC Display, and click Run. Click inside the monitor to give it keyboard focus. | Type 5-7 and press Enter. Check for Result: -2. | Use Backspace to edit the input or Esc to cancel. Click Reset, then Run, for another calculation. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-calculator-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-calculator-in-ibm-pcxt-5160"
-  },"633": {
+  },"615": {
     "doc": "Original software",
     "title": "How to run Reverse Text in IBM PC/XT (5160)",
     "content": "This assembly demo reads up to 60 characters and prints them in reverse order. It flips the whole line, including its spaces and punctuation. For example, A B! comes back as !B A. The CGA screen shows both lines, so you can see exactly what changed. The editor compiles the example, and Load to memory places it in RAM. The program displays its own prompt on CGA and reads keystrokes directly from the XT keyboard. | Open IBM PC/XT (5160). Use the preset’s CGA display. | Copy examples/ibm-pc-xt/reverse_text.asm from the emuStudio installation to a writable folder and open the copy in the Source code editor. | Click Compile, then click Load to memory in the Compiler output panel. The panel shows Loaded to memory. | Switch to Emulator, double-click PC Display, and click Run. Click inside the monitor to give it keyboard focus. | Type Hello and press Enter. Check for olleH. | Use Backspace to edit the input or Esc to cancel. Click Reset, then Run, for another line. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-reverse-text-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-reverse-text-in-ibm-pcxt-5160"
-  },"634": {
+  },"616": {
     "doc": "Original software",
     "title": "How to run Max Character Count in IBM PC/XT (5160)",
     "content": "This assembly example finds the most frequent character in a line of up to 60 characters and reports how often it occurs. Spaces and punctuation count too, and uppercase and lowercase letters count separately. If two characters tie, the one that appeared first wins. For example, baba reports b with a count of 2. The editor compiles the program, and Load to memory places it in RAM. The program handles input from the XT keyboard and displays the result directly on CGA. | Open IBM PC/XT (5160). Use the preset’s CGA display. | Copy examples/ibm-pc-xt/max_char_count.asm from the emuStudio installation to a writable folder and open the copy in the Source code editor. | Click Compile, then click Load to memory in the Compiler output panel. The panel shows Loaded to memory. | Switch to Emulator, double-click PC Display, and click Run. Click inside the monitor to give it keyboard focus. | Type banana and press Enter. Check for character a with a count of 3. | Use Backspace to edit the input or Esc to cancel. Click Reset, then Run, for another line. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-max-character-count-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-max-character-count-in-ibm-pcxt-5160"
-  },"635": {
+  },"617": {
     "doc": "Original software",
     "title": "How to run Hello from emuStudio in IBM PC/XT (5160)",
     "content": "This short 8086 program clears the CGA screen and prints a yellow greeting on a blue background. The entire program fits in a 512-byte boot sector, including the two bytes that mark the end of the sector as bootable. It makes a simple test diskette because the greeting appears as soon as the program starts, with no operating system to load. The editor can compile the program and load it straight into RAM at 7C00h. On a physical XT, the BIOS reads a boot sector into that address from drive A. Mount a diskette image to try that route in emuStudio. Run from the editor . | Save the following as hello.asm in a writable folder. ORG 7C00h start: cli xor ax, ax mov ds, ax mov ss, ax mov sp, 7C00h mov dx, 3D8h mov al, 09h ; Enable 80-column CGA text. out dx, al mov ax, 0B800h mov es, ax xor di, di mov cx, 80*25 mov ax, 0720h cld rep stosw mov di, (12*80 + 29) * 2 mov si, offset msg mov ah, 1Eh ; Yellow text on blue. print: lodsb cmp al, 0 je done stosw jmp print done: hlt jmp done msg db 'Hello from emuStudio!', 0 db 510 - ($ - start) dup (0) dw 0AA55h . | Open IBM PC/XT (5160) with the preset’s CGA display. | Open hello.asm in the Source code editor and click Compile. The Compiler output panel shows hello.hex · Entry point 0x7C00. | Click Load to memory. The panel shows Loaded to memory, and the CPU will start at 7C00h. | In Emulator, double-click PC Display and click Run. Check for Hello from emuStudio!. | . Boot from a diskette . | Save hello.asm from the preceding example. From the emuStudio installation, run bin/as-8086 /path/to/hello.asm (Windows launcher bin\\as-8086.bat). Or use the editor to produce hello.hex. | In the folder containing hello.hex, use GNU binutils and Python 3 to put the 512-byte boot sector at the start of a new 360 KiB image. objcopy -I ihex -O binary hello.hex hello.bin python3 -c \"from pathlib import Path; data = Path('hello.bin').read_bytes(); assert len(data) == 512; f = open('hello.img', 'xb'); f.write(data); f.truncate(368640); f.close()\" . | Download GLaBIOS 0.4.2 for the XT 5160 (8088). | If you used Load to memory in this session, exit emuStudio first. Until you exit, Reset starts the CPU at the loaded entry point 7C00h instead of the BIOS. Open IBM PC/XT (5160) and select Emulator. | In PC/XT Board → Show settings…, browse to the BIOS under BIOS ROM and click Save. | In PC Floppy settings, select A: and 360 KiB, browse to hello.img, keep Write-protect image selected, and click Save. | Double-click PC Display. Click Reset, then Run, and check for the greeting after the BIOS finishes its self-test. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-hello-from-emustudio-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-hello-from-emustudio-in-ibm-pcxt-5160"
-  },"636": {
+  },"618": {
     "doc": "Original software",
     "title": "How to run GLaBIOS in IBM PC/XT (5160)",
     "content": "GLaBIOS is a modern, open-source replacement for the PC/XT system BIOS. Its color startup screen reports the processor, memory, display adapter, and detected drives before it starts a bootable disk. It even lists the serial and parallel port addresses, which can help when setting up older software. GLaBIOS project documentation . A physical XT starts from a ROM chip. Set the GLaBIOS file as the motherboard system ROM in emuStudio to start the same way. | Download GLaBIOS 0.4.2 for the XT 5160 (8088). | Obtain the PC DOS 2.00 system diskette as a 180 KiB raw image. | Open IBM PC/XT (5160) and select Emulator. | Select PC/XT Board → Show settings…. Browse to the BIOS under BIOS ROM, then click Save. | In PC Floppy → Show settings…, select A:, set Disk size to 180 KiB, browse to the PC DOS 2.00 system diskette, leave Write-protect image selected, and click Save. | In Emulator, double-click PC Display. Click Reset, then Run, and focus the monitor. | Watch the GLaBIOS startup screen for the memory check and detected drives. | At the date and time prompts, press Enter to accept the values shown. | Check for the PC DOS prompt A&gt;. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-glabios-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-glabios-in-ibm-pcxt-5160"
-  },"637": {
+  },"619": {
     "doc": "Original software",
     "title": "How to run IBM PC/XT BIOS in IBM PC/XT (5160)",
     "content": "IBM’s original 5160 firmware, such as the November 8, 1982 revision, shows a running memory count during the power-on self-test. A cold start can spend about a minute on that count. The firmware then looks for a boot disk, and an original XT with neither a bootable diskette nor a bootable fixed disk can fall back to Cassette BASIC in ROM. IBM’s PC Internals course notes . Set a ROM dump from a physical XT as the motherboard’s system ROM. At reset, the virtual XT starts the BIOS and uses it to read the diskette in drive A. | Get a raw IBM 5160 BIOS image from your hardware, such as the November 8, 1982 revision. | Obtain the PC DOS 2.00 system diskette as a 180 KiB raw image. | Open IBM PC/XT (5160) and select Emulator. | Select PC/XT Board → Show settings…. Browse to the BIOS under BIOS ROM, then click Save. | In PC Floppy → Show settings…, select A:, set Disk size to 180 KiB, browse to the PC DOS 2.00 system diskette, leave Write-protect image selected, and click Save. | In Emulator, double-click PC Display. Click Reset, then Run, and focus the monitor. | Wait for the memory count to finish. | At the date and time prompts, press Enter to accept the values shown. | At A&gt;, enter VER to confirm that PC DOS started. | . Prepare BIOS and disk images . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#how-to-run-ibm-pcxt-bios-in-ibm-pcxt-5160",
     "relUrl": "/ibmpcxt/software#how-to-run-ibm-pcxt-bios-in-ibm-pcxt-5160"
-  },"638": {
+  },"620": {
     "doc": "Original software",
     "title": "Get the BIOS and system diskette",
     "content": ". | Download the GLaBIOS ROM for an 8088-based XT 5160 or use a ROM dump from an original IBM PC/XT. The motherboard accepts raw BIOS files of 8, 16, 32, 40, or 64 KiB. | To skip the BIOS ROM setting, name the file xt-bios.bin and place it in the directory where you start emuStudio. The preset loads that file by default. | Use legally obtained diskette images. Extract compressed downloads and convert any PCjs JSON disk to a raw IMG file with PCjs DiskImage. In a PCjs checkout, for example, run node tools/diskimage/diskimage.js /path/to/PCDOS200-DISK1.json pcdos200.img. | Match the file length to a supported floppy size. A 180 KiB diskette is 184,320 bytes and a 360 KiB diskette is 368,640 bytes. | . Mount a software diskette . | Boot DOS from A: or from your fixed disk. | Select PC Floppy and click Show settings…. Select B:, set Disk size, and click Browse… to select the image. Keep Write-protect image selected unless the program needs to write to the diskette. | Click Save and click inside the monitor. Enter B: and DIR to check the diskette, then start the program. | To boot from a software diskette, mount it in A: and click Reset, then Run. | . Put loose files on a transfer diskette . | Use Python 3 and GNU Mtools on the host. Create a 360 KiB FAT12 diskette using a new filename. python3 -c \"open('transfer.img', 'xb').truncate(368640)\" mformat -i transfer.img -f 360 :: . | Copy the program and its data files onto the image with mcopy. Retain the archive’s directory structure and use DOS filenames of up to eight characters plus a three-character extension. | Run mdir -i transfer.img ::/ to check the files, then mount the diskette in B:. Unmount it before editing it again on the host. | . Put loose files on a fixed disk image . | Prepare a fixed disk, then exit emuStudio to release the image. | On Linux, run fdisk -l xt-fixed.img. Multiply the partition’s Start sector by 512 to get the byte offset. Replace 512 in the commands below with your offset. | Use GNU Mtools to make a DOS directory and copy the program into it. These commands use Digits as an example. mmd -i xt-fixed.img@@512 ::/DIGITS mcopy -i xt-fixed.img@@512 DIGITS.EXE ::/DIGITS/ mdir -i xt-fixed.img@@512 ::/DIGITS/ . | Boot from the fixed disk. At E&gt;, enter CD \\DIGITS and then DIGITS. | To copy from a transfer diskette in DOS, mount it in B: and use MD E:\\DIGITS and COPY B:\\DIGITS.EXE E:\\DIGITS\\DIGITS.EXE. | . Find the bundled examples ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#get-the-bios-and-system-diskette",
     "relUrl": "/ibmpcxt/software#get-the-bios-and-system-diskette"
-  },"639": {
+  },"621": {
     "doc": "Original software",
     "title": "Run a bundled assembly example",
     "content": ". | Snake | Calculator | Reverse Text | Max Character Count | . PC/XT automation and scripted keystrokes · 8086 assembler reference . Troubleshooting ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#run-a-bundled-assembly-example",
     "relUrl": "/ibmpcxt/software#run-a-bundled-assembly-example"
-  },"640": {
+  },"622": {
     "doc": "Original software",
     "title": "Troubleshoot common problems",
     "content": "| Symptom | What to check | . | The monitor stays blank after Run. | Check BIOS ROM in the PC/XT Board settings, then click Reset and Run. Give the original IBM BIOS about a minute for a cold-start memory check. | . | Save rejects the system ROM. | Use a raw BIOS file of 8, 16, 32, 40, or 64 KiB. | . | Save reports the expected image length. | Choose the matching floppy size or fixed-disk size. | . | The BIOS runs but DOS does not start. | Mount a bootable system diskette in A:. | . | Typing does nothing. | Click inside the monitor. | . | The date returns to 1 January 1980. | The XT has no battery-backed clock. Enter the date and time at startup if you need accurate timestamps. | . | Fixed-disk utilities cannot see the disk. | Check Option ROM and Disk size in the PC Hard Disk settings, then exit emuStudio and open the computer again. | . | Accessing C: gives a sector error on PC DOS 2.00. | Use E: for the first fixed disk. The preset reserves A: through D: for diskettes. | . | Reset starts the program you loaded with Load to memory. | Exit emuStudio and open the computer again to return to BIOS startup. | . ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software#troubleshoot-common-problems",
     "relUrl": "/ibmpcxt/software#troubleshoot-common-problems"
-  },"641": {
+  },"623": {
     "doc": "Original software",
     "title": "Original software",
     "content": " ",
     "url": "https://www.emustudio.net/documentation/user/ibmpcxt/software",
     "relUrl": "/ibmpcxt/software"
+  },"624": {
+    "doc": "Original software",
+    "title": "Original software for Random Access Machine (RAM)",
+    "content": "These assembly-language examples demonstrate register operations, jumps, and sequential input and output on the abstract RAM model. | Bundled RAM program sources | Cook and Reckhow’s original RAM model and example algorithms | . Select category Select category Select software Select software ",
+    "url": "https://www.emustudio.net/documentation/user/ram/software#original-software-for-random-access-machine-ram",
+    "relUrl": "/ram/software#original-software-for-random-access-machine-ram"
+  },"625": {
+    "doc": "Original software",
+    "title": "How to run Factorial in Random Access Machine (RAM)",
+    "content": "The bundled RAM program computes the factorial of the first input symbol. Compile the program, then load the instructions into program memory. RAM reads the supplied input from its input tape. | Open Random Access Machine (RAM) from the computer chooser. | Open examples/ram/factorial.ram and click Save &amp; Compile source file. | Click Load to memory. | In Emulator, click Run. | Open the output tape and read 40320 for the supplied input 8. | . More programs and automation . ",
+    "url": "https://www.emustudio.net/documentation/user/ram/software#how-to-run-factorial-in-random-access-machine-ram",
+    "relUrl": "/ram/software#how-to-run-factorial-in-random-access-machine-ram"
+  },"626": {
+    "doc": "Original software",
+    "title": "Original software",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/ram/software",
+    "relUrl": "/ram/software"
+  },"627": {
+    "doc": "Original software",
+    "title": "Original software for Random-Access Stored Program (RASP)",
+    "content": "Use these assembly programs to explore a machine where instructions and data share memory. Read inputs and results on the attached tapes. | Bundled RASP program sources | Elgot and Robinson’s original RASP model and programming examples | . Select category Select category Select software Select software ",
+    "url": "https://www.emustudio.net/documentation/user/rasp/software#original-software-for-random-access-stored-program-rasp",
+    "relUrl": "/rasp/software#original-software-for-random-access-stored-program-rasp"
+  },"628": {
+    "doc": "Original software",
+    "title": "How to run Factorial in Random-Access Stored Program (RASP)",
+    "content": "The bundled RASP program computes a factorial using shared program and data memory. This program reads the number from the input tape. Add the tape contents to the source before compiling. | Open Random-Access Stored Program (RASP) from the computer chooser. | Open a copy of examples/rasp/factorial.rasp. Insert &lt;input&gt; 5 before org 5. | Click Save &amp; Compile source file, then Load to memory. | In Emulator, click Run. | Open the output tape and read 120. | . More programs and automation . ",
+    "url": "https://www.emustudio.net/documentation/user/rasp/software#how-to-run-factorial-in-random-access-stored-program-rasp",
+    "relUrl": "/rasp/software#how-to-run-factorial-in-random-access-stored-program-rasp"
+  },"629": {
+    "doc": "Original software",
+    "title": "Original software",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/rasp/software",
+    "relUrl": "/rasp/software"
+  },"630": {
+    "doc": "Original software",
+    "title": "Original software for Space Invaders",
+    "content": "Load the four original arcade ROM images to play the game. The assembly example exercises the same display and controls. | Midway cabinet and board documentation | MAME’s Space Invaders ROM names and checksums | emuStudio assembly examples | . Select category Select category Select software Select software ",
+    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/software#original-software-for-space-invaders",
+    "relUrl": "/spaceinvaders/software#original-software-for-space-invaders"
+  },"631": {
+    "doc": "Original software",
+    "title": "How to run Space Invaders in Space Invaders",
+    "content": "The original arcade shooter uses four Intel 8080 program ROMs. Load each 2 KiB ROM into the same address range used by the original arcade board. The display device supplies the interrupts and game controls. | Use legally obtained copies of invaders.h, invaders.g, invaders.f, and invaders.e. | With the virtual computer closed, set memorySize = 65536, banksCount = 1, and commonBoundary = 0 in [MEMORY.settings] in config/SpaceInvaders.toml. | Set imageName0 through imageName3 to your four ROM paths in order. Set imageAddress0 through imageAddress3 to 0, 2048, 4096, and 6144. | Open Space Invaders and then Space Invaders Display. Click Reset, then Run. | Focus the display, press C to insert a coin, and press 1 to start. Move with the arrow keys and fire with Space. | . Detailed setup, more programs, and troubleshooting ",
+    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/software#how-to-run-space-invaders-in-space-invaders",
+    "relUrl": "/spaceinvaders/software#how-to-run-space-invaders-in-space-invaders"
+  },"632": {
+    "doc": "Original software",
+    "title": "Getting started",
+    "content": "emuStudio does not distribute the copyrighted arcade ROMs. Supply legally obtained copies of the four binary images: . | ROM file | Load address | Size | . | invaders.h | 0000h (0) | 2048 bytes | . | invaders.g | 0800h (2048) | 2048 bytes | . | invaders.f | 1000h (4096) | 2048 bytes | . | invaders.e | 1800h (6144) | 2048 bytes | . Configure the ROMs . | Close the virtual computer before editing config/SpaceInvaders.toml. | In [MEMORY.settings], use one 64 KiB bank with memorySize = 65536, banksCount = 1, and commonBoundary = 0. The game needs the full 8080 address space, including addresses beyond the framebuffer. | Uncomment the imageName and imageAddress lines by removing their leading #. Set each imageName to the path of its ROM file. Absolute paths avoid dependence on the launch directory. Keep the addresses shown below and leave the four images assigned to bank 0. | . The image settings belong inside the existing [MEMORY.settings] section; do not add a second section with that name: . imageName0 = \"/path/to/roms/invaders.h\" imageAddress0 = 0 imageName1 = \"/path/to/roms/invaders.g\" imageAddress1 = 2048 imageName2 = \"/path/to/roms/invaders.f\" imageAddress2 = 4096 imageName3 = \"/path/to/roms/invaders.e\" imageAddress3 = 6144 . Replace /path/to/roms/ with your directory. On Windows, TOML literal strings such as imageName0 = 'C:\\roms\\invaders.h' can be used for paths containing backslashes. Keep the template’s ROMfrom and ROMto settings, which protect ROM from writes by the emulated CPU. Start playing . | Launch emuStudio and choose Space Invaders in the computer chooser, or run ./emuStudio -cf config/SpaceInvaders.toml from the installation directory. | Select the Emulator tab and double-click spaceinvaders-display in the device list to open the game window. | Choose Reset, then Run in the execution toolbar. The ROMs are already loaded; no source compilation is needed to play. | Focus the game window, press and release C to insert a coin, then press 1 to start a one-player game. | Use the arrow keys to move and Space to fire. Use Pause and Run in the main window to pause and resume. | . ",
+    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/software#getting-started",
+    "relUrl": "/spaceinvaders/software#getting-started"
+  },"633": {
+    "doc": "Original software",
+    "title": "Troubleshooting",
+    "content": "| Symptom | What to check | . | Space Invaders is missing from the chooser | Check that the installation includes config/SpaceInvaders.toml and the display plugin. | . | Blank display or game does not start | Check that all four ROM settings are uncommented, the paths exist, and the files have the sizes and addresses listed above. Reopen the virtual computer, then Reset and Run. | . | Game stops during the attract screen | Check that memorySize is 65536, rather than 16384. | . | Keys do nothing | Focus the display window, check that the CPU is running, and insert a coin before starting. | . | Display settings have no effect | Click Save in the display settings. If you edited the computer config file directly, close and reopen the virtual computer. | . | Device initialization fails | Keep the template’s connections to both CPU and memory. In a custom schema, CPU ports 1–5 must be free. | . ",
+    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/software#troubleshooting",
+    "relUrl": "/spaceinvaders/software#troubleshooting"
+  },"634": {
+    "doc": "Original software",
+    "title": "Example: draw and read Fire",
+    "content": "This program clears the framebuffer, draws a vertical line at column 112, and lights the upper-left pixel while Space is held. It starts at 2000h, in writable RAM in the bundled configuration, and leaves interrupts disabled. It does not need the arcade ROMs. | Stop the game and open a new source file in the editor. Paste the program below, compile it with as-8080, and click Load to memory. | Click Reset, then use Jump to address to set the next instruction address to 0x2000. | Open the display, click Run, then focus the display window and hold/release Space. | . org 2000h di lxi sp,2400h ; stack grows down into RAM below the framebuffer lxi h,2400h lxi b,1C00h ; clear all 7168 framebuffer bytes clear_screen: mvi m,0 inx h dcx b mov a,b ora c jnz clear_screen lxi h,3200h ; start of column 112: 2400h + 112 * 32 mvi b,32 draw_column: mvi m,0FFh inx h dcr b jnz draw_column poll_fire: in 1 ani 10h jz fire_released mvi a,80h ; bit 7 at 241Fh is the upper-left pixel jmp write_pixel fire_released: xra a write_pixel: sta 241Fh jmp poll_fire . The example writes the whole byte at 241Fh, clearing the other seven pixels in that byte. In a program that shares that byte with other graphics, use the read–modify–write operations instead. ",
+    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/software#example-draw-and-read-fire",
+    "relUrl": "/spaceinvaders/software#example-draw-and-read-fire"
+  },"635": {
+    "doc": "Original software",
+    "title": "Original software",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/spaceinvaders/software",
+    "relUrl": "/spaceinvaders/software"
+  },"636": {
+    "doc": "Original software",
+    "title": "Original software for Small Scale Experimental Machine (SSEM)",
+    "content": "Run reconstructions of the Manchester Baby’s original programs or try a modern example that animates its 32-word store. | Computer Conservation Society SSEM software archive | University of Manchester’s original Baby program and reconstruction notes | Bundled SSEM source programs | . Select category Select category Select software Select software ",
+    "url": "https://www.emustudio.net/documentation/user/ssem/software#original-software-for-small-scale-experimental-machine-ssem",
+    "relUrl": "/ssem/software#original-software-for-small-scale-experimental-machine-ssem"
+  },"637": {
+    "doc": "Original software",
+    "title": "How to run Store display in Small Scale Experimental Machine (SSEM)",
+    "content": "The bundled display program animates letters in the Manchester Baby’s store. The assembler writes words directly into the 32-word store. The CRT shows those words as light and dark bits. | Open SSEM (Baby) from the computer chooser. | Open examples/ssem/ssem.ssem in the source editor and click Save &amp; Compile source file. | Click Load to memory. | Open SSEM CRT under peripheral devices. | Click Run and watch the letters change on the CRT. | . Detailed setup, more programs, and troubleshooting ",
+    "url": "https://www.emustudio.net/documentation/user/ssem/software#how-to-run-store-display-in-small-scale-experimental-machine-ssem",
+    "relUrl": "/ssem/software#how-to-run-store-display-in-small-scale-experimental-machine-ssem"
+  },"638": {
+    "doc": "Original software",
+    "title": "Run a bundled example",
+    "content": ". | Open the SSEM (Baby) virtual computer. | Open a .ssem file from examples/ssem/ in your emuStudio installation. | Click Save &amp; Compile source file, then Load to memory. emuStudio loads the program into memory and resets the CPU. | Switch to Emulator and use Step forward to follow individual instructions, or Run to execute continuously. | Inspect numerical results in the memory window. For graphical examples, open the ssem-display device window. | . Recompile before a fresh run: many examples change their own instructions or overwrite their input data. The bundled source directory includes these programs. Each source file describes its inputs, results, and any timing settings. | Program | What to try | . | addition.ssem | Add two numbers and read the sum in line 31. A good first program to single-step. | . | dec-till-negative.ssem | Follow a countdown loop using a conditional skip and an indirect jump. | . | highest-factor.ssem | Explore a reconstruction of an early factor-finding program. | . | highest-common-factor.ssem | Find the highest common factor of two integers. | . | bcs-division.ssem | Perform integer division; lines 30 and 31 hold the quotient and remainder. | . | square-root.ssem | Approximate a square root by subtracting successive odd numbers. | . | primegen.ssem | Study a prime-number generator that uses self-modifying code. | . | parabola.ssem | Plot a curve in the unused bits of instruction words. | . | medclock.ssem, noodle-timer.ssem | Explore a clock and a timer. Their timing depends on execution speed. | . | ssem.ssem, the-fraj.ssem, nightmare.ssem | Watch text and picture animations in the store display. | . | virpet.ssem | Keep a virtual pet fed by changing its food supply in memory. | . First program: add two numbers . Save this as addition.ssem, then compile and run it: . 00 START 01 LDN 29 ; A = -5 02 SUB 30 ; A = -5 - 3 = -8 03 STO 31 ; Store the negative sum 04 LDN 31 ; A = 8 05 STO 31 ; Store the sum 06 STP 29 NUM 5 30 NUM 3 31 NUM 0 . When the CPU stops, the accumulator and memory line 31 contain 8. Change the values on lines 29 and 30, recompile, and run again. SSEM has no addition instruction, so the program forms a negative sum and negates it. See the assembler guide for the instruction set and source syntax. Store display example . The bundled ssem.ssem animates the text “SSEM” by changing memory words: . | Mark | Explanation | . | 1 | Store display. Each row represents a store line; lit dots show set bits in the 32-bit words. | . Play the SSEM store animation . ",
+    "url": "https://www.emustudio.net/documentation/user/ssem/software#run-a-bundled-example",
+    "relUrl": "/ssem/software#run-a-bundled-example"
+  },"639": {
+    "doc": "Original software",
+    "title": "More program sources",
+    "content": "These sources provide listings, explanations, or software collections. Programs written for other assemblers may need the changes described in the next section. | Manchester’s 1998 competition prizewinners. Listings and author notes for integer division, prime generation, a medieval clock, a parabola, Tom Kilburn’s Nightmare, and the winning noodle timer. Several have already been adapted in the bundled examples. | An Introduction to Programming the “Baby” Mark 1. A worked highest-common-factor program with an assembly listing and a binary snapshot. Its example calculates the HCF of 3,141,593 and 5,214, leaving 79 in line 30. | Neil Croft’s Technical Introduction to Programming the Baby (PDF). A beginner’s guide with addition and subtraction examples, single-stepping exercises, and a discussion of the original 1948 program. Its control-panel instructions refer to David Sharp’s simulator. | gobaby examples. Three compact assembly listings: simple_calc.asm, factor.asm, and primegen.asm. Compare their source syntax with as-ssem before compiling. | SSEM Programmer’s Reference Manual. Instruction details and examples of addition, indirect jumps, instruction modification, and counters stored in spare instruction bits. | Computer Conservation Society’s SSEM collection. Historical context and downloadable simulators. Use it to explore other implementations; their program formats and controls differ from emuStudio’s. | . ",
+    "url": "https://www.emustudio.net/documentation/user/ssem/software#more-program-sources",
+    "relUrl": "/ssem/software#more-program-sources"
+  },"640": {
+    "doc": "Original software",
+    "title": "Adapt programs for emuStudio",
+    "content": "Use the as-ssem syntax when transcribing an external listing. | Give each instruction or data word a line number from 0 to 31. Drop the colon after a snapshot row’s line number (Brendan Campbell’s integer division, Yasuaki Watanabe’s noodle timer). | Drop the standalone word count when converting a snapshot. For example, the leading 22 counts the rows that follow (Manchester’s highest-common-factor snapshot). | Use STP or HLT for a halt. Replace STOP if the source uses that spelling. CMP and SKN are accepted names for the conditional skip (Programmer’s Reference Manual, Appendix A1.1, lines 7 and 9). | Execution begins on line 1 by default. Use line START to set a different initial control line. JMP n reads the control line from memory line n, so store one less than the next line to execute (Manchester’s highest-common-factor assembly listing, lines 0 and 15). | Use NUM for decimal constants and BNUM for complete binary words. SSEM listings show the least significant bit on the left. Keep that order when copying a snapshot row. For example, 0028:10000000000000000000000000000000 becomes 28 BNUM 10000000000000000000000000000000 and stores the value 1 (John Deane’s Medieval Analog Clock, line 28, amended 1948 highest-factor snapshot, Figure 10). | Preserve all 32 bits in graphical or self-modifying programs. Spare instruction bits can hold pictures, counters, or data, so replacing a whole word with a mnemonic can change the program (Frank Hurley’s Tom Kilburn’s Nightmare). | . Compile the adapted .ssem source to produce an emuStudio .bssem image. A snapshot from another simulator, such as a text .snp file, needs conversion. If a listing executes the historical subtraction opcode 101, use the ordinary SUB opcode 001 on those instruction words (Programmer’s Reference Manual, §2.6). ",
+    "url": "https://www.emustudio.net/documentation/user/ssem/software#adapt-programs-for-emustudio",
+    "relUrl": "/ssem/software#adapt-programs-for-emustudio"
+  },"641": {
+    "doc": "Original software",
+    "title": "Original software",
+    "content": " ",
+    "url": "https://www.emustudio.net/documentation/user/ssem/software",
+    "relUrl": "/ssem/software"
   },"642": {
     "doc": "Original software",
     "title": "Original software for ZX Spectrum",
