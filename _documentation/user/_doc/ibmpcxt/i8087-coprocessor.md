@@ -82,7 +82,7 @@ The four `esc` lines of the demo decode as follows:
 | `esc 0dh, bx` | `0Dh` | `D9 EB` | `FLDPI` | Pushes π. |
 
 For example, `esc 1ch, bx` gives opcode `D8h + 3` = `DBh` and ModRM `11 100 011b` = `E3h`. The **Emulator** listing
-shows the line as `ESC DBh, BX`. [Write 8087 instructions with ESC]({{ site.baseurl }}/ibmpcxt/as-8086#write-8087-instructions-with-esc)
+shows the bytes `DB E3` as `ESC 1Ch, BX`. [Write 8087 instructions with ESC]({{ site.baseurl }}/ibmpcxt/as-8086#write-8087-instructions-with-esc)
 lists the formula for memory operands.
 
 ### Keep the wait instructions
