@@ -302,7 +302,8 @@ cylinder, head, sector ID, and sector size code. Every sector of an image has `N
 | `11h`, `19h`, `1Dh` | Scan Equal, Scan Low or Equal, Scan High or Equal | Eight parameter bytes | `80h`. |
 | Other | Not supported | None | `80h`. |
 
-Format Track writes its IDs in order. An invalid ID stops the command, and the sectors before it stay filled.
+Format Track writes its IDs in order. An invalid ID stops the command, and the sectors before it stay filled. The
+uPD765 increments `R` after each sector, so the result `R` is the `R` of the last ID plus 1.
 
 ### Sector search and sequencing
 
@@ -326,8 +327,9 @@ to `EOT`.
 ### Read a whole track
 
 Read Track starts at the index hole and returns the data of each sector in track order, from sector 1 on. After the
-last sector it continues with sector 1 again. The command ends after `EOT` sectors, at terminal count, or at the
-second index hole, which comes after two full turns of the diskette. `R` doesn't change, MT and SK are ignored, and
+last sector it continues with sector 1 again. The command ends at terminal count, or after `EOT` sectors with End of
+cylinder. The index hole doesn't end it, so an `EOT` above the number of sectors per track reads the track more than
+once. `EOT` = 0 reads 256 sectors. `R` doesn't change, MT and SK are ignored, and
 `N` sets the bytes taken from each sector: 128 for `N` = 0, 256 for `N` = 1, and 512 otherwise. A real uPD765 reads
 on past the data field for `N` above 2.
 
@@ -371,7 +373,7 @@ The status bytes report these conditions:
 | `ST0` | 4 | Equipment check on hardware. Always 0 here. |
 | `ST0` | 3 | Not ready. Always 0, because the adapter ties the READY input of the uPD765 high. |
 | `ST0` | 2, 1–0 | Head and unit. The head is 1 after a multi-track command moved to head 1. |
-| `ST1` | 7 | End of cylinder. The command transferred sector `EOT` without terminal count. |
+| `ST1` | 7 | End of cylinder. The command transferred sector `EOT`, or Read Track `EOT` sectors, without terminal count. |
 | `ST1` | 5 | Data error. Here it reports a host file I/O error. |
 | `ST1` | 4 | Overrun. Here it reports a refused DMA transfer or missing Format Track IDs. |
 | `ST1` | 2 | No data. The sector wasn't found, the image changed during the command, or a format ID doesn't fit the image. |
