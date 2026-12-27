@@ -59,6 +59,10 @@ loadScripts(document, 'script');</script>
 <li><a href="net/emustudio/emulib/application/ui/debugger/package-tree.html">net.emustudio.emulib.application.ui.debugger</a>, </li>
 <li><a href="net/emustudio/emulib/io/package-tree.html">net.emustudio.emulib.io</a>, </li>
 <li><a href="net/emustudio/emulib/io/audio/package-tree.html">net.emustudio.emulib.io.audio</a>, </li>
+<li><a href="net/emustudio/emulib/io/cpmfs/package-tree.html">net.emustudio.emulib.io.cpmfs</a>, </li>
+<li><a href="net/emustudio/emulib/io/cpmfs/entry/package-tree.html">net.emustudio.emulib.io.cpmfs.entry</a>, </li>
+<li><a href="net/emustudio/emulib/io/cpmfs/sectorops/package-tree.html">net.emustudio.emulib.io.cpmfs.sectorops</a>, </li>
+<li><a href="net/emustudio/emulib/io/recording/package-tree.html">net.emustudio.emulib.io.recording</a>, </li>
 <li><a href="net/emustudio/emulib/plugin/package-tree.html">net.emustudio.emulib.plugin</a>, </li>
 <li><a href="net/emustudio/emulib/plugin/annotations/package-tree.html">net.emustudio.emulib.plugin.annotations</a>, </li>
 <li><a href="net/emustudio/emulib/plugin/compiler/package-tree.html">net.emustudio.emulib.plugin.compiler</a>, </li>
@@ -68,7 +72,6 @@ loadScripts(document, 'script');</script>
 <li><a href="net/emustudio/emulib/plugin/debugger/package-tree.html">net.emustudio.emulib.plugin.debugger</a>, </li>
 <li><a href="net/emustudio/emulib/plugin/device/package-tree.html">net.emustudio.emulib.plugin.device</a>, </li>
 <li><a href="net/emustudio/emulib/plugin/memory/package-tree.html">net.emustudio.emulib.plugin.memory</a>, </li>
-<li><a href="net/emustudio/emulib/recording/package-tree.html">net.emustudio.emulib.recording</a>, </li>
 <li><a href="net/emustudio/emulib/ui/package-tree.html">net.emustudio.emulib.ui</a>, </li>
 <li><a href="net/emustudio/emulib/ui/components/package-tree.html">net.emustudio.emulib.ui.components</a></li>
 </ul>
@@ -101,6 +104,9 @@ loadScripts(document, 'script');</script>
 </ul>
 </li>
 <li class="circle">net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AccurateFrequencyRunner.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.cpu">AccurateFrequencyRunner</a></li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8deramp</a> (implements net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html" title="interface in net.emustudio.emulib.io.cpmfs.sectorops">SectorOps</a>)</li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8mits.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8mits</a> (implements net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html" title="interface in net.emustudio.emulib.io.cpmfs.sectorops">SectorOps</a>)</li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.sectorops">AltairMinidiskDeramp</a> (implements net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html" title="interface in net.emustudio.emulib.io.cpmfs.sectorops">SectorOps</a>)</li>
 <li class="circle">net.emustudio.emulib.plugin.compiler.antlr.<a href="net/emustudio/emulib/plugin/compiler/antlr/AntlrLexicalAnalyzer.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler.antlr">AntlrLexicalAnalyzer</a> (implements net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/LexicalAnalyzer.html" title="interface in net.emustudio.emulib.plugin.compiler">LexicalAnalyzer</a>)</li>
 <li class="circle">net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/Artifact.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler.payload">Artifact</a></li>
 <li class="circle">org.antlr.v4.runtime.BaseErrorListener (implements org.antlr.v4.runtime.ANTLRErrorListener)
@@ -138,7 +144,17 @@ loadScripts(document, 'script');</script>
 </ul>
 </li>
 <li class="circle">net.emustudio.emulib.ui.<a href="net/emustudio/emulib/ui/Constants.html" class="type-name-link" title="class in net.emustudio.emulib.ui">Constants</a></li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a> (implements net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmEntry.html" title="interface in net.emustudio.emulib.io.cpmfs.entry">CpmEntry</a>)</li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a> (implements net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmEntry.html" title="interface in net.emustudio.emulib.io.cpmfs.entry">CpmEntry</a>)</li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a> (implements net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmEntry.html" title="interface in net.emustudio.emulib.io.cpmfs.entry">CpmEntry</a>)</li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a> (implements net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmEntry.html" title="interface in net.emustudio.emulib.io.cpmfs.entry">CpmEntry</a>)</li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></li>
+<li class="circle">net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Step.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Step</a></li>
 <li class="circle">net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a> (implements java.lang.<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a>)</li>
 <li class="circle">net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock</a></li>
 <li class="circle">net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock.Transition</a></li>
 <li class="circle">net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExpressionParser.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">ExpressionParser</a></li>
@@ -158,9 +174,10 @@ loadScripts(document, 'script');</script>
 <li class="circle">net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginContext.html" class="type-name-link" title="class in net.emustudio.emulib.plugin">PluginContext</a></li>
 <li class="circle">net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.html" class="type-name-link" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></li>
 <li class="circle">net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.html" class="type-name-link" title="class in net.emustudio.emulib.plugin">PluginSetting</a></li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/Position.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs">Position</a></li>
 <li class="circle">net.emustudio.emulib.<a href="net/emustudio/emulib/ReadWriteLockSupport.html" class="type-name-link" title="class in net.emustudio.emulib">ReadWriteLockSupport</a></li>
 <li class="circle">net.emustudio.emulib.ui.components.<a href="net/emustudio/emulib/ui/components/RecordingControls.html" class="type-name-link" title="class in net.emustudio.emulib.ui.components">RecordingControls</a></li>
-<li class="circle">net.emustudio.emulib.recording.<a href="net/emustudio/emulib/recording/RecordingSession.html" class="type-name-link" title="class in net.emustudio.emulib.recording">RecordingSession</a> (implements java.lang.<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a>)</li>
+<li class="circle">net.emustudio.emulib.io.recording.<a href="net/emustudio/emulib/io/recording/RecordingSession.html" class="type-name-link" title="class in net.emustudio.emulib.io.recording">RecordingSession</a> (implements java.lang.<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a>)</li>
 <li class="circle">net.emustudio.emulib.io.audio.<a href="net/emustudio/emulib/io/audio/SamplePlayer.html" class="type-name-link" title="class in net.emustudio.emulib.io.audio">SamplePlayer</a>&lt;K&gt; (implements java.lang.<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a>)</li>
 <li class="circle">net.emustudio.emulib.<a href="net/emustudio/emulib/SleepUtils.html" class="type-name-link" title="class in net.emustudio.emulib">SleepUtils</a></li>
 <li class="circle">net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a></li>
@@ -218,6 +235,7 @@ loadScripts(document, 'script');</script>
 </ul>
 </li>
 <li class="circle">net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ContextPool.html" class="type-name-link" title="interface in net.emustudio.emulib.application">ContextPool</a></li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmEntry.html" class="type-name-link" title="interface in net.emustudio.emulib.io.cpmfs.entry">CpmEntry</a></li>
 <li class="circle">net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPUContext.CPUListener.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.CPUListener</a></li>
 <li class="circle">net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPUContext.PassedCyclesListener.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.PassedCyclesListener</a></li>
 <li class="circle">net.emustudio.emulib.application.ui.debugger.<a href="net/emustudio/emulib/application/ui/debugger/DebuggerColumn.html" class="type-name-link" title="interface in net.emustudio.emulib.application.ui.debugger">DebuggerColumn</a>&lt;T&gt;</li>
@@ -246,6 +264,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li class="circle">net.emustudio.emulib.application.settings.<a href="net/emustudio/emulib/application/settings/PluginSettings.html" class="type-name-link" title="interface in net.emustudio.emulib.application.settings">PluginSettings</a></li>
 <li class="circle">net.emustudio.emulib.ui.components.<a href="net/emustudio/emulib/ui/components/RecordingControls.SessionFactory.html" class="type-name-link" title="interface in net.emustudio.emulib.ui.components">RecordingControls.SessionFactory</a></li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html" class="type-name-link" title="interface in net.emustudio.emulib.io.cpmfs.sectorops">SectorOps</a></li>
 <li class="circle">net.emustudio.emulib.<a href="net/emustudio/emulib/Unchecked.CallableWithCanThrow.html" class="type-name-link" title="interface in net.emustudio.emulib">Unchecked.CallableWithCanThrow</a>&lt;T&gt;</li>
 <li class="circle">net.emustudio.emulib.<a href="net/emustudio/emulib/Unchecked.RunnableWhichCanThrow.html" class="type-name-link" title="interface in net.emustudio.emulib">Unchecked.RunnableWhichCanThrow</a></li>
 </ul>
@@ -259,6 +278,7 @@ loadScripts(document, 'script');</script>
 <ul>
 <li class="circle">net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompilerMessage.Type.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.compiler">CompilerMessage.Type</a></li>
 <li class="circle">net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPU.RunState.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></li>
+<li class="circle">net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DateFormat.html" class="type-name-link" title="enum class in net.emustudio.emulib.io.cpmfs">DateFormat</a></li>
 <li class="circle">net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Capture.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a></li>
 <li class="circle">net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html" class="type-name-link" title="enum class in net.emustudio.emulib.application.ui">Dialogs.Answer</a></li>
 <li class="circle">net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Format.html" class="type-name-link" title="enum class in net.emustudio.emulib.io">FileLoader.Format</a></li>
