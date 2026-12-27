@@ -6,6 +6,10 @@ net.emustudio.emulib.application.ui
 net.emustudio.emulib.application.ui.debugger
 net.emustudio.emulib.io
 net.emustudio.emulib.io.audio
+net.emustudio.emulib.io.cpmfs
+net.emustudio.emulib.io.cpmfs.entry
+net.emustudio.emulib.io.cpmfs.sectorops
+net.emustudio.emulib.io.recording
 net.emustudio.emulib.plugin
 net.emustudio.emulib.plugin.annotations
 net.emustudio.emulib.plugin.compiler
@@ -15,6 +19,5 @@ net.emustudio.emulib.plugin.cpu
 net.emustudio.emulib.plugin.debugger
 net.emustudio.emulib.plugin.device
 net.emustudio.emulib.plugin.memory
-net.emustudio.emulib.recording
 net.emustudio.emulib.ui
 net.emustudio.emulib.ui.components

@@ -58,7 +58,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#beforeStep()" tabindex="0">beforeStep()</a></li>
-<li><a href="#afterStep(boolean,java.util.Optional,java.util.OptionalInt,java.util.Optional)" tabindex="0">afterStep(boolean, Optional, OptionalInt, Optional)</a></li>
+<li><a href="#afterStep(net.emustudio.emulib.plugin.debugger.Debugging.Step)" tabindex="0">afterStep(Debugging.Step)</a></li>
 <li><a href="#canBatchInstructions()" tabindex="0">canBatchInstructions()</a></li>
 <li><a href="#afterBlock(net.emustudio.emulib.plugin.debugger.ExecutedBlock)" tabindex="0">afterBlock(ExecutedBlock)</a></li>
 <li><a href="#failed(java.lang.String)" tabindex="0">failed(String)</a></li>
@@ -79,6 +79,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public static interface </span><span class="element-name type-name-label">Debugging.Observer</span></div>
+<div class="block">Follows execution. The CPU calls these methods on its execution thread.</div>
 </div>
 </section>
 <section class="summary">
@@ -97,30 +98,28 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#afterBlock(net.emustudio.emulib.plugin.debugger.ExecutedBlock)" class="member-name-link">afterBlock</a><wbr>(<a href="ExecutedBlock.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock</a>&nbsp;block)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Receives an authorized graph contribution, never a rich step capture or an ordered event log.</div>
+<div class="block">Receives the instructions and transitions of a block, after <a href="#canBatchInstructions()"><code>canBatchInstructions()</code></a> returned true.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#afterStep(boolean,java.util.Optional,java.util.OptionalInt,java.util.Optional)" class="member-name-link">afterStep</a><wbr>(boolean&nbsp;completed,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="../cpu/DecodedInstruction.html" title="interface in net.emustudio.emulib.plugin.cpu">DecodedInstruction</a>&gt;&nbsp;instruction,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a>&nbsp;nextAddress,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="StepView.html" title="class in net.emustudio.emulib.plugin.debugger">StepView</a>&gt;&nbsp;capture)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#afterStep(net.emustudio.emulib.plugin.debugger.Debugging.Step)" class="member-name-link">afterStep</a><wbr>(<a href="Debugging.Step.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Step</a>&nbsp;step)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">True requests an intentional stop after this truthful semantic step.</div>
+<div class="block">Called after each step, including a failed one.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#beforeStep()" class="member-name-link">beforeStep</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">True requests an intentional stop before guest effects.</div>
+<div class="block">Called before each step.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#canBatchInstructions()" class="member-name-link">canBatchInstructions</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Whether instruction-only execution may report truthful block facts instead of individual step callbacks.</div>
+<div class="block">Return true to let the CPU report several instructions in one <a href="#afterBlock(net.emustudio.emulib.plugin.debugger.ExecutedBlock)"><code>afterBlock(ExecutedBlock)</code></a> call instead of calling
+<a href="#afterStep(net.emustudio.emulib.plugin.debugger.Debugging.Step)"><code>afterStep(Debugging.Step)</code></a> for each.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#failed(java.lang.String)" class="member-name-link">failed</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Reports isolated instrumentation failures; never requests a CPU stop.</div>
+<div class="block">Reports a debugging failure, for example a failed snapshot.</div>
 </div>
 </div>
 </div>
@@ -141,21 +140,16 @@ loadScripts(document, 'script');</script>
 <h3>beforeStep</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">beforeStep</span>()</div>
-<div class="block">True requests an intentional stop before guest effects.</div>
+<div class="block">Called before each step. Return true to stop before the step changes the machine.</div>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="afterStep(boolean,java.util.Optional,java.util.OptionalInt,java.util.Optional)">
+<section class="detail" id="afterStep(net.emustudio.emulib.plugin.debugger.Debugging.Step)">
 <h3>afterStep</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">afterStep</span><wbr><span class="parameters">(boolean&nbsp;completed,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="../cpu/DecodedInstruction.html" title="interface in net.emustudio.emulib.plugin.cpu">DecodedInstruction</a>&gt;&nbsp;instruction,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a>&nbsp;nextAddress,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="StepView.html" title="class in net.emustudio.emulib.plugin.debugger">StepView</a>&gt;&nbsp;capture)</span></div>
-<div class="block">True requests an intentional stop after this truthful semantic step.
-Instruction facts come from before execution; nextAddress is the actual resulting PC.
-Failed steps and interrupt-only boundaries must not invent decoded instructions or transitions.</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">afterStep</span><wbr><span class="parameters">(<a href="Debugging.Step.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Step</a>&nbsp;step)</span></div>
+<div class="block">Called after each step, including a failed one. Return true to stop after it.</div>
 </div>
 </section>
 </li>
@@ -164,9 +158,10 @@ Failed steps and interrupt-only boundaries must not invent decoded instructions 
 <h3>canBatchInstructions</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canBatchInstructions</span>()</div>
-<div class="block">Whether instruction-only execution may report truthful block facts instead of individual step callbacks.
-Opt-in requires implementing <a href="#afterBlock(net.emustudio.emulib.plugin.debugger.ExecutedBlock)"><code>afterBlock(ExecutedBlock)</code></a> and retaining any stop policy at boundaries.
-Access tracking and full presentation capture always retain individual steps.</div>
+<div class="block">Return true to let the CPU report several instructions in one <a href="#afterBlock(net.emustudio.emulib.plugin.debugger.ExecutedBlock)"><code>afterBlock(ExecutedBlock)</code></a> call instead of calling
+<a href="#afterStep(net.emustudio.emulib.plugin.debugger.Debugging.Step)"><code>afterStep(Debugging.Step)</code></a> for each. The CPU asks after <a href="#beforeStep()"><code>beforeStep()</code></a>, only at the <a href="Debugging.Capture.html#INSTRUCTION"><code>Debugging.Capture.INSTRUCTION</code></a>
+level. Instructions inside a block get no callbacks, so return true only when no stop is needed there.
+Returning true requires overriding <a href="#afterBlock(net.emustudio.emulib.plugin.debugger.ExecutedBlock)"><code>afterBlock(ExecutedBlock)</code></a>.</div>
 </div>
 </section>
 </li>
@@ -175,9 +170,9 @@ Access tracking and full presentation capture always retain individual steps.</d
 <h3>afterBlock</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">afterBlock</span><wbr><span class="parameters">(<a href="ExecutedBlock.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock</a>&nbsp;block)</span></div>
-<div class="block">Receives an authorized graph contribution, never a rich step capture or an ordered event log.
-Previously reported, unchanged facts may be omitted. New observers must receive all facts they need;
-every contribution includes the actual final instruction and its resulting PC transition.</div>
+<div class="block">Receives the instructions and transitions of a block, after <a href="#canBatchInstructions()"><code>canBatchInstructions()</code></a> returned true.
+The block is not an ordered trace. Facts already reported to this observer may be left out, so accumulate
+them. Every block includes its last instruction and the transition to the next PC.</div>
 </div>
 </section>
 </li>
@@ -186,7 +181,7 @@ every contribution includes the actual final instruction and its resulting PC tr
 <h3>failed</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">failed</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</span></div>
-<div class="block">Reports isolated instrumentation failures; never requests a CPU stop.</div>
+<div class="block">Reports a debugging failure, for example a failed snapshot. The CPU keeps running.</div>
 </div>
 </section>
 </li>

@@ -73,7 +73,10 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">Debugging</span></div>
-<div class="block">Optional machine-specific debugging, implemented directly by the CPU plugin root.</div>
+<div class="block">Debugger hooks of a CPU. A CPU plugin supports debugging when its plugin class implements this interface.
+<p>
+The plugin defines its own expression names and functions. emuStudio uses them for breakpoint conditions and
+watches, and attaches an <a href="Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger"><code>Debugging.Observer</code></a> to follow execution.</div>
 </div>
 </section>
 <section class="summary">
@@ -90,14 +93,23 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="Debugging.Capture.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Instruction observation, optional guest-access tracking, or full presentation capture.</div>
+<div class="block">How much the CPU records for each step.</div>
 </div>
 <div class="col-first odd-row-color"><code>static interface&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="Debugging.Expression.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Expression</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Compiled expression, evaluated against the current machine state.</div>
+</div>
 <div class="col-first even-row-color"><code>static interface&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="Debugging.Observer.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Follows execution.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="Debugging.Step.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Step</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Result of one execution attempt.</div>
+</div>
 </div>
 </section>
 </li>
@@ -115,18 +127,18 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Debugging.Expression.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Expression</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#compile(java.lang.String)" class="member-name-link">compile</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;source)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Compiles a machine-specific expression; evaluation and inspection are read-only.</div>
+<div class="block">Compiles an expression written in this machine's syntax.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getExpressionsHelp()" class="member-name-link">getExpressionsHelp</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Returns a plain-text reference for the expression syntax, names, and functions accepted by this machine.</div>
+<div class="block">Returns plain-text help for the expression syntax, names, and functions of this machine.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#observe(net.emustudio.emulib.plugin.debugger.Debugging.Observer,net.emustudio.emulib.plugin.debugger.Debugging.Capture)" class="member-name-link">observe</a><wbr>(<a href="Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a>&nbsp;observer,
  <a href="Debugging.Capture.html" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a>&nbsp;capture)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Installs one observer with the requested observation detail; closing its handle detaches it.</div>
+<div class="block">Attaches the observer at the given capture level.</div>
 </div>
 </div>
 </div>
@@ -147,7 +159,11 @@ loadScripts(document, 'script');</script>
 <h3>compile</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="Debugging.Expression.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Expression</a></span>&nbsp;<span class="element-name">compile</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;source)</span></div>
-<div class="block">Compiles a machine-specific expression; evaluation and inspection are read-only.</div>
+<div class="block">Compiles an expression written in this machine's syntax. Evaluating it never changes the machine.</div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the expression is invalid</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -156,7 +172,7 @@ loadScripts(document, 'script');</script>
 <h3>getExpressionsHelp</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getExpressionsHelp</span>()</div>
-<div class="block">Returns a plain-text reference for the expression syntax, names, and functions accepted by this machine.</div>
+<div class="block">Returns plain-text help for the expression syntax, names, and functions of this machine.</div>
 </div>
 </section>
 </li>
@@ -166,7 +182,8 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a></span>&nbsp;<span class="element-name">observe</span><wbr><span class="parameters">(<a href="Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a>&nbsp;observer,
  <a href="Debugging.Capture.html" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a>&nbsp;capture)</span></div>
-<div class="block">Installs one observer with the requested observation detail; closing its handle detaches it.</div>
+<div class="block">Attaches the observer at the given capture level. Only one observer can be attached at a time.
+Close the returned handle to detach it.</div>
 </div>
 </section>
 </li>
