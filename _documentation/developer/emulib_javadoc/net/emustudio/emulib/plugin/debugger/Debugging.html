@@ -70,13 +70,18 @@ loadScripts(document, 'script');</script>
 <h1 title="Interface Debugging" class="title">Interface Debugging</h1>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>All Known Implementing Classes:</dt>
+<dd><code><a href="DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></code></dd>
+</dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">Debugging</span></div>
 <div class="block">Debugger hooks of a CPU. A CPU plugin supports debugging when its plugin class implements this interface.
 <p>
 The plugin defines its own expression names and functions. emuStudio uses them for breakpoint conditions and
-watches, and attaches an <a href="Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger"><code>Debugging.Observer</code></a> to follow execution.</div>
+watches, and attaches an <a href="Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger"><code>Debugging.Observer</code></a> to follow execution. <a href="DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger"><code>DebuggingSupport</code></a> implements this interface
+for most CPUs.</div>
 </div>
 </section>
 <section class="summary">
@@ -90,25 +95,35 @@ watches, and attaches an <a href="Debugging.Observer.html" title="interface in n
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Interface</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="Debugging.Capture.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a></code></div>
+<div class="col-first even-row-color"><code>static final class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="Debugging.Block.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Block</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">Instructions and transitions executed in a block.</div>
+</div>
+<div class="col-first odd-row-color"><code>static enum&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="Debugging.Capture.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">How much the CPU records for each step.</div>
 </div>
-<div class="col-first odd-row-color"><code>static interface&nbsp;</code></div>
-<div class="col-second odd-row-color"><code><a href="Debugging.Expression.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Expression</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static interface&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="Debugging.Expression.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Expression</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Compiled expression, evaluated against the current machine state.</div>
 </div>
-<div class="col-first even-row-color"><code>static interface&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="Debugging.Observer.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static interface&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="Debugging.Observer.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Follows execution.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final class&nbsp;</code></div>
-<div class="col-second odd-row-color"><code><a href="Debugging.Step.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Step</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="Debugging.Step.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Step</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Result of one execution attempt.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="Debugging.Value.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Value</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Formatted expression value.</div>
 </div>
 </div>
 </section>
