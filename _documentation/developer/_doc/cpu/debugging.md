@@ -26,8 +26,32 @@ determines what the plugin collects during execution.
 | `ACCESSES` | Yes | Yes | — |
 | `FULL` | Yes | Yes | Yes |
 
-Plugins can share expression syntax through `ExpressionParser`. `ByteMemoryExpressions` supplies expressions for
-byte-addressed memory.
+## DebuggingSupport
+
+Most CPUs implement `Debugging` with [DebuggingSupport][debugging-support]{:target="_blank"}. It evaluates
+expressions, records steps, and hands them to the observer. The plugin describes its machine once and reports
+each step:
+
+```java
+DebuggingSupport debugger = new DebuggingSupport("8080", StepView.AccessFormat.BYTE,
+        new DecoderImpl(DebuggingSupport.readOnly(memory, at -> at & 0xFFFF)));
+debugger.register("A", 1, () -> regs[REG_A]);
+debugger.register("H", 1, () -> regs[REG_H]);
+debugger.register("L", 1, () -> regs[REG_L]);
+debugger.registerPair("HL", "H", "L");
+debugger.register("PC", 2, () -> PC);
+debugger.addMemoryFunctions(memory);
+debugger.onActivityChanged(accesses -> engineMemory = accesses ? debugger.instrument(memory) : memory);
+```
+
+The CPU's `compile()`, `getExpressionsHelp()`, and `observe()` delegate to it. Expressions then accept the
+registered names, `reg("name")`, `mem[address]` and its 16- and 32-bit variants, and `read[address]` and
+`write[address]` for the current step's accesses. `addFunction()` adds machine-specific functions, and
+`setValueFormatter()` adds display formats.
+
+Machines without byte memory choose another access format: `WIDE_BYTE` for addresses above 16 bits, `WORD` for
+32-bit cells, or named tapes. Such plugins report accesses through `access()` or `tapeAccess()` instead of
+`instrument()`.
 
 ## Engine integration
 
@@ -51,19 +75,21 @@ address. A rejected guest write still counts as a write attempt.
 Plugin controls apply register and memory edits directly, including while the CPU is running. Swing work runs on
 the event-dispatch thread.
 
-[DebuggingSupport][debugging-support]{:target="_blank"} handles observer registration and capture mode.
-Its `begin()` returns `false` when `beforeStep()` requests a stop. The [8080 engine][engine-8080]{:target="_blank"}
-pairs its machine-specific `begin(PC)` with `end(completed, PC)` in a `finally` block.
+With `DebuggingSupport`, the engine calls `begin(PC)` before each instruction and `end(completed, PC)` after it.
+`begin()` returns `false` when `beforeStep()` requests a stop; `end()` returns `true` when `afterStep()` does.
+The [8080 engine][engine-8080]{:target="_blank"} pairs them in a `finally` block. `describeInterrupt()` and
+`decodeAt()` describe steps that acknowledge an interrupt.
 
 ## Values and recorded presentation
 
-`ValueView` describes a watch value and its display formats. `StepView` is an immutable record of a step's summary
+`Debugging.Value` describes a watch value and its display formats. `StepView` is an immutable record of a step's summary
 and details. It contains the captured values needed to render the step without the original virtual computer.
 
 If `ADI 01h` changes `A` from `FFh` to `00h`, the recorded details can show both values. An `A` watch reads the
 accumulator each time the expression is evaluated.
 
-An access row's `NavLink` identifies an earlier write row by its tag.
+Each access row has a tag that identifies the accessed location, so the debugger can find the step that last
+wrote it.
 
 ## Failure behavior
 
@@ -81,7 +107,7 @@ fall-through address when it is false. A successful CPU reset clears the graph a
 ### Optimized execution
 
 Batching is available in `INSTRUCTION` mode after `DebuggingSupport.begin()` allows execution and
-`canBatchInstructions()` confirms observer opt-in. `endBlock()` delivers an [ExecutedBlock][executed-block]{:target="_blank"}
+`canBatchInstructions()` confirms observer opt-in. `endBlock()` delivers a [Debugging.Block][block]{:target="_blank"}
 with actual instruction and transition facts, including the final instruction and the edge to its resulting PC.
 Unchanged facts may be omitted after delivery to the same observer. A reset or a new observer requires fresh facts.
 
@@ -91,12 +117,13 @@ report individual steps. The BrainDuck engine, for example, ends a block before 
 
 ## Reference
 
-See [Debugging][debugging]{:target="_blank"}, [StepView][step-view]{:target="_blank"}, and
+See [Debugging][debugging]{:target="_blank"}, [DebuggingSupport][debugging-support]{:target="_blank"},
+[StepView][step-view]{:target="_blank"}, and
 [DecodedInstruction][decoded]{:target="_blank"} for the complete API.
 
 [debugging]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/debugger/Debugging.html
 [debugging-support]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/debugger/DebuggingSupport.html
-[executed-block]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/debugger/ExecutedBlock.html
+[block]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/debugger/Debugging.Block.html
 [step-view]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/debugger/StepView.html
 [decoded]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/DecodedInstruction.html
 [engine-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/EmulatorEngine.java

@@ -107,16 +107,22 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Accepts <code>length</code> valid bytes from the start of the buffer.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#access(int,int,boolean)" class="member-name-link">access(int, int, boolean)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#access(int,int,boolean)" class="member-name-link">access(int, int, boolean)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Records a memory access of the current step.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html#ACCESS" class="member-name-link">ACCESS</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a></dt>
 <dd>
 <div class="block">Index of the access stamp in a stamp set; <a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#EMPTY"><code>DateStamp.EMPTY</code></a> for <a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#NATIVE2"><code>DateFormat.NATIVE2</code></a>.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#accessed(int,boolean)" class="member-name-link">accessed(int, boolean)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#accessed(java.lang.String,int,boolean)" class="member-name-link">accessed(String, int, boolean)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#accessed(int,boolean)" class="member-name-link">accessed(int, boolean)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">True if the current step accessed the memory address.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#accessed(java.lang.String,int,boolean)" class="member-name-link">accessed(String, int, boolean)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">True if the current step accessed the tape cell.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Capture.html#ACCESSES" class="member-name-link">ACCESSES</a> - Enum constant in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Capture.html" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a></dt>
 <dd>
 <div class="block">Also tracks guest memory and I/O accesses, so expressions can test what the step read or wrote.</div>
@@ -159,12 +165,20 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Adds executed cycles to the counter.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#addFunction(java.lang.String,java.lang.String,java.util.function.Function)" class="member-name-link">addFunction(String, String, Function)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Adds an expression function.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/ui/GUI.html#addKeyListenerRecursively(java.awt.Component,java.awt.event.KeyListener)" class="member-name-link">addKeyListenerRecursively(Component, KeyListener)</a> - Static method in interface net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/GUI.html" title="interface in net.emustudio.emulib.application.ui">GUI</a></dt>
 <dd>
 <div class="block">Adds a KeyListener to the component and all its descendants, including children added later.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html#addListener(java.lang.Runnable)" class="member-name-link">addListener(Runnable)</a> - Method in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#addMemoryFunctions(net.emustudio.emulib.plugin.memory.MemoryContext)" class="member-name-link">addMemoryFunctions(MemoryContext)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Adds the functions mem, mem16, mem16be, mem32 and mem32be, which peek into the given byte memory.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/memory/AbstractMemoryContext.html#addMemoryListener(net.emustudio.emulib.plugin.memory.MemoryContext.MemoryListener)" class="member-name-link">addMemoryListener(MemoryContext.MemoryListener)</a> - Method in class net.emustudio.emulib.plugin.memory.<a href="net/emustudio/emulib/plugin/memory/AbstractMemoryContext.html" title="class in net.emustudio.emulib.plugin.memory">AbstractMemoryContext</a></dt>
 <dd>
 <div class="block">Adds a listener onto listeners list</div>
@@ -187,13 +201,9 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Creates "address" column.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ViewRow.html#after" class="member-name-link">after</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ViewRow.html" title="class in net.emustudio.emulib.plugin.debugger">ViewRow</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html#after" class="member-name-link">after</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html" title="class in net.emustudio.emulib.plugin.debugger">StepView.Row</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#after(int,boolean,java.lang.String,java.lang.String)" class="member-name-link">after(int, boolean, String, String)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#after(net.emustudio.emulib.plugin.cpu.DecodedInstruction,int)" class="member-name-link">after(DecodedInstruction, int)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#afterBlock(net.emustudio.emulib.plugin.debugger.ExecutedBlock)" class="member-name-link">afterBlock(ExecutedBlock)</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#afterBlock(net.emustudio.emulib.plugin.debugger.Debugging.Block)" class="member-name-link">afterBlock(Debugging.Block)</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a></dt>
 <dd>
 <div class="block">Receives the instructions and transitions of a block, after <a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#canBatchInstructions()"><code>Debugging.Observer.canBatchInstructions()</code></a> returned true.</div>
 </dd>
@@ -306,17 +316,15 @@ for Altair 5.25" minidisks (35 tracks of 16 sectors).</div>
 <div class="block">If <code>true</code>, the Bc (byte count) field of a file entry is the number of <em>unused</em> bytes in the last
 record rather than the number of used bytes.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ViewRow.html#before" class="member-name-link">before</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ViewRow.html" title="class in net.emustudio.emulib.plugin.debugger">ViewRow</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#before()" class="member-name-link">before()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html#before" class="member-name-link">before</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html" title="class in net.emustudio.emulib.plugin.debugger">StepView.Row</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#beforeStep()" class="member-name-link">beforeStep()</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a></dt>
 <dd>
 <div class="block">Called before each step.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#begin()" class="member-name-link">begin()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#begin(int)" class="member-name-link">begin(int)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
 <dd>
-<div class="block">Called for every semantic step, including the inactive fast path.</div>
+<div class="block">Begins a step at the given PC.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/Numbers.Strategy.html#BIG_ENDIAN" class="member-name-link">BIG_ENDIAN</a> - Static variable in class net.emustudio.emulib.<a href="net/emustudio/emulib/Numbers.Strategy.html" title="class in net.emustudio.emulib">Numbers.Strategy</a></dt>
 <dd>
@@ -328,8 +336,6 @@ record rather than the number of used bytes.</div>
 <dd>
 <div class="block">Converts a binary number into packed BCD (1 byte, 2 BCD digits).</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#binding(java.lang.String)" class="member-name-link">binding(String)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/Bits.html" class="type-name-link" title="class in net.emustudio.emulib">Bits</a> - Class in <a href="net/emustudio/emulib/package-summary.html">net.emustudio.emulib</a></dt>
 <dd>
 <div class="block">Bits utility class.</div>
@@ -342,6 +348,8 @@ record rather than the number of used bytes.</div>
 <dd>
 <div class="block">BLM: block mask, <code>2^BSH - 1</code>.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.html#%3Cinit%3E(java.util.List,java.util.List,int,int)" class="member-name-link">Block(List, List, int, int)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Block</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Token.html#BLOCK_END" class="member-name-link">BLOCK_END</a> - Static variable in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Token.html#BLOCK_START" class="member-name-link">BLOCK_START</a> - Static variable in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></dt>
@@ -383,8 +391,10 @@ or 8-bit bytes (<code>false</code>).</div>
 <dd>
 <div class="block">Styles a button as the primary (default) button of a dialog.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html#BYTE" class="member-name-link">BYTE</a> - Enum constant in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html" title="enum class in net.emustudio.emulib.plugin.debugger">PackedStep.AccessFormat</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.AccessFormat.html#BYTE" class="member-name-link">BYTE</a> - Enum constant in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.AccessFormat.html" title="enum class in net.emustudio.emulib.plugin.debugger">StepView.AccessFormat</a></dt>
+<dd>
+<div class="block">Byte values at 16-bit addresses.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/payload/ByteBlock.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteBlock</a> - Class in <a href="net/emustudio/emulib/plugin/compiler/payload/package-summary.html">net.emustudio.emulib.plugin.compiler.payload</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/payload/ByteBlock.html#%3Cinit%3E(int,byte%5B%5D)" class="member-name-link">ByteBlock(int, byte[])</a> - Constructor for class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/ByteBlock.html" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteBlock</a></dt>
@@ -399,10 +409,6 @@ or 8-bit bytes (<code>false</code>).</div>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html#%3Cinit%3E(java.util.Map)" class="member-name-link">ByteCode(Map)</a> - Constructor for class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteCode</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ByteMemoryExpressions.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">ByteMemoryExpressions</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
-<dd>
-<div class="block">Optional expression functions for debuggers with a CPU-visible byte memory view.</div>
-</dd>
 </dl>
 <h2 class="title" id="I:C">C</h2>
 <dl class="index">
@@ -422,12 +428,13 @@ or 8-bit bytes (<code>false</code>).</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#canBatchInstructions()" class="member-name-link">canBatchInstructions()</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a></dt>
 <dd>
-<div class="block">Return true to let the CPU report several instructions in one <a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#afterBlock(net.emustudio.emulib.plugin.debugger.ExecutedBlock)"><code>Debugging.Observer.afterBlock(ExecutedBlock)</code></a> call instead of calling
+<div class="block">Return true to let the CPU report several instructions in one <a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#afterBlock(net.emustudio.emulib.plugin.debugger.Debugging.Block)"><code>Debugging.Observer.afterBlock(Debugging.Block)</code></a> call instead of calling
 <a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#afterStep(net.emustudio.emulib.plugin.debugger.Debugging.Step)"><code>Debugging.Observer.afterStep(Debugging.Step)</code></a> for each.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#canBatchInstructions()" class="member-name-link">canBatchInstructions()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
 <dd>
-<div class="block">Queries opt-in after begin and before guest effects; a successful result authorizes this step's block.</div>
+<div class="block">Asks the observer whether the step can run several instructions and report them by <a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#endBlock(net.emustudio.emulib.plugin.debugger.Debugging.Block)"><code>DebuggingSupport.endBlock(Debugging.Block)</code></a> instead of
+<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#end(boolean,int)"><code>DebuggingSupport.end(boolean, int)</code></a>.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html#CANCEL" class="member-name-link">CANCEL</a> - Enum constant in enum class net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html" title="enum class in net.emustudio.emulib.application.ui">Dialogs.Answer</a></dt>
 <dd>&nbsp;</dd>
@@ -475,9 +482,11 @@ or 8-bit bytes (<code>false</code>).</div>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginContext.html#cellType()" class="member-name-link">cellType()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginContext.html" title="class in net.emustudio.emulib.plugin">PluginContext</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ValueView.html#changed" class="member-name-link">changed</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ValueView.html" title="class in net.emustudio.emulib.plugin.debugger">ValueView</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ViewRow.html#changed" class="member-name-link">changed</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ViewRow.html" title="class in net.emustudio.emulib.plugin.debugger">ViewRow</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.html#changed" class="member-name-link">changed</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Value</a></dt>
+<dd>
+<div class="block">True if the value differs from the previous <a href="net/emustudio/emulib/plugin/debugger/Debugging.Expression.html#display()"><code>Debugging.Expression.display()</code></a> of the same expression.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html#changed" class="member-name-link">changed</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html" title="class in net.emustudio.emulib.plugin.debugger">StepView.Row</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler.antlr">CharArrayCharStream</a> - Class in <a href="net/emustudio/emulib/plugin/compiler/antlr/package-summary.html">net.emustudio.emulib.plugin.compiler.antlr</a></dt>
 <dd>
@@ -509,8 +518,6 @@ or 8-bit bytes (<code>false</code>).</div>
 <dd>
 <div class="block">Clears the memory content.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#clearAccesses()" class="member-name-link">clearAccesses()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html#clearOwner(long)" class="member-name-link">clearOwner(long)</a> - Method in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/audio/AudioSink.html#close()" class="member-name-link">close()</a> - Method in interface net.emustudio.emulib.io.audio.<a href="net/emustudio/emulib/io/audio/AudioSink.html" title="interface in net.emustudio.emulib.io.audio">AudioSink</a></dt>
@@ -549,6 +556,8 @@ or 8-bit bytes (<code>false</code>).</div>
 <dd>
 <div class="block">Compiles an expression written in this machine's syntax.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#compile(java.lang.String)" class="member-name-link">compile(String)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#compile(java.nio.file.Path,java.nio.file.Path)" class="member-name-link">compile(Path, Path)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompiler</a></dt>
 <dd>
 <div class="block">Compiles the input file into the output file.</div>
@@ -800,6 +809,14 @@ or 8-bit bytes (<code>false</code>).</div>
 <dd>
 <div class="block">Debugger hooks of a CPU.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Block</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
+<dd>
+<div class="block">Instructions and transitions executed in a block.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.Transition.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Block.Transition</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
+<dd>
+<div class="block">An observed jump or fall-through from one address to another.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Capture.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a> - Enum Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
 <dd>
 <div class="block">How much the CPU records for each step.</div>
@@ -816,15 +833,29 @@ or 8-bit bytes (<code>false</code>).</div>
 <dd>
 <div class="block">Result of one execution attempt.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Value</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
+<dd>
+<div class="block">Formatted expression value.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.Format.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Value.Format</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
 <dd>
-<div class="block">Observer handoff between settings and execution threads.</div>
+<div class="block">Ready-made <a href="net/emustudio/emulib/plugin/debugger/Debugging.html" title="interface in net.emustudio.emulib.plugin.debugger"><code>Debugging</code></a> for a CPU plugin.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#%3Cinit%3E(java.lang.Runnable,java.lang.Runnable,java.util.function.Supplier,java.util.function.Consumer)" class="member-name-link">DebuggingSupport(Runnable, Runnable, Supplier, Consumer)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#%3Cinit%3E(java.lang.String,java.util.List,net.emustudio.emulib.plugin.cpu.Decoder)" class="member-name-link">DebuggingSupport(String, List, Decoder)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Creates support for a machine whose accesses go to named tapes.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#%3Cinit%3E(java.lang.String,net.emustudio.emulib.plugin.debugger.StepView.AccessFormat,net.emustudio.emulib.plugin.cpu.Decoder)" class="member-name-link">DebuggingSupport(String, StepView.AccessFormat, Decoder)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/Decoder.html#decode(int)" class="member-name-link">decode(int)</a> - Method in interface net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/Decoder.html" title="interface in net.emustudio.emulib.plugin.cpu">Decoder</a></dt>
 <dd>
 <div class="block">Decodes an instruction.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#decodeAt(int,java.lang.String)" class="member-name-link">decodeAt(int, String)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Moves the current step to a new PC and decodes the instruction there, after an interrupt was acknowledged.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/DecodedInstruction.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.cpu">DecodedInstruction</a> - Interface in <a href="net/emustudio/emulib/plugin/cpu/package-summary.html">net.emustudio.emulib.plugin.cpu</a></dt>
 <dd>
@@ -839,6 +870,14 @@ or 8-bit bytes (<code>false</code>).</div>
 <dt><a href="net/emustudio/emulib/plugin/PluginSetting.html#defaultValue()" class="member-name-link">defaultValue()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.html" title="class in net.emustudio.emulib.plugin">PluginSetting</a></dt>
 <dd>
 <div class="block">Returns a copy of the declared default, or null when the user must enter a value.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#describe(net.emustudio.emulib.plugin.cpu.DecodedInstruction)" class="member-name-link">describe(DecodedInstruction)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Describes the current step with an instruction decoded after it ran, or null if unknown.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#describeInterrupt(java.lang.String,java.lang.String)" class="member-name-link">describeInterrupt(String, String)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Describes the current step as an interrupt without an instruction or a program location.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginDescriptor.html#description()" class="member-name-link">description()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></dt>
 <dd>&nbsp;</dd>
@@ -947,19 +986,23 @@ or 8-bit bytes (<code>false</code>).</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/settings/PluginSettings.html#EMUSTUDIO_PREFIX" class="member-name-link">EMUSTUDIO_PREFIX</a> - Static variable in interface net.emustudio.emulib.application.settings.<a href="net/emustudio/emulib/application/settings/PluginSettings.html" title="interface in net.emustudio.emulib.application.settings">PluginSettings</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.html#encodedSize()" class="member-name-link">encodedSize()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.html" title="class in net.emustudio.emulib.plugin.debugger">PackedStep</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.html#encodedSize()" class="member-name-link">encodedSize()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.html" title="class in net.emustudio.emulib.plugin.debugger">StepView</a></dt>
+<dd>
+<div class="block">Number of bytes <a href="net/emustudio/emulib/plugin/debugger/StepView.html#write(java.nio.ByteBuffer)"><code>StepView.write(ByteBuffer)</code></a> produces.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/DecodedInstruction.html#encoding()" class="member-name-link">encoding()</a> - Method in interface net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/DecodedInstruction.html" title="interface in net.emustudio.emulib.plugin.cpu">DecodedInstruction</a></dt>
 <dd>
 <div class="block">Captured encoding as display text, including non-byte representations.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html#end" class="member-name-link">end</a> - Variable in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#end(boolean,java.util.Optional,java.util.OptionalInt)" class="member-name-link">end(boolean, Optional, OptionalInt)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#endBlock(net.emustudio.emulib.plugin.debugger.ExecutedBlock)" class="member-name-link">endBlock(ExecutedBlock)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#end(boolean,int)" class="member-name-link">end(boolean, int)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
 <dd>
-<div class="block">Completes a block previously authorized by canBatchInstructions; mode changes cannot erase executed facts.</div>
+<div class="block">Ends a step, including a failed one.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#endBlock(net.emustudio.emulib.plugin.debugger.Debugging.Block)" class="member-name-link">endBlock(Debugging.Block)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Ends a step allowed by <a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#canBatchInstructions()"><code>DebuggingSupport.canBatchInstructions()</code></a> and reports its instructions.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Compiler.IncludeReference.html#endOffset" class="member-name-link">endOffset</a> - Variable in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Compiler.IncludeReference.html" title="class in net.emustudio.emulib.plugin.compiler">Compiler.IncludeReference</a></dt>
 <dd>&nbsp;</dd>
@@ -991,7 +1034,7 @@ or 8-bit bytes (<code>false</code>).</div>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock.Transition</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.Transition.html#equals(java.lang.Object)" class="member-name-link">equals(Object)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.Transition.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Block.Transition</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#error(java.lang.String)" class="member-name-link">error(String)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompiler</a></dt>
 <dd>&nbsp;</dd>
@@ -1013,16 +1056,6 @@ or 8-bit bytes (<code>false</code>).</div>
 <dd>
 <div class="block">Runs the instruction loop synchronously until natural completion or cooperative interruption.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
-<dd>
-<div class="block">Immutable instruction and transition facts contributed by an executed block.</div>
-</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html#%3Cinit%3E(java.util.List,java.util.List,int,int)" class="member-name-link">ExecutedBlock(List, List, int, int)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock.Transition</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
-<dd>
-<div class="block">An explicitly observed transition; neither endpoint is required to be a fall-through address.</div>
-</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#executeInternal()" class="member-name-link">executeInternal()</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#exists(java.lang.String)" class="member-name-link">exists(String)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
@@ -1035,7 +1068,7 @@ or 8-bit bytes (<code>false</code>).</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ExpressionParser.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">ExpressionParser</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
 <dd>
-<div class="block">Common syntax only.</div>
+<div class="block">Parses debugger expressions.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#extentNumber" class="member-name-link">extentNumber</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
 <dd>
@@ -1170,7 +1203,7 @@ or 8-bit bytes (<code>false</code>).</div>
 <dd>
 <div class="block">Creates a new disk image file with an empty CP/M directory.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ValueView.Format.html#%3Cinit%3E(java.lang.String,java.lang.String)" class="member-name-link">Format(String, String)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ValueView.Format.html" title="class in net.emustudio.emulib.plugin.debugger">ValueView.Format</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.Format.html#%3Cinit%3E(java.lang.String,java.lang.String)" class="member-name-link">Format(String, String)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.Format.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Value.Format</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/Numbers.html#formatBinary(int,int)" class="member-name-link">formatBinary(int, int)</a> - Static method in class net.emustudio.emulib.<a href="net/emustudio/emulib/Numbers.html" title="class in net.emustudio.emulib">Numbers</a></dt>
 <dd>
@@ -1184,7 +1217,7 @@ or 8-bit bytes (<code>false</code>).</div>
 <dd>
 <div class="block">Formats a value as an uppercase hexadecimal number, left-padded with zeros.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ValueView.html#formats" class="member-name-link">formats</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ValueView.html" title="class in net.emustudio.emulib.plugin.debugger">ValueView</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.html#formats" class="member-name-link">formats</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Value</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#forMountedImage(net.emustudio.emulib.io.cpmfs.CpmFormat,java.nio.channels.FileChannel)" class="member-name-link">forMountedImage(CpmFormat, FileChannel)</a> - Static method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></dt>
 <dd>
@@ -1196,7 +1229,7 @@ or 8-bit bytes (<code>false</code>).</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/FrequencyCalculator.html#%3Cinit%3E()" class="member-name-link">FrequencyCalculator()</a> - Constructor for class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/FrequencyCalculator.html" title="class in net.emustudio.emulib.plugin.cpu">FrequencyCalculator</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html#from()" class="member-name-link">from()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock.Transition</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.Transition.html#from()" class="member-name-link">from()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.Transition.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Block.Transition</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#fromBLM(int,int,int,int,int,int,int,int)" class="member-name-link">fromBLM(int, int, int, int, int, int, int, int)</a> - Static method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
 <dd>
@@ -1245,8 +1278,6 @@ or 8-bit bytes (<code>false</code>).</div>
 <dd>
 <div class="block">Describes the raw geometry of a full image, for example after <a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#format(java.nio.file.Path,net.emustudio.emulib.io.cpmfs.CpmFormat)"><code>DriveIO.format(Path, CpmFormat)</code></a> created one.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.html#get(int)" class="member-name-link">get(int)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.html" title="class in net.emustudio.emulib.plugin.debugger">PackedStep</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html#get(long,long)" class="member-name-link">get(long, long)</a> - Method in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/ContextPool.html#get(long,java.lang.Class)" class="member-name-link">get(long, Class)</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></dt>
@@ -1359,6 +1390,8 @@ or 8-bit bytes (<code>false</code>).</div>
 <dd>
 <div class="block">Returns plain-text help for the expression syntax, names, and functions of this machine.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#getExpressionsHelp()" class="member-name-link">getExpressionsHelp()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.Format.html#getExtensions()" class="member-name-link">getExtensions()</a> - Method in enum class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Format.html" title="enum class in net.emustudio.emulib.io">FileLoader.Format</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/FileType.html#getExtensions()" class="member-name-link">getExtensions()</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a></dt>
@@ -1549,7 +1582,7 @@ system (invisible), <code>A</code> archived.</div>
 <dd>
 <div class="block">Returns the exact write value class after type erasure.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ViewRow.html#group" class="member-name-link">group</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ViewRow.html" title="class in net.emustudio.emulib.plugin.debugger">ViewRow</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html#group" class="member-name-link">group</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html" title="class in net.emustudio.emulib.plugin.debugger">StepView.Row</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/ui/GUI.html" class="type-name-link" title="interface in net.emustudio.emulib.application.ui">GUI</a> - Interface in <a href="net/emustudio/emulib/application/ui/package-summary.html">net.emustudio.emulib.application.ui</a></dt>
 <dd>
@@ -1570,7 +1603,7 @@ system (invisible), <code>A</code> archived.</div>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock.Transition</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.Transition.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.Transition.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Block.Transition</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/antlr/AntlrLexicalAnalyzer.html#hasNext()" class="member-name-link">hasNext()</a> - Method in class net.emustudio.emulib.plugin.compiler.antlr.<a href="net/emustudio/emulib/plugin/compiler/antlr/AntlrLexicalAnalyzer.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">AntlrLexicalAnalyzer</a></dt>
 <dd>&nbsp;</dd>
@@ -1580,11 +1613,9 @@ system (invisible), <code>A</code> archived.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.Block.html#hasValidChecksum()" class="member-name-link">hasValidChecksum()</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Block.html" title="class in net.emustudio.emulib.io">FileLoader.Block</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.html#hasWrite(java.lang.String)" class="member-name-link">hasWrite(String)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.html" title="class in net.emustudio.emulib.plugin.debugger">PackedStep</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ByteMemoryExpressions.html#help()" class="member-name-link">help()</a> - Static method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ByteMemoryExpressions.html" title="class in net.emustudio.emulib.plugin.debugger">ByteMemoryExpressions</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.html#hasWrite(java.lang.String)" class="member-name-link">hasWrite(String)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.html" title="class in net.emustudio.emulib.plugin.debugger">StepView</a></dt>
 <dd>
-<div class="block">Returns plain-text help for the byte memory functions.</div>
+<div class="block">True if this step wrote the location identified by a <a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html#tag"><code>StepView.Row.tag</code></a>.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.Format.html#HEX" class="member-name-link">HEX</a> - Enum constant in enum class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Format.html" title="enum class in net.emustudio.emulib.io">FileLoader.Format</a></dt>
 <dd>&nbsp;</dd>
@@ -1625,8 +1656,10 @@ system (invisible), <code>A</code> archived.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/ui/components/DialogBase.html#initializeComponents()" class="member-name-link">initializeComponents()</a> - Method in class net.emustudio.emulib.ui.components.<a href="net/emustudio/emulib/ui/components/DialogBase.html" title="class in net.emustudio.emulib.ui.components">DialogBase</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#inspect(java.lang.String,java.util.function.Supplier)" class="member-name-link">inspect(String, Supplier)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#inspect(java.lang.String,java.util.function.Supplier)" class="member-name-link">inspect(String, Supplier)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Registers a field of any value type.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html#INSTANCE" class="member-name-link">INSTANCE</a> - Static variable in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8deramp</a></dt>
 <dd>
 <div class="block">Shared instance; the class has no state.</div>
@@ -1647,8 +1680,12 @@ system (invisible), <code>A</code> archived.</div>
 <dd>
 <div class="block">Decoded instruction and resulting PC.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html#instructions()" class="member-name-link">instructions()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.html#instructions()" class="member-name-link">instructions()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Block</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#instrument(net.emustudio.emulib.plugin.memory.MemoryContext)" class="member-name-link">instrument(MemoryContext)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Wraps a byte memory so that the current step records each read and write.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginSetting.Type.html#INTEGER" class="member-name-link">INTEGER</a> - Enum constant in enum class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/IntelHEX.html" class="type-name-link" title="class in net.emustudio.emulib.io">IntelHEX</a> - Class in <a href="net/emustudio/emulib/io/package-summary.html">net.emustudio.emulib.io</a></dt>
@@ -1676,7 +1713,9 @@ system (invisible), <code>A</code> archived.</div>
 <div class="block">Constructs a new InvalidInstructionException.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#isActive()" class="member-name-link">isActive()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">True while an observer is attached.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Compiler.html#isAutomationSupported()" class="member-name-link">isAutomationSupported()</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Compiler.html" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></dt>
 <dd>
 <div class="block">Determine if automation is supported.</div>
@@ -1694,7 +1733,9 @@ system (invisible), <code>A</code> archived.</div>
 <div class="block">Reports whether a step, edit, or lifecycle operation is occupying the virtual computer.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#isCapturing()" class="member-name-link">isCapturing()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">True while the observer takes snapshots, so values before writes are worth reading.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/ui/debugger/DebuggerColumn.html#isEditable()" class="member-name-link">isEditable()</a> - Method in interface net.emustudio.emulib.application.ui.debugger.<a href="net/emustudio/emulib/application/ui/debugger/DebuggerColumn.html" title="interface in net.emustudio.emulib.application.ui.debugger">DebuggerColumn</a></dt>
 <dd>
 <div class="block">Determines whether cells of this column are editable by user.</div>
@@ -1739,11 +1780,9 @@ system (invisible), <code>A</code> archived.</div>
 <dd>
 <div class="block">Label name, 11 characters with the space padding.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/NavLink.html#label" class="member-name-link">label</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/NavLink.html" title="class in net.emustudio.emulib.plugin.debugger">NavLink</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.Format.html#label" class="member-name-link">label</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.Format.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Value.Format</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ValueView.Format.html#label" class="member-name-link">label</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ValueView.Format.html" title="class in net.emustudio.emulib.plugin.debugger">ValueView.Format</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ViewRow.html#label" class="member-name-link">label</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ViewRow.html" title="class in net.emustudio.emulib.plugin.debugger">ViewRow</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html#label" class="member-name-link">label</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html" title="class in net.emustudio.emulib.plugin.debugger">StepView.Row</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginContext.html#label()" class="member-name-link">label()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginContext.html" title="class in net.emustudio.emulib.plugin">PluginContext</a></dt>
 <dd>&nbsp;</dd>
@@ -1763,9 +1802,9 @@ system (invisible), <code>A</code> archived.</div>
 <dd>
 <div class="block">Creates a bold label.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html#lastAddress()" class="member-name-link">lastAddress()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.html#lastAddress()" class="member-name-link">lastAddress()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Block</a></dt>
 <dd>
-<div class="block">Actual final executed instruction, independent of the supplied list order.</div>
+<div class="block">Address of the instruction that ran last, whatever the order of <a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.html#instructions()"><code>Debugging.Block.instructions()</code></a>.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/Bits.html#length" class="member-name-link">length</a> - Variable in class net.emustudio.emulib.<a href="net/emustudio/emulib/Bits.html" title="class in net.emustudio.emulib">Bits</a></dt>
 <dd>
@@ -1785,8 +1824,6 @@ system (invisible), <code>A</code> archived.</div>
 <dd>
 <div class="block">Line</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ViewRow.html#links" class="member-name-link">links</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ViewRow.html" title="class in net.emustudio.emulib.plugin.debugger">ViewRow</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginSetting.Type.html#LIST" class="member-name-link">LIST</a> - Enum constant in enum class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/memory/AbstractMemoryContext.html#listeners" class="member-name-link">listeners</a> - Variable in class net.emustudio.emulib.plugin.memory.<a href="net/emustudio/emulib/plugin/memory/AbstractMemoryContext.html" title="class in net.emustudio.emulib.plugin.memory">AbstractMemoryContext</a></dt>
@@ -1847,6 +1884,10 @@ system (invisible), <code>A</code> archived.</div>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginSetting.Type.html#LOCAL_TIME" class="member-name-link">LOCAL_TIME</a> - Enum constant in enum class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#location(java.util.List)" class="member-name-link">location(List)</a> - Static method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Reads the single argument of an expression function as a non-negative location.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/ReadWriteLockSupport.html#lockRead(net.emustudio.emulib.Unchecked.CallableWithCanThrow)" class="member-name-link">lockRead(Unchecked.CallableWithCanThrow)</a> - Method in class net.emustudio.emulib.<a href="net/emustudio/emulib/ReadWriteLockSupport.html" title="class in net.emustudio.emulib">ReadWriteLockSupport</a></dt>
 <dd>
 <div class="block">Calls the action under the read lock.</div>
@@ -1975,12 +2016,6 @@ system (invisible), <code>A</code> archived.</div>
 <dd>
 <div class="block">Converts native byte[] array to boxed Byte[] array (e.g.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/NavLink.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">NavLink</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
-<dd>
-<div class="block">Finds an earlier retained event carrying the opaque tag; no live machine reference.</div>
-</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/NavLink.html#%3Cinit%3E(java.lang.String,java.lang.String)" class="member-name-link">NavLink(String, String)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/NavLink.html" title="class in net.emustudio.emulib.plugin.debugger">NavLink</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/package-summary.html">net.emustudio.emulib</a> - package net.emustudio.emulib</dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/package-summary.html">net.emustudio.emulib.application</a> - package net.emustudio.emulib.application</dt>
@@ -2037,13 +2072,13 @@ system (invisible), <code>A</code> archived.</div>
 <dd>
 <div class="block">Moves to the next logical sector.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.html#nextAddress()" class="member-name-link">nextAddress()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Block</a></dt>
+<dd>
+<div class="block">PC after the block.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Step.html#nextAddress()" class="member-name-link">nextAddress()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Step.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Step</a></dt>
 <dd>
 <div class="block">PC after the step.</div>
-</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html#nextAddress()" class="member-name-link">nextAddress()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock</a></dt>
-<dd>
-<div class="block">Actual resulting program counter after the block.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html#NO" class="member-name-link">NO</a> - Enum constant in enum class net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html" title="enum class in net.emustudio.emulib.application.ui">Dialogs.Answer</a></dt>
 <dd>&nbsp;</dd>
@@ -2109,6 +2144,10 @@ system (invisible), <code>A</code> archived.</div>
 <dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#ofs" class="member-name-link">ofs</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
 <dd>
 <div class="block">OFS: number of reserved tracks before block 0.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#onActivityChanged(java.util.function.Consumer)" class="member-name-link">onActivityChanged(Consumer)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Sets the callback told whether the observer needs memory accesses.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.Listener.html#onBlock(net.emustudio.emulib.io.FileLoader.Block)" class="member-name-link">onBlock(FileLoader.Block)</a> - Method in interface net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Listener.html" title="interface in net.emustudio.emulib.io">FileLoader.Listener</a></dt>
 <dd>
@@ -2194,24 +2233,6 @@ system (invisible), <code>A</code> archived.</div>
 </dl>
 <h2 class="title" id="I:P">P</h2>
 <dl class="index">
-<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.html#packed()" class="member-name-link">packed()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.html" title="class in net.emustudio.emulib.plugin.debugger">StepView</a></dt>
-<dd>
-<div class="block">Packed backing when this instruction was captured as raw state.</div>
-</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
-<dd>
-<div class="block">Execution-thread scratch state for CPU adapters that capture packed steps.</div>
-</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#%3Cinit%3E(java.lang.String,java.util.List)" class="member-name-link">PackedCapture(String, List)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#%3Cinit%3E(java.lang.String,net.emustudio.emulib.plugin.debugger.PackedStep.AccessFormat)" class="member-name-link">PackedCapture(String, PackedStep.AccessFormat)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">PackedStep</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
-<dd>
-<div class="block">Raw state and ordered accesses.</div>
-</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.debugger">PackedStep.AccessFormat</a> - Enum Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/ui/GUI.html#panel(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">panel(String, String, String)</a> - Method in interface net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/GUI.html" title="interface in net.emustudio.emulib.application.ui">GUI</a></dt>
 <dd>
 <div class="block">Creates a panel with MigLayout.</div>
@@ -2219,7 +2240,9 @@ system (invisible), <code>A</code> archived.</div>
 <dt><a href="net/emustudio/emulib/plugin/PluginDescriptor.html#parse(java.io.Reader)" class="member-name-link">parse(Reader)</a> - Static method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ExpressionParser.html#parse(java.lang.String,java.util.function.Function,java.util.function.Function)" class="member-name-link">parse(String, Function, Function)</a> - Static method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExpressionParser.html" title="class in net.emustudio.emulib.plugin.debugger">ExpressionParser</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Parses an expression.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/io/IntelHEX.html#parse(java.nio.file.Path)" class="member-name-link">parse(Path)</a> - Static method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/IntelHEX.html" title="class in net.emustudio.emulib.io">IntelHEX</a></dt>
 <dd>
 <div class="block">Parses an Intel HEX file.</div>
@@ -2385,8 +2408,10 @@ system (invisible), <code>A</code> archived.</div>
 <dd>
 <div class="block">Reads one or more adjacent cells from a memory.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.html#read(java.lang.String,java.util.OptionalInt,java.io.DataInputStream)" class="member-name-link">read(String, OptionalInt, DataInputStream)</a> - Static method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.html" title="class in net.emustudio.emulib.plugin.debugger">PackedStep</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.html#read(java.lang.String,java.util.OptionalInt,java.io.DataInputStream)" class="member-name-link">read(String, OptionalInt, DataInputStream)</a> - Static method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.html" title="class in net.emustudio.emulib.plugin.debugger">StepView</a></dt>
+<dd>
+<div class="block">Reads data written by <a href="net/emustudio/emulib/plugin/debugger/StepView.html#write(java.nio.ByteBuffer)"><code>StepView.write(ByteBuffer)</code></a>.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#read(java.nio.ByteBuffer)" class="member-name-link">read(ByteBuffer)</a> - Static method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
 <dd>
 <div class="block">Reads a 4-byte stamp at the buffer position and advances it.</div>
@@ -2425,6 +2450,10 @@ system (invisible), <code>A</code> archived.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/ui/Dialogs.html#readInteger(java.lang.String,java.lang.String,java.lang.Integer)" class="member-name-link">readInteger(String, String, Integer)</a> - Method in interface net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/Dialogs.html" title="interface in net.emustudio.emulib.application.ui">Dialogs</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#readOnly(net.emustudio.emulib.plugin.memory.MemoryContext,java.util.function.IntUnaryOperator)" class="member-name-link">readOnly(MemoryContext, IntUnaryOperator)</a> - Static method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Wraps a memory for decoders and displays.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#readRecord(net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">readRecord(Position)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></dt>
 <dd>
 <div class="block">Reads one CP/M record.</div>
@@ -2479,16 +2508,18 @@ system (invisible), <code>A</code> archived.</div>
 <dd>
 <div class="block">Register plugin context.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#register(java.lang.String,int,java.util.function.LongSupplier)" class="member-name-link">register(String, int, LongSupplier)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#register(java.lang.String,int,java.util.function.LongSupplier)" class="member-name-link">register(String, int, LongSupplier)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
 <dd>
-<div class="block">Registers an unsigned 1-, 2-, or 4-byte field or a signed 8-byte field.</div>
+<div class="block">Registers a numeric field: an unsigned 1-, 2- or 4-byte value, or a signed 8-byte value.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Token.html#REGISTER" class="member-name-link">REGISTER</a> - Static variable in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></dt>
 <dd>
 <div class="block">Token is a CPU register.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#registerPair(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">registerPair(String, String, String)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#registerPair(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">registerPair(String, String, String)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Registers a 16-bit field made of two registered 1-byte fields.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/ui/GUI.html#relayoutOnShow(java.awt.Window)" class="member-name-link">relayoutOnShow(Window)</a> - Static method in interface net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/GUI.html" title="interface in net.emustudio.emulib.application.ui">GUI</a></dt>
 <dd>
 <div class="block">Relayouts a window using its actual native insets whenever it becomes showing.</div>
@@ -2564,7 +2595,9 @@ system (invisible), <code>A</code> archived.</div>
 <div class="block">An absent list means lookups can depend on configuration or run-time behavior.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#requiresAccesses()" class="member-name-link">requiresAccesses()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">True while the observer needs memory accesses.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Token.html#RESERVED" class="member-name-link">RESERVED</a> - Static variable in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></dt>
 <dd>
 <div class="block">Token is a reserved word.</div>
@@ -2597,10 +2630,6 @@ system (invisible), <code>A</code> archived.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#resetInternal(int)" class="member-name-link">resetInternal(int)</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ByteMemoryExpressions.html#resolve(java.lang.String,java.lang.String,net.emustudio.emulib.plugin.memory.MemoryContext,java.util.function.ToIntFunction)" class="member-name-link">resolve(String, String, MemoryContext, ToIntFunction)</a> - Static method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ByteMemoryExpressions.html" title="class in net.emustudio.emulib.plugin.debugger">ByteMemoryExpressions</a></dt>
-<dd>
-<div class="block">Resolves a byte memory function for <a href="net/emustudio/emulib/plugin/debugger/ExpressionParser.html" title="class in net.emustudio.emulib.plugin.debugger"><code>ExpressionParser</code></a>.</div>
-</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginDescriptor.html#RESOURCE" class="member-name-link">RESOURCE</a> - Static variable in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/Numbers.Strategy.html#REVERSE_BITS" class="member-name-link">REVERSE_BITS</a> - Static variable in class net.emustudio.emulib.<a href="net/emustudio/emulib/Numbers.Strategy.html" title="class in net.emustudio.emulib">Numbers.Strategy</a></dt>
@@ -2625,8 +2654,12 @@ system (invisible), <code>A</code> archived.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html#revision()" class="member-name-link">revision()</a> - Method in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.html#rows" class="member-name-link">rows</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.html" title="class in net.emustudio.emulib.plugin.debugger">StepView</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html#%3Cinit%3E(java.lang.String,java.lang.String,java.lang.String,java.lang.String,boolean,java.lang.String,boolean)" class="member-name-link">Row(String, String, String, String, boolean, String, boolean)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html" title="class in net.emustudio.emulib.plugin.debugger">StepView.Row</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.html#rows" class="member-name-link">rows</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.html" title="class in net.emustudio.emulib.plugin.debugger">StepView</a></dt>
+<dd>
+<div class="block">Instruction encoding, then each field before and after the step, then each access.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/Unchecked.RunnableWhichCanThrow.html#run()" class="member-name-link">run()</a> - Method in interface net.emustudio.emulib.<a href="net/emustudio/emulib/Unchecked.RunnableWhichCanThrow.html" title="interface in net.emustudio.emulib">Unchecked.RunnableWhichCanThrow</a></dt>
 <dd>
 <div class="block">Runs the action.</div>
@@ -2729,6 +2762,10 @@ the BIOS does.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html#setCompiledProgram(net.emustudio.emulib.plugin.compiler.CompiledProgram)" class="member-name-link">setCompiledProgram(CompiledProgram)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompilerContext</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#setDescription(java.lang.String)" class="member-name-link">setDescription(String)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Sets the text that starts <a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#getExpressionsHelp()"><code>DebuggingSupport.getExpressionsHelp()</code></a>: names of the fields and examples.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#setInstructionLocation(int)" class="member-name-link">setInstructionLocation(int)</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/CPU.html#setInstructionLocation(int)" class="member-name-link">setInstructionLocation(int)</a> - Method in interface net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></dt>
@@ -2764,6 +2801,10 @@ the BIOS does.</div>
 <dt><a href="net/emustudio/emulib/application/ui/debugger/DebuggerColumn.html#setValue(int,java.lang.Object)" class="member-name-link">setValue(int, Object)</a> - Method in interface net.emustudio.emulib.application.ui.debugger.<a href="net/emustudio/emulib/application/ui/debugger/DebuggerColumn.html" title="interface in net.emustudio.emulib.application.ui.debugger">DebuggerColumn</a></dt>
 <dd>
 <div class="block">Set a value to a column cell of an editable column.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#setValueFormatter(java.util.function.UnaryOperator)" class="member-name-link">setValueFormatter(UnaryOperator)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Changes displayed expression values, for example to add formats specific to the machine.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/ui/components/DialogBase.html#setVisible(boolean)" class="member-name-link">setVisible(boolean)</a> - Method in class net.emustudio.emulib.ui.components.<a href="net/emustudio/emulib/ui/components/DialogBase.html" title="class in net.emustudio.emulib.ui.components">DialogBase</a></dt>
 <dd>
@@ -2806,8 +2847,6 @@ the BIOS does.</div>
 <div class="block">Send interrupt signal to the CPU.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html#size()" class="member-name-link">size()</a> - Method in class net.emustudio.emulib.plugin.compiler.antlr.<a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">CharArrayCharStream</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.html#size()" class="member-name-link">size()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.html" title="class in net.emustudio.emulib.plugin.debugger">PackedStep</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#SIZE" class="member-name-link">SIZE</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
 <dd>
@@ -2919,10 +2958,16 @@ the BIOS does.</div>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/StepView.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">StepView</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
 <dd>
-<div class="block">Immutable capture; contains no machine objects and can be rendered without the plugin.</div>
+<div class="block">Snapshot of one step: machine state before and after, and the memory or tape accesses in order.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.html#%3Cinit%3E(java.lang.String,java.lang.String,java.util.OptionalInt,java.util.List)" class="member-name-link">StepView(String, String, OptionalInt, List)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.html" title="class in net.emustudio.emulib.plugin.debugger">StepView</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.AccessFormat.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.debugger">StepView.AccessFormat</a> - Enum Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
+<dd>
+<div class="block">How a CPU's memory accesses are stored.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">StepView.Row</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
+<dd>
+<div class="block">One displayed row of a step.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/FrequencyCalculator.html#stop()" class="member-name-link">stop()</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/FrequencyCalculator.html" title="class in net.emustudio.emulib.plugin.cpu">FrequencyCalculator</a></dt>
 <dd>
 <div class="block">Publishes the final partial batch after actual execution exit.</div>
@@ -2966,18 +3011,22 @@ the BIOS does.</div>
 <dl class="index">
 <dt><a href="net/emustudio/emulib/plugin/PluginSetting.Type.html#TABLE" class="member-name-link">TABLE</a> - Enum constant in enum class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/NavLink.html#tag" class="member-name-link">tag</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/NavLink.html" title="class in net.emustudio.emulib.plugin.debugger">NavLink</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ViewRow.html#tags" class="member-name-link">tags</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ViewRow.html" title="class in net.emustudio.emulib.plugin.debugger">ViewRow</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html#tag" class="member-name-link">tag</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html" title="class in net.emustudio.emulib.plugin.debugger">StepView.Row</a></dt>
+<dd>
+<div class="block">Identity of the accessed location, or null for rows that are not accesses.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginDescriptor.html#tags()" class="member-name-link">tags()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.Format.html#TAP" class="member-name-link">TAP</a> - Enum constant in enum class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Format.html" title="enum class in net.emustudio.emulib.io">FileLoader.Format</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html#TAPE" class="member-name-link">TAPE</a> - Enum constant in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html" title="enum class in net.emustudio.emulib.plugin.debugger">PackedStep.AccessFormat</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#tapeAccess(java.lang.String,int,java.lang.Object,java.lang.Object,boolean,boolean)" class="member-name-link">tapeAccess(String, int, Object, Object, boolean, boolean)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.AccessFormat.html#TAPE" class="member-name-link">TAPE</a> - Enum constant in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.AccessFormat.html" title="enum class in net.emustudio.emulib.plugin.debugger">StepView.AccessFormat</a></dt>
+<dd>
+<div class="block">Symbols on named tapes.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#tapeAccess(java.lang.String,int,java.lang.Object,java.lang.Object,boolean)" class="member-name-link">tapeAccess(String, int, Object, Object, boolean)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
+<dd>
+<div class="block">Records a tape access of the current step.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/io/TapeListener.html" class="type-name-link" title="interface in net.emustudio.emulib.io">TapeListener</a> - Interface in <a href="net/emustudio/emulib/io/package-summary.html">net.emustudio.emulib.io</a></dt>
 <dd>
 <div class="block">Tape signal callbacks, decoded from TAP/TZX blocks by <a href="net/emustudio/emulib/io/FileLoader.html" title="class in net.emustudio.emulib.io"><code>FileLoader</code></a>.</div>
@@ -2990,9 +3039,9 @@ the BIOS does.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html#text" class="member-name-link">text</a> - Variable in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ValueView.Format.html#text" class="member-name-link">text</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ValueView.Format.html" title="class in net.emustudio.emulib.plugin.debugger">ValueView.Format</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.Format.html#text" class="member-name-link">text</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.Format.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Value.Format</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ValueView.html#text" class="member-name-link">text</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ValueView.html" title="class in net.emustudio.emulib.plugin.debugger">ValueView</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.html#text" class="member-name-link">text</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Value</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/ui/debugger/DebuggerColumn.html#text(java.lang.String,java.util.function.IntFunction)" class="member-name-link">text(String, IntFunction)</a> - Static method in interface net.emustudio.emulib.application.ui.debugger.<a href="net/emustudio/emulib/application/ui/debugger/DebuggerColumn.html" title="interface in net.emustudio.emulib.application.ui.debugger">DebuggerColumn</a></dt>
 <dd>
@@ -3008,7 +3057,7 @@ the BIOS does.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginDescriptor.html#title()" class="member-name-link">title()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html#to()" class="member-name-link">to()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock.Transition</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.Transition.html#to()" class="member-name-link">to()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.Transition.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Block.Transition</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/Bits.html#toBytes()" class="member-name-link">toBytes()</a> - Method in class net.emustudio.emulib.<a href="net/emustudio/emulib/Bits.html" title="class in net.emustudio.emulib">Bits</a></dt>
 <dd>
@@ -3115,9 +3164,9 @@ hexadecimal), for inspecting a directory.</div>
 <dd>
 <div class="block">Total number of tracks on the disk, including reserved (system/boot) tracks.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html#%3Cinit%3E(int,int)" class="member-name-link">Transition(int, int)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock.Transition</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.Transition.html#%3Cinit%3E(int,int)" class="member-name-link">Transition(int, int)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.Transition.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Block.Transition</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html#transitions()" class="member-name-link">transitions()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.html#transitions()" class="member-name-link">transitions()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Block.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Block</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginDescriptor.html#type()" class="member-name-link">type()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></dt>
 <dd>&nbsp;</dd>
@@ -3163,6 +3212,8 @@ hexadecimal), for inspecting a directory.</div>
 <dd>
 <div class="block">Checks that the directory makes sense for this format.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.html#%3Cinit%3E(java.lang.String,java.util.List,boolean)" class="member-name-link">Value(String, List, boolean)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Value.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Value</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html" title="enum class in net.emustudio.emulib.application.ui">Dialogs.Answer</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
@@ -3191,7 +3242,7 @@ hexadecimal), for inspecting a directory.</div>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html" title="enum class in net.emustudio.emulib.plugin.debugger">PackedStep.AccessFormat</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.AccessFormat.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.AccessFormat.html" title="enum class in net.emustudio.emulib.plugin.debugger">StepView.AccessFormat</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
@@ -3238,7 +3289,7 @@ the order they are declared.</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html#values()" class="member-name-link">values()</a> - Static method in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html" title="enum class in net.emustudio.emulib.plugin.debugger">PackedStep.AccessFormat</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.AccessFormat.html#values()" class="member-name-link">values()</a> - Static method in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.AccessFormat.html" title="enum class in net.emustudio.emulib.plugin.debugger">StepView.AccessFormat</a></dt>
 <dd>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
@@ -3253,21 +3304,7 @@ the order they are declared.</div>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ValueView.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">ValueView</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
-<dd>
-<div class="block">Already formatted watch value.</div>
-</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ValueView.html#%3Cinit%3E(java.lang.String,java.util.List,boolean)" class="member-name-link">ValueView(String, List, boolean)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ValueView.html" title="class in net.emustudio.emulib.plugin.debugger">ValueView</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ValueView.Format.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">ValueView.Format</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginDescriptor.html#version()" class="member-name-link">version()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ViewRow.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">ViewRow</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
-<dd>
-<div class="block">Passive detail row; tags are opaque identities and links belong to this row's event.</div>
-</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/ViewRow.html#%3Cinit%3E(java.lang.String,java.lang.String,java.lang.String,java.lang.String,boolean,java.util.List,java.util.List)" class="member-name-link">ViewRow(String, String, String, String, boolean, List, List)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ViewRow.html" title="class in net.emustudio.emulib.plugin.debugger">ViewRow</a></dt>
 <dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:W">W</h2>
@@ -3280,9 +3317,15 @@ the order they are declared.</div>
 <dd>
 <div class="block">Token is a whitespace</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html#WIDE_BYTE" class="member-name-link">WIDE_BYTE</a> - Enum constant in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html" title="enum class in net.emustudio.emulib.plugin.debugger">PackedStep.AccessFormat</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html#WORD" class="member-name-link">WORD</a> - Enum constant in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html" title="enum class in net.emustudio.emulib.plugin.debugger">PackedStep.AccessFormat</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.AccessFormat.html#WIDE_BYTE" class="member-name-link">WIDE_BYTE</a> - Enum constant in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.AccessFormat.html" title="enum class in net.emustudio.emulib.plugin.debugger">StepView.AccessFormat</a></dt>
+<dd>
+<div class="block">Byte values at 32-bit addresses.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.AccessFormat.html#WORD" class="member-name-link">WORD</a> - Enum constant in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.AccessFormat.html" title="enum class in net.emustudio.emulib.plugin.debugger">StepView.AccessFormat</a></dt>
+<dd>
+<div class="block">32-bit values at 32-bit addresses, shown as decimal locations.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html#write" class="member-name-link">write</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.Row.html" title="class in net.emustudio.emulib.plugin.debugger">StepView.Row</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/memory/MemoryContext.html#write(int,CellType)" class="member-name-link">write(int, CellType)</a> - Method in interface net.emustudio.emulib.plugin.memory.<a href="net/emustudio/emulib/plugin/memory/MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a></dt>
 <dd>
@@ -3300,8 +3343,10 @@ the order they are declared.</div>
 <dd>
 <div class="block">Writes this stamp as 4 bytes at the buffer position and advances it.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.html#write(java.nio.ByteBuffer)" class="member-name-link">write(ByteBuffer)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.html" title="class in net.emustudio.emulib.plugin.debugger">PackedStep</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/StepView.html#write(java.nio.ByteBuffer)" class="member-name-link">write(ByteBuffer)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/StepView.html" title="class in net.emustudio.emulib.plugin.debugger">StepView</a></dt>
+<dd>
+<div class="block">Writes the packed data; <a href="net/emustudio/emulib/plugin/debugger/StepView.html#summary"><code>StepView.summary</code></a> and <a href="net/emustudio/emulib/plugin/debugger/StepView.html#programLocation"><code>StepView.programLocation</code></a> are not included.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#writeBlock(int,java.util.List)" class="member-name-link">writeBlock(int, List)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></dt>
 <dd>
 <div class="block">Writes records to an allocation block, starting with its first record.</div>
