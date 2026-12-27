@@ -292,7 +292,8 @@ However, order of bytes is kept.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Bits.html" title="class in net.emustudio.emulib">Bits</a></span>&nbsp;<span class="element-name">absolute</span>()</div>
 <div class="block">Make the absolute value from the number stored in two's complement.
 <p>
-If the number is already positive, it is kept as-is.</div>
+The lowest <code>length</code> bits are interpreted as a signed number. If the number is already positive, it is kept
+as-is.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>a new <a href="Bits.html" title="class in net.emustudio.emulib"><code>Bits</code></a> instance with the negative sign removed</dd>

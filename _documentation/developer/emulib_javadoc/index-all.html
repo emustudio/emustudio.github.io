@@ -109,12 +109,18 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#access(int,int,boolean)" class="member-name-link">access(int, int, boolean)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html#ACCESS" class="member-name-link">ACCESS</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a></dt>
+<dd>
+<div class="block">Index of the access stamp in a stamp set; <a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#EMPTY"><code>DateStamp.EMPTY</code></a> for <a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#NATIVE2"><code>DateFormat.NATIVE2</code></a>.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#accessed(int,boolean)" class="member-name-link">accessed(int, boolean)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#accessed(java.lang.String,int,boolean)" class="member-name-link">accessed(String, int, boolean)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Capture.html#ACCESSES" class="member-name-link">ACCESSES</a> - Enum constant in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Capture.html" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Also tracks guest memory and I/O accesses, so expressions can test what the step read or wrote.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/AccurateFrequencyRunner.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.cpu">AccurateFrequencyRunner</a> - Class in <a href="net/emustudio/emulib/plugin/cpu/package-summary.html">net.emustudio.emulib.plugin.cpu</a></dt>
 <dd>
 <div class="block">Accurate Frequency Runner.</div>
@@ -189,16 +195,51 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#afterBlock(net.emustudio.emulib.plugin.debugger.ExecutedBlock)" class="member-name-link">afterBlock(ExecutedBlock)</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a></dt>
 <dd>
-<div class="block">Receives an authorized graph contribution, never a rich step capture or an ordered event log.</div>
+<div class="block">Receives the instructions and transitions of a block, after <a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#canBatchInstructions()"><code>Debugging.Observer.canBatchInstructions()</code></a> returned true.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#afterStep(boolean,java.util.Optional,java.util.OptionalInt,java.util.Optional)" class="member-name-link">afterStep(boolean, Optional, OptionalInt, Optional)</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#afterStep(net.emustudio.emulib.plugin.debugger.Debugging.Step)" class="member-name-link">afterStep(Debugging.Step)</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a></dt>
 <dd>
-<div class="block">True requests an intentional stop after this truthful semantic step.</div>
+<div class="block">Called after each step, including a failed one.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#al" class="member-name-link">al</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">The 16 raw Al bytes.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#al0" class="member-name-link">al0</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
+<dd>
+<div class="block">AL0: high byte of the directory allocation bitmap.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#al1" class="member-name-link">al1</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
+<dd>
+<div class="block">AL1: low byte of the directory allocation bitmap; see <a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#al0"><code>DiskParameterBlock.al0</code></a>.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html#all()" class="member-name-link">all()</a> - Method in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations</a></dt>
 <dd>
 <div class="block">Returns all entries currently in the engine.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8deramp</a> - Class in <a href="net/emustudio/emulib/io/cpmfs/sectorops/package-summary.html">net.emustudio.emulib.io.cpmfs.sectorops</a></dt>
+<dd>
+<div class="block">137-byte sector layout of the
+<a href="https://deramp.com/downloads/altair/software/8_inch_floppy/CPM/CPM%203.0/BIOS.ASM">DeRamp CP/M 3 BIOS</a>
+for Altair 8" floppies (77 tracks of 32 sectors).</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html#%3Cinit%3E()" class="member-name-link">Altair8deramp()</a> - Constructor for class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8deramp</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8mits.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8mits</a> - Class in <a href="net/emustudio/emulib/io/cpmfs/sectorops/package-summary.html">net.emustudio.emulib.io.cpmfs.sectorops</a></dt>
+<dd>
+<div class="block">137-byte Altair 8" floppy sectors as used by the CP/M 2.2 BIOS of the original SIMH Altair simulator, such as
+<code>altcpm.dsk</code> from the SIMH Altair software kit.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8mits.html#%3Cinit%3E()" class="member-name-link">Altair8mits()</a> - Constructor for class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8mits.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8mits</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.sectorops">AltairMinidiskDeramp</a> - Class in <a href="net/emustudio/emulib/io/cpmfs/sectorops/package-summary.html">net.emustudio.emulib.io.cpmfs.sectorops</a></dt>
+<dd>
+<div class="block">137-byte sector layout of the
+<a href="https://deramp.com/downloads/altair/software/minidisk/CPM%202.2/BIOS.ASM">DeRamp CP/M 2.2 BIOS</a>
+for Altair 5.25" minidisks (35 tracks of 16 sectors).</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html#%3Cinit%3E()" class="member-name-link">AltairMinidiskDeramp()</a> - Constructor for class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">AltairMinidiskDeramp</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/AmbiguousContextException.html" class="type-name-link" title="class in net.emustudio.emulib.application">AmbiguousContextException</a> - Exception Class in <a href="net/emustudio/emulib/application/package-summary.html">net.emustudio.emulib.application</a></dt>
 <dd>
 <div class="block">Raised when an explicit port lookup matches several context registrations.</div>
@@ -243,6 +284,8 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Returns current entries covering the given address.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#attributes-heading" class="search-tag-link">Attributes</a> - Section in class net.emustudio.emulib.io.cpmfs.entry.CpmFile</dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/audio/AudioSink.html" class="type-name-link" title="interface in net.emustudio.emulib.io.audio">AudioSink</a> - Interface in <a href="net/emustudio/emulib/io/audio/package-summary.html">net.emustudio.emulib.io.audio</a></dt>
 <dd>
 <div class="block">Receives interleaved, signed 16-bit little-endian PCM frames.</div>
@@ -250,9 +293,18 @@ interface, that can be useful in the programming of the own memory context.</div
 </dl>
 <h2 class="title" id="I:B">B</h2>
 <dl class="index">
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#bc" class="member-name-link">bc</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Bc: the number of bytes used in the last record.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/Numbers.html#bcd2bin(int)" class="member-name-link">bcd2bin(int)</a> - Static method in class net.emustudio.emulib.<a href="net/emustudio/emulib/Numbers.html" title="class in net.emustudio.emulib">Numbers</a></dt>
 <dd>
 <div class="block">Converts packed BCD code (1 byte, 2 BCD digits) to binary.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#bcInterpretsAsUnused" class="member-name-link">bcInterpretsAsUnused</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">If <code>true</code>, the Bc (byte count) field of a file entry is the number of <em>unused</em> bytes in the last
+record rather than the number of used bytes.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ViewRow.html#before" class="member-name-link">before</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ViewRow.html" title="class in net.emustudio.emulib.plugin.debugger">ViewRow</a></dt>
 <dd>&nbsp;</dd>
@@ -260,7 +312,7 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#beforeStep()" class="member-name-link">beforeStep()</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a></dt>
 <dd>
-<div class="block">True requests an intentional stop before guest effects.</div>
+<div class="block">Called before each step.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#begin()" class="member-name-link">begin()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
 <dd>
@@ -286,14 +338,39 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Constructs new Bits object.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#blm" class="member-name-link">blm</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
+<dd>
+<div class="block">BLM: block mask, <code>2^BSH - 1</code>.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Token.html#BLOCK_END" class="member-name-link">BLOCK_END</a> - Static variable in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Token.html#BLOCK_START" class="member-name-link">BLOCK_START</a> - Static variable in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></dt>
 <dd>
 <div class="block">Opening and closing tokens of a foldable source block.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#blockPointerIsWord" class="member-name-link">blockPointerIsWord</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Whether block pointers in directory entries are stored as 16-bit words (<code>true</code>)
+or 8-bit bytes (<code>false</code>).</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#blockPointersCount" class="member-name-link">blockPointersCount</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Number of usable block pointers per directory entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#blockSize" class="member-name-link">blockSize</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Block size in bytes, computed as <code>RECORD_SIZE * (BLM + 1)</code>.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#blockToPosition(int)" class="member-name-link">blockToPosition(int)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Returns the position of the first record of a block.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginSetting.Type.html#BOOLEAN" class="member-name-link">BOOLEAN</a> - Enum constant in enum class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#bsh" class="member-name-link">bsh</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
+<dd>
+<div class="block">BSH: block shift.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/ui/components/DialogBase.html#buildContent()" class="member-name-link">buildContent()</a> - Method in class net.emustudio.emulib.ui.components.<a href="net/emustudio/emulib/ui/components/DialogBase.html" title="class in net.emustudio.emulib.ui.components">DialogBase</a></dt>
 <dd>
 <div class="block">Adds content from <a href="net/emustudio/emulib/ui/components/DialogBase.html#initializeComponents()"><code>DialogBase.initializeComponents()</code></a>, packs and centers the dialog.</div>
@@ -345,7 +422,8 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#canBatchInstructions()" class="member-name-link">canBatchInstructions()</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a></dt>
 <dd>
-<div class="block">Whether instruction-only execution may report truthful block facts instead of individual step callbacks.</div>
+<div class="block">Return true to let the CPU report several instructions in one <a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#afterBlock(net.emustudio.emulib.plugin.debugger.ExecutedBlock)"><code>Debugging.Observer.afterBlock(ExecutedBlock)</code></a> call instead of calling
+<a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#afterStep(net.emustudio.emulib.plugin.debugger.Debugging.Step)"><code>Debugging.Observer.afterStep(Debugging.Step)</code></a> for each.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#canBatchInstructions()" class="member-name-link">canBatchInstructions()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
 <dd>
@@ -369,7 +447,19 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Constructs a new CannotUpdateSettingException.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/recording/RecordingSession.html#captureAudio(byte%5B%5D,int)" class="member-name-link">captureAudio(byte[], int)</a> - Method in class net.emustudio.emulib.recording.<a href="net/emustudio/emulib/recording/RecordingSession.html" title="class in net.emustudio.emulib.recording">RecordingSession</a></dt>
+<dt><a href="net/emustudio/emulib/plugin/device/DeviceContext.html#canRead(int)" class="member-name-link">canRead(int)</a> - Method in interface net.emustudio.emulib.plugin.device.<a href="net/emustudio/emulib/plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext</a></dt>
+<dd>
+<div class="block">Returns whether this device responds to a read at the full I/O port address.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/device/DeviceContext.html#canWrite(int)" class="member-name-link">canWrite(int)</a> - Method in interface net.emustudio.emulib.plugin.device.<a href="net/emustudio/emulib/plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext</a></dt>
+<dd>
+<div class="block">Returns whether this device responds to a write at the full I/O port address.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Step.html#capture()" class="member-name-link">capture()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Step.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Step</a></dt>
+<dd>
+<div class="block">Snapshot of the step, present only at the <a href="net/emustudio/emulib/plugin/debugger/Debugging.Capture.html#FULL"><code>Debugging.Capture.FULL</code></a> level.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/recording/RecordingSession.html#captureAudio(byte%5B%5D,int)" class="member-name-link">captureAudio(byte[], int)</a> - Method in class net.emustudio.emulib.io.recording.<a href="net/emustudio/emulib/io/recording/RecordingSession.html" title="class in net.emustudio.emulib.io.recording">RecordingSession</a></dt>
 <dd>
 <div class="block">Captures the first length bytes of PCM audio.</div>
 </dd>
@@ -377,7 +467,7 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Mixes samples at their current playback positions for recording.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/recording/RecordingSession.html#captureVideo(java.awt.image.BufferedImage)" class="member-name-link">captureVideo(BufferedImage)</a> - Method in class net.emustudio.emulib.recording.<a href="net/emustudio/emulib/recording/RecordingSession.html" title="class in net.emustudio.emulib.recording">RecordingSession</a></dt>
+<dt><a href="net/emustudio/emulib/io/recording/RecordingSession.html#captureVideo(java.awt.image.BufferedImage)" class="member-name-link">captureVideo(BufferedImage)</a> - Method in class net.emustudio.emulib.io.recording.<a href="net/emustudio/emulib/io/recording/RecordingSession.html" title="class in net.emustudio.emulib.io.recording">RecordingSession</a></dt>
 <dd>
 <div class="block">Captures one video frame.</div>
 </dd>
@@ -396,6 +486,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html#%3Cinit%3E(char%5B%5D,int,int)" class="member-name-link">CharArrayCharStream(char[], int, int)</a> - Constructor for class net.emustudio.emulib.plugin.compiler.antlr.<a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">CharArrayCharStream</a></dt>
 <dd>
 <div class="block">Wrap a slice of a char array as a CharStream with zero copies.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#checkFileName(java.lang.String)" class="member-name-link">checkFileName(String)</a> - Static method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Checks that a file name can be written to a directory entry.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginSetting.html#choices()" class="member-name-link">choices()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.html" title="class in net.emustudio.emulib.plugin">PluginSetting</a></dt>
 <dd>&nbsp;</dd>
@@ -427,7 +521,11 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Releases all loaded samples.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/recording/RecordingSession.html#close()" class="member-name-link">close()</a> - Method in class net.emustudio.emulib.recording.<a href="net/emustudio/emulib/recording/RecordingSession.html" title="class in net.emustudio.emulib.recording">RecordingSession</a></dt>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#close()" class="member-name-link">close()</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></dt>
+<dd>
+<div class="block">Closes the image file in direct mode.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/recording/RecordingSession.html#close()" class="member-name-link">close()</a> - Method in class net.emustudio.emulib.io.recording.<a href="net/emustudio/emulib/io/recording/RecordingSession.html" title="class in net.emustudio.emulib.io.recording">RecordingSession</a></dt>
 <dd>
 <div class="block">Discards this recording and releases its files.</div>
 </dd>
@@ -439,13 +537,17 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Token is a comment.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#commit()" class="member-name-link">commit()</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></dt>
+<dd>
+<div class="block">Writes staged sectors to the image and forces them to the storage device.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html#compareAndReplaceOwner(long,long,java.util.Collection)" class="member-name-link">compareAndReplaceOwner(long, long, Collection)</a> - Method in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations</a></dt>
 <dd>
 <div class="block">Replaces an owner's entries only if the engine revision is still current.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.html#compile(java.lang.String)" class="member-name-link">compile(String)</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging</a></dt>
 <dd>
-<div class="block">Compiles a machine-specific expression; evaluation and inspection are read-only.</div>
+<div class="block">Compiles an expression written in this machine's syntax.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#compile(java.nio.file.Path,java.nio.file.Path)" class="member-name-link">compile(Path, Path)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompiler</a></dt>
 <dd>
@@ -505,6 +607,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/CompilerMessage.Type.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.compiler">CompilerMessage.Type</a> - Enum Class in <a href="net/emustudio/emulib/plugin/compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Step.html#completed()" class="member-name-link">completed()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Step.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Step</a></dt>
+<dd>
+<div class="block">False if the step faulted.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/ui/GUI.KeyListenerContainerAdapter.html#componentAdded(java.awt.event.ContainerEvent)" class="member-name-link">componentAdded(ContainerEvent)</a> - Method in class net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/GUI.KeyListenerContainerAdapter.html" title="class in net.emustudio.emulib.application.ui">GUI.KeyListenerContainerAdapter</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/application/ui/GUI.KeyListenerContainerAdapter.html#componentRemoved(java.awt.event.ContainerEvent)" class="member-name-link">componentRemoved(ContainerEvent)</a> - Method in class net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/GUI.KeyListenerContainerAdapter.html" title="class in net.emustudio.emulib.application.ui">GUI.KeyListenerContainerAdapter</a></dt>
@@ -537,6 +643,70 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginDescriptor.html#copyright()" class="member-name-link">copyright()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmEntry.html" class="type-name-link" title="interface in net.emustudio.emulib.io.cpmfs.entry">CpmEntry</a> - Interface in <a href="net/emustudio/emulib/io/cpmfs/entry/package-summary.html">net.emustudio.emulib.io.cpmfs.entry</a></dt>
+<dd>
+<div class="block">One 32-byte CP/M directory entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a> - Class in <a href="net/emustudio/emulib/io/cpmfs/entry/package-summary.html">net.emustudio.emulib.io.cpmfs.entry</a></dt>
+<dd>
+<div class="block">A file directory entry, also called an extent.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#%3Cinit%3E(byte,java.lang.String,int,int,byte,byte,byte,java.util.List)" class="member-name-link">CpmFile(byte, String, int, int, byte, byte, byte, List)</a> - Constructor for class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Creates an entry to be written to the directory.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a> - Class in <a href="net/emustudio/emulib/io/cpmfs/package-summary.html">net.emustudio.emulib.io.cpmfs</a></dt>
+<dd>
+<div class="block">Lists, reads, writes and removes files on a CP/M disk image.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#%3Cinit%3E(net.emustudio.emulib.io.cpmfs.DriveIO)" class="member-name-link">CpmFileSystem(DriveIO)</a> - Constructor for class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Creates a filesystem view of a disk image.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#cpmFormat" class="member-name-link">cpmFormat</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">CP/M format of the image.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#cpmFormat" class="member-name-link">cpmFormat</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></dt>
+<dd>
+<div class="block">CP/M format of the image.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a> - Class in <a href="net/emustudio/emulib/io/cpmfs/package-summary.html">net.emustudio.emulib.io.cpmfs</a></dt>
+<dd>
+<div class="block">Layout of a CP/M disk image.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#%3Cinit%3E(java.lang.String,net.emustudio.emulib.io.cpmfs.DiskParameterBlock,int,java.lang.Integer,java.util.List,net.emustudio.emulib.io.cpmfs.sectorops.SectorOps,boolean,net.emustudio.emulib.io.cpmfs.DateFormat)" class="member-name-link">CpmFormat(String, DiskParameterBlock, int, Integer, List, SectorOps, boolean, DateFormat)</a> - Constructor for class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Constructs a new CP/M disk format.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a> - Class in <a href="net/emustudio/emulib/io/cpmfs/entry/package-summary.html">net.emustudio.emulib.io.cpmfs.entry</a></dt>
+<dd>
+<div class="block">A timestamp entry of the <a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#NATIVE"><code>DateFormat.NATIVE</code></a> or <a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#NATIVE2"><code>DateFormat.NATIVE2</code></a> format.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html#%3Cinit%3E(net.emustudio.emulib.io.cpmfs.entry.DateStamp%5B%5D,net.emustudio.emulib.io.cpmfs.entry.DateStamp%5B%5D,net.emustudio.emulib.io.cpmfs.entry.DateStamp%5B%5D,byte%5B%5D,net.emustudio.emulib.io.cpmfs.DateFormat)" class="member-name-link">CpmNativeDate(DateStamp[], DateStamp[], DateStamp[], byte[], DateFormat)</a> - Constructor for class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a></dt>
+<dd>
+<div class="block">Creates a timestamp entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html#%3Cinit%3E(net.emustudio.emulib.io.cpmfs.entry.DateStamp%5B%5D,net.emustudio.emulib.io.cpmfs.entry.DateStamp%5B%5D,net.emustudio.emulib.io.cpmfs.entry.DateStamp%5B%5D,net.emustudio.emulib.io.cpmfs.DateFormat)" class="member-name-link">CpmNativeDate(DateStamp[], DateStamp[], DateStamp[], DateFormat)</a> - Constructor for class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a></dt>
+<dd>
+<div class="block">Creates a timestamp entry with password modes 0.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a> - Class in <a href="net/emustudio/emulib/io/cpmfs/entry/package-summary.html">net.emustudio.emulib.io.cpmfs.entry</a></dt>
+<dd>
+<div class="block">A CP/M 3 (CP/M Plus) disc label entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#%3Cinit%3E(java.lang.String,byte,byte,byte%5B%5D,net.emustudio.emulib.io.cpmfs.entry.DateStamp,net.emustudio.emulib.io.cpmfs.entry.DateStamp)" class="member-name-link">CpmPlusDiscLabel(String, byte, byte, byte[], DateStamp, DateStamp)</a> - Constructor for class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">Creates a label entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a> - Class in <a href="net/emustudio/emulib/io/cpmfs/entry/package-summary.html">net.emustudio.emulib.io.cpmfs.entry</a></dt>
+<dd>
+<div class="block">A CP/M 3 (CP/M Plus) file password entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html#%3Cinit%3E(byte,java.lang.String,java.lang.String,byte,byte,byte%5B%5D)" class="member-name-link">CpmPlusPassword(byte, String, String, byte, byte, byte[])</a> - Constructor for class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a></dt>
+<dd>
+<div class="block">Creates a password entry.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/annotations/PLUGIN_TYPE.html#CPU" class="member-name-link">CPU</a> - Enum constant in enum class net.emustudio.emulib.plugin.annotations.<a href="net/emustudio/emulib/plugin/annotations/PLUGIN_TYPE.html" title="enum class in net.emustudio.emulib.plugin.annotations">PLUGIN_TYPE</a></dt>
 <dd>
 <div class="block">CPU plugin.</div>
@@ -571,29 +741,81 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/ui/components/RecordingControls.SessionFactory.html#create()" class="member-name-link">create()</a> - Method in interface net.emustudio.emulib.ui.components.<a href="net/emustudio/emulib/ui/components/RecordingControls.SessionFactory.html" title="interface in net.emustudio.emulib.ui.components">RecordingControls.SessionFactory</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html#CREATE" class="member-name-link">CREATE</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a></dt>
+<dd>
+<div class="block">Index of the creation stamp in a stamp set.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Compiler.html#createLexer()" class="member-name-link">createLexer()</a> - Method in interface net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Compiler.html" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></dt>
 <dd>
 <div class="block">Creates a lexical analyzer.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#createStamp" class="member-name-link">createStamp</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">When the label was created.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:D">D</h2>
 <dl class="index">
+<dt><a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#DATE_STAMPER" class="member-name-link">DATE_STAMPER</a> - Enum constant in enum class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DateFormat.html" title="enum class in net.emustudio.emulib.io.cpmfs">DateFormat</a></dt>
+<dd>
+<div class="block">DateStamper timestamps.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#dateFormat" class="member-name-link">dateFormat</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">How the disk stores file timestamps.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DateFormat.html" class="type-name-link" title="enum class in net.emustudio.emulib.io.cpmfs">DateFormat</a> - Enum Class in <a href="net/emustudio/emulib/io/cpmfs/package-summary.html">net.emustudio.emulib.io.cpmfs</a></dt>
+<dd>
+<div class="block">How a disk stores file timestamps.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#dateOnly()" class="member-name-link">dateOnly()</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
+<dd>
+<div class="block">Creates a DateStamp with only the date portion (hour and minute set to 0).</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a> - Class in <a href="net/emustudio/emulib/io/cpmfs/entry/package-summary.html">net.emustudio.emulib.io.cpmfs.entry</a></dt>
+<dd>
+<div class="block">A CP/M timestamp: a day number, an hour and a minute.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#%3Cinit%3E(int,int,int)" class="member-name-link">DateStamp(int, int, int)</a> - Constructor for class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
+<dd>
+<div class="block">Creates a stamp.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html#datestamps" class="member-name-link">datestamps</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a></dt>
+<dd>
+<div class="block">Stamp sets of the three preceding directory entries.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#dateTime" class="member-name-link">dateTime</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
+<dd>
+<div class="block"><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#FIRST_DAY"><code>DateStamp.FIRST_DAY</code></a> plus <code>days - 1</code> days, at <a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#hour"><code>DateStamp.hour</code></a>:<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#minute"><code>DateStamp.minute</code></a>.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#days" class="member-name-link">days</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
+<dd>
+<div class="block">Day number as stored on disk, 0–65535.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/ui/debugger/DebuggerColumn.html" class="type-name-link" title="interface in net.emustudio.emulib.application.ui.debugger">DebuggerColumn&lt;T&gt;</a> - Interface in <a href="net/emustudio/emulib/application/ui/debugger/package-summary.html">net.emustudio.emulib.application.ui.debugger</a></dt>
 <dd>
 <div class="block">Column in the debugger table.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.debugger">Debugging</a> - Interface in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
 <dd>
-<div class="block">Optional machine-specific debugging, implemented directly by the CPU plugin root.</div>
+<div class="block">Debugger hooks of a CPU.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Capture.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a> - Enum Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
 <dd>
-<div class="block">Instruction observation, optional guest-access tracking, or full presentation capture.</div>
+<div class="block">How much the CPU records for each step.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Expression.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Expression</a> - Interface in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Compiled expression, evaluated against the current machine state.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a> - Interface in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Follows execution.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Step.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Step</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
+<dd>
+<div class="block">Result of one execution attempt.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
 <dd>
 <div class="block">Observer handoff between settings and execution threads.</div>
@@ -654,24 +876,70 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html" class="type-name-link" title="enum class in net.emustudio.emulib.application.ui">Dialogs.Answer</a> - Enum Class in <a href="net/emustudio/emulib/application/ui/package-summary.html">net.emustudio.emulib.application.ui</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#directoryBlocks" class="member-name-link">directoryBlocks</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Blocks reserved for the directory, in increasing order, decoded from AL0/AL1 in the Disk Parameter Block.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/ui/components/RecordingControls.html#discardPendingStart()" class="member-name-link">discardPendingStart()</a> - Method in class net.emustudio.emulib.ui.components.<a href="net/emustudio/emulib/ui/components/RecordingControls.html" title="class in net.emustudio.emulib.ui.components">RecordingControls</a></dt>
 <dd>
 <div class="block">Discards a session still being created when the window closes.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a> - Class in <a href="net/emustudio/emulib/io/cpmfs/package-summary.html">net.emustudio.emulib.io.cpmfs</a></dt>
+<dd>
+<div class="block">CP/M Disk Parameter Block (DPB), plus the raw track length of the image.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#%3Cinit%3E(int,int,int,int,int,int,int,int,int)" class="member-name-link">DiskParameterBlock(int, int, int, int, int, int, int, int, int)</a> - Constructor for class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
+<dd>
+<div class="block">Creates a DPB with the largest EXM allowed for the block size and DSM.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Expression.html#display()" class="member-name-link">display()</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Expression.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Expression</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Evaluates the expression and formats the value for display.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/ui/components/DialogBase.html#dispose()" class="member-name-link">dispose()</a> - Method in class net.emustudio.emulib.ui.components.<a href="net/emustudio/emulib/ui/components/DialogBase.html" title="class in net.emustudio.emulib.ui.components">DialogBase</a></dt>
 <dd>
 <div class="block">Disposes the dialog.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginDescriptor.html#documentationUrl()" class="member-name-link">documentationUrl()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#dpb" class="member-name-link">dpb</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">The CP/M Disk Parameter Block describing the logical disk geometry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a> - Class in <a href="net/emustudio/emulib/io/cpmfs/package-summary.html">net.emustudio.emulib.io.cpmfs</a></dt>
+<dd>
+<div class="block">Reads and writes CP/M records and blocks in a disk image file.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#%3Cinit%3E(java.nio.file.Path,net.emustudio.emulib.io.cpmfs.CpmFormat,java.nio.file.OpenOption...)" class="member-name-link">DriveIO(Path, CpmFormat, OpenOption...)</a> - Constructor for class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></dt>
+<dd>
+<div class="block">Opens a disk image in direct mode.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#driveSpt" class="member-name-link">driveSpt</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
+<dd>
+<div class="block">Raw sectors per track in the image.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#drm" class="member-name-link">drm</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
+<dd>
+<div class="block">DRM: highest directory entry number.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#dsm" class="member-name-link">dsm</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
+<dd>
+<div class="block">DSM: highest block number.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html#DUMMY" class="member-name-link">DUMMY</a> - Static variable in interface net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html" title="interface in net.emustudio.emulib.io.cpmfs.sectorops">SectorOps</a></dt>
+<dd>
+<div class="block">Stores the record unchanged at the start of the sector, for images that contain plain 128-byte records.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:E">E</h2>
 <dl class="index">
 <dt><a href="net/emustudio/emulib/plugin/PluginSetting.html#edit(java.lang.Object,java.lang.Object)" class="member-name-link">edit(Object, Object)</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.html" title="class in net.emustudio.emulib.plugin">PluginSetting</a></dt>
 <dd>
 <div class="block">Validates an edit and returns the value to store.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#EMPTY" class="member-name-link">EMPTY</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
+<dd>
+<div class="block">All fields 0; written where there is no stamp.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/settings/PluginSettings.html#EMUSTUDIO_NO_GUI" class="member-name-link">EMUSTUDIO_NO_GUI</a> - Static variable in interface net.emustudio.emulib.application.settings.<a href="net/emustudio/emulib/application/settings/PluginSettings.html" title="interface in net.emustudio.emulib.application.settings">PluginSettings</a></dt>
 <dd>
@@ -695,10 +963,26 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Compiler.IncludeReference.html#endOffset" class="member-name-link">endOffset</a> - Variable in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Compiler.IncludeReference.html" title="class in net.emustudio.emulib.plugin.compiler">Compiler.IncludeReference</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#ENTRIES_PER_RECORD" class="member-name-link">ENTRIES_PER_RECORD</a> - Static variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Number of 32-byte directory entries that fit into one 128-byte record.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#entriesPerBlock" class="member-name-link">entriesPerBlock</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Number of 32-byte directory entries that fit into one block.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html#%3Cinit%3E(long,long,int,int,java.lang.String,java.lang.String,net.emustudio.emulib.plugin.compiler.SourceCodePosition)" class="member-name-link">Entry(long, long, int, int, String, String, SourceCodePosition)</a> - Constructor for class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#ENTRY_SIZE" class="member-name-link">ENTRY_SIZE</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Size of a directory entry in bytes; a 128-byte record holds 4 entries.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html#entryId" class="member-name-link">entryId</a> - Variable in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#entryNumber" class="member-name-link">entryNumber</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Index of this entry within the file, <code>(32 * S2 + EX) / (EXM + 1)</code>.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Token.html#EOF" class="member-name-link">EOF</a> - Static variable in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></dt>
 <dd>
 <div class="block">Token represents end-of-file.</div>
@@ -719,6 +1003,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Token is of unknown type.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#ex" class="member-name-link">ex</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">EX (Xl): the low 5 bits of <a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#extentNumber"><code>CpmFile.extentNumber</code></a>.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#execute()" class="member-name-link">execute()</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/CPU.html#execute()" class="member-name-link">execute()</a> - Method in interface net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></dt>
@@ -737,16 +1025,38 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#executeInternal()" class="member-name-link">executeInternal()</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#exists(java.lang.String)" class="member-name-link">exists(String)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Checks whether a file exists in any user area.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#exm" class="member-name-link">exm</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
+<dd>
+<div class="block">EXM: extent mask.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ExpressionParser.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">ExpressionParser</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
 <dd>
 <div class="block">Common syntax only.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#extentNumber" class="member-name-link">extentNumber</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Number of the last logical (16 KB) extent stored in this entry, <code>32 * S2 + EX</code>.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#extents-heading" class="search-tag-link">Extents</a> - Section in class net.emustudio.emulib.io.cpmfs.entry.CpmFile</dt>
+<dd>&nbsp;</dd>
 </dl>
 <h2 class="title" id="I:F">F</h2>
 <dl class="index">
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#failed(java.lang.String)" class="member-name-link">failed(String)</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a></dt>
 <dd>
-<div class="block">Reports isolated instrumentation failures; never requests a CPU stop.</div>
+<div class="block">Reports a debugging failure, for example a failed snapshot.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#fileExt" class="member-name-link">fileExt</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">File extension, at most 3 characters; see <a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#fileName"><code>CpmFile.fileName</code></a> for case and padding.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html#fileExt" class="member-name-link">fileExt</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a></dt>
+<dd>
+<div class="block">Extension of the protected file, 3 characters with the space padding.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.html" class="type-name-link" title="class in net.emustudio.emulib.io">FileLoader</a> - Class in <a href="net/emustudio/emulib/io/package-summary.html">net.emustudio.emulib.io</a></dt>
 <dd>
@@ -768,6 +1078,14 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">ZX Spectrum tape header (the 17 bytes after flag 0).</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#fileName" class="member-name-link">fileName</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">File name without the extension, at most 8 characters.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html#fileName" class="member-name-link">fileName</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a></dt>
+<dd>
+<div class="block">Name of the protected file, 8 characters with the space padding.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html#fileName" class="member-name-link">fileName</a> - Variable in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a></dt>
 <dd>
 <div class="block">File name</div>
@@ -787,6 +1105,42 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPUContext.html#fireStateChanged(net.emustudio.emulib.plugin.cpu.CPU.RunState,int,float)" class="member-name-link">fireStateChanged(CPU.RunState, int, float)</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPUContext.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPUContext</a></dt>
 <dd>
 <div class="block">CPU implementations publish their own state; this is not part of the context interface.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#FIRST_DAY" class="member-name-link">FIRST_DAY</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
+<dd>
+<div class="block">1 January 1978, day 1 of the CP/M day count.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#FLAG_ARCHIVED" class="member-name-link">FLAG_ARCHIVED</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">E2 (T3'): archived, i.e.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#FLAG_DATE_STAMP" class="member-name-link">FLAG_DATE_STAMP</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">F2: date stamp (ZSDOS); background-only command (BackGrounder ii).</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#FLAG_INVISIBLE" class="member-name-link">FLAG_INVISIBLE</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">E1 (T2'): system file, not shown by <code>DIR</code>.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#FLAG_PUBLIC_FILE" class="member-name-link">FLAG_PUBLIC_FILE</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">F1: public file, visible in all user areas (P2DOS, ZSDOS); foreground-only command (BackGrounder ii).</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#FLAG_READ_ONLY" class="member-name-link">FLAG_READ_ONLY</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">E0 (T1'): read-only file.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#FLAG_WHEEL_PROTECT" class="member-name-link">FLAG_WHEEL_PROTECT</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">F7: wheel protect (ZSDOS).</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#FLAG_WHEEL_REQUIRED" class="member-name-link">FLAG_WHEEL_REQUIRED</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">F0: the wheel byte must be set to run the file (BackGrounder ii).</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#flags" class="member-name-link">flags</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Attributes.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginSetting.Type.html#FLOAT" class="member-name-link">FLOAT</a> - Enum constant in enum class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></dt>
 <dd>&nbsp;</dd>
@@ -808,6 +1162,14 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Reads cached metadata from the archive that defined the plugin root class.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html#format" class="member-name-link">format</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a></dt>
+<dd>
+<div class="block">The layout of this entry, <a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#NATIVE"><code>DateFormat.NATIVE</code></a> or <a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#NATIVE2"><code>DateFormat.NATIVE2</code></a>.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#format(java.nio.file.Path,net.emustudio.emulib.io.cpmfs.CpmFormat)" class="member-name-link">format(Path, CpmFormat)</a> - Static method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></dt>
+<dd>
+<div class="block">Creates a new disk image file with an empty CP/M directory.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ValueView.Format.html#%3Cinit%3E(java.lang.String,java.lang.String)" class="member-name-link">Format(String, String)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ValueView.Format.html" title="class in net.emustudio.emulib.plugin.debugger">ValueView.Format</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/Numbers.html#formatBinary(int,int)" class="member-name-link">formatBinary(int, int)</a> - Static method in class net.emustudio.emulib.<a href="net/emustudio/emulib/Numbers.html" title="class in net.emustudio.emulib">Numbers</a></dt>
@@ -824,6 +1186,10 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ValueView.html#formats" class="member-name-link">formats</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ValueView.html" title="class in net.emustudio.emulib.plugin.debugger">ValueView</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#forMountedImage(net.emustudio.emulib.io.cpmfs.CpmFormat,java.nio.channels.FileChannel)" class="member-name-link">forMountedImage(CpmFormat, FileChannel)</a> - Static method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></dt>
+<dd>
+<div class="block">Creates a staged instance over a channel opened by a mounted drive.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/FrequencyCalculator.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.cpu">FrequencyCalculator</a> - Class in <a href="net/emustudio/emulib/plugin/cpu/package-summary.html">net.emustudio.emulib.plugin.cpu</a></dt>
 <dd>
 <div class="block">Measures average CPU frequency in kHz without owning a thread.</div>
@@ -832,18 +1198,52 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html#from()" class="member-name-link">from()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock.Transition</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#fromBLM(int,int,int,int,int,int,int,int)" class="member-name-link">fromBLM(int, int, int, int, int, int, int, int)</a> - Static method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
+<dd>
+<div class="block">Creates a DPB from BLM.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#fromBSH(int,int,int,int,int,int,int,int)" class="member-name-link">fromBSH(int, int, int, int, int, int, int, int)</a> - Static method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
+<dd>
+<div class="block">Creates a DPB from BSH.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#fromEntry(java.nio.ByteBuffer)" class="member-name-link">fromEntry(ByteBuffer)</a> - Static method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">Parses a label entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html#fromEntry(java.nio.ByteBuffer)" class="member-name-link">fromEntry(ByteBuffer)</a> - Static method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a></dt>
+<dd>
+<div class="block">Parses a password entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#fromEntry(java.nio.ByteBuffer,byte)" class="member-name-link">fromEntry(ByteBuffer, byte)</a> - Static method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Parses a file entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html#fromEntry(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.DateFormat)" class="member-name-link">fromEntry(ByteBuffer, DateFormat)</a> - Static method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a></dt>
+<dd>
+<div class="block">Parses a timestamp entry.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.Format.html#fromPath(java.nio.file.Path)" class="member-name-link">fromPath(Path)</a> - Static method in enum class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Format.html" title="enum class in net.emustudio.emulib.io">FileLoader.Format</a></dt>
 <dd>
 <div class="block">Recognizes format by the last extension of the file name (case-insensitive).</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html#fromString(java.lang.String)" class="member-name-link">fromString(String)</a> - Static method in interface net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html" title="interface in net.emustudio.emulib.io.cpmfs.sectorops">SectorOps</a></dt>
+<dd>
+<div class="block">Finds sector operations by their name in the format catalog.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Capture.html#FULL" class="member-name-link">FULL</a> - Enum constant in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Capture.html" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Also passes a <a href="net/emustudio/emulib/plugin/debugger/StepView.html" title="class in net.emustudio.emulib.plugin.debugger"><code>StepView</code></a> snapshot to <a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html#afterStep(net.emustudio.emulib.plugin.debugger.Debugging.Step)"><code>Debugging.Observer.afterStep(Debugging.Step)</code></a>.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:G">G</h2>
 <dl class="index">
 <dt><a href="net/emustudio/emulib/io/IntelHEX.html#generate(java.nio.file.Path)" class="member-name-link">generate(Path)</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/IntelHEX.html" title="class in net.emustudio.emulib.io">IntelHEX</a></dt>
 <dd>
 <div class="block">Writes the program into an Intel HEX file.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#geometrySummary()" class="member-name-link">geometrySummary()</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Describes the raw geometry of a full image, for example after <a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#format(java.nio.file.Path,net.emustudio.emulib.io.cpmfs.CpmFormat)"><code>DriveIO.format(Path, CpmFormat)</code></a> created one.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.html#get(int)" class="member-name-link">get(int)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.html" title="class in net.emustudio.emulib.plugin.debugger">PackedStep</a></dt>
 <dd>&nbsp;</dd>
@@ -957,19 +1357,33 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.html#getExpressionsHelp()" class="member-name-link">getExpressionsHelp()</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging</a></dt>
 <dd>
-<div class="block">Returns a plain-text reference for the expression syntax, names, and functions accepted by this machine.</div>
+<div class="block">Returns plain-text help for the expression syntax, names, and functions of this machine.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.Format.html#getExtensions()" class="member-name-link">getExtensions()</a> - Method in enum class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Format.html" title="enum class in net.emustudio.emulib.io">FileLoader.Format</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/FileType.html#getExtensions()" class="member-name-link">getExtensions()</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/recording/RecordingSession.html#getFailure()" class="member-name-link">getFailure()</a> - Method in class net.emustudio.emulib.recording.<a href="net/emustudio/emulib/recording/RecordingSession.html" title="class in net.emustudio.emulib.recording">RecordingSession</a></dt>
+<dt><a href="net/emustudio/emulib/io/recording/RecordingSession.html#getFailure()" class="member-name-link">getFailure()</a> - Method in class net.emustudio.emulib.io.recording.<a href="net/emustudio/emulib/io/recording/RecordingSession.html" title="class in net.emustudio.emulib.io.recording">RecordingSession</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#getFileName()" class="member-name-link">getFileName()</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Returns the file name in the <code>NAME.EXT</code> form, without padding.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html#getFileName()" class="member-name-link">getFileName()</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a></dt>
+<dd>
+<div class="block">Returns the name of the protected file in the <code>NAME.EXT</code> form, without padding.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.SpectrumHeader.html#getFileName()" class="member-name-link">getFileName()</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.SpectrumHeader.html" title="class in net.emustudio.emulib.io">FileLoader.SpectrumHeader</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html#getFileName()" class="member-name-link">getFileName()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a></dt>
 <dd>
 <div class="block">Gets file name</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#getFlagsString()" class="member-name-link">getFlagsString()</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Returns the attributes as seven characters, a space for each attribute that is not set: <code>W</code> wheel
+required, <code>P</code> public, <code>D</code> date stamp, <code>w</code> wheel protect, <code>R</code> read-only, <code>I</code>
+system (invisible), <code>A</code> archived.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.Block.html#getFormat()" class="member-name-link">getFormat()</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Block.html" title="class in net.emustudio.emulib.io">FileLoader.Block</a></dt>
 <dd>&nbsp;</dd>
@@ -991,6 +1405,10 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/application/settings/PluginSettings.html#getInt(java.lang.String)" class="member-name-link">getInt(String)</a> - Method in interface net.emustudio.emulib.application.settings.<a href="net/emustudio/emulib/application/settings/PluginSettings.html" title="interface in net.emustudio.emulib.application.settings">PluginSettings</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#getLabel()" class="member-name-link">getLabel()</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Returns the CP/M 3 disc label.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html#getLine()" class="member-name-link">getLine()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a></dt>
 <dd>
 <div class="block">Gets line</div>
@@ -1003,6 +1421,10 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/application/settings/PluginSettings.html#getLong(java.lang.String)" class="member-name-link">getLong(String)</a> - Method in interface net.emustudio.emulib.application.settings.<a href="net/emustudio/emulib/application/settings/PluginSettings.html" title="interface in net.emustudio.emulib.application.settings">PluginSettings</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#getLongHeader()" class="member-name-link">getLongHeader()</a> - Static method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Column header for <a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#toLongString()"><code>CpmFile.toLongString()</code></a>.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/ApplicationApi.html#getMachineControl()" class="member-name-link">getMachineControl()</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ApplicationApi.html" title="interface in net.emustudio.emulib.application">ApplicationApi</a></dt>
 <dd>
 <div class="block">Returns controls for the virtual computer.</div>
@@ -1029,6 +1451,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.SpectrumHeader.html#getParameter2()" class="member-name-link">getParameter2()</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.SpectrumHeader.html" title="class in net.emustudio.emulib.io">FileLoader.SpectrumHeader</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html#getPasswordMode(int)" class="member-name-link">getPasswordMode(int)</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a></dt>
+<dd>
+<div class="block">Returns the CP/M 3 password mode <code>Pn</code> of an entry.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/payload/Artifact.html#getPath()" class="member-name-link">getPath()</a> - Method in class net.emustudio.emulib.plugin.compiler.payload.<a href="net/emustudio/emulib/plugin/compiler/payload/Artifact.html" title="class in net.emustudio.emulib.plugin.compiler.payload">Artifact</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html#getPayload()" class="member-name-link">getPayload()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram</a></dt>
@@ -1083,6 +1509,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.Block.html#getSpectrumHeader()" class="member-name-link">getSpectrumHeader()</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Block.html" title="class in net.emustudio.emulib.io">FileLoader.Block</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmEntry.html#getStatus(java.nio.ByteBuffer)" class="member-name-link">getStatus(ByteBuffer)</a> - Static method in interface net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmEntry.html" title="interface in net.emustudio.emulib.io.cpmfs.entry">CpmEntry</a></dt>
+<dd>
+<div class="block">Returns the status byte of an entry without consuming it.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/CPU.html#getStatusPanel()" class="member-name-link">getStatusPanel()</a> - Method in interface net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></dt>
 <dd>
 <div class="block">Get CPU status panel.</div>
@@ -1132,6 +1562,10 @@ interface, that can be useful in the programming of the own memory context.</div
 </dl>
 <h2 class="title" id="I:H">H</h2>
 <dl class="index">
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#hasDirectory(long)" class="member-name-link">hasDirectory(long)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Checks whether an image of the given size contains every directory sector of this format.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/io/FileType.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html#hashCode()" class="member-name-link">hashCode()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a></dt>
@@ -1154,9 +1588,17 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.Format.html#HEX" class="member-name-link">HEX</a> - Enum constant in enum class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Format.html" title="enum class in net.emustudio.emulib.io">FileLoader.Format</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#hour" class="member-name-link">hour</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
+<dd>
+<div class="block">Hour, 0–23, binary (not BCD).</div>
+</dd>
 </dl>
 <h2 class="title" id="I:I">I</h2>
 <dl class="index">
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#id" class="member-name-link">id</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Format name from the catalog, such as <code>cpm2-simh</code>.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Token.html#IDENTIFIER" class="member-name-link">IDENTIFIER</a> - Static variable in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></dt>
 <dd>
 <div class="block">Token is an identifier (e.g.</div>
@@ -1164,6 +1606,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html#ifRevision(long,java.lang.Runnable)" class="member-name-link">ifRevision(long, Runnable)</a> - Method in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations</a></dt>
 <dd>
 <div class="block">Runs an action while updates are excluded, if the expected revision is still current.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#imageSize()" class="member-name-link">imageSize()</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Returns the size of a full image: <a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#tracks"><code>CpmFormat.tracks</code></a> tracks of <code>driveSpt</code> raw sectors.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Compiler.IncludeReference.html#%3Cinit%3E(int,int,java.nio.file.Path)" class="member-name-link">IncludeReference(int, int, Path)</a> - Constructor for class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Compiler.IncludeReference.html" title="class in net.emustudio.emulib.plugin.compiler">Compiler.IncludeReference</a></dt>
 <dd>&nbsp;</dd>
@@ -1181,8 +1627,26 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html#inspect(java.lang.String,java.util.function.Supplier)" class="member-name-link">inspect(String, Supplier)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html#INSTANCE" class="member-name-link">INSTANCE</a> - Static variable in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8deramp</a></dt>
+<dd>
+<div class="block">Shared instance; the class has no state.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8mits.html#INSTANCE" class="member-name-link">INSTANCE</a> - Static variable in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8mits.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8mits</a></dt>
+<dd>
+<div class="block">Shared instance.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html#INSTANCE" class="member-name-link">INSTANCE</a> - Static variable in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">AltairMinidiskDeramp</a></dt>
+<dd>
+<div class="block">Shared instance; the class has no state.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Step.html#instruction()" class="member-name-link">instruction()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Step.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Step</a></dt>
+<dd>
+<div class="block">Instruction as decoded before it ran.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Capture.html#INSTRUCTION" class="member-name-link">INSTRUCTION</a> - Enum constant in enum class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Capture.html" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Decoded instruction and resulting PC.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html#instructions()" class="member-name-link">instructions()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginSetting.Type.html#INTEGER" class="member-name-link">INTEGER</a> - Enum constant in enum class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></dt>
@@ -1257,6 +1721,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Reports whether the host is running the CPU by timed single steps.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#isValid()" class="member-name-link">isValid()</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
+<dd>
+<div class="block">Checks that the hour and minute are BCD and in range.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:K">K</h2>
 <dl class="index">
@@ -1267,6 +1735,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dl class="index">
 <dt><a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html#LA(int)" class="member-name-link">LA(int)</a> - Method in class net.emustudio.emulib.plugin.compiler.antlr.<a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">CharArrayCharStream</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#label" class="member-name-link">label</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">Label name, 11 characters with the space padding.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/NavLink.html#label" class="member-name-link">label</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/NavLink.html" title="class in net.emustudio.emulib.plugin.debugger">NavLink</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ValueView.Format.html#label" class="member-name-link">label</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ValueView.Format.html" title="class in net.emustudio.emulib.plugin.debugger">ValueView.Format</a></dt>
@@ -1321,6 +1793,22 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">List of all memory listeners.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#listExistingFiles()" class="member-name-link">listExistingFiles()</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Lists files in all user areas, one item per file.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#listNativeDates()" class="member-name-link">listNativeDates()</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Lists file timestamps for <a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#NATIVE"><code>DateFormat.NATIVE</code></a> and <a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#NATIVE2"><code>DateFormat.NATIVE2</code></a> disks.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#listPasswords()" class="member-name-link">listPasswords()</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Lists the CP/M 3 password entries (status <code>10h</code>–<code>1Fh</code>).</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#listValidFiles()" class="member-name-link">listValidFiles()</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Lists every file extent in all user areas (status 0–15), in directory order.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Token.html#LITERAL" class="member-name-link">LITERAL</a> - Static variable in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></dt>
 <dd>
 <div class="block">Token is a literal (e.g.</div>
@@ -1328,6 +1816,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/Numbers.Strategy.html#LITTLE_ENDIAN" class="member-name-link">LITTLE_ENDIAN</a> - Static variable in class net.emustudio.emulib.<a href="net/emustudio/emulib/Numbers.Strategy.html" title="class in net.emustudio.emulib">Numbers.Strategy</a></dt>
 <dd>
 <div class="block">Bytes are read/written in the little endian (the default, if BIG_ENDIAN is not set)</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#load(java.nio.file.Path)" class="member-name-link">load(Path)</a> - Static method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Loads all formats from a TOML catalog file.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.html#load(java.nio.file.Path,net.emustudio.emulib.io.FileLoader.Format,net.emustudio.emulib.io.FileLoader.Listener)" class="member-name-link">load(Path, FileLoader.Format, FileLoader.Listener)</a> - Static method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.html" title="class in net.emustudio.emulib.io">FileLoader</a></dt>
 <dd>
@@ -1420,6 +1912,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Invoked when memory size changed</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#minute" class="member-name-link">minute</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
+<dd>
+<div class="block">Minute, 0–59, binary (not BCD).</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/ui/debugger/DebuggerColumn.html#mnemo(net.emustudio.emulib.plugin.cpu.Decoder)" class="member-name-link">mnemo(Decoder)</a> - Static method in interface net.emustudio.emulib.application.ui.debugger.<a href="net/emustudio/emulib/application/ui/debugger/DebuggerColumn.html" title="interface in net.emustudio.emulib.application.ui.debugger">DebuggerColumn</a></dt>
 <dd>
 <div class="block">Creates "instruction" column showing instruction mnemonics.</div>
@@ -1428,9 +1924,53 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Rendered mnemonic and operands from the captured instruction.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#mode" class="member-name-link">mode</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">Mode byte (LB).</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html#mode" class="member-name-link">mode</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a></dt>
+<dd>
+<div class="block">Password mode byte (PM).</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#MODE_LABEL_EXISTS" class="member-name-link">MODE_LABEL_EXISTS</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">Mode bit 0: the label exists.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#MODE_PASSWORD_PROTECTION" class="member-name-link">MODE_PASSWORD_PROTECTION</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">Mode bit 7: the BDOS checks file passwords on this disk.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#MODE_TIMESTAMPS_ON_ACCESS" class="member-name-link">MODE_TIMESTAMPS_ON_ACCESS</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">Mode bit 6: record access timestamps.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#MODE_TIMESTAMPS_ON_CREATION" class="member-name-link">MODE_TIMESTAMPS_ON_CREATION</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">Mode bit 4: record creation timestamps.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#MODE_TIMESTAMPS_ON_MODIFICATION" class="member-name-link">MODE_TIMESTAMPS_ON_MODIFICATION</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">Mode bit 5: record update timestamps.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html#MODIFY" class="member-name-link">MODIFY</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a></dt>
+<dd>
+<div class="block">Index of the modification stamp in a stamp set.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#modifyStamp" class="member-name-link">modifyStamp</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">When the label was last updated.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:N">N</h2>
 <dl class="index">
+<dt><a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#NATIVE" class="member-name-link">NATIVE</a> - Enum constant in enum class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DateFormat.html" title="enum class in net.emustudio.emulib.io.cpmfs">DateFormat</a></dt>
+<dd>
+<div class="block">Timestamps of Z80DOS and DOS+, as described on the seasip CP/M 2.2 page:</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#NATIVE2" class="member-name-link">NATIVE2</a> - Enum constant in enum class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DateFormat.html" title="enum class in net.emustudio.emulib.io.cpmfs">DateFormat</a></dt>
+<dd>
+<div class="block">Timestamps of CP/M 3.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/Numbers.html#nativeBytesToBytes(byte%5B%5D)" class="member-name-link">nativeBytesToBytes(byte[])</a> - Static method in class net.emustudio.emulib.<a href="net/emustudio/emulib/Numbers.html" title="class in net.emustudio.emulib">Numbers</a></dt>
 <dd>
 <div class="block">Converts native byte[] array to boxed Byte[] array (e.g.</div>
@@ -1457,6 +1997,14 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/audio/package-summary.html">net.emustudio.emulib.io.audio</a> - package net.emustudio.emulib.io.audio</dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/package-summary.html">net.emustudio.emulib.io.cpmfs</a> - package net.emustudio.emulib.io.cpmfs</dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/package-summary.html">net.emustudio.emulib.io.cpmfs.entry</a> - package net.emustudio.emulib.io.cpmfs.entry</dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/package-summary.html">net.emustudio.emulib.io.cpmfs.sectorops</a> - package net.emustudio.emulib.io.cpmfs.sectorops</dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/recording/package-summary.html">net.emustudio.emulib.io.recording</a> - package net.emustudio.emulib.io.recording</dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/package-summary.html">net.emustudio.emulib.plugin</a> - package net.emustudio.emulib.plugin</dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/annotations/package-summary.html">net.emustudio.emulib.plugin.annotations</a> - package net.emustudio.emulib.plugin.annotations</dt>
@@ -1475,8 +2023,6 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/memory/package-summary.html">net.emustudio.emulib.plugin.memory</a> - package net.emustudio.emulib.plugin.memory</dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/recording/package-summary.html">net.emustudio.emulib.recording</a> - package net.emustudio.emulib.recording</dt>
-<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/ui/package-summary.html">net.emustudio.emulib.ui</a> - package net.emustudio.emulib.ui</dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/ui/components/package-summary.html">net.emustudio.emulib.ui.components</a> - package net.emustudio.emulib.ui.components</dt>
@@ -1487,12 +2033,24 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Parse next token.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/Position.html#next(int)" class="member-name-link">next(int)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/Position.html" title="class in net.emustudio.emulib.io.cpmfs">Position</a></dt>
+<dd>
+<div class="block">Moves to the next logical sector.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Step.html#nextAddress()" class="member-name-link">nextAddress()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Step.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Step</a></dt>
+<dd>
+<div class="block">PC after the step.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html#nextAddress()" class="member-name-link">nextAddress()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock</a></dt>
 <dd>
 <div class="block">Actual resulting program counter after the block.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html#NO" class="member-name-link">NO</a> - Enum constant in enum class net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html" title="enum class in net.emustudio.emulib.application.ui">Dialogs.Answer</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#NOT_USED" class="member-name-link">NOT_USED</a> - Enum constant in enum class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DateFormat.html" title="enum class in net.emustudio.emulib.io.cpmfs">DateFormat</a></dt>
+<dd>
+<div class="block">No timestamps.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/memory/AbstractMemoryContext.html#notifyMemoryContentChanged(int)" class="member-name-link">notifyMemoryContentChanged(int)</a> - Method in class net.emustudio.emulib.plugin.memory.<a href="net/emustudio/emulib/plugin/memory/AbstractMemoryContext.html" title="class in net.emustudio.emulib.plugin.memory">AbstractMemoryContext</a></dt>
 <dd>
 <div class="block">Notify all listeners that memory content has changed at given positions.</div>
@@ -1505,6 +2063,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Notify listeners that memory size has changed.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#now()" class="member-name-link">now()</a> - Static method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
+<dd>
+<div class="block">Creates a DateStamp from the current system date and time.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/io/audio/AudioSink.html#NULL" class="member-name-link">NULL</a> - Static variable in interface net.emustudio.emulib.io.audio.<a href="net/emustudio/emulib/io/audio/AudioSink.html" title="interface in net.emustudio.emulib.io.audio">AudioSink</a></dt>
 <dd>
 <div class="block">Discards all audio, for headless execution or unavailable audio devices.</div>
@@ -1512,6 +2074,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/Bits.html#number" class="member-name-link">number</a> - Variable in class net.emustudio.emulib.<a href="net/emustudio/emulib/Bits.html" title="class in net.emustudio.emulib">Bits</a></dt>
 <dd>
 <div class="block">The integer number in little endian.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#numberOfRecords" class="member-name-link">numberOfRecords</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Number of records in this entry, <code>(EX &amp; EXM) * 128 + RC</code>.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/Numbers.html" class="type-name-link" title="class in net.emustudio.emulib">Numbers</a> - Class in <a href="net/emustudio/emulib/package-summary.html">net.emustudio.emulib</a></dt>
 <dd>
@@ -1526,7 +2092,7 @@ interface, that can be useful in the programming of the own memory context.</div
 <dl class="index">
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.html#observe(net.emustudio.emulib.plugin.debugger.Debugging.Observer,net.emustudio.emulib.plugin.debugger.Debugging.Capture)" class="member-name-link">observe(Debugging.Observer, Debugging.Capture)</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging</a></dt>
 <dd>
-<div class="block">Installs one observer with the requested observation detail; closing its handle detaches it.</div>
+<div class="block">Attaches the observer at the given capture level.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html#observe(net.emustudio.emulib.plugin.debugger.Debugging.Observer,net.emustudio.emulib.plugin.debugger.Debugging.Capture)" class="member-name-link">observe(Debugging.Observer, Debugging.Capture)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></dt>
 <dd>&nbsp;</dd>
@@ -1540,6 +2106,10 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginSetting.Type.html#OFFSET_DATE_TIME" class="member-name-link">OFFSET_DATE_TIME</a> - Enum constant in enum class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#ofs" class="member-name-link">ofs</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
+<dd>
+<div class="block">OFS: number of reserved tracks before block 0.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/io/FileLoader.Listener.html#onBlock(net.emustudio.emulib.io.FileLoader.Block)" class="member-name-link">onBlock(FileLoader.Block)</a> - Method in interface net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileLoader.Listener.html" title="interface in net.emustudio.emulib.io">FileLoader.Listener</a></dt>
 <dd>
 <div class="block">Called for each block.</div>
@@ -1680,6 +2250,26 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Called only by the CPU worker, including start/stop ordering.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#password" class="member-name-link">password</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">The 8 password bytes as stored, still encoded.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html#password" class="member-name-link">password</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a></dt>
+<dd>
+<div class="block">The 8 password bytes as stored, still encoded.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#passwordDecodeByte" class="member-name-link">passwordDecodeByte</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">Password decode byte (PB).</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html#passwordDecodeByte" class="member-name-link">passwordDecodeByte</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a></dt>
+<dd>
+<div class="block">Password decode byte (PB).</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html#passwordString" class="member-name-link">passwordString</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a></dt>
+<dd>
+<div class="block">The decoded password, without the space padding.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/MachineControl.html#pause()" class="member-name-link">pause()</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/MachineControl.html" title="interface in net.emustudio.emulib.application">MachineControl</a></dt>
 <dd>
 <div class="block">Requests a pause and cancels timed stepping.</div>
@@ -1690,6 +2280,12 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginDescriptor.Category.html#PERIPHERAL" class="member-name-link">PERIPHERAL</a> - Enum constant in enum class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html#physicalSector(int,int)" class="member-name-link">physicalSector(int, int)</a> - Method in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8deramp</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html#physicalSector(int,int)" class="member-name-link">physicalSector(int, int)</a> - Method in interface net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html" title="interface in net.emustudio.emulib.io.cpmfs.sectorops">SectorOps</a></dt>
+<dd>
+<div class="block">Maps a translated sector to the slot of the sector within the track in the image.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/io/audio/SamplePlayer.html#play(K,boolean)" class="member-name-link">play(K, boolean)</a> - Method in class net.emustudio.emulib.io.audio.<a href="net/emustudio/emulib/io/audio/SamplePlayer.html" title="class in net.emustudio.emulib.io.audio">SamplePlayer</a></dt>
 <dd>
 <div class="block">Restarts the identified sample, optionally looping it until stopped.</div>
@@ -1742,6 +2338,14 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/CompileException.html#position" class="member-name-link">position</a> - Variable in exception class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompileException.html" title="class in net.emustudio.emulib.plugin.compiler">CompileException</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/Position.html" class="type-name-link" title="class in net.emustudio.emulib.io.cpmfs">Position</a> - Class in <a href="net/emustudio/emulib/io/cpmfs/package-summary.html">net.emustudio.emulib.io.cpmfs</a></dt>
+<dd>
+<div class="block">Mutable cursor to one CP/M record: a track and a logical sector.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#positionToOffset(net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">positionToOffset(Position)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Converts a record position to the byte offset of its raw sector in the image.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/SleepUtils.html#preciseSleepNanos(long)" class="member-name-link">preciseSleepNanos(long)</a> - Static method in class net.emustudio.emulib.<a href="net/emustudio/emulib/SleepUtils.html" title="class in net.emustudio.emulib">SleepUtils</a></dt>
 <dd>
 <div class="block">Accurately sleeps on all platforms (Linux, Win, Mac); more precise than <code>LockSupport.parkNanos</code>.</div>
@@ -1765,6 +2369,14 @@ interface, that can be useful in the programming of the own memory context.</div
 </dl>
 <h2 class="title" id="I:R">R</h2>
 <dl class="index">
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#RAW_BLOCK_POINTERS_COUNT" class="member-name-link">RAW_BLOCK_POINTERS_COUNT</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Number of Al bytes in an entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#rc" class="member-name-link">rc</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Rc: the number of 128-byte records in the last logical extent of this entry.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/memory/MemoryContext.html#read(int)" class="member-name-link">read(int)</a> - Method in interface net.emustudio.emulib.plugin.memory.<a href="net/emustudio/emulib/plugin/memory/MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a></dt>
 <dd>
 <div class="block">Reads one memory cell at given location.</div>
@@ -1775,11 +2387,19 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.html#read(java.lang.String,java.util.OptionalInt,java.io.DataInputStream)" class="member-name-link">read(String, OptionalInt, DataInputStream)</a> - Static method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.html" title="class in net.emustudio.emulib.plugin.debugger">PackedStep</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#read(java.nio.ByteBuffer)" class="member-name-link">read(ByteBuffer)</a> - Static method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
+<dd>
+<div class="block">Reads a 4-byte stamp at the buffer position and advances it.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginDescriptor.html#read(java.util.jar.JarFile)" class="member-name-link">read(JarFile)</a> - Static method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/Numbers.html#readBits(byte%5B%5D,int,int,int)" class="member-name-link">readBits(byte[], int, int, int)</a> - Static method in class net.emustudio.emulib.<a href="net/emustudio/emulib/Numbers.html" title="class in net.emustudio.emulib">Numbers</a></dt>
 <dd>
 <div class="block">Reads an arbitrary number of bits (max 32) from bytes.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#readBlock(int)" class="member-name-link">readBlock(int)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></dt>
+<dd>
+<div class="block">Reads all records of an allocation block.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/device/DeviceContext.html#readData(int)" class="member-name-link">readData(int)</a> - Method in interface net.emustudio.emulib.plugin.device.<a href="net/emustudio/emulib/plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext</a></dt>
 <dd>
@@ -1787,12 +2407,28 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/application/ui/Dialogs.html#readDouble(java.lang.String,java.lang.String,java.lang.Double)" class="member-name-link">readDouble(String, String, Double)</a> - Method in interface net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/Dialogs.html" title="interface in net.emustudio.emulib.application.ui">Dialogs</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#readFile(java.lang.String)" class="member-name-link">readFile(String)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Reads a file from the user area that has it, as text in the platform's default charset.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#readFileBytes(int,java.lang.String)" class="member-name-link">readFileBytes(int, String)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Reads a file from one user area.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#readFileBytes(java.lang.String)" class="member-name-link">readFileBytes(String)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Reads a file from the user area that has it.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/Numbers.html#readInt(java.lang.Number%5B%5D,int)" class="member-name-link">readInt(Number[], int)</a> - Static method in class net.emustudio.emulib.<a href="net/emustudio/emulib/Numbers.html" title="class in net.emustudio.emulib">Numbers</a></dt>
 <dd>
 <div class="block">Combines up to 4 memory cells into an integer.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/ui/Dialogs.html#readInteger(java.lang.String,java.lang.String,java.lang.Integer)" class="member-name-link">readInteger(String, String, Integer)</a> - Method in interface net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/Dialogs.html" title="interface in net.emustudio.emulib.application.ui">Dialogs</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#readRecord(net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">readRecord(Position)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></dt>
+<dd>
+<div class="block">Reads one CP/M record.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html#readSource(java.nio.file.Path)" class="member-name-link">readSource(Path)</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompiler</a></dt>
 <dd>
 <div class="block">Reads UTF-8 source and captures the exact content supplied to the compiler.</div>
@@ -1807,6 +2443,10 @@ interface, that can be useful in the programming of the own memory context.</div
 </dd>
 <dt><a href="net/emustudio/emulib/ReadWriteLockSupport.html#%3Cinit%3E()" class="member-name-link">ReadWriteLockSupport()</a> - Constructor for class net.emustudio.emulib.<a href="net/emustudio/emulib/ReadWriteLockSupport.html" title="class in net.emustudio.emulib">ReadWriteLockSupport</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#RECORD_SIZE" class="member-name-link">RECORD_SIZE</a> - Static variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Size of a single CP/M logical record (always 128 bytes in all CP/M versions).</div>
+</dd>
 <dt><a href="net/emustudio/emulib/ui/components/RecordingControls.html" class="type-name-link" title="class in net.emustudio.emulib.ui.components">RecordingControls</a> - Class in <a href="net/emustudio/emulib/ui/components/package-summary.html">net.emustudio.emulib.ui.components</a></dt>
 <dd>
 <div class="block">Manages the recording button and save dialog for one display window.</div>
@@ -1815,17 +2455,21 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/ui/components/RecordingControls.SessionFactory.html" class="type-name-link" title="interface in net.emustudio.emulib.ui.components">RecordingControls.SessionFactory</a> - Interface in <a href="net/emustudio/emulib/ui/components/package-summary.html">net.emustudio.emulib.ui.components</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/emustudio/emulib/recording/RecordingSession.html" class="type-name-link" title="class in net.emustudio.emulib.recording">RecordingSession</a> - Class in <a href="net/emustudio/emulib/recording/package-summary.html">net.emustudio.emulib.recording</a></dt>
+<dt><a href="net/emustudio/emulib/io/recording/RecordingSession.html" class="type-name-link" title="class in net.emustudio.emulib.io.recording">RecordingSession</a> - Class in <a href="net/emustudio/emulib/io/recording/package-summary.html">net.emustudio.emulib.io.recording</a></dt>
 <dd>
 <div class="block">Thread-safe, one-time MP4 recording of video (H.264) and audio (PCM).</div>
 </dd>
-<dt><a href="net/emustudio/emulib/recording/RecordingSession.html#%3Cinit%3E(int,int,int,int,int)" class="member-name-link">RecordingSession(int, int, int, int, int)</a> - Constructor for class net.emustudio.emulib.recording.<a href="net/emustudio/emulib/recording/RecordingSession.html" title="class in net.emustudio.emulib.recording">RecordingSession</a></dt>
+<dt><a href="net/emustudio/emulib/io/recording/RecordingSession.html#%3Cinit%3E(int,int,int,int,int)" class="member-name-link">RecordingSession(int, int, int, int, int)</a> - Constructor for class net.emustudio.emulib.io.recording.<a href="net/emustudio/emulib/io/recording/RecordingSession.html" title="class in net.emustudio.emulib.io.recording">RecordingSession</a></dt>
 <dd>
 <div class="block">Starts a recording.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/ui/components/RecordingControls.html#recordingStarted()" class="member-name-link">recordingStarted()</a> - Method in class net.emustudio.emulib.ui.components.<a href="net/emustudio/emulib/ui/components/RecordingControls.html" title="class in net.emustudio.emulib.ui.components">RecordingControls</a></dt>
 <dd>
 <div class="block">Updates the button after capture starts on the Swing event dispatch thread.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#recordsPerBlock" class="member-name-link">recordsPerBlock</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Number of 128-byte logical records that fit into one block (<code>BLM + 1</code>).</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/ContextPool.html#register(long,java.lang.String,net.emustudio.emulib.plugin.Context,java.lang.Class)" class="member-name-link">register(long, String, Context, Class)</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></dt>
 <dd>
@@ -1868,6 +2512,14 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/plugin/cpu/CPUContext.html#removeCPUListener(net.emustudio.emulib.plugin.cpu.CPUContext.CPUListener)" class="member-name-link">removeCPUListener(CPUContext.CPUListener)</a> - Method in interface net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPUContext.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext</a></dt>
 <dd>
 <div class="block">Removes a listener when its view or plugin is disposed.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#removeFile(int,java.lang.String)" class="member-name-link">removeFile(int, String)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Removes a file from one user area.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#removeFile(java.lang.String)" class="member-name-link">removeFile(String)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Removes a file from all user areas.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/ui/GUI.html#removeKeyListenerRecursively(java.awt.Component,java.awt.event.KeyListener)" class="member-name-link">removeKeyListenerRecursively(Component, KeyListener)</a> - Static method in interface net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/GUI.html" title="interface in net.emustudio.emulib.application.ui">GUI</a></dt>
 <dd>
@@ -2000,6 +2652,10 @@ interface, that can be useful in the programming of the own memory context.</div
 </dl>
 <h2 class="title" id="I:S">S</h2>
 <dl class="index">
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#s2" class="member-name-link">s2</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">S2 (Xh): the high 6 bits of <a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#extentNumber"><code>CpmFile.extentNumber</code></a>.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/FrequencyCalculator.html#sample()" class="member-name-link">sample()</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/FrequencyCalculator.html" title="class in net.emustudio.emulib.plugin.cpu">FrequencyCalculator</a></dt>
 <dd>
 <div class="block">Reads the current measurement; never schedules work itself.</div>
@@ -2019,6 +2675,47 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/application/ui/GUI.html#section(java.lang.String,java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">section(String, String, String, String)</a> - Method in interface net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/GUI.html" title="interface in net.emustudio.emulib.application.ui">GUI</a></dt>
 <dd>
 <div class="block">Creates a panel with MigLayout and a titled border.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/Position.html#sector" class="member-name-link">sector</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/Position.html" title="class in net.emustudio.emulib.io.cpmfs">Position</a></dt>
+<dd>
+<div class="block">Logical sector within the track, starting at 0 and before skew translation.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html#SECTOR_SIZE" class="member-name-link">SECTOR_SIZE</a> - Static variable in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8deramp</a></dt>
+<dd>
+<div class="block">Raw sector size of an Altair 8" floppy.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8mits.html#SECTOR_SIZE" class="member-name-link">SECTOR_SIZE</a> - Static variable in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8mits.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8mits</a></dt>
+<dd>
+<div class="block">Raw sector size of an Altair 8" floppy.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html#SECTOR_SIZE" class="member-name-link">SECTOR_SIZE</a> - Static variable in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">AltairMinidiskDeramp</a></dt>
+<dd>
+<div class="block">Raw sector size of an Altair minidisk.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#sectorOps" class="member-name-link">sectorOps</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">How records are stored in raw sectors.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#sectorOps" class="member-name-link">sectorOps</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></dt>
+<dd>
+<div class="block">Sector layout of the image; the same as <code>cpmFormat.sectorOps</code>.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html" class="type-name-link" title="interface in net.emustudio.emulib.io.cpmfs.sectorops">SectorOps</a> - Interface in <a href="net/emustudio/emulib/io/cpmfs/sectorops/package-summary.html">net.emustudio.emulib.io.cpmfs.sectorops</a></dt>
+<dd>
+<div class="block">Converts between CP/M records and the raw sectors stored in a disk image.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#sectorSize" class="member-name-link">sectorSize</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Physical (raw) sector size in bytes as used by the drive hardware.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#sectorSkew" class="member-name-link">sectorSkew</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Sector skew factor, or <code>null</code> if an explicit skew table is used instead.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#sectorSkewTable" class="member-name-link">sectorSkewTable</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Translates each logical sector of a track (index) to a sector number, starting at 0, as the skew table of
+the BIOS does.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html#seek(int)" class="member-name-link">seek(int)</a> - Method in class net.emustudio.emulib.plugin.compiler.antlr.<a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">CharArrayCharStream</a></dt>
 <dd>&nbsp;</dd>
@@ -2112,6 +2809,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.html#size()" class="member-name-link">size()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.html" title="class in net.emustudio.emulib.plugin.debugger">PackedStep</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#SIZE" class="member-name-link">SIZE</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
+<dd>
+<div class="block">Size of a stamp on disk in bytes.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/SleepUtils.html#SLEEP_PRECISION" class="member-name-link">SLEEP_PRECISION</a> - Static variable in class net.emustudio.emulib.<a href="net/emustudio/emulib/SleepUtils.html" title="class in net.emustudio.emulib">SleepUtils</a></dt>
 <dd>
 <div class="block">Average duration of <code>Thread.sleep(1)</code> in nanoseconds (measured when the class is loaded).</div>
@@ -2137,6 +2838,10 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/application/ui/GUI.html#splitPane(int,java.awt.Component,java.awt.Component,double)" class="member-name-link">splitPane(int, Component, Component, double)</a> - Method in interface net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/GUI.html" title="interface in net.emustudio.emulib.application.ui">GUI</a></dt>
 <dd>
 <div class="block">Creates a split pane.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#spt" class="member-name-link">spt</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
+<dd>
+<div class="block">SPT: 128-byte records per logical track.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html#start" class="member-name-link">start</a> - Variable in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a></dt>
 <dd>&nbsp;</dd>
@@ -2178,6 +2883,26 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">CPU is stopped (naturally or by user) and should not be run until it is reset.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#status" class="member-name-link">status</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Status byte: the user number, 0–15 (0–31 on some systems), or <code>E5h</code> for a deleted entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html#status" class="member-name-link">status</a> - Variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a></dt>
+<dd>
+<div class="block">Status byte: the user number of the protected file plus 16.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html#STATUS_DATESTAMP" class="member-name-link">STATUS_DATESTAMP</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a></dt>
+<dd>
+<div class="block">Status byte of a timestamp entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#STATUS_LABEL" class="member-name-link">STATUS_LABEL</a> - Static variable in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">Status byte of a disc label entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#STATUS_UNUSED" class="member-name-link">STATUS_UNUSED</a> - Static variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Status byte of an unused or deleted directory entry.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/MachineControl.html#step()" class="member-name-link">step()</a> - Method in interface net.emustudio.emulib.application.<a href="net/emustudio/emulib/application/MachineControl.html" title="interface in net.emustudio.emulib.application">MachineControl</a></dt>
 <dd>
 <div class="block">Executes one instruction.</div>
@@ -2188,6 +2913,8 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Executes one instruction synchronously on the host's CPU worker and returns its result.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Step.html#%3Cinit%3E(boolean,java.util.Optional,java.util.OptionalInt,java.util.Optional)" class="member-name-link">Step(boolean, Optional, OptionalInt, Optional)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Step.html" title="class in net.emustudio.emulib.plugin.debugger">Debugging.Step</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html#stepInternal()" class="member-name-link">stepInternal()</a> - Method in class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/StepView.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.debugger">StepView</a> - Class in <a href="net/emustudio/emulib/plugin/debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></dt>
@@ -2200,7 +2927,7 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Publishes the final partial batch after actual execution exit.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/recording/RecordingSession.html#stop(java.nio.file.Path)" class="member-name-link">stop(Path)</a> - Method in class net.emustudio.emulib.recording.<a href="net/emustudio/emulib/recording/RecordingSession.html" title="class in net.emustudio.emulib.recording">RecordingSession</a></dt>
+<dt><a href="net/emustudio/emulib/io/recording/RecordingSession.html#stop(java.nio.file.Path)" class="member-name-link">stop(Path)</a> - Method in class net.emustudio.emulib.io.recording.<a href="net/emustudio/emulib/io/recording/RecordingSession.html" title="class in net.emustudio.emulib.io.recording">RecordingSession</a></dt>
 <dd>
 <div class="block">Stops accepting capture and saves MP4 to target, or discards the recording when target is null.</div>
 </dd>
@@ -2208,7 +2935,7 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Stops one sample; unknown identifiers are ignored.</div>
 </dd>
-<dt><a href="net/emustudio/emulib/ui/components/RecordingControls.html#stop(net.emustudio.emulib.recording.RecordingSession,boolean)" class="member-name-link">stop(RecordingSession, boolean)</a> - Method in class net.emustudio.emulib.ui.components.<a href="net/emustudio/emulib/ui/components/RecordingControls.html" title="class in net.emustudio.emulib.ui.components">RecordingControls</a></dt>
+<dt><a href="net/emustudio/emulib/ui/components/RecordingControls.html#stop(net.emustudio.emulib.io.recording.RecordingSession,boolean)" class="member-name-link">stop(RecordingSession, boolean)</a> - Method in class net.emustudio.emulib.ui.components.<a href="net/emustudio/emulib/ui/components/RecordingControls.html" title="class in net.emustudio.emulib.ui.components">RecordingControls</a></dt>
 <dd>
 <div class="block">Finishes a recording after the caller has detached capture.</div>
 </dd>
@@ -2258,7 +2985,9 @@ interface, that can be useful in the programming of the own memory context.</div
 <dt><a href="net/emustudio/emulib/plugin/compiler/Compiler.IncludeReference.html#target" class="member-name-link">target</a> - Variable in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Compiler.IncludeReference.html" title="class in net.emustudio.emulib.plugin.compiler">Compiler.IncludeReference</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/Debugging.Expression.html#test()" class="member-name-link">test()</a> - Method in interface net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/Debugging.Expression.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Expression</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Evaluates the expression as a condition.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html#text" class="member-name-link">text</a> - Variable in class net.emustudio.emulib.application.annotations.<a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ValueView.Format.html#text" class="member-name-link">text</a> - Variable in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ValueView.Format.html" title="class in net.emustudio.emulib.plugin.debugger">ValueView.Format</a></dt>
@@ -2285,12 +3014,37 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Converts the bits to byte array in little endian.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#toEntry()" class="member-name-link">toEntry()</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Encodes this entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html#toEntry()" class="member-name-link">toEntry()</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a></dt>
+<dd>
+<div class="block">Encodes this entry in its <a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html#format"><code>CpmNativeDate.format</code></a>.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#toEntry()" class="member-name-link">toEntry()</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>
+<div class="block">Encodes this label.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html#toEntry()" class="member-name-link">toEntry()</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a></dt>
+<dd>
+<div class="block">Encodes this password entry.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#toEntry(byte)" class="member-name-link">toEntry(byte)</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Encodes this entry with another status.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Token.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler">Token</a> - Class in <a href="net/emustudio/emulib/plugin/compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></dt>
 <dd>
 <div class="block">Immutable lexical token.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/Token.html#%3Cinit%3E(int,int,java.lang.String)" class="member-name-link">Token(int, int, String)</a> - Constructor for class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#toLongString()" class="member-name-link">toLongString()</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>
+<div class="block">Formats the raw fields of this entry as one table row (status, name, attributes, EX, S2, Rc, Bc and Al in
+hexadecimal), for inspecting a directory.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/ui/GUI.html#toolBar()" class="member-name-link">toolBar()</a> - Method in interface net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/GUI.html" title="interface in net.emustudio.emulib.application.ui">GUI</a></dt>
 <dd>
 <div class="block">Creates a horizontal, non-floatable toolbar.</div>
@@ -2299,6 +3053,48 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>
 <div class="block">Creates a toolbar button from an action.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html#toRecord(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">toRecord(ByteBuffer, Position)</a> - Method in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8deramp</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8mits.html#toRecord(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">toRecord(ByteBuffer, Position)</a> - Method in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8mits.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8mits</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html#toRecord(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">toRecord(ByteBuffer, Position)</a> - Method in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">AltairMinidiskDeramp</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html#toRecord(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">toRecord(ByteBuffer, Position)</a> - Method in interface net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html" title="interface in net.emustudio.emulib.io.cpmfs.sectorops">SectorOps</a></dt>
+<dd>
+<div class="block">Extracts the 128-byte record from a raw sector.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html#toSector(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">toSector(ByteBuffer, Position)</a> - Method in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8deramp</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8mits.html#toSector(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">toSector(ByteBuffer, Position)</a> - Method in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8mits.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8mits</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html#toSector(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">toSector(ByteBuffer, Position)</a> - Method in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">AltairMinidiskDeramp</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html#toSector(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">toSector(ByteBuffer, Position)</a> - Method in interface net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html" title="interface in net.emustudio.emulib.io.cpmfs.sectorops">SectorOps</a></dt>
+<dd>
+<div class="block">Encodes a record into a raw sector.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html#toSector(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position,int)" class="member-name-link">toSector(ByteBuffer, Position, int)</a> - Method in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8deramp</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html#toSector(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position,int)" class="member-name-link">toSector(ByteBuffer, Position, int)</a> - Method in class net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">AltairMinidiskDeramp</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html#toSector(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position,int)" class="member-name-link">toSector(ByteBuffer, Position, int)</a> - Method in interface net.emustudio.emulib.io.cpmfs.sectorops.<a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html" title="interface in net.emustudio.emulib.io.cpmfs.sectorops">SectorOps</a></dt>
+<dd>
+<div class="block">Encodes a record into a raw sector, when the header must contain the sector number from the skew table.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#toString()" class="member-name-link">toString()</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html#toString()" class="member-name-link">toString()</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html#toString()" class="member-name-link">toString()</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html#toString()" class="member-name-link">toString()</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html#toString()" class="member-name-link">toString()</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#toString()" class="member-name-link">toString()</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/Position.html#toString()" class="member-name-link">toString()</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/Position.html" title="class in net.emustudio.emulib.io.cpmfs">Position</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/io/FileType.html#toString()" class="member-name-link">toString()</a> - Method in class net.emustudio.emulib.io.<a href="net/emustudio/emulib/io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/compiler/CompilerMessage.html#toString()" class="member-name-link">toString()</a> - Method in class net.emustudio.emulib.plugin.compiler.<a href="net/emustudio/emulib/plugin/compiler/CompilerMessage.html" title="class in net.emustudio.emulib.plugin.compiler">CompilerMessage</a></dt>
@@ -2307,6 +3103,18 @@ interface, that can be useful in the programming of the own memory context.</div
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/cpu/CPU.RunState.html#toString()" class="member-name-link">toString()</a> - Method in enum class net.emustudio.emulib.plugin.cpu.<a href="net/emustudio/emulib/plugin/cpu/CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/Position.html#toString(net.emustudio.emulib.io.cpmfs.CpmFormat)" class="member-name-link">toString(CpmFormat)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/Position.html" title="class in net.emustudio.emulib.io.cpmfs">Position</a></dt>
+<dd>
+<div class="block">Formats the position with the physical sector slot in the image instead of the logical sector.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/Position.html#track" class="member-name-link">track</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/Position.html" title="class in net.emustudio.emulib.io.cpmfs">Position</a></dt>
+<dd>
+<div class="block">Track number, starting at 0.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html#tracks" class="member-name-link">tracks</a> - Variable in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></dt>
+<dd>
+<div class="block">Total number of tracks on the disk, including reserved (system/boot) tracks.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html#%3Cinit%3E(int,int)" class="member-name-link">Transition(int, int)</a> - Constructor for class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock.Transition</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html#transitions()" class="member-name-link">transitions()</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock</a></dt>
@@ -2351,7 +3159,15 @@ interface, that can be useful in the programming of the own memory context.</div
 </dl>
 <h2 class="title" id="I:V">V</h2>
 <dl class="index">
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#validateDirectory()" class="member-name-link">validateDirectory()</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Checks that the directory makes sense for this format.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html" title="enum class in net.emustudio.emulib.application.ui">Dialogs.Answer</a></dt>
+<dd>
+<div class="block">Returns the enum constant of this class with the specified name.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#valueOf(java.lang.String)" class="member-name-link">valueOf(String)</a> - Static method in enum class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DateFormat.html" title="enum class in net.emustudio.emulib.io.cpmfs">DateFormat</a></dt>
 <dd>
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
@@ -2388,6 +3204,11 @@ interface, that can be useful in the programming of the own memory context.</div
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html#values()" class="member-name-link">values()</a> - Static method in enum class net.emustudio.emulib.application.ui.<a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html" title="enum class in net.emustudio.emulib.application.ui">Dialogs.Answer</a></dt>
+<dd>
+<div class="block">Returns an array containing the constants of this enum class, in
+the order they are declared.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#values()" class="member-name-link">values()</a> - Static method in enum class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DateFormat.html" title="enum class in net.emustudio.emulib.io.cpmfs">DateFormat</a></dt>
 <dd>
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
@@ -2475,18 +3296,42 @@ the order they are declared.</div>
 <dd>
 <div class="block">Write several cell values at once to a given location.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html#write(java.nio.ByteBuffer)" class="member-name-link">write(ByteBuffer)</a> - Method in class net.emustudio.emulib.io.cpmfs.entry.<a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></dt>
+<dd>
+<div class="block">Writes this stamp as 4 bytes at the buffer position and advances it.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/debugger/PackedStep.html#write(java.nio.ByteBuffer)" class="member-name-link">write(ByteBuffer)</a> - Method in class net.emustudio.emulib.plugin.debugger.<a href="net/emustudio/emulib/plugin/debugger/PackedStep.html" title="class in net.emustudio.emulib.plugin.debugger">PackedStep</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#writeBlock(int,java.util.List)" class="member-name-link">writeBlock(int, List)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></dt>
+<dd>
+<div class="block">Writes records to an allocation block, starting with its first record.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/device/DeviceContext.html#writeData(int,W)" class="member-name-link">writeData(int, W)</a> - Method in interface net.emustudio.emulib.plugin.device.<a href="net/emustudio/emulib/plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext</a></dt>
 <dd>
 <div class="block">Writes one value at the given address.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#writeFile(java.lang.String,java.lang.String)" class="member-name-link">writeFile(String, String)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Writes a new text file to user area 0, encoded in the platform's default charset.</div>
+</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#writeFileBytes(java.lang.String,byte%5B%5D)" class="member-name-link">writeFileBytes(String, byte[])</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Writes a new file to user area 0.</div>
 </dd>
 <dt><a href="net/emustudio/emulib/Numbers.html#writeInt(int,java.lang.Byte%5B%5D,int)" class="member-name-link">writeInt(int, Byte[], int)</a> - Static method in class net.emustudio.emulib.<a href="net/emustudio/emulib/Numbers.html" title="class in net.emustudio.emulib">Numbers</a></dt>
 <dd>
 <div class="block">Splits an integer into 4 bytes.</div>
 </dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html#writeRecord(net.emustudio.emulib.io.cpmfs.Position,java.nio.ByteBuffer)" class="member-name-link">writeRecord(Position, ByteBuffer)</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></dt>
+<dd>
+<div class="block">Writes one CP/M record.</div>
+</dd>
 <dt><a href="net/emustudio/emulib/plugin/PluginContext.html#writeType()" class="member-name-link">writeType()</a> - Method in class net.emustudio.emulib.plugin.<a href="net/emustudio/emulib/plugin/PluginContext.html" title="class in net.emustudio.emulib.plugin">PluginContext</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html#writeUserZeroFile(java.lang.String,byte%5B%5D)" class="member-name-link">writeUserZeroFile(String, byte[])</a> - Method in class net.emustudio.emulib.io.cpmfs.<a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></dt>
+<dd>
+<div class="block">Writes a new file to user area 0.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:Y">Y</h2>
 <dl class="index">

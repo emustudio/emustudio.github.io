@@ -95,7 +95,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name type-name-label">Debugging.Capture</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="Debugging.Capture.html" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a>&gt;</span></div>
-<div class="block">Instruction observation, optional guest-access tracking, or full presentation capture.</div>
+<div class="block">How much the CPU records for each step. Each level includes the previous one and costs more.</div>
 </div>
 </section>
 <section class="summary">
@@ -118,11 +118,17 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Enum Constant</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="#ACCESSES" class="member-name-link">ACCESSES</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Also tracks guest memory and I/O accesses, so expressions can test what the step read or wrote.</div>
+</div>
 <div class="col-first odd-row-color"><code><a href="#FULL" class="member-name-link">FULL</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Also passes a <a href="StepView.html" title="class in net.emustudio.emulib.plugin.debugger"><code>StepView</code></a> snapshot to <a href="Debugging.Observer.html#afterStep(net.emustudio.emulib.plugin.debugger.Debugging.Step)"><code>Debugging.Observer.afterStep(Debugging.Step)</code></a>.</div>
+</div>
 <div class="col-first even-row-color"><code><a href="#INSTRUCTION" class="member-name-link">INSTRUCTION</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Decoded instruction and resulting PC.</div>
+</div>
 </div>
 </section>
 </li>
@@ -173,6 +179,7 @@ the order they are declared.</div>
 <h3>INSTRUCTION</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Debugging.Capture.html" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a></span>&nbsp;<span class="element-name">INSTRUCTION</span></div>
+<div class="block">Decoded instruction and resulting PC. Only this level allows <a href="Debugging.Observer.html#afterBlock(net.emustudio.emulib.plugin.debugger.ExecutedBlock)"><code>Debugging.Observer.afterBlock(ExecutedBlock)</code></a>.</div>
 </div>
 </section>
 </li>
@@ -181,6 +188,7 @@ the order they are declared.</div>
 <h3>ACCESSES</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Debugging.Capture.html" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a></span>&nbsp;<span class="element-name">ACCESSES</span></div>
+<div class="block">Also tracks guest memory and I/O accesses, so expressions can test what the step read or wrote.</div>
 </div>
 </section>
 </li>
@@ -189,6 +197,8 @@ the order they are declared.</div>
 <h3>FULL</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="Debugging.Capture.html" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a></span>&nbsp;<span class="element-name">FULL</span></div>
+<div class="block">Also passes a <a href="StepView.html" title="class in net.emustudio.emulib.plugin.debugger"><code>StepView</code></a> snapshot to <a href="Debugging.Observer.html#afterStep(net.emustudio.emulib.plugin.debugger.Debugging.Step)"><code>Debugging.Observer.afterStep(Debugging.Step)</code></a>.
+If taking the snapshot fails, the level drops to <code>ACCESSES</code>.</div>
 </div>
 </section>
 </li>
