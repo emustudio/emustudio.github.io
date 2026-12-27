@@ -37,10 +37,10 @@ Run and Step share the same execution callbacks on the CPU worker.
   stop and leaves the guest PC and state at that boundary.
 - The decoded instruction describes the encoding before execution. This preserves the dispatched bytes when an
   instruction overwrites itself. Guest reads, writes, and I/O are collected at their point of execution.
-- `afterStep(completed, instruction, nextAddress, capture)` closes the execution attempt, including a fault.
-  `completed` reports whether the attempt completed. The decoded instruction and resulting PC are optional and
-  must reflect the facts available. An interrupt-only step has no decoded instruction. In `FULL` mode, its
-  `StepView` can describe the interrupt.
+- `afterStep(step)` closes the execution attempt, including a fault. `Debugging.Step` holds the result:
+  `completed()` reports whether the attempt completed. `instruction()` and `nextAddress()` are optional and
+  must reflect the facts available. An interrupt-only step has no decoded instruction. In `FULL` mode,
+  `capture()` holds a `StepView` that can describe the interrupt.
 - A return value of `true` from `afterStep()` requests a stop at the resulting boundary. An existing guest stop
   or fault takes precedence.
 
