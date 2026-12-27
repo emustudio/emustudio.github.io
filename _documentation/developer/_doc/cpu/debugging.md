@@ -36,6 +36,8 @@ each step:
 DebuggingSupport debugger = new DebuggingSupport("8080", StepView.AccessFormat.BYTE,
         new DecoderImpl(DebuggingSupport.readOnly(memory, at -> at & 0xFFFF)));
 debugger.register("A", 1, () -> regs[REG_A]);
+debugger.register("H", 1, () -> regs[REG_H]);
+debugger.register("L", 1, () -> regs[REG_L]);
 debugger.registerPair("HL", "H", "L");
 debugger.register("PC", 2, () -> PC);
 debugger.addMemoryFunctions(memory);
