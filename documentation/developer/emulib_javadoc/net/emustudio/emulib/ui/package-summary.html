@@ -90,7 +90,8 @@ Methods named <code>on…</code> set the only callback of that kind; another cal
 thrown by a callback is logged and the window goes on.
 
 <h2 id="layout-heading">Layout</h2>
-There are no positions or sizes in pixels. A container puts widgets below each other, unless it is made by
+There are no positions or sizes in pixels, except for parts of a picture, see <a href="Image.html" title="interface in net.emustudio.emulib.ui"><code>Image</code></a>.
+A container puts widgets below each other, unless it is made by
 <a href="Container.html#row()"><code>Container.row()</code></a> or <a href="Container.html#grid(int)"><code>Container.grid(int)</code></a>. Labels of controls which are below each other are
 aligned. Free space is shared by the widgets marked with <a href="Widget.html#grow()"><code>Widget.grow()</code></a>; without them it stays empty at the end.
 
@@ -112,37 +113,53 @@ window.show();
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Button.html" title="interface in net.emustudio.emulib.ui">Button</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Area.html" title="class in net.emustudio.emulib.ui">Area</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">A part of an <a href="Image.html" title="interface in net.emustudio.emulib.ui"><code>Image</code></a>, in pixels of the picture file.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Button.html" title="interface in net.emustudio.emulib.ui">Button</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
 <div class="block">A button.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Cell.html" title="class in net.emustudio.emulib.ui">Cell</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Content of a cell of a <a href="Table.html" title="interface in net.emustudio.emulib.ui"><code>Table</code></a>.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Choice.html" title="interface in net.emustudio.emulib.ui">Choice</a>&lt;T&gt;</div>
 <div class="col-last odd-row-color class-summary class-summary-tab1">
 <div class="block">Selection of one item from a few, e.g.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab1"><a href="ComboField.html" title="interface in net.emustudio.emulib.ui">ComboField</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="Column.html" title="class in net.emustudio.emulib.ui">Column</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Description of a column of a <a href="Table.html" title="interface in net.emustudio.emulib.ui"><code>Table</code></a>.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="ComboField.html" title="interface in net.emustudio.emulib.ui">ComboField</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
 <div class="block">A field with one line of text, which also offers some texts.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Container.html" title="interface in net.emustudio.emulib.ui">Container</a>&lt;C extends <a href="Container.html" title="interface in net.emustudio.emulib.ui">Container</a>&lt;C&gt;&gt;</div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Container.html" title="interface in net.emustudio.emulib.ui">Container</a>&lt;C extends <a href="Container.html" title="interface in net.emustudio.emulib.ui">Container</a>&lt;C&gt;&gt;</div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">A widget which holds other widgets.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Dialogs.html" title="interface in net.emustudio.emulib.ui">Dialogs</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Dialogs.html" title="interface in net.emustudio.emulib.ui">Dialogs</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
 <div class="block">Messages and simple questions for the user, shown as dialogs or in the terminal.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="Dialogs.Answer.html" title="enum class in net.emustudio.emulib.ui">Dialogs.Answer</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab3">
+<div class="col-first even-row-color class-summary class-summary-tab3"><a href="Dialogs.Answer.html" title="enum class in net.emustudio.emulib.ui">Dialogs.Answer</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab3">
 <div class="block">Answer to a question.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab1"><a href="GUI.html" title="interface in net.emustudio.emulib.ui">GUI</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="GUI.html" title="interface in net.emustudio.emulib.ui">GUI</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
 <div class="block">Makes the user interface of a plugin, and of emuStudio itself.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Image.html" title="interface in net.emustudio.emulib.ui">Image</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Image.html" title="interface in net.emustudio.emulib.ui">Image</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">A picture.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="Image.State.html" title="enum class in net.emustudio.emulib.ui">Image.State</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab3">
+<div class="block">State of a button or a toggle in the picture.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="Key.html" title="class in net.emustudio.emulib.ui">Key</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
@@ -212,48 +229,52 @@ window.show();
 <div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">Something done with a cell.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="TableModel.html" title="interface in net.emustudio.emulib.ui">TableModel</a></div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Table.EditAction.html" title="interface in net.emustudio.emulib.ui">Table.EditAction</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="block">An edit of a cell.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="TableModel.html" title="interface in net.emustudio.emulib.ui">TableModel</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">Content of a <a href="Table.html" title="interface in net.emustudio.emulib.ui"><code>Table</code></a>.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Tabs.html" title="interface in net.emustudio.emulib.ui">Tabs</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Tabs.html" title="interface in net.emustudio.emulib.ui">Tabs</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
 <div class="block">Panels of which only one is visible.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="TextArea.html" title="interface in net.emustudio.emulib.ui">TextArea</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="TextArea.html" title="interface in net.emustudio.emulib.ui">TextArea</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">More lines of text, which scroll.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="TextAttributes.html" title="class in net.emustudio.emulib.ui">TextAttributes</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="TextAttributes.html" title="class in net.emustudio.emulib.ui">TextAttributes</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
 <div class="block">Colors and effects of a character on a <a href="TextScreen.html" title="interface in net.emustudio.emulib.ui"><code>TextScreen</code></a>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="TextAttributes.Effect.html" title="enum class in net.emustudio.emulib.ui">TextAttributes.Effect</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab3">
+<div class="col-first even-row-color class-summary class-summary-tab3"><a href="TextAttributes.Effect.html" title="enum class in net.emustudio.emulib.ui">TextAttributes.Effect</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab3">
 <div class="block">Effect of a character.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab1"><a href="TextField.html" title="interface in net.emustudio.emulib.ui">TextField</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="TextField.html" title="interface in net.emustudio.emulib.ui">TextField</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
 <div class="block">A field with one line of text.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="TextScreen.html" title="interface in net.emustudio.emulib.ui">TextScreen</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="TextScreen.html" title="interface in net.emustudio.emulib.ui">TextScreen</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">A screen of characters in a grid, e.g.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Toggle.html" title="interface in net.emustudio.emulib.ui">Toggle</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Toggle.html" title="interface in net.emustudio.emulib.ui">Toggle</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
 <div class="block">A switch with two states.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Toolbar.html" title="interface in net.emustudio.emulib.ui">Toolbar</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Toolbar.html" title="interface in net.emustudio.emulib.ui">Toolbar</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">A line of buttons and other small controls.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widget</a>&lt;W extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widget</a>&lt;W&gt;&gt;</div>
-<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widget</a>&lt;W extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widget</a>&lt;W&gt;&gt;</div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
 <div class="block">A part of a window.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Window.html" title="interface in net.emustudio.emulib.ui">Window</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Window.html" title="interface in net.emustudio.emulib.ui">Window</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">A window.</div>
 </div>
 </div>

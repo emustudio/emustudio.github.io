@@ -58,6 +58,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#on(boolean)" tabindex="0">on(boolean)</a></li>
 <li><a href="#isOn()" tabindex="0">isOn()</a></li>
+<li><a href="#pressed(boolean)" tabindex="0">pressed(boolean)</a></li>
 <li><a href="#icon(java.net.URL)" tabindex="0">icon(URL)</a></li>
 <li><a href="#icon(java.net.URL,java.net.URL)" tabindex="0">icon(URL, URL)</a></li>
 <li><a href="#shortcut(net.emustudio.emulib.ui.Key)" tabindex="0">shortcut(Key)</a></li>
@@ -91,15 +92,15 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="Toggle.html" title="interface in net.emustudio.emulib.ui">Toggle</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#icon(java.net.URL)" class="member-name-link">icon</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Toggle.html" title="interface in net.emustudio.emulib.ui">Toggle</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#icon(java.net.URL)" class="member-name-link">icon</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Sets an icon.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Toggle.html" title="interface in net.emustudio.emulib.ui">Toggle</a></code></div>
@@ -124,8 +125,13 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 <div class="block">Sets a callback for a change made by the user.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Toggle.html" title="interface in net.emustudio.emulib.ui">Toggle</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#shortcut(net.emustudio.emulib.ui.Key)" class="member-name-link">shortcut</a><wbr>(<a href="Key.html" title="class in net.emustudio.emulib.ui">Key</a>&nbsp;key)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#pressed(boolean)" class="member-name-link">pressed</a><wbr>(boolean&nbsp;pressed)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Makes the switch look as if it was on, e.g.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Toggle.html" title="interface in net.emustudio.emulib.ui">Toggle</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#shortcut(net.emustudio.emulib.ui.Key)" class="member-name-link">shortcut</a><wbr>(<a href="Key.html" title="class in net.emustudio.emulib.ui">Key</a>&nbsp;key)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Sets a key which changes the state when the window is focused.</div>
 </div>
 </div>
@@ -174,10 +180,26 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 </section>
 </li>
 <li>
+<section class="detail" id="pressed(boolean)">
+<h3>pressed</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Toggle.html" title="interface in net.emustudio.emulib.ui">Toggle</a></span>&nbsp;<span class="element-name">pressed</span><wbr><span class="parameters">(boolean&nbsp;pressed)</span></div>
+<div class="block">Makes the switch look as if it was on, e.g. because the user holds the same key of the keyboard. It does not change
+the state and does not call callbacks. A check box and a terminal ignore it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pressed</code> - true if it should look so; false if it should look by its state</dd>
+<dt>Returns:</dt>
+<dd>this</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="icon(java.net.URL)">
 <h3>icon</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="Toggle.html" title="interface in net.emustudio.emulib.ui">Toggle</a></span>&nbsp;<span class="element-name">icon</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image)</span></div>
+<div class="member-signature"><span class="return-type"><a href="Toggle.html" title="interface in net.emustudio.emulib.ui">Toggle</a></span>&nbsp;<span class="element-name">icon</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image)</span></div>
 <div class="block">Sets an icon. A check box ignores it. The icon is above the text, or instead of it in a toolbar. A terminal does not
 show the icon, but the text of a <a href="Container.html#toggleButton(java.lang.String)"><code>toggle button</code></a> with an icon is below its box.</div>
 <dl class="notes">

@@ -16,7 +16,8 @@ program did. Your plugin only tells it about things which it cannot know:
 - [*Symbols*](#register-symbols) are names of registers and functions for expressions.
 - [*Columns*](#change-debugger-columns) are parts of the list of instructions.
 - [*Status entries*](#show-registers-in-the-status-panel) are values in the status panel.
-- [*Inputs and outputs*](#report-inputs-and-outputs) are values which instructions exchange with devices.
+- [*Inputs and outputs*](#report-inputs-and-outputs) are values which instructions read from
+  the memory or exchange with devices.
 
 The first three are set in `initialize()`, through [Debugging][debugging]{:target="_blank"} from
 `applicationApi.getDebugging()`. After all plugins are initialized, they cannot change.
@@ -29,18 +30,22 @@ you use them for columns and status entries. SSEM has its three registers and on
 {:.code-example}
 ```java
 Debugging debugging = applicationApi.getDebugging();
-debugging.register(Symbol.value("acc", "Accumulator (A)", ValueType.number(32), () -> a));
+debugging.register(Symbol.value("acc", "Accumulator (A)", ValueType.signed(32), () -> a));
 debugging.register(Symbol.value("ci", "Control instruction (CI), the line of the current instruction",
         ValueType.number(5), () -> ci));
 debugging.register(Symbol.value("pi", "Present instruction (PI)", ValueType.number(32), () -> pi));
-debugging.register(Symbol.function("line", "Number in a line of the memory", ValueType.number(32),
+debugging.register(Symbol.function("line", "Number in a line of the memory", ValueType.signed(32),
         List.of(ValueType.number(5)), arguments -> peekLine((int) arguments.number(0))));
 ```
 
 There are two kinds of symbols:
 
-**A value** has a name, a description, a type, and code which reads it. The type is a number with a count of bits, or
-`ValueType.TEXT`.
+**A value** has a name, a description, a type, and code which reads it. There are three types:
+
+- `ValueType.number(bits)` is an unsigned number. Use it for registers of common CPUs.
+- `ValueType.signed(bits)` is a signed number. Use it if the computer works with negative numbers in the first place, as
+  SSEM does.
+- `ValueType.TEXT` is a text.
 
 **A function** has also types of its arguments. Here `line(20)` returns the number in the line 20.
 
@@ -52,8 +57,11 @@ A name must be unique in the whole computer. Any plugin can register symbols: th
 
 ### Expressions
 
-Expressions look like in Java or C, for example `acc == 0 && line(20) > 5`. All numbers are unsigned. These symbols always
-exist:
+Expressions look like in Java or C, for example `acc < 0 && line(20) > 5`. Calculations use 64 bits. They are
+signed if one of the operands is signed, otherwise unsigned. A signed result is shown in decimal and an unsigned one in
+hexadecimal.
+
+These symbols always exist:
 
 {:.table-responsive}
 {:.table .table-stripped}
@@ -68,8 +76,11 @@ exist:
 |---
 | `label(a)`, `comment(a)` | Label and comment at the address
 |---
-| `hex(x, bits)`, `dec(x)`, `sdec(x, bits)`, `bin(x, bits)`, `flt(x, bits)`, `chr(x)` | A number as text: hexadecimal, decimal, signed, binary, floating point, or a character
+| `hex(x, bits)`, `oct(x, bits)`, `bin(x, bits)`, `dec(x)`, `sdec(x, bits)`, `flt(x, bits)`, `chr(x)` | A number as text: hexadecimal, octal, binary, decimal, signed decimal, floating point, or a character
 |===
+
+If a plugin registers `mem(address)` which returns a byte, emuStudio adds functions for longer numbers: `mem16` and
+`mem32` in little endian, `mem16be` and `mem32be` in big endian.
 
 If a plugin needs an expression itself, `compile` returns an object which can be evaluated many times.
 
@@ -108,16 +119,19 @@ debugging.addStatusEntry("CPU", "Frequency", "freq");
 debugging.addStatusEntry("CPU", "Next", "instr(pc)");
 ```
 
-Entries of the same group are shown together. While the CPU runs, emuStudio updates only the state and the frequency.
-Other values are refreshed when it stops.
+Entries of the same group are shown together. While the CPU runs, emuStudio shows only the state and the frequency.
+Other values are blank until it stops.
 
 An expression with an error does not stop the computer. The panel shows the error in place of the value.
 
 ## Report inputs and outputs
 
 Users can record instructions and look at them later. emuStudio finds out instructions and changes of the memory by
-itself, but it does not see ports and interrupts. The CPU reports them from `stepInternal()`. The 8080 does it like
-this:
+itself. The CPU must tell it about the rest: ports, interrupts, and data which instructions read from the memory.
+
+### Report ports and interrupts
+
+The CPU reports ports and interrupts from `stepInternal()`. The 8080 does it like this:
 
 {:.code-example}
 ```java
@@ -141,13 +155,32 @@ There are three methods in `AbstractCPU`:
 
 If nothing is recorded, they do nothing, so call them always. `source` is a short name for users.
 
+### Report memory reads
+
+`observeReads(memory)` returns the same memory, which also reports what is read from it. SSEM creates it in
+`initialize()`:
+
+{:.code-example}
+```java
+memory = applicationApi.getContextPool().getOrThrow(MemoryContext.class);
+dataMemory = observeReads(memory);
+```
+
+Use each of the two objects for its own purpose:
+
+- *`dataMemory` is for data of instructions*, such as the number which SSEM subtracts. Read from it only on the emulation
+  thread.
+- *`memory` is for everything else*: fetching of instructions, the decoder, and symbols. emuStudio already shows
+  the bytes of the instruction, so they should not be among its data.
+
 ### Optimized execution {#optimized-execution}
 
 While users record, emuStudio calls only `stepInternal()`. An optimized `runInternal()` does not have to report anything.
-Because of that, `stepInternal()` has two duties:
+Because of that, `stepInternal()` has three duties:
 
 - It executes exactly one instruction, or accepts one interrupt.
 - It writes to the memory through the memory context. emuStudio learns about changes from the memory, not from the CPU.
+- It reads data through `observeReads(memory)`, and reports ports and interrupts.
 
 ## Breakpoints
 
@@ -162,6 +195,6 @@ After you add symbols, start the computer in emuStudio and check that:
 1. The status panel shows registers, and no value is an error.
 2. A watch with your symbol shows the right value after a step.
 3. The CPU stops at a breakpoint, and shows registers from before the instruction.
-4. A recorded step shows values of ports which the instruction used.
+4. A recorded step shows values which the instruction read from the memory, and values of ports which it used.
 
 [debugging]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/debugging/Debugging.html

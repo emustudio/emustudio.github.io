@@ -53,10 +53,20 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#image(java.net.URL)" tabindex="0">image(URL)</a></li>
+<li><a href="#noImage()" tabindex="0">noImage()</a></li>
+<li><a href="#size(int,int)" tabindex="0">size(int, int)</a></li>
+<li><a href="#state(net.emustudio.emulib.ui.Image.State,java.net.URL)" tabindex="0">state(Image.State, URL)</a></li>
+<li><a href="#button(net.emustudio.emulib.ui.Area,java.lang.String,java.lang.Runnable)" tabindex="0">button(Area, String, Runnable)</a></li>
+<li><a href="#toggle(net.emustudio.emulib.ui.Area,java.lang.String)" tabindex="0">toggle(Area, String)</a></li>
+<li><a href="#slider(net.emustudio.emulib.ui.Area,java.lang.String,int,int)" tabindex="0">slider(Area, String, int, int)</a></li>
+<li><a href="#lamp(net.emustudio.emulib.ui.Area,java.lang.String)" tabindex="0">lamp(Area, String)</a></li>
+<li><a href="#textScreen(net.emustudio.emulib.ui.Area,int,int)" tabindex="0">textScreen(Area, int, int)</a></li>
+<li><a href="#pixelScreen(net.emustudio.emulib.ui.Area,int,int)" tabindex="0">pixelScreen(Area, int, int)</a></li>
 </ol>
 </li>
 </ol>
@@ -75,11 +85,45 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">Image</span><span class="extends-implements">
 extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widget</a>&lt;<a href="Image.html" title="interface in net.emustudio.emulib.ui">Image</a>&gt;</span></div>
-<div class="block">A picture. A terminal does not show it, so important information must be in a text too.</div>
+<div class="block">A picture. It can show a real device, e.g. a keyboard, a monitor or a front panel: widgets placed at an <a href="Area.html" title="class in net.emustudio.emulib.ui"><code>Area</code></a> of
+the picture make its parts work. The parts are scaled with the picture.
+<p>
+Parts are drawn by the picture itself, so they need no pictures of their own:
+<ul>
+    <li>a button, or a toggle which is on, is drawn from the picture for <a href="Image.State.html#PRESSED"><code>Image.State.PRESSED</code></a>. Under the mouse it is
+    drawn from the picture for <a href="Image.State.html#HOVERED"><code>Image.State.HOVERED</code></a>. Without such a picture it does not change;</li>
+    <li>a toggle in a circle turns when it is off, if there is no picture for <a href="Image.State.html#PRESSED"><code>Image.State.PRESSED</code></a>. The picture shows
+    it on;</li>
+    <li>a slider in a circle turns like a knob; the user drags it up or down, or uses the mouse wheel. The picture shows
+    it in the middle of its range;</li>
+    <li>a lamp is darkened when it is off. The picture shows it on.</li>
+</ul>
+Buttons, toggles and sliders do not take the focus. Their texts are for users who cannot see the picture; a toggle in a
+circle and a slider show them also as a tooltip, unless they have <a href="Widget.html#tooltip(java.lang.String)"><code>another one</code></a>. Methods
+which change a text or an icon of a part are not visible in the picture.
+<p>
+A terminal shows only text screens of the picture, so important information must be in a text too.</div>
 </div>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- ======== NESTED CLASS SUMMARY ======== -->
+<li>
+<section class="nested-class-summary" id="nested-class-summary">
+<h2>Nested Class Summary</h2>
+<div class="caption"><span>Nested Classes</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Interface</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="Image.State.html" class="type-name-link" title="enum class in net.emustudio.emulib.ui">Image.State</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">State of a button or a toggle in the picture.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -91,10 +135,68 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Image.html" title="interface in net.emustudio.emulib.ui">Image</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#image(java.net.URL)" class="member-name-link">image</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Button.html" title="interface in net.emustudio.emulib.ui">Button</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#button(net.emustudio.emulib.ui.Area,java.lang.String,java.lang.Runnable)" class="member-name-link">button</a><wbr>(<a href="Area.html" title="class in net.emustudio.emulib.ui">Area</a>&nbsp;area,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;action)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Makes a part of the picture a button.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Image.html" title="interface in net.emustudio.emulib.ui">Image</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#image(java.net.URL)" class="member-name-link">image</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Changes the picture.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Lamp.html" title="interface in net.emustudio.emulib.ui">Lamp</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#lamp(net.emustudio.emulib.ui.Area,java.lang.String)" class="member-name-link">lamp</a><wbr>(<a href="Area.html" title="class in net.emustudio.emulib.ui">Area</a>&nbsp;area,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Makes a part of the picture a lamp, which is off at first.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Image.html" title="interface in net.emustudio.emulib.ui">Image</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#noImage()" class="member-name-link">noImage</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Removes the picture.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#pixelScreen(net.emustudio.emulib.ui.Area,int,int)" class="member-name-link">pixelScreen</a><wbr>(<a href="Area.html" title="class in net.emustudio.emulib.ui">Area</a>&nbsp;area,
+ int&nbsp;width,
+ int&nbsp;height)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Puts a screen of pixels in the picture.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Image.html" title="interface in net.emustudio.emulib.ui">Image</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#size(int,int)" class="member-name-link">size</a><wbr>(int&nbsp;width,
+ int&nbsp;height)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Shows the picture in another size than it has.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Slider.html" title="interface in net.emustudio.emulib.ui">Slider</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#slider(net.emustudio.emulib.ui.Area,java.lang.String,int,int)" class="member-name-link">slider</a><wbr>(<a href="Area.html" title="class in net.emustudio.emulib.ui">Area</a>&nbsp;area,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
+ int&nbsp;min,
+ int&nbsp;max)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Makes a part of the picture a slider.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Image.html" title="interface in net.emustudio.emulib.ui">Image</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#state(net.emustudio.emulib.ui.Image.State,java.net.URL)" class="member-name-link">state</a><wbr>(<a href="Image.State.html" title="enum class in net.emustudio.emulib.ui">Image.State</a>&nbsp;state,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Sets how buttons and toggles look in a state.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="TextScreen.html" title="interface in net.emustudio.emulib.ui">TextScreen</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#textScreen(net.emustudio.emulib.ui.Area,int,int)" class="member-name-link">textScreen</a><wbr>(<a href="Area.html" title="class in net.emustudio.emulib.ui">Area</a>&nbsp;area,
+ int&nbsp;columns,
+ int&nbsp;rows)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Puts a screen of characters in the picture.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Toggle.html" title="interface in net.emustudio.emulib.ui">Toggle</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#toggle(net.emustudio.emulib.ui.Area,java.lang.String)" class="member-name-link">toggle</a><wbr>(<a href="Area.html" title="class in net.emustudio.emulib.ui">Area</a>&nbsp;area,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Makes a part of the picture a switch, which is off at first.</div>
 </div>
 </div>
 </div>
@@ -124,6 +226,185 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 <dd><code>image</code> - PNG or GIF image, usually from <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html#getResource(java.lang.String)" title="class or interface in java.lang" class="external-link"><code>Class.getResource(String)</code></a>. A GIF can be animated.</dd>
 <dt>Returns:</dt>
 <dd>this</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="noImage()">
+<h3>noImage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Image.html" title="interface in net.emustudio.emulib.ui">Image</a></span>&nbsp;<span class="element-name">noImage</span>()</div>
+<div class="block">Removes the picture. Only the screens inside stay visible; each of them has the size and look it has without
+a picture. <a href="#image(java.net.URL)"><code>image(URL)</code></a> shows the picture again.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>this</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="size(int,int)">
+<h3>size</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Image.html" title="interface in net.emustudio.emulib.ui">Image</a></span>&nbsp;<span class="element-name">size</span><wbr><span class="parameters">(int&nbsp;width,
+ int&nbsp;height)</span></div>
+<div class="block">Shows the picture in another size than it has. A picture with a higher resolution is then sharp on every display. If
+the place is narrower, the picture is smaller and keeps its proportions.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>width</code> - width, at least 1</dd>
+<dd><code>height</code> - height, at least 1</dd>
+<dt>Returns:</dt>
+<dd>this</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if a size is lower than 1</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="state(net.emustudio.emulib.ui.Image.State,java.net.URL)">
+<h3>state</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Image.html" title="interface in net.emustudio.emulib.ui">Image</a></span>&nbsp;<span class="element-name">state</span><wbr><span class="parameters">(<a href="Image.State.html" title="enum class in net.emustudio.emulib.ui">Image.State</a>&nbsp;state,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image)</span></div>
+<div class="block">Sets how buttons and toggles look in a state. A part in that state is drawn from the same place of the given
+picture.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>state</code> - state of a part</dd>
+<dd><code>image</code> - PNG image with all parts in that state, as large as the main one</dd>
+<dt>Returns:</dt>
+<dd>this</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="button(net.emustudio.emulib.ui.Area,java.lang.String,java.lang.Runnable)">
+<h3>button</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Button.html" title="interface in net.emustudio.emulib.ui">Button</a></span>&nbsp;<span class="element-name">button</span><wbr><span class="parameters">(<a href="Area.html" title="class in net.emustudio.emulib.ui">Area</a>&nbsp;area,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;action)</span></div>
+<div class="block">Makes a part of the picture a button.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>area</code> - place in the picture</dd>
+<dd><code>text</code> - text of the button; must not be empty</dd>
+<dd><code>action</code> - called when the user presses the button; see also <a href="Button.html#onPress(java.util.function.Consumer)"><code>Button.onPress(Consumer)</code></a></dd>
+<dt>Returns:</dt>
+<dd>new button</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the text is empty</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="toggle(net.emustudio.emulib.ui.Area,java.lang.String)">
+<h3>toggle</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Toggle.html" title="interface in net.emustudio.emulib.ui">Toggle</a></span>&nbsp;<span class="element-name">toggle</span><wbr><span class="parameters">(<a href="Area.html" title="class in net.emustudio.emulib.ui">Area</a>&nbsp;area,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
+<div class="block">Makes a part of the picture a switch, which is off at first.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>area</code> - place in the picture</dd>
+<dd><code>text</code> - text of the switch; must not be empty</dd>
+<dt>Returns:</dt>
+<dd>new toggle</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the text is empty</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="slider(net.emustudio.emulib.ui.Area,java.lang.String,int,int)">
+<h3>slider</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Slider.html" title="interface in net.emustudio.emulib.ui">Slider</a></span>&nbsp;<span class="element-name">slider</span><wbr><span class="parameters">(<a href="Area.html" title="class in net.emustudio.emulib.ui">Area</a>&nbsp;area,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
+ int&nbsp;min,
+ int&nbsp;max)</span></div>
+<div class="block">Makes a part of the picture a slider. The lowest value is selected at first.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>area</code> - place in the picture</dd>
+<dd><code>text</code> - text of the slider; must not be empty</dd>
+<dd><code>min</code> - the lowest value</dd>
+<dd><code>max</code> - the highest value</dd>
+<dt>Returns:</dt>
+<dd>new slider</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the text is empty, or the lowest value is greater than the highest</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="lamp(net.emustudio.emulib.ui.Area,java.lang.String)">
+<h3>lamp</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Lamp.html" title="interface in net.emustudio.emulib.ui">Lamp</a></span>&nbsp;<span class="element-name">lamp</span><wbr><span class="parameters">(<a href="Area.html" title="class in net.emustudio.emulib.ui">Area</a>&nbsp;area,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
+<div class="block">Makes a part of the picture a lamp, which is off at first.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>area</code> - place in the picture</dd>
+<dd><code>text</code> - text of the lamp; must not be empty</dd>
+<dt>Returns:</dt>
+<dd>new lamp</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the text is empty</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="textScreen(net.emustudio.emulib.ui.Area,int,int)">
+<h3>textScreen</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="TextScreen.html" title="interface in net.emustudio.emulib.ui">TextScreen</a></span>&nbsp;<span class="element-name">textScreen</span><wbr><span class="parameters">(<a href="Area.html" title="class in net.emustudio.emulib.ui">Area</a>&nbsp;area,
+ int&nbsp;columns,
+ int&nbsp;rows)</span></div>
+<div class="block">Puts a screen of characters in the picture. The text is in the middle of the area. If the area is higher than the
+text, the rows are spread over it. The area should be large enough, because the text is not made smaller.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>area</code> - place in the picture</dd>
+<dd><code>columns</code> - number of columns, at least 1</dd>
+<dd><code>rows</code> - number of rows, at least 1</dd>
+<dt>Returns:</dt>
+<dd>new screen</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if a size is lower than 1</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="pixelScreen(net.emustudio.emulib.ui.Area,int,int)">
+<h3>pixelScreen</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a></span>&nbsp;<span class="element-name">pixelScreen</span><wbr><span class="parameters">(<a href="Area.html" title="class in net.emustudio.emulib.ui">Area</a>&nbsp;area,
+ int&nbsp;width,
+ int&nbsp;height)</span></div>
+<div class="block">Puts a screen of pixels in the picture. The pixels fill the area, so the area gives the ratio of sides of the
+screen.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>area</code> - place in the picture</dd>
+<dd><code>width</code> - width in pixels, at least 1</dd>
+<dd><code>height</code> - height in pixels, at least 1</dd>
+<dt>Returns:</dt>
+<dd>new screen</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if a size is lower than 1</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/UnsupportedOperationException.html" title="class or interface in java.lang" class="external-link">UnsupportedOperationException</a></code> - if emuStudio runs without a graphical interface</dd>
 </dl>
 </div>
 </section>

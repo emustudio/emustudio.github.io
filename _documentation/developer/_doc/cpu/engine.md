@@ -25,24 +25,24 @@ Begin with `stepInternal()`, which executes one instruction. The whole SSEM engi
 protected RunState stepInternal() {
     int current = (ci + 1) & LINE_MASK;
     ci = current;
-    int instruction = readLine(current);
+    int instruction = readLine(memory, current);
     pi = instruction;
     addCycles(CYCLES_PER_INSTRUCTION);
 
     int line = instruction & LINE_MASK;
     switch ((instruction >>> 13) & 7) {
         case FUNCTION_JMP:
-            return jump(current, readLine(line));
+            return jump(current, readLine(dataMemory, line));
         case FUNCTION_JRP:
-            return jump(current, current + readLine(line));
+            return jump(current, current + readLine(dataMemory, line));
         case FUNCTION_LDN:
-            a = -readLine(line);
+            a = -readLine(dataMemory, line);
             return RunState.STATE_RUNNING;
         case FUNCTION_STO:
             writeLine(line, a);
             return RunState.STATE_RUNNING;
         case FUNCTION_SUB:
-            a -= readLine(line);
+            a -= readLine(dataMemory, line);
             return RunState.STATE_RUNNING;
         case FUNCTION_CMP:
             if (a < 0) {
@@ -57,8 +57,9 @@ protected RunState stepInternal() {
 }
 ```
 
-It increments the register CI, reads a line of the memory, and selects the operation by three bits. emuStudio calls the
-same method for running and for stepping, so both give the same results.
+It increments the register CI, reads a line of the memory, and selects the operation by three bits. `memory` and
+`dataMemory` are the same memory. The second one [reports reads](#route-memory-io-and-interrupts) to the debugger. emuStudio
+calls the same method for running and for stepping, so both give the same results.
 
 ## Fetch, decode, and execute
 
@@ -151,7 +152,7 @@ The engine reads an opcode, finds the handler, and calls it. The handler returns
 
 {:.code-example}
 ```java
-lastOpcode = readByte(PC);
+lastOpcode = fetchByte();
 MethodHandle instruction = DISPATCH_TABLE[lastOpcode];
 if (instruction == null) {
     runState = RunState.STATE_STOPPED_BAD_INSTR;
@@ -212,7 +213,9 @@ instruction.
 
 ## Route memory, I/O, and interrupts
 
-The engine reads instructions and data with `read` of the memory context, and writes with `write`. For a multi-byte operand, read
+The engine reads instructions and data with `read` of the memory context, and writes with `write`. Fetch opcodes and
+operands from the memory context itself, and read data through `observeReads(memory)`, so users see them in the
+[recording]({{ site.baseurl }}/cpu/debugging#report-memory-reads). For a multi-byte operand, read
 the cells in guest order and combine them using the guest byte order. Handle wrapping or unmapped addresses at each
 access according to the machine's rules.
 

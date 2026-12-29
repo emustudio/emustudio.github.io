@@ -45,6 +45,8 @@ above is therefore only the picture from the SSEM display:
 31 ...#............................
 ```
 
+The SSEM CPU also writes its registers and the memory to the file `ssem.out` in the current directory.
+
 ## Support automation
 
 A plugin supports automation when it can work without a user. Return `true` from `isAutomationSupported()` if the plugin
@@ -58,8 +60,9 @@ meets these conditions:
 
 Dialogs need no special care. In automation they do not wait: messages are logged and questions get an empty answer.
 
-Many plugins need no other code. The SSEM CPU and memory only return `true`. A plugin which behaves differently in
-automation asks for the run mode:
+Many plugins need no other code. A plugin which behaves differently in automation asks for the run mode. For example, the
+SSEM CPU writes its registers and the memory to the file from its setting `output_file`, but only in automation. These
+modes exist:
 
 {:.table-responsive}
 {:.table .table-stripped}

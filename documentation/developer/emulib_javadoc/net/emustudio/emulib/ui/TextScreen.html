@@ -56,7 +56,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#put(int,int,char)" tabindex="0">put(int, int, char)</a></li>
 <li><a href="#put(int,int,char,net.emustudio.emulib.ui.TextAttributes)" tabindex="0">put(int, int, char, TextAttributes)</a></li>
 <li><a href="#put(int,int,java.lang.String,net.emustudio.emulib.ui.TextAttributes)" tabindex="0">put(int, int, String, TextAttributes)</a></li>
 <li><a href="#clear(net.emustudio.emulib.ui.TextAttributes)" tabindex="0">clear(TextAttributes)</a></li>
@@ -65,8 +64,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#cursorVisible(boolean)" tabindex="0">cursorVisible(boolean)</a></li>
 <li><a href="#resize(int,int)" tabindex="0">resize(int, int)</a></li>
 <li><a href="#font(java.net.URL)" tabindex="0">font(URL)</a></li>
-<li><a href="#background(java.net.URL,int,int,int,int)" tabindex="0">background(URL, int, int, int, int)</a></li>
 <li><a href="#onKey(net.emustudio.emulib.ui.KeyListener)" tabindex="0">onKey(KeyListener)</a></li>
+<li><a href="#onFocus(java.util.function.Consumer)" tabindex="0">onFocus(Consumer)</a></li>
 </ol>
 </li>
 </ol>
@@ -86,6 +85,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">TextScreen</span><span class="extends-implements">
 extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widget</a>&lt;<a href="TextScreen.html" title="interface in net.emustudio.emulib.ui">TextScreen</a>&gt;</span></div>
 <div class="block">A screen of characters in a grid, e.g. of a terminal. The user can copy text from it.
+<a href="Image.html#textScreen(net.emustudio.emulib.ui.Area,int,int)"><code>Image.textScreen(Area, int, int)</code></a> puts a screen in a picture, e.g. of the original device.
 <p>
 Columns and rows are numbered from 0, from the upper left corner. Characters out of the screen are ignored, so an
 emulated program cannot break the plugin.</div>
@@ -98,82 +98,71 @@ emulated program cannot break the plugin.</div>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="TextScreen.html" title="interface in net.emustudio.emulib.ui">TextScreen</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#background(java.net.URL,int,int,int,int)" class="member-name-link">background</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image,
- int&nbsp;x,
- int&nbsp;y,
- int&nbsp;width,
- int&nbsp;height)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#clear(net.emustudio.emulib.ui.TextAttributes)" class="member-name-link">clear</a><wbr>(<a href="TextAttributes.html" title="class in net.emustudio.emulib.ui">TextAttributes</a>&nbsp;attributes)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Draws the screen in a picture, e.g.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#clear(net.emustudio.emulib.ui.TextAttributes)" class="member-name-link">clear</a><wbr>(<a href="TextAttributes.html" title="class in net.emustudio.emulib.ui">TextAttributes</a>&nbsp;attributes)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Fills the whole screen with spaces.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#cursor(int,int)" class="member-name-link">cursor</a><wbr>(int&nbsp;column,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#cursor(int,int)" class="member-name-link">cursor</a><wbr>(int&nbsp;column,
  int&nbsp;row)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Moves the cursor.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#cursorVisible(boolean)" class="member-name-link">cursorVisible</a><wbr>(boolean&nbsp;visible)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#cursorVisible(boolean)" class="member-name-link">cursorVisible</a><wbr>(boolean&nbsp;visible)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Shows or hides the cursor.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="TextScreen.html" title="interface in net.emustudio.emulib.ui">TextScreen</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#font(java.net.URL)" class="member-name-link">font</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;font)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="TextScreen.html" title="interface in net.emustudio.emulib.ui">TextScreen</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#font(java.net.URL)" class="member-name-link">font</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;font)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Sets a font, e.g.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="TextScreen.html" title="interface in net.emustudio.emulib.ui">TextScreen</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onFocus(java.util.function.Consumer)" class="member-name-link">onFocus</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;action)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Sets a callback for the keyboard focus.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="TextScreen.html" title="interface in net.emustudio.emulib.ui">TextScreen</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onKey(net.emustudio.emulib.ui.KeyListener)" class="member-name-link">onKey</a><wbr>(<a href="KeyListener.html" title="interface in net.emustudio.emulib.ui">KeyListener</a>&nbsp;listener)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Sets a listener of keys, which are pressed when this screen is focused.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#put(int,int,char)" class="member-name-link">put</a><wbr>(int&nbsp;column,
- int&nbsp;row,
- char&nbsp;character)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Writes a character with the <a href="TextAttributes.html#DEFAULT"><code>default attributes</code></a>.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#put(int,int,char,net.emustudio.emulib.ui.TextAttributes)" class="member-name-link">put</a><wbr>(int&nbsp;column,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#put(int,int,char,net.emustudio.emulib.ui.TextAttributes)" class="member-name-link">put</a><wbr>(int&nbsp;column,
  int&nbsp;row,
  char&nbsp;character,
  <a href="TextAttributes.html" title="class in net.emustudio.emulib.ui">TextAttributes</a>&nbsp;attributes)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Writes a character.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#put(int,int,java.lang.String,net.emustudio.emulib.ui.TextAttributes)" class="member-name-link">put</a><wbr>(int&nbsp;column,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#put(int,int,java.lang.String,net.emustudio.emulib.ui.TextAttributes)" class="member-name-link">put</a><wbr>(int&nbsp;column,
  int&nbsp;row,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
  <a href="TextAttributes.html" title="class in net.emustudio.emulib.ui">TextAttributes</a>&nbsp;attributes)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Writes a text.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#resize(int,int)" class="member-name-link">resize</a><wbr>(int&nbsp;columns,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#resize(int,int)" class="member-name-link">resize</a><wbr>(int&nbsp;columns,
  int&nbsp;rows)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Changes the size and fills the screen with spaces.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#scroll(int,int,int,net.emustudio.emulib.ui.TextAttributes)" class="member-name-link">scroll</a><wbr>(int&nbsp;firstRow,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#scroll(int,int,int,net.emustudio.emulib.ui.TextAttributes)" class="member-name-link">scroll</a><wbr>(int&nbsp;firstRow,
  int&nbsp;lastRow,
  int&nbsp;rows,
  <a href="TextAttributes.html" title="class in net.emustudio.emulib.ui">TextAttributes</a>&nbsp;attributes)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Moves rows up or down.</div>
 </div>
 </div>
@@ -193,23 +182,6 @@ emulated program cannot break the plugin.</div>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
-<li>
-<section class="detail" id="put(int,int,char)">
-<h3>put</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">put</span><wbr><span class="parameters">(int&nbsp;column,
- int&nbsp;row,
- char&nbsp;character)</span></div>
-<div class="block">Writes a character with the <a href="TextAttributes.html#DEFAULT"><code>default attributes</code></a>.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>column</code> - column</dd>
-<dd><code>row</code> - row</dd>
-<dd><code>character</code> - character</dd>
-</dl>
-</div>
-</section>
-</li>
 <li>
 <section class="detail" id="put(int,int,char,net.emustudio.emulib.ui.TextAttributes)">
 <h3>put</h3>
@@ -233,7 +205,7 @@ emulated program cannot break the plugin.</div>
 <section class="detail" id="put(int,int,java.lang.String,net.emustudio.emulib.ui.TextAttributes)">
 <h3>put</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">put</span><wbr><span class="parameters">(int&nbsp;column,
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">put</span><wbr><span class="parameters">(int&nbsp;column,
  int&nbsp;row,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
  <a href="TextAttributes.html" title="class in net.emustudio.emulib.ui">TextAttributes</a>&nbsp;attributes)</span></div>
@@ -341,35 +313,6 @@ emulated program cannot break the plugin.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="background(java.net.URL,int,int,int,int)">
-<h3>background</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="TextScreen.html" title="interface in net.emustudio.emulib.ui">TextScreen</a></span>&nbsp;<span class="element-name">background</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image,
- int&nbsp;x,
- int&nbsp;y,
- int&nbsp;width,
- int&nbsp;height)</span></div>
-<div class="block">Draws the screen in a picture, e.g. of the case of the original device. The picture with the text is as large as the
-place for the screen allows, and keeps its proportions. A terminal shows only the text.
-<p>
-The text is in the middle of the given area of the picture. If the area is higher than the text, the rows are spread
-over it. The area should be large enough for the text, because the text is not made smaller.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>image</code> - PNG image, usually from <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html#getResource(java.lang.String)" title="class or interface in java.lang" class="external-link"><code>Class.getResource(String)</code></a></dd>
-<dd><code>x</code> - left edge of the area in the picture, in pixels</dd>
-<dd><code>y</code> - upper edge of the area in the picture, in pixels</dd>
-<dd><code>width</code> - width of the area, at least 1</dd>
-<dd><code>height</code> - height of the area, at least 1</dd>
-<dt>Returns:</dt>
-<dd>this</dd>
-<dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if a size is lower than 1</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="onKey(net.emustudio.emulib.ui.KeyListener)">
 <h3>onKey</h3>
 <div class="horizontal-scroll">
@@ -378,6 +321,22 @@ over it. The area should be large enough for the text, because the text is not m
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>listener</code> - listener</dd>
+<dt>Returns:</dt>
+<dd>this</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="onFocus(java.util.function.Consumer)">
+<h3>onFocus</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="TextScreen.html" title="interface in net.emustudio.emulib.ui">TextScreen</a></span>&nbsp;<span class="element-name">onFocus</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;action)</span></div>
+<div class="block">Sets a callback for the keyboard focus. When the screen loses the focus or closes, releases of the keys held at that
+moment will not come, so a plugin which remembers held keys, e.g. of a keyboard matrix, should release them all.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>action</code> - called with true if the screen got the focus, false if it lost it or closed</dd>
 <dt>Returns:</dt>
 <dd>this</dd>
 </dl>

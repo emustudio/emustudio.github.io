@@ -69,6 +69,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#LOCAL_TIME" tabindex="0">LOCAL_TIME</a></li>
 <li><a href="#LOCAL_DATE_TIME" tabindex="0">LOCAL_DATE_TIME</a></li>
 <li><a href="#OFFSET_DATE_TIME" tabindex="0">OFFSET_DATE_TIME</a></li>
+<li><a href="#KEY" tabindex="0">KEY</a></li>
 <li><a href="#LIST" tabindex="0">LIST</a></li>
 </ol>
 </li>
@@ -147,28 +148,32 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Signed 64-bit integer.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="#LIST" class="member-name-link">LIST</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#KEY" class="member-name-link">KEY</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">Key of the keyboard.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="#LIST" class="member-name-link">LIST</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">List of values of one other type, see <a href="PluginSetting.html#getItemType()"><code>PluginSetting.getItemType()</code></a>.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="#LOCAL_DATE" class="member-name-link">LOCAL_DATE</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="#LOCAL_DATE" class="member-name-link">LOCAL_DATE</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Date without a time zone, such as <code>1975-01-31</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="#LOCAL_DATE_TIME" class="member-name-link">LOCAL_DATE_TIME</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="#LOCAL_DATE_TIME" class="member-name-link">LOCAL_DATE_TIME</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Date and time without a time zone, such as <code>1975-01-31T23:59:59</code>.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="#LOCAL_TIME" class="member-name-link">LOCAL_TIME</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="#LOCAL_TIME" class="member-name-link">LOCAL_TIME</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Time without a time zone, such as <code>23:59:59</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="#OFFSET_DATE_TIME" class="member-name-link">OFFSET_DATE_TIME</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code><a href="#OFFSET_DATE_TIME" class="member-name-link">OFFSET_DATE_TIME</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Date and time with a time zone, such as <code>1975-01-31T23:59:59+01:00</code>.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="#STRING" class="member-name-link">STRING</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code><a href="#STRING" class="member-name-link">STRING</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Any text.</div>
 </div>
 </div>
@@ -313,6 +318,16 @@ the order they are declared.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></span>&nbsp;<span class="element-name">OFFSET_DATE_TIME</span></div>
 <div class="block">Date and time with a time zone, such as <code>1975-01-31T23:59:59+01:00</code>.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="KEY">
+<h3>KEY</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></span>&nbsp;<span class="element-name">KEY</span></div>
+<div class="block">Key of the keyboard. In the descriptor and in the configuration, it is the text of <a href="../ui/Key.Code.html" title="enum class in net.emustudio.emulib.ui"><code>Key.Code</code></a>, e.g.
+<code>Page Up</code>. The user sets it by pressing the key.</div>
 </div>
 </section>
 </li>
