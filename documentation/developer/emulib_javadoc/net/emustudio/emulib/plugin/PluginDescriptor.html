@@ -63,21 +63,22 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#read(java.util.jar.JarFile)" tabindex="0">read(JarFile)</a></li>
-<li><a href="#parse(java.io.Reader)" tabindex="0">parse(Reader)</a></li>
 <li><a href="#forClass(java.lang.Class)" tabindex="0">forClass(Class)</a></li>
-<li><a href="#pluginClass()" tabindex="0">pluginClass()</a></li>
-<li><a href="#type()" tabindex="0">type()</a></li>
-<li><a href="#title()" tabindex="0">title()</a></li>
-<li><a href="#description()" tabindex="0">description()</a></li>
-<li><a href="#documentationUrl()" tabindex="0">documentationUrl()</a></li>
-<li><a href="#version()" tabindex="0">version()</a></li>
-<li><a href="#copyright()" tabindex="0">copyright()</a></li>
-<li><a href="#category()" tabindex="0">category()</a></li>
-<li><a href="#tags()" tabindex="0">tags()</a></li>
-<li><a href="#provides()" tabindex="0">provides()</a></li>
-<li><a href="#requires()" tabindex="0">requires()</a></li>
-<li><a href="#settings()" tabindex="0">settings()</a></li>
+<li><a href="#fromJar(java.nio.file.Path)" tabindex="0">fromJar(Path)</a></li>
+<li><a href="#parse(java.lang.String,java.lang.String)" tabindex="0">parse(String, String)</a></li>
+<li><a href="#getType()" tabindex="0">getType()</a></li>
+<li><a href="#getPluginClass()" tabindex="0">getPluginClass()</a></li>
+<li><a href="#getTitle()" tabindex="0">getTitle()</a></li>
+<li><a href="#getVersion()" tabindex="0">getVersion()</a></li>
+<li><a href="#getDescription()" tabindex="0">getDescription()</a></li>
+<li><a href="#getDocumentationUrl()" tabindex="0">getDocumentationUrl()</a></li>
+<li><a href="#getCopyright()" tabindex="0">getCopyright()</a></li>
+<li><a href="#getCategory()" tabindex="0">getCategory()</a></li>
+<li><a href="#getProvides()" tabindex="0">getProvides()</a></li>
+<li><a href="#getRequires()" tabindex="0">getRequires()</a></li>
+<li><a href="#getSettings()" tabindex="0">getSettings()</a></li>
+<li><a href="#getSetting(java.lang.String)" tabindex="0">getSetting(String)</a></li>
+<li><a href="#toString()" tabindex="0">toString()</a></li>
 </ol>
 </li>
 </ol>
@@ -93,9 +94,57 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">PluginDescriptor</span>
+<div class="type-signature"><span class="annotations">@Immutable
+</span><span class="modifiers">public final class </span><span class="element-name type-name-label">PluginDescriptor</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Metadata embedded in a plugin JAR. Reading it does not initialize the plugin.</div>
+<div class="block">Description of a plugin: what it is, how it can be connected, and which settings it has.
+<p>
+emuStudio reads it from the plugin JAR without loading any class of the plugin. The descriptor is a YAML 1.2 file
+<a href="#RESOURCE">"META-INF/emustudio/plugin.yaml"</a>:
+<pre><code>type: device                      # compiler, cpu, memory or device
+pluginClass: net.emustudio.plugins.device.mits88sio.DeviceImpl
+title: MITS 88-SIO
+version: 2.0.0                    # a version which looks like a number must be in quotes: "2.0"
+description: Serial interface board               # optional
+documentationUrl: https://www.emustudio.net/docs  # optional
+copyright: (c) Copyright 2006-2026, Peter Jakubčo # optional
+category: communication           # required for devices, not allowed for other types
+
+provides:                         # optional; contexts which the plugin registers in the context pool
+  - context: net.emustudio.emulib.plugin.device.DeviceContext
+    id: port-a                    # optional, "default" if missing
+    cellType: java.lang.Byte      # optional
+    label: Serial port            # optional
+requires:                         # optional; contexts which the plugin gets from the context pool
+  - context: net.emustudio.plugins.cpu.intel8080.api.Context8080
+    id: cpu                       # and the other keys as in "provides"
+    optional: true                # optional, false if missing
+
+settings:                         # optional
+  - name: input_file              # key in PluginSettings
+    label: Input file             # shown in the Settings dialog
+    type: file
+    extensions: [txt]             # optional; only for files, without a leading dot
+    default: "-"                  # optional; a plugin can treat "-" as the console
+  - name: baud_rate
+    label: Baud rate
+    type: integer
+    choices: [300, 1200, 9600]    # optional; the only allowed values
+    default: 9600
+  - name: rom_images
+    label: ROM images
+    type: list
+    itemType: file                # required for lists; any type but list
+</code></pre>
+<ul>
+    <li><a href="PluginDescriptor.Type.html" title="enum class in net.emustudio.emulib.plugin"><code>PluginDescriptor.Type</code></a>, <a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin"><code>PluginDescriptor.Category</code></a> and <a href="PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin"><code>PluginSetting.Type</code></a> list the values of <code>type</code>,
+    <code>category</code> and the type of a setting. They are written in lower case.</li>
+    <li>For a list, <code>choices</code> and <code>extensions</code> apply to each item, and <code>default</code> is a list.</li>
+    <li>Dates and times have the ISO 8601 format, such as <code>1975-01-31T23:59:59</code>.</li>
+    <li>The pair of <code>context</code> and <code>id</code> must be unique in <code>provides</code> and in <code>requires</code>, and
+    the names of settings must be unique.</li>
+    <li>Unknown keys are errors.</li>
+</ul></div>
 </div>
 </section>
 <section class="summary">
@@ -111,7 +160,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="PluginDescriptor.Category.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Category of a device.</div>
+</div>
+<div class="col-first odd-row-color"><code>static enum&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="PluginDescriptor.Type.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Type</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Type of a plugin.</div>
+</div>
 </div>
 </section>
 </li>
@@ -126,7 +182,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#RESOURCE" class="member-name-link">RESOURCE</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Location of the descriptor in the plugin JAR.</div>
+</div>
 </div>
 </section>
 </li>
@@ -141,63 +199,91 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#category()" class="member-name-link">category</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#copyright()" class="member-name-link">copyright</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#description()" class="member-name-link">description</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#documentationUrl()" class="member-name-link">documentationUrl</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a>&gt;</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#forClass(java.lang.Class)" class="member-name-link">forClass</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;pluginClass)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Reads cached metadata from the archive that defined the plugin root class.</div>
+<div class="block">Reads the descriptor of a plugin class, from the JAR file which contains the class.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#parse(java.io.Reader)" class="member-name-link">parse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Reader.html" title="class or interface in java.io" class="external-link">Reader</a>&nbsp;reader)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pluginClass()" class="member-name-link">pluginClass</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="PluginContext.html" title="class in net.emustudio.emulib.plugin">PluginContext</a>&gt;&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#provides()" class="member-name-link">provides</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fromJar(java.nio.file.Path)" class="member-name-link">fromJar</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;jar)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Reads the descriptor from a plugin JAR, without loading the plugin.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCategory()" class="member-name-link">getCategory</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the category of a device.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCopyright()" class="member-name-link">getCopyright</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">An absent list means registration can depend on configuration or run-time behavior.</div>
+<div class="block">Returns the copyright notice.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDescription()" class="member-name-link">getDescription</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns a short description of the plugin.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDocumentationUrl()" class="member-name-link">getDocumentationUrl</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the address of the documentation.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPluginClass()" class="member-name-link">getPluginClass</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the full name of the class which emuStudio instantiates.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="ContextDescriptor.html" title="class in net.emustudio.emulib.plugin">ContextDescriptor</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getProvides()" class="member-name-link">getProvides</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns contexts which the plugin registers in the context pool.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="ContextDescriptor.html" title="class in net.emustudio.emulib.plugin">ContextDescriptor</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRequires()" class="member-name-link">getRequires</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns contexts which the plugin gets from the context pool.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="PluginSetting.html" title="class in net.emustudio.emulib.plugin">PluginSetting</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSetting(java.lang.String)" class="member-name-link">getSetting</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns one setting.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="PluginSetting.html" title="class in net.emustudio.emulib.plugin">PluginSetting</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSettings()" class="member-name-link">getSettings</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns all settings of the plugin.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTitle()" class="member-name-link">getTitle</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the name of the plugin for users.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PluginDescriptor.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Type</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getType()" class="member-name-link">getType</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the type of the plugin.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getVersion()" class="member-name-link">getVersion</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the version of the plugin.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#read(java.util.jar.JarFile)" class="member-name-link">read</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/jar/JarFile.html" title="class or interface in java.util.jar" class="external-link">JarFile</a>&nbsp;jar)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="PluginContext.html" title="class in net.emustudio.emulib.plugin">PluginContext</a>&gt;&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#requires()" class="member-name-link">requires</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">An absent list means lookups can depend on configuration or run-time behavior.</div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#parse(java.lang.String,java.lang.String)" class="member-name-link">parse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;yaml,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;source)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Parses the text of a descriptor.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="PluginSetting.html" title="class in net.emustudio.emulib.plugin">PluginSetting</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#settings()" class="member-name-link">settings</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tags()" class="member-name-link">tags</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#title()" class="member-name-link">title</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="annotations/PLUGIN_TYPE.html" title="enum class in net.emustudio.emulib.plugin.annotations">PLUGIN_TYPE</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#version()" class="member-name-link">version</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
-<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
+<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
 </section>
 </li>
 </ul>
@@ -214,6 +300,7 @@ loadScripts(document, 'script');</script>
 <h3>RESOURCE</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">RESOURCE</span></div>
+<div class="block">Location of the descriptor in the plugin JAR.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -234,135 +321,231 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="read(java.util.jar.JarFile)">
-<h3>read</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></span>&nbsp;<span class="element-name">read</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/jar/JarFile.html" title="class or interface in java.util.jar" class="external-link">JarFile</a>&nbsp;jar)</span>
-                             throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
-<dl class="notes">
-<dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="parse(java.io.Reader)">
-<h3>parse</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></span>&nbsp;<span class="element-name">parse</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/Reader.html" title="class or interface in java.io" class="external-link">Reader</a>&nbsp;reader)</span>
-                              throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
-<dl class="notes">
-<dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="forClass(java.lang.Class)">
 <h3>forClass</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a>&gt;</span>&nbsp;<span class="element-name">forClass</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;pluginClass)</span></div>
-<div class="block">Reads cached metadata from the archive that defined the plugin root class.</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></span>&nbsp;<span class="element-name">forClass</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;pluginClass)</span></div>
+<div class="block">Reads the descriptor of a plugin class, from the JAR file which contains the class.
+<p>
+If the class was not loaded from a JAR, as in tests, the method looks for a descriptor which names the class in
+all directories on the class path. A class whose superclass is the <code>pluginClass</code> has the same descriptor.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pluginClass</code> - plugin class</dd>
+<dt>Returns:</dt>
+<dd>descriptor; it is read only once</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the descriptor is missing or invalid, or if it describes another class. The
+                                 message contains the file, the key and the reason.</dd>
+</dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="pluginClass()">
-<h3>pluginClass</h3>
+<section class="detail" id="fromJar(java.nio.file.Path)">
+<h3>fromJar</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">pluginClass</span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></span>&nbsp;<span class="element-name">fromJar</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;jar)</span></div>
+<div class="block">Reads the descriptor from a plugin JAR, without loading the plugin.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>jar</code> - path to the JAR file</dd>
+<dt>Returns:</dt>
+<dd>descriptor</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the file cannot be read, or the descriptor is missing or invalid. The message
+                                 contains the file, the key and the reason.</dd>
+</dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="type()">
-<h3>type</h3>
+<section class="detail" id="parse(java.lang.String,java.lang.String)">
+<h3>parse</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="annotations/PLUGIN_TYPE.html" title="enum class in net.emustudio.emulib.plugin.annotations">PLUGIN_TYPE</a></span>&nbsp;<span class="element-name">type</span>()</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></span>&nbsp;<span class="element-name">parse</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;yaml,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;source)</span></div>
+<div class="block">Parses the text of a descriptor.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>yaml</code> - content of the descriptor</dd>
+<dd><code>source</code> - name of the file, used in error messages</dd>
+<dt>Returns:</dt>
+<dd>descriptor</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the descriptor is invalid. The message contains the source, the key and the
+                                 reason.</dd>
+</dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="title()">
-<h3>title</h3>
+<section class="detail" id="getType()">
+<h3>getType</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">title</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Type</a></span>&nbsp;<span class="element-name">getType</span>()</div>
+<div class="block">Returns the type of the plugin.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>plugin type</dd>
+</dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="description()">
-<h3>description</h3>
+<section class="detail" id="getPluginClass()">
+<h3>getPluginClass</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">description</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getPluginClass</span>()</div>
+<div class="block">Returns the full name of the class which emuStudio instantiates.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>name of the main class</dd>
+</dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="documentationUrl()">
-<h3>documentationUrl</h3>
+<section class="detail" id="getTitle()">
+<h3>getTitle</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">documentationUrl</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getTitle</span>()</div>
+<div class="block">Returns the name of the plugin for users.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>title</dd>
+</dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="version()">
-<h3>version</h3>
+<section class="detail" id="getVersion()">
+<h3>getVersion</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">version</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getVersion</span>()</div>
+<div class="block">Returns the version of the plugin.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>version</dd>
+</dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="copyright()">
-<h3>copyright</h3>
+<section class="detail" id="getDescription()">
+<h3>getDescription</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">copyright</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">getDescription</span>()</div>
+<div class="block">Returns a short description of the plugin.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>description, or empty if there is none</dd>
+</dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="category()">
-<h3>category</h3>
+<section class="detail" id="getDocumentationUrl()">
+<h3>getDocumentationUrl</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></span>&nbsp;<span class="element-name">category</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URI.html" title="class or interface in java.net" class="external-link">URI</a>&gt;</span>&nbsp;<span class="element-name">getDocumentationUrl</span>()</div>
+<div class="block">Returns the address of the documentation.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>http or https address, or empty if there is none</dd>
+</dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="tags()">
-<h3>tags</h3>
+<section class="detail" id="getCopyright()">
+<h3>getCopyright</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">tags</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">getCopyright</span>()</div>
+<div class="block">Returns the copyright notice.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>copyright, or empty if there is none</dd>
+</dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="provides()">
-<h3>provides</h3>
+<section class="detail" id="getCategory()">
+<h3>getCategory</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="PluginContext.html" title="class in net.emustudio.emulib.plugin">PluginContext</a>&gt;&gt;</span>&nbsp;<span class="element-name">provides</span>()</div>
-<div class="block">An absent list means registration can depend on configuration or run-time behavior.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a>&gt;</span>&nbsp;<span class="element-name">getCategory</span>()</div>
+<div class="block">Returns the category of a device.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>category, or empty if the plugin is not a device</dd>
+</dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="requires()">
-<h3>requires</h3>
+<section class="detail" id="getProvides()">
+<h3>getProvides</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="PluginContext.html" title="class in net.emustudio.emulib.plugin">PluginContext</a>&gt;&gt;</span>&nbsp;<span class="element-name">requires</span>()</div>
-<div class="block">An absent list means lookups can depend on configuration or run-time behavior.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ContextDescriptor.html" title="class in net.emustudio.emulib.plugin">ContextDescriptor</a>&gt;</span>&nbsp;<span class="element-name">getProvides</span>()</div>
+<div class="block">Returns contexts which the plugin registers in the context pool.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>provided contexts, in the order of the descriptor</dd>
+</dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="settings()">
-<h3>settings</h3>
+<section class="detail" id="getRequires()">
+<h3>getRequires</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="PluginSetting.html" title="class in net.emustudio.emulib.plugin">PluginSetting</a>&gt;</span>&nbsp;<span class="element-name">settings</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ContextDescriptor.html" title="class in net.emustudio.emulib.plugin">ContextDescriptor</a>&gt;</span>&nbsp;<span class="element-name">getRequires</span>()</div>
+<div class="block">Returns contexts which the plugin gets from the context pool.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>required contexts, in the order of the descriptor</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getSettings()">
+<h3>getSettings</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="PluginSetting.html" title="class in net.emustudio.emulib.plugin">PluginSetting</a>&gt;</span>&nbsp;<span class="element-name">getSettings</span>()</div>
+<div class="block">Returns all settings of the plugin.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>settings, in the order of the descriptor</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getSetting(java.lang.String)">
+<h3>getSetting</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="PluginSetting.html" title="class in net.emustudio.emulib.plugin">PluginSetting</a>&gt;</span>&nbsp;<span class="element-name">getSetting</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="block">Returns one setting.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>name</code> - name of the setting</dd>
+<dt>Returns:</dt>
+<dd>setting, or empty if the plugin does not declare it</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="toString()">
+<h3>toString</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toString</span>()</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></dd>
+</dl>
 </div>
 </section>
 </li>

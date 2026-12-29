@@ -53,12 +53,6 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
-<li><a href="#method-summary" tabindex="0">Method Summary</a></li>
-<li><a href="#method-detail" tabindex="0">Method Details</a>
-<ol class="toc-list">
-<li><a href="#getName()" tabindex="0">getName()</a></li>
-</ol>
-</li>
 </ol>
 <button class="hide-sidebar"><span>Hide sidebar&nbsp;</span><img src="../../../../resource-files/left.svg" alt="Hide sidebar"></button><button class="show-sidebar"><img src="../../../../resource-files/right.svg" alt="Show sidebar"><span>&nbsp;Show sidebar</span></button></nav>
 <main role="main">
@@ -69,80 +63,26 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>All Known Subinterfaces:</dt>
-<dd><code><a href="compiler/CompilerContext.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext</a>&lt;C&gt;, <a href="cpu/CPUContext.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext</a>, <a href="device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext</a>&lt;R,<wbr>W&gt;, <a href="memory/MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a>&lt;CellType&gt;</code></dd>
+<dd><code><a href="compiler/CompilerContext.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext</a>&lt;P&gt;, <a href="cpu/CPUContext.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext</a>, <a href="device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext</a>&lt;T&gt;, <a href="memory/MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a>&lt;C&gt;</code></dd>
 </dl>
 <dl class="notes">
 <dt>All Known Implementing Classes:</dt>
-<dd><code><a href="compiler/AbstractCompilerContext.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompilerContext</a>, <a href="cpu/AbstractCPUContext.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPUContext</a>, <a href="memory/AbstractMemoryContext.html" title="class in net.emustudio.emulib.plugin.memory">AbstractMemoryContext</a></code></dd>
+<dd><code><a href="cpu/AbstractCPUContext.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPUContext</a>, <a href="memory/AbstractMemoryContext.html" title="class in net.emustudio.emulib.plugin.memory">AbstractMemoryContext</a>, <a href="compiler/DefaultCompilerContext.html" title="class in net.emustudio.emulib.plugin.compiler">DefaultCompilerContext</a></code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations">@ThreadSafe
-</span><span class="modifiers">public interface </span><span class="element-name type-name-label">Context</span></div>
-<div class="block">A plugin context is a runtime structure implemented and used by plugins in order to communicate between each other.
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">Context</span></div>
+<div class="block">Marker of a plugin context. Contexts are the only way plugins communicate with each other.
 <p>
-At first, plugins should register their contexts in the plugin root class constructor. Then, within plugin
-initialization, it can request contexts of other plugins.
+A plugin registers its contexts in the <a href="../application/plugins/ContextPool.html" title="interface in net.emustudio.emulib.application.plugins"><code>context pool</code></a> in its
+constructor, and gets contexts of other plugins in <a href="Plugin.html#initialize()"><code>Plugin.initialize()</code></a>. It can get only contexts of plugins to
+which it is connected in the computer schema.
 <p>
-Whether they get the requested context is given by several factors, like the plugins must be interconnected in
-the abstract schema, and the contexts must be compatible.
+A context should allow what the real device allowed on its wires, not access to everything in the plugin. A plugin can
+use the contexts of emuLib, or define its own interface which extends this one or any other context.
 <p>
-Each plugin can implement none, one or more contexts. Implementing the same interface multiple times is allowed.
-A plugin can also extend this context interface (directly or indirectly).
-<p>
-Contexts should be thread-safe, since there's no guarantee in which threads plugins communicate.</div>
+Any thread can call a context, so implementations must be thread-safe.</div>
 </div>
-</section>
-<section class="summary">
-<ul class="summary-list">
-<!-- ========== METHOD SUMMARY =========== -->
-<li>
-<section class="method-summary" id="method-summary">
-<h2>Method Summary</h2>
-<div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button></div>
-<div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Method</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getName()" class="member-name-link">getName</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Returns a non-blank, human-readable name for this context.</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-</li>
-</ul>
-</section>
-<section class="details">
-<ul class="details-list">
-<!-- ============ METHOD DETAIL ========== -->
-<li>
-<section class="method-details" id="method-detail">
-<h2>Method Details</h2>
-<ul class="member-list">
-<li>
-<section class="detail" id="getName()">
-<h3>getName</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getName</span>()</div>
-<div class="block">Returns a non-blank, human-readable name for this context. The name is stable for the lifetime
-of the context and may be shared by other instances. Safe to call from any thread.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the name used in diagnostics</dd>
-</dl>
-</div>
-</section>
-</li>
-</ul>
-</section>
-</li>
-</ul>
 </section>
 <!-- ========= END OF CLASS DATA ========= -->
 </main>

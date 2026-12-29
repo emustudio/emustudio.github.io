@@ -57,240 +57,288 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompiler</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Compiler base.</div>
+<div class="block">Base class of a compiler plugin.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/AbstractCompilerContext.html" title="class in net.emustudio.emulib.plugin.compiler">AbstractCompilerContext&lt;C&gt;</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Thread-safe listener registration and publication for compiler contexts.</div>
+<div class="block">Base class of a CPU plugin.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/cpu/AbstractCPUContext.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPUContext</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Publishes CPU context state for synchronous operations scheduled by the host.</div>
+<div class="block">Base class of a context of a CPU which extends <a href="net/emustudio/emulib/plugin/cpu/AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu"><code>AbstractCPU</code></a>.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/cpu/AbstractCPUContext.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPUContext</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/memory/AbstractMemoryContext.html" title="class in net.emustudio.emulib.plugin.memory">AbstractMemoryContext&lt;C&gt;</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Abstract CPU context.</div>
+<div class="block">Base class of a memory context.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/memory/AbstractMemoryContext.html" title="class in net.emustudio.emulib.plugin.memory">AbstractMemoryContext&lt;CellType&gt;</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/AbstractPlugin.html" title="class in net.emustudio.emulib.plugin">AbstractPlugin</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">This class implements some fundamental functionality of MemoryContext
-interface, that can be useful in the programming of the own memory context.</div>
+<div class="block">Base class of the main class of a plugin.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/AbstractPlugin.html" title="class in net.emustudio.emulib.plugin">AbstractPlugin</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8deramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8deramp</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Base class of every plugin root class.</div>
+<div class="block">137-byte sector layout of the
+<a href="https://deramp.com/downloads/altair/software/8_inch_floppy/CPM/CPM%203.0/BIOS.ASM">DeRamp CP/M 3 BIOS</a>
+for Altair 8" floppies (77 tracks of 32 sectors).</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/cpu/AccurateFrequencyRunner.html" title="class in net.emustudio.emulib.plugin.cpu">AccurateFrequencyRunner</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/cpmfs/sectorops/Altair8mits.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">Altair8mits</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Accurate Frequency Runner.</div>
+<div class="block">137-byte Altair 8" floppy sectors as used by the CP/M 2.2 BIOS of the original SIMH Altair simulator, such as
+<code>altcpm.dsk</code> from the SIMH Altair software kit.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab5"><a href="net/emustudio/emulib/application/AmbiguousContextException.html" title="class in net.emustudio.emulib.application">AmbiguousContextException</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab5">
-<div class="block">Raised when an explicit port lookup matches several context registrations.</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/cpmfs/sectorops/AltairMinidiskDeramp.html" title="class in net.emustudio.emulib.io.cpmfs.sectorops">AltairMinidiskDeramp</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">137-byte sector layout of the
+<a href="https://deramp.com/downloads/altair/software/minidisk/CPM%202.2/BIOS.ASM">DeRamp CP/M 2.2 BIOS</a>
+for Altair 5.25" minidisks (35 tracks of 16 sectors).</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/antlr/AntlrLexicalAnalyzer.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">AntlrLexicalAnalyzer</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Lexical analyzer backed by ANTLR lexer.</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab5"><a href="net/emustudio/emulib/application/plugins/AmbiguousContextException.html" title="class in net.emustudio.emulib.application.plugins">AmbiguousContextException</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab5">
+<div class="block">Thrown if more connected contexts match the request.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/ApplicationApi.html" title="interface in net.emustudio.emulib.application">ApplicationApi</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/application/annotations/Annotation.html" title="class in net.emustudio.emulib.application.annotations">Annotation</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A note attached to a range of memory addresses.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/annotations/AnnotationListener.html" title="interface in net.emustudio.emulib.application.annotations">AnnotationListener</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Listener of changes of <a href="net/emustudio/emulib/application/annotations/Annotations.html" title="interface in net.emustudio.emulib.application.annotations"><code>Annotations</code></a>.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/annotations/Annotations.html" title="interface in net.emustudio.emulib.application.annotations">Annotations</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">emuStudio application API.</div>
+<div class="block">Notes attached to memory addresses: labels, comments, source code and breakpoints.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/payload/Artifact.html" title="class in net.emustudio.emulib.plugin.compiler.payload">Artifact</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/application/annotations/Annotations.Kind.html" title="enum class in net.emustudio.emulib.application.annotations">Annotations.Kind</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="block">What an annotation means.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/antlr/AntlrLexer.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">AntlrLexer</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Lexical analyzer which uses a lexer generated by ANTLR:</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/ApplicationApi.html" title="interface in net.emustudio.emulib.application">ApplicationApi</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Services which emuStudio offers to a plugin.</div>
+</div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/io/audio/AudioSink.html" title="interface in net.emustudio.emulib.io.audio">AudioSink</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
 <div class="block">Receives interleaved, signed 16-bit little-endian PCM frames.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/Bits.html" title="class in net.emustudio.emulib">Bits</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/number/Bits.html" title="class in net.emustudio.emulib.number">Bits</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Bits utility class.</div>
+<div class="block">Immutable sequence of up to 32 bits, such as an instruction operand.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/payload/ByteBlock.html" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteBlock</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/payload/ByteCode.html" title="class in net.emustudio.emulib.plugin.compiler.payload">ByteCode</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Addressed data for byte-wide memory.</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/debugger/ByteMemoryExpressions.html" title="class in net.emustudio.emulib.plugin.debugger">ByteMemoryExpressions</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Optional expression functions for debuggers with a CPU-visible byte memory view.</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/ui/components/CachedComboBoxModel.html" title="class in net.emustudio.emulib.ui.components">CachedComboBoxModel&lt;T&gt;</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Combo box model keeping the 10 most recently added items, most recent first.</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab5"><a href="net/emustudio/emulib/application/settings/CannotUpdateSettingException.html" title="class in net.emustudio.emulib.application.settings">CannotUpdateSettingException</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab5">
-<div class="block">Exception thrown when a setting cannot be updated.</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/antlr/CharArrayCharStream.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">CharArrayCharStream</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">A zero-copy <code>CharStream</code> backed directly by a <code>char[]</code> slice.</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram&lt;Payload&gt;</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Immutable data from a successful build, independent of the files it produced.</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab5"><a href="net/emustudio/emulib/plugin/compiler/CompileException.html" title="class in net.emustudio.emulib.plugin.compiler">CompileException</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab5">
-<div class="block">A failed build, optionally associated with a source position.</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/compiler/Compiler.html" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Button.html" title="interface in net.emustudio.emulib.ui">Button</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Compiler plugin root interface.</div>
+<div class="block">A button.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/Compiler.IncludeReference.html" title="class in net.emustudio.emulib.plugin.compiler">Compiler.IncludeReference</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/ByteCode.html" title="class in net.emustudio.emulib.plugin.compiler">ByteCode</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">A resolved include and the half-open UTF-16 range of its filename in the editor text.</div>
+<div class="block">Compiled program for a memory of bytes.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/compiler/CompilerContext.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext&lt;C&gt;</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Publishes successful builds of one payload type from a connected compiler.</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/ByteCode.Block.html" title="class in net.emustudio.emulib.plugin.compiler">ByteCode.Block</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Bytes at adjacent addresses.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/compiler/CompilerContext.CompiledProgramListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext.CompiledProgramListener&lt;C&gt;</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Choice.html" title="interface in net.emustudio.emulib.ui">Choice&lt;T&gt;</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">A target that the host can offer after compilation.</div>
+<div class="block">Selection of one item from a few, e.g.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/compiler/CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/ComboField.html" title="interface in net.emustudio.emulib.ui">ComboField</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Compiler listener.</div>
+<div class="block">A field with one line of text, which also offers some texts.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/CompilerMessage.html" title="class in net.emustudio.emulib.plugin.compiler">CompilerMessage</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/CompiledProgram.html" title="class in net.emustudio.emulib.plugin.compiler">CompiledProgram&lt;P&gt;</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Messages are passed to compiler listeners when the compiler wishes to say something.</div>
+<div class="block">Result of a successful compilation.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/plugin/compiler/CompilerMessage.Type.html" title="enum class in net.emustudio.emulib.plugin.compiler">CompilerMessage.Type</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/ui/Constants.html" title="class in net.emustudio.emulib.ui">Constants</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Shared fonts and colors for plugin GUIs.</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab5"><a href="net/emustudio/emulib/plugin/compiler/CompileException.html" title="class in net.emustudio.emulib.plugin.compiler">CompileException</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab5">
+<div class="block">An error in the source code after which the compiler cannot go on.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/compiler/Compiler.html" title="interface in net.emustudio.emulib.plugin.compiler">Compiler</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Main interface of a compiler plugin.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/compiler/CompilerContext.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerContext&lt;P&gt;</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">What other plugins see of the compiler.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/compiler/CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Listener of a compilation.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/CompilerMessage.html" title="class in net.emustudio.emulib.plugin.compiler">CompilerMessage</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A message of the compiler for the user.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/plugin/compiler/CompilerMessage.Type.html" title="enum class in net.emustudio.emulib.plugin.compiler">CompilerMessage.Type</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="block">How serious a message is.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/Console.html" title="interface in net.emustudio.emulib.application">Console</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Standard input and output of emuStudio, shared by all plugins in automation.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Container.html" title="interface in net.emustudio.emulib.ui">Container&lt;C&gt;</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">A widget which holds other widgets.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/Context.html" title="interface in net.emustudio.emulib.plugin">Context</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">A plugin context is a runtime structure implemented and used by plugins in order to communicate between each other.</div>
+<div class="block">Marker of a plugin context.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab5"><a href="net/emustudio/emulib/application/ContextNotFoundException.html" title="class in net.emustudio.emulib.application">ContextNotFoundException</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab5">
-<div class="block">Raised when a plugin context is not registered in the context pool.</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/ContextDescriptor.html" title="class in net.emustudio.emulib.plugin">ContextDescriptor</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A context which a plugin provides or requires, as declared in its <a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin"><code>PluginDescriptor</code></a>.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab5"><a href="net/emustudio/emulib/application/plugins/ContextNotFoundException.html" title="class in net.emustudio.emulib.application.plugins">ContextNotFoundException</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab5">
+<div class="block">Thrown if no connected plugin has the requested context.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/plugins/ContextPool.html" title="interface in net.emustudio.emulib.application.plugins">ContextPool</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Contexts of the plugins which are connected to the calling plugin.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/io/cpmfs/entry/CpmEntry.html" title="interface in net.emustudio.emulib.io.cpmfs.entry">CpmEntry</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Context pool manages contexts of all plugins.</div>
+<div class="block">One 32-byte CP/M directory entry.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/cpmfs/entry/CpmFile.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmFile</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A file directory entry, also called an extent.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/cpmfs/CpmFileSystem.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFileSystem</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Lists, reads, writes and removes files on a CP/M disk image.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/cpmfs/CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Layout of a CP/M disk image.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/cpmfs/entry/CpmNativeDate.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmNativeDate</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A timestamp entry of the <a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#NATIVE"><code>DateFormat.NATIVE</code></a> or <a href="net/emustudio/emulib/io/cpmfs/DateFormat.html#NATIVE2"><code>DateFormat.NATIVE2</code></a> format.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusDiscLabel.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusDiscLabel</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A CP/M 3 (CP/M Plus) disc label entry.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/cpmfs/entry/CpmPlusPassword.html" title="class in net.emustudio.emulib.io.cpmfs.entry">CpmPlusPassword</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A CP/M 3 (CP/M Plus) file password entry.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/cpu/CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">CPU plugin root interface.</div>
+<div class="block">Main interface of a CPU plugin.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/plugin/cpu/CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
-<div class="block">The run state of the CPU.</div>
+<div class="block">State of a CPU.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/cpu/CPUContext.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">CPU context can be used by plugins which are connected to CPU.</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/cpu/CPUContext.CPUListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.CPUListener</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Callbacks must not wait for machine commands.</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/cpu/CPUContext.PassedCyclesListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.PassedCyclesListener</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Listener for passed CPU cycles</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/ui/debugger/DebuggerColumn.html" title="interface in net.emustudio.emulib.application.ui.debugger">DebuggerColumn&lt;T&gt;</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Column in the debugger table.</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/debugger/Debugging.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Optional machine-specific debugging, implemented directly by the CPU plugin root.</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/plugin/debugger/Debugging.Capture.html" title="enum class in net.emustudio.emulib.plugin.debugger">Debugging.Capture</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
-<div class="block">Instruction observation, optional guest-access tracking, or full presentation capture.</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/debugger/Debugging.Expression.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Expression</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/debugger/Debugging.Observer.html" title="interface in net.emustudio.emulib.plugin.debugger">Debugging.Observer</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/debugger/DebuggingSupport.html" title="class in net.emustudio.emulib.plugin.debugger">DebuggingSupport</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/emulation/CpuClock.html" title="class in net.emustudio.emulib.emulation">CpuClock</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Observer handoff between settings and execution threads.</div>
+<div class="block">Keeps an emulated CPU at its target frequency, and measures the frequency it really reached.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/cpu/DecodedInstruction.html" title="interface in net.emustudio.emulib.plugin.cpu">DecodedInstruction</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/cpu/CPUContext.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Immutable facts about one successfully decoded instruction.</div>
+<div class="block">Basic context of a CPU.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/cpu/Decoder.html" title="interface in net.emustudio.emulib.plugin.cpu">Decoder</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/cpu/CPUListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUListener</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">An instruction decoder interface.</div>
+<div class="block">Listener of the state of a CPU.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/io/cpmfs/DateFormat.html" title="enum class in net.emustudio.emulib.io.cpmfs">DateFormat</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="block">How a disk stores file timestamps.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/cpmfs/entry/DateStamp.html" title="class in net.emustudio.emulib.io.cpmfs.entry">DateStamp</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A CP/M timestamp: a day number, an hour and a minute.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/debugging/Debugging.html" title="interface in net.emustudio.emulib.application.debugging">Debugging</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Debugger, watches and the status panel of the CPU, built from expressions.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/cpu/DecodedInstruction.html" title="class in net.emustudio.emulib.plugin.cpu">DecodedInstruction</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Instruction prepared for users.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/cpu/Decoder.html" title="interface in net.emustudio.emulib.plugin.cpu">Decoder</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Decoder of instructions.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/DefaultCompilerContext.html" title="class in net.emustudio.emulib.plugin.compiler">DefaultCompilerContext&lt;P&gt;</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Compiler context for compilers which extend <a href="net/emustudio/emulib/plugin/compiler/AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler"><code>AbstractCompiler</code></a>.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/device/Device.html" title="interface in net.emustudio.emulib.plugin.device">Device</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Device plugin root interface.</div>
+<div class="block">Main interface of a device plugin.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext&lt;R,<wbr>W&gt;</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/device/DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext&lt;T&gt;</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Addressed data exchange with a device.</div>
+<div class="block">Data lines of a device.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/ui/components/DialogBase.html" title="class in net.emustudio.emulib.ui.components">DialogBase</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Base class for emuStudio dialogs.</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/plugin/device/DeviceContext.ReadState.html" title="enum class in net.emustudio.emulib.plugin.device">DeviceContext.ReadState</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="block">State of the input of a device.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/ui/Dialogs.html" title="interface in net.emustudio.emulib.application.ui">Dialogs</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Dialogs.html" title="interface in net.emustudio.emulib.ui">Dialogs</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Dialogs used by emuStudio and plugins.</div>
+<div class="block">Messages and simple questions for the user, shown as dialogs or in the terminal.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/application/ui/Dialogs.Answer.html" title="enum class in net.emustudio.emulib.application.ui">Dialogs.Answer</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/ui/Dialogs.Answer.html" title="enum class in net.emustudio.emulib.ui">Dialogs.Answer</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="block">Answer to a question.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/cpmfs/DiskParameterBlock.html" title="class in net.emustudio.emulib.io.cpmfs">DiskParameterBlock</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Immutable instruction and transition facts contributed by an executed block.</div>
+<div class="block">CP/M Disk Parameter Block (DPB), plus the raw track length of the image.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/debugger/ExecutedBlock.Transition.html" title="class in net.emustudio.emulib.plugin.debugger">ExecutedBlock.Transition</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/cpmfs/DriveIO.html" title="class in net.emustudio.emulib.io.cpmfs">DriveIO</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">An explicitly observed transition; neither endpoint is required to be a fall-through address.</div>
+<div class="block">Reads and writes CP/M records and blocks in a disk image file.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/debugger/ExpressionParser.html" title="class in net.emustudio.emulib.plugin.debugger">ExpressionParser</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/debugging/Expression.html" title="interface in net.emustudio.emulib.application.debugging">Expression</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Compiled expression, see <a href="net/emustudio/emulib/application/debugging/Debugging.html#compile(java.lang.String)"><code>Debugging.compile(String)</code></a>.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab5"><a href="net/emustudio/emulib/application/debugging/ExpressionException.html" title="class in net.emustudio.emulib.application.debugging">ExpressionException</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab5">
+<div class="block">An expression is not valid.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/FileLoader.html" title="class in net.emustudio.emulib.io">FileLoader</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Common syntax only.</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/FileLoader.html" title="class in net.emustudio.emulib.io">FileLoader</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Synchronous loader of memory images (BIN, Intel HEX) and tapes (TAP, TZX).</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/FileLoader.Block.html" title="class in net.emustudio.emulib.io">FileLoader.Block</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/FileLoader.Block.html" title="class in net.emustudio.emulib.io">FileLoader.Block</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Immutable block of a file.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/io/FileLoader.Format.html" title="enum class in net.emustudio.emulib.io">FileLoader.Format</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/io/FileLoader.Format.html" title="enum class in net.emustudio.emulib.io">FileLoader.Format</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Supported file formats and their extensions.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/io/FileLoader.Listener.html" title="interface in net.emustudio.emulib.io">FileLoader.Listener</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/io/FileLoader.Listener.html" title="interface in net.emustudio.emulib.io">FileLoader.Listener</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
 <div class="block">Receives blocks synchronously, on the loading thread.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/FileLoader.SpectrumHeader.html" title="class in net.emustudio.emulib.io">FileLoader.SpectrumHeader</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/FileLoader.SpectrumHeader.html" title="class in net.emustudio.emulib.io">FileLoader.SpectrumHeader</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">ZX Spectrum tape header (the 17 bytes after flag 0).</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">File type: a description and file extensions (without dot).</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/cpu/FrequencyCalculator.html" title="class in net.emustudio.emulib.plugin.cpu">FrequencyCalculator</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Measures average CPU frequency in kHz without owning a thread.</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/ui/GUI.html" title="interface in net.emustudio.emulib.application.ui">GUI</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/GUI.html" title="interface in net.emustudio.emulib.ui">GUI</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Factory of host-styled Swing components for plugins, plus static Swing helpers.</div>
+<div class="block">Makes the user interface of a plugin, and of emuStudio itself.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/application/ui/GUI.KeyListenerContainerAdapter.html" title="class in net.emustudio.emulib.application.ui">GUI.KeyListenerContainerAdapter</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Container listener propagating a key listener to added children and removing it from removed ones.</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Image.html" title="interface in net.emustudio.emulib.ui">Image</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">A picture.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/IntelHEX.html" title="class in net.emustudio.emulib.io">IntelHEX</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
@@ -298,153 +346,284 @@ interface, that can be useful in the programming of the own memory context.</div
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab5"><a href="net/emustudio/emulib/plugin/cpu/InvalidInstructionException.html" title="class in net.emustudio.emulib.plugin.cpu">InvalidInstructionException</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab5">
-<div class="block">An exception representing an unsuccessful decoding process.</div>
+<div class="block">Thrown if there is no valid instruction at an address.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/ui/Key.html" title="class in net.emustudio.emulib.ui">Key</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A key of the keyboard together with Ctrl, Alt and Shift held at the same time, e.g.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/ui/Key.Code.html" title="enum class in net.emustudio.emulib.ui">Key.Code</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="block">Place on the keyboard.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/ui/KeyEvent.html" title="class in net.emustudio.emulib.ui">KeyEvent</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A key was pressed or released.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/KeyListener.html" title="interface in net.emustudio.emulib.ui">KeyListener</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Listener of keys pressed and released by the user.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Label.html" title="interface in net.emustudio.emulib.ui">Label</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">A text which the user cannot edit.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Lamp.html" title="interface in net.emustudio.emulib.ui">Lamp</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">A lamp with a label, which shows whether something is on.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/compiler/LexicalAnalyzer.html" title="interface in net.emustudio.emulib.plugin.compiler">LexicalAnalyzer</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Lexical analyzer.</div>
+<div class="block">Splits source code into tokens.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/MachineControl.html" title="interface in net.emustudio.emulib.application">MachineControl</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/ListBox.html" title="interface in net.emustudio.emulib.ui">ListBox&lt;T&gt;</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Controls CPU execution and schedules device operations on a virtual computer.</div>
+<div class="block">A list of items, which scrolls.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/memory/Memory.html" title="interface in net.emustudio.emulib.plugin.memory">Memory</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/MachineControl.html" title="interface in net.emustudio.emulib.application">MachineControl</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Memory plugin root interface.</div>
+<div class="block">Controls the virtual computer.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Thread-safe live annotations at CPU-visible addresses.</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">An annotation covers the half-open address range [start, end).</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/memory/MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext&lt;CellType&gt;</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/memory/Memory.html" title="interface in net.emustudio.emulib.plugin.memory">Memory</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Memory context</div>
+<div class="block">Main interface of a memory plugin.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/memory/MemoryContext.MemoryListener.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext.MemoryListener</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/memory/MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext&lt;C&gt;</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">A listener for receiving memory related events.</div>
+<div class="block">Access to the memory for the CPU, devices and program loaders.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/debugger/NavLink.html" title="class in net.emustudio.emulib.plugin.debugger">NavLink</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/memory/MemoryListener.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryListener</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Listener of changes in the memory.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/NumberField.html" title="interface in net.emustudio.emulib.ui">NumberField</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">A field with a whole number.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/number/Numbers.html" title="class in net.emustudio.emulib.number">Numbers</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Finds an earlier retained event carrying the opaque tag; no live machine reference.</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/Numbers.html" title="class in net.emustudio.emulib">Numbers</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Parsing, formatting, bit, byte-order and BCD operations on numbers and memory cells.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/Numbers.Strategy.html" title="class in net.emustudio.emulib">Numbers.Strategy</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/number/Numbers.Strategy.html" title="class in net.emustudio.emulib.number">Numbers.Strategy</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Strategy defining how bytes are combined into a number.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/debugger/PackedCapture.html" title="class in net.emustudio.emulib.plugin.debugger">PackedCapture</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Execution-thread scratch state for CPU adapters that capture packed steps.</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Panel.html" title="interface in net.emustudio.emulib.ui">Panel</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Plain container without a title or border.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/debugger/PackedStep.html" title="class in net.emustudio.emulib.plugin.debugger">PackedStep</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Raw state and ordered accesses.</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/emulation/PassedCyclesListener.html" title="interface in net.emustudio.emulib.emulation">PassedCyclesListener</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Receives the number of executed CPU cycles.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/plugin/debugger/PackedStep.AccessFormat.html" title="enum class in net.emustudio.emulib.plugin.debugger">PackedStep.AccessFormat</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">&nbsp;</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/antlr/ParserErrorListener.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">ParserErrorListener</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">ANTLR error listener which throws <a href="net/emustudio/emulib/plugin/compiler/CompileException.html" title="class in net.emustudio.emulib.plugin.compiler"><code>CompileException</code></a> on first syntax error.</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">A screen of pixels, e.g.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/Plugin.html" title="interface in net.emustudio.emulib.plugin">Plugin</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Plugin main interface.</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/plugin/annotations/PLUGIN_TYPE.html" title="enum class in net.emustudio.emulib.plugin.annotations">PLUGIN_TYPE</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
-<div class="block">Indicates type of the plugin.</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/PluginContext.html" title="class in net.emustudio.emulib.plugin">PluginContext</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">One context registration or lookup declared in a plugin descriptor.</div>
+<div class="block">Main interface of every plugin.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Metadata embedded in a plugin JAR.</div>
+<div class="block">Description of a plugin: what it is, how it can be connected, and which settings it has.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/plugin/PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab3">&nbsp;</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab5"><a href="net/emustudio/emulib/plugin/PluginInitializationException.html" title="class in net.emustudio.emulib.plugin">PluginInitializationException</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab5">
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="block">Category of a device.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/plugin/PluginDescriptor.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Type</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="block">Type of a plugin.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab5"><a href="net/emustudio/emulib/plugin/PluginInitializationException.html" title="class in net.emustudio.emulib.plugin">PluginInitializationException</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab5">
 <div class="block">Exception representing general plugin initialization error.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/PluginSetting.html" title="class in net.emustudio.emulib.plugin">PluginSetting</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/PluginSetting.html" title="class in net.emustudio.emulib.plugin">PluginSetting</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A setting which a plugin declares in its <a href="net/emustudio/emulib/plugin/PluginDescriptor.html" title="class in net.emustudio.emulib.plugin"><code>PluginDescriptor</code></a>.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/plugin/PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="block">Type of a setting.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/PluginSettings.html" title="interface in net.emustudio.emulib.application">PluginSettings</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Settings of one plugin.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/cpmfs/Position.html" title="class in net.emustudio.emulib.io.cpmfs">Position</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Describes the editable values for a setting stored by a plugin instance.</div>
+<div class="block">Mutable cursor to one CP/M record: a track and a logical sector.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/plugin/PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/settings/PluginSettings.html" title="interface in net.emustudio.emulib.application.settings">PluginSettings</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/compiler/ProgramLoader.html" title="interface in net.emustudio.emulib.plugin.compiler">ProgramLoader&lt;P&gt;</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Takes a compiled program and uses it in its own way: a memory loads it, a disk saves it into its image, and a tape records
+it.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Progress.html" title="interface in net.emustudio.emulib.ui">Progress</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab1">
-<div class="block">Plugin settings (hierarchical key-value store).</div>
+<div class="block">A bar which shows how much of a work is done.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/ReadWriteLockSupport.html" title="class in net.emustudio.emulib">ReadWriteLockSupport</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/emulation/ReadWriteLockSupport.html" title="class in net.emustudio.emulib.emulation">ReadWriteLockSupport</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Runs actions under a <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html" title="class or interface in java.util.concurrent.locks" class="external-link"><code>ReentrantReadWriteLock</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/ui/components/RecordingControls.html" title="class in net.emustudio.emulib.ui.components">RecordingControls</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Manages the recording button and save dialog for one display window.</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/components/RecordingControls.SessionFactory.html" title="interface in net.emustudio.emulib.ui.components">RecordingControls.SessionFactory</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/recording/RecordingSession.html" title="class in net.emustudio.emulib.recording">RecordingSession</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/recording/RecordingSession.html" title="class in net.emustudio.emulib.io.recording">RecordingSession</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Thread-safe, one-time MP4 recording of video (H.264) and audio (PCM).</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/application/RunMode.html" title="enum class in net.emustudio.emulib.application">RunMode</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="block">How emuStudio runs.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/RunStateListener.html" title="interface in net.emustudio.emulib.application">RunStateListener</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Listener of the state of the computer.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/audio/SamplePlayer.html" title="class in net.emustudio.emulib.io.audio">SamplePlayer&lt;K&gt;</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Loads and plays independent samples identified by caller-defined keys.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/SleepUtils.html" title="class in net.emustudio.emulib">SleepUtils</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Precise sleeping.</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Section.html" title="interface in net.emustudio.emulib.ui">Section</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Container with a title.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Position in source code.</div>
-</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/debugger/StepView.html" title="class in net.emustudio.emulib.plugin.debugger">StepView</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Immutable capture; contains no machine objects and can be rendered without the plugin.</div>
-</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/io/TapeListener.html" title="interface in net.emustudio.emulib.io">TapeListener</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/io/cpmfs/sectorops/SectorOps.html" title="interface in net.emustudio.emulib.io.cpmfs.sectorops">SectorOps</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Converts between CP/M records and the raw sectors stored in a disk image.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/emulation/Sleep.html" title="class in net.emustudio.emulib.emulation">Sleep</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Precise sleeping on all platforms (Linux, Windows, Mac).</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Slider.html" title="interface in net.emustudio.emulib.ui">Slider</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Selection of a value by moving a handle, e.g.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Position in a source file.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/SpectrumTape.html" title="class in net.emustudio.emulib.io">SpectrumTape</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Encoder of ZX Spectrum tapes.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Split.html" title="interface in net.emustudio.emulib.ui">Split</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Two panels with a divider, which the user can move.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/plugin/cpu/StepObserver.html" title="interface in net.emustudio.emulib.plugin.cpu">StepObserver</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Learns about every executed instruction, so that emuStudio can record what a program did.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/ui/Style.html" title="enum class in net.emustudio.emulib.ui">Style</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="block">Meaning of a text.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/application/debugging/Symbol.html" title="class in net.emustudio.emulib.application.debugging">Symbol&lt;T&gt;</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">A named value or function which expressions can use, e.g.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/application/debugging/Symbol.Arguments.html" title="interface in net.emustudio.emulib.application.debugging">Symbol.Arguments</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Arguments of a function.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/antlr/SyntaxErrorListener.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">SyntaxErrorListener</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Reports every syntax error found by an ANTLR lexer or parser.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Table.html" title="interface in net.emustudio.emulib.ui">Table</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">A table, which scrolls.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Table.CellAction.html" title="interface in net.emustudio.emulib.ui">Table.CellAction</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Something done with a cell.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/TableModel.html" title="interface in net.emustudio.emulib.ui">TableModel</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Content of a <a href="net/emustudio/emulib/ui/Table.html" title="interface in net.emustudio.emulib.ui"><code>Table</code></a>.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Tabs.html" title="interface in net.emustudio.emulib.ui">Tabs</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Panels of which only one is visible.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/io/TapeListener.html" title="interface in net.emustudio.emulib.io">TapeListener</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
 <div class="block">Tape signal callbacks, decoded from TAP/TZX blocks by <a href="net/emustudio/emulib/io/FileLoader.html" title="class in net.emustudio.emulib.io"><code>FileLoader</code></a>.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Immutable lexical token.</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/TextArea.html" title="interface in net.emustudio.emulib.ui">TextArea</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">More lines of text, which scroll.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/Unchecked.html" title="class in net.emustudio.emulib">Unchecked</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/ui/TextAttributes.html" title="class in net.emustudio.emulib.ui">TextAttributes</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Colors and effects of a character on a <a href="net/emustudio/emulib/ui/TextScreen.html" title="interface in net.emustudio.emulib.ui"><code>TextScreen</code></a>.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/ui/TextAttributes.Effect.html" title="enum class in net.emustudio.emulib.ui">TextAttributes.Effect</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="block">Effect of a character.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/TextField.html" title="interface in net.emustudio.emulib.ui">TextField</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">A field with one line of text.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/TextScreen.html" title="interface in net.emustudio.emulib.ui">TextScreen</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">A screen of characters in a grid, e.g.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Toggle.html" title="interface in net.emustudio.emulib.ui">Toggle</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">A switch with two states.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/compiler/Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">The smallest part of source code which has a meaning.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/plugin/compiler/TokenType.html" title="enum class in net.emustudio.emulib.plugin.compiler">TokenType</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
+<div class="block">What a token means.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Toolbar.html" title="interface in net.emustudio.emulib.ui">Toolbar</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">A line of buttons and other small controls.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/TzxTiming.html" title="class in net.emustudio.emulib.io">TzxTiming</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Timing of a TZX tape made by <a href="net/emustudio/emulib/io/SpectrumTape.html" title="class in net.emustudio.emulib.io"><code>SpectrumTape</code></a>.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="net/emustudio/emulib/io/TzxTiming.Field.html" title="enum class in net.emustudio.emulib.io">TzxTiming.Field</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="block">Fields of a timing.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/emulation/Unchecked.html" title="class in net.emustudio.emulib.emulation">Unchecked</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Runs actions which can throw checked exceptions, rethrowing them unchanged without declaring them ("sneaky throw").</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/Unchecked.CallableWithCanThrow.html" title="interface in net.emustudio.emulib">Unchecked.CallableWithCanThrow&lt;T&gt;</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/emulation/Unchecked.CallableWhichCanThrow.html" title="interface in net.emustudio.emulib.emulation">Unchecked.CallableWhichCanThrow&lt;T&gt;</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
 <div class="block">An action with a result which can throw checked exceptions.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/Unchecked.RunnableWhichCanThrow.html" title="interface in net.emustudio.emulib">Unchecked.RunnableWhichCanThrow</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/emulation/Unchecked.RunnableWhichCanThrow.html" title="interface in net.emustudio.emulib.emulation">Unchecked.RunnableWhichCanThrow</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
 <div class="block">An action which can throw checked exceptions.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/debugger/ValueView.html" title="class in net.emustudio.emulib.plugin.debugger">ValueView</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Already formatted watch value.</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/application/debugging/ValueType.html" title="class in net.emustudio.emulib.application.debugging">ValueType&lt;T&gt;</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="block">Type of a value in expressions: an unsigned number with a given number of bits, or a text.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/debugger/ValueView.Format.html" title="class in net.emustudio.emulib.plugin.debugger">ValueView.Format</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/plugin/debugger/ViewRow.html" title="class in net.emustudio.emulib.plugin.debugger">ViewRow</a></div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="net/emustudio/emulib/io/audio/WavRecorder.html" title="class in net.emustudio.emulib.io.audio">WavRecorder</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Passive detail row; tags are opaque identities and links belong to this row's event.</div>
+<div class="block">Records audio to a WAV file, as signed 16-bit little-endian PCM.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Widget.html" title="interface in net.emustudio.emulib.ui">Widget&lt;W&gt;</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">A part of a window.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="net/emustudio/emulib/ui/Window.html" title="interface in net.emustudio.emulib.ui">Window</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">A window.</div>
 </div>
 </div>
 </div>

@@ -72,20 +72,14 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Package</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><a href="../package-summary.html">net.emustudio.emulib</a></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><a href="annotations/package-summary.html">net.emustudio.emulib.plugin.annotations</a></div>
-<div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><a href="compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><a href="cpu/package-summary.html">net.emustudio.emulib.plugin.cpu</a></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><a href="debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></div>
+<div class="col-first even-row-color"><a href="device/package-summary.html">net.emustudio.emulib.plugin.device</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><a href="device/package-summary.html">net.emustudio.emulib.plugin.device</a></div>
+<div class="col-first odd-row-color"><a href="memory/package-summary.html">net.emustudio.emulib.plugin.memory</a></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><a href="memory/package-summary.html">net.emustudio.emulib.plugin.memory</a></div>
-<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </div>
 </li>
@@ -98,36 +92,44 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="AbstractPlugin.html" title="class in net.emustudio.emulib.plugin">AbstractPlugin</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Base class of every plugin root class.</div>
+<div class="block">Base class of the main class of a plugin.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Context.html" title="interface in net.emustudio.emulib.plugin">Context</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab1">
-<div class="block">A plugin context is a runtime structure implemented and used by plugins in order to communicate between each other.</div>
+<div class="block">Marker of a plugin context.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab1"><a href="Plugin.html" title="interface in net.emustudio.emulib.plugin">Plugin</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab1">
-<div class="block">Plugin main interface.</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ContextDescriptor.html" title="class in net.emustudio.emulib.plugin">ContextDescriptor</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">A context which a plugin provides or requires, as declared in its <a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin"><code>PluginDescriptor</code></a>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="PluginContext.html" title="class in net.emustudio.emulib.plugin">PluginContext</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">One context registration or lookup declared in a plugin descriptor.</div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Plugin.html" title="interface in net.emustudio.emulib.plugin">Plugin</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="block">Main interface of every plugin.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Metadata embedded in a plugin JAR.</div>
+<div class="block">Description of a plugin: what it is, how it can be connected, and which settings it has.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab3"><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab3">&nbsp;</div>
-<div class="col-first even-row-color class-summary class-summary-tab5"><a href="PluginInitializationException.html" title="class in net.emustudio.emulib.plugin">PluginInitializationException</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab5">
+<div class="col-last odd-row-color class-summary class-summary-tab3">
+<div class="block">Category of a device.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab3"><a href="PluginDescriptor.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Type</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab3">
+<div class="block">Type of a plugin.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab5"><a href="PluginInitializationException.html" title="class in net.emustudio.emulib.plugin">PluginInitializationException</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab5">
 <div class="block">Exception representing general plugin initialization error.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="PluginSetting.html" title="class in net.emustudio.emulib.plugin">PluginSetting</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Describes the editable values for a setting stored by a plugin instance.</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="PluginSetting.html" title="class in net.emustudio.emulib.plugin">PluginSetting</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">A setting which a plugin declares in its <a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin"><code>PluginDescriptor</code></a>.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab3"><a href="PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab3">&nbsp;</div>
+<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab3">
+<div class="block">Type of a setting.</div>
+</div>
 </div>
 </div>
 </div>

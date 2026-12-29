@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Utility classes
-nav_order: 4
+nav_order: 8
 parent: Plugin basics
 permalink: /plugin_basics/utility_classes
 ---
@@ -10,122 +10,132 @@ permalink: /plugin_basics/utility_classes
 
 # Utility classes
 
-emuLib provides shared utilities for plugin developers. This page covers common uses; see the
-[emuLib Javadoc][emulib]{:target="_blank"} for full contracts.
+emuLib has utilities for problems which many plugins share. They are in three packages:
 
-## Intel HEX file generator
+- `number` parses, formats, and converts numbers,
+- `io` works with files, sound, and video,
+- `emulation` helps with timing and locks.
 
-Use [IntelHEX][emulib_intelhex]{:target="_blank"} to write the bytes produced by a compiler to an Intel HEX file.
-Set the address before adding bytes when the program starts at a specific address or has gaps.
+This page shows common uses. See the [emuLib Javadoc][emulib]{:target="_blank"} for full contracts, and
+[File loaders]({{ site.baseurl }}/plugin_basics/file_loaders) for reading of memory images and tapes.
 
+## Numbers
+
+Use [Numbers][numbers]{:target="_blank"} for every number which users see or type, so all plugins show them the same
+way. Methods `format…` take a value and its width in bits:
+
+{:.code-example}
 ```java
-byte[] program = ...;
-
-IntelHEX hex = new IntelHEX();
-hex.setNextAddress(0x100); // optional; sparse output can set addresses explicitly
-hex.add(program);
-
-hex.generate(Path.of("output-file.hex"));
+Numbers.formatHex(31, 16);          // "0x001F"
+Numbers.formatHexDigits(31, 16);    // "001F"
+Numbers.formatSigned(0xFF, 8);      // "-1"
+Numbers.formatUnsigned(-1, 8);      // "255"
 ```
 
-To publish the addressed bytes from a compiler, use `new ByteCode(hex.getCode())` as the payload for its
-[compiled program]({{ site.baseurl }}/compiler/). See [File loaders]({{ site.baseurl }}/plugin_basics/file_loaders)
-for reading and loading existing files.
+`parseInt` and `parseLong` accept numbers such as `31`, `0x1F`, `1Fh`, `0b11111`, or `37o`. Trim the text first, because
+they do not accept spaces around the number, and handle `NumberFormatException`.
 
-## Audio playback
+`readInt` joins up to four memory cells into one number, and `writeInt` does the opposite. A strategy tells the byte order
+of the virtual computer:
 
-In emuLib 12.1.0, `net.emustudio.emulib.audio` provides two playback utilities.
-Plugins own their output resources and close them when the device is destroyed.
+{:.code-example}
+```java
+int word = Numbers.readInt(memory.read(address, 2), Numbers.Strategy.LITTLE_ENDIAN);
+```
 
-`AudioSink` accepts interleaved signed 16-bit little-endian PCM, with a configurable sample rate and channel count:
+The SSEM stores the lowest bit first, therefore it uses `Numbers.Strategy.REVERSE_BITS`. Other methods convert BCD numbers
+(`bcd2bin`, `bin2bcd`) and arrays (`nativeBytesToBytes`).
 
+[Bits][bits]{:target="_blank"} is a number with a length in bits. Instruction decoders use it to transform operands, for
+example to reverse bytes before they format them.
+
+## Intel HEX files
+
+Use [IntelHEX][intelHex]{:target="_blank"} to write the output of a compiler. Bytes go to consecutive addresses until you
+set another one:
+
+{:.code-example}
+```java
+IntelHEX hex = new IntelHEX();
+hex.setNextAddress(0x100);
+hex.add(program);
+hex.generate(output);
+```
+
+`new ByteCode(hex.getCode())` makes the payload of a [compiled program]({{ site.baseurl }}/compiler/output) from the same
+data. `IntelHEX.parse(file)` reads a file back.
+
+## CP/M disk images
+
+Package [`net.emustudio.emulib.io.cpmfs`][cpmfs]{:target="_blank"} reads and writes files in images of CP/M disks.
+`CpmFormat` describes the disk, `DriveIO` accesses the image, and `CpmFileSystem` lists, reads, and writes files.
+
+## Sound
+
+Two classes in `net.emustudio.emulib.io.audio` play sound. `AudioSink` plays samples which the plugin computes, and
+`SamplePlayer` plays audio files. A plugin which opens them must also close them in `destroy()`.
+
+**`AudioSink`** accepts signed 16-bit little-endian PCM with interleaved channels:
+
+{:.code-example}
 ```java
 AudioSink output = AudioSink.open(48_000, 2);
-output.accept(pcm, length); // complete stereo frames; buffer can be reused after this call
-output.flushAudio();       // on reset: discard pending audio, rather than drain it
-output.close();            // on device destruction
+output.accept(pcm, length); // the array can be used again after this call
+output.flushAudio();        // in reset(): forget sound which was not played yet
+output.close();             // in destroy()
 ```
 
-The Java Sound output copies batches into a bounded queue and writes them on a worker thread. A full queue drops
-the newest batch without blocking emulation. `AudioSink.NULL` discards samples for headless or silent execution.
-Opening a device can fail; the plugin decides whether to continue silently or report an initialization error.
-Generate and scale PCM in the plugin, then submit the same bytes to playback and recording sinks.
+Another thread does the playback, so `accept` never slows down the emulation. If samples come faster than the sound card
+plays them, the newest ones are dropped. `open` throws `LineUnavailableException` if there is no sound card; use
+`AudioSink.NULL` then, which plays nothing. `WavRecorder` is also an `AudioSink`, and stores samples in a WAV file.
 
-`SamplePlayer<K>` plays overlapping effects identified by a plugin's enum, strings or other keys:
+**`SamplePlayer`** plays files identified by a key, usually an enum or a string:
 
+{:.code-example}
 ```java
 SamplePlayer<String> effects = new SamplePlayer<>(48_000);
 effects.setVolumePercent(25);
 effects.load("alarm", Path.of("alarm.wav"));
-effects.play("alarm", true);                   // restart and loop until stopped
-byte[] stereoPcm = effects.captureAudio(800);   // for one 60 Hz recording frame
+effects.play("alarm", true); // repeat until stopped
 effects.stop("alarm");
 effects.close();
 ```
 
-Files are converted to mono PCM at the configured rate. Capture mixes currently playing effects into stereo PCM,
-applying volume and clipping overlapping samples to the signed 16-bit range. It reads host playback positions;
-it does not advance effects or provide an emulated clock. Missing identifiers are silent, while loading errors
-are reported to the caller. `stopAll()` stops effects without unloading them; `close()` releases samples but
-retains volume and permits later loading. Hardware synthesis, timing, filename conventions and controls stay in
-the plugin. Playback uses only the JDK, with no additional dependency.
+More samples can play at once. A key without a loaded file is silent, so the device can work without optional files.
+`captureAudio` returns the mix of samples which play now, for a recording.
 
-## Video and audio recording
+## Video recording
 
-`net.emustudio.emulib.io.recording.RecordingSession` records MP4 video with stereo PCM audio. It owns H.264
-encoding, audio buffering, the bounded worker queue and temporary file cleanup. Plugins supply native frames,
-their timing, and already mixed signed 16-bit little-endian stereo PCM. JCodec is an emuLib runtime dependency;
-plugins use only the emuLib API.
+[RecordingSession][recording]{:target="_blank"} records MP4 files with stereo sound. The plugin supplies pictures and
+samples, and the session encodes them in its own thread:
 
+{:.code-example}
 ```java
 RecordingSession session = new RecordingSession(width, height, 1, 60, 48_000);
-session.captureVideo(frame);              // inputs are copied
-session.captureAudio(stereoPcm, length);
-session.stop(outputPath);                 // save MP4; call off the UI thread
+session.captureVideo(pixels);        // width × height colors 0xRRGGBB
+session.captureAudio(pcm, length);   // signed 16-bit little-endian stereo
+session.stop(file);                  // or null to discard the recording
 ```
 
-Dimensions must be positive and even. The third and fourth constructor arguments define the rational frame rate
-as `videoRate / videoScale`; Spectrum can use its frame T-states and CPU frequency without rounding to 50 fps.
-Capture returns false when stopped or failed; `getFailure()` supplies the failure. Queue overload fails recording
-instead of blocking emulation. `stop(null)` or `close()` discards the recording.
+Width and height must be even. The third and fourth arguments are the frame rate as a fraction: 60 / 1 frames per second
+in the example. A computer with an unusual rate can give its frame length in cycles and its CPU frequency in Hz.
 
-For Swing displays, [`RecordingControls`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/components/RecordingControls.html)
-handles the record button, save chooser, and background work. Call `start(createSession, attach)` on the event-dispatch
-thread. The factory creates the session in the background, and the callback attaches the frame and audio inputs on the
-event-dispatch thread. On stop, detach those inputs, then call `stop(session, true)` to prompt for a file or
-`stop(session, false)` to discard. When the window closes, call `discardPendingStart()` to discard a session that is
-still being created. The plugin supplies frame pacing and audio.
+The session never slows down the emulation. If the encoder cannot keep up, recording fails: capture methods return
+`false`, and `getFailure()` tells why. `stop` waits for the encoder, so do not call it on the UI thread. The device
+`spaceinvaders-display` has a complete example in [VideoRecorder][videoRecorder]{:target="_blank"}.
 
-## Bits utilities
+## Timing
 
-Use [Bits][emulib_bits]{:target="_blank"} to transform an integer value extracted from an instruction.
-An [Edigen-generated disassembler]({{ site.baseurl }}/cpu/disassembler) applies operand transforms such as
-byte-order reversal and formats the result for display.
+`CpuClock` paces a CPU, see [Emulating accurate timing]({{ site.baseurl }}/cpu/engine#emulating-accurate-timing). Devices
+measure time in CPU cycles, see [Cycle listeners]({{ site.baseurl }}/cpu/rootclass#cycle-listeners).
 
-## Number utilities
-
-Use [Numbers][emulib_numbers]{:target="_blank"} to read integers from memory cells. Choose the byte order of the
-emulated CPU. For example, `Numbers.readInt(word, Numbers.Strategy.LITTLE_ENDIAN)` treats the first cell as the low byte.
-
-Use `parseRadix()` to accept values such as `0x1F` or `1Fh` from a text field. Trim the input first if you accept
-surrounding spaces, and handle `NumberFormatException` for invalid input. Use `formatHex()` to display a value with
-leading zeroes. The digit count is a minimum, so a four-digit field can display a longer value.
-
-## Sleep utilities
-
-Use [SleepUtils.preciseSleepNanos][emulib_sleeputils]{:target="_blank"} for a short timed wait on a worker thread.
-It combines sleeping and spinning based on measured sleep precision.
-
-## CPU timing
-
-Use [AccurateFrequencyRunner]({{ site.baseurl }}/cpu/engine#emulating-accurate-timing) to pace a CPU at its configured
-frequency. Devices that need to time actions such as video frames or tape transitions should use
-[CPU cycle listeners]({{ site.baseurl }}/cpu/rootclass#cycle-listeners).
+`Sleep.precise(nanos)` waits in real time, more precisely than `Thread.sleep`. The last part of the wait keeps one host
+core busy, so do not use it for long waits.
 
 [emulib]: {{ site.baseurl }}/emulib_javadoc/
-[emulib_intelhex]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/io/IntelHEX.html
-
-[emulib_bits]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/Bits.html
-[emulib_numbers]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/Numbers.html
-
-[emulib_sleeputils]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/SleepUtils.html
+[numbers]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/number/Numbers.html
+[bits]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/number/Bits.html
+[intelHex]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/io/IntelHEX.html
+[cpmfs]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/io/cpmfs/package-summary.html
+[recording]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/io/recording/RecordingSession.html
+[videoRecorder]: https://github.com/emustudio/emuStudio/blob/develop/plugins/device/spaceinvaders-display/src/main/java/net/emustudio/plugins/device/spaceinvaders/VideoRecorder.java

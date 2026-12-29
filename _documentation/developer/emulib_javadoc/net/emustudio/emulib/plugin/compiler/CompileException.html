@@ -53,19 +53,18 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
-<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
-<li><a href="#field-detail" tabindex="0">Field Details</a>
-<ol class="toc-list">
-<li><a href="#position" tabindex="0">position</a></li>
-</ol>
-</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(java.lang.String)" tabindex="0">CompileException(String)</a></li>
-<li><a href="#%3Cinit%3E(net.emustudio.emulib.plugin.compiler.SourceCodePosition,java.lang.String)" tabindex="0">CompileException(SourceCodePosition, String)</a></li>
-<li><a href="#%3Cinit%3E(net.emustudio.emulib.plugin.compiler.SourceCodePosition,java.lang.String,java.lang.Throwable)" tabindex="0">CompileException(SourceCodePosition, String, Throwable)</a></li>
+<li><a href="#%3Cinit%3E(java.lang.String,net.emustudio.emulib.plugin.compiler.SourceCodePosition)" tabindex="0">CompileException(String, SourceCodePosition)</a></li>
+<li><a href="#%3Cinit%3E(java.lang.String,net.emustudio.emulib.plugin.compiler.SourceCodePosition,java.lang.Throwable)" tabindex="0">CompileException(String, SourceCodePosition, Throwable)</a></li>
+</ol>
+</li>
+<li><a href="#method-detail" tabindex="0">Method Details</a>
+<ol class="toc-list">
+<li><a href="#getPosition()" tabindex="0">getPosition()</a></li>
 </ol>
 </li>
 </ol>
@@ -93,7 +92,8 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">CompileException</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/RuntimeException.html" title="class or interface in java.lang" class="external-link">RuntimeException</a></span></div>
-<div class="block">A failed build, optionally associated with a source position.</div>
+<div class="block">An error in the source code after which the compiler cannot go on. <a href="AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler"><code>AbstractCompiler</code></a> catches it and reports it as a
+<a href="CompilerMessage.html" title="class in net.emustudio.emulib.plugin.compiler"><code>CompilerMessage</code></a>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -106,21 +106,6 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
-<!-- =========== FIELD SUMMARY =========== -->
-<li>
-<section class="field-summary" id="field-summary">
-<h2>Field Summary</h2>
-<div class="caption"><span>Fields</span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Field</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>final <a href="SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a></code></div>
-<div class="col-second even-row-color"><code><a href="#position" class="member-name-link">position</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-</div>
-</section>
-</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -130,14 +115,20 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String)" class="member-name-link">CompileException</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(net.emustudio.emulib.plugin.compiler.SourceCodePosition,java.lang.String)" class="member-name-link">CompileException</a><wbr>(<a href="SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a>&nbsp;position,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.emustudio.emulib.plugin.compiler.SourceCodePosition,java.lang.String,java.lang.Throwable)" class="member-name-link">CompileException</a><wbr>(<a href="SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a>&nbsp;position,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message,
+<div class="col-last even-row-color">
+<div class="block">Creates an exception without a position.</div>
+</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.lang.String,net.emustudio.emulib.plugin.compiler.SourceCodePosition)" class="member-name-link">CompileException</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message,
+ <a href="SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a>&nbsp;position)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates an exception.</div>
+</div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,net.emustudio.emulib.plugin.compiler.SourceCodePosition,java.lang.Throwable)" class="member-name-link">CompileException</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message,
+ <a href="SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a>&nbsp;position,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;cause)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates an exception with a cause.</div>
+</div>
 </div>
 </section>
 </li>
@@ -145,6 +136,21 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
+<div id="method-summary-table">
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPosition()" class="member-name-link">getPosition</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the position in the source code.</div>
+</div>
+</div>
+</div>
+</div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Throwable">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html#method-summary" title="class or interface in java.lang" class="external-link">Throwable</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html#addSuppressed(java.lang.Throwable)" title="class or interface in java.lang" class="external-link">addSuppressed</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html#fillInStackTrace()" title="class or interface in java.lang" class="external-link">fillInStackTrace</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html#getCause()" title="class or interface in java.lang" class="external-link">getCause</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html#getLocalizedMessage()" title="class or interface in java.lang" class="external-link">getLocalizedMessage</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html#getMessage()" title="class or interface in java.lang" class="external-link">getMessage</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html#getStackTrace()" title="class or interface in java.lang" class="external-link">getStackTrace</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html#getSuppressed()" title="class or interface in java.lang" class="external-link">getSuppressed</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html#initCause(java.lang.Throwable)" title="class or interface in java.lang" class="external-link">initCause</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html#printStackTrace()" title="class or interface in java.lang" class="external-link">printStackTrace</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html#printStackTrace(java.io.PrintStream)" title="class or interface in java.lang" class="external-link">printStackTrace</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html#printStackTrace(java.io.PrintWriter)" title="class or interface in java.lang" class="external-link">printStackTrace</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html#setStackTrace(java.lang.StackTraceElement%5B%5D)" title="class or interface in java.lang" class="external-link">setStackTrace</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code></div>
@@ -157,22 +163,6 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
-<!-- ============ FIELD DETAIL =========== -->
-<li>
-<section class="field-details" id="field-detail">
-<h2>Field Details</h2>
-<ul class="member-list">
-<li>
-<section class="detail" id="position">
-<h3>position</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a></span>&nbsp;<span class="element-name">position</span></div>
-</div>
-</section>
-</li>
-</ul>
-</section>
-</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -183,35 +173,63 @@ loadScripts(document, 'script');</script>
 <h3>CompileException</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CompileException</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="&lt;init&gt;(net.emustudio.emulib.plugin.compiler.SourceCodePosition,java.lang.String)">
-<h3>CompileException</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CompileException</span><wbr><span class="parameters">(<a href="SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a>&nbsp;position,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</span></div>
+<div class="block">Creates an exception without a position.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>position</code> - source position, or null</dd>
-<dd><code>message</code> - error message</dd>
+<dd><code>message</code> - message for the user</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="&lt;init&gt;(net.emustudio.emulib.plugin.compiler.SourceCodePosition,java.lang.String,java.lang.Throwable)">
+<section class="detail" id="&lt;init&gt;(java.lang.String,net.emustudio.emulib.plugin.compiler.SourceCodePosition)">
 <h3>CompileException</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CompileException</span><wbr><span class="parameters">(<a href="SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a>&nbsp;position,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;cause)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CompileException</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message,
+ <a href="SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a>&nbsp;position)</span></div>
+<div class="block">Creates an exception.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>position</code> - source position, or null</dd>
-<dd><code>message</code> - error message</dd>
-<dd><code>cause</code> - the cause</dd>
+<dd><code>message</code> - message for the user</dd>
+<dd><code>position</code> - position in the source code, or null if there is none</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.lang.String,net.emustudio.emulib.plugin.compiler.SourceCodePosition,java.lang.Throwable)">
+<h3>CompileException</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CompileException</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message,
+ <a href="SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a>&nbsp;position,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;cause)</span></div>
+<div class="block">Creates an exception with a cause.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>message</code> - message for the user</dd>
+<dd><code>position</code> - position in the source code, or null if there is none</dd>
+<dd><code>cause</code> - cause</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<section class="method-details" id="method-detail">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="getPosition()">
+<h3>getPosition</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="SourceCodePosition.html" title="class in net.emustudio.emulib.plugin.compiler">SourceCodePosition</a>&gt;</span>&nbsp;<span class="element-name">getPosition</span>()</div>
+<div class="block">Returns the position in the source code.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>position, or empty if there is none</dd>
 </dl>
 </div>
 </section>

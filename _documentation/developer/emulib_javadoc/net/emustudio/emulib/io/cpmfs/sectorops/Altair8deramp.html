@@ -70,6 +70,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#physicalSector(int,int)" tabindex="0">physicalSector(int, int)</a></li>
+<li><a href="#minimumSectorSize()" tabindex="0">minimumSectorSize()</a></li>
 <li><a href="#toSector(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position)" tabindex="0">toSector(ByteBuffer, Position)</a></li>
 <li><a href="#toSector(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position,int)" tabindex="0">toSector(ByteBuffer, Position, int)</a></li>
 <li><a href="#toRecord(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position)" tabindex="0">toRecord(ByteBuffer, Position)</a></li>
@@ -206,28 +207,33 @@ The format profile for these images sets EXM to 0 explicitly; see
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#physicalSector(int,int)" class="member-name-link">physicalSector</a><wbr>(int&nbsp;track,
- int&nbsp;translatedSector)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#minimumSectorSize()" class="member-name-link">minimumSectorSize</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the size of the smallest raw sector which can hold a record in this layout.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#physicalSector(int,int)" class="member-name-link">physicalSector</a><wbr>(int&nbsp;track,
+ int&nbsp;translatedSector)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Maps a translated sector to the slot of the sector within the track in the image.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html" title="class or interface in java.nio" class="external-link">ByteBuffer</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toRecord(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">toRecord</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html" title="class or interface in java.nio" class="external-link">ByteBuffer</a>&nbsp;sector,
- <a href="../Position.html" title="class in net.emustudio.emulib.io.cpmfs">Position</a>&nbsp;position)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Extracts the 128-byte record from a raw sector.</div>
-</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html" title="class or interface in java.nio" class="external-link">ByteBuffer</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toSector(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">toSector</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html" title="class or interface in java.nio" class="external-link">ByteBuffer</a>&nbsp;record,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toRecord(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">toRecord</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html" title="class or interface in java.nio" class="external-link">ByteBuffer</a>&nbsp;sector,
  <a href="../Position.html" title="class in net.emustudio.emulib.io.cpmfs">Position</a>&nbsp;position)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Encodes a record into a raw sector.</div>
+<div class="block">Extracts the 128-byte record from a raw sector.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html" title="class or interface in java.nio" class="external-link">ByteBuffer</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toSector(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position,int)" class="member-name-link">toSector</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html" title="class or interface in java.nio" class="external-link">ByteBuffer</a>&nbsp;record,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toSector(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">toSector</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html" title="class or interface in java.nio" class="external-link">ByteBuffer</a>&nbsp;record,
+ <a href="../Position.html" title="class in net.emustudio.emulib.io.cpmfs">Position</a>&nbsp;position)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Encodes a record into a raw sector.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html" title="class or interface in java.nio" class="external-link">ByteBuffer</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toSector(java.nio.ByteBuffer,net.emustudio.emulib.io.cpmfs.Position,int)" class="member-name-link">toSector</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html" title="class or interface in java.nio" class="external-link">ByteBuffer</a>&nbsp;record,
  <a href="../Position.html" title="class in net.emustudio.emulib.io.cpmfs">Position</a>&nbsp;position,
  int&nbsp;translatedSector)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Encodes a record into a raw sector, when the header must contain the sector number from the skew table.</div>
 </div>
 </div>
@@ -315,6 +321,22 @@ The default returns the translated sector, which is right when all skew is in th
 <dd><code>translatedSector</code> - sector number from the format's skew table, starting at 0</dd>
 <dt>Returns:</dt>
 <dd>slot within the track, from 0 to <code>driveSpt - 1</code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="minimumSectorSize()">
+<h3>minimumSectorSize</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">minimumSectorSize</span>()</div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="SectorOps.html#minimumSectorSize()">SectorOps</a></code></span></div>
+<div class="block">Returns the size of the smallest raw sector which can hold a record in this layout.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="SectorOps.html#minimumSectorSize()">minimumSectorSize</a></code>&nbsp;in interface&nbsp;<code><a href="SectorOps.html" title="interface in net.emustudio.emulib.io.cpmfs.sectorops">SectorOps</a></code></dd>
+<dt>Returns:</dt>
+<dd>size in bytes; by default the size of a record</dd>
 </dl>
 </div>
 </section>

@@ -81,6 +81,10 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a></code></dd>
 </dl>
 <dl class="notes">
+<dt>All Known Implementing Classes:</dt>
+<dd><code><a href="WavRecorder.html" title="class in net.emustudio.emulib.io.audio">WavRecorder</a></code></dd>
+</dl>
+<dl class="notes">
 <dt>Functional Interface:</dt>
 <dd>This is a functional interface and can therefore be used as the assignment target for a lambda expression or method reference.</dd>
 </dl>
@@ -192,8 +196,9 @@ Playback does not block the producer; a full queue drops the newest batch.</div>
 <dt>Returns:</dt>
 <dd>an open sink owned by the caller</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the format is invalid or unsupported</dd>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/sound/sampled/LineUnavailableException.html" title="class or interface in javax.sound.sampled" class="external-link">LineUnavailableException</a></code> - if no audio device can be opened</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the sample rate or the number of channels is not positive</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/javax/sound/sampled/LineUnavailableException.html" title="class or interface in javax.sound.sampled" class="external-link">LineUnavailableException</a></code> - if there is no audio device, if no device supports the format, or if the device
+cannot be opened</dd>
 </dl>
 </div>
 </section>

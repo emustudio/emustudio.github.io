@@ -11,72 +11,92 @@ permalink: /cpu/
 
 # Writing a CPU
 
-A CPU plugin models the processor that runs a guest program. Its engine updates registers, memory, and devices.
-Its plugin root connects that engine to emuStudio so the user can load a program, reset, step, and run it.
-The engine and decoder pages follow one Intel 8080 instruction, `ADI 01h`, from the bytes in memory to the result
-in the accumulator and the text in the debugger.
+A CPU plugin executes instructions of a program in the memory. This chapter builds one step by step. Two real CPUs serve
+as examples:
+
+- *SSEM* has 7 instructions, and its whole CPU is one short class. It shows how a CPU fits into emuStudio.
+- *Intel 8080* has 256 opcodes, flags, and ports. It shows techniques which larger CPUs need.
+
+The pages go in the order of work: [plugin root]({{ site.baseurl }}/cpu/rootclass),
+[run states]({{ site.baseurl }}/cpu/runstate), [emulator engine]({{ site.baseurl }}/cpu/engine),
+[instruction decoder]({{ site.baseurl }}/cpu/disassembler), and [debugging]({{ site.baseurl }}/cpu/debugging). If the CPU
+is too slow in the end, see [profiling]({{ site.baseurl }}/cpu/profiling).
 
 ## Build the first runnable CPU
 
-1. List the state the guest can observe. Include registers, flags, the program counter (PC), reset values, and any
-   pending interrupts. Write down what an address selects. On the 8080 it selects a byte. In the RAM machine's
-   program memory it selects an instruction object.
-2. Set up the [plugin root]({{ site.baseurl }}/cpu/rootclass) and connect a compatible memory plugin. Choose a reset
-   address and check that the debugger can select it.
-3. Implement an [instruction interpreter]({{ site.baseurl }}/cpu/engine) for a small sequence, such as a load, an
-   arithmetic instruction, a branch, and a stop. Follow the [Run and Step contract]({{ site.baseurl }}/cpu/runstate)
-   so both commands use the same instruction logic.
-4. Provide an [instruction decoder]({{ site.baseurl }}/cpu/disassembler) and step through the sequence in the
-   debugger. Check the addresses and encodings against memory, then check the register changes against the CPU manual.
+Start small, and add instructions when the first ones work:
+
+1. Write down what a program can observe: registers, flags, the program counter (PC), values after a reset, and
+   interrupts. Find out what an address selects. In the 8080 it is a byte. In the Random Access Machine it is a whole
+   instruction.
+2. Write the [plugin root]({{ site.baseurl }}/cpu/rootclass). After this step, the CPU can be used in a computer and
+   reset.
+3. Implement a few [instructions]({{ site.baseurl }}/cpu/engine): a load, an arithmetic instruction, a jump, and a stop.
+   After this step, a short program runs. Check that it stops in the right [run state]({{ site.baseurl }}/cpu/runstate).
+4. Write the [instruction decoder]({{ site.baseurl }}/cpu/disassembler). After this step, the debugger shows the program.
+   Step through it and compare registers with the manual of the CPU.
+5. Show registers in the [debugger]({{ site.baseurl }}/cpu/debugging), then add the remaining instructions.
 
 ## Choose an execution technique
 
-Choose how to execute guest instructions, where to advance guest time, and what the virtual computer must expose
-to the debugger. You can make these decisions independently. The bundled 8080 and Z80 both interpret instructions
-with opcode tables. The 8080 Run loop reports instruction totals to devices, while the Z80 advances guest time at
-bus accesses and internal cycles.
+There are two basic ways to execute instructions of another CPU:
+
+**An interpreter** has a piece of code for each instruction and calls it when the instruction comes. It is simple, and its
+speed is enough for most old computers. All bundled CPUs are interpreters.
+
+**A binary translator** turns instructions into code of the host and runs that. It is much faster, but also harder to
+write, because the program can change itself, and devices need exact timing.
 
 ![Software techniques for running a guest CPU. Interpretation includes decode and dispatch, decoding in advance, and direct, indirect, or token threading. Binary translation can happen before execution or at runtime.]({{ site.baseurl }}/assets/cpu-execution-techniques.svg)
 
-An interpreter calls existing handlers. It can decode instructions as it goes, cache decoded fields for reuse, or
-dispatch by jumping from one handler to the next. A binary translator generates code from guest instructions before
-they run or when they are first encountered. An engine can interpret rarely used code, translate frequently executed
-blocks, and keep the same Run and Step operations at the plugin boundary.
+Start with an interpreter which [decodes and dispatches]({{ site.baseurl }}/cpu/engine#fetch-decode-and-execute). SSEM,
+BrainDuck, and RAM select instructions with a `switch`, and 8080 and Z80 with a table. Think about faster techniques only
+when the CPU cannot keep its speed. The
+[decision table]({{ site.baseurl }}/cpu/profiling#choose-an-emulation-technique-from-the-profile) helps you to choose one
+by measured numbers.
 
-Start with [decode and dispatch]({{ site.baseurl }}/cpu/engine#fetch-decode-and-execute). BrainDuck and RAM show
-how to select a handler with a switch. When you need higher throughput, use the
-[profiling decision table]({{ site.baseurl }}/cpu/profiling#choose-an-emulation-technique-from-the-profile) to
-choose a technique based on where the engine spends time. Add [optional machine debugging]({{ site.baseurl }}/cpu/debugging)
-when you need watches, guest-access recording, or observed instruction flow.
+## Test instructions
 
-## Testing instructions
+Test each instruction separately. A test writes the instruction to a memory, sets registers, executes one step, and checks
+the result. For the 8080 instruction `ADI 01h`, write `C6 01` at `0100h` and set `A` to `FFh`. After one step, `A` is `00h`,
+PC is `0102h`, and the flags carry, auxiliary carry, zero, and parity are set.
 
-Start with a test that places explicit instruction bytes in memory, sets registers and flags, and steps once. For
-`ADI 01h`, load `C6 01` at `0100h` and set `A` to `FFh`. Expect `A = 00h`, `PC = 0102h`, and the carry, zero,
-auxiliary carry, and parity flags to be set. Expect the sign flag to be clear. Use the same bytes in a decoder test
-and check that the instruction occupies two cells.
+Add tests of things which are easy to get wrong:
 
-- Check branch taken and fall-through, stack byte order, address wrapping, and the CPU's behavior for invalid encodings.
-- Check bus and interrupt behavior with a fake memory or device that records the order of requests and the guest
-  cycle at each request. Check elapsed guest cycles independently of host time.
-- Run a short program through the plugin and compare the final state with single stepping it. If you add an optimized
-  path, compare it with the interpreter and repeat with a breakpoint inside the optimized region.
+- a jump which is taken and one which is not,
+- the order of bytes on the stack,
+- addresses which wrap around the end of the memory,
+- opcodes which do not exist,
+- a short program with a breakpoint in the middle, which must end in the same state as without it.
 
-The optional [CPU testing suite][cpu-testsuite]{:target="_blank"} runs instruction tests with generated operands.
-Use the artifact matching your emuLib major version. This example uses the released artifact for emuLib 12.
+[CPU testing suite][cpu-testsuite]{:target="_blank"} is a library which runs one test with many operands. Its version
+belongs to a major version of emuLib:
 
 {:.code-example}
 ```groovy
 dependencies {
-    testImplementation 'net.emustudio:cpu-testsuite_12:1.2.1'
+    testImplementation 'net.emustudio:cpu-testsuite_13:2.0.0'
 }
 ```
 
-For a `JUnit` 4 test with linearly addressed `Byte` or `Short` memory, supply a `CpuRunner` to set up the CPU state
-and a `CpuVerifier` to check the result. Add a concrete `TestBuilder` for your CPU, such as the 8080 plugin's
-`ByteTestBuilder`. Configure the test memory's byte order to match the CPU. The suite sets up each operand pair,
-steps once, and checks the result. See the [consumer setup][cpu-testsuite]{:target="_blank"} and the
-[8080 test adapters][8080-tests]{:target="_blank"}.
+This test of SSEM checks subtraction with hundreds of pairs of numbers:
+
+{:.code-example}
+```java
+@Test
+public void testSUB() {
+    Generator.forSome16bitBinary(test
+            .firstIsAccumulator()
+            .secondIsLine(LINE)
+            .verifyAccumulator(context -> signed(context.first) - signed(context.second))
+            .runInstruction(SUB, LINE));
+}
+```
+
+The first operand goes to the accumulator and the second one to a line of the memory. `verifyAccumulator` computes the
+expected result. The suite does not know registers of your CPU, so you write three small classes: `CpuRunner` sets
+registers, `CpuVerifier` checks them, and `TestBuilder` gives names such as `firstIsAccumulator` to both. See the
+[SSEM tests][ssem-tests]{:target="_blank"} for all three.
 
 [cpu-testsuite]: https://github.com/emustudio/cpu-testsuite#consumer-setup
-[8080-tests]: https://github.com/emustudio/emuStudio/tree/develop/plugins/cpu/8080-cpu/src/test/java/net/emustudio/plugins/cpu/intel8080/suite
+[ssem-tests]: https://github.com/emustudio/emuStudio/tree/develop/plugins/cpu/ssem-cpu/src/test/java/net/emustudio/plugins/cpu/ssem

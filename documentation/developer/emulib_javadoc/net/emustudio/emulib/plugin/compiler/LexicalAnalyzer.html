@@ -56,11 +56,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#next()" tabindex="0">next()</a></li>
-<li><a href="#hasNext()" tabindex="0">hasNext()</a></li>
 <li><a href="#reset(char%5B%5D,int,int)" tabindex="0">reset(char[], int, int)</a></li>
-<li><a href="#getLineCommentStartAndEnd()" tabindex="0">getLineCommentStartAndEnd()</a></li>
-<li><a href="#analyze(java.lang.String)" tabindex="0">analyze(String)</a></li>
+<li><a href="#reset(java.lang.String)" tabindex="0">reset(String)</a></li>
+<li><a href="#next()" tabindex="0">next()</a></li>
 </ol>
 </li>
 </ol>
@@ -73,16 +71,22 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>All Known Implementing Classes:</dt>
-<dd><code><a href="antlr/AntlrLexicalAnalyzer.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">AntlrLexicalAnalyzer</a></code></dd>
+<dd><code><a href="antlr/AntlrLexer.html" title="class in net.emustudio.emulib.plugin.compiler.antlr">AntlrLexer</a></code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="annotations">@NotThreadSafe
 </span><span class="modifiers">public interface </span><span class="element-name type-name-label">LexicalAnalyzer</span></div>
-<div class="block">Lexical analyzer.
-<p>
-It is not meant to be thread-safe.
-Before using, make sure the lexer is reset.</div>
+<div class="block">Splits source code into tokens. The editor uses it for highlighting. It calls it often, usually for one line at a time, so
+the analyzer must be fast and must not fail on source code with errors.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="antlr/AntlrLexer.html" title="class in net.emustudio.emulib.plugin.compiler.antlr"><code>AntlrLexer</code></a></li>
+</ul>
+</dd>
+</dl>
 </div>
 </section>
 <section class="summary">
@@ -98,32 +102,22 @@ Before using, make sure the lexer is reset.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#analyze(java.lang.String)" class="member-name-link">analyze</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;source)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Analyze an entire source snapshot and return immutable tokens.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getLineCommentStartAndEnd()" class="member-name-link">getLineCommentStartAndEnd</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Line comment opening and optional closing text, or null if unsupported.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#hasNext()" class="member-name-link">hasNext</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#next()" class="member-name-link">next</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Determines if a next token is available on the input at the current lexer position.</div>
+<div class="block">Returns the next token.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#next()" class="member-name-link">next</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Parse next token.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#reset(char%5B%5D,int,int)" class="member-name-link">reset</a><wbr>(char[]&nbsp;array,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#reset(char%5B%5D,int,int)" class="member-name-link">reset</a><wbr>(char[]&nbsp;text,
  int&nbsp;offset,
  int&nbsp;length)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Reset this lexical analyzer with new input.</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Starts the analysis of another text.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#reset(java.lang.String)" class="member-name-link">reset</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">Starts the analysis of another text.</div>
 </div>
 </div>
 </div>
@@ -140,64 +134,45 @@ Before using, make sure the lexer is reset.</div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="reset(char[],int,int)">
+<h3>reset</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">reset</span><wbr><span class="parameters">(char[]&nbsp;text,
+ int&nbsp;offset,
+ int&nbsp;length)</span></div>
+<div class="block">Starts the analysis of another text.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>text</code> - array with the text. The caller does not change it before the analysis ends.</dd>
+<dd><code>offset</code> - index of the first <code>char</code>. Offsets of tokens are relative to it.</dd>
+<dd><code>length</code> - number of <code>char</code>s</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="reset(java.lang.String)">
+<h3>reset</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">reset</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
+<div class="block">Starts the analysis of another text.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>text</code> - text</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="next()">
 <h3>next</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a></span>&nbsp;<span class="element-name">next</span>()</div>
-<div class="block">Parse next token.</div>
+<div class="block">Returns the next token.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>next token, or Token.EOF if no token is available on the input</dd>
+<dd>next token. After the last one it is always a token of the type <a href="TokenType.html#EOF"><code>TokenType.EOF</code></a>.</dd>
 </dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="hasNext()">
-<h3>hasNext</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">hasNext</span>()</div>
-<div class="block">Determines if a next token is available on the input at the current lexer position.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>true if the lexer has a next token to be parsed</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="reset(char[],int,int)">
-<h3>reset</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">reset</span><wbr><span class="parameters">(char[]&nbsp;array,
- int&nbsp;offset,
- int&nbsp;length)</span></div>
-<div class="block">Reset this lexical analyzer with new input.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>array</code> - new program source code</dd>
-<dd><code>offset</code> - the index of the first character to read</dd>
-<dd><code>length</code> - length of how much to read</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getLineCommentStartAndEnd()">
-<h3>getLineCommentStartAndEnd</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name">getLineCommentStartAndEnd</span>()</div>
-<div class="block">Line comment opening and optional closing text, or null if unsupported.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="analyze(java.lang.String)">
-<h3>analyze</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Token.html" title="class in net.emustudio.emulib.plugin.compiler">Token</a>&gt;</span>&nbsp;<span class="element-name">analyze</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;source)</span></div>
-<div class="block">Analyze an entire source snapshot and return immutable tokens.
-Implementations may mark declarations and include paths for source navigation.</div>
 </div>
 </section>
 </li>

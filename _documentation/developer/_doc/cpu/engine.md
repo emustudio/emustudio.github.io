@@ -6,27 +6,74 @@ parent: Writing a CPU
 permalink: /cpu/engine
 ---
 
-{% include analytics.html category="developer" %}
+{% include analytics.html category="developer_cpu" %}
 
 # Emulator engine
 
-Build an instruction interpreter first. Give it one operation that executes a single guest instruction. Run repeats
-that operation and Step calls it once. Keep the CPU state and guest memory and I/O helpers in the engine so both
-commands produce the same result from the same starting state.
+The emulator engine executes instructions. This page starts with one instruction and ends with techniques of the fastest
+emulators:
+
+1. *Execute one instruction*: fetch, decode, execute, and select the code by an opcode.
+2. *Work with the rest of the computer*: memory, ports, interrupts, and time.
+3. *Go faster*: caching, joining instructions, and translation. Most CPUs do not need these.
+
+Begin with `stepInternal()`, which executes one instruction. The whole SSEM engine fits there:
+
+{:.code-example}
+```java
+@Override
+protected RunState stepInternal() {
+    int current = (ci + 1) & LINE_MASK;
+    ci = current;
+    int instruction = readLine(current);
+    pi = instruction;
+    addCycles(CYCLES_PER_INSTRUCTION);
+
+    int line = instruction & LINE_MASK;
+    switch ((instruction >>> 13) & 7) {
+        case FUNCTION_JMP:
+            return jump(current, readLine(line));
+        case FUNCTION_JRP:
+            return jump(current, current + readLine(line));
+        case FUNCTION_LDN:
+            a = -readLine(line);
+            return RunState.STATE_RUNNING;
+        case FUNCTION_STO:
+            writeLine(line, a);
+            return RunState.STATE_RUNNING;
+        case FUNCTION_SUB:
+            a -= readLine(line);
+            return RunState.STATE_RUNNING;
+        case FUNCTION_CMP:
+            if (a < 0) {
+                ci = (current + 1) & LINE_MASK;
+            }
+            return RunState.STATE_RUNNING;
+        case FUNCTION_STP:
+            return RunState.STATE_STOPPED_NORMAL;
+        default:
+            return RunState.STATE_STOPPED_BAD_INSTR;
+    }
+}
+```
+
+It increments the register CI, reads a line of the memory, and selects the operation by three bits. emuStudio calls the
+same method for running and for stepping, so both give the same results.
 
 ## Fetch, decode, and execute
 
-1. At the instruction boundary, check whether execution must pause and whether the CPU accepts a pending interrupt.
-   If accepting an interrupt changes where execution goes, apply the CPU's interrupt entry sequence before fetching
-   the next opcode. Keep the address of the original boundary for the debugger.
+Every engine repeats these four steps:
+
+1. Check whether the CPU accepts an interrupt. If it does, jump to the interrupt routine and end the step. One step is
+   one instruction *or* one interrupt, never both. `AbstractCPU` checks breakpoints and pausing, so the engine does not.
 2. Read the opcode from the current PC. Advance the PC by the cells consumed, using the CPU's address width.
    Read any prefix and operand cells in the order the CPU specifies. If the machine stores instruction objects,
    fetch the object and take its opcode and operands directly from it.
 3. Execute the handler. Keep intermediate arithmetic wide enough to compute flags. Truncate the result to the
    register width when you store it. For a branch, replace the fall-through PC only when the branch is taken.
    For a call, save the architectural return address before assigning the target PC.
-4. Account for guest cycles and report the resulting PC and stop reason. Use [Run states]({{ site.baseurl }}/cpu/runstate)
-   to distinguish an instruction that completed from a guest stop, fault, or debugger stop.
+4. Report cycles with `addCycles` and return a [run state]({{ site.baseurl }}/cpu/runstate). It says whether the CPU can
+   go on or why it stopped.
 
 ### Walk through an 8080 addition
 
@@ -67,7 +114,7 @@ Even parity      00h contains zero set bits
 ```
 
 The handler returns seven guest cycles. In the [bundled 8080 engine][engine-8080]{:target="_blank"}, `I_ADI`
-computes the same flags with a lookup table and reads through the engine's bus helper.
+computes the same flags with lookup tables.
 
 Computing flags in the handler gives you a reference implementation. If profiling shows that flag computation
 costs enough to optimize, try lazy evaluation. Store the operation, operands, result, and any flags the operation
@@ -77,24 +124,49 @@ entry sequence reads the flag register. Keep those observation boundaries when f
 
 ## Centralized switch dispatch
 
-Use a `switch` to select a handler when the opcode set is small. The [RAM engine][engine-ram]{:target="_blank"}
-looks up an instruction in a symbolic memory, advances its instruction pointer, and selects behavior from the
-instruction's opcode. The [BrainDuck engine][engine-brainduck]{:target="_blank"} switches on an opcode stored in a byte.
+Use a `switch` to select a handler when the opcode set is small. SSEM, [RAM][cpu-ram]{:target="_blank"}, and
+[BrainDuck][cpu-brainduck]{:target="_blank"} do it. RAM reads an instruction from a symbolic memory and switches on its
+opcode, which is an enum. BrainDuck switches on a byte.
+
 Write a case for each operation and handle unsupported encodings explicitly. Keep shared operations such as stack
-access or sign extension in engine methods so every opcode applies the same rules.
+access or sign extension in methods so every opcode applies the same rules.
 
 ## Opcode-table dispatch {#data-driven-opcode-dispatch}
 
 When many opcodes use the same dispatch pattern, use the unsigned opcode as an index into a table of handlers.
-The 8080 resolves method names to `MethodHandle` entries when it loads
-[`dispatch-tables.txt`][dispatch-8080]{:target="_blank"}. The row `C6 I_ADI` maps byte `C6h` to the method that
-reads the next byte and returns to the dispatch code. An empty slot produces a bad-instruction stop in that engine.
-The Z80 selects a table using the prefix bytes before it looks up the final opcode. Both engines use a central
-dispatch path with indirect calls to the handlers.
+The 8080 has the table in the class [DispatchTables][dispatch-8080]{:target="_blank"}:
 
-When adding an opcode to either plugin, update the table, the engine handler, and `cpu.eds` in the same change.
-The table selects executable code. Edigen supplies the mnemonic and instruction length for the debugger listing.
-Test both against the same encoding. See [Instruction decoder]({{ site.baseurl }}/cpu/disassembler).
+{:.code-example}
+```java
+public final static MethodHandle[] DISPATCH_TABLE = new MethodHandle[256];
+
+static {
+    MethodHandles.Lookup lookup = MethodHandles.lookup();
+    MethodType retInt = MethodType.methodType(int.class);
+    // ...
+    DISPATCH_TABLE[0xC6] = lookup.findVirtual(EmulatorEngine.class, "I_ADI", retInt);
+```
+
+The engine reads an opcode, finds the handler, and calls it. The handler returns the number of cycles:
+
+{:.code-example}
+```java
+lastOpcode = readByte(PC);
+MethodHandle instruction = DISPATCH_TABLE[lastOpcode];
+if (instruction == null) {
+    runState = RunState.STATE_STOPPED_BAD_INSTR;
+    return 0;
+}
+PC = (PC + 1) & 0xFFFF;
+return (int) instruction.invokeExact(this);
+```
+
+An empty slot means that the instruction does not exist. Keep the table `static final`, otherwise the JVM calls handles
+slowly. Z80 has seven tables and selects one by prefix bytes.
+
+When you add an opcode, change the table, the handler, and `cpu.eds` together. The table selects code to execute, and
+`cpu.eds` gives the text and the length of the instruction to the debugger. Test both with the same bytes. See
+[Instruction decoder]({{ site.baseurl }}/cpu/disassembler).
 
 ### Decode a prefixed Z80 instruction
 
@@ -107,7 +179,7 @@ For `CB 86`, the second byte is `10000110` in binary. The bit field is `000` and
 the CPU clears bit 0 of the byte addressed by `HL`. With `CB 80`, operand code `000` selects register `B`.
 Both entries call `I_RES_N_R` in the [bundled Z80 dispatch table][dispatch-z80]{:target="_blank"}. The handler
 extracts `(opcode >>> 3) & 7` and `opcode & 7`, then clears the requested bit with `value & ~(1 << bit)`. It preserves
-the flags and accounts for memory accesses when the operand is `(HL)`. The `DD CB` and `FD CB` forms use their own
+the flags. It takes 8 cycles with a register and 15 with `(HL)`. The `DD CB` and `FD CB` forms use their own
 tables and consume an index displacement before the final opcode.
 
 ## Threaded dispatch
@@ -133,24 +205,26 @@ stream from guest memory and retain a mapping back to guest addresses. Guest wri
 affected entries. Use this representation wherever the engine can preserve observable instruction fetches. See the
 [GCC reference for label addresses][gcc-labels]{:target="_blank"}.
 
-To integrate a threaded engine, give it a Run entry point with a bounded instruction or cycle budget. Check for
-interrupts, pause, breakpoints, and tracing at guest instruction boundaries. Return the resulting guest PC and
-stop reason to the Java plugin. For Step, use an instruction budget of one or keep a single-instruction entry
-point that shares the same handlers.
+To use a threaded engine in emuStudio, call it from [`runInternal()`]({{ site.baseurl }}/cpu/runstate#speed-up-the-loop)
+with a limited number of instructions or cycles. It can end with `STATE_RUNNING`, and emuStudio calls it again. Breakpoints
+and requests to pause must be checked between instructions with `canContinue`. For `stepInternal()`, limit it to one
+instruction.
 
 ## Route memory, I/O, and interrupts
 
-Pass the memory context into the engine at initialization. Use helpers for opcode fetch, operand reads, and writes
-so you can apply address mapping, guest timing, and access recording consistently. For a multi-byte operand, read
+The engine reads instructions and data with `read` of the memory context, and writes with `write`. For a multi-byte operand, read
 the cells in guest order and combine them using the guest byte order. Handle wrapping or unmapped addresses at each
 access according to the machine's rules.
 
 For port I/O, have the instruction handler compute the full port address and call the CPU context or the connected
 bus. For memory-mapped I/O, use the same guest memory route as other loads and stores so device side effects happen
-at the right access. Give the [debugger a separate inspection route]({{ site.baseurl }}/cpu/disassembler#decoded-instruction).
+at the right access. The debugger and the decoder use `peek` instead, which has no side effects.
 
-Let devices request an interrupt through a context. Store a pending request or line state and have the engine
-sample it at the hardware-defined boundary. Apply the CPU's mask, priority, and interrupt-enable delay there.
+Report every port access with `reportInput` and `reportOutput` of `AbstractCPU`, and every accepted interrupt with
+`reportInterrupt`. Then users see them in the [recording]({{ site.baseurl }}/cpu/debugging#report-inputs-and-outputs).
+
+Let devices request an interrupt through a [CPU context]({{ site.baseurl }}/cpu/rootclass#cpu-context). Any thread can do
+it, so only store the request atomically, and let the engine check it before the next instruction. Apply the CPU's mask, priority, and interrupt-enable delay there.
 When the CPU accepts it, follow the hardware's sequence for acknowledging the device, saving the return address,
 and fetching or selecting a vector. Test a pending masked interrupt and an interrupt that wakes a halted CPU if the
 target supports that behavior.
@@ -175,21 +249,32 @@ host deadline        = host start time + guest time (seconds)
 
 After 3,500 guest cycles at 3.5 MHz, the target host time is one millisecond after the interval started. If the
 engine reaches that point after 0.7 milliseconds, it has 0.3 milliseconds left to wait. If it arrives late, it
-continues without waiting. In emuStudio, `AccurateFrequencyRunner` uses time slots for host pacing, while the CPU
-engine reports elapsed guest cycles to the connected devices.
+continues without waiting.
+
+In emuStudio, `addCycles` does all of this. It calls cycle listeners and then waits if the CPU is ahead. If the host
+stopped for a while, the CPU catches up at most 100 milliseconds, so users do not see a sudden jump. Waiting is precise,
+because it is a busy loop. It also means that a CPU with a limited speed uses one core of the host fully.
 
 ### Count cycles per instruction
 
 Use instruction totals if the connected devices only need updates at instruction boundaries. Return the cycle count
 from each opcode handler. Choose a different total when the architecture charges different timing for a branch,
-memory operand, or interrupt. The 8080 Run loop adds the total returned by `dispatch()` to its
-[AccurateFrequencyRunner][frequency-runner]{:target="_blank"} and sends it to the CPU context's
-[cycle listeners]({{ site.baseurl }}/cpu/rootclass#cycle-listeners).
+memory operand, or interrupt. This is `stepInternal()` of a CPU with a separate engine:
 
-The runner takes frequency in kHz. Pass a frequency supplier and an instruction callback to `run()`. Call
-`addExecutedCycles()` as instructions execute. The runner waits when execution gets ahead of the configured rate.
-During Step, skip the host wait. If devices must advance during Step, deliver the same guest timing through the
-engine's instruction operation.
+{:.code-example}
+```java
+@Override
+protected RunState stepInternal() throws Exception {
+    EmulatorEngine engine = this.engine;
+    engine.runState = RunState.STATE_RUNNING;
+    addCycles(engine.step());
+    return engine.runState;
+}
+```
+
+Calling `addCycles` for each instruction costs something. When the frequency is high, the 8080 overrides `runInternal()`
+and [calls it once per 128 instructions][cpu-8080]{:target="_blank"}. Devices then learn about time later, but still
+several times in each millisecond.
 
 ### Advance time at bus accesses
 
@@ -197,12 +282,18 @@ Use bus-cycle timing when two instructions with the same total can produce diffe
 device sharing memory with the CPU may need to insert wait cycles when an access reaches it during display fetch.
 If the engine only reports the final total, the device cannot tell which access coincided with the display fetch.
 
-Place cycle updates at the points shown in the processor's bus timing diagrams. For example, the
-[Z80 engine][engine-z80]{:target="_blank"} exposes an M1 opcode fetch through `notifyM1Fetch(address)`, reads the
-byte, advances the PC and refresh register, and advances four base cycles. Its `advanceCycles()` reports individual
-cycles to listeners. Place memory reads, writes, port accesses, and internal cycles in their own positions in the
-instruction. Include wait cycles at the access that caused them. Each cycle should contribute once to guest time
-and once to host pacing. See the [Zilog timing diagrams][z80-manual]{:target="_blank"}.
+Z80 solves this with its own [context][context-z80]{:target="_blank"}. It counts most cycles per instruction, and adds two
+ways to work with a part of an instruction:
+
+- *Wait states.* A memory or a port calls `addWaitStates(cycles)` while the CPU accesses it. The access takes longer by
+  these cycles.
+- *Internal cycles.* An `InternalCyclesListener` learns about cycles in which the CPU does not access the memory, and
+  which address stays on the bus.
+
+A device which knows both can compute the exact position of each access. The
+[ZX Spectrum bus][zx-bus]{:target="_blank"} does it, because its video circuit stops the CPU when both need the memory.
+Each cycle must be counted only once. See the [Zilog timing diagrams][z80-manual]{:target="_blank"} for positions of
+accesses in Z80 instructions.
 
 For `LD (HL), 2Ah`, the Z80 plugin reads opcode `36h` at the starting PC, reads `2Ah` from the next cell, then
 writes it to the address in `HL`. With no waits, the three operations span ten T-states, the Z80's clock periods.
@@ -215,8 +306,8 @@ An instruction-total update of twelve cycles gives the right duration while omit
 
 If the machine must suspend the CPU partway through an instruction, split the handler into smaller operations
 such as fetch, operand read, and result write. Store the current operation and any temporary values in the engine.
-Advance one bus phase or clock tick at a time internally. Keep emuStudio's Step command at the instruction level
-by repeating those internal ticks until the current instruction completes or the engine stops.
+Advance one bus phase or clock tick at a time internally. `stepInternal()` must still execute a whole instruction, so
+repeat ticks until the instruction ends.
 
 ## Cache decoded operations and fuse instructions {#cache-decoded-operations}
 
@@ -225,12 +316,20 @@ address. Keep memory values that an instruction reads at execution time out of t
 mapping or CPU mode that changes how the bytes decode. Invalidate affected entries on guest writes, program loads,
 and debugger edits, or check the current bytes before reusing an entry. Clear stale state on reset.
 
-BrainDuck's `Profiler` also recognizes sequences such as repeated increments and stores a combined operation.
-This is instruction fusion. A handler that implements several guest operations is often called a superinstruction.
-For a similar optimization, verify that intermediate addresses stay in bounds and that the sequence can preserve
-the guest's memory, timing, and debugger behavior. Keep the single-instruction path for Step. See the
-[BrainDuck profiler][profiler-brainduck]{:target="_blank"} and the
-[debugger batching rules]({{ site.baseurl }}/cpu/debugging#optimized-execution).
+BrainDuck has a similar cache in the class [Profile][profile-brainduck]{:target="_blank"}. It also joins instructions, which
+is called instruction fusion:
+
+- `REPEAT` is one instruction repeated many times, such as `+++++`.
+- `COPY` is a loop which adds a cell to other cells, such as `[->+>++<<]`.
+- `SCAN` is a loop which searches for a zero, such as `[>]`.
+
+Joined instructions must behave as if they ran one by one. BrainDuck follows these rules:
+
+- Only `runInternal()` uses them. `stepInternal()` always executes a single instruction.
+- A joined operation never contains a breakpoint, except at its first address.
+- Near the end of the memory, instructions run one by one, so a wrong address stops the CPU at the right place.
+- When the program changes itself, it is profiled again.
+- Reading from the input is never joined.
 
 ## Translate blocks at runtime
 
@@ -247,7 +346,7 @@ describes the general block and invalidation model.
 
 ![Cached translation dispatcher. Service events at the guest boundary and check interrupts. Find or translate the block, execute within its cycle budget, then report the resulting PC, elapsed cycles, and stop reason.]({{ site.baseurl }}/assets/cpu-dynamic-translation.svg)
 
-Run the translated path from `executeInternal()` through the same memory, device, and cycle accounting as the
+Run the translated path from `runInternal()` through the same memory, device, and cycle accounting as the
 interpreter. At each boundary, service due events and check stops and eligible interrupts before entering guest code.
 If the next device event is six guest cycles away and the block needs twelve, use a shorter block or return to the
 interpreter. At instruction granularity, deliver the event at the first instruction boundary at or after its deadline.
@@ -257,18 +356,19 @@ before that access. For an example of limiting blocks around timer deadlines and
 
 Start with blocks that end at a branch, call, return, or operation that needs the interpreter. Preserve enough guest
 state to report the correct PC on a fault. Exit for memory or I/O operations that can change the next deadline, and
-allow breakpoint checks and per-instruction recording at the boundaries the debugger requires. Retain the interpreter
-for Step. If profiling later shows that several blocks usually execute in the same order, a trace can translate that
+call `canContinue` where the debugger can stop. Retain the interpreter for `stepInternal()`. emuStudio uses it also when
+it records instructions. If profiling later shows that several blocks usually execute in the same order, a trace can translate that
 path together. Give it an exit to the correct guest PC when a branch leaves the trace.
 
-[frequency-runner]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/AccurateFrequencyRunner.html
 [engine-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/EmulatorEngine.java
-[dispatch-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/resources/net/emustudio/plugins/cpu/intel8080/dispatch-tables.txt
-[engine-ram]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/ram-cpu/src/main/java/net/emustudio/plugins/cpu/ram/EmulatorEngine.java
-[engine-brainduck]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/brainduck-cpu/src/main/java/net/emustudio/plugins/cpu/brainduck/EmulatorEngine.java
-[profiler-brainduck]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/brainduck-cpu/src/main/java/net/emustudio/plugins/cpu/brainduck/Profiler.java
-[engine-z80]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/z80-cpu/src/main/java/net/emustudio/plugins/cpu/zilogZ80/EmulatorEngine.java
-[dispatch-z80]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/z80-cpu/src/main/resources/net/emustudio/plugins/cpu/zilogZ80/dispatch-tables.txt
+[cpu-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/CpuImpl.java
+[dispatch-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/DispatchTables.java
+[cpu-ram]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/ram-cpu/src/main/java/net/emustudio/plugins/cpu/ram/CpuImpl.java
+[cpu-brainduck]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/brainduck-cpu/src/main/java/net/emustudio/plugins/cpu/brainduck/CpuImpl.java
+[profile-brainduck]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/brainduck-cpu/src/main/java/net/emustudio/plugins/cpu/brainduck/Profile.java
+[context-z80]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/z80-cpu/src/main/java/net/emustudio/plugins/cpu/zilogZ80/api/ContextZ80.java
+[zx-bus]: https://github.com/emustudio/emuStudio/tree/develop/plugins/device/zxspectrum-bus
+[dispatch-z80]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/z80-cpu/src/main/java/net/emustudio/plugins/cpu/zilogZ80/DispatchTables.java
 [z80-manual]: https://www.zilog.com/docs/z80/um0080.pdf#page=22
 [qemu-tcg]: https://www.qemu.org/docs/master/devel/tcg.html
 [qemu-icount]: https://www.qemu.org/docs/master/devel/tcg-icount.html

@@ -10,78 +10,109 @@ permalink: /getting_started/
 
 # Getting started
 
-Use this guide to build emuStudio from source or develop plugins for virtual computers.
+This guide is for people who want to build emuStudio from source, or write plugins for it. This page explains what
+emuStudio consists of, how to build it, and where to find its repositories.
 
-emuStudio is a Java Swing application with a virtual computer editor, source code editor, and debugger. At startup,
-the user selects a computer configuration. The application loads and connects plugin instances according to that
-configuration, then controls their execution through the debugger.
+emuStudio is a Java application with an editor of virtual computers, a source code editor, and a debugger. It runs in a
+window or in a terminal. At startup, the user selects a computer configuration. emuStudio loads plugins from the
+configuration, connects them together, and controls them with the debugger.
 
 A virtual computer can have at most one compiler, one CPU, and one memory plugin, plus any number of device plugins.
 Its design is inspired by the [von Neumann model][vonNeumann]{:target="_blank"}.
 
-For plugin development, see [Plugin structure]({{ site.baseurl }}/plugin_basics/#plugin-structure),
-[Third-party dependencies]({{ site.baseurl }}/plugin_basics/#third-party-dependencies), and
-[Plugin dependencies]({{ site.baseurl }}/plugin_basics/#plugin-dependencies).
+To write your first plugin, start with [Plugin basics]({{ site.baseurl }}/plugin_basics/). Then continue with the chapter
+for the type of your plugin: a [compiler]({{ site.baseurl }}/compiler/), a [CPU]({{ site.baseurl }}/cpu/),
+a [memory]({{ site.baseurl }}/memory/), or a [device]({{ site.baseurl }}/device/).
 
 ## Building the application and plugins
 
-For a standard build, run emuStudio's Gradle 8.14.4 wrapper on **JDK 11**. Gradle uses a Java 11 toolchain for
-compilation and tests. Run these commands from the emuStudio checkout.
+You need JDK 11 or later. The code is always compiled for Java 11, so use only its language features and classes.
+
+1. Get the source code. For a released version, add its tag, for example `--branch RELEASE-XXX`:
+
+   {:.code-example}
+   ```sh
+   git clone https://github.com/emustudio/emuStudio.git
+   cd emuStudio
+   ```
+
+2. Build and test everything. On Windows, use `gradlew.bat`:
+
+   {:.code-example}
+   ```sh
+   ./gradlew build
+   ```
+
+3. Install emuStudio to a directory:
+
+   {:.code-example}
+   ```sh
+   ./gradlew :application:installDist
+   ```
+
+4. Start it with `emuStudio`, or `emuStudio.bat` on Windows:
+
+   {:.code-example}
+   ```sh
+   application/build/install/emuStudio/emuStudio
+   ```
+
+The dialog with virtual computers appears. The directory contains all bundled plugins, computer configurations, and
+examples. Some computers need ROMs, which emuStudio cannot include. Each of them has a `README.md`
+in its directory in `media/`, which says which files it needs.
+
+These tasks are useful too:
+
+{:.table-responsive}
+{:.table .table-stripped}
+|---
+| Task | Result
+|-|-
+| `:plugins:cpu:ssem-cpu:build` | Builds and tests one plugin
+|---
+| `:application:distZip`, `:application:distTar` | Archives in `application/build/distributions`
+|---
+| `:application:releaseDist` | The same archives for a release. It fails if emuStudio uses a `SNAPSHOT` version of a library
+|---
+| `doc` | Architecture of emuStudio as HTML in `docs/output`
+|===
+
+### Build with local libraries
+
+A change in emuStudio sometimes needs a change in a library, for example in emuLib. You do not have to publish the
+library. Tell Gradle where its source code is:
 
 {:.code-example}
 ```sh
-export JAVA_HOME=/path/to/jdk-11
-./gradlew build
+./gradlew -PemuLibPath=../emuLib build
 ```
 
-The build compiles and tests the application and plugins using the published dependencies, as CI does.
-`./gradlew doc` renders the repository's architecture documentation.
+Gradle then builds emuLib together with emuStudio. emuLib needs JDK 17 or later for this. There is a property for each
+library:
 
-If Gradle reports that no Java 11 toolchain matches, check that the configured path points to a JDK containing `bin/javac`.
-Run `./gradlew -q javaToolchains` to inspect discovered installations. This build does not configure automatic toolchain
-downloads.
-
-To build against a local emuLib checkout, use **JDK 17 or later** to run Gradle 9.0. This example uses JDK 21.
-Keep JDK 11 available for emuStudio's compilation and tests.
-
-{:.code-example}
-```sh
-JAVA_HOME=/path/to/jdk-21 ./gradlew -PemuLibPath=../emuLib build
-```
-
-The composite build substitutes compatible sibling sources for the emuLib artifact from Maven Central.
-Use `-PcpuTestSuitePath=../cpu-testsuite` when developing against local CPU test helpers.
-For public API details, use the [emuLib reference][emulib-javadoc]{:target="_blank"}.
-
-## Build emuStudio from source
-
-Find the release tag in the release notes on the [download page](/download/). With JDK 11 selected,
-replace `RELEASE-XXX` with that tag to build the installation and archives.
-
-{:.code-example}
-```sh
-git clone --branch RELEASE-XXX https://github.com/emustudio/emuStudio.git
-cd emuStudio
-./gradlew :application:installDist :application:releaseDist
-```
-
-On Windows, run `gradlew.bat` with the same tasks. If Gradle cannot find JDK 11, add
-`-Porg.gradle.java.installations.paths=/path/to/jdk-11` with the installed JDK path.
-
-Open `application/build/install/emuStudio/`, or unpack one of the archives in
-`application/build/distributions/`. From the resulting emuStudio directory, run `./emuStudio` on Linux or
-`emuStudio.bat` on Windows. The installation includes bundled configurations and examples. Supply the ROMs required
-by the [Spectrum](/documentation/user/zxspectrum/) and [Space Invaders](/documentation/user/spaceinvaders/) guides.
+{:.table-responsive}
+{:.table .table-stripped}
+|---
+| Property | Library
+|-|-
+| `emuLibPath` | emuLib
+|---
+| `edigenPath` | Edigen
+|---
+| `edigenPluginPath` | Edigen Gradle plugin
+|---
+| `cpuTestSuitePath` | CPU testing suite
+|===
 
 ## GitHub repositories
 
 - [emuStudio][emustudio-github]{:target="_blank"} - application and plugins
 - [emuLib][emulib-github]{:target="_blank"} - a shared run-time library used by emuStudio and plugins. Javadoc is [here][emulib-javadoc]{:target="_blank"}.
 - [Edigen][edigen-github]{:target="_blank"} - CPU instruction decoder and disassembler generator based on a specification file.
-- [Edigen Gradle plugin][edigen-github-gradle]{:target="_blank"}
+- [Edigen Gradle plugin][edigen-github-gradle]{:target="_blank"} - runs Edigen from a Gradle build.
 - [CPU testing suite][cpu-testsuite-github]{:target="_blank"} - a general unit-testing framework for testing CPU plugins. Tests are
   specified in a declarative way.
-- [emuStudio website][website-github]{:target="_blank"}
+- [emuStudio website][website-github]{:target="_blank"} - this documentation and the website.
 
 ## Publications
 

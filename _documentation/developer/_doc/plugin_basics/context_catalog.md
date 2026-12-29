@@ -14,8 +14,11 @@ Find an interface by purpose or plugin name. The catalog reads the descriptors a
 plugin JARs. Lookup examples run in `initialize()` on the requesting plugin after it has a connection to the provider.
 See [Plugin contexts]({{ site.baseurl }}/plugin_basics/context) for the lookup and registration rules.
 
+Each entry names the interface, the JAR which defines it, the plugins which provide it, and the plugins which use it. An
+ID other than `default` tells apart several contexts of one type.
+
 <label for="context-search">Search by purpose, Java interface, or plugin</label>
-<input id="context-search" class="form-control" type="search" placeholder="For example, serial or 88-DCDD">
+<input id="context-search" class="form-control" type="search" placeholder="For example, serial or 88-floppy">
 <p id="context-empty" role="status" hidden>No contexts match the search.</p>
 
 {% for context in site.data.context_catalog %}
@@ -29,13 +32,8 @@ See [Plugin contexts]({{ site.baseurl }}/plugin_basics/context) for the lookup a
     <a href="{{ context.reference | relative_url }}">Javadoc</a>
   {% endif %}</p>
   {% if context.dependency != '' %}
-  <p>To use the interface from another plugin, include <code>{{ context.dependency | escape }}</code>
-    in <code>Plugin-Dependencies</code>.</p>
-  {% endif %}
-  {% if context.name == 'MemoryContext' %}
-  <p>This example selects a <code>Byte</code> cell registration. Choose a provider and use its declared cell type.</p>
-  {% elsif context.name == 'DeviceContext' %}
-  <p>This example selects byte-wide read and write operations. Use the types declared for the device you need.</p>
+  <p>To compile a plugin with this interface, add
+    <code>compileOnly project('{{ context.dependency | escape }}')</code> to its <code>build.gradle</code>.</p>
   {% endif %}
   <pre><code>{{ context.example | escape }}</code></pre>
   {% if context.provides.size > 0 %}
@@ -43,9 +41,10 @@ See [Plugin contexts]({{ site.baseurl }}/plugin_basics/context) for the lookup a
   <ul>
     {% for plugin in context.provides %}
     <li>{{ plugin.plugin | escape }} (<code>{{ plugin.jar | escape }}</code>)
-      · port <code>{{ plugin.port | default: 'default' | escape }}</code>
-      {% include context_endpoint_types.html endpoint=plugin %}
-      {% if plugin.dependency != '' %}· <code>{{ plugin.dependency | escape }}</code>{% endif %}</li>
+      · ID <code>{{ plugin.id | default: 'default' | escape }}</code>
+      {% if plugin.cellType %}· cell <code>{{ plugin.cellType | escape }}</code>{% endif %}
+      {% if plugin.label %}· {{ plugin.label | escape }}{% endif %}
+      {% if plugin.dependency != '' %}· loads <code>{{ plugin.dependency | escape }}</code>{% endif %}</li>
     {% endfor %}
   </ul>
   {% endif %}
@@ -54,20 +53,11 @@ See [Plugin contexts]({{ site.baseurl }}/plugin_basics/context) for the lookup a
   <ul>
     {% for plugin in context.requires %}
     <li>{{ plugin.plugin | escape }} (<code>{{ plugin.jar | escape }}</code>)
-      {% if plugin.port %}· port <code>{{ plugin.port | escape }}</code>{% else %}· first accessible{% endif %}
-      {% include context_endpoint_types.html endpoint=plugin %}
+      · ID <code>{{ plugin.id | default: 'default' | escape }}</code>
+      {% if plugin.cellType %}· cell <code>{{ plugin.cellType | escape }}</code>{% endif %}
+      {% if plugin.label %}· {{ plugin.label | escape }}{% endif %}
       {% if plugin.optional %}· optional{% endif %}
-      {% if plugin.dependency != '' %}· <code>{{ plugin.dependency | escape }}</code>{% endif %}</li>
-    {% endfor %}
-  </ul>
-  {% endif %}
-  {% if context.notes.size > 0 %}
-  <h3>Mode-dependent or conditional use</h3>
-  <ul>
-    {% for note in context.notes %}
-    <li><a href="{{ note.guide | escape }}">{{ note.plugin | escape }}</a> {{ note.direction | escape }} this context
-      in {{ note.mode | escape }}{% if note.port %} on port <code>{{ note.port | escape }}</code>{% endif %}.
-      {{ note.purpose | escape }}</li>
+      {% if plugin.dependency != '' %}· loads <code>{{ plugin.dependency | escape }}</code>{% endif %}</li>
     {% endfor %}
   </ul>
   {% endif %}

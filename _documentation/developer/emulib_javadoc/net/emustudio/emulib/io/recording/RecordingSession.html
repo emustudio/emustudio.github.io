@@ -62,7 +62,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#captureVideo(java.awt.image.BufferedImage)" tabindex="0">captureVideo(BufferedImage)</a></li>
+<li><a href="#captureVideo(int%5B%5D)" tabindex="0">captureVideo(int[])</a></li>
 <li><a href="#captureAudio(byte%5B%5D,int)" tabindex="0">captureAudio(byte[], int)</a></li>
 <li><a href="#getFailure()" tabindex="0">getFailure()</a></li>
 <li><a href="#stop(java.nio.file.Path)" tabindex="0">stop(Path)</a></li>
@@ -94,8 +94,9 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 
 <p>Video frames and audio arrive independently. Inputs are copied before returning, so producers may reuse their
 buffers. Video is encoded on a dedicated worker into a temporary file; audio is stored compressed in another
-temporary file and muxed in on <a href="#stop(java.nio.file.Path)"><code>stop(Path)</code></a>. Capture never waits for the worker: exceeding the bounded
-queue fails the session instead of slowing emulation. Check <a href="#getFailure()"><code>getFailure()</code></a> when capture returns false.
+temporary file and muxed in on <a href="#stop(java.nio.file.Path)"><code>stop(Path)</code></a>. Capture never waits for the worker: exceeding the queue, which
+is limited in length and in memory, fails the session instead of slowing emulation. Check <a href="#getFailure()"><code>getFailure()</code></a> when
+capture returns false.
 
 <p>Audio is signed 16-bit little-endian stereo PCM at the configured sample rate. Producers own frame pacing,
 synthesis and mixing.
@@ -142,7 +143,7 @@ synthesis and mixing.
 <div class="block">Captures the first length bytes of PCM audio.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#captureVideo(java.awt.image.BufferedImage)" class="member-name-link">captureVideo</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/image/BufferedImage.html" title="class or interface in java.awt.image" class="external-link">BufferedImage</a>&nbsp;frame)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#captureVideo(int%5B%5D)" class="member-name-link">captureVideo</a><wbr>(int[]&nbsp;pixels)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Captures one video frame.</div>
 </div>
@@ -210,16 +211,19 @@ synthesis and mixing.
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="captureVideo(java.awt.image.BufferedImage)">
+<section class="detail" id="captureVideo(int[])">
 <h3>captureVideo</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">captureVideo</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/image/BufferedImage.html" title="class or interface in java.awt.image" class="external-link">BufferedImage</a>&nbsp;frame)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">captureVideo</span><wbr><span class="parameters">(int[]&nbsp;pixels)</span></div>
 <div class="block">Captures one video frame.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>frame</code> - video frame of the recording size; null frames are ignored</dd>
+<dd><code>pixels</code> - pixels of the frame, row by row from the top left corner, each as <code>0xRRGGBB</code>; the highest
+              byte is ignored. The array may be reused after this call.</dd>
 <dt>Returns:</dt>
-<dd>false if the frame was ignored, or the session is stopped or failed</dd>
+<dd>false if the session is stopped or failed. A wrong number of pixels fails the session.</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if an active producer passes null</dd>
 </dl>
 </div>
 </section>

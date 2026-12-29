@@ -74,11 +74,7 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><a href="../package-summary.html">net.emustudio.emulib.plugin</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><a href="../annotations/package-summary.html">net.emustudio.emulib.plugin.annotations</a></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><a href="../compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><a href="../debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></div>
+<div class="col-first odd-row-color"><a href="../compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><a href="../device/package-summary.html">net.emustudio.emulib.plugin.device</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
@@ -96,51 +92,43 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPU</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Publishes CPU context state for synchronous operations scheduled by the host.</div>
+<div class="block">Base class of a CPU plugin.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="AbstractCPUContext.html" title="class in net.emustudio.emulib.plugin.cpu">AbstractCPUContext</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Abstract CPU context.</div>
+<div class="block">Base class of a context of a CPU which extends <a href="AbstractCPU.html" title="class in net.emustudio.emulib.plugin.cpu"><code>AbstractCPU</code></a>.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="AccurateFrequencyRunner.html" title="class in net.emustudio.emulib.plugin.cpu">AccurateFrequencyRunner</a></div>
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="block">Main interface of a CPU plugin.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab3"><a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab3">
+<div class="block">State of a CPU.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="CPUContext.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="block">Basic context of a CPU.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="CPUListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUListener</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="block">Listener of the state of a CPU.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab2"><a href="DecodedInstruction.html" title="class in net.emustudio.emulib.plugin.cpu">DecodedInstruction</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Accurate Frequency Runner.</div>
-</div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="CPU.html" title="interface in net.emustudio.emulib.plugin.cpu">CPU</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
-<div class="block">CPU plugin root interface.</div>
-</div>
-<div class="col-first even-row-color class-summary class-summary-tab3"><a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab3">
-<div class="block">The run state of the CPU.</div>
-</div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="CPUContext.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
-<div class="block">CPU context can be used by plugins which are connected to CPU.</div>
-</div>
-<div class="col-first even-row-color class-summary class-summary-tab1"><a href="CPUContext.CPUListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.CPUListener</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab1">
-<div class="block">Callbacks must not wait for machine commands.</div>
-</div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="CPUContext.PassedCyclesListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.PassedCyclesListener</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
-<div class="block">Listener for passed CPU cycles</div>
-</div>
-<div class="col-first even-row-color class-summary class-summary-tab1"><a href="DecodedInstruction.html" title="interface in net.emustudio.emulib.plugin.cpu">DecodedInstruction</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab1">
-<div class="block">Immutable facts about one successfully decoded instruction.</div>
+<div class="block">Instruction prepared for users.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab1"><a href="Decoder.html" title="interface in net.emustudio.emulib.plugin.cpu">Decoder</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab1">
-<div class="block">An instruction decoder interface.</div>
+<div class="block">Decoder of instructions.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="FrequencyCalculator.html" title="class in net.emustudio.emulib.plugin.cpu">FrequencyCalculator</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Measures average CPU frequency in kHz without owning a thread.</div>
+<div class="col-first even-row-color class-summary class-summary-tab5"><a href="InvalidInstructionException.html" title="class in net.emustudio.emulib.plugin.cpu">InvalidInstructionException</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab5">
+<div class="block">Thrown if there is no valid instruction at an address.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab5"><a href="InvalidInstructionException.html" title="class in net.emustudio.emulib.plugin.cpu">InvalidInstructionException</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab5">
-<div class="block">An exception representing an unsuccessful decoding process.</div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="StepObserver.html" title="interface in net.emustudio.emulib.plugin.cpu">StepObserver</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="block">Learns about every executed instruction, so that emuStudio can record what a program did.</div>
 </div>
 </div>
 </div>

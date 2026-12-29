@@ -166,7 +166,8 @@ For tape playback, use <a href="TapeListener.html" title="interface in net.emust
     <li>BIN: one unaddressed block with the whole file</li>
     <li>HEX: one addressed block per contiguous address range</li>
     <li>TAP: one block (ID 0x10) per tape block</li>
-    <li>TZX: one block per TZX block, in playback order</li>
+    <li>TZX: one block per TZX block, in playback order. A call inside a called sequence, and a loop which
+    starts again before its end, are errors: such a tape would never end.</li>
 </ul></div>
 <dl class="notes">
 <dt>Parameters:</dt>

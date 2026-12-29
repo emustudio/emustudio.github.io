@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Set up the compiler plugin
+title: Set up the plugin
 parent: Writing a compiler
 nav_order: 1
 permalink: /compiler/setup/
@@ -8,70 +8,127 @@ permalink: /compiler/setup/
 
 {% include analytics.html category="developer_compiler" %}
 
-# Set up the compiler plugin
+# Set up the plugin
 
-The plugin root gives emuStudio the file types, compilation entry point, and editor lexer. Keep parsing and
-code generation in separate classes so they can be tested independently. The [Z80 plugin root][z80-root]{:target="_blank"}
-shows how to wire them together.
+A compiler needs a descriptor, a root class, and a build file. This page creates all three. After that, emuStudio can load
+the plugin, but it does not compile anything yet.
 
-1. Create a public class that extends [AbstractCompiler][abstract-compiler]{:target="_blank"}. Give it the public
-   constructor `(long pluginId, ApplicationApi applicationApi, PluginSettings settings)` and pass those arguments
-   to `super`.
-2. Put `META-INF/emustudio/plugin.toml` in the JAR. Set `type = "compiler"` and set `pluginClass` to the root's
-   fully qualified class name. See [Plugin structure]({{ site.baseurl }}/plugin_basics/#plugin-structure) for
-   the complete descriptor and constructor contract.
-3. Return a `List<FileType>` from `getSourceFileTypes()` and `getOutputFileTypes()`. List the preferred type
-   first, and put the preferred extension first within each type. For example, return
-   `List.of(new FileType("Intel HEX", "hex"))` for a compiler that only writes Intel HEX.
-4. Implement `compile(Path input, Path output)` and `createLexer()`. The former receives a resolved output path.
-   The latter returns a new [lexical analyzer]({{ site.baseurl }}/compiler/editor/) for the editor.
+## Describe the plugin
 
-## Compilation entry points
+Create `src/main/resources/META-INF/emustudio/plugin.yaml`. A compiler which offers its programs to other plugins provides
+`CompilerContext`:
 
-The host and [standalone launcher]({{ site.baseurl }}/compiler/testing/#run-from-the-command-line) call the public
-`compile(Path, Optional<Path>)` method. `AbstractCompiler` handles listener notifications, derives the output
-path if the caller omits it, and calls your protected `compile(Path, Path)` method.
+{:.code-example}
+```yaml
+type: compiler
+pluginClass: net.emustudio.plugins.compiler.ssem.SSEMCompiler
+title: SSEM Assembler
+version: "@project.version@"
+description: Assembler of the SSEM (Manchester Baby) language
 
-For example, with `hex` as the preferred output extension, compiling `demo.asm` with `Optional.empty()`
-writes `demo.hex`. If you support multiple formats, choose the writer from the resolved output path and report
-unsupported extensions before writing a file.
-
-## Bundled ANTLR compiler
-
-If you are adding an ANTLR compiler to the emuStudio repository, use the [Z80 Gradle module][z80-build]{:target="_blank"}
-as a starting point. For the MiniZ80 example, add `include ':plugins:compiler:mini-z80'` to
-`settings.gradle` and put this build file in `plugins/compiler/mini-z80`.
-
-```groovy
-plugins {
-    id 'idea'
-    id 'antlr'
-}
-
-ext {
-    antlrPackage = 'example.miniz80'
-    examplesDirectory = 'miniz80'
-}
-
-dependencies {
-    antlr libs.antlr
-    implementation libs.antlrRuntime
-}
-
-apply from: "$rootDir/gradle/conventions/antlr-compiler-conventions.gradle"
+provides:
+  - context: net.emustudio.emulib.plugin.compiler.CompilerContext
 ```
 
-Put the [grammar files]({{ site.baseurl }}/compiler/grammar/) under `src/main/antlr` and the hand-written
-Java classes in `src/main/java/example/miniz80`. The shared convention gives the generated classes the
-same package and generates the lexer, parser, and visitors before Java compilation.
-The MiniZ80 examples use the Java 11 toolchain configured by that convention.
+See [Plugin descriptor]({{ site.baseurl }}/plugin_basics/#plugin-descriptor) for all keys.
 
-Set `pluginClass = "example.miniz80.MiniZ80Compiler"` in the descriptor. In that class, return
-`List.of(new FileType("Assembly source", "asm"))` from `getSourceFileTypes()` and Intel HEX from
-`getOutputFileTypes()`. Use the example [compile method]({{ site.baseurl }}/compiler/pipeline/#call-the-assembler-from-the-plugin)
-and [editor lexer method]({{ site.baseurl }}/compiler/editor/#map-miniz80-tokens) to delegate to the generated
-parser and assembly passes.
+## Write the root class
 
-[abstract-compiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/AbstractCompiler.html
-[z80-root]: https://github.com/emustudio/emuStudio/blob/develop/plugins/compiler/as-z80/src/main/java/net/emustudio/plugins/compiler/asZ80/AssemblerZ80.java
-[z80-build]: https://github.com/emustudio/emuStudio/blob/develop/plugins/compiler/as-z80/build.gradle
+Extend [AbstractCompiler][abstractCompiler]{:target="_blank"}, which reports messages and publishes results:
+
+{:.code-example}
+```java
+public class SSEMCompiler extends AbstractCompiler {
+    private static final List<FileType> SOURCE_FILE_TYPES = List.of(new FileType("SSEM source", "ssem"));
+    private static final List<FileType> OUTPUT_FILE_TYPES = List.of(new FileType("SSEM memory image", "bssem"));
+
+    private final DefaultCompilerContext<ByteCode> context = new DefaultCompilerContext<>();
+
+    public SSEMCompiler(long pluginId, ApplicationApi applicationApi, PluginSettings settings) {
+        super(pluginId, applicationApi, settings);
+        applicationApi.getContextPool().register(CompilerContext.class, context);
+    }
+
+    @Override
+    public List<FileType> getSourceFileTypes() {
+        return SOURCE_FILE_TYPES;
+    }
+
+    @Override
+    public List<FileType> getOutputFileTypes() {
+        return OUTPUT_FILE_TYPES;
+    }
+```
+
+Then implement these methods:
+
+{:.table-responsive}
+{:.table .table-stripped}
+|---
+| Method | What it does
+|-|-
+| `compileInternal(source, output)` | Compiles a file, see [Compile a file]({{ site.baseurl }}/compiler/pipeline/)
+|---
+| `createLexer()` | Creates a lexer for the editor, see [Support the editor]({{ site.baseurl }}/compiler/editor/)
+|---
+| `getSourceFileTypes()` | File types which users can open
+|---
+| `getOutputFileTypes()` | File types which users can choose for the output
+|---
+| `isAutomationSupported()` | Returns `true` if the compiler works without a GUI. It usually does
+|===
+
+A file type can have more extensions, for example `new FileType("Assembly source", "asm", "inc")`. The first extension of
+the first type is the default. If you support more output formats, choose the right one by the extension of `output`.
+
+## Build with ANTLR
+
+[ANTLR][antlr]{:target="_blank"} generates a lexer and a parser from a grammar. You can write them by hand, but all bundled
+compilers use ANTLR. This is `build.gradle` of the assembler:
+
+{:.code-example}
+```groovy
+plugins {
+  id 'antlr'
+}
+
+ext.examplesDirectory = 'ssem'
+
+// The root build.gradle configures all bundled plugins
+dependencies {
+  antlr libs.antlr
+  compileOnly libs.antlrRuntime
+  testImplementation libs.antlrRuntime
+}
+
+// The ANTLR plugin puts the tool on the compile classpath; emuStudio provides only the runtime
+configurations.api.setExtendsFrom([])
+
+generateGrammarSource {
+  maxHeapSize = "128m"
+  arguments += ['-package', 'net.emustudio.plugins.compiler.ssem', '-visitor', '-no-listener']
+  outputDirectory = file("${buildDir}/generated-src/antlr/main/net/emustudio/plugins/compiler/ssem")
+}
+
+jar {
+  manifest {
+    attributes('Main-Class': 'net.emustudio.plugins.compiler.ssem.Runner')
+  }
+}
+```
+
+Grammars are in `src/main/antlr`. The ANTLR runtime is a part of emuStudio, so do not put it in the JAR. Use the same
+version as emuStudio, which is now 4.13.
+
+To add the compiler to the emuStudio repository, include it in `settings.gradle`:
+
+{:.code-example}
+```groovy
+include ':plugins:compiler:as-ssem'
+```
+
+If the JAR has `Main-Class`, the build makes a script in the directory `bin` of the distribution. Users then run the
+compiler as `bin/as-ssem`. Files from `src/main/examples` go to `examples/ssem`.
+
+[abstractCompiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/AbstractCompiler.html
+[antlr]: https://www.antlr.org/

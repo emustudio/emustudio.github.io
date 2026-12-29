@@ -124,7 +124,7 @@ To read an image outside its original system, these parameters must therefore be
 The image is assumed to store every track as <code>driveSpt</code> raw sectors of <a href="#sectorSize"><code>sectorSize</code></a> bytes, one
 CP/M record per raw sector. Deblocking, where one physical sector holds several records, is not supported.
 <p>
-Formats are usually loaded from a TOML catalog with <a href="#load(java.nio.file.Path)"><code>load(Path)</code></a>.</div>
+Formats are usually loaded from a YAML catalog with <a href="#load(java.nio.file.Path)"><code>load(Path)</code></a>.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -295,7 +295,7 @@ the BIOS does.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#load(java.nio.file.Path)" class="member-name-link">load</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Loads all formats from a TOML catalog file.</div>
+<div class="block">Loads all formats from a YAML catalog file.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#positionToOffset(net.emustudio.emulib.io.cpmfs.Position)" class="member-name-link">positionToOffset</a><wbr>(<a href="Position.html" title="class in net.emustudio.emulib.io.cpmfs">Position</a>&nbsp;position)</code></div>
@@ -551,7 +551,10 @@ must not be used for files.</div>
 <dd><code>bcInterpretsAsUnused</code> - whether the Bc field counts unused bytes (ISX format)</dd>
 <dd><code>dateFormat</code> - date stamping format</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if both sectorSkew and a non-empty sectorSkewTable are provided</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if both sectorSkew and a non-empty sectorSkewTable are provided, if the skew is
+                                 not positive, if the skew table does not give each of the <code>spt</code> logical
+                                 sectors its own number from 0 to <code>driveSpt - 1</code>, or if a sector is too
+                                 small for the sector operations</dd>
 </dl>
 </div>
 </section>
@@ -569,12 +572,30 @@ must not be used for files.</div>
 <h3>load</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CpmFormat.html" title="class in net.emustudio.emulib.io.cpmfs">CpmFormat</a>&gt;</span>&nbsp;<span class="element-name">load</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;file)</span></div>
-<div class="block">Loads all formats from a TOML catalog file.
+<div class="block">Loads all formats from a YAML catalog file.
 <p>
-See <code>fromConfig(Config)</code> for the file structure.</div>
+The catalog has a top-level list <code>format</code>, possibly missing or empty:
+<pre><code>format:
+  - id: altair-floppy-mits       # required
+    sectorSize: 137              # required
+    sectorSkew: 17               # or a list in sectorSkewTable; without both, sectors are not interleaved
+    sectorOps: altair-floppy-mits # name of sector operations, default dummy
+    dateFormat: NOT_USED         # name of a DateFormat constant, default NOT_USED
+    bcInterpretsAsUnused: false  # default false
+    dpb:                         # required; numbers can be hexadecimal
+      driveSpt: 32
+      spt: 32
+      bsh: 3                     # or blm
+      dsm: 254
+      drm: 255
+      al0: 0xFF
+      al1: 0
+      ofs: 6
+      exm: 0                     # optional, see DiskParameterBlock.exm
+</code></pre></div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>file</code> - catalog file</dd>
+<dd><code>file</code> - catalog file, in UTF-8</dd>
 <dt>Returns:</dt>
 <dd>formats in the order of the file</dd>
 <dt>Throws:</dt>

@@ -59,10 +59,13 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#enum-constant-detail" tabindex="0">Enum Constant Details</a>
 <ol class="toc-list">
-<li><a href="#PERIPHERAL" tabindex="0">PERIPHERAL</a></li>
-<li><a href="#CONTROLLER" tabindex="0">CONTROLLER</a></li>
-<li><a href="#INTERCONNECT" tabindex="0">INTERCONNECT</a></li>
-<li><a href="#COMPOSITE" tabindex="0">COMPOSITE</a></li>
+<li><a href="#BUS" tabindex="0">BUS</a></li>
+<li><a href="#CPU" tabindex="0">CPU</a></li>
+<li><a href="#STORAGE" tabindex="0">STORAGE</a></li>
+<li><a href="#COMMUNICATION" tabindex="0">COMMUNICATION</a></li>
+<li><a href="#DISPLAY" tabindex="0">DISPLAY</a></li>
+<li><a href="#SOUND" tabindex="0">SOUND</a></li>
+<li><a href="#INPUT" tabindex="0">INPUT</a></li>
 <li><a href="#OTHER" tabindex="0">OTHER</a></li>
 </ol>
 </li>
@@ -70,7 +73,6 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#values()" tabindex="0">values()</a></li>
 <li><a href="#valueOf(java.lang.String)" tabindex="0">valueOf(String)</a></li>
-<li><a href="#label()" tabindex="0">label()</a></li>
 </ol>
 </li>
 </ol>
@@ -98,6 +100,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name type-name-label">PluginDescriptor.Category</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a>&gt;</span></div>
+<div class="block">Category of a device. The schema editor groups devices by it.</div>
 </div>
 </section>
 <section class="summary">
@@ -119,16 +122,38 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Enum Constant</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="#COMPOSITE" class="member-name-link">COMPOSITE</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#CONTROLLER" class="member-name-link">CONTROLLER</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#INTERCONNECT" class="member-name-link">INTERCONNECT</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="#BUS" class="member-name-link">BUS</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Buses and chipsets, which connect other devices.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="#COMMUNICATION" class="member-name-link">COMMUNICATION</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Serial and parallel ports, networks.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="#CPU" class="member-name-link">CPU</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Devices which belong to the CPU, such as an interrupt controller or a timer.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="#DISPLAY" class="member-name-link">DISPLAY</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Terminals, screens and lamps.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="#INPUT" class="member-name-link">INPUT</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Keyboards, joysticks and switches.</div>
+</div>
 <div class="col-first odd-row-color"><code><a href="#OTHER" class="member-name-link">OTHER</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#PERIPHERAL" class="member-name-link">PERIPHERAL</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Everything else.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="#SOUND" class="member-name-link">SOUND</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Sound generators.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="#STORAGE" class="member-name-link">STORAGE</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Disks, tapes and other storage.</div>
+</div>
 </div>
 </section>
 </li>
@@ -137,23 +162,20 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#label()" class="member-name-link">label</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns the enum constant of this class with the specified name.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a>[]</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#values()" class="member-name-link">values</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a>[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#values()" class="member-name-link">values</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns an array containing the constants of this enum class, in
 the order they are declared.</div>
 </div>
@@ -178,34 +200,65 @@ the order they are declared.</div>
 <h2>Enum Constant Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="PERIPHERAL">
-<h3>PERIPHERAL</h3>
+<section class="detail" id="BUS">
+<h3>BUS</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></span>&nbsp;<span class="element-name">PERIPHERAL</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></span>&nbsp;<span class="element-name">BUS</span></div>
+<div class="block">Buses and chipsets, which connect other devices.</div>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="CONTROLLER">
-<h3>CONTROLLER</h3>
+<section class="detail" id="CPU">
+<h3>CPU</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></span>&nbsp;<span class="element-name">CONTROLLER</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></span>&nbsp;<span class="element-name">CPU</span></div>
+<div class="block">Devices which belong to the CPU, such as an interrupt controller or a timer.</div>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="INTERCONNECT">
-<h3>INTERCONNECT</h3>
+<section class="detail" id="STORAGE">
+<h3>STORAGE</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></span>&nbsp;<span class="element-name">INTERCONNECT</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></span>&nbsp;<span class="element-name">STORAGE</span></div>
+<div class="block">Disks, tapes and other storage.</div>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="COMPOSITE">
-<h3>COMPOSITE</h3>
+<section class="detail" id="COMMUNICATION">
+<h3>COMMUNICATION</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></span>&nbsp;<span class="element-name">COMPOSITE</span></div>
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></span>&nbsp;<span class="element-name">COMMUNICATION</span></div>
+<div class="block">Serial and parallel ports, networks.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="DISPLAY">
+<h3>DISPLAY</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></span>&nbsp;<span class="element-name">DISPLAY</span></div>
+<div class="block">Terminals, screens and lamps.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="SOUND">
+<h3>SOUND</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></span>&nbsp;<span class="element-name">SOUND</span></div>
+<div class="block">Sound generators.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="INPUT">
+<h3>INPUT</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></span>&nbsp;<span class="element-name">INPUT</span></div>
+<div class="block">Keyboards, joysticks and switches.</div>
 </div>
 </section>
 </li>
@@ -214,6 +267,7 @@ the order they are declared.</div>
 <h3>OTHER</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin">PluginDescriptor.Category</a></span>&nbsp;<span class="element-name">OTHER</span></div>
+<div class="block">Everything else.</div>
 </div>
 </section>
 </li>
@@ -257,14 +311,6 @@ not permitted.)</div>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if this enum class has no constant with the specified name</dd>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if the argument is null</dd>
 </dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="label()">
-<h3>label</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">label</span>()</div>
 </div>
 </section>
 </li>

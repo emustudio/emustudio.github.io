@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Build the abstract syntax tree
+title: Build the program
 parent: Writing a compiler
 nav_order: 3
 permalink: /compiler/ast/
@@ -8,243 +8,125 @@ permalink: /compiler/ast/
 
 {% include analytics.html category="developer_compiler" %}
 
-# Build the abstract syntax tree
+# Build the program
 
-Walk the [ANTLR parse tree]({{ site.baseurl }}/compiler/grammar/) once and build an abstract syntax tree (AST)
-for the assembly passes. Keep the statements, their operands, and their source positions. The grammar has already
-checked punctuation and line endings, so the assembly passes can work with Java values and node types.
+The parser makes a parse tree. It contains every token, so it is hard to work with. This step changes it to simple
+classes, which contain only what the code generator needs. They are called an abstract syntax tree (AST).
 
-## Choose node types
+An SSEM program is just a list of instructions, so its "tree" is flat. First, this page shows classes for it, and then the
+visitor which creates them.
 
-For `start: jr done`, make one line with a label named `start` and a jump that refers to `done`.
-Keep the reference unresolved until after assigning addresses. Give both the reference and the instruction a
-position so errors can point to the operand and debugger mappings can point to the instruction.
+## Write classes for the program
 
-Put these Java 11 classes in `src/main/java/example/miniz80`. Each node stores its values in final fields.
-This example groups the small AST in one file.
-The [bundled Z80 assembler][z80-ast]{:target="_blank"} groups its larger AST by instructions, expressions,
-and directives.
+There are two classes, both without any reference to ANTLR trees:
 
-`Ast.java`
+**`Instruction`** has a type and an operand. It checks its operand when it is created, so a wrong instruction never exists:
 
+{:.code-example}
 ```java
-package example.miniz80;
+@Immutable
+public class Instruction {
+    public final int tokenType;
+    public final long operand;
 
-import java.util.List;
-import java.util.Optional;
-import net.emustudio.emulib.plugin.compiler.SourceCodePosition;
-
-final class Ast {
-    static final class Program {
-        final List<Line> lines;
-
-        Program(List<Line> lines) {
-            this.lines = List.copyOf(lines);
-        }
+    public Instruction(int tokenType, long operand, SourceCodePosition instrPosition, SourceCodePosition operandPosition) {
+        checkUnknownInstruction(!OPCODES.containsKey(tokenType), instrPosition);
+        checkOperandOutOfBounds(operandPosition, tokenType, operand);
+        this.tokenType = tokenType;
+        this.operand = operand;
     }
+```
 
-    static final class Line {
-        final Optional<Symbol> label;
-        final Optional<Statement> statement;
+**`Program`** has instructions by their line in the memory, the start line, and positions in the source file:
 
-        Line(Optional<Symbol> label, Optional<Statement> statement) {
-            this.label = label;
-            this.statement = statement;
-        }
-    }
-
-    static final class Symbol {
-        final String name;
-        final SourceCodePosition position;
-
-        Symbol(String name, SourceCodePosition position) {
-            this.name = name;
-            this.position = position;
-        }
-    }
-
-    static final class NumberLiteral {
-        final int value;
-        final SourceCodePosition position;
-
-        NumberLiteral(int value, SourceCodePosition position) {
-            this.value = value;
-            this.position = position;
-        }
-    }
-
-    abstract static class Statement {
-        final SourceCodePosition position;
-
-        Statement(SourceCodePosition position) {
-            this.position = position;
-        }
-    }
-
-    static final class Origin extends Statement {
-        final NumberLiteral address;
-
-        Origin(NumberLiteral address, SourceCodePosition position) {
-            super(position);
-            this.address = address;
-        }
-    }
-
-    static final class DataByte extends Statement {
-        final NumberLiteral value;
-
-        DataByte(NumberLiteral value, SourceCodePosition position) {
-            super(position);
-            this.value = value;
-        }
-    }
-
-    static final class Jump extends Statement {
-        final Symbol target;
-
-        Jump(Symbol target, SourceCodePosition position) {
-            super(position);
-            this.target = target;
-        }
-    }
-
-    static final class Halt extends Statement {
-        Halt(SourceCodePosition position) {
-            super(position);
-        }
+{:.code-example}
+```java
+public void add(int line, Instruction instruction, SourceCodePosition pos) {
+    checkDuplicateLineDefinition(instructions.containsKey(line), pos, line);
+    checkLineOutOfBounds(pos, line);
+    instructions.put(line, instruction);
+    if (pos != null) {
+        positions.put(line, pos);
     }
 }
 ```
 
-## Convert parser rules into nodes
+Remember positions of everything what can be wrong later. Errors and the debugger need them.
 
-The visitor reads the fields labeled in the grammar. For example, `target=ID` becomes `context.target` in
-`visitRelativeJump`. Normalize symbol names at both definitions and references, and convert number tokens
-once so the assembly passes can use their values directly.
+## Walk through the parse tree
 
-`CreateProgramVisitor.java`
+ANTLR generates a visitor with one method for each parser rule. Override only methods which you need.
+[ProgramParser][programParser]{:target="_blank"} needs only one, for the rule `line`:
 
+{:.code-example}
 ```java
-package example.miniz80;
+@Override
+public Program visitLine(SSEMParser.LineContext ctx) {
+    if (ctx.linenumber != null) {
+        SourceCodePosition linePosition = position(ctx.linenumber);
+        long lineNumber = parseNumber(ctx.linenumber);
+        checkLineOutOfBounds(linePosition, lineNumber);
+        int line = (int) lineNumber;
 
-import java.nio.file.Path;
-import java.util.Locale;
-import java.util.Optional;
-import java.util.stream.Collectors;
+        if (ctx.command != null) {
+            Token tokenInstr = ctx.command.instr;
+            Token tokenOperand = ctx.command.operand;
 
-import net.emustudio.emulib.Numbers;
-import net.emustudio.emulib.plugin.compiler.CompileException;
-import net.emustudio.emulib.plugin.compiler.SourceCodePosition;
-import org.antlr.v4.runtime.Token;
-
-final class CreateProgramVisitor extends MiniZ80ParserBaseVisitor<Ast.Statement> {
-    private final Path source;
-
-    CreateProgramVisitor(Path source) {
-        this.source = source;
-    }
-
-    Ast.Program create(MiniZ80Parser.ProgramContext program) {
-        return new Ast.Program(program.line().stream().map(this::line).collect(Collectors.toList()));
-    }
-
-    private Ast.Line line(MiniZ80Parser.LineContext context) {
-        var label = Optional.ofNullable(context.label()).map(definition -> symbol(definition.name));
-        if (context.origin() != null) {
-            return new Ast.Line(label, Optional.of(visitOrigin(context.origin())));
-        }
-        return new Ast.Line(label, Optional.ofNullable(context.statement()).map(this::visit));
-    }
-
-    @Override
-    public Ast.Origin visitOrigin(MiniZ80Parser.OriginContext context) {
-        return new Ast.Origin(number(context.address.getStart()), position(context.getStart()));
-    }
-
-    @Override
-    public Ast.DataByte visitDataByte(MiniZ80Parser.DataByteContext context) {
-        return new Ast.DataByte(number(context.value.getStart()), position(context.getStart()));
-    }
-
-    @Override
-    public Ast.Jump visitRelativeJump(MiniZ80Parser.RelativeJumpContext context) {
-        return new Ast.Jump(symbol(context.target), position(context.getStart()));
-    }
-
-    @Override
-    public Ast.Halt visitHalt(MiniZ80Parser.HaltContext context) {
-        return new Ast.Halt(position(context.getStart()));
-    }
-
-    private Ast.Symbol symbol(Token token) {
-        return new Ast.Symbol(token.getText().toLowerCase(Locale.ROOT), position(token));
-    }
-
-    private Ast.NumberLiteral number(Token token) {
-        try {
-            return new Ast.NumberLiteral(Numbers.parseRadix(token.getText()), position(token));
-        } catch (NumberFormatException failure) {
-            throw new CompileException(position(token), "Invalid number: " + token.getText(), failure);
-        }
-    }
-
-    private SourceCodePosition position(Token token) {
-        return SourceCodePosition.of(token.getLine(), token.getCharPositionInLine(), source.toString());
-    }
-}
-```
-
-For a larger instruction set, follow the bundled [CreateProgramVisitor][z80-visitor]{:target="_blank"} and
-give instructions and expressions their own visitors. For example, when adding `label + 2` operands, use
-expression nodes for the reference, integer, and addition. Resolve the expression after the symbol addresses
-are known.
-
-## Stop on syntax errors
-
-Use the same error listener for the lexer and parser. A lexer error such as an unrecognized character and
-a parser error such as a missing operand both produce a positioned `CompileException`. Create the AST only
-after calling the grammar's `program()` rule successfully. `CharStreams.fromString` counts code points, so
-the reported columns match the [diagnostic coordinates]({{ site.baseurl }}/compiler/output/#source-position-coordinates).
-
-`SourceParser.java`
-
-```java
-package example.miniz80;
-
-import java.nio.file.Path;
-import net.emustudio.emulib.plugin.compiler.CompileException;
-import net.emustudio.emulib.plugin.compiler.SourceCodePosition;
-import org.antlr.v4.runtime.BaseErrorListener;
-import org.antlr.v4.runtime.CharStreams;
-import org.antlr.v4.runtime.CommonTokenStream;
-import org.antlr.v4.runtime.RecognitionException;
-import org.antlr.v4.runtime.Recognizer;
-
-final class SourceParser {
-    static Ast.Program parse(Path path, String text) {
-        BaseErrorListener errors = new BaseErrorListener() {
-            @Override
-            public void syntaxError(Recognizer<?, ?> recognizer, Object symbol, int line, int column,
-                                    String message, RecognitionException cause) {
-                var position = SourceCodePosition.of(line, column, path.toString());
-                throw new CompileException(position, message, cause);
+            long operand = 0;
+            if (tokenOperand != null) {
+                if (tokenInstr.getType() == SSEMParser.BNUM) {
+                    operand = parseBinary(tokenOperand);
+                } else {
+                    operand = parseNumber(tokenOperand);
+                }
             }
-        };
 
-        var lexer = new MiniZ80Lexer(CharStreams.fromString(text));
-        lexer.removeErrorListeners();
-        lexer.addErrorListener(errors);
-
-        var parser = new MiniZ80Parser(new CommonTokenStream(lexer));
-        parser.removeErrorListeners();
-        parser.addErrorListener(errors);
-        return new CreateProgramVisitor(path).create(parser.program());
+            int instrType = tokenInstr.getType();
+            if (instrType == SSEMParser.START) {
+                program.setStartLine(line, linePosition);
+            } else {
+                program.add(
+                        line,
+                        new Instruction(instrType, operand, position(tokenInstr), position(tokenOperand)),
+                        linePosition
+                );
+            }
+        }
     }
+    return program;
 }
 ```
 
-Proceed to [address assignment and encoding]({{ site.baseurl }}/compiler/pipeline/) once the visitor builds
-the expected nodes for the sample.
+Names from the grammar are now fields: `linenumber`, `command`, `instr`, and `operand`. Parts which are missing in the
+source code are `null`.
 
-[z80-ast]: https://github.com/emustudio/emuStudio/tree/develop/plugins/compiler/as-z80/src/main/java/net/emustudio/plugins/compiler/asZ80/ast
-[z80-visitor]: https://github.com/emustudio/emuStudio/blob/develop/plugins/compiler/as-z80/src/main/java/net/emustudio/plugins/compiler/asZ80/visitors/CreateProgramVisitor.java
+### Remember positions
+
+ANTLR counts lines from 1 and columns from 0. `SourceCodePosition` does the same, so no conversion is needed:
+
+{:.code-example}
+```java
+private SourceCodePosition position(Token token) {
+    if (token == null) {
+        return null;
+    }
+    return new SourceCodePosition(source, token.getLine(), token.getCharPositionInLine());
+}
+```
+
+The position contains the file. If your language can include other files, create the visitor for each of them with the right
+file.
+
+## Larger languages
+
+If the language has labels, an instruction can use a label which is defined later. The value is not known when the visitor
+comes to it. Compilers solve it with more passes through the AST:
+
+1. The visitor creates nodes, and a use of a label is a node with its name.
+2. The first pass computes addresses of all instructions and remembers labels.
+3. The second pass puts values in place of names. If a name does not exist, it reports an error.
+
+Compilers of [RAM][ramc]{:target="_blank"} and RASP are good examples of this.
+
+[programParser]: https://github.com/emustudio/emuStudio/blob/develop/plugins/compiler/as-ssem/src/main/java/net/emustudio/plugins/compiler/ssem/ast/ProgramParser.java
+[ramc]: https://github.com/emustudio/emuStudio/tree/develop/plugins/compiler/ramc-ram
