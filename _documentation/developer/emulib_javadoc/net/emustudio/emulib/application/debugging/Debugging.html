@@ -131,15 +131,20 @@ Operators have the same priority as in C, from the highest one:
 <ul>
     <li>A token which begins with a digit is a number, others are names: <code>0FFh</code> is a number, <code>ffh</code> is a
     name.</li>
-    <li>Calculations use unsigned 64-bit numbers. Division by zero is an error.</li>
+    <li>Calculations use 64-bit numbers. They are signed if one of the operands is a signed number, see
+    <a href="ValueType.html#signed(int)"><code>ValueType.signed(int)</code></a>, otherwise unsigned: <code>acc &lt; 0</code> works for a signed <code>acc</code>. Division by zero
+    is an error.</li>
     <li>Comparisons, <code>!</code>, <code>&amp;&amp;</code> and <code>||</code> return 1 or 0; every number except 0 is true.
     <code>&amp;&amp;</code>, <code>||</code> and <code>?:</code> evaluate only the operands they need.</li>
-    <li>Texts can be compared with <code>==</code> and <code>!=</code>, and joined with <code>+</code>, if at least one operand is a
-    text.</li>
+    <li>If a symbol registered by a plugin is a text and a number is needed, the text is read as a signed number:
+    <code>r(1) &gt; 10</code> works if registers are texts. An empty text is 0, another text which is not a number is an
+    error.</li>
+    <li><code>==</code> and <code>!=</code> compare numbers, texts, or a text with a number. <code>+</code> joins texts if one operand
+    is a text literal or a built-in text, e.g. <code>"r1=" + r(1)</code>; texts of plugins alone are added as numbers.</li>
     <li>If a function wants a number with fewer bits than the argument has, the higher bits are dropped:
     <code>mem(hl + 1)</code> works for <code>hl = 0xFFFF</code>.</li>
-    <li>A number is shown in hexadecimal digits, as many as the widest used symbol needs. Use a formatter for another
-    form.</li>
+    <li>A signed number is shown in decimal digits, another number in hexadecimal digits, as many as the widest used
+    symbol needs. Use a formatter for another form.</li>
 </ul>
 
 <h2 id="built-in-symbols-heading">Built-in symbols</h2>
@@ -158,14 +163,19 @@ The parameter <code>a</code> is an address and it is optional. If it is missing,
     <tr><td><code>label(a)</code></td><td>text of the labels at the address, see <a href="../annotations/Annotations.html" title="interface in net.emustudio.emulib.application.annotations"><code>Annotations</code></a></td></tr>
     <tr><td><code>comment(a)</code></td><td>text of the comments at the address</td></tr>
     <tr><td><code>hex(x, bits)</code></td><td>hexadecimal digits of a number</td></tr>
-    <tr><td><code>dec(x)</code></td><td>decimal unsigned number</td></tr>
-    <tr><td><code>sdec(x, bits)</code></td><td>decimal signed number</td></tr>
+    <tr><td><code>dec(x)</code></td><td>decimal number</td></tr>
+    <tr><td><code>sdec(x, bits)</code></td><td>decimal number read as signed, with <code>bits</code> bits</td></tr>
+    <tr><td><code>oct(x, bits)</code></td><td>octal digits of a number</td></tr>
     <tr><td><code>bin(x, bits)</code></td><td>binary digits of a number</td></tr>
     <tr><td><code>chr(x)</code></td><td>character with the given code</td></tr>
     <tr><td><code>flt(x, bits)</code></td><td>floating-point number with 32 or 64 bits</td></tr>
 </table>
 The formatters return a text in the same form as <a href="../../number/Numbers.html" title="class in net.emustudio.emulib.number"><code>Numbers</code></a>. Their parameter
 <code>bits</code> is optional; the width of the widest used symbol is used if it is missing.
+<p>
+If a plugin registers <code>mem(address)</code> which returns a byte, the application adds functions which read bigger numbers:
+<code>mem16</code> and <code>mem32</code> in little endian, <code>mem16be</code> and <code>mem32be</code> in big endian. A plugin can
+register its own function with such a name.
 
 <h2 id="when-values-are-shown-heading">When values are shown</h2>
 While the CPU is running, the debugger and the watches are not updated. Status entries which use only <code>state</code> and

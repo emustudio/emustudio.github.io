@@ -58,6 +58,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#text(java.lang.String)" tabindex="0">text(String)</a></li>
 <li><a href="#wrap(int)" tabindex="0">wrap(int)</a></li>
+<li><a href="#shorten()" tabindex="0">shorten()</a></li>
 <li><a href="#center()" tabindex="0">center()</a></li>
 </ol>
 </li>
@@ -99,13 +100,18 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 <div class="block">Puts the text to the middle of the free width, e.g.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Label.html" title="interface in net.emustudio.emulib.ui">Label</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#text(java.lang.String)" class="member-name-link">text</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#shorten()" class="member-name-link">shorten</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Changes the text.</div>
+<div class="block">Shortens the text in the middle if there is not enough space for it, e.g.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Label.html" title="interface in net.emustudio.emulib.ui">Label</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#wrap(int)" class="member-name-link">wrap</a><wbr>(int&nbsp;characters)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#text(java.lang.String)" class="member-name-link">text</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Changes the text.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Label.html" title="interface in net.emustudio.emulib.ui">Label</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#wrap(int)" class="member-name-link">wrap</a><wbr>(int&nbsp;characters)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Breaks lines which are too long, between words.</div>
 </div>
 </div>
@@ -153,6 +159,21 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 <dd>this</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the number is lower than 1</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="shorten()">
+<h3>shorten</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Label.html" title="interface in net.emustudio.emulib.ui">Label</a></span>&nbsp;<span class="element-name">shorten</span>()</div>
+<div class="block">Shortens the text in the middle if there is not enough space for it, e.g. <code>a-very-…-name.tap</code>. The user can read
+the whole text in a tooltip, or select it. Use it for texts of unknown length, such as names of files. The label then
+does not make its container wider.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>this</dd>
 </dl>
 </div>
 </section>

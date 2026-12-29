@@ -65,6 +65,11 @@ loadScripts(document, 'script');</script>
 <li><a href="#getExtensions()" tabindex="0">getExtensions()</a></li>
 <li><a href="#getChoices()" tabindex="0">getChoices()</a></li>
 <li><a href="#getItemLabels()" tabindex="0">getItemLabels()</a></li>
+<li><a href="#getMin()" tabindex="0">getMin()</a></li>
+<li><a href="#getMax()" tabindex="0">getMax()</a></li>
+<li><a href="#isHexadecimal()" tabindex="0">isHexadecimal()</a></li>
+<li><a href="#getSection()" tabindex="0">getSection()</a></li>
+<li><a href="#getPreset(java.lang.Object)" tabindex="0">getPreset(Object)</a></li>
 <li><a href="#getDefault()" tabindex="0">getDefault()</a></li>
 <li><a href="#convert(java.lang.Object)" tabindex="0">convert(Object)</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
@@ -162,19 +167,44 @@ plugin accesses them through <a href="../application/PluginSettings.html" title=
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the name of the setting for users.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMax()" class="member-name-link">getMax</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the highest allowed number.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMin()" class="member-name-link">getMin</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the lowest allowed number.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getName()" class="member-name-link">getName</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the key of the setting.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPreset(java.lang.Object)" class="member-name-link">getPreset</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;choice)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns values of other settings which belong to a choice, such as ports of a known machine.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSection()" class="member-name-link">getSection</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the title of a group of settings, such as "Connection with CPU".</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin">PluginSetting.Type</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getType()" class="member-name-link">getType</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the type of the setting.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isHexadecimal()" class="member-name-link">isHexadecimal</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Tells whether the numbers are shown in hexadecimal, e.g.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -305,6 +335,78 @@ The labels do not limit the length of the list; <a href="#convert(java.lang.Obje
 </section>
 </li>
 <li>
+<section class="detail" id="getMin()">
+<h3>getMin</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</span>&nbsp;<span class="element-name">getMin</span>()</div>
+<div class="block">Returns the lowest allowed number. If the setting is a list, it is the limit of each item; a cleared item of a list
+with <a href="#getItemLabels()"><code>labels</code></a> can be always <code>0</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>limit; empty if there is none or the setting is not an integer</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getMax()">
+<h3>getMax</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</span>&nbsp;<span class="element-name">getMax</span>()</div>
+<div class="block">Returns the highest allowed number. If the setting is a list, it is the limit of each item.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>limit; empty if there is none or the setting is not an integer</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isHexadecimal()">
+<h3>isHexadecimal</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isHexadecimal</span>()</div>
+<div class="block">Tells whether the numbers are shown in hexadecimal, e.g. ports and addresses. The user can write them in any format
+of <a href="../number/Numbers.html" title="class in net.emustudio.emulib.number"><code>Numbers</code></a> in both cases.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>true for hexadecimal, false for decimal numbers</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getSection()">
+<h3>getSection</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">getSection</span>()</div>
+<div class="block">Returns the title of a group of settings, such as "Connection with CPU". The Settings dialog puts settings of the
+same section together, with a button which sets their defaults.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>title; empty if the setting is in no section</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getPreset(java.lang.Object)">
+<h3>getPreset</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name">getPreset</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;choice)</span></div>
+<div class="block">Returns values of other settings which belong to a choice, such as ports of a known machine. The Settings dialog
+fills them in when the user selects the choice; the user can still change them.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>choice</code> - one of <a href="#getChoices()"><code>getChoices()</code></a></dd>
+<dt>Returns:</dt>
+<dd>immutable values by names of settings, to be converted by <a href="#convert(java.lang.Object)"><code>convert(Object)</code></a> of those settings; empty
+if there are none</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getDefault()">
 <h3>getDefault</h3>
 <div class="horizontal-scroll">
@@ -328,7 +430,7 @@ Besides values of <a href="PluginSetting.Type.html#getJavaType()"><code>PluginSe
 <ul>
     <li><code>Byte</code>, <code>Short</code> and <code>Integer</code> for an integer; these, <code>Long</code> and <code>Float</code> for a
     float,</li>
-    <li>text for files, directories, and for dates and times in the ISO 8601 format.</li>
+    <li>text for files, directories, keys, and for dates and times in the ISO 8601 format.</li>
 </ul></div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -336,7 +438,8 @@ Besides values of <a href="PluginSetting.Type.html#getJavaType()"><code>PluginSe
 <dt>Returns:</dt>
 <dd>value of the Java type of the setting; a list is immutable</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the value has a wrong type, or it is not one of <a href="#getChoices()"><code>getChoices()</code></a></dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the value has a wrong type, it is not one of <a href="#getChoices()"><code>getChoices()</code></a>, or it is
+                                 out of the range</dd>
 </dl>
 </div>
 </section>

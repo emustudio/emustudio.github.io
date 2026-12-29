@@ -58,11 +58,8 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#draw(int%5B%5D)" tabindex="0">draw(int[])</a></li>
 <li><a href="#resize(int,int)" tabindex="0">resize(int, int)</a></li>
-<li><a href="#background(java.net.URL,int,int,int,int)" tabindex="0">background(URL, int, int, int, int)</a></li>
-<li><a href="#knob(java.lang.String,int,int,int,java.util.function.IntConsumer)" tabindex="0">knob(String, int, int, int, IntConsumer)</a></li>
-<li><a href="#knobSwitch(java.lang.String,int,int,int,java.util.function.Consumer)" tabindex="0">knobSwitch(String, int, int, int, Consumer)</a></li>
-<li><a href="#lamp(int,int,int,boolean)" tabindex="0">lamp(int, int, int, boolean)</a></li>
 <li><a href="#onKey(net.emustudio.emulib.ui.KeyListener)" tabindex="0">onKey(KeyListener)</a></li>
+<li><a href="#onFocus(java.util.function.Consumer)" tabindex="0">onFocus(Consumer)</a></li>
 </ol>
 </li>
 </ol>
@@ -82,7 +79,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">PixelScreen</span><span class="extends-implements">
 extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widget</a>&lt;<a href="PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a>&gt;</span></div>
 <div class="block">A screen of pixels, e.g. of a home computer. emuStudio enlarges the picture to the size of the window and keeps the
-ratio of its sides.</div>
+ratio of its sides. <a href="Image.html#pixelScreen(net.emustudio.emulib.ui.Area,int,int)"><code>Image.pixelScreen(Area, int, int)</code></a> puts a screen in a picture, e.g. of the original monitor.</div>
 </div>
 </section>
 <section class="summary">
@@ -92,61 +89,31 @@ ratio of its sides.</div>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#background(java.net.URL,int,int,int,int)" class="member-name-link">background</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image,
- int&nbsp;x,
- int&nbsp;y,
- int&nbsp;width,
- int&nbsp;height)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Draws the screen in a picture, e.g.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#draw(int%5B%5D)" class="member-name-link">draw</a><wbr>(int[]&nbsp;pixels)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#draw(int%5B%5D)" class="member-name-link">draw</a><wbr>(int[]&nbsp;pixels)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Shows a picture.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#knob(java.lang.String,int,int,int,java.util.function.IntConsumer)" class="member-name-link">knob</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- int&nbsp;x,
- int&nbsp;y,
- int&nbsp;radius,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/IntConsumer.html" title="class or interface in java.util.function" class="external-link">IntConsumer</a>&nbsp;onChange)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Makes a round knob in the background picture turn.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#knobSwitch(java.lang.String,int,int,int,java.util.function.Consumer)" class="member-name-link">knobSwitch</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- int&nbsp;x,
- int&nbsp;y,
- int&nbsp;radius,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;onChange)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Makes a round switch in the background picture turn on and off by a click.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#lamp(int,int,int,boolean)" class="member-name-link">lamp</a><wbr>(int&nbsp;x,
- int&nbsp;y,
- int&nbsp;radius,
- boolean&nbsp;on)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Turns a round lamp in the background picture on or off.</div>
-</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onKey(net.emustudio.emulib.ui.KeyListener)" class="member-name-link">onKey</a><wbr>(<a href="KeyListener.html" title="interface in net.emustudio.emulib.ui">KeyListener</a>&nbsp;listener)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onFocus(java.util.function.Consumer)" class="member-name-link">onFocus</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;action)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Sets a callback for the keyboard focus.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onKey(net.emustudio.emulib.ui.KeyListener)" class="member-name-link">onKey</a><wbr>(<a href="KeyListener.html" title="interface in net.emustudio.emulib.ui">KeyListener</a>&nbsp;listener)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Sets a listener of keys, which are pressed when this screen is focused.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#resize(int,int)" class="member-name-link">resize</a><wbr>(int&nbsp;width,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#resize(int,int)" class="member-name-link">resize</a><wbr>(int&nbsp;width,
  int&nbsp;height)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Changes the size and makes the screen black.</div>
 </div>
 </div>
@@ -200,112 +167,6 @@ they are drawn, only the last one is shown.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="background(java.net.URL,int,int,int,int)">
-<h3>background</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a></span>&nbsp;<span class="element-name">background</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image,
- int&nbsp;x,
- int&nbsp;y,
- int&nbsp;width,
- int&nbsp;height)</span></div>
-<div class="block">Draws the screen in a picture, e.g. of the original monitor. The picture is as large as the place for the screen
-allows, and keeps its proportions.
-<p>
-The pixels fill the given area of the picture, so the area gives the ratio of sides of the screen.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>image</code> - PNG image, usually from <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html#getResource(java.lang.String)" title="class or interface in java.lang" class="external-link"><code>Class.getResource(String)</code></a></dd>
-<dd><code>x</code> - left edge of the area in the picture, in pixels</dd>
-<dd><code>y</code> - upper edge of the area in the picture, in pixels</dd>
-<dd><code>width</code> - width of the area, at least 1</dd>
-<dd><code>height</code> - height of the area, at least 1</dd>
-<dt>Returns:</dt>
-<dd>this</dd>
-<dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if a size is lower than 1</dd>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/UnsupportedOperationException.html" title="class or interface in java.lang" class="external-link">UnsupportedOperationException</a></code> - if the application is older than this method</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="knob(java.lang.String,int,int,int,java.util.function.IntConsumer)">
-<h3>knob</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a></span>&nbsp;<span class="element-name">knob</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- int&nbsp;x,
- int&nbsp;y,
- int&nbsp;radius,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/IntConsumer.html" title="class or interface in java.util.function" class="external-link">IntConsumer</a>&nbsp;onChange)</span></div>
-<div class="block">Makes a round knob in the background picture turn. The user drags it up or down, or uses the mouse wheel. Its value
-is from 0 to 100, and the picture shows it at 50.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>name</code> - name of the knob, shown as its tooltip</dd>
-<dd><code>x</code> - center of the knob in the picture, in pixels</dd>
-<dd><code>y</code> - center of the knob in the picture, in pixels</dd>
-<dd><code>radius</code> - radius of the part which turns, at least 1</dd>
-<dd><code>onChange</code> - called with the new value, also while the knob is turning</dd>
-<dt>Returns:</dt>
-<dd>this</dd>
-<dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the radius is lower than 1</dd>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/UnsupportedOperationException.html" title="class or interface in java.lang" class="external-link">UnsupportedOperationException</a></code> - if the application is older than this method</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="knobSwitch(java.lang.String,int,int,int,java.util.function.Consumer)">
-<h3>knobSwitch</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a></span>&nbsp;<span class="element-name">knobSwitch</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- int&nbsp;x,
- int&nbsp;y,
- int&nbsp;radius,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;onChange)</span></div>
-<div class="block">Makes a round switch in the background picture turn on and off by a click. The picture shows it turned on.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>name</code> - name of the switch, shown as its tooltip</dd>
-<dd><code>x</code> - center of the switch in the picture, in pixels</dd>
-<dd><code>y</code> - center of the switch in the picture, in pixels</dd>
-<dd><code>radius</code> - radius of the part which turns, at least 1</dd>
-<dd><code>onChange</code> - called with true if the switch was turned on, false if off</dd>
-<dt>Returns:</dt>
-<dd>this</dd>
-<dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the radius is lower than 1</dd>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/UnsupportedOperationException.html" title="class or interface in java.lang" class="external-link">UnsupportedOperationException</a></code> - if the application is older than this method</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="lamp(int,int,int,boolean)">
-<h3>lamp</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a></span>&nbsp;<span class="element-name">lamp</span><wbr><span class="parameters">(int&nbsp;x,
- int&nbsp;y,
- int&nbsp;radius,
- boolean&nbsp;on)</span></div>
-<div class="block">Turns a round lamp in the background picture on or off. The picture shows it turned on.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>x</code> - center of the lamp in the picture, in pixels</dd>
-<dd><code>y</code> - center of the lamp in the picture, in pixels</dd>
-<dd><code>radius</code> - radius of the lamp, at least 1</dd>
-<dd><code>on</code> - true if the lamp shines</dd>
-<dt>Returns:</dt>
-<dd>this</dd>
-<dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the radius is lower than 1</dd>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/UnsupportedOperationException.html" title="class or interface in java.lang" class="external-link">UnsupportedOperationException</a></code> - if the application is older than this method</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="onKey(net.emustudio.emulib.ui.KeyListener)">
 <h3>onKey</h3>
 <div class="horizontal-scroll">
@@ -314,6 +175,22 @@ is from 0 to 100, and the picture shows it at 50.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>listener</code> - listener</dd>
+<dt>Returns:</dt>
+<dd>this</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="onFocus(java.util.function.Consumer)">
+<h3>onFocus</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="PixelScreen.html" title="interface in net.emustudio.emulib.ui">PixelScreen</a></span>&nbsp;<span class="element-name">onFocus</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;action)</span></div>
+<div class="block">Sets a callback for the keyboard focus. When the screen loses the focus or closes, releases of the keys held at that
+moment will not come, so a plugin which remembers held keys, e.g. of a keyboard matrix, should release them all.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>action</code> - called with true if the screen got the focus, false if it lost it or closed</dd>
 <dt>Returns:</dt>
 <dd>this</dd>
 </dl>

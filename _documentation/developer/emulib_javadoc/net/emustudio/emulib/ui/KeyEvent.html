@@ -64,6 +64,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(net.emustudio.emulib.ui.Key,char,boolean)" tabindex="0">KeyEvent(Key, char, boolean)</a></li>
+<li><a href="#%3Cinit%3E(net.emustudio.emulib.ui.Key,char,boolean,boolean)" tabindex="0">KeyEvent(Key, char, boolean, boolean)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -71,6 +72,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#getKey()" tabindex="0">getKey()</a></li>
 <li><a href="#getCharacter()" tabindex="0">getCharacter()</a></li>
 <li><a href="#isPressed()" tabindex="0">isPressed()</a></li>
+<li><a href="#isRight()" tabindex="0">isRight()</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
 </ol>
 </li>
@@ -130,6 +132,13 @@ alone.</div>
 <div class="col-last even-row-color">
 <div class="block">Creates an event.</div>
 </div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(net.emustudio.emulib.ui.Key,char,boolean,boolean)" class="member-name-link">KeyEvent</a><wbr>(<a href="Key.html" title="class in net.emustudio.emulib.ui">Key</a>&nbsp;key,
+ char&nbsp;character,
+ boolean&nbsp;pressed,
+ boolean&nbsp;right)</code></div>
+<div class="col-last odd-row-color">
+<div class="block">Creates an event.</div>
+</div>
 </div>
 </section>
 </li>
@@ -159,9 +168,14 @@ alone.</div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Tells whether the key was pressed.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isRight()" class="member-name-link">isRight</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Tells whether it is the right Shift, Ctrl, Alt or Meta.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -221,6 +235,25 @@ alone.</div>
 </div>
 </section>
 </li>
+<li>
+<section class="detail" id="&lt;init&gt;(net.emustudio.emulib.ui.Key,char,boolean,boolean)">
+<h3>KeyEvent</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">KeyEvent</span><wbr><span class="parameters">(<a href="Key.html" title="class in net.emustudio.emulib.ui">Key</a>&nbsp;key,
+ char&nbsp;character,
+ boolean&nbsp;pressed,
+ boolean&nbsp;right)</span></div>
+<div class="block">Creates an event.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>key</code> - key</dd>
+<dd><code>character</code> - character written by the key, or <a href="#NO_CHARACTER"><code>NO_CHARACTER</code></a></dd>
+<dd><code>pressed</code> - true if the key was pressed, false if it was released</dd>
+<dd><code>right</code> - true if it is the right one of two keys, see <a href="#isRight()"><code>isRight()</code></a></dd>
+</dl>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -267,6 +300,19 @@ Ctrl does not change it: <code>Ctrl+C</code> has the character <code>c</code>.</
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>true if it was pressed, false if it was released</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isRight()">
+<h3>isRight</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isRight</span>()</div>
+<div class="block">Tells whether it is the right Shift, Ctrl, Alt or Meta. They have the same <a href="Key.Code.html" title="enum class in net.emustudio.emulib.ui"><code>Key.Code</code></a> as the left ones.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>true for the right key; false for the left one, for all other keys, and if the system does not tell it</dd>
 </dl>
 </div>
 </section>
