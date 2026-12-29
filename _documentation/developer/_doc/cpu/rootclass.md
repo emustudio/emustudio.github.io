@@ -26,6 +26,7 @@ A CPU provides `CPUContext` and requires a memory. This is the descriptor of the
 type: cpu
 pluginClass: net.emustudio.plugins.cpu.ssem.CpuImpl
 title: SSEM CPU
+version: "@project.version@"
 
 provides:
   - context: net.emustudio.emulib.plugin.cpu.CPUContext

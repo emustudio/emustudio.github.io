@@ -25,6 +25,7 @@ contexts the plugin provides, and which it uses. The compiler is optional, becau
 type: memory
 pluginClass: net.emustudio.plugins.memory.ssem.MemoryImpl
 title: SSEM memory (Williams–Kilburn tube)
+version: "@project.version@"
 
 provides:
   - context: net.emustudio.emulib.plugin.memory.MemoryContext
@@ -128,8 +129,8 @@ public class MemoryImpl extends AbstractPlugin implements Memory {
 }
 ```
 
-`reset()` must not erase the memory. emuStudio loads the program first and resets the computer after that, so the program
-would be lost.
+`reset()` must not erase the memory. Users load the program first and reset the computer after that, so the program would
+be lost.
 
 ## Load compiled programs
 
@@ -169,8 +170,9 @@ private final class Loader implements ProgramLoader<ByteCode> {
 ```
 
 `ByteCode` is a program made of bytes with addresses. Check the type of the payload, because a different compiler can
-produce something else. The loader only writes the program. emuStudio then resets the computer, and the CPU starts at the
-entry point. See [Output and loading]({{ site.baseurl }}/compiler/output) for the compiler side.
+produce something else. The loader only writes the program and must not reset the computer. Users reset it before they
+run the program, and the CPU then starts at the entry point. See [Output and loading]({{ site.baseurl }}/compiler/output)
+for the compiler side.
 
 ## Add a window
 
