@@ -52,10 +52,12 @@ hang:
     jr hang
 
 play_note:
-    ld a, BEEPER_OFF
+    ld l, BEEPER_OFF        ; L keeps the output level; the loops below overwrite A
 
 play_half_wave:
+    ld a, l
     xor 18H
+    ld l, a
     out (BEEPER_PORT), a
 
     push bc
