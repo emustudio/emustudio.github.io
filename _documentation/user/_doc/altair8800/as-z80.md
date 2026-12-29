@@ -256,7 +256,7 @@ The symbols are:
 | Type | Description
 |-|-
 | Keywords | Names of instructions, registers, and directives
-| Directives | `ORG`, `DISP`, `ENT`, `DB`, `DW`, `DS`, `ALIGN`, `INCBIN`, `INCLUDE`, `EQU`, `VAR`, `DEFL`, `IF`, `ENDIF`, `MACRO`, `ENDM`, `DUP`, `EDUP`, `ASSERT`, `SAVE`, `END`, and their aliases
+| Directives | `ORG`, `DISP`, `ENT`, `DB`, `DW`, `DS`, `ALIGN`, `INCBIN`, `INCLUDE`, `EQU`, `VAR`, `DEFL`, `IF`, `ELSE`, `ENDIF`, `MACRO`, `ENDM`, `DUP`, `EDUP`, `ASSERT`, `SAVE`, `END`, and their aliases
 | Identifiers | Names of labels, constants, variables, macros, and their parameters
 | Constants | Integers, characters, and strings
 | Operators | Arithmetic, comparison, and bitwise operators. See [Expressions](#expressions).
@@ -657,17 +657,20 @@ first value.
 
 ### Conditional assembly
 
-Use `IF` and `ENDIF` to assemble a block only when a condition holds.
+Use `IF` and `ENDIF` to assemble a block only when a condition holds. Add `ELSE` to assemble other statements when it
+does not.
 
 {:.code-example}
 ```
 IF [expression]
-    ; statements
+    ; statements for a nonzero value
+ELSE
+    ; statements for zero
 ENDIF
 ```
 
-The block is assembled when the expression is not zero. Otherwise, the assembler skips it, including its labels, macro
-calls, and included files. Blocks can be nested. For example, this program emits only `05h` and defines `item` once:
+The `ELSE` part is optional. The assembler skips the part that does not apply, including its labels, macro calls, and
+included files. For example, this program emits only `05h` and defines `item` once:
 
 ```asm
 IF 0
@@ -676,16 +679,15 @@ ENDIF
 item: DB 5
 ```
 
-{: .note }
-There is no `ELSE`, and the assembler reports it as an error. Use a second `IF` with the opposite condition.
+Blocks can be nested. An `ELSE` belongs to the nearest open `IF`, and each `IF` can have only one. Write `ELSE` as a
+separate statement, without a label.
 
 This program has two variants. It emits `01`, because `debug` is not zero:
 
 ```asm
 IF debug
     DB 1
-ENDIF
-IF debug == 0
+ELSE
     DB 2
 ENDIF
 debug EQU 1
