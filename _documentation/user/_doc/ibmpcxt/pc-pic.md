@@ -41,43 +41,43 @@ The plugin covers the 8259A features that PC/XT software uses, with these limits
 
 ## 8259A PIC Window
 
-The status window shows which IRQs are waiting, blocked, and being handled. To open it:
+The device window shows which IRQs are waiting, blocked, and being handled. To open it:
 
-1. On the **Emulator** tab, select **8259A PIC** in the peripheral devices list.
+1. On the **Emulator** tab, select **8259A PIC** under **Peripheral devices**.
 2. Click **Show device...**.
 
-The **8259A PIC status** window opens. It refreshes every 100 ms, and the emulation keeps running while it is open.
+The **8259A PIC** window opens. It refreshes every 100 ms while the emulation runs. The screenshot shows the PIC while
+the CPU is paused inside the timer interrupt handler.
 
-<figure class="guide-screenshot" style="--screenshot-width: 296px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-pic-status.png" alt="8259A PIC status window: Vectors 08h–0Fh; Request (IRR) 42h with IRQ 6 and IRQ 1 set; Mask (IMR) with IRQ 7, 5, 4, 3, and 2 set; In service (ISR) 01h with IRQ 0 set; Close button">
-  <span class="circle" style="left: 63%; top: 11.5%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 19.5%; top: 28.7%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 36%; top: 40.8%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 36%; top: 52.9%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 36%; top: 64.9%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 66.5%; top: 87.4%;" aria-hidden="true">6</span>
+<figure class="guide-screenshot" style="--screenshot-width: 582px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-pic-status.png" alt="8259A PIC window: Vectors 0x08 - 0x0F; Requested 0x02 with IRQ 1 set; Masked 0xBC with IRQ 7, 5, 4, 3, and 2 set; In service 0x01 with IRQ 0 set">
+  <span class="circle" style="left: 30.9%; top: 9.7%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 23.5%; top: 36.6%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 32.5%; top: 47.1%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 23.5%; top: 57.6%;" aria-hidden="true">4</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **Vectors**. `08h–0Fh`: IRQ 0 calls `INT 08h` and IRQ 7 calls `INT 0Fh`. |
-| <span class="circle">2</span> | **IRQ**. Bit columns from IRQ 7 down to IRQ 0. A set bit shows a bold `1`, a clear bit a dimmed `0`. **Hex** shows the whole row as one byte. |
-| <span class="circle">3</span> | **Request (IRR)**. `42h` = `0100 0010b`: IRQ 6 (floppy) and IRQ 1 (keyboard) are pending. |
-| <span class="circle">4</span> | **Mask (IMR)**. `BCh` = `1011 1100b`: IRQ 7, 5, 4, 3, and 2 are masked. IRQ 6, 1, and 0 can interrupt. |
-| <span class="circle">5</span> | **In service (ISR)**. `01h`: the IRQ 0 timer handler is running and has not sent EOI yet. |
-| <span class="circle">6</span> | **Close**. Closes the window. |
+| <span class="circle">1</span> | **Vectors**. `0x08 - 0x0F`: IRQ 0 calls `INT 08h` and IRQ 7 calls `INT 0Fh`. |
+| <span class="circle">2</span> | **Requested**. The interrupt request register (IRR). `0x02` = `0000 0010b`: IRQ 1 (keyboard) is pending. |
+| <span class="circle">3</span> | **Masked**. The interrupt mask register (IMR). `0xBC` = `1011 1100b`: IRQ 7, 5, 4, 3, and 2 are masked. IRQ 6, 1, and 0 can interrupt. |
+| <span class="circle">4</span> | **In service**. The in-service register (ISR). `0x01`: the IRQ 0 timer handler is running and has not sent EOI yet. |
+
+Each row has one column per line, from **IRQ 7** down to **IRQ 0**. A set bit shows a bold `1`, a clear bit a dimmed
+`0`. **Value** shows the whole row as one byte.
 
 ### Predict the next interrupt
 
-Read the three rows together to see what the CPU handles next. For the snapshot above:
+Read the three rows together to see what the CPU handles next. For the screenshot above:
 
-1. The timer handler (IRQ 0) is in service. IRQ 1 and IRQ 6 have lower priority, so they wait although they are
-   unmasked.
-2. The timer handler sends EOI. **In service (ISR)** changes to `00h`.
-3. When the CPU next accepts an interrupt, the PIC picks IRQ 1 before IRQ 6 and returns vector `09h`.
-   **Request (IRR)** changes to `40h` and **In service (ISR)** to `02h`.
-4. After the keyboard handler sends EOI, IRQ 6 follows with vector `0Eh`.
+1. The timer handler (IRQ 0) is in service. IRQ 1 has a lower priority, so it waits although it is unmasked.
+2. The timer handler sends EOI. **In service** changes to `0x00`.
+3. When the CPU next accepts an interrupt, the PIC returns vector `09h` for IRQ 1. **Requested** changes to `0x00` and
+   **In service** to `0x02`.
+4. If the floppy controller raises IRQ 6 while the keyboard handler runs, **Requested** changes to `0x40`. IRQ 6 waits
+   until the keyboard handler sends EOI, then follows with vector `0Eh`.
 
 {: .note }
 > A masked line still records requests. If IRQ 5 were raised now, IRR bit 5 would be set, but the PIC would deliver
@@ -101,8 +101,9 @@ CPU reads the handler address from the interrupt vector table at physical addres
 | 6 | `0Eh` | `00038h` | [Floppy controller]({{ site.baseurl }}/ibmpcxt/pc-floppy), while DOR `3F2h` bit 3 is set. |
 | 7 | `0Fh` | `0003Ch` | [Parallel printer]({{ site.baseurl }}/ibmpcxt/pc-parallel), any of its three ports, while control bit 4 is set. |
 
-The fixed disk and floppy IRQs can be changed in their **Connection with CPU** settings, but the BIOS expects 5 and
-6. The NMI uses vector `02h` and bypasses the PIC; the 8087 coprocessor reports errors there.
+The fixed disk raises its IRQ only when its option ROM is installed. To change the fixed disk or floppy IRQ, choose
+**Emulation → Settings...**, select **PC fixed disks** or **PC floppy drives**, and set **Interrupt request line**. The
+BIOS expects 5 and 6. The NMI uses vector `02h` and bypasses the PIC; the 8087 coprocessor reports errors there.
 
 ## Initialize the PIC like the BIOS
 
@@ -122,7 +123,7 @@ out 21h, al
 sti
 ```
 
-After the last write, the **8259A PIC status** window shows **Vectors** `08h–0Fh` and **Mask (IMR)** `FEh`. The
+After the last write, the **8259A PIC** window shows **Vectors** `0x08 - 0x0F` and **Masked** `0xFE`. The
 plugin decodes only the bits it implements:
 
 | Word | Value | Bits used by the plugin |
@@ -146,8 +147,8 @@ out 20h, al
 iret
 ```
 
-The PIC clears the highest-priority set ISR bit. In the snapshot above, this changes **In service (ISR)** from `01h`
-to `00h`. Service the device before the EOI, and save any registers the handler changes.
+The PIC clears the highest-priority set ISR bit. In the screenshot above, this would change **In service** from `0x01`
+to `0x00`. Service the device before the EOI, and save any registers the handler changes.
 
 {: .tip }
 > To clear one named line instead, send `60h` + IRQ, for example `66h` for IRQ 6. With automatic EOI (ICW4 `0Bh`),
@@ -214,9 +215,10 @@ and up. To run it:
 
 1. Assemble and load the program as described in
    [Assemble and run your own program]({{ site.baseurl }}/ibmpcxt/as-8086#assemble-and-run-your-own-program).
-2. Click **Run**. After three ticks, about 0.16 s of emulated time, the CPU stops at the final `HLT`.
-3. Open the **8259A PIC status** window. It shows **Vectors** `60h–67h`, **Mask (IMR)** `FEh`, and
-   **In service (ISR)** `00h`. The CPU panel shows `BX` = `0003`.
+2. Click **Reset emulation**, then **Run emulation**. After three ticks, about 0.16 s of emulated time, the CPU stops
+   at the final `HLT`.
+3. Open the **8259A PIC** window. It shows **Vectors** `0x60 - 0x67`, **Masked** `0xFE`, and **In service** `0x00`. The
+   **CPU status / registers** panel shows `BX` = `0003`.
 
 The handler shares `BX` with the main loop to keep the example short. `IRET` restores the CPU flags, including the
 interrupt flag. A software `INT 60h` calls the same handler directly and bypasses the PIC.
@@ -289,7 +291,7 @@ CPU does not take the same IRQ first. A read of `21h` returns the mask and leave
 
 ## Configuration
 
-This plugin has no plugin-specific configuration keys.
+The PIC has no settings. Software sets it up through ports `20h` and `21h`.
 
 [pic-photo]: https://commons.wikimedia.org/wiki/File:Intel_8259A_IRQ_chip.JPG
 [pic-photo-license]: https://creativecommons.org/licenses/by-sa/3.0/

@@ -10,7 +10,16 @@ permalink: /spaceinvaders/spaceinvaders-display
 
 # Space Invaders display
 
-The display emulates the arcade cabinet’s screen, player inputs, shift register, and display interrupts. It can also play sounds from WAV samples supplied by the user.
+The `spaceinvaders-display` plugin emulates the cabinet around the arcade board. It provides these parts:
+
+- the upright monitor with 224 × 256 pixels and the colored strips of the cabinet
+- the coin switch, start buttons, movement, fire, and tilt
+- the hardware shift register, which helps the CPU to move pictures by single pixels
+- the two interrupts in each frame
+- the sounds, played from WAV files that you supply
+
+It does not emulate the DIP switches of the board. The first part of this page explains how to use the window, the second
+part how to program the device, and the last part how to configure it.
 
 ![Midway Space Invaders arcade cabinet]({{ site.baseurl }}/assets/spaceinvaders/space-invaders-arcade-cabinet.jpg)
 
@@ -23,45 +32,61 @@ The display emulates the arcade cabinet’s screen, player inputs, shift registe
 
 <span id="open-and-use-the-device"></span>
 
-## Space Invaders Display Window
+## Space Invaders display Window
 
-To open the display, double-click `spaceinvaders-display` in the device list on the **Emulator** tab.
-The following screenshot shows a one-player game with `scale = 2` and `colorOverlay = true`:
+On the **Emulator** tab, select **Space Invaders display** in **Peripheral devices** and click **Show device...**, or
+double-click it. The following image shows a one-player game:
 
-![Space Invaders game screen with numbered score, invaders, player area, and lives and credits]({{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-screen.png){: style="max-width: 448px; width: 100%; height: auto;" }
+![Space Invaders game window with numbered recording button, volume, score, invaders, player area, and lives and credits]({{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-screen.png){: style="max-width: 468px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Score**. Read the player and high scores. |
-| <span class="circle">2</span> | **Invaders**. Track the advancing formation. |
-| <span class="circle">3</span> | **Player area**. Move the cannon and fire from behind the shields. |
-| <span class="circle">4</span> | **Lives and credits**. Check remaining lives and inserted credits. |
+| <span class="circle">1</span> | **Record**. Start or stop [recording a video](#record-a-video). |
+| <span class="circle">2</span> | **Volume**. Choose the loudness from 0 % to 100 %. It starts at 25 %. |
+| <span class="circle">3</span> | **Score**. Read the scores of both players and the high score. |
+| <span class="circle">4</span> | **Invaders**. Track the advancing formation. |
+| <span class="circle">5</span> | **Player area**. Move the cannon and fire from behind the shields. |
+| <span class="circle">6</span> | **Lives and credits**. Check the remaining lives and inserted coins. |
 
-The red upper band and green lower band come from the optional color overlay. The underlying framebuffer is monochrome.
-Use the main window's debugger toolbar to pause, resume, or reset the game.
+Resize the window to enlarge the picture. It grows in whole steps, so all pixels keep the same size.
+
+To pause, resume, or reset the game, use the
+[execution toolbar]({{ site.baseurl }}/application/main-window#use-the-execution-toolbar) in the main window.
 
 ### Controls
 
-The game window must have keyboard focus. Inputs are active while a key is held and clear when it is released.
+Click the game window before you use the keys. A control is active while you hold its key. When the window loses focus, it
+releases all controls. Point the mouse at the picture to see this list.
 
 | Key | Action |
 |:----|:-------|
-| **C** | Insert coin |
-| **1** | Start one-player game |
-| **2** | Start two-player game |
-| **Space** | Fire |
-| **Left** / **Right** | Move |
-| **T** | Tilt |
+| <kbd>C</kbd> | Insert coin |
+| <kbd>1</kbd> | Start one-player game |
+| <kbd>2</kbd> | Start two-player game |
+| <kbd>Space</kbd> | Fire |
+| <kbd>←</kbd> / <kbd>→</kbd> | Move |
+| <kbd>T</kbd> | Tilt |
 
-Movement and fire keys drive the player-one input port. Separate player-two movement and fire inputs are not mapped,
-so use one-player mode for normal play.
+Both players use the same keys, as they take turns in a two-player game.
+
+### Record a video
+
+1. Click **Record**. The button stays pressed and the recording starts.
+2. Click **Record** again to stop. The **Record video** dialog opens.
+3. Choose an `.mp4` file and confirm. emuStudio saves the video in the background. If you cancel, the recording is
+   discarded.
+
+Closing the window also stops the recording and opens the dialog.
+
+The video has 224 × 256 pixels at any window size and about 59.5 frames per second. It includes the sound at the chosen
+**Volume**.
 
 ## Programming the display
 
 Programs draw by writing directly to byte memory and access the device's input, shift-register, and sound functions
 with the 8080 `IN` and `OUT` instructions. The device reserves CPU ports `1` through `5`; a port's read and write
-functions can differ.
+functions can differ. The following sections describe the memory layout, the ports, and the interrupts.
 
 ### Screen memory layout
 
@@ -77,7 +102,7 @@ address   = 2400h + x * 32 + (hardwareY / 8)   ; integer division
 mask      = 1 << (hardwareY & 7)
 ```
 
-To light one pixel without changing its neighbours, OR the byte with `mask`. To erase it, AND the byte with the
+To light one pixel without changing its neighbors, `OR` the byte with `mask`. To erase it, `AND` the byte with the
 8-bit complement of `mask`.
 
 | Pixel | Address | Mask |
@@ -87,37 +112,39 @@ To light one pixel without changing its neighbours, OR the byte with `mask`. To 
 | Upper-right `(223, 0)` | `3FFFh` | `80h` |
 | Lower-right `(223, 255)` | `3FE0h` | `01h` |
 
-There is no colour attribute memory. With `colorOverlay = true`, lit pixels are red in rows `0`–`63`, white in
-rows `64`–`183`, and green in rows `184`–`255`. With the overlay disabled, all lit pixels are white.
+There is no color attribute memory. With the default `color_overlay = true`, lit pixels are red in rows `0`–`63`, white in
+rows `64`–`183`, and green in rows `184`–`255`. With `color_overlay = false`, all lit pixels are white.
 
 ### I/O ports
 
 | Port | Read | Write |
 |:-----|:-----|:------|
-| `1` | Coin, start, fire, and movement inputs | Ignored |
-| `2` | Cabinet inputs, including tilt | Shift amount (low three bits) |
+| `1` | Coin, start buttons, and controls of player 1 | Ignored |
+| `2` | Tilt and controls of player 2 | Shift amount (low three bits) |
 | `3` | Shift-register result | Sound control 1 |
 | `4` | Returns zero | Shift data |
 | `5` | Returns zero | Sound control 2 |
 
-#### Keyboard input
+#### Controls input
 
-`IN 1` returns the following bits. Keyboard inputs are active high: a pressed key sets its bit and releasing the key
-clears it. Reading a port does not clear the inputs.
+`IN 1` and `IN 2` return the state of the controls. A held control sets its bit and a released control clears it. Reading a
+port does not change the state.
 
-| Bit | Mask | Meaning |
-|:----|:-----|:--------|
-| `0` | `01h` | Coin (**C**) |
-| `1` | `02h` | Start two-player game (**2**) |
-| `2` | `04h` | Start one-player game (**1**) |
-| `3` | `08h` | Always set |
-| `4` | `10h` | Fire (**Space**) |
-| `5` | `20h` | Move left (**Left**) |
-| `6` | `40h` | Move right (**Right**) |
-| `7` | `80h` | Always clear |
+| Bit | Mask | `IN 1` | `IN 2` |
+|:----|:-----|:-------|:-------|
+| `0` | `01h` | Coin (<kbd>C</kbd>) | Always clear |
+| `1` | `02h` | Start two-player game (<kbd>2</kbd>) | Always clear |
+| `2` | `04h` | Start one-player game (<kbd>1</kbd>) | Tilt (<kbd>T</kbd>) |
+| `3` | `08h` | Always set | Always clear |
+| `4` | `10h` | Fire (<kbd>Space</kbd>) | Fire (<kbd>Space</kbd>) |
+| `5` | `20h` | Move left (<kbd>←</kbd>) | Move left (<kbd>←</kbd>) |
+| `6` | `40h` | Move right (<kbd>→</kbd>) | Move right (<kbd>→</kbd>) |
+| `7` | `80h` | Always clear | Always clear |
 
-On `IN 2`, only bit 2 (`04h`) is mapped, for tilt (**T**). Other bits return zero; cabinet DIP switches and separate
-player-two movement/fire inputs are not implemented. For example, `IN 1` followed by `ANI 10h` tests whether Fire is held.
+The arcade game reads port 1 for player 1 and port 2 for player 2. The same keys drive both. Bits 0, 1, 3, and 7 of port 2
+belong to the DIP switches on the original board, which the device does not emulate.
+
+For example, `IN 1` followed by `ANI 10h` tests whether Fire is held.
 
 #### Hardware shift register
 
@@ -132,12 +159,12 @@ IN 3:  result   = (register >> (8 - amount)) & FFh
 ```
 
 Writing `AAh`, then `55h`, to port `4` leaves `55AAh` in the register. Selecting shift amount `2` makes `IN 3` return `56h`.
-Reading the result does not change the register. Reset clears both the register and shift amount.
+Reading the result does not change the register. **Reset emulation** clears both the register and the shift amount.
 
 #### Sound output
 
-`OUT 3` and `OUT 5` latch sound-control bits. In addition to enabling playback in the plugin settings, software must
-set bit 5 of port `3` to enable the emulated amplifier.
+`OUT 3` and `OUT 5` latch sound-control bits. Set bit 5 of port `3` first, because it enables the amplifier. The table
+lists the effect of each bit and its file in the [directory with sound samples](#configuration):
 
 | Bit | `OUT 3` | `OUT 5` |
 |:----|:--------|:--------|
@@ -150,89 +177,104 @@ set bit 5 of port `3` to enable the emulated amplifier.
 | `6`–`7` | Ignored | Ignored |
 
 One-shot effects trigger when their bit changes from 0 to 1 while the amplifier is enabled. Clear the bit before
-setting it again to replay an effect; repeatedly writing the same value does not retrigger it. Keep the other
+setting it again to replay an effect; repeatedly writing the same value does not restart it. Keep the other
 control bits when changing an effect. The UFO sample loops while port `3` bits 0 and 5 are both set.
-Clearing bit 0 stops the UFO loop; clearing bit 5 stops all sounds. Reset clears both sound latches and stops playback.
+Clearing bit 0 stops the UFO loop; clearing bit 5 stops all sounds. **Reset emulation** clears both sound latches and stops
+playback.
 
 For example, writing `20h`, then `22h`, then `20h` to port `3` enables sound, triggers a shot, and clears its trigger
 bit ready for another shot.
 
 ### Raster interrupts
 
-A frame clock alternates 8080 `RST 1` and `RST 2` interrupts at 120 half-frames per second and refreshes the display
-at approximately 60 Hz. Timing follows the host clock rather than cycle-exact scanlines. Interrupts also run during
-[headless automation]({{ site.baseurl }}/spaceinvaders/automation), where you can supply cabinet controls from a file.
+The device interrupts the CPU twice in each frame. Programs use the two interrupts to redraw the half of the screen that
+the beam is not drawing.
 
-`RST 1` enters the handler at `0008h`; `RST 2` enters the handler at `0010h`. Before enabling interrupts with `EI`,
-initialize a stack in writable RAM and install handlers at both vectors. A handler must preserve the registers it
-changes and return with `RET`; use `EI` before returning to allow subsequent interrupts.
+| Interrupt | Handler | Beam position | CPU cycles from the frame start |
+|:----------|:--------|:--------------|:--------------------------------|
+| `RST 1` | `0008h` | Line 96, near the middle of the screen | 12,288 |
+| `RST 2` | `0010h` | Line 224, the end of the visible picture | 28,672 |
 
-The arcade ROMs already supply these handlers. For your own handlers, use a separate computer configuration and
-remove the ROM images and write protection covering the vector addresses. A program that does not use interrupts
-can keep them disabled with `DI`; the display still refreshes.
+A frame has 262 lines of 128 CPU cycles, or 33,536 cycles. The window shows a new picture with every `RST 2`. At
+1996.8 kHz, this gives about 59.5 frames per second. The timing follows the CPU cycles, so a faster CPU also makes the game
+faster.
+
+Before you enable interrupts with `EI`, initialize a stack in RAM and install both handlers. A handler must preserve the
+registers it changes. Use `EI` before `RET` to allow the next interrupt.
+
+The arcade ROMs already contain these handlers. The bundled computer protects their addresses, so emuStudio refuses to load
+your own handlers there. To use them, copy `SpaceInvaders.toml` to a new file in `config/`, change its `name`, and in
+`[MEMORY.settings]` omit the ROM images and clear the protected ranges:
+
+```toml
+rom_starts = []
+rom_ends = []
+```
+
+A program that does not use interrupts can keep them disabled with `DI`; the picture is still updated.
 
 ## Configuration
 
-### Display settings
+<span id="display-settings"></span>
 
-On the **Emulator** tab, select `spaceinvaders-display` in the peripheral device list and click **Show settings...**.
-The settings panel is shown below:
+To change the settings, choose **Emulation → Settings...** and select **Space Invaders display**. The changes take effect
+when you open the computer next time.
 
-![Space Invaders display settings]({{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-settings.png){: style="max-width: 492px; width: 100%; height: auto;" }
+![Settings dialog with Space Invaders display selected, showing the colors, sound samples, and files for automation]({{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-settings.png){: style="max-width: 737px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Scale**. Set the display’s integer enlargement factor. |
-| <span class="circle">2</span> | **Color overlay**. Toggle the red and green arcade-screen bands. |
-| <span class="circle">3</span> | **Sound enabled**. Enable playback of the game’s sound samples. |
-| <span class="circle">4</span> | **Samples directory**. Enter the directory containing sound samples. |
-| <span class="circle">5</span> | **Browse**. Choose the samples directory. |
-| <span class="circle">6</span> | **Save**. Validate, save, and apply the display settings. Press Escape to discard edits. |
-
-| Setting | Description |
-|:--------|:------------|
-| **Scale** | Set an integer pixel scale of at least `1`. At `2`, the display area is 448 by 512 pixels. Saving resizes an open game window. |
-| **Color overlay** | Show red at the top, green at the bottom, and white in the middle. Clear this checkbox for white pixels on black. |
-| **Sound enabled** | Enable playback of the external sound samples. Clearing this checkbox stops playback. |
-| **Samples directory** | Enter the directory containing `0.wav` through `9.wav`. Relative paths are resolved from emuStudio's working directory. |
-| **Browse...** | Choose the sound samples directory. This updates the field; click **Save** to apply it. |
-| **Save** | Save all four settings, apply them immediately, and close the dialog. No restart is needed. Changing the samples directory reloads the sounds when sound is enabled. |
-
-Press **Esc** to close the dialog without saving. The scale must be a positive integer and the samples directory must be a nonempty, valid path. Invalid input keeps
-the dialog open so you can correct it. Sound samples are supplied by the user; choosing a directory does not download them.
-
-### Volume and recording
-
-In the display toolbar, click **Audio volume** to open the volume slider. Volume ranges from 0% to 100% and starts at 25%;
-it changes both playback and recorded sound. The slider value lasts for the current session.
-
-Click **Start video recording** to start capturing, then **Stop recording and save video** and choose an MP4 file.
-These names appear as toolbar tooltips. Canceling the save dialog
-discards the capture. Recording uses the native 224 by 256 pixel frame at 60 frames per second, with the selected color
-overlay and stereo sound from the active samples. Display scaling does not change the video dimensions. Encoding runs
-during capture; saving finishes the file in the background. Keep the display open until you stop and save:
-closing it discards an active recording.
+| <span class="circle">1</span> | **Plugin**. Select **Space Invaders display** under **Devices**. |
+| <span class="circle">2</span> | **Colors as on the cabinet**. Show the red and green strips of the cabinet. Clear it for white pixels only. |
+| <span class="circle">3</span> | **Directory with sound samples**. Choose the directory with your files `0.wav`–`9.wav`. |
+| <span class="circle">4</span> | **Controls held in automation**. Choose a file with controls for [automation]({{ site.baseurl }}/spaceinvaders/automation#hold-a-control). |
+| <span class="circle">5</span> | **Audio file**. Write the sound to a file instead of playing it. |
+| <span class="circle">6</span> | **Screen file**. Write the last picture to a file when emuStudio exits. |
+| <span class="circle">7</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
 
 <span id="configuration-file"></span>
 
-You can also edit the existing `[DEVICE.settings]` section in `SpaceInvaders.toml`, then close and reopen the virtual computer
-to apply changes made directly to the file.
+### Edit the configuration file
+
+The same settings are in the `settings` table of the device in `config/SpaceInvaders.toml`. Close the computer before you
+edit the file.
 
 ```toml
 [DEVICE.settings]
-scale = 2
-colorOverlay = true
-soundEnabled = true
-soundSamplesDirectory = "media/space-invaders/sounds"
+color_overlay = true
+sound_samples_directory = "space-invaders/sounds"
 ```
 
 | Setting | Default | Description |
 |:--------|:--------|:------------|
-| `scale` | `2` | Integer pixel scale, at least `1`. At `2`, the initial display area is 448 by 512 pixels. |
-| `colorOverlay` | `true` | Red and green bands over the monochrome image. Set to `false` for white pixels on black. |
-| `soundEnabled` | `true` in GUI, `false` headless | Enable playback of external sound samples. |
-| `soundSamplesDirectory` | `media/space-invaders/sounds` | Directory containing the sound samples `0.wav` through `9.wav`. |
+| `color_overlay` | `true` | Red pixels at the top, white in the middle, and green at the bottom. With `false`, all pixels are white. |
+| `sound_samples_directory` | `"space-invaders/sounds"` | Directory with the files `0.wav`–`9.wav`. A relative path starts in `media/`. |
+| `input_file` | None | File with controls held during automation, one name per line. Normal use ignores it. |
+| `audio_file` | None | `.wav` file which receives the sound. The sound is not played. |
+| `screen_file` | None | `.png` file which receives the last picture. |
 
-The display is already rotated into the upright arcade orientation. Sound effects use external WAV samples supplied
-by the user. Missing samples or an unavailable audio device leave emulation running with a warning in the log.
+Relative paths in the last three settings start in the directory where you run emuStudio.
+
+Missing samples or a missing audio device do not stop the emulation. emuStudio logs a warning and the affected sounds stay
+silent.
+
+### Update an older configuration
+
+emuStudio 0.52 renamed the settings of the display and the memory. Old names in the configuration file have no effect,
+and `--set` rejects them. If you keep your own copy of `SpaceInvaders.toml`, replace them:
+
+| Plugin | Old name | New name |
+|:-------|:---------|:---------|
+| Display | `colorOverlay` | `color_overlay` |
+| Display | `soundSamplesDirectory` | `sound_samples_directory`. Relative paths now start in `media/`. |
+| Display | `scale` | None. Resize the window. |
+| Display | `soundEnabled` | None. Choose **Volume** `0 %` for silence. |
+| Display | `controlsFileName` | `input_file` |
+| Display | `audioFileName` | `audio_file` |
+| Display | `screenFileName` | `screen_file` |
+| Memory | `imageName0`, `imageName1`, … | `images`, one list. Relative paths now start in `media/`. |
+| Memory | `imageAddress0`, `imageAddress1`, … | `image_addresses`, one list |
+| Memory | `imageBank0`, `imageBank1`, … | `image_banks`, one list |
+| Memory | `ROMfrom0`, `ROMto0`, … | `rom_starts` and `rom_ends`, two lists |
+| Memory | `memorySize`, `banksCount`, `commonBoundary` | `size_kb`, `banks`, `common_boundary`. The defaults suit this computer. |

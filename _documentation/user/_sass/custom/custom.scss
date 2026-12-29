@@ -104,3 +104,72 @@ table.control-list.screenshot-controls {
         height: 1.45em;
     }
 }
+
+// Lets a schema wider than the text column use the free space to the right of it.
+.main-content img.wide-schema {
+    display: block;
+    width: var(--schema-width);
+    max-width: 100%;
+    height: auto;
+
+    @include mq(lg) {
+        // Distance from the sidebar to the window edge, less the page padding and the scrollbar.
+        max-width: calc(50vw + #{($content-width - $nav-width) * 0.5 - $gutter-spacing * 2 - $sp-2});
+    }
+}
+
+.software-picker {
+    display: grid;
+    gap: $sp-1;
+    max-width: 32rem;
+    margin: $sp-5 0;
+
+    label {
+        color: $body-heading-color;
+        font-weight: 500;
+    }
+
+    select {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: $sp-2 $sp-3;
+        border: $border $grey-dk-000;
+        border-radius: $border-radius;
+        background-color: $body-background-color;
+        color: $body-heading-color;
+        font: inherit;
+        text-overflow: ellipsis;
+        cursor: pointer;
+
+        &:not(:last-child) {
+            margin-bottom: $sp-3;
+        }
+
+        &:hover:not(:disabled) {
+            border-color: $link-color;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $link-color;
+            outline-offset: 2px;
+        }
+
+        &:disabled {
+            border-color: $border-color;
+            background-color: $grey-lt-000;
+            color: $body-text-color;
+            cursor: not-allowed;
+        }
+    }
+
+    @include mq(sm) {
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: $sp-3 $sp-4;
+        align-items: center;
+
+        select:not(:last-child) {
+            margin-bottom: 0;
+        }
+    }
+}

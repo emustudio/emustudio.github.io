@@ -10,74 +10,113 @@ permalink: /altair8800/88-hdsk
 
 # Altair hard-disk controllers
 
-The `88-hdsk` plugin supports the SIMH Altair HDSK extension (default) and a MITS controller behind 88-4PIO.
-The following port protocol describes SIMH mode. HDSK is a synthetic host-backed block device for SIMH
-software, not a physical MITS multi-port controller. It uses port `FDh` and transfers sector data directly between a
-disk image and guest memory.
+The `88-hdsk` plugin connects hard disks to the Altair 8800. A disk is an image file on your computer. This page describes
+the two emulated controllers, work with images and CP/M files, programming, and settings.
+
+The controllers suit different software:
+
+- The **SIMH** controller is a simple block device of the SIMH AltairZ80 emulator. No such hardware existed. It has 16
+  drives, and it copies whole sectors between an image and the memory through one CPU port, `FDh`. Use it for CP/M
+  disks made for AltairZ80.
+- The **MITS** controller emulates the real hard disk from MITS. It has four drives, each with a removable and a fixed
+  disk, and it is connected through the [88-4PIO]({{ site.baseurl }}/altair8800/88-pio) board. Use it for original
+  software, such as Altair Hard Disk BASIC.
+
+The bundled computers use the MITS controller. A newly added plugin uses the SIMH controller.
+
+![Original MITS Altair hard-disk controller in its blue cabinet, with a key switch and AC and DC power indicators]({{ site.baseurl }}/assets/altair8800/88-hdsk-controller.jpg){: style="max-width: 640px; width: 100%;" }
+
+*MITS hard-disk controller, the device that the MITS mode emulates. Photo from the [deramp.com hardware archive][hardware-photos]{:target="_blank"}.*
 
 ## Original manuals
 
-- [MITS hard-disk installation and operating manuals](https://altairclone.com/altair_manuals.htm)
-- [Datakeeper controller and Pertec drive photographs](https://deramp.com/downloads/mfe_archive/010-S100%20Computers%20and%20Boards/00-MITS/30-Disk%20Storage%20Devices/25-88-HDSK%20Hard%20Disk/Images/)
-- [SIMH AltairZ80 hardware reference](https://schorn.ch/altair.html)
+- [MITS hard-disk installation and operating manuals](https://altairclone.com/altair_manuals.htm){:target="_blank"}
+- [Datakeeper controller and Pertec drive photographs][hardware-photos]{:target="_blank"}
+- [SIMH AltairZ80 hardware reference](https://schorn.ch/altair.html){:target="_blank"}
 
 <span id="open-and-use-the-device"></span>
 
 ## 88-HDSK Window
 
-In **Emulator → Peripheral devices**, select `88-hdsk` and choose **Show device…**. In SIMH mode, the window shows sixteen drives:
+In **Emulator → Peripheral devices**, select **Altair HDSK** and choose **Show device...**. The left side lists the
+drives. The right side shows the geometry and the CP/M files of the selected drive. The drives depend on the controller.
 
-![SIMH HDSK window with numbered disk selection, status, geometry and mounted image]({{ site.baseurl }}/assets/altair8800/88-hdsk-gui.png){: style="max-width: 611px; width: 100%; height: auto;" }
+The SIMH controller has 16 drives, named A to P. You can change the geometry of each one.
 
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Drive selector**. Choose a SIMH disk or a MITS removable/fixed platter to inspect. |
-| <span class="circle">2</span> | **Activity**. Inspect controller status and the most recent command. |
-| <span class="circle">3</span> | **Geometry and position**. Read the selected disk’s parameters and current position. |
-| <span class="circle">4</span> | **Mounted image**. Read the path and protection state of the selected image. |
-
-MITS mode shows four units, each with a removable (`R`) and fixed (`F`) platter:
-
-![MITS HDSK window with numbered platter selection, activity and fixed geometry]({{ site.baseurl }}/assets/altair8800/88-hdsk-mits-gui.png){: style="max-width: 660px; width: 100%; height: auto;" }
+![Hard-disk window with the SIMH controller, a mounted image, its geometry and CP/M files]({{ site.baseurl }}/assets/altair8800/88-hdsk-gui.png){: style="max-width: 827px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Drive selector**. Choose a SIMH disk or a MITS removable/fixed platter to inspect. |
-| <span class="circle">2</span> | **Activity**. Inspect controller status and the most recent command. |
-| <span class="circle">3</span> | **Geometry and position**. Read the selected disk’s parameters and current position. |
-| <span class="circle">4</span> | **Mounted image**. Read the path and protection state of the selected image. |
+| <span class="circle">1</span> | **Toolbar**. **Mount...** inserts an image into the selected drive, **Unmount** removes it. **New image...** creates an empty disk, and **New CP/M image...** creates a disk with an empty CP/M file system. |
+| <span class="circle">2</span> | **Drives A–P**. Select a drive to see its details. With **Write protect** checked, the computer gets an error when it writes to the disk. |
+| <span class="circle">3</span> | **Geometry**. Set the sector size and sectors per track. The change takes effect at once. The number of tracks follows from the size of the image. |
+| <span class="circle">4</span> | **CP/M files**. Read the directory of the disk with the user area of each file. |
+| <span class="circle">5</span> | **File buttons**. [Copy files](#copy-cpm-files) between the image and your computer, or delete them. |
+| <span class="circle">6</span> | **Last operation**. See the drive, track, and sector that the computer read or wrote last. |
+| <span class="circle">7</span> | **Always on top**. Keep the window above the other windows. |
+
+{: .note}
+These letters are not the CP/M drive letters. For example, CP/M 2.2 for AltairZ80 uses A: to H: for floppy disks, so
+hard-disk drive A is I: in CP/M.
+
+### MITS drives
+
+The MITS controller has four drives, numbered 0 to 3. Each has a **removable** and a **fixed** disk with its own image. The
+geometry cannot change.
+
+![Hard-disk window with the MITS controller and an image in the removable disk of drive 0]({{ site.baseurl }}/assets/altair8800/88-hdsk-mits-gui.png){: style="max-width: 909px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Toolbar**. **Mount...** inserts an image into the selected drive, **Unmount** removes it. **New image...** creates an empty disk, and **New CP/M image...** creates a disk with an empty CP/M file system. |
+| <span class="circle">2</span> | **Drives 0–3**. Select the removable or fixed disk of a drive. With **Write protect** checked, the computer gets an error when it writes to the disk. |
+| <span class="circle">3</span> | **Geometry**. Read the heads, sector size, sectors per track, and tracks of the disk. |
+| <span class="circle">4</span> | **CP/M files**. Read the directory of the disk with the user area of each file. |
+| <span class="circle">5</span> | **File buttons**. [Copy files](#copy-cpm-files) between the image and your computer, or delete them. |
+| <span class="circle">6</span> | **Last operation**. Read the last command of the controller, its unit and buffer, and the resulting status. |
+| <span class="circle">7</span> | **Always on top**. Keep the window above the other windows. |
+
+### Mount a disk image {#images-and-geometry}
+
+1. Make a copy of the image if you want to keep the original. The computer writes directly to the mounted file.
+2. Select a drive and click **Mount...**, or double-click the drive, and choose the image. Its name appears in the
+   **Image** column.
+3. With the SIMH controller, check **Sector size** and **Sectors per track**. Most AltairZ80 images use the default
+   values, 128 bytes and 32 sectors. With the MITS controller, the image must have exactly 4,988,928 bytes.
+
+emuStudio saves the mounted images, their geometry, and write protection in the computer settings, and mounts them again
+when you open the computer.
 
 ## Copy CP/M files
 
-Select a mounted image in the **88-HDSK** window. In **CP/M files**, select the format that matches the guest.
+The window can read and write files in a CP/M file system, so you can move programs and texts to the Altair without
+a terminal transfer. Each controller supports one disk format:
 
-| Format | Image geometry | Guest |
+| Controller | Format | Example of a system |
 |---|---|---|
-| **MITS CP/M 2.2** | 4,988,928 bytes, 406 cylinders, two surfaces, 24 sectors per surface per cylinder, 256 bytes per sector | [Mike Douglas's 88-HDSK CP/M 2.2](https://deramp.com/downloads/altair/software/hard_disk/CPM/) |
-| **SIMH CP/M 2.2 (8 MiB)** | 8 MiB, 2,048 tracks, 32 sectors per track, 128 bytes per sector | [AltairZ80 CP/M 2.2](https://schorn.ch/altair_4.php) |
+| SIMH | 8 MiB: 2,048 tracks, 32 sectors, 128 bytes in a sector | [CP/M 2.2 for AltairZ80][simh-cpm]{:target="_blank"} |
+| MITS | 4,988,928 bytes: 406 tracks, two sides, 24 sectors, 256 bytes in a sector | [CP/M 2.2 for the 88-HDSK by Mike Douglas][mits-cpm]{:target="_blank"} |
 
-![88-HDSK CP/M file list with two files selected and the refresh, download, upload, and delete toolbar]({{ site.baseurl }}/assets/altair8800/88-hdsk-cpm-files.png){: loading="lazy" }
+To copy files from your computer to CP/M:
 
-The list shows each file's CP/M user area. Use Ctrl+Click or Shift+Click to select multiple files.
+1. Pause the emulation at the CP/M prompt, so the computer does not write to the disk at the same time.
+2. Select the drive and click **Upload...**. For a new data disk, click **New CP/M image...** first.
+3. Choose one or more files with 8.3 names, such as `HELLO.TXT`. They appear in the list in user area 0. If a
+   file with the same name is on the disk, or the files do not fit, nothing is copied.
+4. Run the emulation again and press <kbd>Ctrl</kbd>+<kbd>C</kbd> at the prompt. CP/M reads the directory again.
+5. Use the file. For example, `TYPE I:HELLO.TXT` prints it from the first drive in CP/M 2.2 for AltairZ80.
 
-| Toolbar action | What it does |
-|---|---|
-| **Refresh CP/M files** | Read the mounted image again after the guest changes the directory. |
-| **Download selected files** | Copy the selection to a host folder. Files from user area 0 go directly into the folder. Other files go into a folder named for their user area, such as `user-1`. Existing host files are kept. |
-| **Upload files from host** | Choose one or more files with CP/M 8.3 names. Uploads go to user area 0 and keep any existing file with the same name. |
-| **Delete selected files** | Delete the selected files from their listed user areas after confirmation. |
+The other buttons work with the selected files. **Download...** copies them to a directory of your computer and
+**Delete** removes them after you confirm. Hold <kbd>Ctrl</kbd> or <kbd>Shift</kbd> to select more files. Downloaded files
+from other user areas go to subdirectories, for example `user-3`, and existing files are never overwritten. After CP/M
+changes the disk, click **Refresh** to read the directory again.
 
-To upload or delete, pause the CPU at the CP/M prompt. Resume and warm boot CP/M with Ctrl+C before using the changed disk in the guest. Read-only mounts allow browsing and downloading.
+## Program the SIMH controller {#command-packet}
 
-To start with an empty CP/M disk, open **Show settings…**, select a drive or platter, and click **Create CP/M image**. In SIMH mode, set the drive to 32 sectors per track and 128 bytes per sector first. Click **Save** to mount the new image, then select its format in **CP/M files**.
-
-For example, after uploading `HELLO.TXT`, use `TYPE B:HELLO.TXT` when the MITS guest uses the fixed platter as drive B:. With the standard SIMH CP/M 2.2 guest, the first 88-HDSK image is drive I:, so use `TYPE I:HELLO.TXT`.
-
-## Command packet
-
-Write one command byte followed by its packet bytes to port `FDh`. Read the same port for the command result.
+A program controls the SIMH hard disk through one CPU port, `FDh`. It writes a command and its parameters to the port and
+reads the result from the same port. The commands are described first, then an [example](#read-example) reads a sector.
 
 |---
 | Command | Operation
@@ -88,17 +127,24 @@ Write one command byte followed by its packet bytes to port `FDh`. Read the same
 |`04h` | Return drive parameters
 |---
 
-Read and write use a seven-byte packet: command, drive number, sector number, 16-bit little-endian track number, and
-16-bit little-endian DMA address. Drive, sector, and track numbers are zero-based. The transfer happens on the first
-`IN FDh` **after all six parameter bytes have been written**. It returns `00h` on success or `01h` if the drive is
-unattached, memory is unavailable, or an I/O operation fails. A further `OUT` before that result read discards the
-completed packet.
+### Read or write a sector
 
-The controller normalizes a drive number outside 0–15 to drive 0, an out-of-range sector to sector 0, and an
-out-of-range track to track 0. DMA addresses wrap modulo the memory size. These cases do not automatically return an
-error, so validate the packet in guest software. Memory ROM protections still apply to reads into guest memory.
+Read and write use a packet of seven bytes: command, drive number, sector number, 16-bit little-endian track number, and
+16-bit little-endian DMA address. All numbers start at 0. The transfer happens when the program
+**reads the port after it wrote all seven bytes**. The result is `00h` on success, or `01h` if the drive is empty, the
+image is write-protected, or the file cannot be used. If the program writes another byte instead of reading the result,
+the controller forgets the packet.
 
-For command `04h`, write the drive number next, then read **19 bytes** from `FDh`. The returned parameter block is:
+The controller does not report wrong numbers. It uses drive 0, sector 0, or track 0 instead of a number that is too high,
+so check the values in your program. An address above `FFFFh` continues at `0000h`. Reading into ROM changes nothing.
+
+A sector beyond the end of the image file reads as `E5h` bytes, the content of an empty CP/M disk. Writing such a sector
+extends the file. An empty image has 2,048 tracks.
+
+### Get drive parameters
+
+Write the command `04h` and the drive number, then read 19 bytes from the port. Most of them are the CP/M disk parameter
+block, so a BIOS can use them directly.
 
 |---
 | Byte offsets | Field | Meaning
@@ -117,24 +163,13 @@ For command `04h`, write the drive number next, then read **19 bytes** from `FDh
 | 17–18 | Sector size | Physical sector size in bytes, little-endian
 |---
 
-A controller reset discards the pending packet; it keeps mounted images and their geometry.
+A controller reset discards an unfinished packet. Mounted images and their geometry stay.
 
-## Images and geometry
+### Read example
 
-Up to 16 raw images can be mounted. Default geometry is 32 sectors per track and 128 bytes per sector. An empty
-or unattached image reports 2,048 tracks (8 MiB at the default geometry); a nonempty image derives its track count
-from its length, rounded up to a whole track and capped at 65,536 tracks. Each drive can instead use a power-of-two sector size from 128 through 1,024 bytes and 1 through 255 sectors
-per track. Reads beyond a short image return `E5h`, matching empty CP/M media.
+This program reads sector 0 of track 0 from drive A to the address `2000h` and leaves the result in the register A:
 
-Use **Show settings...** to mount, create, or eject images and set their startup geometry. The device window's
-**Apply geometry** button changes geometry for the current session. The plugin setting keys are `imageN`,
-`sectorSizeN`, and `sectorsPerTrackN`, where `N` is the zero-based drive number.
-
-## Read example
-
-This 8080 program reads drive 0, track 0, sector 0 into guest address `2000h` and leaves the status in A:
-
-```
+```asm
 mvi a, 2
 out 0FDh
 xra a
@@ -149,91 +184,77 @@ in 0FDh      ; execute transfer and read status
 hlt
 ```
 
-Mount an image first and ensure the destination is writable memory with room for one physical sector.
+Mount an image to drive A before you run it. When the program halts, A is 0 and the
+[memory window]({{ site.baseurl }}/altair8800/byte-mem) shows the sector at `2000h`.
 
 ## MITS hard-disk mode
 
-Set `controllerType = "MITS"` and connect the controller to an [`88-pio`]({{ site.baseurl }}/altair8800/88-pio)
-configured as `boardType = "88-4PIO"` with at least two PIAs. Communication uses four PIA channels and handshake lines;
-the controller does not attach directly to `FDh` or use the SIMH command packet above. Use guest software written for
-the MITS hard-disk interface.
+The MITS controller does not use the port `FDh` or the packets above. A program talks to it through the
+[88-4PIO]({{ site.baseurl }}/altair8800/88-pio) board, which needs at least two PIAs. It writes commands to the
+controller and exchanges data through four buffers of 256 bytes: the controller reads a sector into a buffer, and the
+program then copies the buffer through the parallel port. Use software written for the MITS hard disk, for example
+[Altair Hard Disk BASIC]({{ site.baseurl }}/altair8800/software).
 
-MITS mode accepts `image0` through `image7`, with optional `readOnly0` through `readOnly7` (default `false`). Each image
-must already exist and contain exactly **4,988,928 bytes**: 406 cylinders, two surfaces, 24 sectors per surface and
-256 bytes per sector. The GUI can create an image of this size. `sectorSizeN` and `sectorsPerTrackN` apply only to SIMH
-mode. Mounted image writes change the host file directly.
+Reset clears the state of the controller. The images stay mounted.
 
-The controller stages transfers through four 256-byte buffers and implements seek, sector read/write, buffer
-transfers, interface-register access and formatting. Reset clears the controller state while retaining mounted media.
-The device window shows the selected unit and activity; the settings dialog controls startup images and write protection.
+To use the MITS controller in your own computer:
+
+1. Add `88-hdsk` and `88-pio` to the computer schema and connect them. Connect `88-pio` to the CPU.
+2. In **Emulation → Settings...**, set **Board** of MITS 88-PIO to `88-4PIO` and **Controller** of Altair HDSK to `MITS`.
+3. Open the computer again. The device window shows drives 0 to 3.
+
+### Use the SIMH controller
+
+The bundled computers have the MITS controller. CP/M disks made for AltairZ80 need the SIMH one:
+
+1. Open the [computer schema]({{ site.baseurl }}/application/computer-schema) of the Altair.
+2. Select `88-hdsk` and set **Controller** to `SIMH` in the **Settings** table.
+3. Delete the connection between `88-hdsk` and `88-pio`. Connect `88-hdsk` to the CPU and to the memory.
+4. Save the schema and open the computer. The 88-HDSK window shows drives A to P.
 
 ## Configuration
 
-### Settings dialog
+Mount images in the [device window](#images-and-geometry). To change the controller or the images mounted at start, choose
+**Emulation → Settings...** and select **Altair HDSK**. The changes take effect when you open the computer next time.
 
-Select `88-hdsk` in the device list and click **Show settings...**.
-
-### SIMH drive settings
-
-![SIMH HDSK drive settings with numbered drive selection, image, media actions, parameters and Save]({{ site.baseurl }}/assets/altair8800/88-hdsk-settings-drive-settings.png){: style="max-width: 643px; width: 100%; height: auto;" }
+![Settings dialog with Altair HDSK selected, showing the controller, disk images and write protection]({{ site.baseurl }}/assets/altair8800/88-hdsk-settings.png){: style="max-width: 737px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Drive selector**. Choose a SIMH drive or a MITS unit’s removable (**R**) or fixed (**F**) platter. |
-| <span class="circle">2</span> | **Image**. Enter the disk-image path. |
-| <span class="circle">3</span> | **Browse**. Choose an existing disk image. |
-| <span class="circle">4</span> | **Create**. Create an image for the selected drive. |
-| <span class="circle">5</span> | **Unmount**. Remove the selected image when saving. |
-| <span class="circle">6</span> | **Unmount all**. Remove all controller images when saving. |
-| <span class="circle">7</span> | **Read-only**. Prevent writes to the selected image. |
-| <span class="circle">8</span> | **Sectors per track**. Set SIMH geometry; MITS geometry is fixed. |
-| <span class="circle">9</span> | **Sector size**. Set SIMH sector size; MITS uses 256-byte sectors. |
-| <span class="circle">10</span> | **Set default**. Restore the standard geometry where editable. |
-| <span class="circle">11</span> | **Save**. Apply and save the selected images and geometry. |
+| <span class="circle">1</span> | **Plugin**. Select **Altair HDSK** under **Devices**. |
+| <span class="circle">2</span> | **Controller**. Choose `SIMH` or `MITS`. The controllers need different connections in the computer schema. |
+| <span class="circle">3</span> | **Disk images mounted at start**. Select a drive and click **Edit...** to set its image, or **Clear** to leave the drive empty. Each row shows the SIMH drive and the MITS disk. |
+| <span class="circle">4</span> | **Write-protected drives**. Set the protection of each drive the same way. |
+| <span class="circle">5</span> | **Save**. Save the settings to the computer configuration file. |
 
-### MITS drive settings
+Scroll down for the sector sizes and sectors per track of SIMH drives.
 
-![MITS HDSK drive settings with numbered platter selection, read-only protection and fixed parameters]({{ site.baseurl }}/assets/altair8800/88-hdsk-mits-settings-drive-settings.png){: style="max-width: 707px; width: 100%; height: auto;" }
+### Configuration file
 
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Drive selector**. Choose a SIMH drive or a MITS unit’s removable (**R**) or fixed (**F**) platter. |
-| <span class="circle">2</span> | **Image**. Enter the disk-image path. |
-| <span class="circle">3</span> | **Browse**. Choose an existing disk image. |
-| <span class="circle">4</span> | **Create**. Create an image for the selected drive. |
-| <span class="circle">5</span> | **Unmount**. Remove the selected image when saving. |
-| <span class="circle">6</span> | **Unmount all**. Remove all controller images when saving. |
-| <span class="circle">7</span> | **Read-only**. Prevent writes to the selected image. |
-| <span class="circle">8</span> | **Sectors per track**. Set SIMH geometry; MITS geometry is fixed. |
-| <span class="circle">9</span> | **Sector size**. Set SIMH sector size; MITS uses 256-byte sectors. |
-| <span class="circle">10</span> | **Set default**. Restore the standard geometry where editable. |
-| <span class="circle">11</span> | **Save**. Apply and save the selected images and geometry. |
-
-### Controller selection
-
-![HDSK controller settings with numbered controller model and connection requirements]({{ site.baseurl }}/assets/altair8800/88-hdsk-settings-controller.png){: style="max-width: 643px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Controller**. Select the SIMH interface or the MITS controller behind 88-4PIO. The two models need different connections. |
-| <span class="circle">2</span> | **Save**. Save the model selection; reopen the virtual computer to initialize the selected controller. |
-
-<span id="configuration-file"></span>
-
-Set these keys in the existing `[DEVICE.settings]` table for `88-hdsk` in the computer config file.
+The same settings are in the `settings` table of the device in the computer configuration file.
 
 |---
-| Key | Default | Values | Meaning
+|Name | Default value | Valid values | Description
 |-|-|-|-
-| `controllerType` | `"SIMH"` | `"SIMH"`, `"MITS"` | Controller model; requires matching schema connections and reopening the virtual computer |
-| `image0` … `image15` | Omitted (drive unmounted) | File path | Startup image: SIMH uses drives 0–15 and creates missing files; MITS uses platter slots 0–7 and requires an existing image of exactly 4,988,928 bytes
-| `sectorSize0` … `sectorSize15` | 128 | 128, 256, 512, 1024 | Physical sector size in bytes; SIMH only
-| `sectorsPerTrack0` … `sectorsPerTrack15` | 32 | 1–255 | Physical sectors per track; SIMH only
-| `readOnly0` … `readOnly15` | `false` | `true`, `false` | Write protection for SIMH drives 0–15 or MITS platter slots 0–7
+|`controller_type` | `"SIMH"` | `"SIMH"`, `"MITS"` | Emulated controller. The bundled computers use `"MITS"`.
+|`images` | empty | List of up to 16 paths | Images mounted when the computer opens. An empty path leaves the drive empty. Relative paths start in the `media/` directory of emuStudio.
+|`read_only` | empty | List of up to 16 `true`/`false` values | Write protection of drives. A missing item means `false`.
+|`sector_sizes` | empty | List of up to 16 numbers: 128, 256, 512, 1024 | Bytes in a sector (`SIMH` only). A missing item or 0 means 128.
+|`sectors_per_track` | empty | List of up to 16 numbers, 1–255 | Sectors in a track (`SIMH` only). A missing item or 0 means 32.
 |---
 
-Relative paths resolve against the host working directory. GUI mounts apply to the current session. Use the settings dialog or edit the computer configuration for
-startup persistence. In SIMH mode, the CPU port is fixed at `FDh`. Writes modify the mounted file directly and may extend it.
+The order of SIMH items is A to P. The order of MITS items is drive 0 removable, drive 0 fixed, drive 1 removable, and so
+on, up to 8 items. For example, these settings mount both disks of drive 0:
+
+```toml
+[DEVICE.settings]
+controller_type = "MITS"
+images = ["disks/system.dsk", "disks/data.dsk"]
+```
+
+If an image cannot be mounted at start, emuStudio shows an error and leaves the drive empty.
+
+[mits-cpm]: https://deramp.com/downloads/altair/software/hard_disk/CPM/
+[simh-cpm]: https://schorn.ch/altair_4.php
+[hardware-photos]: https://deramp.com/downloads/mfe_archive/010-S100%20Computers%20and%20Boards/00-MITS/30-Disk%20Storage%20Devices/25-88-HDSK%20Hard%20Disk/Images/

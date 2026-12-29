@@ -8,23 +8,21 @@ permalink: /zxspectrum/zxspectrum-bus
 
 {% include analytics.html category="ZXSpectrum" %}
 
-# Spectrum Bus
+# ZX Spectrum bus
 
-The Spectrum Bus (`zxspectrum-bus`) sits between the Z80 CPU, the operating memory, and the other devices. It turns
-one plugin into any of the 14 bundled Spectrum models: the `model` setting selects the memory map, the timing, and
-the ports the bus decodes. The bus provides:
+The ZX Spectrum bus (`zxspectrum-bus`) connects the Z80 CPU, the operating memory, and the other devices. One setting,
+`model`, turns it into any of the 14 bundled Spectrum models. This page describes the timing, the waiting of the CPU, the
+ports, and the settings. The bus provides:
 
-- **ROM and RAM banking.** Up to four 16 KiB ROMs and eight 16 KiB RAM banks, with the 128K, Amstrad, Timex, and
-  Didaktik paging schemes.
-- **Model timing.** Frame length, interrupt length, and the first contended T-state for PAL, NTSC, 128K, Amstrad,
-  Timex, and Pentagon machines.
-- **Memory and I/O contention.** The CPU waits while the ULA reads screen memory, as on the original hardware.
-- **Floating bus.** Reads from unused ports return the byte the ULA is fetching, on the models that have this effect.
-- **I/O dispatch.** Every device sees the full 16-bit port address. Reads from overlapping devices combine with a
-  bitwise AND.
-- **Built-in joystick ports.** The Timex, Pentagon, and Didaktik joystick interfaces.
+- **ROM and RAM paging**. Up to four 16 KiB ROM pages and eight 16 KiB RAM banks, with the paging of the 128K, Amstrad,
+  Timex, Pentagon, and Didaktik models.
+- **Timing of the model**. The length of the frame, the line, and the interrupt.
+- **Memory and I/O contention**. The CPU waits while the ULA reads the screen memory.
+- **Floating bus and snow**. Side effects of the original ULA, on the models which have them.
+- **I/O ports**. Several devices can share a port, and each of them gets the whole 16-bit address.
+- **Built-in joystick ports**. The joysticks of the Timex, Pentagon, and Didaktik.
 
-The bus doesn't emulate the printer, RS-232, or MIDI ports of the 128K models.
+The bus does not emulate the printer, RS-232, and MIDI ports of the 128K models. It has no window.
 
 ![Original ZX Spectrum printed circuit board]({{ site.baseurl }}/assets/zxspectrum/spectrum-motherboard.jpg)
 
@@ -38,8 +36,8 @@ The bus doesn't emulate the printer, RS-232, or MIDI ports of the 128K models.
 
 ## Frame timing
 
-Each model belongs to one of six timing profiles. A profile fixes the number of raster lines around the
-192-line display, the length of each line, and the length of the frame interrupt:
+Programs with border effects and music depend on exact timing. Each model has one of six timings, which set the number of
+lines around the 192 lines of the picture, the length of a line, and the length of the frame:
 
 | Timing | Models | Lines before / after display | T-states per line | Frame (lines / T-states) | Frames per second |
 |---|---|---|---|---|---|
@@ -50,8 +48,14 @@ Each model belongs to one of six timing profiles. A profile fixes the number of 
 | Timex | TC2048 | 64 / 56 | 224 | 312 / 69,888 | 50.08 |
 | Pentagon | Pentagon 128K | 80 / 48 | 224 | 320 / 71,680 | 50.00 |
 
-The frame rate assumes the CPU clock that each bundled computer config file sets. See
+The frame rate assumes the CPU clock from the bundled configuration files. See
 [Clock and bus timing]({{ site.baseurl }}/zxspectrum/z80-cpu#clock-and-bus-timing).
+
+### Early and late timing
+
+Two machines of the same model can differ by one T-state: the "late" ULA reads the screen one T-state later after the
+interrupt than the "early" one. The 128K and +2 use the late timing and the other models the early one. To emulate the other
+variant, change the setting [Timing of the ULA](#configuration).
 
 ## Interrupts
 
@@ -80,11 +84,14 @@ RAM waits. This wait is called *contention*. The contended RAM depends on the mo
 | Timex TC2048 | `0x4000`–`0x7FFF`, except 8 KiB chunks mapped to EXROM or DOCK |
 | Pentagon 128K | None |
 
-Contention applies only during the 192 display lines. In each line, the first 128 T-states repeat an 8-T-state delay
-pattern 16 times. The remaining T-states cover the border and retrace and have no contention. The Sinclair and
-Timex profiles use the pattern **6, 5, 4, 3, 2, 1, 0, 0**. The Amstrad profile uses **7, 6, 5, 4, 3, 2, 1, 0**.
+Contention applies only during the 192 display lines. In each line, a pattern of 8 delays repeats 16 times. The rest of the
+line is the border and the retrace, without contention. The pattern depends on the ULA:
 
-On the PAL 48K, the pattern starts at T-state 14335 after the frame interrupt:
+- The Sinclair and Timex models use **6, 5, 4, 3, 2, 1, 0, 0**. The CPU also waits in cycles that only hold a contended
+  address on the address bus.
+- The Amstrad models use **1, 0, 7, 6, 5, 4, 3, 2**. Only real reads and writes of the memory wait.
+
+On the PAL 48K with the early timing, the pattern starts at T-state 14335 after the frame interrupt:
 
 {:.code-example}
 ```
@@ -102,7 +109,8 @@ T-state    Delay
 ...
 ```
 
-The other profiles start contention at these T-states: NTSC 8959, 128K 14361, Amstrad 14364, and Timex 14320.
+The other timings start the contention at these T-states: NTSC 8959, 128K 14361, Amstrad 14361, and Timex 14320. The late
+timing adds one T-state, also on the 128K and +2, where it is the default.
 
 ## I/O port contention
 
@@ -128,12 +136,12 @@ of T-states.
 
 The bus passes each port access to every connected device, with the full 16-bit address. Each device decides which
 addresses it answers. The ULA answers the even ports, or only low byte `0xFE` on the Timex and Pentagon. The AY chip
-answers its [configured ports]({{ site.baseurl }}/zxspectrum/audio-ay3_8910-chip#configure-ay-ports). The
+answers [ports set by the model]({{ site.baseurl }}/zxspectrum/audio-ay3_8910-chip#configure-ay-ports). The
 [Kempston joystick]({{ site.baseurl }}/zxspectrum/kempston-joystick) answers reads of every port whose low byte is
 `0x1F`.
 
 When several devices answer, writes reach all of them and reads combine with bitwise AND. For example, `0xC000`
-matches the ULA and the default AY register-select port. If they return `0xBF` and `0xE5`, the CPU reads `0xA5`.
+matches the ULA and the AY port that selects a register. If they return `0xBF` and `0xE5`, the CPU reads `0xA5`.
 
 The bus itself decodes the paging and built-in joystick ports:
 
@@ -150,11 +158,15 @@ The bus itself decodes the paging and built-in joystick ports:
 [Map memory on each model]({{ site.baseurl }}/zxspectrum/models#map-memory-on-each-model) explains the bits of each
 paging port.
 
+{: .note }
+On the 128K and +2, a *read* of port `0x7FFD` also pages the memory, with the byte that is on the bus at that moment. The
+real machines do the same.
+
 ## Floating bus
 
-A port that no device answers returns the byte on the data bus at that moment. On the Sinclair 48K and 128K models,
-the ULA drives the bus while it fetches screen bytes, so the read returns a bitmap or attribute byte. Outside the
-fetch window, the bus is undriven and returns `0xFF`. The Amstrad, Timex, and Pentagon profiles always return `0xFF`.
+A port that no device answers returns the byte on the data bus at that moment. On the Sinclair 48K and 128K models, the
++2, and the Didaktik Gama ’89, the ULA drives the bus while it fetches screen bytes, so the read returns a bitmap or
+attribute byte. At other times the read returns `0xFF`. The Amstrad, Timex, and Pentagon models always return `0xFF`.
 
 During each display line, the ULA fetches in groups of 8 T-states. The first group starts 3 T-states after the
 line's first contended T-state:
@@ -169,30 +181,63 @@ line's first contended T-state:
 | 4–7 | `0xFF` (no fetch)
 |---
 
+## Snow effect
+
+The Z80 puts register `I` on the address bus when it refreshes the memory. If `I` points to the contended memory, the ULA
+reads some bytes of the screen from a wrong address, and the picture shows random dots, called *snow*. The bus emulates
+this effect on the Sinclair models and the +2. The Amstrad, Timex, Pentagon, and Didaktik models do not have it.
+
+A program avoids snow when it keeps `I` out of `0x40`–`0x7F`. On the 128K and +2, it must also avoid `0xC0`–`0xFF` while an
+odd RAM bank is paged in.
+
 ## Configuration
 
 <span id="set-rom-paths"></span>
 
-The bus reads the model and the ROM files from the computer config file. To change the ROM files, open
-**Edit computer**, select **Spectrum Bus**, and choose a file for each **ROM** row.
-[Choose ROM files in the computer editor]({{ site.baseurl }}/zxspectrum/models#choose-rom-files-in-the-computer-editor)
-walks through the steps.
+The settings choose the model, its ROM files, and the timing of the ULA. The bundled computers have the right model, so
+usually you set only the ROM files. To change the settings, choose **Emulation → Settings...** and select **ZX Spectrum
+bus**. The changes take effect when you open the computer next time.
 
-| Setting | Default | Description |
-| --- | --- | --- |
-| `model` | `"ZX_SPECTRUM_48K"` | Spectrum model. Values are `"ZX_SPECTRUM_48K"`, `"ZX_SPECTRUM_16K"`, `"ZX_SPECTRUM_48K_ISSUE_2"`, `"ZX_SPECTRUM_48K_ISSUE_3"`, `"ZX_SPECTRUM_48K_NTSC"`, `"ZX_SPECTRUM_PLUS"`, `"ZX_SPECTRUM_128K"`, `"ZX_SPECTRUM_PLUS_2"`, `"ZX_SPECTRUM_PLUS_2A"`, `"ZX_SPECTRUM_PLUS_2B"`, `"ZX_SPECTRUM_PLUS_3"`, `"TIMEX_TC2048"`, `"PENTAGON_128K"`, `"DIDAKTIK_GAMA_89"`. |
-| `rom0FileName` | `""` | ROM 0 (16 KiB). Type is string. |
-| `rom1FileName` | `""` | ROM 1 (16 KiB). Type is string. |
-| `rom2FileName` | `""` | ROM 2 (16 KiB). Type is string. |
-| `rom3FileName` | `""` | ROM 3 (16 KiB). Type is string. |
+![Settings of the ZX Spectrum bus of the Spectrum 128K, with the model, two ROM pages, and the timing of the ULA]({{ site.baseurl }}/assets/zxspectrum/spectrum-model-rom-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
 
-Relative ROM paths resolve from the directory where you start emuStudio. Each ROM file must contain exactly 16,384
-bytes.
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **ZX Spectrum bus** under **Devices**. |
+| <span class="circle">2</span> | **Model**. Keep the model of the bundled computer. |
+| <span class="circle">3</span> | **ROM pages**. ROM files in the order of pages. The buttons add, edit, remove, and move a file. |
+| <span class="circle">4</span> | **Timing of the ULA**. `model` is the usual timing of the model. `early` and `late` choose the [variant](#early-and-late-timing). |
+| <span class="circle">5</span> | **Save**. Save the settings to the computer configuration file. |
+
+[Choose ROM files]({{ site.baseurl }}/zxspectrum/models#choose-rom-files-in-the-computer-editor) lists the files that each
+model needs.
 
 {: .warning }
-Keep the `model` value of the bundled computer config file. The CPU clock and the RAM size come from other plugins'
-settings, so changing `model` alone produces a mismatched computer.
+Do not change **Model** to get another computer. The CPU clock, the memory banks, and the devices belong to the model too.
+Open the configuration of the other model instead.
+
+### Configuration file
+
+The same settings are in the `settings` of the device `zxspectrum-bus` in the computer configuration file:
+
+|---
+|Name | Default value | Valid values | Description
+|-|-|-|-
+|`model` | `"ZX_SPECTRUM_48K"` | A model from the list below | Model of the Spectrum
+|`roms` | `[]` | List of file paths | ROM files of 16,384 bytes in the order of pages. Relative paths start in `media/`.
+|`timing` | `"model"` | `"model"`, `"early"`, `"late"` | Timing of the ULA
+|---
+
+The values of `model` are `ZX_SPECTRUM_48K`, `ZX_SPECTRUM_16K`, `ZX_SPECTRUM_48K_ISSUE_2`, `ZX_SPECTRUM_48K_ISSUE_3`,
+`ZX_SPECTRUM_48K_NTSC`, `ZX_SPECTRUM_PLUS`, `ZX_SPECTRUM_128K`, `ZX_SPECTRUM_PLUS_2`, `ZX_SPECTRUM_PLUS_2A`,
+`ZX_SPECTRUM_PLUS_2B`, `ZX_SPECTRUM_PLUS_3`, `TIMEX_TC2048`, `PENTAGON_128K`, and `DIDAKTIK_GAMA_89`.
+
+For example, these are the settings of the Spectrum 128K with the late timing:
+
+```toml
+settings = { model = "ZX_SPECTRUM_128K", roms = ["zx-spectrum/128-0.rom", "zx-spectrum/128-1.rom"], timing = "late" }
+```
 
 {: .note }
-When `model` is `"ZX_SPECTRUM_48K"` and `rom0FileName` is empty, the bus maps the operating memory directly as the
-whole 64 KiB address space. Older computer config files that load the ROM as a memory image keep working this way.
+On the models with one ROM page, `roms` can be empty. The CPU then sees the operating memory at `0x0000`–`0x3FFF`, so you can
+load the ROM there as a [memory image]({{ site.baseurl }}/zxspectrum/byte-mem#load-a-memory-image).

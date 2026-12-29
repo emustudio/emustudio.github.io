@@ -29,13 +29,12 @@
 {% if program.source -%}
 1. Open **IBM PC/XT (5160)**. Use the preset’s **CGA** display.
 1. Copy `examples/ibm-pc-xt/{{ program.source }}` from the emuStudio installation to a writable folder and open the copy in the **Source code editor**.
-1. Click **Compile**, then click **Load to memory** in the **Compiler output** panel. The panel shows **Loaded to memory**.
-1. Switch to **Emulator**, double-click **PC Display**, and click **Run**. Click inside the monitor to give it keyboard focus.
+1. Click **Save & Compile source file**. The compiler output shows `Compiled to {{ program.source | replace: '.asm', '.hex' }}`.
+1. Click **Load to memory**. The compiler output shows `Loaded to memory. The next reset starts the program at 0x0100.`
+1. Select the **Emulator** tab and double-click **PC display**. Click **Reset emulation**, then **Run emulation**, and click the picture, so that it receives your keys.
 {% else -%}
 {% if program.original_bios -%}
 1. Get a raw IBM 5160 BIOS image from your hardware, such as the November 8, 1982 revision.
-{% else -%}
-1. Download [GLaBIOS 0.4.2 for the XT 5160 (8088)](https://github.com/640-KB/GLaBIOS/releases/download/v0.4.2/GLABIOS_0.4.2_8X.ROM).
 {% endif -%}
 1. Obtain the [{{ disk_a.name }}]({{ disk_a.url }}) as a {{ disk_a.size }} [raw image](#get-the-bios-and-system-diskette).
 {% if disk_b.url -%}
@@ -44,24 +43,26 @@
 {% if program.fixed_disk -%}
 1. Get a raw 8 KiB IBM Xebec option ROM from your adapter. Make a new image with Python 3 using `python3 -c "open('xt-fixed.img', 'xb').truncate(10653696)"`.
 {% endif -%}
-1. Open **IBM PC/XT (5160)** and select **Emulator**.
-1. Select **PC/XT Board** → **Show settings...**. Browse to the BIOS under **BIOS ROM**, then click **Save**.
-1. In **PC Floppy** → **Show settings...**, select **A:**, set **Disk size** to **{{ disk_a.size }}**, browse to the {{ disk_a.name }}, leave **Write-protect image** selected, and click **Save**.
-{% if disk_b -%}
-1. In **PC Floppy** settings, select **B:**, set **Disk size** to **{{ disk_b.size }}**, and browse to {{ disk_b.name }}. {% if disk_b.writable %}Clear **Write-protect image**{% else %}Keep **Write-protect image** selected{% endif %} and click **Save**.
+{% if program.original_bios -%}
+1. Open **IBM PC/XT (5160)** and choose **Emulation → Settings...**. Select **IBM PC/XT motherboard**, set **ROM with BIOS** to the BIOS file, and click **Save**. Then exit emuStudio.
 {% endif -%}
+1. Open **IBM PC/XT (5160)** and select the **Emulator** tab.
 {% if program.fixed_disk -%}
-1. In **PC Hard Disk** settings, open **Connection with CPU** and browse to the **Option ROM**. In **Drive settings**, select **Drive 0** and **10 MB**, browse to `xt-fixed.img`, and clear **Write-protect image**.
-1. Click **Save**. Exit emuStudio and open **IBM PC/XT (5160)** again, so the adapter loads the option ROM.
+1. Choose **Emulation → Settings...** and select **PC fixed disks**. Set **Option ROM of the adapter** to the Xebec ROM and **Disk image of drive 0 mounted at start** to `xt-fixed.img`. Keep **Drive 0 is write-protected** cleared.
+1. Click **Save**. Exit emuStudio and open **IBM PC/XT (5160)** again, so that the adapter is installed.
 {% endif -%}
-1. In **Emulator**, double-click **PC Display**. Click **Reset**, then **Run**, and focus the monitor.
+1. In **Peripheral devices**, double-click **PC floppy drives**. In the **Drive A:** section, click **Mount...** and select the {{ disk_a.name }}. Leave **Write-protected** selected.
+{% if disk_b -%}
+1. In the **Drive B:** section, click **Mount...** and select {% if disk_b.url %}the {% endif %}{{ disk_b.name }}. {% if disk_b.writable %}Clear **Write-protected**, so that programs can write to the diskette.{% else %}Leave **Write-protected** selected.{% endif %}
+{% endif -%}
+1. Double-click **PC display**. Click **Reset emulation**, then **Run emulation**, and click the picture, so that it receives your keys.
 {% if program.startup -%}
 1. {{ program.startup }}
 {% endif -%}
 1. At the date and time prompts, press **Enter** to accept the values shown.
 {% if program.partition -%}
 1. At `A>`, enter `FDISK`. Select **1. Create DOS Partition**, then enter **Y** to use the whole disk and make the partition active.
-1. Leave the DOS diskette in **A:** and press a key when FDISK asks for it. If the machine stays at the FDISK screen, click **Reset**, then **Run**.
+1. Leave the DOS diskette in **A:** and press a key when FDISK asks for it. If the machine stays at the FDISK screen, click **Reset emulation**, then **Run emulation**.
 {% endif -%}
 {% endif -%}
 {% endif -%}

@@ -10,265 +10,108 @@ permalink: /altair8800/automation
 
 # Automation for MITS Altair8800
 
-Automate the Altair to compile and run a program from the launcher. Choose interactive mode for a terminal window or headless mode to supply input and collect output through files.
+Compile and run an Altair program, or start CP/M, with one command and without a window. This page shows a run of a
+bundled example, then how to use files for input and output, how to boot from a disk, and which settings to change.
 
-In case of the non-interactive mode (`--no-gui` flag set in the command line), the input and output of the terminal
-ADM-3A will be redirected to files, instead of terminal GUI. The input/output file names are configurable, please refer
-to [ADM-3A terminal documentation]({{ site.baseurl }}/altair8800/adm3a-terminal#configuration-file).
-
-![Headless emuStudio run for MITS Altair8800]({{ site.baseurl }}/assets/altair8800/headless-automation.png)
+![Headless run of the example that reverses text, with the log messages and the terminal output]({{ site.baseurl }}/assets/altair8800/headless-automation.png){: style="max-width: 900px; width: 100%; height: auto;" }
 
 ## Example
 
-In this example we will run a non-interactive automatic emulation. Input for the terminal will be stored in a default
-file name `adm3A-terminal.in`. The content of the file must be prepared in the advance, e.g.:
+The bundled example `reverse.asm` reads a line from the terminal and prints it backwards. Run it from the emuStudio
+installation directory. The command works without a display:
+
+```sh
+printf 'hello\r' | ./emuStudio -cf config/MITSAltair8800.toml \
+  -i examples/altair8800/8080/reverse.asm auto --no-gui
+```
+
+- `printf` types the input. The Altair expects a carriage return (`\r`) for the <kbd>Enter</kbd> key.
+- `-cf` selects the computer configuration file. For the Zilog Z80, use `config/MITSAltair8800Z80.toml` and an example
+  from `examples/altair8800/z80`.
+- `-i` selects the source file. emuStudio compiles it, loads it to the memory, and resets the computer.
+- `auto` runs the program without waiting for you.
+- `--no-gui` keeps the run in the console. The ADM-3A terminal reads the standard input and prints to the standard
+  output.
+
+The console first lists the plugins and the compiler messages. The run ends as follows:
 
 {:.code-example}
 ```
-Hello, world!
-
-```
-
-{: .note}
-> Do not forget to keep the last EOL character!
-
-The following command will start the virtual computer and run "reverse text" program on it:
-
-    ./emuStudio -cf config/MITSAltair8800.toml --input-file examples/altair8800/8080/reverse.asm auto --no-gui
-
-- emuStudio opens the MITS Altair8800 virtual computer from the computer config file `config/MITSAltair8800.toml`
-- input file for compiler is one of the examples
-- (`auto`) automatic emulation will be executed
-- (`--no-gui`) non-interactive mode will be set
-
-After the program finishes, emuStudio is closed. The program output will be in the file `adm3A-terminal.out`:
-
-{:.code-example}
-```
-Reversed text ...
-
-Enter text: Hello, world!
-
-!dlrow ,olleH
-```
-
-The console reports emulation progress. Logging prefixes and plugin details depend on the logging configuration:
-
-{:.code-example}
-```
-[INFO] [88-SIO, device=LSI ADM-3A terminal] Device was attached
-[INFO] Starting emulation automation...
-[INFO] Emulating computer: MITS Altair8800
-[INFO] Compiling input file: examples/altair8800/8080/reverse.asm
-[INFO] Compiler started working.
-[INFO] Compilation finished.
-[INFO] Resetting CPU...
 [INFO] Running emulation...
-[INFO] Normal stop
+Reversed text ...
+Enter text: hello
+olleh[INFO] Normal stop
+[INFO] Instruction location = 0x041C
 [INFO] Emulation completed
 ```
 
+The log goes to the standard error output. To see only the output of the program, add `2>/dev/null` to the command.
+See [Exit status and log]({{ site.baseurl }}/application/automation#exit-status-and-log) to check how the run ended.
+
+## Use files for input and output
+
+To keep the input and output of the terminal in files, set `input_file` and `output_file` for this run:
+
+```sh
+./emuStudio -cf config/MITSAltair8800.toml \
+  -i examples/altair8800/8080/reverse.asm auto --no-gui \
+  --set 'device:adm3A-terminal.input_file="input.txt"' \
+  --set 'device:adm3A-terminal.output_file="output.txt"'
+```
+
+After the run, `output.txt` contains everything that the program printed to the terminal.
+
+{: .note}
+End each line of the input file with a carriage return (`0Dh`). For example, `printf 'hello\r' > input.txt` creates it.
+
+Paper tapes also use files. See the [PTR/PTP configuration file]({{ site.baseurl }}/altair8800/88-ptr-ptp#configuration-file).
+
+## Boot from a disk
+
+Without `-i`, the computer runs what is already in the memory. Both bundled computers have a boot ROM at `FF00h` and a
+CP/M 2.2 disk in drive A. The following command starts CP/M and lists the disk:
+
+```sh
+printf 'DIR\r' | ./emuStudio -cf config/MITSAltair8800.toml \
+  auto --no-gui -p 0xFF00 --waitmax 5000 2>/dev/null
+```
+
+- `-p` sets the address where the CPU starts.
+- `--waitmax` stops the CPU after 5 seconds. CP/M waits for another command and never stops itself.
+
+The terminal prints the CP/M banner and the files on the disk:
+
+{:.code-example}
+```
+64K CP/M 2.2 for emuStudio
+
+A>DIR
+A: ASM      COM : DDT      COM : DUMP     COM : ED       COM
+A: LOAD     COM : PIP      COM : STAT     COM : SUBMIT   COM
+A: XSUB     COM : DUMP     ASM : ZEXDOC   COM : ZEXALL   COM
+A>
+```
+
+To boot another disk, add its image, for example `--set 'device:88-floppy.images=["/path/to/system.dsk"]'`. The
+computer writes to the image, so use a copy.
+
 ## Headless settings by plugin
 
-Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings). When the same device occurs more than once, use its zero-based position in the device list.
+Change a setting for one run with [`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings), or for
+all runs in the computer configuration file. These settings are useful without a window:
 
-### `as-8080`
+| Setting | Purpose |
+| --- | --- |
+| `cpu.frequency_khz` | CPU frequency in kHz. A higher number finishes long calculations sooner. The default is `2000` for the Intel 8080 and `4000` for the Zilog Z80. |
+| `memory.images`, `memory.image_addresses` | [Memory images]({{ site.baseurl }}/altair8800/byte-mem#configuration) loaded at start, and the addresses of binary ones. |
+| `device:adm3A-terminal.input_file`, `.output_file` | Files with the input and output of the [ADM-3A terminal]({{ site.baseurl }}/altair8800/adm3a-terminal#configuration-file). `"-"` means the console. |
+| `device:88-floppy.images`, `.read_only` | [Floppy disk images]({{ site.baseurl }}/altair8800/88-floppy#configuration-file) and their write protection. |
+| `device:88-hdsk.images`, `.read_only` | [Hard disk images]({{ site.baseurl }}/altair8800/88-hdsk#configuration-file) and their write protection. |
+| `device:88-ptr-ptp.input_file`, `.output_file` | [Paper tapes]({{ site.baseurl }}/altair8800/88-ptr-ptp#configuration-file) for the reader and the punch. |
+| `device:88-sio.input_to_upper_case`, `.clear_output_bit8` | [Character changes]({{ site.baseurl }}/altair8800/88-sio#configuration-file) that the original MITS software needs. |
 
-There are no plugin-specific configuration keys for headless operation.
-
-### `8080-cpu`
-
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `frequency_khz` | `2000` | CPU frequency (kHz). Type is integer. |
-
-### `byte-mem`
-
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `banksCount` | `1` | Number of banks. Type is integer. |
-| `commonBoundary` | `0` | Common memory boundary. Type is integer. |
-| `imageAddress0` | — | Image address 0. Type is integer. |
-| `imageAddress1` | — | Image address 1. Type is integer. |
-| `imageAddress2` | — | Image address 2. Type is integer. |
-| `imageAddress3` | — | Image address 3. Type is integer. |
-| `imageBank0` | `0` | Image bank 0. Type is integer. |
-| `imageBank1` | `0` | Image bank 1. Type is integer. |
-| `imageBank2` | `0` | Image bank 2. Type is integer. |
-| `imageBank3` | `0` | Image bank 3. Type is integer. |
-| `imageName0` | — | Image file 0. Type is string. |
-| `imageName1` | — | Image file 1. Type is string. |
-| `imageName2` | — | Image file 2. Type is string. |
-| `imageName3` | — | Image file 3. Type is string. |
-| `memorySize` | `65536` | Memory size (bytes). Type is integer. |
-| `ROMfrom0` | — | ROM start address 0. Type is integer. |
-| `ROMfrom1` | — | ROM start address 1. Type is integer. |
-| `ROMfrom2` | — | ROM start address 2. Type is integer. |
-| `ROMfrom3` | — | ROM start address 3. Type is integer. |
-| `ROMto0` | — | ROM end address 0. Type is integer. |
-| `ROMto1` | — | ROM end address 1. Type is integer. |
-| `ROMto2` | — | ROM end address 2. Type is integer. |
-| `ROMto3` | — | ROM end address 3. Type is integer. |
-| `size` | `"64K"` | Memory size. Type is string. |
-
-### `88-dcdd`
-
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `image0` | — | Disk image file 0. Type is string. |
-| `image1` | — | Disk image file 1. Type is string. |
-| `image2` | — | Disk image file 2. Type is string. |
-| `image3` | — | Disk image file 3. Type is string. |
-| `image4` | — | Disk image file 4. Type is string. |
-| `image5` | — | Disk image file 5. Type is string. |
-| `image6` | — | Disk image file 6. Type is string. |
-| `image7` | — | Disk image file 7. Type is string. |
-| `image8` | — | Disk image file 8. Type is string. |
-| `image9` | — | Disk image file 9. Type is string. |
-| `image10` | — | Disk image file 10. Type is string. |
-| `image11` | — | Disk image file 11. Type is string. |
-| `image12` | — | Disk image file 12. Type is string. |
-| `image13` | — | Disk image file 13. Type is string. |
-| `image14` | — | Disk image file 14. Type is string. |
-| `image15` | — | Disk image file 15. Type is string. |
-| `imageMounted0` | `false` | Mount image on startup 0. Type is boolean. |
-| `imageMounted1` | `false` | Mount image on startup 1. Type is boolean. |
-| `imageMounted2` | `false` | Mount image on startup 2. Type is boolean. |
-| `imageMounted3` | `false` | Mount image on startup 3. Type is boolean. |
-| `imageMounted4` | `false` | Mount image on startup 4. Type is boolean. |
-| `imageMounted5` | `false` | Mount image on startup 5. Type is boolean. |
-| `imageMounted6` | `false` | Mount image on startup 6. Type is boolean. |
-| `imageMounted7` | `false` | Mount image on startup 7. Type is boolean. |
-| `imageMounted8` | `false` | Mount image on startup 8. Type is boolean. |
-| `imageMounted9` | `false` | Mount image on startup 9. Type is boolean. |
-| `imageMounted10` | `false` | Mount image on startup 10. Type is boolean. |
-| `imageMounted11` | `false` | Mount image on startup 11. Type is boolean. |
-| `imageMounted12` | `false` | Mount image on startup 12. Type is boolean. |
-| `imageMounted13` | `false` | Mount image on startup 13. Type is boolean. |
-| `imageMounted14` | `false` | Mount image on startup 14. Type is boolean. |
-| `imageMounted15` | `false` | Mount image on startup 15. Type is boolean. |
-| `interruptsSupported` | `true` | Enable interrupts. Type is boolean. |
-| `interruptVector` | `7` | Interrupt vector. Type is integer. |
-| `port1CPU` | `8` | Status port. Type is integer. |
-| `port2CPU` | `9` | Control port. Type is integer. |
-| `port3CPU` | `10` | Data port. Type is integer. |
-| `sectorSize0` | `137` | Sector size (bytes) 0. Type is integer. |
-| `sectorSize1` | `137` | Sector size (bytes) 1. Type is integer. |
-| `sectorSize2` | `137` | Sector size (bytes) 2. Type is integer. |
-| `sectorSize3` | `137` | Sector size (bytes) 3. Type is integer. |
-| `sectorSize4` | `137` | Sector size (bytes) 4. Type is integer. |
-| `sectorSize5` | `137` | Sector size (bytes) 5. Type is integer. |
-| `sectorSize6` | `137` | Sector size (bytes) 6. Type is integer. |
-| `sectorSize7` | `137` | Sector size (bytes) 7. Type is integer. |
-| `sectorSize8` | `137` | Sector size (bytes) 8. Type is integer. |
-| `sectorSize9` | `137` | Sector size (bytes) 9. Type is integer. |
-| `sectorSize10` | `137` | Sector size (bytes) 10. Type is integer. |
-| `sectorSize11` | `137` | Sector size (bytes) 11. Type is integer. |
-| `sectorSize12` | `137` | Sector size (bytes) 12. Type is integer. |
-| `sectorSize13` | `137` | Sector size (bytes) 13. Type is integer. |
-| `sectorSize14` | `137` | Sector size (bytes) 14. Type is integer. |
-| `sectorSize15` | `137` | Sector size (bytes) 15. Type is integer. |
-| `sectorsPerTrack0` | `32` | Sectors per track 0. Type is integer. |
-| `sectorsPerTrack1` | `32` | Sectors per track 1. Type is integer. |
-| `sectorsPerTrack2` | `32` | Sectors per track 2. Type is integer. |
-| `sectorsPerTrack3` | `32` | Sectors per track 3. Type is integer. |
-| `sectorsPerTrack4` | `32` | Sectors per track 4. Type is integer. |
-| `sectorsPerTrack5` | `32` | Sectors per track 5. Type is integer. |
-| `sectorsPerTrack6` | `32` | Sectors per track 6. Type is integer. |
-| `sectorsPerTrack7` | `32` | Sectors per track 7. Type is integer. |
-| `sectorsPerTrack8` | `32` | Sectors per track 8. Type is integer. |
-| `sectorsPerTrack9` | `32` | Sectors per track 9. Type is integer. |
-| `sectorsPerTrack10` | `32` | Sectors per track 10. Type is integer. |
-| `sectorsPerTrack11` | `32` | Sectors per track 11. Type is integer. |
-| `sectorsPerTrack12` | `32` | Sectors per track 12. Type is integer. |
-| `sectorsPerTrack13` | `32` | Sectors per track 13. Type is integer. |
-| `sectorsPerTrack14` | `32` | Sectors per track 14. Type is integer. |
-| `sectorsPerTrack15` | `32` | Sectors per track 15. Type is integer. |
-
-### `88-sio`
-
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `clearInputBit8` | `false` | Clear input bit 8. Type is boolean. |
-| `clearOutputBit8` | `false` | Clear output bit 8. Type is boolean. |
-| `dataPorts` | `""` | Data ports. Type is string. |
-| `inputInterruptVector` | `7` | Input interrupt vector. Type is integer. |
-| `inputToUpperCase` | `false` | Uppercase input. Type is boolean. |
-| `interruptsSupported` | `true` | Enable interrupts. Type is boolean. |
-| `mapBackspaceChar` | `"UNCHANGED"` | Map Backspace. Values are `"BACKSPACE"`, `"DELETE"`, `"UNDERSCORE"`, `"UNCHANGED"`. |
-| `mapDeleteChar` | `"UNCHANGED"` | Map Delete. Values are `"BACKSPACE"`, `"DELETE"`, `"UNDERSCORE"`, `"UNCHANGED"`. |
-| `outputInterruptVector` | `7` | Output interrupt vector. Type is integer. |
-| `statusPorts` | `""` | Status ports. Type is string. |
-| `use2SioControlRegister` | `false` | Use 2-SIO control register. Type is boolean. |
-
-### `adm3A-terminal`
-
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `deviceIndex` | `0` | Serial device index. Type is integer. |
-| `halfDuplex` | `false` | Half duplex. Type is boolean. |
-| `inputFileName` | `"adm3A-terminal.in"` | Input file. Type is string. |
-| `inputReadDelayMillis` | `0` | Input delay (ms). Type is integer. |
-| `outputFileName` | `"adm3A-terminal.out"` | Output file. Type is string. |
-
-### `88-pio`
-
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `basePort` | — | Base port. Type is integer. |
-| `boardType` | `"88-4PIO"` | Board. Values are `"88-PIO"`, `"88-4PIO"`. |
-| `interruptVector` | `7` | Interrupt vector. Type is integer. |
-| `piaCount` | `2` | Number of PIAs. Type is integer. |
-
-### `88-ptr-ptp`
-
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `inputFileName` | — | Reader tape image. Type is string. |
-| `outputFileName` | — | Punch tape image. Type is string. |
-| `dataPort` | — | Data I/O port. Type is integer. |
-| `statusPort` | — | Status I/O port. Type is integer. |
-
-### `88-hdsk`
-
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `controllerType` | `"SIMH"` | Controller. Values are `"SIMH"`, `"MITS"`. |
-| `image0 … image15` | — | Startup images for SIMH drives 0–15 or MITS slots 0–7. Type is string. |
-| `sectorSize0 … sectorSize15` | `128` | SIMH sector size in bytes. Values are `128`, `256`, `512`, `1024`. |
-| `sectorsPerTrack0 … sectorsPerTrack15` | `32` | SIMH sectors per track, 1–255. Type is integer. |
-| `readOnly0 … readOnly7` | `false` | Write protection for MITS platter slots. Type is boolean. |
-
-### `altair8800-frontpanel`
-
-There are no plugin-specific configuration keys for headless operation.
-
-### `as-z80`
-
-There are no plugin-specific configuration keys for headless operation.
-
-### `z80-cpu`
-
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `frequency_khz` | `4000` | CPU frequency (kHz). Type is integer. |
-
-### `simh-pseudo`
-
-There are no plugin-specific configuration keys for headless operation.
-
-### `88-mds`
-
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `image0 … image15` | — | Startup image paths by drive. Type is string. |
-
-### `vt100-terminal`
-
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `columns` | `80` | Columns. Type is integer. |
-| `inputFileName` | `"vt100-terminal.in"` | Input file. Type is string. |
-| `inputReadDelayMillis` | `0` | Input delay (ms). Type is integer. |
-| `outputFileName` | `"vt100-terminal.out"` | Output file. Type is string. |
-| `rows` | `24` | Rows. Type is integer. |
+The remaining settings are on the pages of the plugins:
+[Intel 8080 Assembler]({{ site.baseurl }}/altair8800/as-8080#configuration),
+[Zilog Z80 Assembler]({{ site.baseurl }}/altair8800/as-z80#configuration),
+[MITS 88-PIO]({{ site.baseurl }}/altair8800/88-pio#configuration-file), and
+[VT100 terminal]({{ site.baseurl }}/altair8800/vt100-terminal). The front panel and `simh-pseudo` have no settings.

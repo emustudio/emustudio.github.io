@@ -24,7 +24,7 @@
 {{ program.loading }}
 
 {% if program.setup_image -%}
-<img src="{{ '/assets/altair8800/' | append: program.setup_image | relative_url }}" alt="Computer schema for {{ program.name | escape }}" width="767" loading="lazy">
+<img src="{{ '/assets/altair8800/' | append: program.setup_image | relative_url }}" alt="Computer schema for {{ program.name | escape }}" width="544" loading="lazy">
 
 {% endif -%}
 {% if program.status -%}
@@ -37,6 +37,9 @@
 {% endfor -%}
 {% if program.download -%}
 1. [Download {{ program.download_label }}]({{ program.download }}){% if program.extract %} and extract the files{% endif %}.{{ program.download_note }}
+{% endif -%}
+{% if program.app_disk -%}
+1. Download [Schorn’s CP/M 2.2](https://schorn.ch/cpm/zip/cpm2.zip) for the boot disk and extract it.
 {% endif -%}
 {% for step in program.before_machine -%}
 1. {{ step }}

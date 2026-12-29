@@ -46,10 +46,10 @@ categories:
         partition: true
         format: true
         steps:
-          - "In **PC Floppy** settings, select **A:**, click **Unmount**, then click **Save**."
-          - "Click **Reset**, then **Run**. Focus the display and press **Enter** at the date and time prompts."
-          - 'At `E>`, enter `ECHO PERSISTED > E:\PERSIST.TXT`. Exit emuStudio and open **IBM PC/XT (5160)** again. In **Emulator**, double-click **PC Display** and click **Run**.'
-          - 'Press **Enter** at the date and time prompts. At `E>`, enter `TYPE E:\PERSIST.TXT` and check for `PERSISTED`.'
+          - "In **PC floppy drives**, click **Unmount** in the **Drive A:** section."
+          - "Click **Reset emulation**, then **Run emulation**. The BIOS starts DOS from the fixed disk. Press **Enter** at the date and time prompts."
+          - 'At `E>`, enter `echo persisted > e:\persist.txt`. Exit emuStudio and open **IBM PC/XT (5160)** again. In **Emulator**, double-click **PC display** and click **Run emulation**.'
+          - 'Press **Enter** at the date and time prompts. At `E>`, enter `type e:\persist.txt` and check for `persisted`.'
 
       - id: ms-dos
         name: MS-DOS 3.30
@@ -66,11 +66,12 @@ categories:
         name: Snake
         introduction: Snake starts you with three segments and a star to collect. The snake keeps moving between turns, so you have to plan an exit before reaching a wall or curling back towards your tail. Each star adds a segment, and reaching 32 wins the round. The bundled 8086 example draws the whole playfield with colored characters in CGA text mode.
         alt: Snake during play, with a star on the board and the current length in the score line
-        loading: The editor compiles the source, and **Load to memory** places it in RAM, where it starts. The game reads the XT keyboard and draws to CGA directly, so it can start without booting DOS.
+        loading: The editor compiles the source, and **Load to memory** places it in RAM. The game reads the XT keyboard and draws to CGA directly, so it can start without booting DOS.
         source: snake.asm
         steps:
           - "Press **Space** to start. Steer with **W**, **A**, **S**, **D**, or the arrow keys."
           - "Eat the stars to reach a length of 32. Press **Esc** to quit."
+          - "For another game, click **Load to memory** in the editor again, then **Reset emulation** and **Run emulation**. The program needs a fresh copy of its data."
 
       - id: digits
         name: Digits
@@ -189,7 +190,8 @@ categories:
         source: calculator.asm
         steps:
           - "Type `5-7` and press **Enter**. Check for `Result: -2`."
-          - "Use **Backspace** to edit the input or **Esc** to cancel. Click **Reset**, then **Run**, for another calculation."
+          - "Use **Backspace** to edit the input or **Esc** to cancel."
+          - "For another calculation, click **Load to memory** in the editor again, then **Reset emulation** and **Run emulation**. The program needs a fresh copy of its data."
 
       - id: reverse-text
         name: Reverse Text
@@ -199,7 +201,7 @@ categories:
         source: reverse_text.asm
         steps:
           - "Type `Hello` and press **Enter**. Check for `olleH`."
-          - "Use **Backspace** to edit the input or **Esc** to cancel. Click **Reset**, then **Run**, for another line."
+          - "Use **Backspace** to edit the input or **Esc** to cancel. Click **Reset emulation**, then **Run emulation**, for another line."
 
       - id: max-char-count
         name: Max Character Count
@@ -209,7 +211,8 @@ categories:
         source: max_char_count.asm
         steps:
           - "Type `banana` and press **Enter**. Check for character `a` with a count of `3`."
-          - "Use **Backspace** to edit the input or **Esc** to cancel. Click **Reset**, then **Run**, for another line."
+          - "Use **Backspace** to edit the input or **Esc** to cancel."
+          - "For another line, click **Load to memory** in the editor again, then **Reset emulation** and **Run emulation**. The program needs a fresh copy of its counters."
 
       - id: hello
         name: Hello from emuStudio
@@ -224,8 +227,8 @@ categories:
       - id: glabios
         name: GLaBIOS
         introduction: GLaBIOS is a modern, open-source replacement for the PC/XT system BIOS. Its color startup screen reports the processor, memory, display adapter, and detected drives before it starts a bootable disk. It even lists the serial and parallel port addresses, which can help when setting up older software. [GLaBIOS project documentation](https://github.com/640-KB/GLaBIOS)
-        alt: The GLaBIOS startup screen shows the BIOS version and memory check
-        loading: A physical XT starts from a ROM chip. Set the GLaBIOS file as the motherboard system ROM in emuStudio to start the same way.
+        alt: The GLaBIOS startup screen shows 640 KB of RAM, the 8088 CPU, four diskette drives, the CGA display, and the port addresses
+        loading: A physical XT starts from a ROM chip. In emuStudio, the motherboard loads the ROM from a file.
         drive_a: pc-dos
         startup: Watch the GLaBIOS startup screen for the memory check and detected drives.
         steps:
@@ -234,8 +237,8 @@ categories:
       - id: ibm-xt-bios
         name: IBM PC/XT BIOS
         introduction: IBM’s original 5160 firmware, such as the November 8, 1982 revision, shows a running memory count during the power-on self-test. A cold start can spend about a minute on that count. The firmware then looks for a boot disk, and an original XT with neither a bootable diskette nor a bootable fixed disk can fall back to Cassette BASIC in ROM. [IBM’s PC Internals course notes](https://bitsavers.org/pdf/ibm/pc/GG24-3057-00_IBM_PC_Internals_Fundamentals_Course_Notes_198603.pdf#page=88)
-        alt: The IBM PC/XT system BIOS counts conventional memory at startup
-        loading: Set a ROM dump from a physical XT as the motherboard’s system ROM. At reset, the virtual XT starts the BIOS and uses it to read the diskette in drive A.
+        alt: The IBM PC/XT system BIOS counts conventional memory at startup and has reached 512 KB OK
+        loading: The motherboard loads a ROM dump from a physical XT. At reset, the virtual XT starts the BIOS and uses it to read the diskette in drive A.
         original_bios: true
         drive_a: pc-dos
         startup: Wait for the memory count to finish.

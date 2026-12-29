@@ -10,288 +10,320 @@ permalink: /altair8800/byte-mem
 
 # Operating memory "byte-mem"
 
-Use byte memory to inspect and edit bytes, load images, and configure banks or ROM ranges. The debugger shows CPU-visible instructions, and the memory window lets you select which bank to inspect.
+The `byte-mem` plugin is the operating memory of the Altair and of most other computers in emuStudio. One cell holds one
+byte. This page describes the memory window, ROM and bank switching, the settings, and the API for plugin developers.
 
-This plugin emulates an operating memory with various features. It can be used for any virtual computer which can
-benefit from the following basic properties:
-
-- A memory cell has a size of 1 byte (8 bits)
-- Memory cells are linearly ordered (sequential)
-- Each memory cell is accessible by a unique address, representing the index of the memory cell if the memory is
-  imagined as an array of cells
-
-Besides, the memory supports these additional features:
-
-- Setting up ROM (read-only memory) ranges
-- Changing memory size; by default it is 64kB
-- Support of bank switching
-
-There are also some "interactive" features:
-
-- Manual loading of program images in either binary or Intel HEX format
-- Ability to automatically load a memory image at startup
-- Intuitive control using keystrokes, and nice visual presentation of the data
-
-This operating memory is used in the [MITS Altair8800]({{ site.baseurl }}/altair8800/) and
-[ZX Spectrum]({{ site.baseurl }}/zxspectrum/) emulators. However, it is possible to develop
-other emulators that can benefit from it.
+- The memory has 64 KiB or 1 MiB, and up to 256 banks.
+- Ranges of addresses can be read-only (ROM).
+- Images in Intel HEX, binary, and ZX Spectrum tape formats can be loaded by hand or when the computer opens.
 
 ## Original manuals
 
-- [MITS Altair 8800 Operator’s Manual](https://vtda.org/docs/computing/MITS/MITS_Altari8800OperatorsManual_1975.pdf)
-- [Altair 8800 assembly, theory of operation, and schematics](https://archive.retro.co.za/mirrors/ccc/www.classiccmp.org/dunfield/altair/altair6.htm)
-- [MITS hardware, disk, BASIC, DOS, and CP/M manuals](https://altairclone.com/altair_manuals.htm)
-- [SIMH simulator source and hardware references](https://github.com/simh/simh)
+- [MITS Altair 8800 Operator’s Manual](https://vtda.org/docs/computing/MITS/MITS_Altari8800OperatorsManual_1975.pdf){:target="_blank"}
+- [Altair 8800 assembly, theory of operation, and schematics](https://archive.retro.co.za/mirrors/ccc/www.classiccmp.org/dunfield/altair/altair6.htm){:target="_blank"}
+- [MITS hardware, disk, BASIC, DOS, and CP/M manuals](https://altairclone.com/altair_manuals.htm){:target="_blank"}
+- [SIMH simulator source and hardware references](https://github.com/simh/simh){:target="_blank"}
 
 <span id="open-and-use-the-device"></span>
 
 ## Byte memory Window
 
-Open **Emulator → Show memory…** to browse bytes, inspect banks, and load images.
+To open the window, click **Show operating memory** in the toolbar of the **Emulator** tab.
 
-![Byte memory window with the toolbar, byte table, page and bank controls, and selected value]({{ site.baseurl }}/assets/altair8800/byte-mem.png)
+![Memory window with a small program at address 0, the toolbar, the Find row, the table, the page and bank, and the selected value]({{ site.baseurl }}/assets/altair8800/byte-mem.png){: style="max-width: 798px; width: 100%; height: auto;" }
 
-{: .control-list .screenshot-controls}
+{: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Toolbar**. Load an image, go to an address, find data, switch to ASCII, erase memory, or open settings. |
-| <span class="circle">2</span> | **Byte table**. Select an address or edit a writable byte. |
-| <span class="circle">3</span> | **Page and bank controls**. Browse memory or inspect a different physical bank. |
-| <span class="circle">4</span> | **Selected byte**. Read the address, numeric values, symbol, and label for the selected cell. |
+| <span class="circle">1</span> | **Toolbar**. Load and save images, find data, erase the memory, and set up ROM. See the table of buttons below. |
+| <span class="circle">2</span> | **Find**. Search for bytes, a text, or a number. See [Find data](#find-data). |
+| <span class="circle">3</span> | **Table**. One page of 256 bytes. The row and the column together give the address. |
+| <span class="circle">4</span> | **Memory control**. Choose the page and the bank to show. **CPU uses bank** tells which bank the CPU sees. |
+| <span class="circle">5</span> | **Selected value**. The address, value, and character of the selected cell, and its label from the compiled program. |
+| <span class="circle">6</span> | **Always on top**. Keep the window above the other windows. |
 
-Use **Load image file...** to load binary or Intel HEX data, **Go to address** to select a cell, and **Find sequence**
-to search for text or bytes. **Find next** and **Find previous** move between matches. **Toggle ASCII mode** switches between
-characters and byte values. **Erase memory** clears the content, and **Settings** opens bank, ROM and startup-image
-settings.
+The background of a cell has a meaning:
 
-The memory table supports page navigation and shows the selected cell's address, byte value and character.
-The **Bank** selector changes the inspection bank without switching the CPU's active bank.
+| Color | Meaning |
+|---|---|
+| Yellow | Found bytes |
+| Pink | Next instruction |
+| Gray | Address with a label in the compiled program |
+| Red | ROM |
+| Light orange | [Banked address](#memory-bank-switching): each bank has its own byte there |
 
-1. Select a cell or move to it with the arrow keys.
-2. Type the new value to begin editing.
-3. Press <kbd>Enter</kbd> to apply the change or <kbd>Esc</kbd> to cancel.
+The following table lists the toolbar buttons from left to right:
 
-### Finding repeated matches
+| Button | Shortcut | Action |
+| --- | --- | --- |
+| **Load image** | <kbd>Ctrl</kbd>+<kbd>O</kbd> | Load a file into the memory. For a binary file, enter the address and the bank. |
+| **Dump** | <kbd>Ctrl</kbd>+<kbd>S</kbd> | Save the memory as Intel HEX, binary, or text. |
+| **Go to** | <kbd>Ctrl</kbd>+<kbd>G</kbd> | Select the cell at an address. |
+| **Find** | <kbd>Ctrl</kbd>+<kbd>F</kbd> | Go to the **Find** field. |
+| **Find next**, **Find previous** | <kbd>F3</kbd>, <kbd>Shift</kbd>+<kbd>F3</kbd> | Move between the matches. |
+| **ASCII** | — | Switch between byte values and characters. |
+| **Erase** | — | Clear all banks. ROM keeps its content. |
+| **ROM** | — | [Protect addresses](#rom-areas) from writes. |
 
-The Find dialog accepts either text or a byte sequence. After the first match, press <kbd>F3</kbd> to select the next
-match or <kbd>Shift</kbd>+<kbd>F3</kbd> to select the previous one. Search wraps at both ends of memory. The status text
-shows the current match number and total count, making repeated data easy to navigate without reopening the dialog.
+### Edit a cell
 
-Loading can take place in the background. The selected action stays disabled until both the file operation
-and its completion callback finish, preventing an accidental second request while the GUI is still updating.
+1. Click a cell, or move to it with the arrow keys. <kbd>Page Up</kbd> and <kbd>Page Down</kbd> turn pages.
+2. Type the new value as one or two hexadecimal digits, for example `3E`. For a decimal value, add `d`: `62d`.
+3. Press <kbd>Enter</kbd> to apply the change or <kbd>Esc</kbd> to cancel it.
 
-## Using memory in custom computers
+The CPU sees the new value the next time it reads the address. You cannot edit cells in ROM.
+
+### Find data
+
+The search starts from the selected cell and continues from the start of the memory when it reaches the end.
+
+1. Press <kbd>Ctrl</kbd>+<kbd>F</kbd> and type what to find.
+2. Choose its type in the **as** list:
+   - **Bytes**: one or more bytes separated by spaces. They are hexadecimal, for example `3E 0A`. For decimal bytes, add
+     `d`: `62d 10d`.
+   - **Text**: characters in ASCII.
+   - **Integer** or **Float**: one number, for example `1000`, `0x3E8`, or `3.14`. Choose **Little endian** for the Intel
+     8080 and Z80, which store the lowest byte first.
+3. Press <kbd>Enter</kbd>. The table shows the first match, and a text such as `Match 1 of 5 at 0021` appears.
+4. Press <kbd>F3</kbd> to go to the next match, or <kbd>Shift</kbd>+<kbd>F3</kbd> to the previous one.
+
+## ROM {#rom-areas}
+
+A computer keeps its firmware in ROM. The CPU reads ROM like any other memory, but writes to it do nothing.
+
+You can protect more ranges of addresses. They apply to all banks. Loading an image or a compiled program works also in
+ROM.
+
+To protect a range:
+
+1. Click **ROM** in the toolbar of the memory window. The dialog lists the protected ranges.
+2. Click **Add ROM...** and enter the first and the last address. **Remove ROM...** makes a range writable again.
+3. To keep the ranges after you close emuStudio, check **Save to the settings of the computer**. Otherwise they last until
+   emuStudio closes.
+4. Click **Close**. The protected cells are red.
+
+You can also enter the ranges in the [settings](#configuration).
+
+## Memory bank-switching
+
+Bank switching lets a CPU use more memory than it can address. The Intel 8080 and Z80 have 16-bit addresses, so they see
+only 64 KiB at a time. The memory has more banks with the same addresses, and the CPU sees one of them. A program selects
+the bank through a device: on the Altair with a Z80, through [SIMH pseudo]({{ site.baseurl }}/altair8800/simh-pseudo).
+
+A part of the memory is usually common to all banks. An operating system keeps there the code that switches banks,
+because this code must not disappear during the switch. The **common boundary** is the first common address:
+
+- Addresses below the common boundary are banked. The CPU sees the bytes of the selected bank.
+- Addresses from the common boundary up are the same in all banks.
+
+For example, the bundled Altair with a Z80 has 8 banks and the common boundary at `C000h`. CP/M 3 needs both. Each bank
+has 48 KiB of its own, and the last 16 KiB are common:
+
+| Addresses | Bank 0 | Bank 1 | ... | Bank 7 |
+|---|---|---|---|---|
+| `0000h`–`BFFFh` | Own bytes | Own bytes | Own bytes | Own bytes |
+| `C000h`–`FFFFh` | Common | Common | Common | Common |
+
+{: .note}
+With the default common boundary, 0, all addresses are common, so the banks have no effect.
+
+## Configuration
+
+<span id="configuration-file"></span>
+
+### Memory settings
+
+To change the banks, ROM, or the images loaded at start, choose **Emulation → Settings...** and select **Byte memory**. The
+changes take effect when you open the computer next time.
+
+![Settings dialog with Byte memory selected, showing the size, banks, common boundary, images and ROM ranges]({{ site.baseurl }}/assets/altair8800/byte-mem-settings.png){: style="max-width: 737px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Byte memory** under **Memory**. |
+| <span class="circle">2</span> | **Size**. Enter `64K` for the Altair. The Intel 8080 and Z80 cannot use more. |
+| <span class="circle">3</span> | **Number of banks**. Set 1 if you do not need bank switching. |
+| <span class="circle">4</span> | **Common boundary**. Set the first address shared by all banks. |
+| <span class="circle">5</span> | **Image files**. Add files that the memory loads when the computer opens. |
+| <span class="circle">6</span> | **Addresses of binary images**. Set the load address of each image, in the same order. |
+| <span class="circle">7</span> | **Banks of images**. Set the bank of each image, in the same order. |
+| <span class="circle">8</span> | **First addresses of ROM**. Set where each ROM range starts. |
+| <span class="circle">9</span> | **Last addresses of ROM**. Set where each ROM range ends, in the same order. The last address is in ROM, too. |
+| <span class="circle">10</span> | **Save**. Save the settings to the computer configuration file. |
+
+### Image formats
+
+The extension of a file selects its format:
+
+| Extension | Format | Load address |
+|---|---|---|
+| `.hex` | Intel HEX | In the file |
+| `.bin`, `.com`, `.rom`, `.out` | Binary | From the settings |
+| `.tap`, `.tzx` | ZX Spectrum tape. The memory loads only `CODE` files. | In the tape header |
+
+If the address or the bank of an image is missing, the memory uses 0. If a file is missing, emuStudio shows an error and
+opens the computer without it. In automation, the emulation does not start.
+
+### Configuration file
+
+The same settings are in the `settings` table of the memory in the computer configuration file.
+
+|---
+|Name | Default value | Valid values | Description
+|-|-|-|-
+|`size`            | `"64K"` | 1 to 16M bytes, for example `"48K"`, `"1M"`, or `"0x4000"` | Size of the memory. A program that uses an address above it stops.
+|`banks`           | `1`  | 1–256 | Number of banks
+|`common_boundary` | `0`  | 0 to the memory size | First address shared by all banks
+|`images`          | `[]` | List of file paths | Images loaded at start. Relative paths start in `media/`.
+|`image_addresses` | `[]` | List of addresses | Load addresses of binary images, in the order of `images`
+|`image_banks`     | `[]` | List of bank numbers | Banks of the images, in the order of `images`
+|`rom_starts`      | `[]` | List of addresses | First addresses of ROM ranges
+|`rom_ends`        | `[]` | List of addresses | Last addresses of ROM ranges, in the order of `rom_starts`
+|---
+
+For example, the following settings create 8 banks, load the disk boot loader to `FF00h`, and protect it from writes:
+
+```toml
+[MEMORY.settings]
+size = "64K"
+banks = 8
+common_boundary = 0xC000
+images = ["altair8800/boot/mdbl.bin"]
+image_addresses = [0xFF00]
+rom_starts = [0xFF00]
+rom_ends = [0xFFFF]
+```
+
+## Use the memory in a plugin {#using-memory-in-custom-computers}
 
 {: .note }
-> This section is for developers of emulators. If you do not plan to create custom virtual computers, you can safely skip
-> this section.
+This section is for developers of plugins. You do not need it to use the Altair.
 
-To get started with developing plugins for emuStudio, please read [developer documentation][developerDoc]{:target="_blank"}.
-
-As it was mentioned in the earlier sections, the byte-mem plugin can be used in other virtual computers, too.
-Besides standard operations which are provided by `net.emustudio.emulib.plugins.memory.MemoryContext` interface, it
-provides custom context API, enabling to use more features - e.g. bank-switching.
-
-You can obtain the context in [Plugin.initialize()][pluginInitialize]{:target="_blank"} method. The context is
-named `net.emustudio.plugins.memory.bytemem.api.ByteMemoryContext`:
+The memory registers two contexts. Use `MemoryContext`, which all memory plugins have, to read and write cells. Use
+`ByteMemoryContext` for banks and ROM. A plugin gets a context in its `initialize()` method:
 
 {:.code-example}
 ```java
-...
-
+@Override
 public void initialize() throws PluginInitializationException {
-    ByteMemoryContext mem = applicationApi.getContextPool().getMemoryContext(pluginID, ByteMemoryContext.class);
+    ByteMemoryContext memory = applicationApi.getContextPool().getOrThrow(ByteMemoryContext.class);
     ...
 }
 ```
 
-The memory context has the following content:
+`ByteMemoryContext` has these methods:
 
 {:.code-example}
 ```java
 package net.emustudio.plugins.memory.bytemem.api;
 
-import net.emustudio.emulib.plugins.annotations.PluginContext;
-import net.emustudio.emulib.plugins.memory.MemoryContext;
+import net.emustudio.emulib.plugin.memory.MemoryContext;
 
 import java.util.List;
 
 /**
- * "Byte" memory context.
+ * Memory of 64 kB or 1 MB of bytes, with banks and read-only ranges (ROM).
  * <p>
- * Supports bank switching, ROM ranges, and loading HEX/BIN files.
+ * Banks: addresses below the common boundary are banked, so the CPU sees there the cells of the selected bank. Addresses
+ * from the common boundary up are common to all banks, and they are stored in bank 0. The memory has one bank, or the
+ * common boundary is 0, if it is not banked.
+ * <p>
+ * ROM: read-only ranges are addresses, the same in all banks. A write to ROM through {@link MemoryContext} does nothing
+ * and is not reported to listeners.
+ * <p>
+ * The selected bank is changed by {@link #selectBank(int)}, usually by a device on request of the CPU. Methods which only
+ * read, such as {@link #peekBank(int, int)}, have no side effects.
  */
-@SuppressWarnings("unused")
-@PluginContext(id = "Byte memory")
 public interface ByteMemoryContext extends MemoryContext<Byte> {
 
     /**
-     * Determine whether specified memory position is read-only.
+     * Returns the number of addresses.
      *
-     * @param address memory position
-     * @return true if the memory position is read only, false otherwise
+     * @return 65536 or 1048576
      */
-    boolean isReadOnly(int address);
+    int getSize();
 
     /**
-     * Get list of ranges of read-only addresses.
+     * Returns the number of banks.
      *
-     * @return list of ROM memory addresses
-     */
-    List<? extends AddressRange> getReadOnly();
-
-    /**
-     * Set specified memory range as ROM (Read Only Memory).
-     *
-     * @param range address range
-     */
-    void setReadOnly(AddressRange range);
-
-    /**
-     * Set specified memory range as RAM (Random Access Memory).
-     *
-     * @param range address range
-     */
-    void setReadWrite(AddressRange range);
-
-    /**
-     * Get number of available memory banks.
-     *
-     * @return count of memory banks
+     * @return number of banks, at least 1
      */
     int getBanksCount();
 
     /**
-     * Get index of the selected memory bank.
+     * Returns the first address which is common to all banks.
      *
-     * @return index of active (selected) memory bank
-     */
-    int getSelectedBank();
-
-    /**
-     * Select (set as active) a memory bank.
-     *
-     * @param bankIndex index (number) of a bank which should be selected
-     */
-    void selectBank(int bankIndex);
-
-    /**
-     * Return an address in the memory which represents a boundary from which
-     * the memory banks have the same content. Before this address all banks
-     * can have different content.
-     *
-     * @return common boundary address
+     * @return common boundary (0 - size); addresses below it are banked
      */
     int getCommonBoundary();
 
     /**
-     * Returns raw memory represented by Java array.
-     * <p>
-     * Memory notifications must be handled manually if this array changes.
+     * Returns the bank which the CPU sees.
      *
-     * @return raw memory
+     * @return selected bank (0 - banks count - 1)
      */
-    Byte[][] getRawMemory();
+    int getSelectedBank();
 
     /**
-     * This interface represents a range of addresses in the memory.
+     * Selects the bank which the CPU sees. If the bank changes, listeners are notified about all banked addresses.
+     *
+     * @param bank bank (0 - banks count - 1)
+     * @throws IndexOutOfBoundsException if the bank does not exist
      */
-    interface AddressRange {
-        int getStartAddress();
+    void selectBank(int bank);
 
-        int getStopAddress();
-    }
+    /**
+     * Reads a cell as the CPU would see it if the bank was selected, without side effects.
+     *
+     * @param bank    bank (0 - banks count - 1)
+     * @param address address
+     * @return value of the cell
+     * @throws IndexOutOfBoundsException if the bank or the address does not exist
+     */
+    byte peekBank(int bank, int address);
+
+    /**
+     * Tells whether an address is read-only.
+     *
+     * @param address address
+     * @return true if the address is in ROM
+     * @throws IndexOutOfBoundsException if the address does not exist
+     */
+    boolean isReadOnly(int address);
+
+    /**
+     * Returns the read-only ranges.
+     *
+     * @return disjoint ranges, sorted by address; adjacent ranges are joined
+     */
+    List<AddressRange> getReadOnlyRanges();
+
+    /**
+     * Returns the cells of a bank, for CPUs which need the fastest access, such as BrainDuck.
+     * <p>
+     * The array is the memory itself, not a copy. Bank 0 has {@link #getSize()} cells and holds also the common addresses. Other banks
+     * have only the banked addresses, so their length is the common boundary. A raw write ignores ROM and listeners are not
+     * notified; call {@link #notifyRawChange(int, int)} afterwards.
+     *
+     * @param bank bank (0 - banks count - 1)
+     * @return cells of the bank
+     * @throws IndexOutOfBoundsException if the bank does not exist
+     */
+    byte[] getRawBank(int bank);
+
+    /**
+     * Notifies listeners about raw writes into the memory.
+     *
+     * @param from first changed address
+     * @param to   last changed address (inclusive)
+     * @throws IndexOutOfBoundsException if the range is out of the memory or empty
+     */
+    void notifyRawChange(int from, int to);
 }
 ```
 
-## Configuration
+An `AddressRange` has the methods `getFrom()` and `getTo()`. Both addresses belong to the range. For general information
+about plugins, read the [developer documentation][developerDoc]{:target="_blank"}.
 
-### Memory settings
-
-Settings window can be opened by clicking on "settings" icon in the main GUI window:
-
-![Memory settings]({{ site.baseurl }}/assets/altair8800/byte-mem-settings.png){: style="max-width: 854px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Banks count**. Set the number of memory banks. |
-| <span class="circle">2</span> | **Common boundary**. Set the first address shared through bank 0. |
-| <span class="circle">3</span> | **ROM ranges**. Review read-only address ranges. |
-| <span class="circle">4</span> | **Remove ROM range**. Remove the selected read-only range. |
-| <span class="circle">5</span> | **Add ROM range**. Enter the first and last protected addresses. |
-| <span class="circle">6</span> | **Apply at startup**. Save ROM ranges in the plugin settings for the next start. |
-| <span class="circle">7</span> | **Startup images**. Review each image’s path, load address, and bank. |
-| <span class="circle">8</span> | **Add image**. Add an image to the startup list. |
-| <span class="circle">9</span> | **Remove image**. Remove the selected startup image. |
-| <span class="circle">10</span> | **Load now**. Load the selected image immediately. |
-| <span class="circle">11</span> | **Save**. Save the memory settings. Bank changes take effect after reopening the virtual computer. |
-
-### ROM areas
-
-Some computers map firmware or game cartridges into read-only memory (ROM) at fixed addresses. Programs then access
-ROM like ordinary memory.
-
-ROM areas emulate this mapping. You can define multiple ROM areas, and they can overlap. Software running in the
-emulator cannot change ROM cells; writes to them are ignored. You also cannot edit ROM cells in the memory table;
-change them by loading a new memory image.
-
-Removing part of a ROM area splits it. For example, removing `0x32 - 0x46` from `0x0A - 0x64` leaves two areas:
-`0x0A - 0x31` and `0x47 - 0x64`.
-
-### Memory bank-switching
-
-Bank switching lets a CPU use more memory than its address space can reach. Memory is split into banks, each the size
-of the address space, and only the selected bank is visible at a time. Banks can be parts of one memory or separate
-storage, such as cartridges. Programs usually select a bank by writing to an I/O port, but some systems use special
-memory addresses instead.
-
-For example, the Intel 8080 and Z80 use 16-bit addresses, so they see 64 KiB (`0000h`–`FFFFh`) at a time. Exposing
-2 MiB requires `2 MiB / 64 KiB = 32` banks, all mapped to the same addresses.
-
-Many systems also keep a common region that is never switched out. In `byte-mem`:
-
-- `size` is the size of **each bank**.
-- Addresses below `commonBoundary` (**Common boundary** in the settings) use the selected bank.
-- Addresses at or above `commonBoundary` always use bank 0.
-
-With the default boundary of 0, the whole address space is common. Set the boundary to `size` for fully separate banks.
-
-<span id="configuration-file"></span>
-
-The following table shows all the possible settings of byte-mem plugin:
-
-|---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`banksCount`      | 1 | > 0 | Number of memory banks
-|`commonBoundary`  | 0 | >= 0 and <= mem size | First common address; the bank size means no common region
-|`size`            | 65536 | Positive integer or quoted positive size | Size of each bank in bytes. Strings can use `K` (1024) or `M` (1048576).
-|`ROMfrom`(i)      | N/A | >= 0 and < mem size | Start of the i-th ROM area
-|`ROMto`(i)        | N/A | >= `ROMfrom`(i) and < mem size | End of the i-th ROM area
-|`imageName`(i)    | N/A | file path | The i-th memory image file name; format is selected by extension
-|`imageAddress`(i) | N/A | >= 0 and < mem size | The i-th memory image load address
-|`imageBank`(i)    | 0 | 0 to `banksCount - 1` | Bank into which the i-th image is loaded
-|---
-
-`size` is the preferred bank-size key. The legacy `memorySize` key accepts the same positive values. If both keys
-are present, `size` takes precedence.
-
-Use concrete keys such as `imageName0`, `imageAddress0`, and `imageBank0`. Number image entries and ROM ranges
-consecutively from 0: loading stops at the first missing name/address pair or ROM endpoint pair. ROM endpoints are
-inclusive. Images are loaded before the startup ROM protections are applied. Relative image paths use the host working
-directory.
-
-For example, `size = "64K"` allocates 65,536 bytes per bank and `size = "1M"` allocates 1,048,576 bytes.
-Suffixes are case-insensitive; unsuffixed strings use decimal or hexadecimal notation such as `"65536"` or `"0x10000"`.
-
-Intel HEX images carry their own addresses; binary images use `imageAddressN`. Extensions `.bin`, `.com`, `.out`, and
-`.rom`, as well as unknown extensions, select the binary loader. TAP and TZX loaders copy data paired with a CODE
-header to its declared address. The TZX memory loader accepts standard-speed (`10h`) and turbo-speed (`11h`) data
-blocks. Loading succeeds with the target bank active. If loading fails, emuStudio restores the previous bank and keeps
-bytes written by any earlier complete blocks. To run a Spectrum ROM loader with tape timing, use the
-[Tape Player]({{ site.baseurl }}/zxspectrum/audiotape-player).
-
-[pluginInitialize]: /documentation/developer/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#initialize()
 [developerDoc]: /documentation/developer/getting_started/
-[memoryBanks]: {{ site.baseurl }}/altair8800/byte-mem#memory-bank-switching

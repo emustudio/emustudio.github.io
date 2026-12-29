@@ -11,13 +11,13 @@ permalink: /zxspectrum/models
 # Models and ROM setup
 
 Each Spectrum virtual computer combines a model, a ROM set, and a set of devices. This page lists the bundled
-computers and their ROM files, then shows how to install the ROMs. The later sections explain what each model family
+computers and their ROM files, then shows how to use other ROMs. The later sections explain what each model family
 changes: memory paging, screen modes, joysticks, and tape and disk loading.
 
 ## Bundled virtual computers
 
-Every bundled computer has its own computer config file in `config/`. The bus plugin's `model` setting selects the
-hardware profile, and the CPU's `frequency_khz` setting sets the clock.
+Every bundled computer has its own computer configuration file in `config/`. The `model` setting of the bus selects the
+hardware, and the `frequency_khz` setting of the CPU sets the clock.
 
 | Virtual computer | Config file | `model` | ROM files in order | CPU clock |
 | --- | --- | --- | --- | --- |
@@ -26,62 +26,108 @@ hardware profile, and the CPU's `frequency_khz` setting sets the clock.
 | Sinclair ZX Spectrum 48K Issue 3 | `ZxSpectrum48KIssue3.toml` | `ZX_SPECTRUM_48K_ISSUE_3` | `48.rom` | 3.5 MHz |
 | Sinclair ZX Spectrum 48K NTSC | `ZxSpectrum48KNTSC.toml` | `ZX_SPECTRUM_48K_NTSC` | `48.rom` | 3.528 MHz |
 | Sinclair ZX Spectrum+ | `ZxSpectrumPlus.toml` | `ZX_SPECTRUM_PLUS` | `48.rom` | 3.5 MHz |
-| Sinclair ZX Spectrum 128K | `ZxSpectrum128K.toml` | `ZX_SPECTRUM_128K` | `128-0.rom`, `128-1.rom` | 3.547 MHz |
-| Amstrad ZX Spectrum +2 | `ZxSpectrumPlus2.toml` | `ZX_SPECTRUM_PLUS_2` | `plus2-0.rom`, `plus2-1.rom` | 3.547 MHz |
-| Amstrad ZX Spectrum +2A | `ZxSpectrumPlus2A.toml` | `ZX_SPECTRUM_PLUS_2A` | `plus2a-0.rom` to `plus2a-3.rom` | 3.547 MHz |
-| Amstrad ZX Spectrum +2B | `ZxSpectrumPlus2B.toml` | `ZX_SPECTRUM_PLUS_2B` | `plus2a-0.rom` to `plus2a-3.rom` | 3.547 MHz |
-| Amstrad ZX Spectrum +3 | `ZxSpectrumPlus3.toml` | `ZX_SPECTRUM_PLUS_3` | `plus3-0.rom` to `plus3-3.rom` | 3.547 MHz |
-| Timex TC2048 | `TimexTC2048.toml` | `TIMEX_TC2048` | `tc2048.rom` | 3.5 MHz |
-| Pentagon 128K (1991) | `Pentagon128K.toml` | `PENTAGON_128K` | `pentagon-0.rom`, `pentagon-1.rom`, plus `trdos.rom` | 3.584 MHz |
-| Didaktik Gama ’89 | `DidaktikGama89.toml` | `DIDAKTIK_GAMA_89` | `dgama89.rom` | 3.5 MHz |
 | ZX Spectrum 48K + AY | `ZxSpectrum48K.toml` | `ZX_SPECTRUM_48K` | `48.rom` | 3.5 MHz |
+| Sinclair ZX Spectrum 128K | `ZxSpectrum128K.toml` | `ZX_SPECTRUM_128K` | `128-0.rom`, `128-1.rom` | 3.5469 MHz |
+| Amstrad ZX Spectrum +2 | `ZxSpectrumPlus2.toml` | `ZX_SPECTRUM_PLUS_2` | `plus2-0.rom`, `plus2-1.rom` | 3.5469 MHz |
+| Amstrad ZX Spectrum +2A | `ZxSpectrumPlus2A.toml` | `ZX_SPECTRUM_PLUS_2A` | `plus3-0.rom` to `plus3-3.rom` | 3.5469 MHz |
+| Amstrad ZX Spectrum +2B | `ZxSpectrumPlus2B.toml` | `ZX_SPECTRUM_PLUS_2B` | `plus3-0.rom` to `plus3-3.rom` | 3.5469 MHz |
+| Amstrad ZX Spectrum +3 | `ZxSpectrumPlus3.toml` | `ZX_SPECTRUM_PLUS_3` | `plus3-0.rom` to `plus3-3.rom` | 3.5469 MHz |
+| Timex TC2048 | `TimexTC2048.toml` | `TIMEX_TC2048` | `opense-basic/opense.rom` | 3.5 MHz |
+| Didaktik Gama ’89 | `DidaktikGama89.toml` | `DIDAKTIK_GAMA_89` | `opense-basic/opense.rom` | 3.5 MHz |
+| Pentagon 128K (1991) | `Pentagon128K.toml` | `PENTAGON_128K` | Your own: `pentagon-0.rom`, `pentagon-1.rom`, and `trdos.rom` | 3.584 MHz |
 
-Every ROM file must be a raw 16 KiB image. Take all files for one model from the same ROM set, in the order shown.
-On the 128K, ROM 0 is the 128K editor and ROM 1 is 48K BASIC. To run the Spanish 128K, use its editor bank as
-ROM 0 and its BASIC bank as ROM 1. The Pentagon's `trdos.rom` belongs to the **Beta 128 Disk** device, not to the bus.
+The ROM files are in `media/zx-spectrum/`, except the Pentagon ones, which belong to `media/pentagon-128k/`. Amstrad
+allows the distribution of the Sinclair and Amstrad ROMs with emulators; the terms are in
+`media/zx-spectrum/ROMS-LICENSE.txt`.
 
 {: .note }
 The bundled computers don't emulate printer, serial, or MIDI hardware. On the +2A, +2B, and +3, reads from the
 printer port `0x0FFD` return `0xFE`, which reports an idle printer.
 
-## Install ROM files
+<span id="install-rom-files"></span>
 
-You can install ROMs in two ways. The quickest is to copy files with the default names into the directory where you
-start emuStudio. To keep the ROMs elsewhere, set their paths in the computer editor or in the computer config file.
+## Choose ROM files {#choose-rom-files-in-the-computer-editor}
 
-### Choose ROM files in the computer editor
+All computers except the Pentagon start without any setup. Change the ROMs when you want another version of BASIC, an
+original Timex or Didaktik ROM, or a diagnostic ROM. You can do it in two ways: in the settings, or in the computer
+configuration file. Three rules apply to both:
 
-1. In **Open virtual computer**, select the model and click **Edit computer**.
-2. Select **Spectrum Bus**. Under **Settings**, select the **ROM 0 (16 KiB)** row, click **Browse…**, and choose the
-   first ROM file. Repeat for each other ROM row.
-3. For the Pentagon, also select **Beta 128 Disk** and choose its **TR-DOS ROM**.
-4. Click **Save & Close**, then **Open computer**.
+- Every file is a raw image of 16,384 bytes.
+- The files of one computer come from the same ROM set, in the order of their pages. On the 128K, page 0 is the 128K
+  editor and page 1 is 48K BASIC.
+- Relative paths start in the `media/` directory. Absolute paths work too.
 
-The computer opens with the new ROMs. If a file is missing or has the wrong size, emuStudio shows an error instead;
-see [Fix ROM errors](#fix-rom-errors).
+### Change the ROMs in the settings
 
-![The Spectrum 128K computer editor with ROM fields under the Spectrum Bus device]({{ site.baseurl }}/assets/zxspectrum/spectrum-model-rom-settings.png){: style="max-width: 100%; height: auto;" }
+1. Open the computer and choose **Emulation → Settings...**.
+2. Select **ZX Spectrum bus** under **Devices**.
+3. In **ROM pages**, select a file and click **Edit...** to replace it. Keep the number of files.
+4. Click **Save**.
+5. Start emuStudio again and open the computer. It starts with the new ROMs.
 
-<span id="set-rom-paths-in-toml"></span>
+![Settings of the ZX Spectrum bus of the Spectrum 128K, with the model, two ROM pages, and the timing of the ULA]({{ site.baseurl }}/assets/zxspectrum/spectrum-model-rom-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
 
-### Set ROM paths in the computer config file
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **ZX Spectrum bus** under **Devices**. |
+| <span class="circle">2</span> | **Model**. Keep the model of the bundled computer. |
+| <span class="circle">3</span> | **ROM pages**. The ROM files in the order of pages. |
+| <span class="circle">4</span> | **Timing of the ULA**. Keep `model`. See [Frame timing]({{ site.baseurl }}/zxspectrum/zxspectrum-bus#frame-timing). |
+| <span class="circle">5</span> | **Save**. Save the settings to the computer configuration file. |
 
-Open the model's file in `config/` and find the device named `zxspectrum-bus`. Change its `rom0FileName` to
-`rom3FileName` values, and keep its `model` value. This line sets the ROMs of a Sinclair 128K kept in a `roms`
-directory:
+{: .warning }
+Changing **Model** alone does not turn one computer into another. The CPU clock, the banks of the memory, and the
+devices are separate settings. Open the bundled computer with the model you want.
+
+### Change the ROMs in the configuration file {#set-rom-paths-in-toml}
+
+1. Open the file of the computer in `config/` and find the device named `zxspectrum-bus`.
+2. Change the paths in `roms` and keep the value of `model`.
+
+This line sets the ROMs of a Sinclair 128K kept in `media/my-roms/`:
 
 {:.code-example}
 ```toml
-settings = { model = "ZX_SPECTRUM_128K", rom0FileName = "roms/128-0.rom", rom1FileName = "roms/128-1.rom" }
+settings = { model = "ZX_SPECTRUM_128K", roms = ["my-roms/128-0.rom", "my-roms/128-1.rom"] }
 ```
 
-For the Pentagon, also set `romFileName` in the device named `zxspectrum-beta128`. Relative paths start from the
-directory where you start emuStudio, and absolute paths also work. Open the computer from the startup dialog, or
-run `./emuStudio -cf config/ZxSpectrum128K.toml` from the installation directory with your model's file name.
+3. Open the computer from the startup dialog, or run
+   `./emuStudio -cf config/ZxSpectrum128K.toml` in the installation directory.
 
-{: .warning }
-Changing `model` alone doesn't turn one computer into another. The CPU clock comes from `frequency_khz` in the
-same file, and the RAM size from `memorySize` in `byte-mem`. Start from the bundled file for the model you want.
+### Use original Timex and Didaktik ROMs
+
+The TC2048 and the Gama ’89 start with OpenSE BASIC. If you have the original ROM, put it in `media/` and set `roms`:
+
+| Virtual computer | File | `roms` |
+| --- | --- | --- |
+| Timex TC2048 | `media/timex-tc2048/tc2048.rom` | `["timex-tc2048/tc2048.rom"]` |
+| Didaktik Gama ’89 | `media/didaktik-gama/dgama89.rom` | `["didaktik-gama/dgama89.rom"]` |
+
+### Use OpenSE BASIC on other models
+
+[OpenSE BASIC](https://zxdesign.itch.io/opense){:target="_blank"} by Andrew Owen is a free replacement of the 48K
+ROM. It is in `media/zx-spectrum/opense-basic/`. Models with more ROM pages need the file `opense-stub.rom` in the other
+pages, and then they start directly in BASIC. In the following values, each file name starts with
+`zx-spectrum/opense-basic/`:
+
+| Models | Files in `roms` |
+| --- | --- |
+| 16K, 48K, Spectrum+ | `opense.rom` |
+| 128K, +2 | `opense-stub.rom`, `opense.rom` |
+| +2A, +2B, +3 | `opense-stub.rom`, `opense.rom`, `opense-stub.rom`, `opense.rom` |
+
+{: .note }
+In OpenSE BASIC, you type commands letter by letter, for example `load ""`. In Sinclair BASIC, one key enters the whole
+command.
+
+### Install the Pentagon ROMs
+
+The Pentagon needs three files that emuStudio cannot include. Use files that you have permission to use:
+
+1. Copy the 128K editor ROM to `media/pentagon-128k/` as `pentagon-0.rom` and the 48K BASIC ROM as `pentagon-1.rom`.
+2. Copy the TR-DOS ROM as `trdos.rom`. It belongs to the **Beta 128 Disk Interface** device, not to the bus.
+3. Open **Pentagon 128K (1991)** and click **Run emulation**. The start menu of the Pentagon has the item **TR-DOS**.
 
 ### Fix ROM errors
 
@@ -89,10 +135,14 @@ emuStudio checks the ROM files when you open the computer. Each message names th
 
 | Message | Fix |
 | --- | --- |
-| *Model*: choose a file for ROM *N* in the computer editor. | Set the missing ROM row in the **Spectrum Bus** settings. |
-| Cannot read ROM *N*: *path* | Check the path. Relative paths start from the directory where you start emuStudio. |
-| ROM *N* must contain exactly 16 KiB: *path* | Use a raw 16,384-byte ROM image. Split a combined 32 KiB or 64 KiB file into 16 KiB banks first. |
-| *Model* needs at least *N* bytes of backing RAM. | Set `memorySize` in `byte-mem` to the value for the model; see [Memory "byte-mem"]({{ site.baseurl }}/zxspectrum/byte-mem#configuration). |
+| Cannot read ROM file *path* | Check the path in **ROM pages**. Relative paths start in `media/`. |
+| ROM file *path* must have 16384 bytes | Use a raw image of one page. Split a file of 32 KiB or 64 KiB into pages first. |
+| *Model* needs *N* ROM file(s) in setting roms, but there are *M* | Add or remove files in **ROM pages**. |
+| *Model* needs the byte memory with settings banks = 2 and common_boundary = 65536 | Set both in **Byte memory**; see [Set the memory for a model]({{ site.baseurl }}/zxspectrum/byte-mem#set-the-ram-size). |
+
+After the first two errors, the computer opens anyway, but the page reads `FFh` and the Spectrum does not start. Fix the
+path in **Emulation → Settings...**, save it, and start emuStudio again. The other two errors stop the computer from
+opening, so fix them in the configuration file. In automation, every error stops the start.
 
 ## Map memory on each model
 
@@ -109,7 +159,7 @@ the subsections explain each scheme.
 | Pentagon | Pentagon 128K | 8 | `0x7FFD` | None |
 | Didaktik | Gama ’89 | 5 | 8255 port C | `0x4000`–`0x7FFF` |
 
-The [Spectrum Bus page]({{ site.baseurl }}/zxspectrum/zxspectrum-bus#memory-contention) explains contention and lists
+The [bus page]({{ site.baseurl }}/zxspectrum/zxspectrum-bus#memory-contention) explains contention and lists
 the timing of each model.
 
 ### 48K and 16K models
@@ -164,7 +214,7 @@ Banks 4–7 are contended on these models.
 
 ### Timex TC2048 memory and screen modes
 
-The TC2048 has 48 KiB of RAM laid out like the 48K. Port `0xF4` selects 8 KiB chunks from the cartridge and
+The TC2048 has 48 KiB of RAM at the same addresses as the 48K. Port `0xF4` selects 8 KiB chunks from the cartridge and
 expansion space instead: each set bit maps one chunk, from bit 0 for `0x0000` to bit 7 for `0xE000`. No cartridge
 is fitted, so mapped chunks read `0xFF` and ignore writes.
 
@@ -183,11 +233,11 @@ The display doubles its width to show the 512-pixel mode, so standard modes look
 The Pentagon pages memory like the 128K but has no contention and a 320-line frame. The Beta 128 interface pages the
 TR-DOS ROM in over `0x0000`–`0x3FFF` when the CPU runs code at `0x3D00`–`0x3DFF` while 48K BASIC is selected. It
 pages the ROM out when the CPU runs code at `0x4000` or above. To start TR-DOS, choose **TR-DOS** from the start menu. The
-[Beta 128 Disk page]({{ site.baseurl }}/zxspectrum/zxspectrum-beta128) covers TRD images.
+[Beta 128 page]({{ site.baseurl }}/zxspectrum/zxspectrum-beta128) covers TRD images.
 
 ### Didaktik Gama ’89 memory
 
-The Gama ’89 has 80 KiB of RAM. Bank 0 sits at `0x4000`, and the upper 32 KiB switch between banks 1–2 and banks 3–4.
+The Gama ’89 has 80 KiB of RAM. Bank 0 is at `0x4000`, and the upper 32 KiB switch between banks 1–2 and banks 3–4.
 An 8255 parallel interface handles both the switch and the joysticks. Bit 0 of its port C selects the upper banks.
 Address bits A5–A6 select the 8255 register when the low address byte matches `0x1F` under mask `0x9F`: port A at
 `0x1F`, port B at `0x3F`, port C at `0x5F`, and the control register at `0x7F`.
@@ -195,7 +245,7 @@ Address bits A5–A6 select the 8255 register when the low address byte matches 
 ## Use the built-in joysticks
 
 Several models have joystick hardware on the main board. In emuStudio, the arrow keys and <kbd>Space</kbd> act as
-that joystick when you select it in the display toolbar.
+that joystick when you select it in the toolbar of the display.
 
 | Model | Toolbar choices | What the game reads |
 | --- | --- | --- |
@@ -203,18 +253,19 @@ that joystick when you select it in the display toolbar.
 | Pentagon 128K | **Keyboard**, **Kempston** | Kempston bits on port `0x1F` while the TR-DOS ROM is not active |
 | +2, +2A, +2B, +3 | **Keyboard**, **Joystick 1**, **Joystick 2** | Sinclair joystick keys: 6–0 for joystick 1, 1–5 for joystick 2 |
 | Didaktik Gama ’89 | **Keyboard**, **Joystick 1**, **Joystick 2** | 8255 port A for joystick 1, port B for joystick 2 |
-| ZX Spectrum 48K + AY | **Enable joystick** toggle | The separate [`kempston-joystick`]({{ site.baseurl }}/zxspectrum/kempston-joystick) device |
+| ZX Spectrum 48K + AY | **Joystick** button | The separate [`kempston-joystick`]({{ site.baseurl }}/zxspectrum/kempston-joystick) device |
 
 The other models have no joystick hardware. To use a built-in joystick:
 
-1. Open the **Spectrum ULA** display and click it.
-2. In the display toolbar, select the joystick that the game expects.
+1. Open the **ZX Spectrum ULA** window.
+2. In its toolbar, select the joystick that the game expects.
+   The keyboard focus returns to the display.
 3. Use the arrow keys to move and <kbd>Space</kbd> to fire.
 
 The game responds to the arrow keys. Select **Keyboard** to give the arrow keys and <kbd>Space</kbd> back to the
 Spectrum keyboard.
 
-![The Amstrad ZX Spectrum +2A display toolbar with Joystick 1 selected]({{ site.baseurl }}/assets/zxspectrum/spectrum-sinclair-joystick.png){: style="max-width: 100%; height: auto;" }
+![Toolbar of the display of the Amstrad ZX Spectrum +2 with Joystick 1 selected]({{ site.baseurl }}/assets/zxspectrum/spectrum-sinclair-joystick.png){: style="max-width: 300px; width: 100%; height: auto;" }
 
 ## Run tape and disk software
 
@@ -223,15 +274,20 @@ the Pentagon for TRD files.
 
 To load a tape:
 
-1. Open **Spectrum ULA** from **Emulator → Peripheral devices → Show device…** and click **Run**.
-2. In [**Tape Player**]({{ site.baseurl }}/zxspectrum/audiotape-player), choose the TAP or TZX file.
+1. In the **Emulator** tab, open **ZX Spectrum ULA** and **Audio tape player** with
+   **Peripheral devices → Show device...**, then click **Run emulation**.
+2. In [**Audio tape player**]({{ site.baseurl }}/zxspectrum/audiotape-player), choose the directory with your tapes and
+   double-click a TAP or TZX file.
 3. Start the loader. On 48K-style models, type `LOAD ""`. On the 128K and +2, choose **Tape Loader** from the start
    menu; on the +2A, +2B, and +3, choose **Loader**.
-4. Click **Play** in **Tape Player**.
+4. Click **Play** in the tape player.
 
-The border flashes while the program loads, and the program starts when the tape ends. The
+The border flashes while the program loads, and the program starts when it is complete. The
 [tape loading walkthrough]({{ site.baseurl }}/zxspectrum/software#loading-software-from-tape) shows the key sequence
 for `LOAD ""`, and [Kontrabant]({{ site.baseurl }}/zxspectrum/software#kontrabant) is a complete example.
+
+{: .warning }
+A reset of the computer ejects the tape. If you click **Reset emulation**, load the tape again.
 
 For disks, follow the device pages instead:
 

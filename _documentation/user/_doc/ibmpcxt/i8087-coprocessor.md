@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Intel 8087 coprocessor
-description: "Check the Intel 8087 at boot, run an 8087 program, decode the 8087 status window, and look up supported instructions and manuals."
+description: "Enable the Intel 8087, check it at boot, run an 8087 program, decode the 8087 status window, and look up supported instructions and manuals."
 nav_order: 5.5
 parent: IBM PC/XT (5160)
 permalink: /ibmpcxt/i8087-coprocessor
@@ -13,7 +13,7 @@ permalink: /ibmpcxt/i8087-coprocessor
 
 The `i8087-coprocessor` plugin adds the Intel 8087 numeric data processor to the 8088. The 8087 computes with 80-bit
 floating-point values and converts between real numbers, binary integers, and packed decimal integers. The IBM PC/XT
-preset includes the 8087.
+preset contains the 8087 but leaves it disabled, so [enable it](#enable-the-8087) before you run 8087 software.
 
 ![Intel C8087 math coprocessor]({{ site.baseurl }}/assets/ibmpcxt/intel-8087.jpg)
 
@@ -27,26 +27,41 @@ The plugin:
 - **Takes time like the chip.** Each instruction keeps the 8087 busy for an approximate number of clocks.
 - **Reports errors through NMI.** An unmasked exception requests an interrupt, which the motherboard delivers to the
   8088 as a non-maskable interrupt (NMI).
-- **Shows its state.** The **Intel 8087 status** window shows the control, status, and tag words and the register
-  stack.
+- **Shows its state.** The **Intel 8087** window shows the control, status, and tag words and the register stack.
+
+## Enable the 8087
+
+The 8087 is an optional chip, just as on a physical PC/XT. Install it in the settings:
+
+1. Open **IBM PC/XT (5160)** and choose **Emulation → Settings...**.
+2. Select **Intel 8087** under **Devices**.
+3. Select **The coprocessor is installed** and click **Save**.
+4. Open the computer again. The 8087 is ready, and its [window](#read-the-8087-status-window) reads **Idle**. When the
+   8087 is disabled, the window reads **Not installed (see the settings)**.
+
+{: .warning }
+> Without the 8087, a program with 8087 instructions runs without an error message. `esc` does nothing and `wait`
+> continues at once, so the results are wrong, usually zero.
+
+See [Configuration](#configuration) for the settings window.
 
 ## Check the 8087 at boot
 
-Open **IBM PC/XT (5160)** and click **Run**. The GLaBIOS POST screen lists **FPU [ 8087 ]**. Without the 8087 in the
-computer configuration, it lists **FPU [ None ]**.
+The bundled BIOS, GLaBIOS, looks for the 8087 during the power-on self-test (POST). Select **PC display** under **Peripheral devices**, and click **Show device...**. Then click **Reset emulation** and
+**Run emulation**. The POST screen lists **FPU [ 8087 ]**. When the 8087 is disabled, it lists **FPU [ None ]**.
 
 <figure class="guide-screenshot" style="--screenshot-width: 680px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-video-mda-post.png" alt="GLaBIOS POST screen on the MDA monitor listing CPU 8088, Video Mono, and FPU 8087">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-video-mda-post.png" alt="GLaBIOS POST screen on the MDA display listing CPU 8088, Video Mono, and FPU 8087">
 </figure>
 
-The board also reports the 8087 to software through switch 2 of SW1, which is **Open**. With the default CGA
-display, SW1 reads `EFh`. With MDA, as in the screenshot, it reads `FFh`. See
+The motherboard also reports the 8087 to software through switch 2 of SW1. With 640 KiB of memory and the default CGA
+display, SW1 reads `EFh` with the 8087 and `EDh` without it. With MDA, as in the screenshot, it reads `FFh` or `FDh`. See
 [SW1 equipment switches]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#sw1-equipment-switches).
 
 ## Run an 8087 program
 
-The demo program from the `as-8086` guide resets the 8087 and pushes three constants. It needs neither a BIOS nor
-DOS:
+The demo program from the `as-8086` guide resets the 8087 and pushes three constants. It calls neither the BIOS nor
+DOS. [Enable the 8087](#enable-the-8087) before you run it:
 
 ```asm
 ; Push three 8087 constants onto the stack
@@ -64,9 +79,15 @@ cli
 hlt
 ```
 
-[Assemble and run your own program]({{ site.baseurl }}/ibmpcxt/as-8086#assemble-and-run-your-own-program) takes it
-through **Compile**, **Load to memory**, and **Run**. The emulation stops at `hlt`, and the
-[8087 status window](#read-the-8087-status-window) shows 1.0, log<sub>2</sub>10, and π on the stack.
+Run the program with these steps. For a longer explanation, see
+[Assemble and run your own program]({{ site.baseurl }}/ibmpcxt/as-8086#assemble-and-run-your-own-program):
+
+1. In **Source code editor**, open a new file, paste the program, and click **Save & Compile source file**. Save it as
+   `fpu-demo.asm`. The output reads **Compiled to fpu-demo.hex**.
+2. Click **Load to memory**. The output reports that the next reset starts the program at `0x0100`.
+3. Select **Emulator**, click **Reset emulation**, then **Run emulation**. The emulation stops at `hlt`.
+4. Select **Intel 8087** under **Peripheral devices** and click **Show device...**. The
+   [8087 window](#read-the-8087-status-window) shows π, log<sub>2</sub>10, and 1.0 on the stack.
 
 ### Read the ESC encoding
 
@@ -81,7 +102,7 @@ The four `esc` lines of the demo decode as follows:
 | `esc 0dh, cx` | `0Dh` | `D9 E9` | `FLDL2T` | Pushes log<sub>2</sub>10. |
 | `esc 0dh, bx` | `0Dh` | `D9 EB` | `FLDPI` | Pushes π. |
 
-For example, `esc 1ch, bx` gives opcode `D8h + 3` = `DBh` and ModRM `11 100 011b` = `E3h`. The **Emulator** listing
+For example, `esc 1ch, bx` gives opcode `D8h + 3` = `DBh` and ModRM `11 100 011b` = `E3h`. The **Debugger** listing
 shows the bytes `DB E3` as `ESC 1Ch, BX`. [Write 8087 instructions with ESC]({{ site.baseurl }}/ibmpcxt/as-8086#write-8087-instructions-with-esc)
 lists the formula for memory operands.
 
@@ -92,7 +113,7 @@ Each `wait` holds the 8088 until the 8087 is idle. The demo needs them for two r
 - **Before each 8087 instruction.** The 8087 runs one instruction at a time. An arithmetic, load, or store
   instruction that arrives while the 8087 is still busy is lost. `FLDPI`, for example, takes about 20 clocks.
 - **Before `hlt`.** `hlt` with interrupts disabled stops the emulation, and the 8087 stops with it. Without the last
-  `wait`, `FLDPI` never finishes: the window shows **Busy**, `TOP` 6, and only two values.
+  `wait`, `FLDPI` never finishes: the window shows **Busy**, **Top** 6, and only two values.
 
 `FNSTSW`, `FNSTCW`, `FNCLEX`, `FNENI`, and `FNDISI` work while the 8087 is busy. Other control instructions, such as
 `FNINIT` and `FLDCW`, wait inside the 8087 until the current instruction finishes.
@@ -101,35 +122,33 @@ Each `wait` holds the 8088 until the 8087 is idle. The demo needs them for two r
 
 ## Read the 8087 status window
 
-The **Intel 8087 status** window shows the coprocessor registers and refreshes every 150 ms. To open it, select
+The **Intel 8087** window shows the coprocessor registers and refreshes every 150 ms. To open it, select
 **Intel 8087** under **Peripheral devices** and click **Show device...**. The screenshot shows the result of the demo
 program:
 
-<figure class="guide-screenshot" style="--screenshot-width: 343px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/i8087-status.png" alt="Intel 8087 status window: Idle, interrupt Inactive, control word 03FFh, status word 2800h, tag word 03FFh, TOP 5, no exceptions, pi in ST(0), log2 10 in ST(1), 1.0 in ST(2), and ST(3) to ST(7) empty">
-  <span class="circle" style="left: 37.9%; top: 5%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 89.7%; top: 5%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 42.3%; top: 10.5%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 88.2%; top: 10.5%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 42.3%; top: 16%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 80.2%; top: 16%;" aria-hidden="true">6</span>
-  <span class="circle" style="left: 40.8%; top: 21.3%;" aria-hidden="true">7</span>
-  <span class="circle" style="left: 91.1%; top: 36.9%;" aria-hidden="true">8</span>
-  <span class="circle" style="left: 91.1%; top: 57.3%;" aria-hidden="true">9</span>
+<figure class="guide-screenshot" style="--screenshot-width: 425px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/i8087-status.png" alt="Intel 8087 window: Idle, Control 0x03FF, Status 0x2800, Tags 0x03FF, Top 5, no exceptions, pi in ST(0), log2 10 in ST(1), 1.0 in ST(2), and ST(3) to ST(7) empty">
+  <span class="circle" style="left: 11.8%; top: 6.2%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 23%; top: 6.5%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 51.3%; top: 6.5%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 75.6%; top: 6.5%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 93.6%; top: 6.5%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 32.4%; top: 21.5%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 80%; top: 38.5%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 80%; top: 58.5%;" aria-hidden="true">8</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **Coprocessor**. **Idle** when the 8087 is ready, **Busy** while it runs an instruction or holds an unmasked exception. |
-| <span class="circle">2</span> | **Interrupt**. **Asserted** while the 8087 requests an interrupt, **Inactive** otherwise. |
-| <span class="circle">3</span> | **Control word** `03FFh`. Exception masks, precision, rounding, and infinity control. See [the control word](#decode-control-word-03ffh). |
-| <span class="circle">4</span> | **Status word** `2800h`. Busy bit, condition codes, `TOP`, and exception flags. See [the status word](#decode-status-word-2800h). |
-| <span class="circle">5</span> | **Tag word** `03FFh`. Two bits per physical register. See [the tag word](#match-the-tag-word-to-the-stack). |
-| <span class="circle">6</span> | **TOP**. The physical register that holds `ST(0)`, here 5. |
-| <span class="circle">7</span> | **Exceptions**. The exception flags that are set, by name, or **None**. |
-| <span class="circle">8</span> | **ST(0)**. π in hexadecimal: four digits of sign and exponent, then 16 digits of mantissa. See [the value](#decode-st0-as-pi). |
-| <span class="circle">9</span> | **ST(3)**. **Empty** registers show a dash. The **Tag** column also reads **Valid**, **Zero**, or **Special** for NaN, infinity, and subnormal values. |
+| <span class="circle">1</span> | **State**. **Idle** when the 8087 is ready, **Busy** while it runs an instruction or holds an unmasked exception. While the 8087 requests an interrupt, the state adds **interrupt requested**. |
+| <span class="circle">2</span> | **Control** word `03FFh`. Exception masks, precision, rounding, and infinity control. See [the control word](#decode-control-word-03ffh). |
+| <span class="circle">3</span> | **Status** word `2800h`. Busy bit, condition codes, `TOP`, and exception flags. See [the status word](#decode-status-word-2800h). |
+| <span class="circle">4</span> | **Tags**. The tag word `03FFh` with two bits per physical register. See [the tag word](#match-the-tag-word-to-the-stack). |
+| <span class="circle">5</span> | **Top**. The physical register that holds `ST(0)`, here 5. |
+| <span class="circle">6</span> | **Exceptions**. The exception flags that are set, by name, or **none**. |
+| <span class="circle">7</span> | **ST(0)**. π in hexadecimal: four digits of sign and exponent, then 16 digits of mantissa. See [the value](#decode-st0-as-pi). |
+| <span class="circle">8</span> | **ST(3)**. An **Empty** register has no value. The **Tag** column also reads **Valid**, **Zero**, or **Special** for NaN, infinity, and denormal values. |
 
 ### Decode control word 03FFh
 
@@ -186,7 +205,7 @@ log<sub>2</sub>10 ≈ 3.3219 and `ST(2)` `3FFF 8000000000000000` as 1.0.
 
 ## Handle 8087 exceptions
 
-The 8087 records six exceptions: invalid operation, subnormal operand, divide by zero, overflow, underflow, and
+The 8087 records six exceptions: invalid operation, denormal operand, division by zero, overflow, underflow, and
 precision. The mask bits in the control word decide what happens next:
 
 - **Masked exception.** The 8087 sets the flag in the status word, stores a default result, and continues. The
@@ -237,7 +256,7 @@ Programs reduce the argument first, as the Intel manuals describe.
 ### Instruction timing
 
 Each instruction keeps the 8087 busy for an approximate number of clocks. Memory operands add 4 clocks per
-transferred byte on the bus:
+byte on the bus, or per aligned word on the 8086:
 
 | Instructions | Clocks |
 |:-------------|-------:|
@@ -254,9 +273,12 @@ transferred byte on the bus:
 
 ## Try more examples
 
-The next two programs store a result in memory and copy it to `AX`. Run them like the demo: **Compile**,
-**Load to memory**, and **Run**. Then read **AX** in the CPU status panel and the stack in the **Intel 8087 status**
-window.
+The next two programs store a result in memory and copy it to `AX`. [Enable the 8087](#enable-the-8087), then run them
+[like the demo](#run-an-8087-program). Afterwards, read **AX** in the CPU status panel and the stack in the
+**Intel 8087** window.
+
+{: .tip }
+> If **AX** shows `0000`, the 8087 is probably disabled. Its window then reads **Not installed (see the settings)**.
 
 <span id="calculate-a-square-root"></span>
 
@@ -319,9 +341,9 @@ start:
 end start
 ```
 
-**AX** shows `0003`, and the stack is empty. **Exceptions** shows **Precision** because the conversion rounded the
-value, and **Interrupt** stays **Inactive** because the exception is masked. Change `0bffh` to `03ffh` and run again:
-rounding to nearest, ties to even, gives `0002`.
+**AX** shows `0003`, and the stack is empty. **Exceptions** shows **precision** because the conversion rounded the
+value, and the state stays **Idle** because the exception is masked. Change `0bffh` to `03ffh`, compile and load the
+program, then reset and run it again: rounding to nearest, ties to even, gives `0002`.
 
 ## Software that used the 8087
 
@@ -336,8 +358,34 @@ DOS software used the 8087 for spreadsheet calculations, CAD, and compiled numer
 
 ## Configuration
 
-The plugin has no settings. The 8087 is installed whenever the computer configuration includes the
-`i8087-coprocessor` device, as the IBM PC/XT preset does.
+To change the settings, choose **Emulation → Settings...** and select **Intel 8087**. The changes take effect when you
+open the computer next time.
+
+<figure class="guide-screenshot" style="--screenshot-width: 737px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/i8087-settings.png" alt="Settings of Intel 8087 with the checkbox The coprocessor is installed, which is not selected">
+  <span class="circle" style="left: 28.5%; top: 46.9%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 62.4%; top: 16.4%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 76%; top: 95.8%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Plugin**. Select **Intel 8087** under **Devices**. |
+| <span class="circle">2</span> | **The coprocessor is installed**. Select it to add the 8087. The preset leaves it unselected, as in the screenshot. |
+| <span class="circle">3</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+
+### Configuration file
+
+The same setting is in the `settings` table of the device `i8087-coprocessor` in `config/IBMPCXT5160.toml`. Close the
+computer before you edit the file.
+
+| Name | Default value | Valid values | Description |
+|:-----|:--------------|:-------------|:------------|
+| `enabled` | `true` | `true`, `false` | Whether the 8087 is installed. The preset sets `false`. |
+
+In [automation]({{ site.baseurl }}/ibmpcxt/automation#choose-a-set-target), enable the 8087 for one run with
+`--set 'device:i8087-coprocessor.enabled=true'`.
 
 <span id="reference-manuals"></span>
 

@@ -10,58 +10,106 @@ permalink: /brainduck/automation
 
 # Automation for BrainDuck
 
-Run BrainDuck interactively to use the VT100 window, or run it headlessly with terminal files. The same compiler loads both runs.
+Compile and run a brainfuck program with one command, and read its output in the console. This page shows a complete run,
+then the ways to supply input and keep the output, and the settings of each plugin.
 
-![Headless emuStudio run for BrainDuck]({{ site.baseurl }}/assets/brainduck/headless-automation.png)
-
-## Non-interactive mode
-
-If a `--no-gui` flag is set, the input and output will be redirected to files, instead of terminal GUI.
-
-Headless runs look for `vt100-terminal.in` in the working directory. Output-only programs can run with the default
-input absent. Programs requesting more input than the file supplies need a timeout or a manual stop.
-
-Default output file is called `vt100-terminal.out` and it will be created automatically or overwritten when it exists in
-the location from which emuStudio was executed.
-
-Set `device:VT100-terminal.inputFileName` and `device:VT100-terminal.outputFileName` with
-[`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings) to choose paths for one run.
-
-## Be careful of EOLs
-
-Check which end-of-line character the program expects. Many brainfuck programs expect LF (ASCII 10).
-The `vt100-terminal` plugin sends LF for ENTER in interactive mode. In headless mode, it reads the input file's bytes
-without converting line endings; a CRLF file supplies both CR (13) and LF (10).
+![Headless run of the hello1 example, which prints Hello, World! in the console]({{ site.baseurl }}/assets/brainduck/headless-automation.png)
 
 ## Example
 
-Command line for starting non-interactive automatic emulation:
+Run the bundled greeting from the emuStudio installation directory:
 
-    ./emuStudio -cn "BrainDuck" -i examples/brainduck/mandelbrot.b auto --no-gui
+    ./emuStudio -cf config/BrainDuck.toml -i examples/brainduck/hello1.b auto --no-gui
 
-- computer configuration named "BrainDuck", file `config/BrainDuck.toml`, will be loaded
-- input file for compiler is one of the examples
-- (`auto`) automatic emulation will be executed
+- `-cf` selects the computer configuration file.
+- `-i` selects the source file. emuStudio compiles it, loads it into memory, and resets the computer.
+- `auto` runs the program without waiting for you.
+- `--no-gui` keeps the run in the console. Without it, the terminal window opens and you can type the input there.
 
-This command runs without terminal windows and closes emuStudio after the program finishes. The console will contain
-additional information about the emulation progress:
+On Windows, use `.\emuStudio.bat` in place of `./emuStudio`.
+
+The console first lists the plugins and the compiler messages. The run then ends as follows:
 
 {:.code-example}
 ```
-[INFO] Starting emulation automation...
-[INFO] Emulating computer: BrainDuck
-[INFO] Compiling input file: examples/brainduck/mandelbrot.b
-[INFO] Compiler started working.
-[INFO] Compilation finished.
-[INFO] Resetting CPU...
 [INFO] Running emulation...
-[INFO] Normal stop
+Hello, World![INFO] Normal stop
+[INFO] Instruction location = 0x016F
 [INFO] Emulation completed
 ```
 
+The log follows the greeting on the same line because this program does not print a line end.
+
+{: .tip}
+A program with an endless loop never stops. Add `--waitmax 5000` after `auto` to stop it after 5 seconds.
+
+The command returns `0` after a normal stop or an expired time limit, and `1` if the program fails, for example because of
+an unmatched bracket. See
+[exit status and log]({{ site.baseurl }}/application/automation#exit-status-and-log).
+
+<span id="non-interactive-mode"></span>
+
+## Supply the input
+
+The terminal reads the console by default. You can type the input, send it through a pipe, or read it from a file:
+
+- **Console**. Type a line and press <kbd>Enter</kbd>. To end the input, press <kbd>Ctrl</kbd>+<kbd>D</kbd> on Linux and
+  macOS, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>Enter</kbd> on Windows.
+- **Pipe**. Send the output of another command to emuStudio. The input ends with the last byte.
+- **File**. Set `input_file` of the terminal. The input ends with the last byte of the file.
+
+For example, the following command factors the number 12:
+
+```sh
+echo 12 | ./emuStudio -cf config/BrainDuck.toml -i examples/brainduck/factor.b auto --no-gui
+```
+
+The program prints `12: 2 2 3`.
+
+After the input ends, each `,` stores 0. See
+[end-of-file behavior]({{ site.baseurl }}/brainduck/compiler#end-of-file-behavior).
+
+{: .warning}
+Many brainfuck programs expect a line feed (ASCII 10) at the end of a line. The terminal does not convert files, so save
+them with Unix line ends.
+
+## Keep the output
+
+The output of the program goes to the standard output and the log goes to the standard error, so you can separate them:
+
+```sh
+./emuStudio -cf config/BrainDuck.toml -i examples/brainduck/mandelbrot.b auto --no-gui > mandelbrot.txt
+```
+
+The file `mandelbrot.txt` contains only the picture. To write the output to a file without redirection, set `output_file`.
+
+## Run with input and output files
+
+The following steps factor a number with files instead of the console:
+
+1. Create the file `in.txt` with one line:
+
+   ```
+   12
+   ```
+
+2. Set both files of the terminal for this run:
+
+   ```sh
+   ./emuStudio -cf config/BrainDuck.toml -i examples/brainduck/factor.b auto --no-gui \
+     --set 'device:VT100-terminal.input_file="in.txt"' \
+     --set 'device:VT100-terminal.output_file="out.txt"'
+   ```
+
+3. Open `out.txt`. It contains `12: 2 2 3`.
+
+Relative paths start in the directory where you run emuStudio. To keep the files for all runs, set them in the
+[terminal settings]({{ site.baseurl }}/brainduck/terminal#configuration).
+
 ## Headless settings by plugin
 
-Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings). When the same device occurs more than once, use its zero-based position in the device list.
+Only the memory and the terminal have settings. To change one for a single run, use
+[`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings).
 
 ### `brainc-brainduck`
 
@@ -73,41 +121,29 @@ There are no plugin-specific configuration keys for headless operation.
 
 ### `byte-mem`
 
+BrainDuck programs normally use the default values. The target of `--set` is `memory`.
+
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `banksCount` | `1` | Number of banks. Type is integer. |
-| `commonBoundary` | `0` | Common memory boundary. Type is integer. |
-| `imageAddress0` | — | Image address 0. Type is integer. |
-| `imageAddress1` | — | Image address 1. Type is integer. |
-| `imageAddress2` | — | Image address 2. Type is integer. |
-| `imageAddress3` | — | Image address 3. Type is integer. |
-| `imageBank0` | `0` | Image bank 0. Type is integer. |
-| `imageBank1` | `0` | Image bank 1. Type is integer. |
-| `imageBank2` | `0` | Image bank 2. Type is integer. |
-| `imageBank3` | `0` | Image bank 3. Type is integer. |
-| `imageName0` | — | Image file 0. Type is string. |
-| `imageName1` | — | Image file 1. Type is string. |
-| `imageName2` | — | Image file 2. Type is string. |
-| `imageName3` | — | Image file 3. Type is string. |
-| `memorySize` | `65536` | Memory size (bytes). Type is integer. |
-| `ROMfrom0` | — | ROM start address 0. Type is integer. |
-| `ROMfrom1` | — | ROM start address 1. Type is integer. |
-| `ROMfrom2` | — | ROM start address 2. Type is integer. |
-| `ROMfrom3` | — | ROM start address 3. Type is integer. |
-| `ROMto0` | — | ROM end address 0. Type is integer. |
-| `ROMto1` | — | ROM end address 1. Type is integer. |
-| `ROMto2` | — | ROM end address 2. Type is integer. |
-| `ROMto3` | — | ROM end address 3. Type is integer. |
-| `size` | `"64K"` | Memory size. Type is string. |
+| `size_kb` | `64` | Size of the memory in kilobytes, `64` or `1024`. |
+| `banks` | `1` | Number of banks, 1–256. |
+| `common_boundary` | `0` | First address shared by all banks. |
+| `images` | empty | List of files to load at start. Relative paths start in `media/`. |
+| `image_addresses` | empty | List of load addresses for binary images. |
+| `image_banks` | empty | List of banks for the images. |
+| `rom_starts` | empty | List of the first addresses of ROM ranges. |
+| `rom_ends` | empty | List of the last addresses of ROM ranges. |
 
 ### `vt100-terminal`
 
-The bundled BrainDuck computer configuration sets the terminal to 130 columns and 50 rows.
+The target of `--set` is `device:VT100-terminal`.
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `columns` | `80` | Columns. Type is integer. |
-| `inputFileName` | `"vt100-terminal.in"` | Input file. Type is string. |
-| `inputReadDelayMillis` | `0` | Input delay (ms). Type is integer. |
-| `outputFileName` | `"vt100-terminal.out"` | Output file. Type is string. |
-| `rows` | `24` | Rows. Type is integer. |
+| `input_file` | `"-"` | Path to a file with the input, or `"-"` for the console. |
+| `output_file` | `"-"` | Path to a file for the output, or `"-"` for the console. |
+| `columns` | `80` | Number of columns. The bundled computer sets `130`. |
+| `rows` | `24` | Number of rows. The bundled computer sets `50`. |
+| `enter_key` | `"LF"` | Character that the <kbd>Enter</kbd> key sends: `"LF"` or `"CR"`. It does not change bytes from a file or the console. |
+
+The columns and rows do not change the console output, which contains the bytes exactly as the program writes them.

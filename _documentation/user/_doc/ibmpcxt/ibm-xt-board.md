@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Device "ibm-xt-board"
-description: "IBM PC/XT motherboard: status window, 8255A registers, SW1 switches, keyboard input files, memory and I/O map, and settings."
+description: "IBM PC/XT motherboard: status window, 8255A registers, SW1 switches, files with keys, memory and I/O map, and settings."
 nav_order: 6
 parent: IBM PC/XT (5160)
 permalink: /ibmpcxt/ibm-xt-board
@@ -26,8 +26,8 @@ Compared with a real 5160 board, the plugin:
 
 - **Sets SW1 for you.** The switch byte follows the display adapter, the 8087 setting, and the RAM size.
 - **Puts all conventional RAM on the board.** Choose 64–640 KiB without a memory expansion card.
-- **Types text after reset.** A keyboard input file sends scan codes to the BIOS for demos and headless runs.
-- **Shows its internal state.** The status window lists the switches, the port `61h` flags, the timer phase, and
+- **Types text after reset.** A file with keys sends scan codes to the BIOS for demos and headless runs.
+- **Shows its internal state.** The device window lists the connected hardware, the switches, the port `61h` bits, and
   the 8255A registers.
 - **Never reports hardware errors.** RAM parity and I/O channel check errors aren't emulated, so port `62h` bits 6–7
   always read 0.
@@ -36,63 +36,118 @@ Compared with a real 5160 board, the plugin:
 
 ## Read the motherboard status window
 
-The status window answers three questions: which hardware the board decodes, how SW1 is set, and which keyboard and
-speaker control bits port `61h` holds. Open it in two steps:
+The device window answers four questions, one on each tab: which hardware the board decodes, how SW1 is set, which
+control bits port `61h` holds, and what the 8255A registers contain. To open it:
 
-1. On the **Emulator** tab, select **PC/XT Board** under **Peripheral devices**.
-2. Click **Show device...**. The **IBM PC/XT motherboard status** window opens.
+1. On the **Emulator** tab, select **IBM PC/XT motherboard** under **Peripheral devices**.
+2. Click **Show device...**. The **IBM PC/XT motherboard** window opens on the **Hardware** tab.
 
-<figure class="guide-screenshot" style="--screenshot-width: 526px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-status.png" alt="Motherboard status with the GLaBIOS ROM, CGA ports 3D0h to 3DFh, SW1 byte EF hex, port B flags, PIT phase 3 of 4, and the 8255A registers button">
-  <span class="circle" style="left: 30.4%; top: 3.5%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 94.6%; top: 10.6%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 74.1%; top: 38.5%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 12.4%; top: 55.6%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 79.4%; top: 51.5%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 19%; top: 84.1%;" aria-hidden="true">6</span>
-  <span class="circle" style="left: 56.1%; top: 96%;" aria-hidden="true">7</span>
+The window refreshes every 100 ms, so you can leave it open while a program runs. The screenshots below come from one
+machine, paused after the BIOS started: 640 KiB of RAM, CGA, and no 8087.
+
+The **Hardware** tab opens first. It lists each board chip and card with its I/O ports and state. The ports match the
+[I/O map](#io-ports-irqs-and-dma).
+
+<figure class="guide-screenshot" style="--screenshot-width: 710px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-status.png" alt="Hardware tab of the motherboard window: conventional memory 640 KiB, DMA controller, interrupt controller, and peripheral interface connected, timer output 2 high, keyboard on IRQ 1, speaker muted, CGA at 3D0h to 3DFh, 4 floppy drives, and no fixed disk adapter">
+  <span class="circle" style="left: 54.9%; top: 7.8%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 73.9%; top: 25.8%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 81%; top: 43.8%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 72.5%; top: 61.9%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 76%; top: 67.9%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 93.7%; top: 80%;" aria-hidden="true">6</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **Connected hardware**. Each board chip and card with its I/O ports and state. The ports match the [I/O map](#io-ports-irqs-and-dma). |
-| <span class="circle">2</span> | **System BIOS**. The loaded ROM file, here `glabios-0.4.2-8x.rom`. **No BIOS loaded** means that the board runs an idle placeholder ROM. [Set the system BIOS](#set-the-system-bios). |
-| <span class="circle">3</span> | **Display adapter**. `3D0h–3DFh` **CGA** here, `3B0h–3BFh` **MDA** with the monochrome adapter. In the same table, **PC speaker** reads **Muted** until a program sets port `61h` bit 1, and **Fixed disk adapter** reads **Installed** only with the Xebec option ROM. |
-| <span class="circle">4</span> | **DIP switches (SW1)**. The switch byte `EFh`, then each switch as **Open** (bit 1) or **Closed** (bit 0) with its meaning. [Read the SW1 equipment switches](#sw1-equipment-switches). |
-| <span class="circle">5</span> | **PPI port B flags**. The last byte written to port `61h`, one bit per row. [The bits are decoded](#decode-port-b-4ch) in the next section. |
-| <span class="circle">6</span> | **PIT timing**. The 8253 counts once every 4 CPU clocks. **Phase 3 / 4 CPU cycles** shows the clocks collected toward the next count, sampled when the window opened. **Channel 2 output High** is timer 2 OUT, also readable at port `62h` bit 5. |
-| <span class="circle">7</span> | **8255A registers…**. Opens the live register view. [Inspect the 8255A registers](#inspect-the-8255a-registers). |
+| <span class="circle">1</span> | **Tabs**. Switch between **Hardware**, **Switches SW1**, **Port B**, and **8255A**. |
+| <span class="circle">2</span> | **Conventional memory**. The RAM size from the [settings](#configuration), here **640 KiB**. |
+| <span class="circle">3</span> | **8253 timer**. **Output 2 is high** or **Output 2 is low** shows the level of timer 2 OUT. A program reads the same level at port `62h` bit 5. |
+| <span class="circle">4</span> | **Speaker**. **Muted** until a program sets port `61h` bit 1, then **Enabled**. |
+| <span class="circle">5</span> | **Display adapter**. **CGA** at `3D0h - 3DFh` here. With the monochrome adapter, the row shows **MDA** at `3B0h - 3BFh`. |
+| <span class="circle">6</span> | **Fixed disk adapter**. **Not installed (no option ROM)** here. With a valid Xebec option ROM, the row shows **Installed** at `320h - 323h`. |
 
-{: .note }
-> The window is a snapshot, as its footer says: **Snapshot taken when opened**. Close and reopen it to see new values.
+### See the switch positions
 
-## Inspect the 8255A registers
+The **Switches SW1** tab shows the eight DIP switches that tell the BIOS what is installed. **Off** reads as 1 and
+**On** reads as 0.
 
-The 8255A peripheral interface owns ports `60h`–`63h`. Its register window shows what a program would read from each
-port now, next to the last byte the program wrote. This section opens the window and decodes the two control bytes
-that the BIOS leaves there.
-
-1. In the motherboard status window, click **8255A registers…**. The **Intel 8255A status** window opens and
-   refreshes every 100 ms.
-2. Compare the columns. **Value** is what an `IN` instruction would return. **Output latch** is the last byte
-   written to the port.
-
-<figure class="guide-screenshot" style="--screenshot-width: 472px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-ppi.png" alt="8255A registers: port A 00h direct input, port B 4Ch direct output, port C 3Eh upper and lower input, control 99h with group A and group B in mode 0">
-  <span class="circle" style="left: 48.2%; top: 33.5%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 48.2%; top: 43.4%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 48.2%; top: 53.2%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 48.2%; top: 63%;" aria-hidden="true">4</span>
+<figure class="guide-screenshot" style="--screenshot-width: 710px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-switches.png" alt="Switches SW1 tab: switch 1 Off, normal boot; switch 2 On, no 8087; switches 3 and 4 Off, 640 KiB of RAM on the board; switch 5 On and 6 Off, CGA with 80 columns; switches 7 and 8 Off, 4 floppy drives">
+  <span class="circle" style="left: 37%; top: 25.8%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 33.5%; top: 31.8%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 52%; top: 37.8%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 49.2%; top: 43.8%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 39.3%; top: 49.8%;" aria-hidden="true">5</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **Port A** (`60h`), **Direct input**. The keyboard scan-code latch. `00h` means that no scan code is waiting. Port A is an input, so writes to `60h` change nothing. |
-| <span class="circle">2</span> | **Port B** (`61h`), **Direct output**. `4Ch` is the last byte written. Reading `61h` returns it. |
-| <span class="circle">3</span> | **Port C** (`62h`), **Upper input / lower input**. `3Eh` is `0011 1110b`: the low nibble `Eh` is SW1 switches 5–8, bit 4 = 1 means that the speaker line is high, bit 5 = 1 is timer 2 OUT, and bits 6–7 are 0. The output latch stays `00h` because no port C bit is an output. |
-| <span class="circle">4</span> | **Control** (`63h`), `99h`. The mode word that the board writes at reset. Reading `63h` returns `FFh`. |
+| <span class="circle">1</span> | **Switch 1**. **Off** selects a normal boot. The board always sets it this way. |
+| <span class="circle">2</span> | **Switch 2**. **On** means **No 8087**. |
+| <span class="circle">3</span> | **Switches 3 and 4**. The RAM size that the board reports. |
+| <span class="circle">4</span> | **Switches 5 and 6**. The display adapter and its text width, here **CGA, 80 columns**. |
+| <span class="circle">5</span> | **Switches 7 and 8**. The number of floppy drives, always 4. |
+
+Switch 1 is bit 0 and switch 8 is bit 7, so these positions form the byte `EDh`.
+[Read the SW1 equipment switches](#sw1-equipment-switches) decodes every field.
+
+### Decode port B 4Ch
+
+The **Port B** tab splits the last byte written to port `61h` into its bits.
+
+<figure class="guide-screenshot" style="--screenshot-width: 710px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-port-b.png" alt="Port B tab: bit 0 gate of timer channel 2 low, bit 1 speaker disabled, bit 2 unused, bit 3 switches 5 to 8 at port C, bit 4 RAM parity check enabled, bit 5 I/O channel check enabled, bit 6 keyboard clock released, bit 7 keyboard latch enabled">
+  <span class="circle" style="left: 55.6%; top: 25.8%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 55.6%; top: 43.8%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 55.6%; top: 61.9%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Bits 0 and 1**. The timer and speaker controls. Both must be 1 to play a tone. |
+| <span class="circle">2</span> | **Bit 3**. The SW1 half that port `62h` returns. **5 - 8** here, **1 - 4** when the bit is 0. |
+| <span class="circle">3</span> | **Bits 6 and 7**. The keyboard controls. With the clock **Released** and the latch **Enabled**, the keyboard can send scan codes. |
+
+Read from bit 7 down to bit 0, the values form `0100 1100b`, or `4Ch`:
+
+| Bit | Value | Row in the window | Effect |
+|----:|:-----:|:------------------|:-------|
+| 0 | 0 | **Gate of timer channel 2**: **Low** | Timer 2 is gated off. |
+| 1 | 0 | **Speaker**: **Disabled** | Timer 2 OUT doesn't reach the speaker. |
+| 2 | 1 | **Unused** | Stored and read back only. |
+| 3 | 1 | **Switches at port C**: **5 - 8** | Port `62h` returns switches 5–8. |
+| 4 | 0 | **RAM parity check**: **Enabled** | 0 enables the check. No parity errors occur. |
+| 5 | 0 | **I/O channel check**: **Enabled** | 0 enables the check. No channel errors occur. |
+| 6 | 1 | **Keyboard clock**: **Released** | The keyboard may send. |
+| 7 | 0 | **Keyboard latch**: **Enabled** | Scan codes may enter the latch. |
+
+In short, the BIOS left the keyboard enabled, the speaker silent, and the upper SW1 half selected after its last
+switch read.
+
+### Inspect the 8255A registers
+
+The 8255A peripheral interface owns ports `60h`–`63h`. The **8255A** tab shows the value of each register next to
+the last byte that a program wrote to it.
+
+<figure class="guide-screenshot" style="--screenshot-width: 710px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-ppi.png" alt="8255A tab: port A 0x00 direct input, port B 0x4C direct output, port C 0x3E upper and lower input, control 0x99 with group A and group B in mode 0">
+  <span class="circle" style="left: 73.9%; top: 25.8%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 77.5%; top: 31.8%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 73.9%; top: 37.8%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 77.5%; top: 43.8%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+| --- | --- |
+| <span class="circle">1</span> | **Port A** (`60h`), **Direct input**. The keyboard scan-code latch. `0x00` means that no scan code is waiting. Port A is an input, so writes to `60h` change nothing. |
+| <span class="circle">2</span> | **Port B** (`61h`), **Direct output**. `0x4C` is the last byte written. Reading `61h` returns it. |
+| <span class="circle">3</span> | **Port C** (`62h`), **Upper input, lower input**. `0x3E` is `0011 1110b`: the low nibble `Eh` is SW1 switches 5–8, bit 4 = 1 means that the speaker line is high, bit 5 = 1 is timer 2 OUT, and bits 6–7 are 0. The output latch stays `0x00` because no port C bit is an output. |
+| <span class="circle">4</span> | **Control** (`63h`), `0x99`. The mode word that the board sets at reset. A program cannot read it back: `63h` returns `FFh`. |
 
 ### Decode control word 99h
 
@@ -108,29 +163,11 @@ that the BIOS leaves there.
 | 1 | 0 | Port B output: keyboard, speaker, and switch-bank control |
 | 0 | 1 | Port C lower input: one SW1 nibble |
 
-### Decode port B 4Ch
-
-`4Ch` is `0100 1100b`. Each bit matches one row of **PPI port B flags** in the status window:
-
-| Bit | Value | Status window row | Effect |
-|----:|:-----:|:------------------|:-------|
-| 0 | 0 | **PIT channel 2 gate** · **Low** | Timer 2 is gated off. |
-| 1 | 0 | **Speaker data** · **Disabled** | Timer 2 OUT doesn't reach the speaker. |
-| 2 | 1 | **Unused** | Stored and read back only. |
-| 3 | 1 | **SW1 bank at port C** · **5–8** | Port `62h` returns switches 5–8. |
-| 4 | 0 | **RAM parity check** · **Enabled** | 0 enables the check. No parity errors occur. |
-| 5 | 0 | **I/O channel check** · **Enabled** | 0 enables the check. No channel errors occur. |
-| 6 | 1 | **Keyboard clock** · **Released** | The keyboard may send. |
-| 7 | 0 | **Keyboard latch** · **Enabled** | Scan codes may enter the latch. |
-
-In short, the BIOS left the keyboard enabled, the speaker silent, and the upper SW1 bank selected after its last
-switch read.
-
 <span id="send-keystrokes"></span>
 
 ## Send keystrokes from a file
 
-A keyboard input file types text after reset, as if someone pressed the keys. The following steps boot PC DOS 2.00,
+A file with keys types text after reset, as if someone pressed the keys. The following steps boot PC DOS 2.00,
 answer its date and time prompts, and list the diskette:
 
 1. Create a text file named `dir.txt` with one line:
@@ -141,16 +178,25 @@ answer its date and time prompts, and list the diskette:
 
    Each `\r` presses Enter. The first two answer **Enter new date:** and **Enter new time:**. The rest types the
    `dir` command.
-2. On the **Emulator** tab, select **PC/XT Board** and click **Show settings...**.
-3. Next to **Input file name**, click **Browse…** and choose `dir.txt`. Keep **Input delay** at **2,500** ms.
-4. Click **Save**. The dialog checks the file and rejects it if it contains an unsupported character.
+2. Choose **Emulation → Settings...** and select **IBM PC/XT motherboard**.
+3. Next to **File with keys typed after start**, click **Browse...** and choose `dir.txt`. Keep
+   **Delay before the first typed key [ms]** at **2500**.
+4. Click **Save**, close emuStudio, and open the computer again. The board reads the file when the computer opens.
 5. [Mount the PC DOS 2.00 system diskette]({{ site.baseurl }}/ibmpcxt/software#get-the-bios-and-system-diskette)
-   in drive **A:**, click **Reset**, then **Run**.
+   in **Drive A:**, then click **Run emulation**.
 
-After POST, DOS starts and the keys appear at its prompts. The board sends the scan codes
-`1C 9C 1C 9C 20 A0 17 97 13 93 1C 9C`, and the listing ends with `23 File(s)` and the `A>` prompt.
+The BIOS lists the hardware it found, and DOS asks for the date. Without a file with keys, the boot stops here and
+waits, as the **PC display** window shows:
 
-### Write the input file
+<figure class="guide-screenshot" style="--screenshot-width: 667px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-post-cga.png" alt="PC display after the boot: GLaBIOS lists RAM 640 KB, CPU 8088, Video CGA, FPU None, LPT 03BC 0378 0278, COM 03F8 02F8, and FDD 4. Below, PC DOS shows Current date is Tue 1-01-1980 and waits at Enter new date.">
+</figure>
+
+With the file, the keys appear at the prompts. The board sends the scan codes
+`1C 9C 1C 9C 20 A0 17 97 13 93 1C 9C`, and the listing ends with `23 File(s)` and the `A>` prompt. If your editor
+ends the line with a line break, the board also sends one more Enter, `1C 9C`, and DOS repeats the `A>` prompt.
+
+### Write the file with keys
 
 The file is ASCII text. Each character becomes a key press followed by its release:
 
@@ -165,64 +211,68 @@ The file is ASCII text. Each character becomes a key press followed by its relea
 | `\\` | Backslash | `2B AB` |
 | `\xHH` | One raw scan code byte, without a release | `\x3B` → `3B`, the F1 press |
 
-A final line break also counts as Enter. Any other character or escape makes **Save** fail with a message such as
-`dir.txt at character 4 - unknown escape \q`.
+A final line break also counts as Enter. The settings dialog doesn't check the file. If it holds any other character
+or escape, an error such as `Cannot read keys from dir.txt at character 4 - unknown escape \q` appears when the computer
+opens, and the board types nothing. Automation stops with the error instead.
 
 ### Time the input
 
 Three rules decide when each byte arrives:
 
-- **Input delay** counts emulated milliseconds from reset, measured in CPU clocks. A fast or slow host doesn't
-  change when typing starts.
-- The keyboard sends one byte at a time, at least 20 emulated ms apart. Each byte also waits until the BIOS has
-  taken the previous one: the latch must be empty, the keyboard clock released, and port `61h` bit 7 clear.
-- Keys typed in the monitor go first. Script bytes follow when no typed key is waiting.
+- **Delay before the first typed key [ms]** counts emulated milliseconds from reset, measured in CPU clocks. A fast or
+  slow host doesn't change when typing starts.
+- Bytes from the file are at least 20 emulated ms apart. Each byte also waits until the BIOS has taken the previous
+  one: the latch must be empty, the keyboard clock released, and port `61h` bit 7 clear.
+- Keys typed in the **PC display** window go first. Bytes from the file follow when no typed key is waiting.
 
-Each reset re-reads the file and starts again from its first byte.
+Each reset starts again from the first byte of the file. To load a changed file, open the computer again.
 
 {: .warning }
 > Keep the delay longer than the keyboard part of POST. When the BIOS resets the keyboard, it clears a byte that is
 > waiting in the latch, and that keystroke is lost.
 
 {: .tip }
-> For headless runs, pass the same file with `--set`. See [send keystrokes in automation]({{ site.baseurl }}/ibmpcxt/automation#send-keystrokes).
+> For headless runs, pass the same file with `--set`. See
+> [send keystrokes in automation]({{ site.baseurl }}/ibmpcxt/automation#send-keystrokes).
 
 <span id="sw1-equipment-switches"></span>
 
 ## Read the SW1 equipment switches
 
 SW1 is a bank of eight DIP switches that tells the BIOS what is installed. The board derives the switches from the
-configuration, so the byte changes when you swap the display adapter or remove the 8087. This section compares two
+configuration, so the byte changes when you swap the display adapter or install the 8087. This section compares two
 configurations, decodes each field, and shows how a program reads the byte.
 
 ### Compare CGA with MDA and the 8087
 
-The preset, CGA with the 8087, reads `EFh`. After you
-[switch the adapter to MDA]({{ site.baseurl }}/ibmpcxt/pc-video#switch-the-adapter-to-mda), exit emuStudio, and open
-the computer again. The status window then shows `FFh`:
+Two machines with 640 KiB of RAM show how the switches follow the hardware: the preset with CGA and no 8087, and a
+machine with MDA and an 8087.
 
-<figure class="guide-screenshot" style="--screenshot-width: 519px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-status-mda.png" alt="Motherboard status with MDA and the 8087: SW1 byte FF hex, switch 2 open for the installed 8087, switches 5 and 6 open for MDA 80x25, display adapter 3B0h to 3BFh">
-  <span class="circle" style="left: 12.5%; top: 55.6%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 20.8%; top: 61.8%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 20.8%; top: 68%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 75.1%; top: 38.5%;" aria-hidden="true">4</span>
+The preset reads `EDh`. The [Switches SW1 tab](#see-the-switch-positions) shows switches 2 and 5 **On**.
+
+The second machine reads `FFh`. To set it up,
+[switch the adapter to MDA]({{ site.baseurl }}/ibmpcxt/pc-video#switch-the-adapter-to-mda), turn on
+**The coprocessor is installed** in the settings of **Intel 8087**, and open the computer again. The tab then shows all
+eight switches **Off**:
+
+<figure class="guide-screenshot" style="--screenshot-width: 710px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-switches-mda.png" alt="Switches SW1 tab with MDA and the 8087: all switches Off; switch 2 reads 8087 is installed; switches 5 and 6 read Display: MDA, 80 columns">
+  <span class="circle" style="left: 40.5%; top: 31.8%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 49.4%; top: 43.8%;" aria-hidden="true">2</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | `FFh`. All eight switches are open. |
-| <span class="circle">2</span> | **2 · 8087 · Open · Installed**. The installed 8087 opens switch 2, bit 1. Without it, the row reads **Closed · Absent**. |
-| <span class="circle">3</span> | **5–6 · Display · Open / Open · MDA 80×25**. MDA opens switch 5, bit 4. With CGA, the row reads **Closed / Open · CGA 80×25**. |
-| <span class="circle">4</span> | **Display adapter**. The board now decodes the MDA ports `3B0h–3BFh` instead of the CGA ports. |
+| <span class="circle">1</span> | **Switch 2**. **Off** means **8087 is installed**, bit 1 = 1. |
+| <span class="circle">2</span> | **Switches 5 and 6**. **Off, Off** means **MDA, 80 columns**. MDA turns switch 5 off, bit 4 = 1. |
 
-The two bytes differ in bit 4 only:
+The two bytes differ in bits 1 and 4:
 
-| Bit | Switch | Field | `EFh`: CGA and 8087 | `FFh`: MDA and 8087 |
+| Bit | Switch | Field | `EDh`: CGA, no 8087 | `FFh`: MDA and 8087 |
 |----:|-------:|:------|:----------:|:-------------------:|
 | 0 | 1 | Boot | 1 | 1 |
-| 1 | 2 | 8087 | 1 | 1 |
+| 1 | 2 | 8087 | **0** | **1** |
 | 2 | 3 | Planar RAM, low bit | 1 | 1 |
 | 3 | 4 | Planar RAM, high bit | 1 | 1 |
 | 4 | 5 | Display, low bit | **0** | **1** |
@@ -230,18 +280,18 @@ The two bytes differ in bit 4 only:
 | 6 | 7 | Floppy drives, low bit | 1 | 1 |
 | 7 | 8 | Floppy drives, high bit | 1 | 1 |
 
-Without the 8087, switch 2 closes: CGA reads `EDh`, and MDA reads `FDh`.
+The other two combinations change one bit each: CGA with the 8087 reads `EFh`, and MDA without it reads `FDh`.
 
 ### Decode each switch field
 
-On a physical 5160 board, a closed switch (**ON**) reads as 0 and an open switch (**OFF**) reads as 1. The fields
+On a physical 5160 board, a closed switch (**On**) reads as 0 and an open switch (**Off**) reads as 1. The fields
 mean:
 
 | Bits | Switches | IBM meaning | emuStudio value |
 |:-----|:---------|:------------|:----------------|
 | 0 | 1 | 0 = loop on POST, 1 = normal boot | Always 1. |
 | 1 | 2 | 0 = no 8087, 1 = 8087 installed | 1 only when the Intel 8087 is installed. |
-| 3–2 | 4, 3 | Planar RAM for `00`, `01`, `10`, `11`. Early board: 64, 128, 192, 256 KiB. Later board: 256, 512, 576, 640 KiB. | From **Conventional RAM**. 64–192 KiB use the early codes. 256–448 KiB report 256 KiB on the board, and the rest counts as expansion memory. 512–640 KiB use the later codes. |
+| 3–2 | 4, 3 | Planar RAM for `00`, `01`, `10`, `11`. Early board: 64, 128, 192, 256 KiB. Later board: 256, 512, 576, 640 KiB. | From **Conventional RAM [KiB]**. 64–192 KiB use the early codes. 256–448 KiB report 256 KiB on the board, and the rest counts as expansion memory. 512–640 KiB use the later codes. |
 | 5–4 | 6, 5 | `00` = no adapter or EGA, `01` = CGA 40×25, `10` = CGA 80×25, `11` = MDA 80×25 | `10` with CGA, `11` with MDA. |
 | 7–6 | 8, 7 | `00` = 1, `01` = 2, `10` = 3, `11` = 4 diskette drives | Always `11`. Drives A: through D: are reported even when empty. |
 
@@ -273,7 +323,7 @@ out 61h, al         ; restore port B
 mov al, bh
 ```
 
-With the preset, the routine returns `AL` = `EFh`. Port `60h` always returns the keyboard latch, never SW1.
+With the preset, the routine returns `AL` = `EDh`. Port `60h` always returns the keyboard latch, never SW1.
 
 ## Programming reference
 
@@ -314,7 +364,8 @@ contains valid reset code at the listed offset.
 
 The Xebec ROM accepts 512-byte multiples from 512 bytes through 32 KiB. It starts with `55h AAh`. Byte 2 declares
 its size in 512-byte units, and the sum of the declared bytes modulo 256 must be zero. An installed ROM enables the
-adapter's ports. Configuring a fixed-disk image without its ROM prevents startup.
+adapter's ports. If the settings name a fixed-disk image but no option ROM, an error dialog appears and the computer opens
+without the adapter.
 
 ### I/O ports, IRQs, and DMA
 
@@ -369,7 +420,7 @@ The timing follows the 5160:
   that page.
 
 The disk plugins hold their IRQ and DMA settings. An installed 8087 raises NMI when its interrupt request rises while
-port `A0h` bit 7 permits it.
+port `A0h` bit 7 is 1, or when a program sets that bit while the request is pending.
 
 ### 8255 PPI registers
 
@@ -437,19 +488,19 @@ The emulated keyboard reacts to these events:
 | Clock released and latch empty | Delivers the next byte and raises IRQ 1. Reading `60h` leaves the latch intact. |
 | Port `61h` bit 7 set | Clears the latch. No new byte arrives until bit 7 is 0 again. |
 | Clock held low for at least 6 emulated ms, then released | Clears the latch. About 2 emulated ms later, the self-test byte `AAh` goes ahead of pending keys. |
-| Input delay expires | Bytes from the [keyboard input file](#send-keystrokes) can enter the empty latch after pending host bytes. |
+| Delay before the first typed key expires | Bytes from the [file with keys](#send-keystrokes) can enter the empty latch after pending host bytes. |
 
-The monitor maps the following host keys. Ranges list consecutive make codes in the order shown.
+The **PC display** window maps the following host keys. Ranges list consecutive make codes in the order shown.
 
 | Host keys | Make codes (hex) |
 |:----------|:-----------------|
-| Esc, Backspace, Tab, Enter, Space | `01`, `0E`, `0F`, `1C`, `39` |
+| Esc, Backspace, Tab, Enter (main or keypad), Space | `01`, `0E`, `0F`, `1C`, `39` |
 | `1234567890`, minus, equals | `02`–`0D` |
 | `QWERTYUIOP`, left bracket, right bracket | `10`–`1B` |
 | `ASDFGHJKL`, semicolon, apostrophe | `1E`–`28` |
 | Backtick, backslash | `29`, `2B` |
 | `ZXCVBNM`, comma, period, slash | `2C`–`35` |
-| Left Shift, right Shift, Control, Alt or `AltGr`, Caps Lock | `2A`, `36`, `1D`, `38`, `3A` |
+| Shift (left or right), Control, Alt or `AltGr`, Caps Lock | `2A`, `1D`, `38`, `3A` |
 | F1–F10, `Num Lock`, Scroll Lock | `3B`–`44`, `45`, `46` |
 | Keypad 0–9, in digit order | `52 4F 50 51 4B 4C 4D 47 48 49` |
 | Home, ↑, Page Up, ←, →, End, ↓, Page Down, Insert, Delete | `47 48 49 4B 4D 4F 50 51 52 53` |
@@ -471,53 +522,65 @@ Unmapped host keys stay with the host.
 
 <span id="set-the-system-bios"></span>
 
-The settings window selects the system BIOS, the RAM size, and the keyboard input file. Change them in four steps:
+To select the system BIOS, the RAM size, or a file with keys, choose **Emulation → Settings...** and select
+**IBM PC/XT motherboard**. The changes take effect when you open the computer next time. If you have no BIOS,
+[get a compatible one]({{ site.baseurl }}/ibmpcxt/software#get-the-bios-and-system-diskette) first.
 
-1. On the **Emulator** tab, select **PC/XT Board** under **Peripheral devices** and click **Show settings...**. The
-   **IBM PC/XT motherboard settings** window opens.
-2. Edit the fields. [Get a compatible BIOS]({{ site.baseurl }}/ibmpcxt/software#get-the-bios-and-system-diskette)
-   first if you have none.
-3. Click **Save**. The window checks the ROM size, the input file, and the delay.
-4. Click **Reset**. The board applies the new RAM size, input file, and delay, and loads a ROM from a new path.
-
-<figure class="guide-screenshot" style="--screenshot-width: 601px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-settings.png" alt="Motherboard settings: BIOS ROM path to glabios-0.4.2-8x.rom, conventional RAM 640 KiB, empty input file name, input delay 2,500 ms, Cancel and Save buttons">
-  <span class="circle" style="left: 18.5%; top: 19.7%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 41.6%; top: 30.3%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 23.3%; top: 58.5%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 41.6%; top: 68.9%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 70.7%; top: 91.3%;" aria-hidden="true">5</span>
+<figure class="guide-screenshot" style="--screenshot-width: 737px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-board-settings.png" alt="Settings dialog with IBM PC/XT motherboard selected: ROM with BIOS ibm-pc-xt/xt-bios.bin, Conventional RAM 640 KiB, an empty file with keys typed after start, and a delay of 2500 ms">
+  <span class="circle" style="left: 4.1%; top: 43.1%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 51.9%; top: 19.9%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 72.1%; top: 30.6%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 73.3%; top: 37.4%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 81%; top: 45.3%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 76%; top: 95.8%;" aria-hidden="true">6</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **BIOS ROM**. Path to the system ROM. **Browse…** filters for `.bin` and `.rom` files. |
-| <span class="circle">2</span> | **Conventional RAM**. 64–640 KiB in 64 KiB steps. SW1 switches 3–4 follow this value. |
-| <span class="circle">3</span> | **Input file name**. The optional [keyboard input file](#send-keystrokes). Empty means no typing. **Browse…** filters for `.txt` files. |
-| <span class="circle">4</span> | **Input delay**. Emulated milliseconds from reset before typing starts. The spinner steps by 100 ms. |
-| <span class="circle">5</span> | **Cancel** discards the edits. **Save** checks and stores them. |
+| <span class="circle">1</span> | **Plugin**. Select **IBM PC/XT motherboard** under **Devices**. |
+| <span class="circle">2</span> | **ROM with BIOS**. The system ROM, a raw image of 8, 16, 32, 40, or 64 KiB. **Browse...** offers `.bin` and `.rom` files. |
+| <span class="circle">3</span> | **Conventional RAM [KiB]**. Choose 64–640 KiB in steps of 64 KiB. SW1 switches 3 and 4 follow this value. |
+| <span class="circle">4</span> | **File with keys typed after start**. The optional [file with keys](#send-keystrokes). Leave it empty to type nothing. |
+| <span class="circle">5</span> | **Delay before the first typed key [ms]**. Emulated time from reset until typing starts. |
+| <span class="circle">6</span> | **Save**. Save the settings to the computer configuration file. |
 
-The settings are stored under `[DEVICE.settings]` in the computer configuration:
+{: .note }
+> A missing BIOS file or a wrong ROM size doesn't stop the computer from opening. An error appears, and the ROM area
+> reads `FFh`, so no BIOS starts. Set a valid file, then open the computer again. Automation stops with the error
+> instead.
 
-| Setting | Key | Default | Values |
-|:--------|:----|:--------|:-------|
-| **BIOS ROM** | `firmwareFileName` | `"xt-bios.bin"` | Path to one raw 8, 16, 32, 40, or 64 KiB system ROM. |
-| **Conventional RAM** | `conventionalRamKiB` | `640` | 64–640 in steps of 64. |
-| **Input file name** | `inputFileName` | Empty | Path to an ASCII keyboard input file. |
-| **Input delay** | `inputDelayMillis` | `2500` | `0`–`2147483647` ms. |
+Other plugins hold the rest of the hardware settings:
 
-Some changes need more than a reset:
+- The option ROM of the fixed disk is in the
+  [PC fixed disks settings]({{ site.baseurl }}/ibmpcxt/pc-disk#configure-the-option-rom-and-cpu-connection).
+- The display adapter is in the
+  [PC display settings]({{ site.baseurl }}/ibmpcxt/pc-video#switch-the-adapter-to-mda).
+- The 8087 is in the [Intel 8087 settings]({{ site.baseurl }}/ibmpcxt/i8087-coprocessor#configuration).
 
-- Relative paths start at the emuStudio working directory.
-- To load new ROM bytes from the **same path**, exit emuStudio and open the computer again. Reset loads the ROM again
-  only when the path changes to an existing file.
-- If the BIOS file is missing at startup, the GUI opens with an idle ROM so that you can set a path. Headless
-  initialization fails instead. A blank BIOS setting or an unsupported size is a configuration error.
-- Set the fixed-disk ROM in
-  [PC Hard Disk settings]({{ site.baseurl }}/ibmpcxt/pc-disk#configure-the-option-rom-and-cpu-connection). After
-  changing the option ROM, the [display adapter]({{ site.baseurl }}/ibmpcxt/pc-video#switch-the-adapter-to-mda), or
-  the 8087, exit emuStudio and open the computer again.
+### Configuration file
+
+The same settings are in the `settings` table of the device in the computer configuration file.
+
+|---
+|Name | Default value | Valid values | Description
+|-|-|-|-
+|`firmware`       | `"ibm-pc-xt/xt-bios.bin"` | Path to a file of 8, 16, 32, 40, or 64 KiB | System ROM. A relative path starts in the `media/` directory of emuStudio. An empty path means the default file.
+|`ram_kb`         | 640 | 64–640 in steps of 64 | Conventional RAM in KiB. Any other value is ignored, and the board has 640 KiB.
+|`input_file`     | empty | Path to an ASCII file | Keys typed after reset. A relative path starts in the current directory.
+|`input_delay_ms` | 2500 | 0–2147483647 | Emulated milliseconds from reset to the first key. With a negative value, the computer doesn't open.
+|---
+
+For example, the following settings select a 256 KiB machine that types the keys from `dir.txt` after 4 seconds:
+
+```toml
+[DEVICE.settings]
+firmware = "ibm-pc-xt/xt-bios.bin"
+ram_kb = 256
+input_file = "dir.txt"
+input_delay_ms = 4000
+```
 
 ## Original manuals
 

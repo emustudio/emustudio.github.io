@@ -41,35 +41,33 @@ The plugin implements the full 8253 programming model, wired as on the XT board:
 
 ## 8253 PIT Window
 
-The status window shows the mode and live count of each channel. To open it:
+The device window shows the mode and live count of each channel. To open it:
 
-1. On the **Emulator** tab, select **8253 PIT** in the peripheral devices list.
+1. On the **Emulator** tab, select **8253 PIT** under **Peripheral devices**.
 2. Click **Show device...**.
 
-The **8253 PIT status** window opens. It refreshes every 100 ms and stays open while you run or step the emulator.
-Reading the window does not disturb latched counts or the byte order of guest reads.
+The **8253 PIT** window opens. It refreshes every 100 ms while you run or step the emulator. Reading the window does not
+disturb latched counts or the byte order of guest reads.
 
-<figure class="guide-screenshot" style="--screenshot-width: 526px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-pit-live-status.png" alt="8253 PIT status window. Channel 0: mode 3 Square wave, Binary, count 24844, hex 610Ch. Channel 1: mode 2 Rate generator, Binary, count 11, hex 000Bh. Channel 2: mode 3 Square wave, Binary, count 1154, hex 0482h. Close button">
-  <span class="circle" style="left: 8.1%; top: 25.7%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 36.1%; top: 25.7%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 59.4%; top: 25.7%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 81.7%; top: 20.1%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 38%; top: 48.2%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 80.3%; top: 65.1%;" aria-hidden="true">6</span>
-  <span class="circle" style="left: 80.8%; top: 91%;" aria-hidden="true">7</span>
+<figure class="guide-screenshot" style="--screenshot-width: 718px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-pit-live-status.png" alt="8253 PIT window. Channel 0: mode 3: Square wave, Binary, count 17956, register 0x4624. Channel 1: mode 2: Rate generator, Binary, count 15, register 0x000F. Channel 2: mode 3: Square wave, Binary, count 1080, register 0x0438.">
+  <span class="circle" style="left: 7%; top: 77%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 20%; top: 77%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 50%; top: 77%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 60.5%; top: 77%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 30%; top: 44.3%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 34%; top: 57.7%;" aria-hidden="true">6</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
 | <span class="circle">1</span> | **Channel**. One row per counter: 0, 1, and 2. |
-| <span class="circle">2</span> | **Mode**. Channel 0 runs `3 · Square wave`, the BIOS setting for the system tick. |
+| <span class="circle">2</span> | **Mode**. Channel 0 runs `3: Square wave`, the BIOS setting for the system tick. |
 | <span class="circle">3</span> | **Counting**. **Binary** on all three channels. **BCD** appears after a control word with bit 0 set. |
-| <span class="circle">4</span> | **Count**. The same value as **Dec**, **Hex**, and **Bin**. Channel 0 is at 24844 (`610Ch`): 12,422 ticks, about 10.4 ms, before **OUT 0** changes level. |
-| <span class="circle">5</span> | Channel 1 runs `2 · Rate generator` and counts 18 down to 1. At count 11, the next refresh request comes in 11 ticks, about 9.2 µs. |
-| <span class="circle">6</span> | Channel 2, the speaker channel, holds 1154 (`0482h`) in mode 3. |
-| <span class="circle">7</span> | **Close**. Closes the window. |
+| <span class="circle">4</span> | **Count**. The live count in decimal. **Register** and **Binary** show the same value in hexadecimal and binary. Channel 0 is at 17956 (`0x4624`): 8,978 ticks, about 7.5 ms, before **OUT 0** changes level. |
+| <span class="circle">5</span> | Channel 1 runs `2: Rate generator` and counts from 18 down to 1. At count 15, the next refresh request comes in 15 ticks, about 12.6 µs. |
+| <span class="circle">6</span> | Channel 2, the speaker channel, holds 1080 (`0x0438`) in mode 3. |
 
 ### Check that a channel is running
 
@@ -128,7 +126,7 @@ tick like this:
 2. Write the reload low byte, `00h`, to `40h`.
 3. Write the reload high byte, `00h`, to `40h`. The reload `0000h` means 65,536.
 
-After the third write, the **8253 PIT status** window shows channel 0 in `3 · Square wave`, and IRQ 0 arrives every
+After the third write, the **8253 PIT** window shows channel 0 in `3: Square wave`, and IRQ 0 arrives every
 54.9 ms.
 
 ```asm
@@ -190,12 +188,12 @@ modes 1 and 5. In modes 2 and 3, use a reload of at least 2.
 
 | Mode | Window label | Output and gate behavior |
 |:-----|:-------------|:-------------------------|
-| `0` | **0 · Interrupt on terminal count** | Starts low, counts while the gate is high, goes high at zero and stays high. A low gate pauses the count. |
-| `1` | **1 · Hardware one-shot** | Idles high. A rising gate starts the count and drives **OUT** low until zero. Another rising edge restarts it. |
-| `2` | **2 · Rate generator** | Repeats every `N` ticks, with **OUT** low only while the count is 1. A low gate forces **OUT** high and stops counting. A rising gate restarts the period. |
-| `3` | **3 · Square wave** | Repeats every `N` ticks: high for `ceil(N/2)` ticks, low for `floor(N/2)`. A low gate forces **OUT** high and stops counting. A rising gate restarts the high phase. |
-| `4` | **4 · Software strobe** | Starts after the reload with **OUT** high. At zero, **OUT** goes low for one tick, then returns high. A low gate pauses the count. |
-| `5` | **5 · Hardware strobe** | Idles high until a rising gate starts or restarts the count. At zero, **OUT** goes low for one tick, then returns high. |
+| `0` | **0: Interrupt on terminal count** | Starts low, counts while the gate is high, goes high at zero and stays high. A low gate pauses the count. |
+| `1` | **1: Hardware one-shot** | Idles high. A rising gate starts the count and drives **OUT** low until zero. Another rising edge restarts it. |
+| `2` | **2: Rate generator** | Repeats every `N` ticks, with **OUT** low only while the count is 1. A low gate forces **OUT** high and stops counting. A rising gate restarts the period. |
+| `3` | **3: Square wave** | Repeats every `N` ticks: high for `ceil(N/2)` ticks, low for `floor(N/2)`. A low gate forces **OUT** high and stops counting. A rising gate restarts the high phase. |
+| `4` | **4: Software strobe** | Starts after the reload with **OUT** high. At zero, **OUT** goes low for one tick, then returns high. A low gate pauses the count. |
+| `5` | **5: Hardware strobe** | Idles high until a rising gate starts or restarts the count. At zero, **OUT** goes low for one tick, then returns high. |
 
 The diagram compares the two periodic modes with the same reload of 5. The count values are those the window and a
 latched read show.
@@ -258,7 +256,7 @@ After the final `HLT`, `BX` = `1000h` and `DX` = `0000h`. `DX` = `0001h` would m
 
 ## Configuration
 
-This plugin has no plugin-specific configuration keys.
+The PIT has no settings. Software sets it up through ports `40h`–`43h`, and its clock follows the CPU frequency.
 
 [pit-photo]: https://commons.wikimedia.org/wiki/File:IBM_XT_5160_motherboard.jpg
 [pit-photo-license]: https://creativecommons.org/licenses/by-sa/4.0/

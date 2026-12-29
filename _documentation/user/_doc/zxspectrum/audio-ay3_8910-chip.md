@@ -8,7 +8,7 @@ permalink: /zxspectrum/audio-ay3_8910-chip
 
 {% include analytics.html category="ZXSpectrum" %}
 
-# AY-3-8910 Programmable Sound Generator
+# AY-3-8910 sound chip
 
 The General Instrument **AY-3-8910** is a Programmable Sound Generator (PSG): three tones, noise, and a volume
 envelope under software control. Once a program sets its registers, the chip keeps playing while the CPU does other
@@ -16,14 +16,13 @@ work. The `audio-ay3_8910-chip` plugin adds this chip to the ZX Spectrum 48K + A
 Pentagon 128K computers. It provides:
 
 - **Three tone channels** (A, B, C). Square waves with a 12-bit period.
-- **One noise generator.** Shared by all channels, with a 5-bit period.
-- **One envelope generator.** Shared by all channels, with a 16-bit period and 8 shapes.
-- **Volume control.** A 4-bit fixed volume per channel, or the envelope.
-- **Configurable port wiring.** Presets for the Sinclair, Amstrad, Melodik, and Timex interfaces.
-- **Stereo output.** 48 kHz, 16-bit PCM to the host speakers or a file.
+- **One noise generator**. Shared by all channels, with a 5-bit period.
+- **One envelope generator**. Shared by all channels, with a 16-bit period.
+- **Volume**. A 4-bit volume of each channel, or the envelope.
+- **Ports of several machines**. Sinclair, Amstrad, Didaktik Melodik, Timex, or your own.
+- **Waveform**. A window with the last samples of the sound.
 
-The I/O ports A and B (R14 and R15) aren't connected to any device. The `ioPortAInput` setting controls what a
-program reads from them.
+The I/O ports A and B of the chip are not connected to any device. A setting gives the value that programs read from them.
 
 ![General Instrument AY-3-8910 sound chip in its 40-pin package]({{ site.baseurl }}/assets/zxspectrum/ay-3-8910-chip.jpg){: width="392" }
 
@@ -41,18 +40,22 @@ registers, sound generation, and electrical characteristics.
 
 <span id="gui"></span>
 
-## AY-3-8910 Audio window
+## AY-3-8910 Window
 
-The **AY-3-8910 Audio** window shows the recent output of the chip. To open it, select **AY-3-8910** in
-**Emulator → Peripheral devices** and click **Show device…**.
+The window shows the sound of the chip and sets its volume. To open it:
 
-![AY-3-8910 waveform monitor showing generated chip output]({{ site.baseurl }}/assets/zxspectrum/ay-waveform.png){: style="max-width: 720px; width: 100%; height: auto;" }
+1. Select the **Emulator** tab.
+2. In **Peripheral devices**, select **AY-3-8910**.
+3. Click **Show device...**. The line moves when a program plays.
+
+![Window of the AY-3-8910 with the waveform of three voices and the volume slider]({{ site.baseurl }}/assets/zxspectrum/ay-waveform.png){: style="max-width: 532px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Waveform**. The recent mixed output of the three channels. |
-| <span class="circle">2</span> | **AY output volume**. Adjust the playback volume from 0% to 100%. |
+| <span class="circle">1</span> | **Waveform**. The last samples of all three channels together. A flat line means silence. |
+| <span class="circle">2</span> | **Volume**. The volume of the chip. It does not change the volume of the speaker, which is in the [ULA window]({{ site.baseurl }}/zxspectrum/zxspectrum-ula#toolbar). |
+| <span class="circle">3</span> | **Always on top**. Keep the window above the other windows. |
 
 ## I/O ports
 
@@ -72,7 +75,7 @@ With the Sinclair mask `0xC002`, bits A15, A14, and A1 decide the match. For exa
 register and `0x8001` writes it. With this wiring, the chip ignores reads at `0xBFFD`. The Amstrad wiring also
 returns the selected register at `0xBFFD`.
 
-The [Spectrum Bus]({{ site.baseurl }}/zxspectrum/zxspectrum-bus#io-port-dispatch) combines reads when the AY
+The [ZX Spectrum bus]({{ site.baseurl }}/zxspectrum/zxspectrum-bus#io-port-dispatch) combines reads when the AY
 and another device answer the same port.
 
 ## Registers
@@ -153,30 +156,28 @@ Bit:  3      2         1         0
 
 ### I/O ports A and B
 
-On the 128K models, port A of the real chip drives the RS-232 and MIDI lines. The emulator doesn't connect either
-port, so the `ioPortAInput` setting decides what reads return:
+On the 128K models, port A of the real chip drives the RS-232 and MIDI lines. In emuStudio, nothing is connected to the
+ports, so the setting [Input of the port A](#configuration) decides what programs read:
 
-| `ioPortAInput` | Read R14 | Read R15 |
+| Setting | Read R14 | Read R15 |
 |---|---|---|
-| `-1` (default) | The last value written | The last value written |
-| `0`–`255`, port in input mode | The `ioPortAInput` value | `0xFF` |
-| `0`–`255`, port in output mode | The last value written AND `ioPortAInput` | The last value written |
+| Empty | The last value written | The last value written |
+| 0–255, port in input mode | The setting | `0xFF` |
+| 0–255, port in output mode | The last value written AND the setting | The last value written |
 
-R7 bit 6 sets the direction of port A and bit 7 the direction of port B. The bundled 128K and +2 use `191`
-(`0xBF`). The +2A, +2B, +3, and Pentagon use `255`.
+R7 bit 6 sets the direction of port A and bit 7 the direction of port B. The bundled 128K and +2 use 191 (`0xBF`), and the
++2A, +2B, +3, and Pentagon use 255. On the 48K + AY, the setting is empty.
 
-## Audio output
+## Sound
 
-The chip produces 48 kHz, 16-bit stereo audio. The three channels are mixed equally. A 16-step logarithmic volume
-table approximates the non-linear output of the real chip.
+The chip runs at half of the CPU clock, and makes 48 kHz, 16-bit samples. The three channels have the same volume in the left
+and right speaker. The 16 volume levels are logarithmic, as on the real chip.
 
-The chip counts CPU T-states, so pitch stays correct at any emulation speed. The tone, noise, and envelope
-generators derive their rate from the CPU clock in hertz and keep their divider state between audio buffers.
-Writing R13 restarts the envelope with its continue, attack, alternate, and hold behaviour.
+The pitch depends on the CPU clock of the Spectrum. If you [speed up the computer]({{ site.baseurl }}/zxspectrum/z80-cpu#speed-up-the-computer),
+the music is faster too.
 
-The windowed emulator plays the audio on the host. In headless automation, set
-`device:audio-ay3_8910-chip.outputFileName` with [`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings)
-to save raw signed 16-bit little-endian stereo PCM.
+The sound goes to the speakers of the host. To save it to a WAV file instead, set the
+[audio output file](#configuration). This works also in [automation]({{ site.baseurl }}/zxspectrum/automation#save-the-screen-and-sound).
 
 ## Play a note from assembly
 
@@ -229,92 +230,87 @@ write_ay:              ; A = register, E = value
 
 To run the example:
 
-1. Open **ZX Spectrum 48K + AY**. Save the example as `ay-tone.asm` and open it in the editor.
-2. Click **Save & Compile source file**, then **Load to memory**. The program loads at `0x8000`.
-3. In **Emulator → Peripheral devices**, select **AY-3-8910** and click **Show device…**.
-4. Click **Run**.
+1. Open **ZX Spectrum 48K + AY**. Save the example as `ay-tone.asm` and open it in the **Source code** tab.
+2. Click **Save & Compile source file**, then **Load to memory**. The program is in the memory at `0x8000`.
+3. In the **Emulator** tab, select **AY-3-8910** and click **Show device...**.
+4. Click **Reset emulation**, then **Run emulation**.
 
-The note plays for about half a second, then stops, and the CPU halts. The bundled
+The note plays for half a second and the waveform moves. Then the CPU stops at `HALT`. The bundled
 [Ode to Joy example]({{ site.baseurl }}/zxspectrum/software#ayodetojoyasm) plays three voices at once.
 
 ## Configuration
 
-The AY settings choose the port wiring. Each bundled computer already has the wiring of its model, so change it only
-for a custom computer or an add-on interface.
+The settings save the sound to a file and choose the ports of the chip. To change them, choose **Emulation → Settings...** and
+select **AY-3-8910**. The changes take effect when you open the computer next time.
 
-### Configure AY ports
-
-1. In **Emulator → Peripheral devices**, select **AY-3-8910** and click **Show settings…**. The **AY-3-8910
-   Settings** dialog opens.
-2. Choose a **Preset** and click **Load**, or edit the fields in **Ports**. Enter 16-bit hexadecimal values with an
-   optional `0x` prefix. Separate several readback ports with commas.
-3. Click **Save**, then reopen the virtual computer.
-
-The new wiring applies when the computer opens. Press **Esc** to discard unsaved edits.
-
-![AY-3-8910 Settings with the Sinclair preset selected]({{ site.baseurl }}/assets/zxspectrum/ay-settings.png){: style="max-width: 430px; width: 100%; height: auto;" }
+![Settings of the AY-3-8910 with the audio file, the input of port A, and the section with ports]({{ site.baseurl }}/assets/zxspectrum/ay-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Preset** and **Load** fill the port fields. Saved values that match a preset select it when the dialog opens. |
-| <span class="circle">2</span> | **Ports** sets the **Register-select port**, **Data-write port**, **Readback ports**, and **Address mask**. |
-| <span class="circle">3</span> | **Save** stores the wiring in the computer config file. |
+| <span class="circle">1</span> | **Plugin**. Select **AY-3-8910** under **Devices**. |
+| <span class="circle">2</span> | **Audio output file**. A WAV file written instead of playing the sound. |
+| <span class="circle">3</span> | **Input of the port A of the chip**. The value from [I/O ports A and B](#io-ports-a-and-b). |
+| <span class="circle">4</span> | **Ports of the chip**. The machine whose ports the chip uses. `automatic` follows the model of the computer. |
+| <span class="circle">5</span> | **Port which selects a register**. Used only with `custom`. |
+| <span class="circle">6</span> | **Port which writes the register**. Used only with `custom`. |
+| <span class="circle">7</span> | **Ports which read the register**. Used only with `custom`. |
+| <span class="circle">8</span> | **Decoded address bits**. The mask of the port address. Used only with `custom`. |
+| <span class="circle">9</span> | **Save**. Save the settings to the computer configuration file. |
 
-### Presets
+### Configure AY ports
 
-Each preset reproduces the port decoding of one interface:
+The bundled computers use `automatic`, which is right for their models. Change the ports only for an extension that uses other
+ones. Each machine has these ports:
 
-| Preset | Register select | Data write | Readback | Mask |
-|---|---|---|---|---|
-| Sinclair ZX Spectrum 128K / grey +2 (default) | `0xFFFD` | `0xBFFD` | `0xFFFD` | `0xC002` |
-| ZX Spectrum 48K + Didaktik Melodik | `0xFFFD` | `0xBFFD` | `0xFFFD` | `0xC002` |
-| Amstrad ZX Spectrum +2A / +3 | `0xFFFD` | `0xBFFD` | `0xFFFD`, `0xBFFD` | `0xC002` |
-| Timex Sinclair TS2068 | `0x00F5` | `0x00F6` | `0x00F6` | `0x00FF` |
+| Ports of the chip | Machine | Select register | Write | Read | Mask |
+|---|---|---|---|---|---|
+| `spectrum` | Spectrum 128K, grey +2, 48K with Didaktik Melodik | `0xFFFD` | `0xBFFD` | `0xFFFD` | `0xC002` |
+| `amstrad` | +2A, +2B, +3 | `0xFFFD` | `0xBFFD` | `0xFFFD`, `0xBFFD` | `0xC002` |
+| `timex` | Timex TS2068 | `0x00F5` | `0x00F6` | `0x00F6` | `0x00FF` |
 
-The Sinclair and Melodik presets are identical, so the dialog shows **Sinclair** when it reopens that wiring.
-Custom wiring leaves the preset blank.
+To use your own ports:
+
+1. In **Ports of the chip**, choose the machine with the closest ports. The fields below it fill in.
+2. Choose `custom`.
+3. Change the ports. You can type a number as `0xFFFD`, `FFFDh`, or `65533`.
+4. Click **Save** and open the computer again.
+
+{: .warning }
+The ports for selecting and writing must differ in the bits of the mask. If they are the same, emuStudio reports an error and the chip
+does not work.
 
 <span id="configuration-file"></span>
 
-### Computer config file settings
+### Configuration file
 
-The bundled computers store the AY settings in their computer config files:
+The same settings are in the `settings` of the device `audio-ay3_8910-chip` in the computer configuration file:
 
-| Computer | AY settings |
-|---|---|
-| ZX Spectrum 48K + AY | `settings = {}` (Sinclair wiring) |
-| Sinclair ZX Spectrum 128K, Amstrad ZX Spectrum +2 | `settings = { ioPortAInput = 191 }` |
-| Amstrad ZX Spectrum +2A, +2B, +3 | `settings = { portWiring = ["0xFFFD", "0xBFFD", "0xFFFD,0xBFFD", "0xC002"], ioPortAInput = 255 }` |
-| Pentagon 128K (1991) | `settings = { ioPortAInput = 255 }` |
+|---
+|Name | Default value | Valid values | Description
+|-|-|-|-
+|`audio_file` | — | File path (`.wav`) | WAV file (48 kHz, 16-bit, stereo) written instead of playing the sound
+|`io_port_a_input` | — | 0–255 | Input of port A. Without it, both I/O ports only remember values.
+|`port_wiring` | `"automatic"` | `"automatic"`, `"spectrum"`, `"amstrad"`, `"timex"`, `"custom"` | Machine whose ports the chip uses
+|`select_port` | `0xFFFD` | 0–65535 | With `"custom"`, port which selects a register
+|`data_port` | `0xBFFD` | 0–65535 | With `"custom"`, port which writes the register
+|`read_ports` | `[0xFFFD]` | List of 0–65535 | With `"custom"`, ports which read the register
+|`port_mask` | `0xC002` | 0–65535 | With `"custom"`, address bits which the chip decodes
+|---
 
-`portWiring` holds four strings: the register-select address, the data-write address, the readback ports separated
-by commas, and the mask.
-
-| Setting | Default | Description |
-| --- | --- | --- |
-| `outputFileName` | — | Audio output file. Type is string. |
-| `portWiring` | `["0xFFFD","0xBFFD","0xFFFD","0xC002"]` | AY port wiring: register select, data write, readback ports, and mask. Type is list. |
-| `ioPortAInput` | `-1` | Byte that reads of disconnected I/O port A return, from `0` to `255`. `-1` returns the register value. |
-
-To add the AY to a custom computer, copy its `[[DEVICE]]` entry and connection from
-`config/ZxSpectrum48K.toml`. Set the connection's `to` value to the ID of your Spectrum Bus:
+For example, these settings connect the chip to the ports 31 and 63, decoded by the low byte of the address:
 
 ```toml
-[[DEVICE]]
-schemaPoint = "500,400"
-path = "audio-ay3_8910-chip.jar"
-settings = {}
-name = "audio-ay3_8910-chip"
-id = "060662e2-17d8-4dbc-9bde-98797ecd4e76"
-type = "DEVICE"
-
-[[connections]]
-bidirectional = true
-from = "060662e2-17d8-4dbc-9bde-98797ecd4e76"
-to = "c16f6ea4-c26f-4dbf-972b-893c22a0d92c"
-points = ["500,320", "320,320"]
+[DEVICE.settings]
+port_wiring = "custom"
+select_port = 0x1F
+data_port = 0x3F
+read_ports = [0x1F]
+port_mask = 0xFF
 ```
+
+To add the chip to another computer, connect it to the **ZX Spectrum bus** in the
+[Schema Editor]({{ site.baseurl }}/application/computer-schema#connect-plugins).
 
 [datasheet]: https://amigan.yatho.com/AY-3-8910.pdf
 [hardware-photo]: https://commons.wikimedia.org/wiki/File:AY-3-8910.jpg

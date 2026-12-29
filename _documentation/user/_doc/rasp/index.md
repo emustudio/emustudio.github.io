@@ -27,27 +27,26 @@ its data. Because of that, a running program can read and rewrite its own instru
 
 ## Supported in emuStudio
 
-![Computer schema for Random-Access Stored Program (RASP)]({{ site.baseurl }}/assets/computer-schemas/RandomAccessStoredProgramRASP.png)
+![Computer schema for Random-Access Stored Program (RASP)]({{ site.baseurl }}/assets/computer-schemas/RandomAccessStoredProgramRASP.png){: style="max-width: 672px; width: 100%; height: auto;" }
 
-The compiler and CPU share program and data memory. The CPU reads and writes through separate tapes.
+The compiler loads programs into the memory, and the CPU keeps its registers there too. The CPU also works with two
+tapes, and the label of each connection gives the tape its role: `input` holds the input numbers and `output` the results.
 
 | Item | Notes |
 | --- | --- |
 | [`raspc-rasp`]({{ site.baseurl }}/rasp/raspc-rasp) | Assembles programs for the abstract Random Access Stored Program (RASP) machine. Use labels and directives to place instructions and data in shared memory, or assemble from the command line to create a program image. |
-| [`rasp-cpu`]({{ site.baseurl }}/rasp/rasp-cpu) | Runs programs for the abstract Random Access Stored Program (RASP) machine. It fetches instructions and data from shared memory and uses separate tapes for input and output. Editing memory can change both data and instructions. |
-| [`rasp-mem`]({{ site.baseurl }}/rasp/rasp-mem) | Stores a RASP program and its data in the same memory. Use the memory window to inspect or edit numeric words and load a compiled program image. Changes can affect either instructions or data. |
-| [`abstract-tape`]({{ site.baseurl }}/ram/abstract-tape) | Two instances provide the input and output tapes. |
+| [`rasp-cpu`]({{ site.baseurl }}/rasp/rasp-cpu) | Runs programs for the abstract Random Access Stored Program (RASP) machine. It fetches instructions and data from shared memory and uses separate tapes for input and output. The status panel shows the accumulator and the next instruction. |
+| [`rasp-mem`]({{ site.baseurl }}/rasp/rasp-mem) | Stores a RASP program and its data in the same memory. Use the memory window to inspect or edit the cells, or load and save a compiled program image. Changes can affect either instructions or data. |
+| [`abstract-tape`]({{ site.baseurl }}/ram/abstract-tape) | Two instances provide the input tape and the output tape. Edit the numbers in the tape windows, or read them from a file. |
 
 ## How RASP works
 
-A RASP consists of four parts: an input tape, an output tape, a shared memory, and a control unit. The following figure
-shows how they connect:
+A RASP consists of four parts: an input tape, an output tape, a shared memory, and a control unit. The
+[figure at the top of this page](#random-access-stored-program-rasp) shows how they connect.
 
-
-
-- **Input tape** (read-only): Holds the input values. The reading head (R) marks the next value; each read advances
+- **Input tape** (read-only): Holds the input values. The reading head marks the next value; each read advances
   it, and it never moves back.
-- **Output tape** (write-only): Collects the results. The writing head (W) marks the next empty cell; each write
+- **Output tape** (write-only): Collects the results. The writing head marks the next empty cell; each write
   advances it, and it never moves back.
 - **Memory** (read/write): Holds both the program and the registers. Each cell has a numeric _address_. An instruction
   with an operand occupies two adjacent cells, the opcode followed by the operand; `HALT` occupies one cell.
@@ -69,8 +68,9 @@ compiler's [ORG section]({{ site.baseurl }}/rasp/raspc-rasp#org-section) to chan
 emuStudio limits values to signed 32-bit integers. Check the compiler's
 [numeric limits]({{ site.baseurl }}/rasp/raspc-rasp#numeric-limits) before using large values.
 
-In short, RASP shows how a stored-program computer behaves when code and data are just numbers in one memory. The next
-section maps each part of the model to an emuStudio plugin.
+In short, RASP shows how a stored-program computer behaves when code and data are just numbers in one memory. The table
+in [Supported in emuStudio](#supported-in-emustudio) maps each part of the model to a plugin. To try the machine, run the
+[factorial example]({{ site.baseurl }}/rasp/software#run-factorial).
 
 ## Original manuals
 

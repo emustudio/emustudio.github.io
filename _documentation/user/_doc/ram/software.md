@@ -15,11 +15,11 @@ These assembly-language examples demonstrate register operations, jumps, and seq
 
 <div data-software-guide markdown="1">
   <div class="software-picker">
-    <label for="software-category">Select category</label>
+    <label for="software-category">Category</label>
     <select id="software-category">
       <option value="">Select category</option>
     </select>
-    <label for="software-entry">Select software</label>
+    <label for="software-entry">Software</label>
     <select id="software-entry">
       <option value="">Select software</option>
     </select>
@@ -31,15 +31,20 @@ These assembly-language examples demonstrate register operations, jumps, and seq
 
 The bundled RAM program computes the factorial of the first input symbol.
 
-![RAM headless factorial run writing 40320 to the output tape]({{ site.baseurl }}/assets/ram/headless-automation.png)
+![RAM tapes after the factorial run: 8 on the input tape, 40320 on the output tape, and the registers]({{ site.baseurl }}/assets/ram/ram-tapes.png)
 
-Compile the program, then load the instructions into program memory. RAM reads the supplied input from its input tape.
+Compile the program, then load it into program memory. The reset puts the input symbol `8` from the source on the input
+tape.
 
 1. Open **Random Access Machine (RAM)** from the computer chooser.
 1. Open `examples/ram/factorial.ram` and click **Save & Compile source file**.
-1. Click **Load to memory**.
-1. In **Emulator**, click **Run**.
-1. Open the output tape and read `40320` for the supplied input `8`.
+1. Click **Load to memory**. The list below the source reports **Loaded to memory**.
+1. In **Emulator**, click **Reset**. Without the reset, the input tape stays empty and the result is wrong.
+1. Click **Run**. The run state changes to **stopped**.
+1. In **Peripheral devices**, select **Abstract tape (Output tape)** and click **Show device...**. The tape contains
+   `40320`, the factorial of `8`.
+
+To try another number, edit the `<input>` line in the source, then compile, load, and reset again.
 
 </article>
 

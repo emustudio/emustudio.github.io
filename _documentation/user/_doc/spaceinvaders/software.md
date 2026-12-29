@@ -10,19 +10,19 @@ permalink: /spaceinvaders/software
 
 # Original software for Space Invaders
 
-Load the four original arcade ROM images to play the game. The assembly example exercises the same display and controls.
+Load the four original ROM images to play the arcade game, or run a small assembly example that uses the same display and
+controls without any ROM. The following links describe the original hardware and the ROM files:
 
 - [Midway cabinet and board documentation](https://www.arcade-museum.com/manuals-videogames/S/Space-Invaders-Upright--Midway.pdf)
 - [MAME’s Space Invaders ROM names and checksums](https://github.com/mamedev/mame/blob/master/src/mame/midw8080/mw8080bw.cpp)
-- [emuStudio assembly examples](https://github.com/emustudio/emuStudio/tree/develop/plugins/compiler/as-8080/src/main/examples)
 
 <div data-software-guide markdown="1">
   <div class="software-picker">
-    <label for="software-category">Select category</label>
+    <label for="software-category">Category</label>
     <select id="software-category">
       <option value="">Select category</option>
     </select>
-    <label for="software-entry">Select software</label>
+    <label for="software-entry">Software</label>
     <select id="software-entry">
       <option value="">Select software</option>
     </select>
@@ -34,15 +34,20 @@ Load the four original arcade ROM images to play the game. The assembly example 
 
 The original arcade shooter uses four Intel 8080 program ROMs.
 
-![Space Invaders in emuStudio]({{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-screen.png)
+![Space Invaders in emuStudio with a game in progress]({{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-screen.png){: style="max-width: 468px; width: 100%; height: auto;" }
 
-Load each 2 KiB ROM into the same address range used by the original arcade board. The display device supplies the interrupts and game controls.
+emuStudio loads each 2 KiB ROM to the address it has on the arcade board. The display supplies the interrupts and the
+controls.
 
-1. Use legally obtained copies of `invaders.h`, `invaders.g`, `invaders.f`, and `invaders.e`.
-1. With the virtual computer closed, set `memorySize = 65536`, `banksCount = 1`, and `commonBoundary = 0` in `[MEMORY.settings]` in `config/SpaceInvaders.toml`.
-1. Set `imageName0` through `imageName3` to your four ROM paths in order. Set `imageAddress0` through `imageAddress3` to `0`, `2048`, `4096`, and `6144`.
-1. Open **Space Invaders** and then **Space Invaders Display**. Click **Reset**, then **Run**.
-1. Focus the display, press **C** to insert a coin, and press **1** to start. Move with the arrow keys and fire with **Space**.
+1. Copy your legally obtained `invaders.h`, `invaders.g`, `invaders.f`, and `invaders.e` to `media/space-invaders/` in
+   the emuStudio installation.
+1. Close the virtual computer. In `config/SpaceInvaders.toml`, remove the leading `#` from the `images` and
+   `image_addresses` lines.
+1. Open **Space Invaders** from the computer chooser and switch to the **Emulator** tab.
+1. Select **Space Invaders display** in **Peripheral devices** and click **Show device...**.
+1. Click **Run emulation**. The title screen appears.
+1. Click the game window and press <kbd>C</kbd> to insert a coin. **CREDIT** changes to `01`.
+1. Press <kbd>1</kbd> to start. Move with the arrow keys and fire with <kbd>Space</kbd>.
 
 </article>
 
@@ -53,75 +58,93 @@ Load each 2 KiB ROM into the same address range used by the original arcade boar
 <details markdown="1">
 <summary>Detailed setup, more programs, and troubleshooting</summary>
 
-## Getting started
+The following sections give the details behind the short recipe: the ROM setup, the sounds, and the game itself. Then come
+solutions to common problems and an example program.
+
+## Configure the ROMs
 
 emuStudio does not distribute the copyrighted arcade ROMs. Supply legally obtained copies of the four binary images:
 
 | ROM file | Load address | Size |
 |:---------|:-------------|:-----|
-| `invaders.h` | `0000h` (0) | 2048 bytes |
-| `invaders.g` | `0800h` (2048) | 2048 bytes |
-| `invaders.f` | `1000h` (4096) | 2048 bytes |
-| `invaders.e` | `1800h` (6144) | 2048 bytes |
+| `invaders.h` | `0000h` | 2048 bytes |
+| `invaders.g` | `0800h` | 2048 bytes |
+| `invaders.f` | `1000h` | 2048 bytes |
+| `invaders.e` | `1800h` | 2048 bytes |
 
-### Configure the ROMs
+1. Copy the four files to `media/space-invaders/` in the emuStudio installation.
+2. Close the virtual computer, then open `config/SpaceInvaders.toml` in a text editor.
+3. In `[MEMORY.settings]`, remove the leading `#` from the two lines with the ROMs:
 
-1. Close the virtual computer before editing `config/SpaceInvaders.toml`.
-2. In `[MEMORY.settings]`, use one 64 KiB bank with `memorySize = 65536`, `banksCount = 1`, and `commonBoundary = 0`.
-   The game needs the full 8080 address space, including addresses beyond the framebuffer.
-3. Uncomment the `imageName` and `imageAddress` lines by removing their leading `#`.
-   Set each `imageName` to the path of its ROM file. Absolute paths avoid dependence on the launch directory.
-   Keep the addresses shown below and leave the four images assigned to bank 0.
+   ```toml
+   images = ["space-invaders/invaders.h", "space-invaders/invaders.g", "space-invaders/invaders.f", "space-invaders/invaders.e"]
+   image_addresses = [0, 0x800, 0x1000, 0x1800]
+   ```
 
-The image settings belong inside the existing `[MEMORY.settings]` section; do not add a second section with that name:
+4. Save the file and open the computer. The memory window shows the ROM content from address `0000h`.
 
-```toml
-imageName0 = "/path/to/roms/invaders.h"
-imageAddress0 = 0
-imageName1 = "/path/to/roms/invaders.g"
-imageAddress1 = 2048
-imageName2 = "/path/to/roms/invaders.f"
-imageAddress2 = 4096
-imageName3 = "/path/to/roms/invaders.e"
-imageAddress3 = 6144
-```
+Both lists use the same order, so the first address belongs to the first file. Relative paths start in `media/`. To keep
+the ROMs elsewhere, use absolute paths. On Windows, write them in single quotes, such as `'C:\roms\invaders.h'`.
 
-Replace `/path/to/roms/` with your directory. On Windows, TOML literal strings such as
-`imageName0 = 'C:\roms\invaders.h'` can be used for paths containing backslashes.
-Keep the template's `ROMfrom` and `ROMto` settings, which protect ROM from writes by the emulated CPU.
+Keep `rom_starts` and `rom_ends` as they are. They protect the ROM from writes by the program.
 
-### Start playing
+{: .note}
+You can also enter the files and addresses in **Emulation → Settings...** on the page **Byte memory**. Close and open the
+computer to load them.
 
-1. Launch emuStudio and choose **Space Invaders** in the
+## Add the sounds
+
+The game runs without sounds. To hear them, supply your own samples:
+
+1. Create the directory `media/space-invaders/sounds/` and copy the files `0.wav` to `9.wav` to it. The
+   [sound table]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display#sound-output) lists the effect in each file.
+2. Close and open the computer. The effects play during a game.
+3. Choose the loudness in **Volume** in the game window. It starts at 25 %.
+
+## Play the game
+
+1. Start emuStudio and choose **Space Invaders** in the
    [computer chooser]({{ site.baseurl }}/application/opening-computer), or run
    `./emuStudio -cf config/SpaceInvaders.toml` from the installation directory.
-2. Select the **Emulator** tab and double-click `spaceinvaders-display` in the device list to [open the game window]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display#open-and-use-the-device).
-3. Choose **Reset**, then **Run** in the [execution toolbar]({{ site.baseurl }}/application/main-window#use-the-execution-toolbar).
-   The ROMs are already loaded; no source compilation is needed to play.
-4. Focus the game window, press and release **C** to insert a coin, then press **1** to start a one-player game.
-5. Use the arrow keys to move and **Space** to fire. Use **Pause** and **Run** in the main window to pause and resume.
+2. On the **Emulator** tab, select **Space Invaders display** in **Peripheral devices** and click **Show device...**.
+   The [game window]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display#open-and-use-the-device) opens.
+3. Click **Run emulation** in the
+   [execution toolbar]({{ site.baseurl }}/application/main-window#use-the-execution-toolbar). The title screen appears.
+   The ROMs are already in memory, so you do not compile anything.
+4. Click the game window, then press <kbd>C</kbd> to insert a coin.
+5. Press <kbd>1</kbd> for one player. For two players, insert two coins and press <kbd>2</kbd>. Players take turns and
+   share the same keys.
+6. Move with the arrow keys and fire with <kbd>Space</kbd>.
+
+To pause the game, click **Pause emulation** in the main window. **Run emulation** continues it, and **Reset emulation**
+followed by **Run emulation** starts from the title screen.
 
 ## Troubleshooting
 
 | Symptom | What to check |
 |:--------|:--------------|
 | Space Invaders is missing from the chooser | Check that the installation includes `config/SpaceInvaders.toml` and the display plugin. |
-| Blank display or game does not start | Check that all four ROM settings are uncommented, the paths exist, and the files have the sizes and addresses listed above. Reopen the virtual computer, then Reset and Run. |
-| Game stops during the attract screen | Check that `memorySize` is `65536`, rather than `16384`. |
-| Keys do nothing | Focus the display window, check that the CPU is running, and insert a coin before starting. |
-| Display settings have no effect | Click **Save** in the [display settings]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display#display-settings). If you edited the computer config file directly, close and reopen the virtual computer. |
-| Device initialization fails | Keep the template's connections to both CPU and memory. In a custom schema, CPU ports `1`–`5` must be free. |
+| The computer does not open and the message says `Cannot load image` | Check the path in the message. A relative path starts in `media/`. |
+| The screen stays black | Click **Run emulation**. If it does not help, check that both ROM lines are active, and that the files have the sizes and order listed above. |
+| ROMs worked in an older emuStudio, but not now | Use the [new names of the settings]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display#update-an-older-configuration). |
+| Keys do nothing | Click the game window, check that the emulation is running, and insert a coin before you start. |
+| There is no sound | Check **Volume** and the names of the [sound files](#add-the-sounds). Clear **Audio file** in the settings, because it replaces the playback. |
+| The game is too fast or too slow | Set the [CPU frequency]({{ site.baseurl }}/application/main-window#change-the-cpu-frequency) to `1996.8 kHz`. |
+| Changed settings have no effect | Close and open the computer. |
+| A program does not load, and the message says `The program would overwrite ROM` | Start your program in the RAM, for example at `2000h`, or [clear the ROM ranges]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display#raster-interrupts). |
+| The display fails to initialize | Keep the connections of the bundled computer to both CPU and memory. In a custom computer, CPU ports `1`–`5` must be free. |
 
 ## Example: draw and read Fire
 
 This program clears the framebuffer, draws a vertical line at column 112, and lights the upper-left pixel while
-**Space** is held. It starts at `2000h`, in writable RAM in the bundled configuration, and leaves interrupts disabled.
-It does not need the arcade ROMs.
+<kbd>Space</kbd> is held. It starts at `2000h`, in the RAM, and leaves interrupts disabled. It does not need the arcade
+ROMs.
 
-1. Stop the game and open a new source file in the editor. Paste the program below, compile it with
-   [`as-8080`]({{ site.baseurl }}/altair8800/as-8080), and click **Load to memory**.
-2. Click **Reset**, then use **Jump to address** to set the next instruction address to `0x2000`.
-3. Open the display, click **Run**, then focus the display window and hold/release **Space**.
+1. Create a new file in the **Source code editor**, paste the program below, and click **Save & Compile source file**.
+   The compiler output reports `Program starts at 0x2000`.
+2. Click **Load to memory**, switch to **Emulator**, and click **Reset emulation**. The debugger shows `di` at `2000`.
+3. Open the display and click **Run emulation**. A vertical line appears in the middle of the screen.
+4. Click the display and hold <kbd>Space</kbd>. The upper-left pixel turns red until you release the key.
 
 ```asm
 org 2000h
@@ -158,6 +181,8 @@ write_pixel:
 sta 241Fh
 jmp poll_fire
 ```
+
+To run the example without windows, see [Hold a control]({{ site.baseurl }}/spaceinvaders/automation#hold-a-control).
 
 The example writes the whole byte at `241Fh`, clearing the other seven pixels in that byte. In a program that shares
 that byte with other graphics, use the [read–modify–write operations]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display#screen-memory-layout) instead.

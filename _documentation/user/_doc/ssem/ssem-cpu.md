@@ -10,67 +10,87 @@ permalink: /ssem/ssem-cpu
 
 # CPU Manchester Baby (SSEM)
 
-Use the CPU status panel to read the accumulator, control instruction register, and store words while stepping through an SSEM program.
+Step through an SSEM program and follow the accumulator, the current line, and the current instruction in the CPU status
+panel. This page describes the panel, the instruction encoding, the debugger symbols, and the CPU frequency setting.
 
-![SSEM CPU and memory layout]({{ site.baseurl }}/assets/computer-schemas/SSEMBaby.png)
+![The SSEM CPU connects to the memory and to the CRT display. The assembler connects to the memory]({{ site.baseurl }}/assets/computer-schemas/SSEMBaby.png){: style="max-width: 600px; width: 100%; height: auto;" }
 
-SSEM is one of the first implementations of the von-Neumann design of a computer. It contained a control unit,
-arithmetic-logic unit (ALU), and memory (which actually is a CRT display too).
+SSEM is one of the first implementations of the von Neumann computer design. It contained a control unit, an
+arithmetic-logic unit (ALU), and a memory with a CRT that showed its contents. The `ssem-cpu` plugin implements the
+control unit and the ALU:
 
-The emulator targets about 700 instructions per second (1.44 ms per instruction). Actual speed depends on the host.
-
-The `ssem-cpu` plugin implements the control unit (instruction decoding and executing) and ALU.
-
-
-- Executes the seven Manchester Baby instruction forms.
-- Shows the accumulator, control instruction address, and decoded operand in the status panel.
-- Can export the final store and accumulator from a headless run.
+- Executes the seven Manchester Baby instructions.
+- Runs at 2.8 kHz by default. Each instruction takes four cycles, which gives about 700 instructions per second.
+- Shows the accumulator, the control instruction, and the present instruction in the status panel.
 
 ## Status panel
 
-Status panel is shown below:
+The status panel is on the right side of the **Emulator** tab. The following image shows the bundled `addition.ssem`
+after two steps:
 
-![SSEM CPU Status panel GUI]({{ site.baseurl }}/assets/ssem/ssem-status-panel.png){: style="max-width: 596px; width: 100%; height: auto;" }
+![SSEM CPU status panel with A equal to -8, CI equal to 2, PI equal to 0000801E, and the next instruction STO 31]({{ site.baseurl }}/assets/ssem/ssem-status-panel.png){: style="max-width: 370px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **A**. Read the accumulator in hexadecimal, decimal, and binary. |
-| <span class="circle">2</span> | **CI**. Read the control-instruction byte address. |
-| <span class="circle">3</span> | **M[CI]**. Read the instruction word at the control-instruction address. |
-| <span class="circle">4</span> | **line**. Read the decoded and reversed instruction-line field. |
-| <span class="circle">5</span> | **M[line]**. Read the memory word selected by that line field. |
+| <span class="circle">1</span> | **A**. The accumulator as a signed decimal number. |
+| <span class="circle">2</span> | **A (hex)**. The same accumulator in hexadecimal. |
+| <span class="circle">3</span> | **CI**. The control instruction: the store line of the last executed instruction. |
+| <span class="circle">4</span> | **PI**. The present instruction: the word that the CPU fetched from line **CI**, in hexadecimal. |
+| <span class="circle">5</span> | **Run control**. Read the run state, set the CPU frequency, and compare it with the measured runtime frequency. **Next** shows the instruction that the next step executes. |
 
-The registers section shows hexadecimal, decimal, and binary representations of:
+The CPU increments **CI** before it fetches an instruction, so the next instruction is on line **CI** + 1. After line 31,
+the CPU continues at line 0. In the image, **CI** is 2 and **Next** shows the instruction on line 3.
 
-- accumulator (`A`)
-- "control-instruction" (`CI`), the byte address of the current control line. The CPU increments it by four before
-  fetching the next instruction; line `n` has byte address `4 * n`.
+The run state tells you how to continue:
 
-The memory snippet shows the current cell values in hexadecimal, decimal, and binary:
-
-- `M[CI]`: memory cell value at `CI` (the current row with the instruction)
-- line part (correctly reversed) of the current instruction row
-- `M[line]`: memory cell value at `line` address
+- **breakpoint** means that the CPU is paused. You can step or run.
+- **stopped** means that the program ended. Reset the CPU to run it again.
 
 ## Instruction encoding
 
-The CPU decodes a three-bit opcode and a five-bit store line from each instruction word. The store represents bits in reverse order.
+The CPU reads a five-bit store line `S` from bits 0–4 and a three-bit opcode from bits 13–15 of each word. It ignores the
+other bits. The table shows the opcodes in store order, with the least significant bit on the left.
 
 | Opcode | Mnemonic | Operation |
 | --- | --- | --- |
-| `000` | `JMP S` | Set the control instruction to the low five bits of store line `S`. |
-| `100` | `JRP S` | Add the signed value in store line `S` to the control instruction. |
+| `000` | `JMP S` | Set `CI` to the low five bits of store line `S`. |
+| `100` | `JRP S` | Add the signed value in store line `S` to `CI`. |
 | `010` | `LDN S` | Load the negative of store line `S` into the accumulator. |
 | `110` | `STO S` | Write the accumulator to store line `S`. |
 | `001` | `SUB S` | Subtract store line `S` from the accumulator. |
 | `011` | `CMP` | Skip the next instruction if the accumulator is negative. |
 | `111` | `STP` | Stop execution. |
+| `101` | — | Not implemented. The CPU stops with a bad instruction. |
 
-The CPU increments the control instruction before each fetch. To jump to line 10 with `JMP`, place `NUM 9` on the operand line. The [original machine](https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/ssemref.html) also used opcode `101` for subtraction. emuStudio implements `001` for subtraction.
+The CPU increments `CI` after a jump, too. To jump to line 10 with `JMP`, place `NUM 9` on the operand line. To jump back to
+the line before the jump with `JRP`, use the offset `-2`.
+
+A jump to itself would never end, so the CPU pauses at it as at a breakpoint.
+
+The [original machine](https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/prog98/ssemref.html) also used
+opcode `101` for subtraction. In emuStudio, use `001`.
+
+## Debugger symbols
+
+Use these symbols in [watches and breakpoint conditions]({{ site.baseurl }}/application/debugger-analysis#watch-registers-and-memory):
+
+| Symbol | Value |
+| --- | --- |
+| `acc` | Accumulator |
+| `ci` | Store line of the last executed instruction |
+| `pi` | Last executed instruction word |
+| `line(n)` | Number in store line `n`. For example, `sdec(line(31), 32)` shows line 31 as a signed decimal. |
 
 ## Configuration
 
+The CPU has one setting. Change it in **CPU frequency** in the status panel, where you can also enter `unlimited`, or in
+the `[CPU.settings]` table of the computer configuration file.
+
 | Setting | Default | Description |
 | --- | --- | --- |
-| `outputFileName` | `"ssem.out"` | Snapshot output file. Type is string. |
+| `frequency_khz` | `2.8` | CPU frequency in kHz. Use a positive number, or `inf` for an unlimited frequency. |
+
+{: .tip}
+Increase the frequency to finish long calculations sooner. Animations and timers, such as `noodle-timer.ssem`, depend on
+the default frequency.

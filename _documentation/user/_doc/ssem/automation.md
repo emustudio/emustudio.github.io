@@ -10,55 +10,68 @@ permalink: /ssem/automation
 
 # Automation for Small Scale Experimental Machine (SSEM)
 
-Run SSEM from the launcher when you want to automate a program or save its final state. Headless runs write the memory dump and registers to `ssem.out` in the working directory.
+Compile and run an SSEM program with one command, and read the final store in the console. This page shows a complete run,
+then how to read the result, limit the run, and change the settings.
 
-Set `cpu.outputFileName` to choose a different output path. Use `memory.imageName0` to boot a `.bssem` image or
-`memory.dataFileName` and `memory.dataAddress` to supply initial data after compilation. See
-[per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings).
-
-![Headless emuStudio run for Small Scale Experimental Machine (SSEM)]({{ site.baseurl }}/assets/ssem/headless-automation.png)
+![Headless run of the addition example, which prints the 32 store lines with the result in line 31]({{ site.baseurl }}/assets/ssem/headless-automation.png){: style="max-width: 900px; width: 100%; height: auto;" }
 
 ## Example
 
 Run the bundled addition example from the emuStudio installation directory. This command works without a display.
 
-    ./emuStudio -cf config/SSEMBaby.toml --input-file examples/ssem/addition.ssem auto --no-gui
+    ./emuStudio -cf config/SSEMBaby.toml -i examples/ssem/addition.ssem auto --no-gui
 
-- computer configuration `config/SSEMBaby.toml` will be loaded
-- input file for compiler is one of the standard examples
-- (`auto`) automatic emulation will be executed
-- (`--no-gui`) non-interactive mode will be set
+- `-cf` selects the computer configuration file.
+- `-i` selects the source file. emuStudio compiles it, loads it into the store, and resets the computer.
+- `auto` runs the program without waiting for you.
+- `--no-gui` keeps the run in the console.
 
-The console reports compilation and execution progress:
+The console first lists the plugins and the compiler messages. When the CPU stops, the
+[display]({{ site.baseurl }}/ssem/ssem-display#read-the-store-in-the-console) prints all 32 store lines. The run ends as follows:
 
 {:.code-example}
-
 ```
-[INFO] Starting emulation automation...
-[INFO] Emulating computer: SSEM (Baby)
-[INFO] Compiling input file: examples/ssem/addition.ssem
-[INFO] Compiler started working.
-[INFO] Compilation finished.
-[INFO] Resetting CPU...
 [INFO] Running emulation...
+00 ................................
+01 #.###.........#.................
+...
+29 #.#.............................
+30 ##..............................
+31 ...#............................
 [INFO] Normal stop
+[INFO] Instruction location = 0x001C
 [INFO] Emulation completed
 ```
 
-The addition example computes `5 + 3`. The file `ssem.out` starts with the final accumulator and byte control address,
-followed by a 32-line memory dump:
+## Read the result
 
-{:.code-example}
-```
-ACC=0x8
-CI=0x18
-```
+Each row starts with the number of the store line. A `#` is a set bit, and the least significant bit is on the **left**.
+The example computes `5 + 3`: line 29 holds `#.#`, or 5, line 30 holds `##`, or 3, and line 31 holds `...#`, or 8.
 
-The result is also stored in memory line 31. `CI=0x18` corresponds to line 6, containing the stop instruction.
+**Instruction location** is the byte address of the line after the last executed instruction. Here, `0x001C` is line 7,
+because the program stopped on line 6.
+
+To keep the output, redirect it to a file:
+
+    ./emuStudio -cf config/SSEMBaby.toml -i examples/ssem/addition.ssem auto --no-gui > result.txt
+
+The command returns `0` after a normal stop, and `1` if the source does not compile or the CPU reads an unknown
+instruction. See [exit status and log]({{ site.baseurl }}/application/automation#exit-status-and-log).
+
+## Limit or speed up the run
+
+A program at the default frequency executes about 700 instructions per second, and an animation never stops. Use one of
+two options:
+
+- **`--waitmax`** stops the CPU after the given number of milliseconds. The display then prints the store as it is. For
+  example, `auto --no-gui --waitmax 5000` stops the program after 5 seconds.
+- **`--set cpu.frequency_khz`** changes the CPU frequency for this run. For example,
+  `auto --no-gui --set cpu.frequency_khz=1000` runs a long calculation at 1 MHz.
 
 ## Headless settings by plugin
 
-Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings). When the same device occurs more than once, use its zero-based position in the device list.
+Only the CPU has a setting. To change it for a single run, use
+[`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings).
 
 ### `as-ssem`
 
@@ -68,15 +81,11 @@ There are no plugin-specific configuration keys for headless operation.
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `outputFileName` | `"ssem.out"` | Snapshot output file. Type is string. |
+| `frequency_khz` | `2.8` | CPU frequency in kHz. Use a positive number, or `inf` for an unlimited frequency. |
 
 ### `ssem-mem`
 
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `imageName0` | — | Compiled SSEM image to load initially. Type is string. |
-| `dataFileName` | — | File of initial data words. Type is string. |
-| `dataAddress` | `0` | First address for initial data words. Type is integer. |
+There are no plugin-specific configuration keys for headless operation.
 
 ### `ssem-display`
 

@@ -36,60 +36,89 @@ bundled Java keep them in the unpacked archive.
 
 ## Command-line arguments
 
-emuStudio accepts several command line arguments. Their description is accessible with `--help` argument:
+emuStudio has two sets of command-line arguments. The first set selects the virtual computer, source file, and user
+interface. The second one belongs to the `automation` command and controls an automatic run.
+
+### Select the computer and user interface
+
+`--help` lists the arguments of emuStudio:
 
     $ ./emuStudio --help
-    Usage: emuStudio [-hV] [-cl] [-cf=FILE] [-ci=INDEX] [-cn=NAME]
-                     [--config-dir=DIR] [-i=FILE] [--plugins-dir=DIR] [COMMAND]
+    Usage: emuStudio [-hV] [-cl] [--no-gui] [--config-dir=DIR] [-i=FILE]
+                     [--plugins-dir=DIR] [-cn=NAME | -cf=FILE | -ci=INDEX] [COMMAND]
     Universal emulation platform and framework
+          -cl, --computers-list
+                              list all existing virtual computers
+          --config-dir=DIR    directory with emuStudio.toml and config/ (default:
+                                EMUSTUDIO_CONFIG_DIR, or the installation)
+      -h, --help              Show this help message and exit.
+      -i, --input-file=FILE   input file name (source code)
+          --no-gui            no windows: a text UI in the terminal, or console
+                                input/output with automation
+          --plugins-dir=DIR   directory with compiler/, cpu/, memory/ and device/
+                                (default: EMUSTUDIO_PLUGINS_DIR, or the
+                                installation)
+      -V, --version           Print version information and exit.
+    Virtual computer
           -cf, --computer-file=FILE
                               virtual computer configuration file
           -ci, --computer-index=INDEX
                               virtual computer index (see -cl for options)
-          -cl, --computers-list
-                              list all existing virtual computers
           -cn, --computer-name=NAME
                               virtual computer name (see -cl for options)
-          --config-dir=DIR    configuration base directory
-      -h, --help              Show this help message and exit.
-      -i, --input-file=FILE   input file name (source code)
-          --plugins-dir=DIR   plugin base directory
-      -V, --version           Print version information and exit.
     Commands:
       automation, auto  run emulation automation
+
+Choose at most one virtual computer with `-cn`, `-cf`, or `-ci`. Without it, emuStudio shows the computers to choose
+from. For example, this command opens a source file in MITS Altair8800:
+
+    ./emuStudio -cn "MITS Altair8800" -i hello.asm
+
+The user interface depends on `--no-gui` and `automation`:
+
+| Arguments | User interface |
+|:--|:--|
+| none | [Main window]({{ '/application/main-window' | relative_url }}) |
+| `--no-gui` | [Text version in the terminal]({{ '/application/main-window#work-in-a-terminal' | relative_url }}) |
+| `automation` | Windows of memory and devices, with a progress window |
+| `automation --no-gui` | Console input and output only |
 
 `--config-dir DIR` and `--plugins-dir DIR` select the configuration and plugin roots. See
 [configuration and plugin roots]({{ site.baseurl }}/application/configuration-file#configuration-and-plugin-roots)
 for environment variables and path resolution.
 
-Automation command has its own usage:
+### Control an automatic run
+
+The `automation` command, or `auto` for short, has its own help:
 
     $ ./emuStudio auto --help
-    Usage: emuStudio automation [-hV] [-cl] [--[no-]gui] [-cf=FILE] [-ci=INDEX]
-                                [-cn=NAME] [--config-dir=DIR] [-i=FILE]
-                                [-p=LOCATION] [--plugins-dir=DIR] [-w=MILLIS]
+    Usage: emuStudio automation [-hV] [--no-gui] [--config-dir=DIR]
+                                [--format=FORMAT] [-p=ADDRESS] [--plugins-dir=DIR]
+                                [-w=MILLIS] [--set=TARGET.KEY=VALUE]...
     run emulation automation
-          -cf, --computer-file=FILE
-                              virtual computer configuration file
-          -ci, --computer-index=INDEX
-                              virtual computer index (see -cl for options)
-          -cl, --computers-list
-                              list all existing virtual computers
-          -cn, --computer-name=NAME
-                              virtual computer name (see -cl for options)
-          --config-dir=DIR    configuration base directory
-          --[no-]gui          show/don't show GUI during automation
+          --config-dir=DIR    directory with emuStudio.toml and config/ (default:
+                                EMUSTUDIO_CONFIG_DIR, or the installation)
+          --format=FORMAT     output file format of the compiler, given by its
+                                extension, e.g. hex or bin
       -h, --help              Show this help message and exit.
-      -i, --input-file=FILE   input file name (source code)
-      -p, --program-location=LOCATION
-                              program start location
-          --plugins-dir=DIR   plugin base directory
+          --no-gui            no windows: a text UI in the terminal, or console
+                                input/output with automation
+      -p, --program-location=ADDRESS
+                              address where the CPU starts
+          --plugins-dir=DIR   directory with compiler/, cpu/, memory/ and device/
+                                (default: EMUSTUDIO_PLUGINS_DIR, or the
+                                installation)
+          --set=TARGET.KEY=VALUE
+                              plugin setting for this run only (repeatable). TARGET
+                                is compiler, cpu, memory or device:<index, name or
+                                ID>; VALUE is a TOML literal
       -V, --version           Print version information and exit.
-      -w, --waitmax=MILLIS    wait at most MILLIS for the running CPU to stop
+      -w, --waitmax=MILLIS    limit emulation time to max MILLIS (force kill
+                                afterwards)
 
-Place inherited options such as `--input-file` or `--computer-name` on either side of `auto`. Specify each option once and
-choose at most one computer selector (`-cf`, `-ci`, or `-cn`).
+{: .warning}
+Put `-i`, `-cn`, `-cf`, `-ci`, and `-cl` before `auto`. Only `--no-gui`, `--config-dir`, and `--plugins-dir` work on
+either side of it.
 
-The wait limit applies to CPU execution. When it expires, emuStudio stops the CPU, waits for plugin cleanup, and closes
-the virtual computer. See [automation]({{ site.baseurl }}/application/automation) for timeout behavior,
-program start addresses, and interpreting the logs.
+See [automation]({{ site.baseurl }}/application/automation) for examples, program input and output, the time limit, and
+the exit status.

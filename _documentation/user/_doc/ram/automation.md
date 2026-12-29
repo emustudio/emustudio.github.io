@@ -10,64 +10,80 @@ permalink: /ram/automation
 
 # Automation for Random Access Machine (RAM)
 
-Run a RAM program from source or boot a compiler-generated `.bram` image. Supply input in a source `<input>` line or
-set `device:1.inputFileName` to a file with one symbol per line. Set `device:2.outputFileName` to choose where to
-record output symbols. See [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings).
+Compile and run a RAM program with one command, and read its results in the console. This page shows a complete run, then
+the ways to supply input and keep the output, and the settings of each plugin.
 
-![Headless emuStudio run for Random Access Machine (RAM)]({{ site.baseurl }}/assets/ram/headless-automation.png)
+![Headless run of the factorial example, which prints 40320 on the output tape]({{ site.baseurl }}/assets/ram/headless-automation.png)
 
 ## Example
 
 Run the bundled factorial example from the emuStudio installation directory:
 
-    ./emuStudio -cf config/RandomAccessMachineRAM.toml --input-file examples/ram/factorial.ram auto --no-gui
+    ./emuStudio -cf config/RandomAccessMachineRAM.toml -i examples/ram/factorial.ram auto --no-gui
 
-- emuStudio loads the computer config file `config/RandomAccessMachineRAM.toml`
-- input file for compiler is one of the standard examples
-- (`auto`) automatic emulation will be executed
-- (`--no-gui`) non-interactive mode will be set
+- `-cf` selects the computer configuration file.
+- `-i` selects the source file. emuStudio compiles it, loads it into program memory, and resets the computer.
+- `auto` runs the program without waiting for you.
+- `--no-gui` keeps the run in the console.
 
-The console reports progress similar to the following (plugin details and paths depend on the installation):
+The console first lists the plugins and the compiler messages. The run then ends as follows:
 
 {:.code-example}
-
 ```
-[INFO] Starting emulation automation...
-[INFO] Emulating computer: Random Access Machine (RAM)
-[INFO] Compiling input file: examples/ram/factorial.ram
-[INFO] Compiler started working.
-[INFO] Compilation finished.
-[INFO] Resetting CPU...
 [INFO] Running emulation...
-[INFO] Starting logging symbols changes to a file: storage.out
-[INFO] Starting logging symbols changes to a file: input_tape.out
-[INFO] Starting logging symbols changes to a file: output_tape.out
+Registers: 0 1 40320
+Input tape: 8
+Output tape: 40320
 [INFO] Normal stop
+[INFO] Instruction location = 0x0011
 [INFO] Emulation completed
 ```
 
-The run creates three files in the current working directory:
+Each tape prints its symbols from cell 0, separated by spaces. An underscore (`_`) stands for an empty cell. Here, the
+program read `8` and wrote `8! = 40320`.
 
-- `input_tape.out`: starts with the input symbols loaded during reset
-- `storage.out`: contains log of register tape changes during emulation
-- `output_tape.out`: records output symbols written by the program
+{: .tip}
+A program with an endless loop never stops. Add `--waitmax 5000` after `auto` to stop it after 5 seconds.
 
-The bundled example supplies input `8`. Its `output_tape.out` contains `8! = 40320` at position 0:
+The command returns `0` after a normal stop. It returns `1` if the source does not compile or the program fails, for
+example by dividing by zero. See [exit status and log]({{ site.baseurl }}/application/automation#exit-status-and-log).
 
-```
-0 40320
-```
+## Supply the input
 
-Each file is a text log. Every row has the format:
+You can supply the input symbols in the source or in a file:
 
-    position symbol
+- **In the source**. Write them in an [`<input>` line]({{ site.baseurl }}/ram/ramc-ram#input-section). The factorial
+  example does this.
+- **In a file**. Write one symbol on each line and set `input_file` of the input tape. The file takes precedence over
+  the `<input>` line, so you can run one program with different data.
 
-`position` is the zero-based symbol position on the tape, and `symbol` is the value written there. A position can occur
-more than once in the log, especially in `storage.out`. RAM tapes are left-bounded, so positions start at 0.
+## Run with input and output files
+
+The following steps compute the factorial of 7 without changing the example:
+
+1. Create the file `in.txt` with one line:
+
+   ```
+   7
+   ```
+
+2. Set the input file on device 1, the input tape, and the output file on device 2, the output tape:
+
+   ```sh
+   ./emuStudio -cf config/RandomAccessMachineRAM.toml -i examples/ram/factorial.ram auto --no-gui \
+     --set 'device:1.input_file="in.txt"' \
+     --set 'device:2.output_file="out.txt"'
+   ```
+
+3. Open `out.txt`. It contains the result, `5040`.
+
+Relative paths start in the directory where you run emuStudio. To keep the files for all runs, set them in the
+[tape settings]({{ site.baseurl }}/ram/abstract-tape#configuration).
 
 ## Headless settings by plugin
 
-Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings). When the same device occurs more than once, use its zero-based position in the device list.
+Only the tapes have settings. To change one for a single run, use
+[`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings).
 
 ### `ramc-ram`
 
@@ -79,13 +95,13 @@ There are no plugin-specific configuration keys for headless operation.
 
 ### `ram-mem`
 
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `imageName0` | — | Compiled RAM image to load initially. Type is string. |
+There are no plugin-specific configuration keys for headless operation.
 
 ### `abstract-tape`
 
+Device 0 is the registers tape, 1 is the input tape, and 2 is the output tape.
+
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `inputFileName` | — | Path to input symbols, one symbol per line. Type is string. |
-| `outputFileName` | — | Path to the symbol output log. Type is string. |
+| `input_file` | — | Path to a text file with one symbol on each line. The tape reads it at each reset. |
+| `output_file` | — | Path to a text file. The tape saves its symbols there when the emulation stops. |

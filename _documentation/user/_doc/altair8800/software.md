@@ -10,19 +10,42 @@ permalink: /altair8800/software
 
 # Original software for MITS Altair8800
 
-The Altair software library ranges from tiny ROM monitors to banked disk operating systems and games played on the front-panel lamps. Choose a category and a program to see how it works, what hardware it uses, and how to start it in emuStudio.
+The Altair software library ranges from tiny ROM monitors to disk operating systems with memory banks, and to games played on
+the front-panel lamps. This page explains which computer to choose and gives steps for each program.
 
-- [Altair and CP/M software archive from Peter Schorn](https://schorn.ch/altair_3.php)
-- [Altair Clone downloads](https://altairclone.com/downloads/)
-- [DeRamp’s Altair software collection](https://deramp.com/downloads/altair/software/)
+The disk and tape images come from these archives:
+
+- [Altair and CP/M software archive from Peter Schorn](https://schorn.ch/altair_3.php){:target="_blank"}
+- [Altair Clone downloads](https://altairclone.com/downloads/){:target="_blank"}
+- [DeRamp’s Altair software collection](https://deramp.com/downloads/altair/software/){:target="_blank"}
+
+## Choose a computer
+
+The software was written for two kinds of machines, and emuStudio has a computer for each of them:
+
+- **MITS Altair8800 (Z80)** runs the disks from Peter Schorn's archive. They were made for the SIMH AltairZ80 emulator and
+  need its [pseudo device]({{ site.baseurl }}/altair8800/simh-pseudo). Most CP/M programs on this page use it.
+- **MITS Altair8800** with the Intel 8080 runs the original MITS software: BASIC, Altair DOS, and the ROM monitors. It has
+  the [front panel]({{ site.baseurl }}/altair8800/altair8800-frontpanel), whose sense switches tell this software which
+  terminal to use.
+
+Both computers have a boot ROM at `FF00h` and a CP/M 2.2 disk in drive A, so you can [start CP/M](#cpm-22) without a
+download.
+
+{: .warning}
+Programs write to the mounted disks. Work on copies of the downloaded images.
+
+## Choose a program
+
+Select a category and a program to see what it is and how to start it.
 
 <div data-software-guide data-software-permalinks markdown="1">
   <div class="software-picker">
-    <label for="software-category">Select category</label>
+    <label for="software-category">Category</label>
     <select id="software-category">
       <option value="">Select category</option>
     </select>
-    <label for="software-entry">Select software</label>
+    <label for="software-entry">Software</label>
     <select id="software-entry">
       <option value="">Select software</option>
     </select>
@@ -36,22 +59,20 @@ Digital Research’s CP/M 2.2 gave 8-bit computers a common set of disk commands
 
 ![CP/M 2.2 listing files in emuStudio]({{ site.baseurl }}/assets/altair8800/software-cpm22.png){: width="512" loading="lazy"}
 
-The Altair bootstrap reads the system disk through the 88-DCDD controller. This CP/M distribution uses the SIMH pseudo device for host services.
+emuStudio includes this system. The disk is already mounted in both Altair computers, and the boot ROM is in the memory.
 
-1. Download [CP/M 2.2](https://schorn.ch/cpm/zip/cpm2.zip) and extract `cpm2.dsk`.
-1. Open **MITS Altair8800 (Z80)**. In [Memory settings]({{ site.baseurl }}/altair8800/byte-mem#memory-settings), set **Banks count** to **1** and **Common boundary** to `0x0000`. Keep SIMH pseudo connected to the CPU, memory, and PTR/PTP.
-1. In [88-SIO settings]({{ site.baseurl }}/altair8800/88-sio#configuration), pair status ports `0x10`, `0x14`, `0x16`, and `0x18` with data ports `0x11`, `0x15`, `0x17`, and `0x19`, respectively. Open the **ADM-3A** terminal with half-duplex disabled.
-1. In [88-DCDD settings]({{ site.baseurl }}/altair8800/88-dcdd#configuration), set drive A: to **32 sectors per track** and **137 bytes per sector**. Mount `cpm2.dsk` there.
-1. Click **Reset**. In the memory window, choose **Load image file...** and load `media/altair8800/boot/mdbl.bin` at `0xFF00` in bank 0.
-1. Choose **Jump to address**, enter `0xFF00`, and click **Run**.
-1. At `A>`, enter `DIR`. Use `DIR B:` to list a disk without changing drives. Use `USER 1` for user area 1 and `USER 0` to return.
+1. [Open the computer]({{ site.baseurl }}/application/opening-computer) **MITS Altair8800** or **MITS Altair8800 (Z80)**.
+1. Click **Reset emulation**, then **Jump to address**. Enter `0xFF00`, the address of the boot ROM, and click **Run**. The terminal shows `64K CP/M 2.2 for emuStudio` and the prompt `A>`.
+1. At `A>`, enter `DIR`. Use `DIR B:` to list another mounted disk without changing drives. Use `USER 1` for user area 1 and `USER 0` to return.
+
+Schorn's [CP/M 2.2](https://schorn.ch/cpm/zip/cpm2.zip){:target="_blank"} has more programs, for example the M80 assembler and Ladder. The recipes on this page use its `cpm2.dsk` as the boot disk. Mount it in drive A: in the [88-floppy window]({{ site.baseurl }}/altair8800/88-floppy#mount-a-disk-image) of **MITS Altair8800 (Z80)** and start it the same way.
 
 ### Troubleshooting {#troubleshooting-cpm22}
 
-- **No `A>` prompt.** Check that `cpm2.dsk` is mounted in drive A: with 32 sectors per track and 137 bytes per sector. After a reset, reload `mdbl.bin` in bank 0 and run from `0xFF00`.
-- **CP/M replies with the program name followed by `?`.** Run `DIR` on the drive that holds the program. If you switched user areas, enter `USER 0` and check for the executable again.
+- **No `A>` prompt.** Check that drive A: holds the system disk with 32 sectors per track and 137 bytes per sector.
+- **CP/M replies with the program name followed by `?`.** Run `DIR` on the drive that holds the program. If you switched user areas, enter `USER 0` and check for the file again.
 
-[CP/M 2.2 manual](https://deramp.com/downloads/altair/software/manuals/CPM%202.2%20Manual.pdf)
+[CP/M 2.2 manual](https://deramp.com/downloads/altair/software/manuals/CPM%202.2%20Manual.pdf){:target="_blank"}
 
 </article>
 

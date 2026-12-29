@@ -10,153 +10,221 @@ permalink: /application/debugger-analysis
 
 # Debugger inspection
 
-Open **Emulator → Debugger** to inspect live instructions, set breakpoints, and label addresses. Open
-**Emulator → Recording** to capture execution and inspect earlier instructions. Both views share CPU status and watches.
+The debugger shows what the program does now, and a recording shows what it did before. Open **Emulator → Debugger** to
+browse instructions, set breakpoints, and annotate addresses. Open **Emulator → Recording** to capture instructions
+while they execute. Both tabs share the CPU status and watches.
+
+{: .note}
+Watches and breakpoints last until you close emuStudio. Annotations and recordings can be saved to files.
 
 ## Browse the instruction listing
 
-Compile or load a program, then stop or pause execution. The listing marks the next instruction and shows disassembly,
-opcode bytes, and labels. The CPU plugin determines the columns.
+The listing shows the program in memory as instructions, starting around the program counter (PC). Compile and load a
+program first, as described in
+[Write and compile a program]({{ '/application/main-window#write-and-compile-a-program' | relative_url }}).
 
-![8080 instruction listing with a breakpoint and numbered navigation controls]({{ site.baseurl }}/assets/application/debugger-demo-instructions.png)
+![8080 instruction listing with a breakpoint, the current instruction, a flow arrow, and an annotated range]({{ site.baseurl }}/assets/application/debugger-demo-instructions.png){: style="max-width: 800px; width: 100%; height: auto;" }
 
 {: .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Breakpoint row**. Bold text marks an instruction with a breakpoint. |
-| <span class="circle">2</span> | **Instruction listing**. Select an address to inspect it. |
-| <span class="circle">3</span> | **Page controls**. Browse memory or return to the page containing the PC. |
-| <span class="circle">4</span> | **Annotation controls**. Use the search field and toolbar to find, add, edit, delete, import, or export labels and ranges. |
+| <span class="circle">1</span> | **Breakpoint**. A diamond in the first column marks an instruction with a breakpoint. |
+| <span class="circle">2</span> | **Current instruction**. The arrow and colored row show the instruction to be executed next. |
+| <span class="circle">3</span> | **Flow**. Arrows connect the instructions of executed jumps. |
+| <span class="circle">4</span> | **Annotated range**. A tinted background marks addresses with your annotation. |
+| <span class="circle">5</span> | **Page controls**. Browse memory, return to the current instruction, or fold repeated instructions. |
+| <span class="circle">6</span> | **Annotation controls**. Find, add, edit, remove, open, or save annotations. |
 
-1. Select an instruction or use the page controls to move through the listing. The PC stays at the current instruction.
-2. Use **Go to the current page** to return to the PC. Use **Jump to address** in the execution toolbar to change the PC.
-3. When source mappings are available, double-click an instruction or right-click and choose **Go to source**.
+Labels and comments come from the compiled source code. Bytes which are not a valid instruction appear as `unknown`.
 
-After a successful compile, move the source caret to a mapped line to inspect its instruction. The listing can open
-mapped source from the 8080, Z80, 8086, RAM, RASP, SSEM, and BrainDuck compilers. Source navigation also
-opens include files for the 8080, Z80, and 8086 assemblers.
-Source navigation requires the source files and instruction bytes to match the compilation. Recompile after changing
-the source. A raw binary image provides disassembly without compiler source mappings.
+{: .note}
+The listing is hidden while the CPU runs. Pause or stop the CPU to see it again. It stays visible in timed emulation.
 
-The live instruction listing hides its values during continuous **Run**. Pause or stop execution to inspect it again.
+### Move through the listing
 
-Use **Fold identical repeats** to collapse consecutive identical instructions. Expand a folded row to inspect its
-individual addresses. Labels and breakpoints help preserve boundaries in the listing. Undecodable addresses,
-including CPU addresses outside mapped memory, appear as separate `[incomplete]` rows. Follow incoming and outgoing
-branch arrows to inspect observed execution paths. Reset clears the observed paths and keeps user annotations.
+Browsing does not affect the CPU. These controls change only what you see:
 
-See [the memory window]({{ '/altair8800/byte-mem' | relative_url }}) for byte-memory search, bank selection, and editing.
+- **Page controls** move by one page or by several pages. The button for the current page returns to the current
+  instruction.
+- **Fold identical repeats** joins a run of the same instructions into one row, for example `nop × 1,000`. Click the
+  arrow beside the address, or press <kbd>Right</kbd> and <kbd>Left</kbd>, to expand and collapse the row.
+- **Flow arrows** show jumps which the CPU already executed. Point at an arrow to read both addresses. Click an arrow
+  which leaves the page to see its other end.
+
+To change the PC itself, use **Jump to address** in the
+[execution toolbar]({{ '/application/main-window#use-the-execution-toolbar' | relative_url }}).
+
+### Go to the source code
+
+Double-click an instruction, or right-click it and choose **Go to source code**. The editor opens the source file at the
+line which produced the instruction. In the other direction, move the caret to a line in the editor and the listing
+shows its instruction.
+
+Source positions come from the last compilation, so compile and load again after changing the source. A program loaded
+from a memory image has no source positions.
+
+See [the memory window]({{ '/altair8800/byte-mem' | relative_url }}) for searching, bank selection, and editing of byte
+memory.
 
 ## Set and clear breakpoints
 
-A breakpoint stops the CPU before the instruction at its address. Resume with **Run** to pass that breakpoint once.
+A breakpoint stops the CPU before the instruction at its address. Set it in the listing, or manage all breakpoints in
+one window.
 
-1. Pause the CPU and find the instruction.
-2. Right-click the row and choose **Set breakpoint**. To enter an address directly, choose **Set breakpoint…** in the
-   execution toolbar and then choose **Set**.
-3. Run the program. When execution reaches the address, inspect the instruction and CPU status.
-4. Right-click the row and choose **Unset breakpoint**, or enter its address in **Set breakpoint…** and choose **Unset**.
+**In the listing**, click the first column of an instruction. A diamond appears. Click it again to remove the
+breakpoint. You can also right-click the row and choose **Add breakpoint** or **Remove breakpoint**.
 
-For breakpoint behavior in command-line runs, see [Automation]({{ '/application/automation#modes' | relative_url }}).
+**In the Breakpoints window**, you see every breakpoint with its address, label, and source line. Open the window with
+**Show all breakpoints** in the execution toolbar. **Add...** asks for an address, **Remove** removes the selected
+breakpoint, and **Jump** moves the PC to it.
 
-## Label instructions and data
+{: .warning}
+**Jump** and a double-click in the **Breakpoints** window change the PC. The CPU continues from that address.
 
-Annotations attach a label and type to a single address or inclusive range. **Code** marks instructions and **Data**
-marks bytes to treat as data in the listing.
+To try a breakpoint:
 
-1. Select the instruction or address you want to label.
-2. Choose **Annotate inspected address**. Set **From**, **To**, **Label**, and **Type**, then choose **Save**.
-3. Use the annotation search field to find a label. Select a result to return to its address.
+1. Pause the CPU and find the instruction in the listing.
+2. Click its first column. The diamond appears.
+3. Choose **Run**. The CPU stops at the breakpoint and the row becomes the current instruction.
+4. Inspect the CPU status and watches, then choose **Run** or **Step forward** to continue.
 
-Use **Edit selected annotation** or **Delete selected annotation** to update a range. **Open annotations** imports
-a properties file and skips duplicates. **Save annotations** exports ranges, labels, and types for sharing.
-Export files use `annotation.N.address`, `annotation.N.end`, `annotation.N.label`, and `annotation.N.kind`.
-In the byte-memory window, the label appears in the tooltip of any cell inside the annotated range.
+Plugins can set breakpoints too. The **Set by** column shows who set each breakpoint. You cannot remove a breakpoint
+set by a plugin.
+
+You can also set breakpoints
+[in the source editor]({{ '/application/source-editing#set-breakpoints-in-the-source-code' | relative_url }}).
+
+## Annotate instructions and data
+
+An annotation is your note for one address or a range of addresses. It appears in the **Comment** column and colors its
+rows, so you can recognize a routine or a block of data.
+
+1. Select an instruction in the listing.
+2. Choose **Annotate the selected address**. The **New annotation** editor opens.
+3. Fill in **From**, **To**, and **Text**. The range includes both addresses. Choose a color, or keep **Automatic**.
+4. Choose **Save**. The rows get a tinted background and show the text.
+
+To return to an annotation, type a part of its text into **Search annotations**. To change it, select one of its rows and
+choose **Edit the selected annotation** or **Remove the selected annotation**. A double-click on the comment also opens
+the editor. Annotations may overlap.
+
+### Save annotations to a file
+
+**Save annotations** writes your annotations to a `.properties` file and **Open annotations** reads them back. Opening
+a file replaces annotations which start at the same address and keeps the others.
+
+You can edit the file in a text editor. This example annotates the addresses `03FB`–`0409`:
+
+```properties
+annotation.0.address=1019
+annotation.0.end=1034
+annotation.0.label=text to print
+annotation.0.color=#FFD080
+```
+
+Addresses are decimal numbers. `end` is the address after the last one in the range. `color` is optional.
 
 ## Watch registers and memory
 
-Add expressions to **Watches** for values you need while stepping. The panel evaluates them using the selected CPU
-and its memory mapping.
+A watch shows the value of an expression each time the CPU stops. Use watches to follow the few registers and memory
+cells which matter while you step.
 
-![Watches toolbar and table with register and memory expressions]({{ site.baseurl }}/assets/application/debugger-demo-watches.png)
+![Watches with three expressions and their values]({{ site.baseurl }}/assets/application/debugger-demo-watches.png){: style="max-width: 380px; width: 100%; height: auto;" }
 
 {: .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Add watch**. Open the dialog and enter an expression. |
-| <span class="circle">2</span> | **Remove watch**. Delete the selected expression. |
-| <span class="circle">3</span> | **Refresh**. Re-evaluate watches at the current stop. |
-| <span class="circle">4</span> | **Show watch help**. Check the expression syntax and the CPU's register names. |
-| <span class="circle">5</span> | **Expressions and values**. Double-click an expression to edit it. Right-click a value to choose its format. |
+| <span class="circle">1</span> | **Expression**. Type an expression and press <kbd>Enter</kbd> to add it. |
+| <span class="circle">2</span> | **Remove**. Remove the selected watch. |
+| <span class="circle">3</span> | **Symbols...**. List registers and functions which you can use with this CPU. |
+| <span class="circle">4</span> | **Watches**. Read the values. Edit an expression in the table to change it, or clear it to remove the watch. |
 
-1. Choose **Add watch**, enter an expression such as `A`, and choose **Add**.
-2. Step the CPU. Check the value and the **changed** indicator.
-3. Right-click the value to choose an available format. Hexadecimal is the default. Options can include decimal, octal,
-   binary, and ASCII.
+1. Type an expression, for example `hex(hl, 16)`, and press <kbd>Enter</kbd>. The watch appears in the table.
+2. Choose **Step forward**. The value updates, and turns bold if it changed.
+3. If the value is red, read the error and correct the expression.
 
-| Expression | Example on the 8080 |
+While the CPU runs, the values are muted and do not update.
+
+### Write an expression
+
+Expressions use the operators of the C language, such as `a + 1`, `flag_z == 0`, or `mem(hl) & 0x0F`. Names ignore
+case. Numbers can be decimal (`42`), hexadecimal (`0x2A` or `2Ah`), binary (`0b101010`), or a character (`'*'`).
+Calculations are unsigned with 64 bits.
+
+Every CPU offers these functions and values:
+
+| Expression | Value |
 |:--|:--|
-| `A` or `reg(A)` | Read the accumulator. |
-| `mem[0x8000]` | Read one byte at CPU address `0x8000`. |
-| `mem16[0x8000]` or `mem16be[0x8000]` | Read a little-endian or big-endian word. |
-| `(mem[0x8000] & 1) != 0` | Test whether bit 0 is set. |
+| `pc`, `state`, `freq` | Program counter, run state, and frequency of the CPU |
+| `instr(a)`, `opcode(a)`, `len(a)`, `next(a)` | Instruction at address `a`, its bytes, length, and the following address |
+| `label(a)`, `comment(a)` | Label and comment at address `a` |
+| `hex(x, bits)`, `bin(x, bits)`, `dec(x)` | Hexadecimal, binary, and decimal format |
+| `sdec(x, bits)`, `flt(x, bits)`, `chr(x)` | Signed number, floating-point number, and character |
 
-Watches refresh on steps and stops, or when you refresh a paused CPU. An invalid expression shows **Inactive** with a reason.
-Drag watch rows to reorder them. The insertion line shows where the row will land. Each watch keeps its format, and
-the order is saved in the computer configuration.
+Registers and memory depend on the CPU. **Symbols...** shows the complete list:
 
-On SSEM, `line[n]` reads a signed 32-bit word from store line `n` (0–31). `operand[n]` reads the operand line encoded in
-the instruction at line `n`. For example, `line[operand[PC / 4]]` reads the word referenced by the next instruction.
-Choose **CRT order** to display bit 0 first, matching the store display. Hexadecimal and binary formats show all 32 bits.
+| CPU | Examples |
+|:--|:--|
+| 8080 | `a`, `hl`, `sp`, `flag_z`, `mem(hl)`, `mem16(sp)` |
+| Z80 | `a`, `hl`, `sp`, and alternate registers such as `a_` |
+| RAM | `acc`, `r(1)` |
+| RASP | `acc`, `mem(20)` |
+| SSEM | `acc`, `ci`, `pi`, `line(5)` |
+| BrainDuck | `p`, `level(p)` |
 
-### Keep debugger settings with the virtual computer {#keep-debugger-settings-with-the-computer}
-
-emuStudio saves watch expressions, breakpoints, and annotations in the computer configuration under `[debugger]`.
-Reopen the virtual computer to restore them. Keep a copy of the computer config file if you want to carry those settings
-to another installation.
+On the 8080, `mem(a)` reads one byte. `mem16(a)` reads two bytes with the lower byte first.
 
 ## Record executed instructions
 
-Record a run when you need to see what already happened. The recording contains the instructions captured by the CPU
-and any register and memory-access details it provides.
+A recording keeps the executed instructions together with the registers and memory they changed. Record a run when you
+need to find out how the program got into its current state.
 
 ### Capture a run
 
-Use **Start recording** for a recent buffer. Use **New recording** to set a range, choose a different retention policy,
-or write the capture to a file.
+1. Open **Emulator → Recording** and choose **Record executed instructions...**. The **New recording** dialog opens.
+2. Choose how many instructions to keep, as described below, and choose **Record**.
+3. Run or step the program with the execution toolbar.
+4. Pause or stop the CPU. The recorded instructions appear in the table.
+5. Choose **Stop the recording** to finish it.
 
-1. Open **Emulator → Recording**. For a custom capture, choose **New recording** and prepare its settings.
-2. Select the prepared recording and choose **Start recording**. With no prepared recording selected, the button
-   starts a buffer for the last 1,000 instructions.
-3. Use the execution toolbar to run or step. The recording table fills as instructions execute.
-4. Choose **Stop recording** to finish the capture. Choose **Save recording** to export a completed capture as
-   an `.emutrace` file, or **Open recording** to inspect an existing file.
+![New recording dialog with a choice of instructions to keep]({{ site.baseurl }}/assets/application/recording-dialog.png){: style="max-width: 390px; width: 100%; height: auto;" }
 
-In **New recording**, choose **First** to stop capture at the limit, **Last** to keep the most recent instructions,
-or **Until stopped (to file)** to stream to an `.emutrace` file. Enable **Specific address range** to capture instructions
-within an inclusive range. **Pause recording** suspends capture while leaving the CPU controls available. Choose
-**Continue recording** to resume the same capture.
+The dialog offers three ways to limit a recording:
+
+- **Last** keeps the most recent instructions and forgets older ones. Use it to see what led to an error.
+- **First** keeps instructions from the start and stops recording at the limit. Use it to study how a program begins.
+- **All, to a file** writes every instruction to an `.emutrace` file. Use it for long runs which do not fit into memory.
+
+**Last** and **First** keep 1,000 instructions by default and 1,000,000 at most. To record only a part of the program,
+turn on **Only instructions at addresses** and enter the range.
+
+{: .note}
+Recording slows the emulation down. **Pause the recording** interrupts it while the CPU continues. Choose it again to
+continue with the same recording.
 
 ### Inspect recorded state
 
-![Recording with numbered controls, an instruction table, the page address range, and recorded state]({{ site.baseurl }}/assets/application/debugger-demo-history.png)
+![Recording with a table of executed instructions and the registers before and after the selected one]({{ site.baseurl }}/assets/application/debugger-demo-history.png){: style="max-width: 900px; width: 100%; height: auto;" }
 
 {: .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Recording actions**. Create, open, save, start, pause, or stop a recording. |
-| <span class="circle">2</span> | **Recording selector and actions**. Select, rename, or remove a recording from the list. |
-| <span class="circle">3</span> | **Recorded instructions**. The table shows the address, step, and changes for each recorded instruction. |
-| <span class="circle">4</span> | **Recording page**. Use the buttons on the left to browse longer recordings. The right side shows the first and last instruction addresses on the current page. |
-| <span class="circle">5</span> | **Recorded state**. Read captured values and follow memory navigation links. |
+| <span class="circle">1</span> | **Recording toolbar**. Record, pause, and stop. Select, open, save, rename, or remove a recording. |
+| <span class="circle">2</span> | **Recorded instructions**. Read the order, address, instruction, and changes of each step. |
+| <span class="circle">3</span> | **Page controls**. Browse longer recordings, or fold repeated instructions. |
+| <span class="circle">4</span> | **State**. Compare registers and memory before and after the selected instruction. |
+| <span class="circle">5</span> | **State toolbar**. Show unchanged registers, or find the previous write to a memory cell. |
 
-1. Select a recording, then select an instruction in its table.
-2. Read the recorded state and memory accesses below the table. Turn off **Fold identical repeats** to inspect each
-   event in a folded group. Use **Show unchanged values** to include unchanged registers when the recording provides them.
-3. Select a memory navigation link and use **Find previous write** to trace an earlier write to that address.
+1. Select a recording, then select an instruction in its table. The state shows what the instruction changed.
+2. Turn on **Show also registers which did not change** to see all registers.
+3. To find where a value in memory came from, select the memory cell in the state and choose
+   **Find previous write...**. The table moves to the instruction which wrote it. Without a selected cell, emuStudio
+   asks for an address.
 
-Viewing a recording leaves the live emulator state in place. CPU and memory details vary by computer.
-When a capture has a valid header and ends early, **Open recording** shows an incomplete status and lets you inspect
-the complete events it recovered.
-**Edit recording** changes the selected entry's display name. **Delete recording** removes the entry from the list
-and keeps any saved file on disk.
+Inspecting a recording does not change the state of the CPU or memory.
+
+### Keep recordings
+
+Recordings stay in the list until you remove them or close emuStudio. **Save the recording...** writes the selected one
+to an `.emutrace` file. **Open a recording...** loads such a file. If the file is cut off, for example because emuStudio
+was terminated, a message says how many instructions it still contains.

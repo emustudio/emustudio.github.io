@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="556" height="538" viewBox="0 0 556 538" role="img" aria-labelledby="title description">
   <title id="title">BIOS boot read on the PC/XT floppy controller</title>
-  <desc id="description">Six numbered steps. 1: reset the controller with 08h then 0Ch at port 3F2h, read the reset status with Sense Interrupt, and send Specify 03h CFh 02h. 2: write 1Ch to 3F2h to start the motor of drive A and enable IRQ and DMA. 3: Recalibrate drive A, wait for IRQ 6, and send Sense Interrupt. 4: program DMA channel 2 for 512 bytes at 0000:7C00h. 5: send Read Data E6h for cylinder 0, head 0, sector 1, and DMA channel 2 moves the sector to 0000:7C00h. 6: after IRQ 6, read the seven result bytes ST0 ST1 ST2 C H R N.</desc>
+  <desc id="description">Six numbered steps. 1: reset the controller with 08h then 0Ch at port 3F2h, read the reset status with Sense Interrupt, and send Specify 03h CFh 02h. 2: write 1Ch to 3F2h to start the motor of drive A and enable IRQ and DMA. 3: Recalibrate drive A, wait for IRQ 6, and send Sense Interrupt, which returns C1h 00h, the next queued reset result. 4: program DMA channel 2 for 512 bytes at 0000:7C00h. 5: send Read Data E6h for cylinder 0, head 0, sector 1, and DMA channel 2 moves the sector to 0000:7C00h. 6: after IRQ 6, read the seven result bytes ST0 ST1 ST2 C H R N.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0l8 4-8 4z" fill="#586b84"/>
@@ -34,8 +34,8 @@
   <rect x="56" y="210" width="484" height="70" rx="6" fill="#fff" stroke="#6e8099" stroke-width="1.5"/>
   <text x="66" y="230" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="bold" fill="#202a39">Recalibrate A:</text>
   <text x="530" y="230" font-family="DejaVu Sans, Verdana, sans-serif" font-size="11" fill="#456c9d" text-anchor="end">3F5h, IRQ 6</text>
-  <text x="66" y="250" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">07h 00h → IRQ 6 → Sense Interrupt 08h</text>
-  <text x="66" y="267" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#202a39">Result: ST0, present cylinder 00h</text>
+  <text x="66" y="250" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#202a39">07h 00h → IRQ 6 → Sense Interrupt 08h → C1h 00h</text>
+  <text x="66" y="267" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#202a39">A: is at cylinder 0 · C1h is the next queued reset result</text>
   <circle cx="28" cy="325" r="12" fill="#456c9d"/>
   <text x="28" y="330" font-family="DejaVu Sans, Verdana, sans-serif" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
   <rect x="56" y="290" width="484" height="70" rx="6" fill="#e8effa" stroke="#456c9d" stroke-width="1.5"/>

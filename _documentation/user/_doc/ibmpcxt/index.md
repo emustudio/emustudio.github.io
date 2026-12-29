@@ -13,7 +13,8 @@ permalink: /ibmpcxt/
 # IBM PC/XT (5160)
 
 The IBM PC/XT (5160) preset emulates IBM's 1983 personal computer: an Intel 8088 at 4.77 MHz, 640 KiB of RAM, a
-color display, four diskette drives, and a 10 MB fixed disk. It boots a real PC BIOS and PC DOS from image files.
+color display, and four diskette drives. You can add a fixed disk and the Intel 8087 coprocessor in the settings. The
+computer boots a real PC BIOS and PC DOS from image files.
 This page shows the hardware in the preset, walks through the first boot, and links to the guide for each device.
 
 ![IBM PC/XT 5160 system unit, display, and keyboard]({{ site.baseurl }}/assets/ibmpcxt/ibm-pc-xt-5160.jpg)
@@ -24,10 +25,14 @@ This page shows the hardware in the preset, walks through the first boot, and li
 
 ## Supported in emuStudio
 
-![Open Computer schema for IBM PC/XT (5160)]({{ site.baseurl }}/assets/computer-schemas/IBMPCXT5160.png)
+[![Schema of the IBM PC/XT (5160): the CPU, assembler, memory, and motherboard with the interrupt, timer, and DMA controllers, the display, speaker, disks, diskette drives, and printer, and two serial ports, each with its own VT100 terminal]({{ site.baseurl }}/assets/computer-schemas/IBMPCXT5160.png){: .wide-schema style="--schema-width: 1022px;" }]({{ site.baseurl }}/assets/computer-schemas/IBMPCXT5160.png)
 
-The schema shows the plugins in the **IBM PC/XT (5160)** preset. The table lists what each plugin does in this
-preset and the I/O ports, interrupt lines (IRQ), and DMA channels it uses. The values follow IBM's standard assignments for the 5160.
+The schema shows the plugins in the **IBM PC/XT (5160)** preset under the titles that emuStudio uses for them. Two
+plugins appear twice: the upper **PC serial port** and **VT100 terminal** boxes are COM1 with its terminal, and the lower
+pair is COM2.
+
+The table lists what each plugin does in this preset and the I/O ports, interrupt lines (IRQ), and DMA channels it
+uses. The values follow IBM's standard assignments for the 5160.
 
 | Plugin | Role in the preset | Ports, IRQ, DMA, memory |
 | --- | --- | --- |
@@ -39,70 +44,77 @@ preset and the I/O ports, interrupt lines (IRQ), and DMA channels it uses. The v
 | [`pc-pit`]({{ site.baseurl }}/ibmpcxt/pc-pit) | 8253 timer clocked at 1,193,250 Hz: system tick, RAM refresh, speaker tone. | `40h`–`43h`, IRQ 0 |
 | [`pc-dma`]({{ site.baseurl }}/ibmpcxt/pc-dma) | 8237A DMA controller with page registers. | `00h`–`0Fh`, `81h`–`83h`, `87h` |
 | [`pc-floppy`]({{ site.baseurl }}/ibmpcxt/pc-floppy) | NEC µPD765 diskette controller with drives A:–D:. | `3F0h`–`3F7h`, IRQ 6, DMA 2 |
-| [`pc-disk`]({{ site.baseurl }}/ibmpcxt/pc-disk) | Xebec fixed disk adapter with two drives. | `320h`–`323h`, IRQ 5, DMA 3, ROM at `C8000h` |
-| [`pc-video`]({{ site.baseurl }}/ibmpcxt/pc-video) | CGA adapter with an IBM 5153 monitor. Switchable to MDA with an IBM 5151. | CGA: `3D0h`–`3DFh`, `B8000h` |
+| [`pc-disk`]({{ site.baseurl }}/ibmpcxt/pc-disk) | Xebec fixed disk adapter with two drives. Installed only after you set its option ROM. | `320h`–`323h`, IRQ 5, DMA 3, ROM at `C8000h` |
+| [`pc-video`]({{ site.baseurl }}/ibmpcxt/pc-video) | CGA display with an on-screen keyboard. Switchable to the monochrome MDA. | CGA: `3D0h`–`3DFh`, `B8000h` |
 | [`pc-speaker`]({{ site.baseurl }}/ibmpcxt/pc-speaker) | Plays the speaker signal on the host sound card. | Driven by `61h` and timer channel 2 |
-| [`i8087-coprocessor`]({{ site.baseurl }}/ibmpcxt/i8087-coprocessor) | Intel 8087 floating-point unit. | NMI |
-| [`pc-parallel`]({{ site.baseurl }}/ibmpcxt/pc-parallel) | Three printer ports that capture printed bytes. | `3BCh`, `378h`, `278h`, IRQ 7 |
+| [`i8087-coprocessor`]({{ site.baseurl }}/ibmpcxt/i8087-coprocessor) | Intel 8087 floating-point unit. Not installed in the preset; you can enable it in the settings. | NMI |
+| [`pc-parallel`]({{ site.baseurl }}/ibmpcxt/pc-parallel) | Three printer ports that keep the printed bytes. | `3BCh`, `378h`, `278h`, IRQ 7 |
 | [`pc-serial`]({{ site.baseurl }}/ibmpcxt/pc-serial) | Two 8250 serial port chips: COM1 and COM2. | COM1 `3F8h` IRQ 4, COM2 `2F8h` IRQ 3 |
-| [`vt100-terminal`]({{ site.baseurl }}/brainduck/terminal) | Two terminals, **COM1 Terminal** and **COM2 Terminal**, attached to the serial ports. | – |
+| [`vt100-terminal`]({{ site.baseurl }}/brainduck/terminal) | Two terminals attached to the serial ports: **VT100 terminal #1** to COM1 and **VT100 terminal #2** to COM2. | – |
 
 {: .note }
-> emuStudio does not ship a BIOS or DOS. Supply a system BIOS ROM and a bootable PC DOS diskette image.
-> [Get the BIOS and system diskette]({{ site.baseurl }}/ibmpcxt/software#get-the-bios-and-system-diskette) lists
-> files that work, such as GLaBIOS 0.4.2 and the PC DOS 2.00 system diskette.
+> emuStudio includes GLaBIOS 0.4.2, a free system BIOS, but not DOS. Supply a bootable PC DOS diskette image.
+> [Get the BIOS and system diskette]({{ site.baseurl }}/ibmpcxt/software#get-the-bios-and-system-diskette) tells where
+> to find it, and how to use another BIOS.
 
 ## Boot PC DOS for the first time
 
-The first boot takes three steps: point the motherboard at a BIOS ROM, insert a DOS diskette into drive A:, and run
-the computer. The [PC DOS 2.00 recipe]({{ site.baseurl }}/ibmpcxt/software#boot-pc-dos-from-floppy) gives each click
+The first boot takes two steps: mount a DOS diskette in drive A:, and run the computer. The [PC DOS 2.00 recipe]({{ site.baseurl }}/ibmpcxt/software#boot-pc-dos-from-floppy) gives each click
 in detail.
 
-1. Choose **IBM PC/XT (5160)** in the [computer chooser]({{ site.baseurl }}/application/opening-computer).
-   The main window opens on the **Emulator** tab.
-1. In **Peripheral devices**, select **PC/XT Board**, choose **Show settings...**, browse to the BIOS ROM under
-   **BIOS ROM**, and click **Save**. See [motherboard configuration]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#configuration).
-1. Select **PC Floppy**, choose **Show settings...**, select drive **A:**, browse to the DOS system diskette image,
-   and click **Save**. See [the diskette guide]({{ site.baseurl }}/ibmpcxt/pc-floppy).
-1. Select **PC Display** and choose **Show device...**. The CGA monitor opens.
-1. Click **Run** in the execution toolbar.
-   The BIOS tests the hardware and prints the POST summary shown in the next section.
-1. Click the monitor to give it keyboard focus. Press **Enter** at the date prompt and again at the time prompt.
-   DOS shows the `A>` prompt.
-1. Type `ver` and press **Enter**. DOS answers `IBM Personal Computer DOS Version 2.00`.
+1. Choose **IBM PC/XT (5160)** in the [computer chooser]({{ site.baseurl }}/application/opening-computer) and select the
+   **Emulator** tab.
+1. In **Peripheral devices**, double-click **PC floppy drives**. In the **Drive A:** section, click **Mount...** and
+   select the DOS system diskette image. The line below **Image** shows `180 KiB`. See
+   [the diskette guide]({{ site.baseurl }}/ibmpcxt/pc-floppy).
+1. Double-click **PC display**. The **PC display - CGA** window opens.
+1. Click **Reset emulation**, then **Run emulation**. The BIOS tests the hardware and prints the POST summary shown in
+   the next section.
+1. Click the picture in the **PC display** window, so that it receives your keys. Press **Enter** at the date prompt and
+   again at the time prompt. DOS shows the `A>` prompt.
+1. Type `ver` and press **Enter**. DOS answers `IBM Personal Computer DOS Version  2.00`.
 
-<figure class="guide-screenshot" style="--screenshot-width: 680px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-dos-cga.png" alt="CGA monitor showing the PC DOS 2.00 banner, the VER command, and a DIR /W listing of 23 files with 31232 bytes free">
+<figure class="guide-screenshot" style="--screenshot-width: 667px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-dos-cga.png" alt="PC display after the commands ver and dir a:*.com /w: PC DOS reports version 2.00 and lists 20 files with 31232 bytes free">
 </figure>
 
-After the `A>` prompt appears, the computer is ready. The screenshot shows `ver` followed by `dir /w`, which lists
-the 23 files on the PC DOS 2.00 system diskette.
+After the `A>` prompt appears, the computer is ready. The screenshot shows `ver` followed by `dir a:*.com /w`, which
+lists the 20 `.COM` files on the PC DOS 2.00 system diskette.
+
+{: .tip }
+> emuStudio saves the mounted diskette in the computer configuration, so the next boot needs only **PC display** and
+> **Run emulation**.
 
 ## Read the POST screen
 
 The power-on self-test (POST) summary is the fastest way to check the configuration. GLaBIOS prints what it found on
-the motherboard and the expansion cards before it loads DOS. The screenshot shows the default preset with a 10 MB fixed
-disk image and the Xebec option ROM configured.
+the motherboard and the expansion cards before it loads DOS. The screenshot shows the preset without a fixed disk.
 
-<figure class="guide-screenshot" style="--screenshot-width: 680px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-post-cga.png" alt="GLaBIOS POST on the CGA monitor: RAM 640 KB OK, CPU 8088, LPT 03BC 0378 0278, ROM C800, FDD 4, C: 10 MB, Video CGA, FPU 8087, COM 03F8 02F8, Size 8 KB, HDD 1, CHS 305 4 17">
-  <span class="circle" style="left: 32.35%; top: 29.27%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 53.46%; top: 28.76%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 57.35%; top: 33.03%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 53.46%; top: 36.59%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 29.41%; top: 39.43%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 28.46%; top: 48.48%;" aria-hidden="true">6</span>
+<figure class="guide-screenshot" style="--screenshot-width: 667px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-post-cga.png" alt="GLaBIOS start-up screen: RAM 640 KB OK, CPU 8088, LPT 03BC 0378 0278, FDD 4, Video CGA, FPU None, and COM 03F8 02F8. Below, PC DOS asks for a new date">
+  <span class="circle" style="left: 32%; top: 20.6%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 62%; top: 20.6%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 69%; top: 27.4%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 32%; top: 30.8%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 44%; top: 37.5%;" aria-hidden="true">5</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **RAM** `640 KB OK` and **CPU** `8088`. The memory test passed for the RAM set in the [motherboard settings]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#configuration), and the [CPU]({{ site.baseurl }}/ibmpcxt/8086-cpu) runs as an 8088. |
-| <span class="circle">2</span> | **Video** `CGA` and **FPU** `8087`. The BIOS reads both from the [SW1 switches]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#sw1-equipment-switches). |
+| <span class="circle">1</span> | **RAM** `640 KB OK` and, below it, **CPU** `8088`. The memory test passed for the RAM set in the [motherboard settings]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#configuration), and the [CPU]({{ site.baseurl }}/ibmpcxt/8086-cpu) runs as an 8088. |
+| <span class="circle">2</span> | **Video** `CGA` and, below it, **FPU** `None`. The BIOS reads both from the [SW1 switches]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#sw1-equipment-switches). **FPU** shows `8087` after you enable the [coprocessor]({{ site.baseurl }}/ibmpcxt/i8087-coprocessor#configuration). |
 | <span class="circle">3</span> | **LPT** `03BC 0378 0278` and **COM** `03F8 02F8`. The BIOS found three [printer ports]({{ site.baseurl }}/ibmpcxt/pc-parallel), so LPT1 is `3BCh`, and two [serial ports]({{ site.baseurl }}/ibmpcxt/pc-serial), COM1 at `3F8h` and COM2 at `2F8h`. |
-| <span class="circle">4</span> | **ROM** `C800` and **Size** `8 KB`. The Xebec [fixed disk option ROM]({{ site.baseurl }}/ibmpcxt/pc-disk#configure-the-option-rom-and-cpu-connection) is mapped at `C8000h`. Without it, the BIOS cannot use the fixed disk. |
-| <span class="circle">5</span> | **FDD** `4`, **HDD** `1`, **C:** `10 MB`, and **CHS** `305 4 17`. Four diskette drives and one fixed disk with 305 cylinders, 4 heads, and 17 sectors per track. DOS 2.00 names the fixed disk **E:**, because drives A:–D: are diskette drives. |
-| <span class="circle">6</span> | DOS has loaded from drive A: and asks for the date. The emulated clock starts at `1-01-1980`. |
+| <span class="circle">4</span> | **FDD** `4`. The motherboard reports four [diskette drives]({{ site.baseurl }}/ibmpcxt/pc-floppy), A: through D:. |
+| <span class="circle">5</span> | DOS has loaded from drive A: and asks for the date. The emulated clock starts at `1-01-1980`. |
+
+With a [fixed disk]({{ site.baseurl }}/ibmpcxt/pc-disk#attach-a-fixed-disk-image) and its option ROM, GLaBIOS prints more
+lines:
+
+- **ROM** `C800` and **Size** `8 KB`: the Xebec option ROM is mapped at `C8000h`. Without it, the BIOS can't use the
+  fixed disk.
+- **HDD** `1`, **C:** `10 MB`, and **CHS** `305 4 17`: one fixed disk with 305 cylinders, 4 heads, and 17 sectors per
+  track. DOS 2.00 names it **E:**, because drives A:–D: are diskette drives.
 
 If a line differs from what you expect, open the device guide linked in that row.
 
@@ -113,15 +125,15 @@ Each device has its own guide with screenshots of its windows. The table points 
 | Task | Guide |
 | --- | --- |
 | Boot DOS, run original software, or install DOS on the fixed disk | [Original software]({{ site.baseurl }}/ibmpcxt/software) |
-| Insert, swap, or write-protect a diskette image | [PC Floppy]({{ site.baseurl }}/ibmpcxt/pc-floppy) |
-| Attach a fixed disk image and the Xebec option ROM | [PC Hard Disk]({{ site.baseurl }}/ibmpcxt/pc-disk) |
-| Type on the on-screen keyboard, or switch to the monochrome MDA monitor | [PC Display]({{ site.baseurl }}/ibmpcxt/pc-video#switch-the-adapter-to-mda) |
-| Type keystrokes from a text file, change RAM size, or choose another BIOS | [PC/XT motherboard]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#send-keystrokes) |
+| Insert, swap, or write-protect a diskette image | [PC floppy drives]({{ site.baseurl }}/ibmpcxt/pc-floppy) |
+| Attach a fixed disk image and the Xebec option ROM | [PC fixed disks]({{ site.baseurl }}/ibmpcxt/pc-disk) |
+| Type on the on-screen keyboard, or switch to the monochrome MDA | [PC display]({{ site.baseurl }}/ibmpcxt/pc-video) |
+| Type keystrokes from a text file, change the RAM size, or choose another BIOS | [IBM PC/XT motherboard]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#send-keystrokes) |
 | Write and run your own assembly program | [Assembler as-8086]({{ site.baseurl }}/ibmpcxt/as-8086#assemble-and-run-your-own-program) |
 | Step through code and read CPU registers | [CPU]({{ site.baseurl }}/ibmpcxt/8086-cpu) |
 | Run floating-point code on the 8087 | [Intel 8087]({{ site.baseurl }}/ibmpcxt/i8087-coprocessor) |
-| Print from DOS to a file | [PC Parallel Printer]({{ site.baseurl }}/ibmpcxt/pc-parallel) |
-| Use DOS from a serial terminal | [PC Serial Port]({{ site.baseurl }}/ibmpcxt/pc-serial) |
+| Print from DOS to a file | [PC parallel printer]({{ site.baseurl }}/ibmpcxt/pc-parallel) |
+| Use DOS from a serial terminal | [PC serial port]({{ site.baseurl }}/ibmpcxt/pc-serial) |
 | Watch interrupts, timers, and DMA transfers | [8259A PIC]({{ site.baseurl }}/ibmpcxt/pc-pic), [8253 PIT]({{ site.baseurl }}/ibmpcxt/pc-pit), [8237A DMA]({{ site.baseurl }}/ibmpcxt/pc-dma) |
 | Run the computer without a window, for tests or scripts | [Automation]({{ site.baseurl }}/ibmpcxt/automation) |
 

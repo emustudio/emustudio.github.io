@@ -70,8 +70,9 @@ machine, so start with one of those two unless the release says otherwise.
 | Czech and Slovak software that uses the Didaktik joysticks | Didaktik Gama ’89 |
 
 {: .note }
-emuStudio does not include Spectrum ROMs. Each virtual computer needs the ROM files listed in
-[Models and ROM setup]({{ site.baseurl }}/zxspectrum/models#bundled-virtual-computers). Use ROM files that you have permission to use.
+emuStudio includes ROMs for every virtual computer except the Pentagon 128K, which needs
+[your own ROM files]({{ site.baseurl }}/zxspectrum/models#install-the-pentagon-roms). The Timex TC2048 and the Didaktik
+Gama ’89 start with the free OpenSE BASIC instead of their original ROMs.
 
 ## Supported in emuStudio
 
@@ -81,7 +82,7 @@ plugins. The bus plugin applies the selected model's ROMs, memory paging, timing
 | Core plugin | What it does |
 | --- | --- |
 | [`as-z80`]({{ site.baseurl }}/zxspectrum/as-z80) | Assembles Z80 source into a memory image or a tape file. |
-| [`z80-cpu`]({{ site.baseurl }}/zxspectrum/z80-cpu) | Runs the Zilog Z80 at the clock set in the computer config file. |
+| [`z80-cpu`]({{ site.baseurl }}/zxspectrum/z80-cpu) | Runs the Zilog Z80 at the clock of the model. |
 | [`byte-mem`]({{ site.baseurl }}/zxspectrum/byte-mem) | Holds the RAM banks. |
 | [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum/zxspectrum-bus) | Selects the model and connects the CPU to ROM, RAM, and the devices. |
 | [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum/zxspectrum-ula) | Shows the display and handles the keyboard, beeper, and built-in joysticks. |
@@ -98,7 +99,7 @@ The optional devices add sound, a joystick, or a disk drive:
 
 ### Beeper-only computers
 
-![Computer schema for Sinclair ZX Spectrum 48K Issue 3]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrum48KIssue3.png)
+![Computer schema for Sinclair ZX Spectrum 48K Issue 3]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrum48KIssue3.png){: style="max-width: 577px; width: 100%; height: auto;" }
 
 These seven computers use only the core plugins. The schema shows the 48K Issue 3, and the others share its wiring.
 They differ in the model selected in the bus, which sets RAM size, frame timing, beeper levels, and extra hardware.
@@ -115,7 +116,7 @@ They differ in the model selected in the bus, which sets RAM size, frame timing,
 
 ### ZX Spectrum 48K + AY
 
-![Computer schema for ZX Spectrum 48K + AY]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrum48K.png)
+![Computer schema for ZX Spectrum 48K + AY]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrum48K.png){: style="max-width: 804px; width: 100%; height: auto;" }
 
 This is the default virtual computer and the one the assembly examples use. It adds the AY sound chip with
 128K port wiring and a separate Kempston joystick device to a 48K.
@@ -126,7 +127,7 @@ This is the default virtual computer and the one the assembly examples use. It a
 
 ### 128K computers
 
-![Computer schema for Sinclair ZX Spectrum 128K]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrum128K.png)
+![Computer schema for Sinclair ZX Spectrum 128K]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrum128K.png){: style="max-width: 589px; width: 100%; height: auto;" }
 
 These four computers add the AY sound chip to the core plugins. The schema shows the 128K, and the others share its
 wiring. The 128K and +2 page memory through port `0x7FFD`. The +2A and +2B also use port `0x1FFD` for all-RAM modes.
@@ -140,10 +141,10 @@ wiring. The 128K and +2 page memory through port `0x7FFD`. The +2A and +2B also 
 
 ### Amstrad ZX Spectrum +3
 
-![Computer schema for Amstrad ZX Spectrum +3]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrumPlus3.png)
+![Computer schema for Amstrad ZX Spectrum +3]({{ site.baseurl }}/assets/computer-schemas/ZxSpectrumPlus3.png){: style="max-width: 597px; width: 100%; height: auto;" }
 
-The +3 adds the built-in floppy drive to the 128K group's devices. Mount a DSK image and choose **Loader** from the
-start menu to boot it.
+The +3 adds the built-in floppy drive to the devices of the 128K group. Mount a DSK image and choose **Loader** from
+the start menu to boot it.
 
 | Virtual computer | Config file | RAM | What sets it apart |
 | --- | --- | --- | --- |
@@ -151,9 +152,10 @@ start menu to boot it.
 
 ### Pentagon 128K (1991)
 
-![Computer schema for Pentagon 128K (1991)]({{ site.baseurl }}/assets/computer-schemas/Pentagon128K.png)
+![Computer schema for Pentagon 128K (1991)]({{ site.baseurl }}/assets/computer-schemas/Pentagon128K.png){: style="max-width: 597px; width: 100%; height: auto;" }
 
-The Pentagon adds the AY sound chip and the Beta 128 disk interface. TR-DOS starts from the interface's own ROM.
+The Pentagon adds the AY sound chip and the Beta 128 disk interface. TR-DOS starts from the ROM of the interface. You
+need your own copies of all three ROM files.
 
 | Virtual computer | Config file | RAM | What sets it apart |
 | --- | --- | --- | --- |
@@ -161,23 +163,22 @@ The Pentagon adds the AY sound chip and the Beta 128 disk interface. TR-DOS star
 
 ## Run your first program
 
-This walkthrough starts the 48K Issue 3 and prints a greeting from BASIC. It takes about a minute once you have a
-48K ROM.
+This walkthrough starts the 48K Issue 3 and prints a greeting from BASIC. It takes about a minute.
 
-1. Copy a 16 KiB 48K ROM file named `48.rom` into the directory where you start emuStudio.
-2. Start emuStudio. In **Open virtual computer**, select **Sinclair ZX Spectrum 48K Issue 3** and click
-   **Open computer**.
-3. Open **Emulator → Peripheral devices**, select **Spectrum ULA**, and click **Show device…**. The Spectrum
-   display opens.
-4. Click **Run**. After about a second, the display shows `© 1982 Sinclair Research Ltd`.
-5. Click the display. Press <kbd>P</kbd> to enter `PRINT`, then <kbd>Ctrl</kbd>+<kbd>P</kbd> for a quote mark.
+1. Start emuStudio. In **Virtual computers**, select **Sinclair ZX Spectrum 48K Issue 3** and click **Open**. The main
+   window opens.
+2. Select the **Emulator** tab. Under **Peripheral devices**, select **ZX Spectrum ULA** and click **Show device...**. The
+   window with the display opens.
+3. Click **Run emulation** in the **Emulator** toolbar. After about two seconds, the display shows
+   `© 1982 Sinclair Research Ltd`.
+4. Click the display. Press <kbd>P</kbd> to enter `PRINT`, then <kbd>Ctrl</kbd>+<kbd>P</kbd> for a quote mark.
    Type `HELLO`, press <kbd>Ctrl</kbd>+<kbd>P</kbd> again, and press <kbd>Enter</kbd>.
 
-The display shows `HELLO` and the report `0 OK, 0:1`. The ROM is working, and you can load tapes next.
+The display shows `HELLO` and the report `0 OK, 0:1`. The computer works, and you can load tapes next.
 
 {: .tip }
-To keep the ROM somewhere else, set its path in the computer editor before step 2. See
-[Choose ROM files in the computer editor]({{ site.baseurl }}/zxspectrum/models#choose-rom-files-in-the-computer-editor).
+If you do not know where a symbol or a BASIC command is, click **Clickable keys** in the toolbar of the display. It
+shows the Spectrum keyboard, and you can press its keys with the mouse.
 
 ## Find your way around this guide
 
@@ -185,13 +186,13 @@ The pages in this guide fall into two parts. The first three pages explain tasks
 
 | Page | Read it to |
 | --- | --- |
-| [Models and ROM setup]({{ site.baseurl }}/zxspectrum/models) | Install ROMs and learn how each model pages memory, uses joysticks, and loads disks. |
+| [Models and ROM setup]({{ site.baseurl }}/zxspectrum/models) | Choose ROMs and learn how each model pages memory, uses joysticks, and loads disks. |
 | [Original software]({{ site.baseurl }}/zxspectrum/software) | Load games, demos, and test suites with step-by-step recipes. |
 | [Automation]({{ site.baseurl }}/zxspectrum/automation) | Run programs from the command line, play tapes from a script, and capture the screen or audio. |
 | [`as-z80`]({{ site.baseurl }}/zxspectrum/as-z80) and [`z80-cpu`]({{ site.baseurl }}/zxspectrum/z80-cpu) | Write Z80 programs and debug them. |
 | [`byte-mem`]({{ site.baseurl }}/zxspectrum/byte-mem) and [`zxspectrum-bus`]({{ site.baseurl }}/zxspectrum/zxspectrum-bus) | Inspect RAM and look up timing, contention, and port decoding. |
 | [`zxspectrum-ula`]({{ site.baseurl }}/zxspectrum/zxspectrum-ula) | Use the display, keyboard, and joysticks, and record video. |
-| [`audiotape-player`]({{ site.baseurl }}/zxspectrum/audiotape-player) | Load TAP and TZX tapes and script tape events. |
+| [`audiotape-player`]({{ site.baseurl }}/zxspectrum/audiotape-player) | Load TAP and TZX tapes and prepare automatic steps. |
 | [`audio-ay3_8910-chip`]({{ site.baseurl }}/zxspectrum/audio-ay3_8910-chip) and [`kempston-joystick`]({{ site.baseurl }}/zxspectrum/kempston-joystick) | Program AY music and map a Kempston joystick. |
 | [`zxspectrum-plus3-disk`]({{ site.baseurl }}/zxspectrum/zxspectrum-plus3-disk) and [`zxspectrum-beta128`]({{ site.baseurl }}/zxspectrum/zxspectrum-beta128) | Mount DSK and TRD disk images. |
 
