@@ -36,8 +36,8 @@ The 8087 is an optional chip, just as on a physical PC/XT. Install it in the set
 1. Open **IBM PC/XT (5160)** and choose **Emulation → Settings...**.
 2. Select **Intel 8087** under **Devices**.
 3. Select **The coprocessor is installed** and click **Save**.
-4. Open the computer again. The 8087 is ready, and its [window](#read-the-8087-status-window) reads **Idle**. When the
-   8087 is disabled, the window reads **Not installed (see the settings)**.
+4. Open the computer again. The 8087 is ready, and its [window](#read-the-8087-status-window) shows the registers. When
+   the 8087 is disabled, the window is grayed out and reads **Not installed (see the settings)**.
 
 {: .warning }
 > Without the 8087, a program with 8087 instructions runs without an error message. `esc` does nothing and `wait`
@@ -113,7 +113,7 @@ Each `wait` holds the 8088 until the 8087 is idle. The demo needs them for two r
 - **Before each 8087 instruction.** The 8087 runs one instruction at a time. An arithmetic, load, or store
   instruction that arrives while the 8087 is still busy is lost. `FLDPI`, for example, takes about 20 clocks.
 - **Before `hlt`.** `hlt` with interrupts disabled stops the emulation, and the 8087 stops with it. Without the last
-  `wait`, `FLDPI` never finishes: the window shows **Busy**, **Top** 6, and only two values.
+  `wait`, `FLDPI` never finishes: the window shows a lit **Busy** lamp, **Top** 6, and only two values.
 
 `FNSTSW`, `FNSTCW`, `FNCLEX`, `FNENI`, and `FNDISI` work while the 8087 is busy. Other control instructions, such as
 `FNINIT` and `FLDCW`, wait inside the 8087 until the current instruction finishes.
@@ -126,29 +126,31 @@ The **Intel 8087** window shows the coprocessor registers and refreshes every 15
 **Intel 8087** under **Peripheral devices** and click **Show device...**. The screenshot shows the result of the demo
 program:
 
-<figure class="guide-screenshot" style="--screenshot-width: 425px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/i8087-status.png" alt="Intel 8087 window: Idle, Control 0x03FF, Status 0x2800, Tags 0x03FF, Top 5, no exceptions, pi in ST(0), log2 10 in ST(1), 1.0 in ST(2), and ST(3) to ST(7) empty">
-  <span class="circle" style="left: 11.8%; top: 6.2%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 23%; top: 6.5%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 51.3%; top: 6.5%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 75.6%; top: 6.5%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 93.6%; top: 6.5%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 32.4%; top: 21.5%;" aria-hidden="true">6</span>
-  <span class="circle" style="left: 80%; top: 38.5%;" aria-hidden="true">7</span>
-  <span class="circle" style="left: 80%; top: 58.5%;" aria-hidden="true">8</span>
+<figure class="guide-screenshot" style="--screenshot-width: 682px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/i8087-status.png" alt="Intel 8087 window. The stack holds pi in ST(0), log2 10 in ST(1), and 1 in ST(2), each in decimal and hexadecimal. ST(3) to ST(7) are empty. Below, all six exceptions are masked and their lamps are off. Control 0x03FF: precision 64 bits, rounding to nearest, projective infinity, interrupts masked. Status 0x2800: condition codes 0, Top 5, Tags 0x03FF, Busy and Interrupt lamps off.">
+  <span class="circle" style="left: 22%; top: 5.1%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 63.8%; top: 5.1%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 82.1%; top: 5.1%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 16.1%; top: 66%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 61%; top: 66%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 93%; top: 66%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 87.2%; top: 76%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 93%; top: 81%;" aria-hidden="true">8</span>
+  <span class="circle" style="left: 78.8%; top: 86%;" aria-hidden="true">9</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **State**. **Idle** when the 8087 is ready, **Busy** while it runs an instruction or holds an unmasked exception. While the 8087 requests an interrupt, the state adds **interrupt requested**. |
-| <span class="circle">2</span> | **Control** word `03FFh`. Exception masks, precision, rounding, and infinity control. See [the control word](#decode-control-word-03ffh). |
-| <span class="circle">3</span> | **Status** word `2800h`. Busy bit, condition codes, `TOP`, and exception flags. See [the status word](#decode-status-word-2800h). |
-| <span class="circle">4</span> | **Tags**. The tag word `03FFh` with two bits per physical register. See [the tag word](#match-the-tag-word-to-the-stack). |
-| <span class="circle">5</span> | **Top**. The physical register that holds `ST(0)`, here 5. |
-| <span class="circle">6</span> | **Exceptions**. The exception flags that are set, by name, or **none**. |
-| <span class="circle">7</span> | **ST(0)**. π in hexadecimal: four digits of sign and exponent, then 16 digits of mantissa. See [the value](#decode-st0-as-pi). |
-| <span class="circle">8</span> | **ST(3)**. An **Empty** register has no value. The **Tag** column also reads **Valid**, **Zero**, or **Special** for NaN, infinity, and denormal values. |
+| <span class="circle">1</span> | **Value**. The register in decimal, here π in `ST(0)`. An empty register has no value. |
+| <span class="circle">2</span> | **Hexadecimal**. The same value as the 8087 stores it: four digits of sign and exponent, then 16 digits of mantissa. See [the value](#decode-st0-as-pi). |
+| <span class="circle">3</span> | **Tag**. **Valid**, **Zero**, **Empty**, or **Special** for NaN, infinity, and denormal values. |
+| <span class="circle">4</span> | **Exceptions**. A lamp turns red when the status word holds the flag of that exception. The text beside it tells whether the control word has the exception **Masked** or **Unmasked**. See [exceptions](#handle-8087-exceptions). |
+| <span class="circle">5</span> | **Control** word `03FFh`, and below it the precision, rounding, infinity, and interrupt settings it holds. See [the control word](#decode-control-word-03ffh). |
+| <span class="circle">6</span> | **Status** word `2800h`, and below it the condition codes C3–C0. See [the status word](#decode-status-word-2800h). |
+| <span class="circle">7</span> | **Top**. The physical register that holds `ST(0)`, here 5. |
+| <span class="circle">8</span> | **Tags**. The tag word `03FFh` with two bits per physical register. See [the tag word](#match-the-tag-word-to-the-stack). |
+| <span class="circle">9</span> | **Busy** and **Interrupt**. **Busy** is lit while the 8087 runs an instruction or holds an unmasked exception. **Interrupt** is lit while the 8087 requests an interrupt. |
 
 ### Decode control word 03FFh
 
@@ -179,7 +181,8 @@ Bit 6 is reserved and reads 1. Bits 15–13 are 0.
 ### Match the tag word to the stack
 
 The tag word holds two bits per physical register, `00` for **Valid** up to `11` for **Empty**. The stack rows count
-from `TOP`, so `ST(i)` is physical register `(TOP + i) mod 8`. With `TOP` = 5, tag word `03FFh` reads as follows:
+from `TOP`, so `ST(i)` is physical register `(TOP + i) mod 8`. To see that number in the window, point to the name in the
+**Register** column. With `TOP` = 5, tag word `03FFh` reads as follows:
 
 | Physical register | Tag bits | Tag | Stack row | Value |
 |:------------------|:---------|:----|:----------|:------|
@@ -193,7 +196,8 @@ Each push decrements `TOP` before it writes the value. `FINIT` left `TOP` at 0, 
 
 ### Decode ST(0) as pi
 
-`4000 C90FDAA22168C235` splits into three fields:
+The **Value** column shows `ST(0)` as 3.141592653589793239. The **Hexadecimal** column holds the same number as
+`4000 C90FDAA22168C235`, which splits into three fields:
 
 1. **Sign** is bit 15 of `4000h`, here 0, so the value is positive.
 2. **Exponent** is the remaining 15 bits, `4000h`. The 8087 subtracts the bias `3FFFh`, which leaves 1.
@@ -341,8 +345,8 @@ start:
 end start
 ```
 
-**AX** shows `0003`, and the stack is empty. **Exceptions** shows **precision** because the conversion rounded the
-value, and the state stays **Idle** because the exception is masked. Change `0bffh` to `03ffh`, compile and load the
+**AX** shows `0003`, and the stack is empty. The **Precision** lamp under **Exceptions** is lit because the conversion
+rounded the value, and **Busy** stays off because the exception is masked. Change `0bffh` to `03ffh`, compile and load the
 program, then reset and run it again: rounding to nearest, ties to even, gives `0002`.
 
 ## Software that used the 8087
