@@ -296,13 +296,13 @@ Read disk status of the selected drive.
   The original hardware sets it after each byte is read while it waits for the next byte.
 - `D6` : _Track 0_. Indicates if the head is positioned at track 0 (value=0).
 - `D5` is 0 when interrupts of the drive are enabled.
-- `D4 D3` are unused and read as 0.
+- `D4 D3` are unused and read as 0 when a drive is selected.
 - `D2` : _Head Status_. Indicates the correctness of the head setting. If the value is 0, reading sector number from
   Port 2 will be valid.
 - `D1` is 0 when head movement is allowed. The emulator clears it when a mounted drive is selected.
 - `D0` is 0 when the device is ready for write data on Port 3.
 
-With no drive selected, Port 1 returns `E7h`.
+With no drive selected, Port 1 returns `FFh`. A boot loader can test `D3` to find out whether it must select a drive.
 
 ### Port 2 (default address: 0x09)
 
@@ -329,7 +329,7 @@ Control the disk head, and other settings if a disk drive is selected.
 *READ*:
 
 With a drive selected and its head loaded, Port 2 reports the sector and the sector-true signal. It returns `FFh`
-with the head unloaded and `C1h` when no drive is addressed.
+with the head unloaded or with no drive selected.
 
 - `D7 D6` : Unused bits; they are always 1.
 - `D5 D4 D3 D2 D1`: Number of the sector, counted from 0.
@@ -478,7 +478,6 @@ The 88-MDS uses the same ports and bits, with these differences:
 | Last track | Stepping in has no fixed limit. | Stepping in stops at track 34.
 | Sector number | 0–31, bits `D5`–`D1` of Port 2 | 0–15, bits `D4`–`D1` of Port 2
 | Port 1 with a drive selected | Depends on the head. | `21h` at track 0, `61h` at other tracks. Bit `D0` is 0 during a write.
-| Ports with no drive selected | Port 1 returns `E7h`, Port 2 returns `C1h`. | Both return `FFh`.
 |---
 
 After you select a drive or step to another track, poll Port 2 until it returns the sector you need. Do not assume

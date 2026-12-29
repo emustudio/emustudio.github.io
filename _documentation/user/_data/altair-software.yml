@@ -2476,15 +2476,14 @@
         - "`PS2DEMO.DSK` in A:"
       startup:
         - "At `Workspace #:`, press `4` for the editor and AM2, `3` for the debugger and AM2, or `2` for 8K BASIC and Chase."
-        - "After the workspace loads, use `EDT`, `I`, the source text, `Ctrl+Z`, and `E` to edit a file. Use `EDT(R)` to reopen it."
-        - "Enter `AM2` to assemble and `EOA` to return to the monitor."
+        - "The monitor prints `?` when the workspace is loaded. Enter `EDT` to start the editor, then `I` to insert text. Type the source and press `Ctrl+Z`. `P` lists the text and `E` returns to the monitor. Use `EDT(R)` to reopen the text."
+        - "Enter `AM2` to start the assembler and `FILE` to assemble the text from the editor. `EOA` returns to the monitor."
       after:
         - "See the [disk package instructions](https://altairclone.com/downloads/mits_programming_package/floppy_drive_support/ReadMe.pdf) for the demo workspaces and memory layout."
       sense: "`0x08` (A11 up, A15–A12 and A10–A8 down)"
       loader: "`PS2PROM.HEX`"
       load_address: "`0`"
       entry_address: "`0xF000`"
-      status: "emuStudio starts the demo disk and shows the workspace prompt, but no workspace loaded from it in our test. The steps after the prompt come from the disk package instructions."
 
     - id: "turmon"
       name: "TURMON"
