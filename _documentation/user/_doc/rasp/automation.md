@@ -10,69 +10,81 @@ permalink: /rasp/automation
 
 # Automation for Random-Access Stored Program (RASP)
 
-Run a RASP program from source or boot a compiler-generated `.brasp` image. Set `device:0.inputFileName` to read
-one integer per line and `device:1.outputFileName` to choose the tape log. To initialize guest data words, use
-`memory.dataFileName` and `memory.dataAddress`. See [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings).
+Compile and run a RASP program with one command, and read its results in the console. This page shows a complete run,
+then the ways to supply input and keep the output, and the settings of each plugin.
 
-![Headless emuStudio run for Random-Access Stored Program (RASP)]({{ site.baseurl }}/assets/rasp/headless-automation.png)
+![Headless run of the division example, which prints 2 on the output tape]({{ site.baseurl }}/assets/rasp/headless-automation.png?capture=2)
 
 ## Example
 
-The bundled factorial source expects an input value, but does not define an input tape. Copy
-`examples/rasp/factorial.rasp` to `factorial-input.rasp` in the installation directory, then add this line before
-`org 5`:
+Run the bundled division example from the emuStudio installation directory:
 
-```
-<input> 5
-```
+    ./emuStudio -cf config/RandomAccessStoredProgramRASP.toml -i examples/rasp/division.rasp auto --no-gui
 
-Run the prepared file from the installation directory:
+- `-cf` selects the computer configuration file.
+- `-i` selects the source file. emuStudio compiles it, loads it into memory, and resets the computer.
+- `auto` runs the program without waiting for you.
+- `--no-gui` keeps the run in the console.
 
-    ./emuStudio -cf config/RandomAccessStoredProgramRASP.toml --input-file factorial-input.rasp auto --no-gui
-
-- emuStudio loads the computer config file `config/RandomAccessStoredProgramRASP.toml`
-- the input file is the factorial example with its input tape defined
-- (`auto`) automatic emulation will be executed
-- (`--no-gui`) non-interactive mode will be set
-
-The console reports progress similar to the following (plugin details and paths depend on the installation):
+The console first lists the plugins and the compiler messages. The run then ends as follows:
 
 {:.code-example}
 ```
-[INFO] Starting emulation automation...
-[INFO] Emulating computer: Random-Access Stored Program (RASP)
-[INFO] Compiling input file: factorial-input.rasp
-[INFO] Compiler started working.
-[INFO] Compilation finished.
-[INFO] Resetting CPU...
 [INFO] Running emulation...
-[INFO] Starting logging symbols changes to a file: input_tape.out
-[INFO] Starting logging symbols changes to a file: output_tape.out
+Input tape: 5 2
+Output tape: 2
 [INFO] Normal stop
+[INFO] Instruction location = 0x007E
 [INFO] Emulation completed
 ```
 
-The run creates two files in the current working directory:
+Each tape prints its numbers from cell 0, separated by spaces. Here, the program read `5` and `2` and wrote the integer
+quotient `5 / 2 = 2`.
 
-- `input_tape.out`: starts with the input symbols loaded during reset
-- `output_tape.out`: records output symbols written by the program
+{: .tip}
+A program with an endless loop never stops. Add `--waitmax 5000` after `auto` to stop it after 5 seconds.
 
-With input `5`, `output_tape.out` contains `5! = 120` at position 0:
+The command returns `0` after a normal stop. It returns `1` if the source does not compile or the program fails, for
+example by dividing by zero. See [exit status and log]({{ site.baseurl }}/application/automation#exit-status-and-log).
 
-```
-0 120
-```
+## Supply the input
 
-Each file is a text log. Every row has the format:
+You can supply the input numbers in the source or in a file:
 
-    position symbol
+- **In the source**. Write them in an [`<input>` line]({{ site.baseurl }}/rasp/raspc-rasp#input-section). The division
+  example does this.
+- **In a file**. Write one number on each line and set `input_file` of the input tape. The file takes precedence over
+  the `<input>` line, so you can run one program with different data.
 
-`position` is the zero-based symbol position on the tape, and `symbol` is the value written there. A position can occur
-more than once in a log. RASP tapes are left-bounded, so positions start at 0.
+If you supply no input, `READ` stores `0`.
+
+## Run with input and output files
+
+The bundled factorial example has no `<input>` line, so it needs a file. The following steps compute the factorial of 5:
+
+1. Create the file `in.txt` with one line:
+
+   ```
+   5
+   ```
+
+2. Set the input file on device 0, the input tape, and the output file on device 1, the output tape:
+
+   ```sh
+   ./emuStudio -cf config/RandomAccessStoredProgramRASP.toml -i examples/rasp/factorial.rasp auto --no-gui \
+     --set 'device:0.input_file="in.txt"' \
+     --set 'device:1.output_file="out.txt"'
+   ```
+
+3. Open `out.txt`. It contains the result, `120`.
+
+Relative paths start in the directory where you run emuStudio. To keep the files for all runs, set them in the
+[tape settings]({{ site.baseurl }}/ram/abstract-tape#configuration).
 
 ## Headless settings by plugin
 
-Use the keys in the corresponding compiler, CPU, memory, or device settings table. To override a value for one run, use [per-run settings]({{ site.baseurl }}/application/automation#override-plugin-settings). When the same device occurs more than once, use its zero-based position in the device list.
+Only the tapes have settings. To change one for a single run, use
+[`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings).
 
 ### `raspc-rasp`
 
@@ -84,15 +96,13 @@ There are no plugin-specific configuration keys for headless operation.
 
 ### `rasp-mem`
 
-| Setting | Default | Purpose and accepted values |
-| --- | --- | --- |
-| `imageName0` | — | Compiled RASP image to load initially. Type is string. |
-| `dataFileName` | — | File of initial data words. Type is string. |
-| `dataAddress` | `0` | First address for initial data words. Type is integer. |
+There are no plugin-specific configuration keys for headless operation.
 
 ### `abstract-tape`
 
+Device 0 is the input tape and device 1 is the output tape.
+
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `inputFileName` | — | Path to input symbols, one symbol per line. Type is string. |
-| `outputFileName` | — | Path to the symbol output log. Type is string. |
+| `input_file` | — | Path to a text file with one number on each line. The tape reads it at each reset. |
+| `output_file` | — | Path to a text file. The tape saves its numbers there when the emulation stops. |

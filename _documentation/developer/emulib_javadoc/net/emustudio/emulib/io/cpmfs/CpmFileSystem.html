@@ -463,8 +463,8 @@ Their extents cannot be joined, so such a name is rejected; use <a href="#readFi
 <dd><code>fileName</code> - file name with up to 8 characters, optionally followed by a dot and up to 3 characters</dd>
 <dd><code>content</code> - file content</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - if a file with the name exists in any user area, if the disk or directory is
-                                 full, or if the image cannot be written</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - if a file with the name exists in any user area, if the content is longer than
+                                 32 MiB, if the disk or directory is full, or if the image cannot be written</dd>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the name is not valid, see <a href="entry/CpmFile.html#checkFileName(java.lang.String)"><code>CpmFile.checkFileName(String)</code></a></dd>
 <dt>See Also:</dt>
 <dd>
@@ -489,8 +489,8 @@ Their extents cannot be joined, so such a name is rejected; use <a href="#readFi
 <dd><code>fileName</code> - file name with up to 8 characters, optionally followed by a dot and up to 3 characters</dd>
 <dd><code>content</code> - file content</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - if the file exists in user area 0, if the disk or directory is full, or if the
-                                 image cannot be written</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - if the file exists in user area 0, if the content is longer than 32 MiB, if the
+                                 disk or directory is full, or if the image cannot be written</dd>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the name is not valid, see <a href="entry/CpmFile.html#checkFileName(java.lang.String)"><code>CpmFile.checkFileName(String)</code></a></dd>
 </dl>
 </div>
@@ -573,7 +573,10 @@ Nothing happens if the file does not exist.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">removeFile</span><wbr><span class="parameters">(int&nbsp;user,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;fileName)</span>
                 throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
-<div class="block">Removes a file from one user area.</div>
+<div class="block">Removes a file from one user area.
+<p>
+If the disk has a CP/M 3 disc label, the password entry of the file is removed too. Without a label, there are
+no passwords, and an entry with the status 16 + user belongs to another user area of P2DOS.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>user</code> - user area, 0–15</dd>

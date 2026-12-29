@@ -1,129 +1,167 @@
 ---
 layout: default
-title: Optional machine debugging
+title: Debugging
 nav_order: 5
 parent: Writing a CPU
 permalink: /cpu/debugging
 ---
 
-# Optional machine debugging
+{% include analytics.html category="developer_cpu" %}
 
-`Debugging` is an optional interface on the CPU plugin root. The plugin defines the machine's expressions and
-reports what the CPU executes. emuStudio uses those reports for breakpoints, watches, recording, and execution control.
+# Debugging
 
-## Debugging interface
+emuStudio has one debugger for all CPUs. It lists instructions, shows registers, watches expressions, and records what a
+program did. Your plugin only tells it about things which it cannot know:
 
-In [Debugging][debugging]{:target="_blank"}, `compile(source)` binds names and functions to the machine.
-The returned expression's `test()` and `display()` read the current state without changing it.
-`getExpressionsHelp()` returns a plain-text reference for the accepted syntax, names, and functions.
+- [*Symbols*](#register-symbols) are names of registers and functions for expressions.
+- [*Columns*](#change-debugger-columns) are parts of the list of instructions.
+- [*Status entries*](#show-registers-in-the-status-panel) are values in the status panel.
+- [*Inputs and outputs*](#report-inputs-and-outputs) are values which instructions exchange with devices.
 
-`observe(observer, capture)` installs one observer. Closing the returned handle detaches it. The capture mode
-determines what the plugin collects during execution.
+The first three are set in `initialize()`, through [Debugging][debugging]{:target="_blank"} from
+`applicationApi.getDebugging()`. After all plugins are initialized, they cannot change.
 
-| Capture mode | Instruction and resulting address, when available | Ordered guest accesses | Recorded `StepView` |
-|---|---|---|---|
-| `INSTRUCTION` | Yes | — | — |
-| `ACCESSES` | Yes | Yes | — |
-| `FULL` | Yes | Yes | Yes |
+## Register symbols
 
-## DebuggingSupport
+A symbol gives a name to a value which can be used in expressions. Users write expressions as watches, and
+you use them for columns and status entries. SSEM has its three registers and one function:
 
-Most CPUs implement `Debugging` with [DebuggingSupport][debugging-support]{:target="_blank"}. It evaluates
-expressions, records steps, and hands them to the observer. The plugin describes its machine once and reports
-each step:
-
+{:.code-example}
 ```java
-DebuggingSupport debugger = new DebuggingSupport("8080", StepView.AccessFormat.BYTE,
-        new DecoderImpl(DebuggingSupport.readOnly(memory, at -> at & 0xFFFF)));
-debugger.register("A", 1, () -> regs[REG_A]);
-debugger.register("H", 1, () -> regs[REG_H]);
-debugger.register("L", 1, () -> regs[REG_L]);
-debugger.registerPair("HL", "H", "L");
-debugger.register("PC", 2, () -> PC);
-debugger.addMemoryFunctions(memory);
-debugger.onActivityChanged(accesses -> engineMemory = accesses ? debugger.instrument(memory) : memory);
+Debugging debugging = applicationApi.getDebugging();
+debugging.register(Symbol.value("acc", "Accumulator (A)", ValueType.number(32), () -> a));
+debugging.register(Symbol.value("ci", "Control instruction (CI), the line of the current instruction",
+        ValueType.number(5), () -> ci));
+debugging.register(Symbol.value("pi", "Present instruction (PI)", ValueType.number(32), () -> pi));
+debugging.register(Symbol.function("line", "Number in a line of the memory", ValueType.number(32),
+        List.of(ValueType.number(5)), arguments -> peekLine((int) arguments.number(0))));
 ```
 
-The CPU's `compile()`, `getExpressionsHelp()`, and `observe()` delegate to it. Expressions then accept the
-registered names, `reg("name")`, `mem[address]` and its 16- and 32-bit variants, and `read[address]` and
-`write[address]` for the current step's accesses. `addFunction()` adds machine-specific functions, and
-`setValueFormatter()` adds display formats.
+There are two kinds of symbols:
 
-Machines without byte memory choose another access format: `WIDE_BYTE` for addresses above 16 bits, `WORD` for
-32-bit cells, or named tapes. Such plugins report accesses through `access()` or `tapeAccess()` instead of
-`instrument()`.
+**A value** has a name, a description, a type, and code which reads it. The type is a number with a count of bits, or
+`ValueType.TEXT`.
 
-## Engine integration
+**A function** has also types of its arguments. Here `line(20)` returns the number in the line 20.
 
-Run and Step share the same execution callbacks on the CPU worker.
+emuStudio reads symbols from any thread and while the CPU runs. The code must be fast and must not change anything. Read
+memory with `peek`, and make fields with registers `volatile` if a value must be fresh.
 
-- `beforeStep()` runs at the instruction boundary, before any guest effects. A return value of `true` requests a
-  stop and leaves the guest PC and state at that boundary.
-- The decoded instruction describes the encoding before execution. This preserves the dispatched bytes when an
-  instruction overwrites itself. Guest reads, writes, and I/O are collected at their point of execution.
-- `afterStep(step)` closes the execution attempt, including a fault. `Debugging.Step` holds the result:
-  `completed()` reports whether the attempt completed. `instruction()` and `nextAddress()` are optional and
-  must reflect the facts available. An interrupt-only step has no decoded instruction. In `FULL` mode,
-  `capture()` holds a `StepView` that can describe the interrupt.
-- A return value of `true` from `afterStep()` requests a stop at the resulting boundary. An existing guest stop
-  or fault takes precedence.
+A name must be unique in the whole computer. Any plugin can register symbols: the byte memory adds the function
+`mem(address)`, and a device can add its registers.
 
-Inspection follows the [CPU's memory mapping]({{ site.baseurl }}/memory/#cell-type-size-and-annotations) and
-produces no guest access events. Guest accesses retain their order, including repeated accesses to the same
-address. A rejected guest write still counts as a write attempt.
+### Expressions
 
-Plugin controls apply register and memory edits directly, including while the CPU is running. Swing work runs on
-the event-dispatch thread.
+Expressions look like in Java or C, for example `acc == 0 && line(20) > 5`. All numbers are unsigned. These symbols always
+exist:
 
-With `DebuggingSupport`, the engine calls `begin(PC)` before each instruction and `end(completed, PC)` after it.
-`begin()` returns `false` when `beforeStep()` requests a stop; `end()` returns `true` when `afterStep()` does.
-The [8080 engine][engine-8080]{:target="_blank"} pairs them in a `finally` block. `describeInterrupt()` and
-`decodeAt()` describe steps that acknowledge an interrupt.
+{:.table-responsive}
+{:.table .table-stripped}
+|---
+| Symbol | Value
+|-|-
+| `pc`, `state`, `freq` | Address of the next instruction, run state, and measured frequency
+|---
+| `addr` | Address of the row, in a column of the debugger
+|---
+| `instr(a)`, `opcode(a)`, `len(a)`, `next(a)` | Text, bytes, and length of the instruction at the address, and the address after it
+|---
+| `label(a)`, `comment(a)` | Label and comment at the address
+|---
+| `hex(x, bits)`, `dec(x)`, `sdec(x, bits)`, `bin(x, bits)`, `flt(x, bits)`, `chr(x)` | A number as text: hexadecimal, decimal, signed, binary, floating point, or a character
+|===
 
-## Values and recorded presentation
+If a plugin needs an expression itself, `compile` returns an object which can be evaluated many times.
 
-`Debugging.Value` describes a watch value and its display formats. `StepView` is an immutable record of a step's summary
-and details. It contains the captured values needed to render the step without the original virtual computer.
+## Change debugger columns
 
-If `ADI 01h` changes `A` from `FFh` to `00h`, the recorded details can show both values. An `A` watch reads the
-accumulator each time the expression is evaluated.
+Most CPUs keep the default columns: address, label, instruction, opcode, and comment. SSEM programs work with numbers of
+lines, so its CPU adds a column for them:
 
-Each access row has a tag that identifies the accessed location, so the debugger can find the step that last
-wrote it.
+{:.code-example}
+```java
+debugging.clearDebugColumns();
+for (Map.Entry<String, String> column : Debugging.DEFAULT_DEBUG_COLUMNS) {
+    debugging.addDebugColumn(column.getKey(), column.getValue());
+    if (column.getKey().equals("Address")) {
+        debugging.addDebugColumn("Line", "dec(addr / 4)");
+    }
+}
+```
 
-## Failure behavior
+A column is a title and an expression, which emuStudio evaluates for each row. New columns go to the end, so the example
+first removes all columns and then adds them in the right order. emuStudio shows breakpoints itself.
 
-Invalid expressions are reported as watch errors. Instrumentation failures are diagnostic and leave guest
-execution in control. When decoding fails, the step can still report completion and the resulting PC if known,
-with the decoded instruction field empty. The plugin delivers the requested events even when writing a recording
-slows execution.
+## Show registers in the status panel
 
-## Runtime instruction flow
+emuStudio draws the status panel of the CPU, so the plugin has no GUI code for it. It adds values with a group, a label,
+and an expression:
 
-The debugger builds its runtime graph from completed decoded instructions and their actual resulting addresses.
-For a conditional jump at `0102h`, the edge goes to the jump target when the condition is true and to the
-fall-through address when it is false. A successful CPU reset clears the graph and keeps annotations.
+{:.code-example}
+```java
+debugging.addStatusEntry("Registers", "A", "sdec(acc, 32)");
+debugging.addStatusEntry("Registers", "A (hex)", "hex(acc, 32)");
+debugging.addStatusEntry("Registers", "CI", "dec(ci)");
+debugging.addStatusEntry("Registers", "PI", "hex(pi, 32)");
+debugging.addStatusEntry("CPU", "State", "state");
+debugging.addStatusEntry("CPU", "Frequency", "freq");
+debugging.addStatusEntry("CPU", "Next", "instr(pc)");
+```
 
-### Optimized execution
+Entries of the same group are shown together. While the CPU runs, emuStudio updates only the state and the frequency.
+Other values are refreshed when it stops.
 
-Batching is available in `INSTRUCTION` mode after `DebuggingSupport.begin()` allows execution and
-`canBatchInstructions()` confirms observer opt-in. `endBlock()` delivers a [Debugging.Block][block]{:target="_blank"}
-with actual instruction and transition facts, including the final instruction and the edge to its resulting PC.
-Unchanged facts may be omitted after delivery to the same observer. A reset or a new observer requires fresh facts.
+An expression with an error does not stop the computer. The panel shows the error in place of the value.
 
-Blocks must preserve stop behavior at instruction boundaries and allow prompt pauses and stops. A block ends
-before an instruction whose fault or device access would be hidden by batching. `ACCESSES` and `FULL` always
-report individual steps. The BrainDuck engine, for example, ends a block before I/O or a possible failure.
+## Report inputs and outputs
 
-## Reference
+Users can record instructions and look at them later. emuStudio finds out instructions and changes of the memory by
+itself, but it does not see ports and interrupts. The CPU reports them from `stepInternal()`. The 8080 does it like
+this:
 
-See [Debugging][debugging]{:target="_blank"}, [DebuggingSupport][debugging-support]{:target="_blank"},
-[StepView][step-view]{:target="_blank"}, and
-[DecodedInstruction][decoded]{:target="_blank"} for the complete API.
+{:.code-example}
+```java
+int readPort(int port) {
+    byte value = context.read(port);
+    reportInput("port", port, value);
+    return value & 0xFF;
+}
 
-[debugging]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/debugger/Debugging.html
-[debugging-support]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/debugger/DebuggingSupport.html
-[block]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/debugger/Debugging.Block.html
-[step-view]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/debugger/StepView.html
-[decoded]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/DecodedInstruction.html
-[engine-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/EmulatorEngine.java
+void writePort(int port, byte value) {
+    context.write(port, value);
+    reportOutput("port", port, value);
+}
+```
+
+There are three methods in `AbstractCPU`:
+
+- `reportInput(source, address, value)` for a value which came from a device,
+- `reportOutput(source, address, value)` for a value which went to a device,
+- `reportInterrupt(description)` for an accepted interrupt, such as `RST 7`.
+
+If nothing is recorded, they do nothing, so call them always. `source` is a short name for users.
+
+### Optimized execution {#optimized-execution}
+
+While users record, emuStudio calls only `stepInternal()`. An optimized `runInternal()` does not have to report anything.
+Because of that, `stepInternal()` has two duties:
+
+- It executes exactly one instruction, or accepts one interrupt.
+- It writes to the memory through the memory context. emuStudio learns about changes from the memory, not from the CPU.
+
+## Breakpoints
+
+The CPU does not know about breakpoints. They are [annotations]({{ site.baseurl }}/plugin_basics/annotations) at addresses
+of the CPU, and `canContinue` checks them. If your CPU overrides `runInternal()`, call it
+[between instructions]({{ site.baseurl }}/cpu/runstate#speed-up-the-loop).
+
+## Check the result
+
+After you add symbols, start the computer in emuStudio and check that:
+
+1. The status panel shows registers, and no value is an error.
+2. A watch with your symbol shows the right value after a step.
+3. The CPU stops at a breakpoint, and shows registers from before the instruction.
+4. A recorded step shows values of ports which the instruction used.
+
+[debugging]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/debugging/Debugging.html

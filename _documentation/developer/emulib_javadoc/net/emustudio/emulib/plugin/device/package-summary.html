@@ -74,13 +74,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><a href="../package-summary.html">net.emustudio.emulib.plugin</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><a href="../annotations/package-summary.html">net.emustudio.emulib.plugin.annotations</a></div>
+<div class="col-first odd-row-color"><a href="../compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><a href="../compiler/package-summary.html">net.emustudio.emulib.plugin.compiler</a></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><a href="../cpu/package-summary.html">net.emustudio.emulib.plugin.cpu</a></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><a href="../debugger/package-summary.html">net.emustudio.emulib.plugin.debugger</a></div>
+<div class="col-first even-row-color"><a href="../cpu/package-summary.html">net.emustudio.emulib.plugin.cpu</a></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><a href="../memory/package-summary.html">net.emustudio.emulib.plugin.memory</a></div>
 <div class="col-last odd-row-color">&nbsp;</div>
@@ -89,17 +85,23 @@ loadScripts(document, 'script');</script>
 </li>
 <li>
 <div id="class-summary">
-<div class="caption"><span>Interfaces</span></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab1" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab1', 2)" class="table-tab">Interfaces</button><button id="class-summary-tab3" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab3', 2)" class="table-tab">Enum Classes</button></div>
+<div id="class-summary.tabpanel" role="tabpanel" aria-labelledby="class-summary-tab0">
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color class-summary class-summary-tab1"><a href="Device.html" title="interface in net.emustudio.emulib.plugin.device">Device</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab1">
-<div class="block">Device plugin root interface.</div>
+<div class="block">Main interface of a device plugin.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext</a>&lt;R,<wbr>W&gt;</div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="DeviceContext.html" title="interface in net.emustudio.emulib.plugin.device">DeviceContext</a>&lt;T&gt;</div>
 <div class="col-last odd-row-color class-summary class-summary-tab1">
-<div class="block">Addressed data exchange with a device.</div>
+<div class="block">Data lines of a device.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab3"><a href="DeviceContext.ReadState.html" title="enum class in net.emustudio.emulib.plugin.device">DeviceContext.ReadState</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab3">
+<div class="block">State of the input of a device.</div>
+</div>
 </div>
 </div>
 </div>

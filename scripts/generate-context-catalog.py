@@ -5,25 +5,28 @@ import argparse
 from collections import defaultdict
 import json
 from pathlib import Path
-import tomllib
+import posixpath
 from zipfile import ZipFile
 
+import yaml
 
-DESCRIPTOR = "META-INF/emustudio/plugin.toml"
+
+DESCRIPTOR = "META-INF/emustudio/plugin.yaml"
 PLUGIN_TYPES = ("compiler", "cpu", "memory", "device")
 PURPOSES = {
     "AbstractTapeContext": "Store and move symbols on the RAM and RASP tapes.",
-    "BrainCPUContext": "Attach a terminal to the BrainDuck CPU.",
-    "Bus8080": "Read Altair front panel bus signals and attach port devices.",
     "ByteMemoryContext": "Read, write, and configure banked byte-addressable memory.",
-    "CPUContext": "Control CPU timing and observe elapsed cycles.",
+    "CPUContext": "Decode instructions and observe passed CPU cycles.",
+    "CompilerContext": "Offer compiled programs to memories and disks which can load them.",
     "Context8080": "Attach devices to 8080-compatible CPU I/O ports and signal interrupts.",
-    "Context8086": "Attach the PC/XT bus and access Intel 8086 or 8088 CPU services.",
+    "Context8086": "Signal interrupts to the Intel 8086 or 8088 CPU and use its services.",
+    "Context8086.Bus": "Connect ports, interrupts, and wait states of a system board to the 8086 or 8088 CPU.",
     "ContextZ80": "Attach Z80 I/O devices and deliver interrupts.",
     "Coprocessor8087": "Dispatch 8087 numeric instructions from the PC/XT bus.",
     "DeviceContext": "Exchange typed data between devices, such as bytes over a serial channel.",
     "DmaContext": "Transfer bytes between an ISA device and memory using a DMA channel.",
     "FloppyContext": "Operate PC diskette drives through the floppy controller.",
+    "FrontPanelBus": "Watch the bus of the 8080 CPU and examine or deposit memory from a front panel.",
     "MemoryContext": "Read and write memory cells and observe changes in memory.",
     "PaperTapeContext": "Operate the Altair paper tape reader and punch.",
     "PcDiskContext": "Operate PC fixed disks and expose the controller's option ROM.",
@@ -34,8 +37,25 @@ PURPOSES = {
     "RaspMemoryContext": "Store Random-Access Stored Program words and labels.",
     "SpeakerContext": "Deliver PC speaker gate and timer signals.",
     "VideoContext": "Access CGA or MDA video memory, ports, and keyboard attachment.",
+    "XtExpansionContext": "Attach a device to I/O ports of the PC/XT expansion bus.",
+    "XtKeyboardContext": "Send key presses to the PC/XT keyboard.",
     "ZxSpectrumBus": "Route ZX Spectrum memory accesses, port I/O, and timing signals.",
 }
+
+
+def class_path(jar, kind):
+    """Return artifacts listed in the manifest Class-Path, which is relative to the JAR."""
+    manifest = (
+        jar.read("META-INF/MANIFEST.MF")
+        .decode("utf-8")
+        .replace("\r\n", "\n")
+        .replace("\n ", "")
+    )
+    for line in manifest.split("\n\n", 1)[0].splitlines():
+        if line.startswith("Class-Path: "):
+            entries = line.split(": ", 1)[1].split()
+            return [posixpath.normpath(f"{kind}/{entry}") for entry in entries]
+    return []
 
 
 def describe_jars(distribution):
@@ -57,25 +77,8 @@ def describe_jars(distribution):
                         definitions[entry[:-6].replace("/", ".")].append(artifact)
                 if DESCRIPTOR not in files:
                     continue
-                manifest = (
-                    jar.read("META-INF/MANIFEST.MF")
-                    .decode("utf-8")
-                    .replace("\r\n", "\n")
-                    .replace("\n ", "")
-                )
-                section = manifest.split("\n\n", 1)[0].splitlines()
-                declared = next(
-                    (
-                        line.split(": ", 1)[1]
-                        for line in section
-                        if line.startswith("Plugin-Dependencies: ")
-                    ),
-                    "",
-                )
-                jars[artifact] = (
-                    tomllib.loads(jar.read(DESCRIPTOR).decode("utf-8")),
-                    declared.split(),
-                )
+                descriptor = yaml.safe_load(jar.read(DESCRIPTOR))
+                jars[artifact] = (descriptor, class_path(jar, kind))
     return jars, definitions
 
 
@@ -83,43 +86,31 @@ def source_type_name(binary_name):
     return binary_name.rsplit(".", 1)[-1].replace("$", ".")
 
 
-def lookup_example(name, required):
-    requirement = required[0] if required else {}
-    port = requirement.get("port")
+def lookup_example(name, cell_type, required):
+    mandatory = [row for row in required if not row.get("optional")]
+    requirement = (mandatory or required or [{}])[0]
+    variable = f"{name}<{source_type_name(cell_type)}>" if cell_type else name
+    arguments = f"{name}.class"
+    if requirement.get("id"):
+        arguments += ', "' + requirement["id"] + '"'
     pool = "applicationApi.getContextPool()"
-    if port is not None:
-        return f'{name} context = {pool}.get(pluginID, {name}.class, "{port}");'
-    if name == "MemoryContext" and requirement.get("cellType"):
-        cell = source_type_name(requirement["cellType"])
-        return (
-            f"MemoryContext<{cell}> context = {pool}.getMemory(pluginID, {cell}.class);"
-        )
-    if (
-        name == "DeviceContext"
-        and requirement.get("readType")
-        and requirement.get("writeType")
-    ):
-        read = source_type_name(requirement["readType"])
-        write = source_type_name(requirement["writeType"])
-        return f"DeviceContext<{read}, {write}> context = {pool}.getDevice(pluginID, {read}.class, {write}.class);"
-    return f"{name} context = {pool}.get(pluginID, {name}.class);"
+    if required and not mandatory:
+        return f"Optional<{variable}> context = {pool}.get({arguments});"
+    return f"{variable} context = {pool}.getOrThrow({arguments});"
 
 
 def catalog(distribution, guide):
     jars, definitions = describe_jars(distribution)
-    contracts = defaultdict(lambda: {"provides": [], "requires": [], "notes": []})
+    contracts = defaultdict(lambda: {"provides": [], "requires": []})
     for artifact, (descriptor, dependencies) in jars.items():
         plugin = {
             "plugin": descriptor["title"],
             "jar": artifact,
-            "guide": descriptor.get("documentationUrl", ""),
             "dependencies": dependencies,
         }
         for direction in ("provides", "requires"):
-            for entry in descriptor.get(direction, []):
-                contracts[entry["interface"]][direction].append(dict(plugin, **entry))
-        for note in descriptor.get("contextNotes", []):
-            contracts[note["interface"]]["notes"].append(dict(plugin, **note))
+            for entry in descriptor.get(direction) or []:
+                contracts[entry["context"]][direction].append(dict(plugin, **entry))
 
     for interface, entries in sorted(
         contracts.items(), key=lambda item: item[0].rsplit(".", 1)[-1].lower()
@@ -146,25 +137,20 @@ def catalog(distribution, guide):
                 + source_path
             )
         if kind in PLUGIN_TYPES:
-            dependency = f"{kind}:{filename.removesuffix('.jar')}"
+            dependency = f":plugins:{kind}:{filename.removesuffix('.jar')}"
 
-        for direction in ("provides", "requires", "notes"):
+        for direction in ("provides", "requires"):
             entries[direction].sort(
-                key=lambda row: (row["plugin"].casefold(), row.get("port", ""))
+                key=lambda row: (row["plugin"].casefold(), row.get("id", ""))
             )
             for row in entries[direction]:
-                row["dependency"] = (
-                    dependency if dependency in row.pop("dependencies") else ""
-                )
-                row.pop("interface")
-        for dependency_row in entries["notes"]:
-            if not dependency_row["guide"]:
-                raise ValueError(
-                    f"Mode-dependent context {interface} requires a plugin guide"
-                )
-        required = entries["requires"] or [
-            row for row in entries["notes"] if row["direction"] == "requires"
-        ]
+                loads = artifact in row.pop("dependencies")
+                row["dependency"] = artifact if loads else ""
+                row.pop("context")
+        rows = entries["requires"] + entries["provides"]
+        cell_types = {row["cellType"] for row in rows if "cellType" in row}
+        # Interfaces of plugins fix their cell type, only those of emuLib are generic.
+        generic = interface.startswith("net.emustudio.emulib.") and len(cell_types) == 1
         yield {
             "name": name,
             "interface": interface,
@@ -174,7 +160,9 @@ def catalog(distribution, guide):
             "jar": artifact,
             "reference": link,
             "dependency": dependency,
-            "example": lookup_example(name, required),
+            "example": lookup_example(
+                name, cell_types.pop() if generic else None, entries["requires"]
+            ),
             **entries,
         }
 

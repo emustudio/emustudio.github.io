@@ -12,10 +12,19 @@ permalink: /spaceinvaders/
 
 # Space Invaders
 
-The `Space Invaders` virtual computer emulates the arcade machine using the [Intel 8080 CPU]({{ site.baseurl }}/altair8800/8080-cpu),
-[byte memory]({{ site.baseurl }}/altair8800/byte-mem), and the [`spaceinvaders-display` device]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display).
-The device provides a 224 by 256 pixel display, keyboard controls, a hardware shift register, and the interrupts
-needed by the game. The bundled `as-8080` assembler also lets you experiment with your own programs.
+The **Space Invaders** virtual computer emulates the arcade machine from 1978. It combines an Intel 8080 CPU at about
+2 MHz with a device that stands for the rest of the cabinet: a 224 × 256 pixel monitor, controls, a hardware shift
+register, and sounds.
+
+The following pages cover three tasks:
+
+- **Play the game.** [Set up the ROMs and start a game]({{ site.baseurl }}/spaceinvaders/software). emuStudio does not
+  include the ROMs or the sound samples.
+- **Write your own program.** Start with the [example that needs no
+  ROMs]({{ site.baseurl }}/spaceinvaders/software#example-draw-and-read-fire), then read how to
+  [program the display]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display#programming-the-display).
+- **Run without windows.** [Automate a program]({{ site.baseurl }}/spaceinvaders/automation) and save its picture and
+  sound to files.
 
 <figure style="max-width: 11rem; margin: 1rem 0;">
   <img src="{{ site.baseurl }}/assets/spaceinvaders/space-invaders-arcade-cabinet.jpg" width="480" height="640"
@@ -28,16 +37,16 @@ needed by the game. The bundled `as-8080` assembler also lets you experiment wit
 
 ## Supported in emuStudio
 
-![Computer schema for Space Invaders]({{ site.baseurl }}/assets/computer-schemas/SpaceInvaders.png)
+![Computer schema for Space Invaders]({{ site.baseurl }}/assets/computer-schemas/SpaceInvaders.png){: style="max-width: 387px; width: 100%; height: auto;" }
 
 The schema shows the compiler, processor, memory, and devices connected in the bundled preset.
 
 | Item | Notes |
 | --- | --- |
-| [`as-8080`]({{ site.baseurl }}/altair8800/as-8080) | Assembles Intel 8080 source into memory. |
-| [`8080-cpu`]({{ site.baseurl }}/altair8800/8080-cpu) | Emulates the Intel 8080, the 8-bit processor used in the Altair 8800. It executes 8080 instructions, handles interrupts and port I/O, and lets you inspect registers and flags, step through code, or adjust the clock speed. |
-| [`byte-mem`]({{ site.baseurl }}/altair8800/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
-| [`spaceinvaders-display`]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display) | Emulates the Space Invaders arcade computer's video, controls, hardware shift register, and sound. It draws the framebuffer from byte memory, sends raster interrupts to the 8080 CPU, and maps keyboard input to the cabinet controls. |
+| [`as-8080`]({{ site.baseurl }}/altair8800/as-8080) | Assembles Intel 8080 source code. Load the compiled program to memory from the compiler output. |
+| [`8080-cpu`]({{ site.baseurl }}/altair8800/8080-cpu) | Emulates the Intel 8080, the 8-bit processor of the arcade board. Inspect registers and flags, step through code, or adjust the clock speed. This computer runs it at 1996.8 kHz. |
+| [`byte-mem`]({{ site.baseurl }}/altair8800/byte-mem) | Holds the game ROMs, the RAM, and the picture. The bundled configuration protects the ROM addresses from writes. |
+| [`spaceinvaders-display`]({{ site.baseurl }}/spaceinvaders/spaceinvaders-display) | Emulates the cabinet. It draws the picture from byte memory, interrupts the CPU twice in each frame, maps the keyboard to the cabinet controls, and plays the sounds. |
 
 ## Original manuals
 

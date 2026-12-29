@@ -56,7 +56,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#isAutomationSupported()" tabindex="0">isAutomationSupported()</a></li>
+<li><a href="#isGuiSupported()" tabindex="0">isGuiSupported()</a></li>
+<li><a href="#showGUI()" tabindex="0">showGUI()</a></li>
 </ol>
 </li>
 </ol>
@@ -75,18 +76,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">Memory</span><span class="extends-implements">
 extends <a href="../Plugin.html" title="interface in net.emustudio.emulib.plugin">Plugin</a></span></div>
-<div class="block">Memory plugin root interface.
-<p>
-Memory can define a "memory context", which can enable additional non-standard functionality, which can be used
-by other plugins.</div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="tag-list">
-<li><a href="MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory"><code>MemoryContext</code></a></li>
-</ul>
-</dd>
-</dl>
+<div class="block">Main interface of a memory plugin. It is used by emuStudio only; other plugins see the <a href="MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory"><code>MemoryContext</code></a>.</div>
 </div>
 </section>
 <section class="summary">
@@ -96,23 +86,28 @@ by other plugins.</div>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#isAutomationSupported()" class="member-name-link">isAutomationSupported</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Determines if this plugin supports emulation automation.</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#isGuiSupported()" class="member-name-link">isGuiSupported</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Tells whether the memory has a window.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#showGUI()" class="member-name-link">showGUI</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Shows the window of the memory, made with <a href="../../ui/GUI.html" title="interface in net.emustudio.emulib.ui"><code>GUI</code></a>.</div>
 </div>
 </div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.emustudio.emulib.plugin.Plugin">Methods inherited from interface&nbsp;<a href="../Plugin.html#method-summary" title="interface in net.emustudio.emulib.plugin">Plugin</a></h3>
-<code><a href="../Plugin.html#destroy()" title="destroy()">destroy</a>, <a href="../Plugin.html#getPluginDescriptor()" title="getPluginDescriptor()">getPluginDescriptor</a>, <a href="../Plugin.html#initialize()" title="initialize()">initialize</a>, <a href="../Plugin.html#isShowSettingsSupported()" title="isShowSettingsSupported()">isShowSettingsSupported</a>, <a href="../Plugin.html#reset()" title="reset()">reset</a>, <a href="../Plugin.html#showSettings(javax.swing.JFrame)" title="showSettings(JFrame)">showSettings</a>, <a href="../Plugin.html#startAutomation()" title="startAutomation()">startAutomation</a>, <a href="../Plugin.html#stopAutomation()" title="stopAutomation()">stopAutomation</a></code></div>
+<code><a href="../Plugin.html#destroy()" title="destroy()">destroy</a>, <a href="../Plugin.html#getDescriptor()" title="getDescriptor()">getDescriptor</a>, <a href="../Plugin.html#initialize()" title="initialize()">initialize</a>, <a href="../Plugin.html#isAutomationSupported()" title="isAutomationSupported()">isAutomationSupported</a>, <a href="../Plugin.html#reset()" title="reset()">reset</a></code></div>
 </section>
 </li>
 </ul>
@@ -125,18 +120,25 @@ by other plugins.</div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="isAutomationSupported()">
-<h3>isAutomationSupported</h3>
+<section class="detail" id="isGuiSupported()">
+<h3>isGuiSupported</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isAutomationSupported</span>()</div>
-<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="../Plugin.html#isAutomationSupported()">Plugin</a></code></span></div>
-<div class="block">Determines if this plugin supports emulation automation.</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">isGuiSupported</span>()</div>
+<div class="block">Tells whether the memory has a window.</div>
 <dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="../Plugin.html#isAutomationSupported()">isAutomationSupported</a></code>&nbsp;in interface&nbsp;<code><a href="../Plugin.html" title="interface in net.emustudio.emulib.plugin">Plugin</a></code></dd>
 <dt>Returns:</dt>
-<dd>true if the plugin supports emulation automation; false otherwise</dd>
+<dd>true if <a href="#showGUI()"><code>showGUI()</code></a> can be called; always the same</dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="showGUI()">
+<h3>showGUI</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">showGUI</span>()</div>
+<div class="block">Shows the window of the memory, made with <a href="../../ui/GUI.html" title="interface in net.emustudio.emulib.ui"><code>GUI</code></a>. If it is already open, it is brought to
+the front. emuStudio calls it when the user asks for it, or at the start of automation with a GUI.</div>
 </div>
 </section>
 </li>

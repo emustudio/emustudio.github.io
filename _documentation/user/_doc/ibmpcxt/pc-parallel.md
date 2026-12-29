@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'PC Parallel Printer'
+title: 'PC parallel printer'
 nav_order: 20
 parent: IBM PC/XT (5160)
 permalink: /ibmpcxt/pc-parallel
@@ -8,20 +8,18 @@ permalink: /ibmpcxt/pc-parallel
 
 {% include analytics.html category="IBMPCXT" %}
 
-# PC Parallel Printer
+# PC parallel printer
 
-PC Parallel Printer emulates the IBM parallel printer ports together with a printer that never runs out of paper.
-It captures every byte that software prints. You can then save the bytes, print them as DOS text on a host printer,
-or send them unchanged to a host print queue.
+PC parallel printer emulates the IBM parallel printer ports together with a printer that never runs out of paper.
+It keeps every byte that software prints. You can then save the bytes, print them as text on a printer of your
+computer, or send them unchanged to a printer that understands their control codes.
 
 ![IBM monochrome display and parallel printer adapter]({{ site.baseurl }}/assets/ibmpcxt/ibm-printer-adapter.jpg)
 
 [Photo by German](https://commons.wikimedia.org/wiki/File:IBM_PC_Original_Monochrome_Display_and_Parallel_Printer_Adapter.jpg){:target="_blank"}, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/){:target="_blank"}.
 
-- Three ports at `3BCh`, `378h`, and `278h`, all enabled in the preset. GLaBIOS names them LPT1, LPT2, and LPT3.
-- Each port keeps up to 16 MiB of captured bytes in memory and can also append them to a capture file.
-- **Print DOS text…** prints the capture as code page 437 text with page breaks; **Send raw bytes…** passes
-  printer control codes to a compatible host queue.
+- Three ports at `3BCh`, `378h`, and `278h`, all installed in the preset. GLaBIOS names them LPT1, LPT2, and LPT3.
+- Each port keeps up to 16 MiB of printed bytes in memory and can also append them to an output file.
 - The printer completes each byte in 15 µs and can raise IRQ 7.
 - There is no paper-out or offline state. The printer reports an error only when its buffer is full.
 
@@ -38,67 +36,82 @@ the result.
    [Run PC DOS 2.00]({{ site.baseurl }}/ibmpcxt/software#boot-pc-dos-from-floppy), and wait for the `A>` prompt.
 2. Type `dir > prn` and press <kbd>Enter</kbd>. DOS prints the listing instead of showing it, and the `A>` prompt
    returns.
-3. Next, on the **Emulator** tab, double-click **PC Parallel Printer** in **Peripheral devices**. The
-   **PC Parallel Printer** window opens with **I/O port** set to **3BCh**. It reports `1040 bytes captured`.
-4. Click **Print DOS text…** to print the listing on a host printer, or **Save capture…** to keep the bytes in a
-   file. The buttons are described in [PC Parallel Printer Window](#pc-parallel-printer-window).
+3. Next, on the **Emulator** tab, double-click **PC parallel printer** in **Peripheral devices**. The
+   **PC parallel printer** window opens with **I/O port** set to **3BCh**. It reports `1040 bytes printed`.
+4. Click **Print text...** to print the listing on a printer, or **Save...** to keep the bytes in a file. The buttons are
+   described in [PC parallel printer window](#pc-parallel-printer-window).
 
-To print a text file, use `copy` instead, for example `copy readme.txt prn`. The bytes go to the same capture.
+To print a text file, use `copy` instead, for example `copy readme.txt prn`. The bytes go to the same port.
 
 {: .note }
 > LPT1 is `3BCh`, not `378h`. During start-up, GLaBIOS probes `3BCh`, `378h`, and `278h` in this order and numbers
 > the ports it finds. Its start-up screen lists them as `LPT [ 03BC 0378 0278 ]`, so `PRN` and `LPT1` use `3BCh`,
-> `LPT2` uses `378h`, and `LPT3` uses `278h`. If you disable `3BCh`, `378h` becomes LPT1.
+> `LPT2` uses `378h`, and `LPT3` uses `278h`. If you turn off `3BCh`, `378h` becomes LPT1.
 
-## Capture to a file
+<span id="capture-to-a-file"></span>
 
-A capture file keeps the printed bytes after the virtual computer closes. Each port can have its own file.
+## Print to a file
 
-1. On the **Emulator** tab, select **PC Parallel Printer** and click **Show settings...**. The settings are described
-   in [Configuration](#configuration).
-2. In the **3BCh** row, type a path in **Capture file** or click **Browse…**. Click **Save**.
-3. Reopen the virtual computer. The file is created if it doesn't exist.
+An output file keeps the printed bytes after the computer closes. Each port can have its own file.
+
+1. Choose **Emulation → Settings...** and select **PC parallel printer**. The dialog is shown in
+   [Configuration](#configuration).
+2. Type a path in **File for bytes printed to port 3BCh** or click **Browse...**. Click **Save**.
+3. Exit emuStudio and open the computer again. emuStudio creates the file if it doesn't exist.
 4. Print from the guest, for example with `dir > prn`. Each printed byte is appended to the file. The window
-   still shows the bytes captured since the computer opened.
+   still shows the bytes printed since the computer opened.
 
-The file is never truncated, so output from earlier sessions stays at its start. Each enabled port needs its own
-file, and the path must be a regular file. Otherwise, the computer doesn't open and reports the problem, for example
-`Each printer port needs its own capture file`.
+emuStudio never empties the file, so output from earlier sessions stays at its start.
+
+If a file can't be used, an error dialog appears when the computer opens. The computer still runs, and the port keeps
+the bytes only in memory. In automation, the run fails instead. These are the usual reasons:
+
+| Message | Solution |
+|:--------|:---------|
+| `output_file_378: Each port needs its own file: ...` | Two ports have the same file. Choose another one. |
+| `output_file_378: Not a regular file: ...` | The path is a directory or a device. Choose a file. |
 
 {: .warning }
-> The in-memory capture holds at most 16 MiB per port, even with a capture file. When it is full, the printer stays
-> busy and reports an error, and the window shows `· Buffer full`. Click **Clear capture…** to free the buffer;
-> the capture file keeps its contents.
+> The memory holds at most 16 MiB per port, even with an output file. When it is full, the printer stays busy and reports
+> an error, and the window shows `, the buffer is full`. Click **Clear** to free the memory; the output file keeps its
+> contents.
 
-## PC Parallel Printer Window
+## PC parallel printer window
 
-The window shows what each port has captured and offers four ways to use the bytes. Open it by double-clicking
-**PC Parallel Printer** on the **Emulator** tab. If all ports are disabled, emuStudio shows
-`All printer ports are disabled.` instead.
+The window shows how much each port has printed and offers four ways to use the bytes. Open it by double-clicking
+**PC parallel printer** on the **Emulator** tab. If no port is installed, the device has no window.
 
-<figure class="guide-screenshot" style="--screenshot-width: 515px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-parallel-window.png" alt="PC Parallel Printer window with I/O port 3BCh, 1040 bytes captured, and the Save capture, Print DOS text, Send raw bytes, and Clear capture buttons">
-  <span class="circle" style="left: 37.9%; top: 24.4%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 26.7%; top: 50%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 13.3%; top: 94.4%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 37%; top: 94.4%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 61.9%; top: 94.4%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 86.5%; top: 94.4%;" aria-hidden="true">6</span>
+<figure class="guide-screenshot" style="--screenshot-width: 438px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-parallel-window.png" alt="PC parallel printer window with I/O port 3BCh, 1040 bytes printed, and the Save, Print text, Send to a printer, and Clear buttons">
+  <span class="circle" style="left: 36%; top: 22.6%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 35%; top: 50%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 10.5%; top: 97%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 32%; top: 97%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 62.5%; top: 97%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 89.5%; top: 97%;" aria-hidden="true">6</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **I/O port**. Select an enabled port. The status and buttons below apply to this port. |
-| <span class="circle">2</span> | **Status**. The number of bytes captured since the computer opened. It updates four times per second. `· Buffer full` or `· Capture file error:` with the reason can follow. |
-| <span class="circle">3</span> | **Save capture…**. Save the captured bytes unchanged to a new file. If the file exists, emuStudio asks before it replaces it. The capture file of a port can't be chosen. |
-| <span class="circle">4</span> | **Print DOS text…**. Open the host print dialog and print the bytes as text in a 10-point fixed-width font. See the list below. |
-| <span class="circle">5</span> | **Send raw bytes…**. Choose a host print queue in **Send raw printer bytes** and send the bytes unchanged. Use this for printer control codes and graphics. |
-| <span class="circle">6</span> | **Clear capture…**. After confirmation, empty the in-memory capture of the selected port. The capture file is not changed. |
+| <span class="circle">1</span> | **I/O port**. Select an installed port. The status and buttons below apply to this port. |
+| <span class="circle">2</span> | **Status**. The number of bytes printed since the computer opened or since the last **Clear**. It updates four times per second. `, the buffer is full` or `, cannot write the output file: ...` can follow. |
+| <span class="circle">3</span> | **Save...**. Save the printed bytes unchanged to a file. You can't choose the output file of a port. |
+| <span class="circle">4</span> | **Print text...**. Open the print dialog of your system and print the bytes as text. See [Print the bytes as text](#print-the-bytes-as-text). |
+| <span class="circle">5</span> | **Send to a printer...**. Choose a printer and send the bytes unchanged. See [Send the bytes to a printer](#send-the-bytes-to-a-printer). |
+| <span class="circle">6</span> | **Clear**. After confirmation, remove the bytes of the selected port from memory. The output file doesn't change. |
 
-The four buttons are available only when the selected port has captured bytes and no print job is running.
+The four buttons work only when the selected port has printed bytes and no print job is running.
 
-**Print DOS text…** converts the bytes as follows:
+{: .tip }
+> Click **Clear** before you print a new document. The buttons always use all bytes of the port.
+
+Two buttons print on a real printer: **Print text...** and **Send to a printer...**. The first one suits plain text on any
+printer. The second one suits output with control codes or graphics on a printer that understands them.
+
+### Print the bytes as text
+
+**Print text...** prints the bytes in a 10-point fixed-width font. It converts them as follows:
 
 - Characters are decoded as code page 437, so box-drawing characters print correctly.
 - CR, LF, and CR LF end a line. Lines longer than the page width wrap.
@@ -106,12 +119,14 @@ The four buttons are available only when the selected port has captured bytes an
 - Tab (`09h`) moves to the next multiple of 8 columns.
 - Other control codes, including printer escape sequences, are dropped.
 
-**Send raw bytes…** lists every host print queue on hosts with CUPS, such as Linux and macOS, and submits the job with
-`lp -o raw`. On Windows, it lists only the queues that accept raw data. If no queue qualifies, emuStudio reports
-`No system print queue accepts raw bytes.` After a successful job, it reports `Bytes submitted to` and the queue name.
+If your system has no printer, emuStudio shows `This computer has no printer.`
 
-{: .tip }
-> Clear the capture before you print a new document. The buttons always use all bytes captured for the port.
+### Send the bytes to a printer
+
+**Send to a printer...** sends the original bytes, including control codes. Select the printer in the **Printer** list of the
+**Print** dialog. On systems with CUPS, such as Linux and macOS, the list has all printers, and emuStudio submits the job
+with `lp -o raw`. On Windows, it has only the printers that accept raw data. If there is none, emuStudio shows
+`This computer has no printer which accepts the original bytes.`
 
 ## Programming reference
 
@@ -157,11 +172,11 @@ Each printed byte follows the same sequence.
 1. The program writes the byte to the data register.
 2. It sets control bit 0 and then clears it. The printer stores the byte and turns BUSY on.
 3. After 5 µs, the acknowledge pulse starts, and status bit 6 drops to 0. With control bit 4 set, the port raises
-   IRQ 7 (interrupt vector `0Fh`) through the [PC Interrupt Controller]({{ site.baseurl }}/ibmpcxt/pc-pic).
+   IRQ 7 (interrupt vector `0Fh`) through the [8259A PIC]({{ site.baseurl }}/ibmpcxt/pc-pic).
 4. After 10 more µs, BUSY and ACK end. Status bit 7 returns to 1, and the printer accepts the next byte.
 
 The whole cycle takes 15 µs, about 72 cycles of the 4.77 MHz CPU. All three ports share IRQ 7. A reset doesn't
-clear the capture.
+remove the printed bytes.
 
 ### Print text on LPT1
 
@@ -204,33 +219,47 @@ done:
 message db 'Hello, printer!', 0Dh, 0Ah, 0Ch, 0
 ```
 
-The **PC Parallel Printer** window then reports `18 bytes captured` for **3BCh**. With a capture file set, each run
+The **PC parallel printer** window then reports `18 bytes printed` for **3BCh**. With an output file set, each run
 appends the same 18 bytes to it.
 
 ## Configuration
 
-The settings choose the enabled ports and their capture files. On the **Emulator** tab, select
-**PC Parallel Printer** and click **Show settings...**.
+The settings choose the installed ports and their output files. To change them, choose **Emulation → Settings...** and
+select **PC parallel printer**. The changes take effect when you open the computer next time.
 
-<figure class="guide-screenshot" style="--screenshot-width: 439px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-parallel-settings.png" alt="PC Parallel Printer settings with ports 3BCh, 378h, and 278h enabled, empty capture file fields with Browse buttons, and Cancel and Save buttons">
-  <span class="circle" style="left: 17.2%; top: 24.3%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 70.6%; top: 24.6%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 59.8%; top: 87.3%;" aria-hidden="true">3</span>
+<figure class="guide-screenshot" style="--screenshot-width: 737px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-parallel-settings.png" alt="Settings dialog with PC parallel printer selected. The printer ports 3BCh, 378h, and 278h are installed, and their output file fields are empty.">
+  <span class="circle" style="left: 24.6%; top: 50.6%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 63.5%; top: 19.7%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 75%; top: 30%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 76%; top: 95.8%;" aria-hidden="true">4</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **Enabled port**. Clear a check box to remove the port. The BIOS then doesn't find it, and the remaining ports move up to lower LPT numbers. |
-| <span class="circle">2</span> | **Capture file**. The file that collects the bytes printed on this port. **Browse…** opens a file chooser. Empty means memory only. |
-| <span class="circle">3</span> | **Cancel** and **Save**. **Save** stores the settings. As the dialog note says, bytes are appended and changes apply after the computer is reopened. |
+| <span class="circle">1</span> | **Plugin**. Select **PC parallel printer** under **Devices**. |
+| <span class="circle">2</span> | **Printer port 3BCh is installed**. Clear it to remove the port. The BIOS then doesn't find it, and the remaining ports move up to lower LPT numbers. Ports 378h and 278h have the same option. |
+| <span class="circle">3</span> | **File for bytes printed to port 3BCh**. Printed bytes are appended to this file. An empty field keeps them only in memory. Ports 378h and 278h have the same field. |
+| <span class="circle">4</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
 
-| Setting | Default | Description |
-|:--------|:--------|:------------|
-| `enabled3bc` | `true` | Enables the port at `3BCh`. |
-| `enabled378` | `true` | Enables the port at `378h`. |
-| `enabled278` | `true` | Enables the port at `278h`. |
-| `captureFile3bc` | `""` | Capture file for `3BCh`. Bytes are appended. |
-| `captureFile378` | `""` | Capture file for `378h`. Bytes are appended. |
-| `captureFile278` | `""` | Capture file for `278h`. Bytes are appended. |
+### Edit the configuration file
+
+The same settings are in the `settings` table of the `pc-parallel` device in `config/IBMPCXT5160.toml`. Close the computer
+before you edit the file. This example leaves only LPT1 and appends its output to a file:
+
+```toml
+[DEVICE.settings]
+enabled_3bc = true
+enabled_378 = false
+enabled_278 = false
+output_file_3bc = "printer.txt"
+```
+
+| Setting | Default | Valid values | Description |
+|:--------|:--------|:-------------|:------------|
+| `enabled_3bc`, `enabled_378`, `enabled_278` | `true` | `true`, `false` | Installs the port at `3BCh`, `378h`, or `278h`. |
+| `output_file_3bc`, `output_file_378`, `output_file_278` | None | Path to a file | File for bytes printed to the port. Bytes are appended. |
+
+Relative paths start in the current directory. In automation, set the same names with `--set`, for example
+`--set 'device:pc-parallel.output_file_3bc="printer.txt"'`.

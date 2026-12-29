@@ -44,17 +44,15 @@ Each computer configuration is stored in its own computer config file in `config
 [Open virtual computer dialog]({{ site.baseurl }}/application/opening-computer) or the
 [schema editor]({{ site.baseurl }}/application/computer-schema).
 
-Computer config files also store watch expressions, breakpoints, and user annotations in `[debugger]`. Copy the
-computer config file to carry these settings to another installation. See
-[Debugger inspection]({{ '/application/debugger-analysis#keep-debugger-settings-with-the-computer' | relative_url }})
-to learn which controls update them.
+Computer config files do not store watches, breakpoints, or annotations. Save annotations to a separate file to use them
+again. See [Save annotations to a file]({{ '/application/debugger-analysis#save-annotations-to-a-file' | relative_url }}).
 
 ## Application settings
 
 | Application setting | Possible values | Default value | Description |
 |---|---|---|---|
 | `useSchemaGrid` | `true` / `false` | `true` | Show the grid and snap placement and movement to it in the schema editor. |
-| `schemaGridGap` | positive integer | `20` | Grid spacing in pixels; the editor's slider offers values from `5` to `100`. |
+| `schemaGridGap` | positive integer | `20` | Grid spacing in pixels; the editor's **Grid spacing** field offers values from `5` to `250`. |
 | `theme` | `"LIGHT"`, `"DARK"` | `"LIGHT"` | Set from [**View → Theme**]({{ '/application/main-window#change-the-theme' | relative_url }}). Unsupported values use `"LIGHT"`. |
 
 ### Source editor preferences

@@ -10,14 +10,15 @@ permalink: /brainduck/compiler
 
 # Compiler "brainc-brainduck"
 
-Compile a brainfuck source file to load it into BrainDuck or produce a binary from the command line. The compiler also provides syntax highlighting in emuStudio.
+Compile brainfuck source into a program that the BrainDuck CPU can run. You can compile in emuStudio, where the source
+editor also highlights the syntax, or from the command line.
 
-The BrainDuck compiler translates brainfuck source into machine code for the BrainDuck CPU. It also supplies tokens
-for syntax highlighting in the source editor.
+In emuStudio, click **Save & Compile source file**. The compiler saves the program beside the source as a `.hex` file in
+[Intel HEX][intelhex]{:target="_blank"} format and reports its size. To run it,
+[load the program and reset the CPU]({{ site.baseurl }}/brainduck/cpu#run-a-program).
 
-Click **Save & Compile source file** to compile the current program. The compiler saves the result beside the source
-as a `.hex` file in [Intel HEX][intelhex]{:target="_blank"} format. Click **Load to memory** to clear memory, load the
-program, and reset the CPU.
+This page first shows how to run the compiler from the command line. It then describes the language and the rules that
+brainfuck leaves to the implementation.
 
 ## Original manuals
 
@@ -33,102 +34,121 @@ From the emuStudio installation directory, compile a source file without startin
 bin/brainc-brainduck --output program.hex program.b
 ```
 
-On Windows, use `bin\brainc-brainduck.bat`. Options are `--output`/`-o`, `--help`/`-h`, and
-`--version`/`-v`, before the input filename. Without `--output`, the result uses the input filename with a `.hex`
-extension. To compile and run, use [BrainDuck automation]({{ site.baseurl }}/brainduck/automation).
+On Windows, use `bin\brainc-brainduck.bat`. Options are `--output`/`-o`, `--help`/`-h`, and `--version`/`-v`; write them
+before the input filename. Without `--output`, the compiler uses the input filename with the `.hex` extension.
+
+After a successful run, the compiler prints the number of instructions and the address where the data start:
+
+{:.code-example}
+```
+The program has 366 instructions; the data start at 367
+```
+
+The command returns `0` after a successful run, and `1` if the input file is missing. To compile and run in one command, use
+[BrainDuck automation]({{ site.baseurl }}/brainduck/automation).
 
 ## Language
 
+A BrainDuck program is a sequence of one-character instructions that work with one data pointer, `P`. The following sections
+describe the instructions first, then the rules for comments, brackets, memory, and input.
+
 ### Language Syntax
+
+The following program computes 3 × 2 and writes the byte 6:
 
 ```text
 +++[>++<-]>.
 ```
 
-The language of BrainDuck compiler is almost identical to the original brainfuck. However, brainfuck interpreter is not
-specified well-enough, so there are open questions on how to treat with some special situations, which are described
-below.
-
-The eight brainfuck instructions are supported, plus `;` as an explicit halt instruction. They are best described when they are compared with C language
-equivalent. Brainfuck uses only a single data pointer called `P`, pointing to bounded memory. The boundary is specified
-in the shared `byte-mem` plugin.
-
-{: .note}
-> BrainDuck architecture conforms to the true von-Neumann model, instead of classic Harvard-style interpreters. It
-> means that program memory and data memory are not separated. The data pointer is therefore not initialized to 0 as
-> programmers might expect and potentially there can be written brainfuck programs with self-modifications.
+BrainDuck supports the eight brainfuck instructions and `;`, which stops the program. The table compares them with C:
 
 |---
 |Brainfuck instruction | C language equivalent
 |-|-
-| `>`                    | `P++`
-| `<`                    | `P--`
-| `+`                    | `++*P`
-| `-`                    | `--*P`
-| `,`                    | `*P = getchar()`
+| `>`                    | `P++;`
+| `<`                    | `P--;`
+| `+`                    | `++*P;`
+| `-`                    | `--*P;`
+| `,`                    | `*P = getchar();`
 | `.`                    | `putchar(*P);`
 | `[`                    | `while (*P) {`
 | `]`                    | `}`
+| `;`                    | `exit(0);`
 |---
 
-The compiler is supplied with many example programs written in brainfuck.
+The compiler adds a halt instruction after the last one, so a program needs `;` only to stop earlier.
+
+{: .note}
+> The program and its data share one memory. `P` therefore starts at the first cell **after the program**, not at address 0.
+> A program that moves `P` to the left of this cell can read and change its own instructions.
 
 ### Additional details
 
-Brainfuck leaves some behavior up to the implementation. The following sections describe BrainDuck’s rules for
-comments, memory, and I/O.
+Brainfuck leaves some behavior to the implementation. The following sections describe BrainDuck’s rules for comments,
+brackets, cells, memory, line ends, and the end of input.
 
 #### Comments
 
-The compiler considers a comment being everything that is not a brainfuck instruction. From the first occurrence of the
-unknown character, everything to the end of the line is treated as a comment. Exceptions are whitespaces, tabulators,
-and newlines. This practically means that it is impossible to write brainfuck program with syntax errors.
-Bracket pairing is a separate runtime concern: the compiler does not check that each `[` has a matching `]`.
-
-In the following example, everything starting with `#` is treated as a comment, up to the end of the line.
+Any character other than an instruction or whitespace starts a comment, which continues to the end of the line:
 
     ++++[-] # Useless program in brainfuck. [-] clears the content of the memory cell.
 
+Here, the compiler ignores everything from `#`, including the second `[-]`.
+
+{: .warning}
+Programs from other sources often have comments in brackets, `[like this]`, or start a comment with a comma or a full stop.
+BrainDuck compiles these characters as instructions. Remove them, or put `#` before them.
+
+#### Brackets
+
+The compiler does not check that each `[` has a matching `]`. The following program compiles, but fails when it runs:
+
+```text
+[+
+```
+
+The first cell is 0, so `[` must jump behind the matching `]`, which does not exist. The CPU stops with an unknown
+instruction error. If the jump is never needed, the program continues without an error.
+
 #### Cell size
 
-The example subtracts one from a zero cell. It wraps to byte 255 and writes that byte.
+A memory cell is one byte. The example subtracts 1 from a cell with 0, which wraps to 255, and writes that byte:
 
 ```text
 -.
 ```
 
-A memory cell has 8-bits (cells are bytes).
-
 #### Memory size
 
-The example moves to the next cell, increments it, and returns to the starting cell.
+The bundled BrainDuck computer has 65,536 bytes for the program and its data. The example moves to the next cell, increments
+it, and returns:
 
 ```text
 >+<
 ```
 
-Memory size is configurable in `byte-mem`. The bundled BrainDuck computer uses 65536 bytes.
+A program that moves `P` below address 0 or beyond the end of memory stops with an address error. To use a larger memory,
+change the [size of `byte-mem`]({{ site.baseurl }}/brainduck/byte-mem#configuration).
 
 #### End-of-line code
 
-File input with one line feed makes this example write byte 10.
+The end of a line is one line feed (ASCII 10). If you press <kbd>Enter</kbd>, the example reads and writes byte 10:
 
 ```text
 ,.
 ```
 
-The `vt100-terminal` plugin uses line feed (ASCII 10) as the end-of-line character.
+Files are read without conversion. A file with Windows line ends supplies two bytes, 13 and 10.
 
 #### End-of-file behavior
 
-With a one-byte input file, the example waits at the second comma.
+When the input has ended, `,` stores 0. The following program copies its input and stops at the end:
 
 ```text
-,,.
+,[.,]
 ```
 
-The file keyboard queues the bytes in the input file and does not append an EOF byte. Once the queue is exhausted,
-a BrainDuck input instruction waits for another byte. A missing file behaves the same way. For unattended programs
-that may request too much input, use automation with `--waitmax`.
+The input ends after the last byte of an [input file or a pipe]({{ site.baseurl }}/brainduck/automation#supply-the-input).
+In the terminal window, press <kbd>Ctrl</kbd>+<kbd>D</kbd> to end it. Until then, `,` waits for a key.
 
 [intelhex]: http://en.wikipedia.org/wiki/Intel_HEX

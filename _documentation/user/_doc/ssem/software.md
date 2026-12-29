@@ -18,11 +18,11 @@ Run reconstructions of the Manchester Baby’s original programs or try a modern
 
 <div data-software-guide markdown="1">
   <div class="software-picker">
-    <label for="software-category">Select category</label>
+    <label for="software-category">Category</label>
     <select id="software-category">
       <option value="">Select category</option>
     </select>
-    <label for="software-entry">Select software</label>
+    <label for="software-entry">Software</label>
     <select id="software-entry">
       <option value="">Select software</option>
     </select>
@@ -36,13 +36,14 @@ The bundled display program animates letters in the Manchester Baby’s store.
 
 ![Store display in emuStudio]({{ site.baseurl }}/assets/ssem/ssem-display.png)
 
-The assembler writes words directly into the 32-word store. The CRT shows those words as light and dark bits.
+The assembler writes words directly into the 32-word store. The CRT display shows those words as light and dark bits.
 
 1. Open **SSEM (Baby)** from the computer chooser.
 1. Open `examples/ssem/ssem.ssem` in the source editor and click **Save & Compile source file**.
-1. Click **Load to memory**.
-1. Open **SSEM CRT** under peripheral devices.
-1. Click **Run** and watch the letters change on the CRT.
+1. Click **Load to memory** in the compiler output.
+1. Switch to **Emulator** and click **Reset emulation**.
+1. Select **SSEM CRT display** in **Peripheral devices** and click **Show device...**.
+1. Click **Run emulation**. The letters “SSEM” move across the lower part of the display.
 
 </article>
 
@@ -57,13 +58,16 @@ The assembler writes words directly into the 32-word store. The CRT shows those 
 
 1. Open the **SSEM (Baby)** virtual computer.
 2. Open a `.ssem` file from `examples/ssem/` in your emuStudio installation.
-3. Click **Save & Compile source file**, then **Load to memory**. emuStudio loads the program into memory and resets
-   the CPU.
-4. Switch to **Emulator** and use **Step forward** to follow individual instructions, or **Run** to execute continuously.
-5. Inspect numerical results in the [memory window]({{ site.baseurl }}/ssem/ssem-mem). For graphical examples, open the
-   `ssem-display` device window.
+3. Click **Save & Compile source file**. The compiler output reports the line where the program starts.
+4. Click **Load to memory**. The program replaces the contents of the store.
+5. Switch to **Emulator** and click **Reset emulation**. The CPU moves to the start of the program.
+6. Use **Step forward** to follow individual instructions, or **Run emulation** to execute continuously.
+7. Inspect numerical results in the [memory window]({{ site.baseurl }}/ssem/ssem-mem). For graphical examples, open the
+   [display]({{ site.baseurl }}/ssem/ssem-display#open-the-display).
 
-Recompile before a fresh run: many examples change their own instructions or overwrite their input data.
+{: .note}
+**Reset emulation** keeps the store. Many examples change their own instructions or overwrite their input data, so click
+**Load to memory** again before a fresh run.
 
 The [bundled source directory][examples]{:target="_blank"} includes these programs. Each source file describes its inputs,
 results, and any timing settings.
@@ -72,19 +76,31 @@ results, and any timing settings.
 |:--|:--|
 | `addition.ssem` | Add two numbers and read the sum in line 31. A good first program to single-step. |
 | `dec-till-negative.ssem` | Follow a countdown loop using a conditional skip and an indirect jump. |
-| `highest-factor.ssem` | Explore a reconstruction of an early factor-finding program. |
-| `highest-common-factor.ssem` | Find the highest common factor of two integers. |
-| `bcs-division.ssem` | Perform integer division; lines 30 and 31 hold the quotient and remainder. |
-| `square-root.ssem` | Approximate a square root by subtracting successive odd numbers. |
-| `primegen.ssem` | Study a prime-number generator that uses self-modifying code. |
+| `highest-factor.ssem` | Explore a reconstruction of the first stored program. Line 27 holds the highest factor. [Correct it first](#correct-the-jump-constants). |
+| `highest-common-factor.ssem` | Find the highest common factor of two integers in line 30. If line 31 holds 1, they have no common factor. [Correct it first](#correct-the-jump-constants). |
+| `bcs-division.ssem` | Perform integer division. Lines 30 and 31 hold the quotient and remainder. |
+| `square-root.ssem` | Calculate a square root, rounded up, by subtracting successive odd numbers. Line 31 holds the result. [Correct it first](#correct-the-jump-constants). |
+| `primegen.ssem` | Generate the next prime number in line 21. Reset and run again, without loading, to get the following one. |
 | `parabola.ssem` | Plot a curve in the unused bits of instruction words. |
 | `medclock.ssem`, `noodle-timer.ssem` | Explore a clock and a timer. Their timing depends on execution speed. |
 | `ssem.ssem`, `the-fraj.ssem`, `nightmare.ssem` | Watch text and picture animations in the store display. |
 | `virpet.ssem` | Keep a virtual pet fed by changing its food supply in memory. |
 
+### Correct the jump constants
+
+Three bundled programs contain a jump constant that is one too high, so each loop skips an instruction and the result is
+wrong. `JMP` reads its target from a store line and execution continues on the line **after** it. Change the constant
+before you compile:
+
+| Program | Replace | With | Result for the bundled input |
+|:--|:--|:--|:--|
+| `highest-factor.ssem` | `22 NUM 5` | `22 NUM 4` | 7 is the highest factor of 35 |
+| `highest-common-factor.ssem` | `00 NUM 1` | `00 NUM 0` | 1 in line 31: no common factor |
+| `square-root.ssem` | `26 NUM 5` | `26 NUM 4` | 32 is the square root of 1000, rounded up |
+
 ### First program: add two numbers
 
-Save this as `addition.ssem`, then compile and run it:
+Save this as `addition.ssem`, then compile, load, reset, and run it:
 
 ```text
 00 START
@@ -101,7 +117,7 @@ Save this as `addition.ssem`, then compile and run it:
 ```
 
 When the CPU stops, the accumulator and memory line **31** contain **8**. Change the values on lines 29 and 30,
-recompile, and run again. SSEM has no addition instruction, so the program forms a negative sum and negates it.
+then compile, load, reset, and run again. SSEM has no addition instruction, so the program forms a negative sum and negates it.
 See the [assembler guide]({{ site.baseurl }}/ssem/as-ssem) for the instruction set and source syntax.
 
 ### Store display example

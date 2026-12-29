@@ -33,7 +33,7 @@ screenshots:
       <p class="lead">
       Write a program in <a href="/documentation/user/application/source-editing">Source code editor</a>.
       When the computer has a compiler, use <strong>Save &amp; Compile source file</strong> to assemble
-      it and load the output into memory.
+      it, then <strong>Load to memory</strong> to copy the program into the memory of the computer.
       </p>'
   }
   - {
@@ -61,7 +61,7 @@ screenshots:
       have custom capabilities, for trying to mimic the behavior of a real-world.
       </p>
       <p class="lead">
-      Take an example - <a href="/documentation/user/altair8800/88-dcdd">88-DCDD device</a> in MITS Altair8800 computer.
+      Take an example - <a href="/documentation/user/altair8800/88-floppy">88-floppy device</a> in MITS Altair8800 computer.
       This device can be used for loading disk images containing files of some original vintage software.
       </p>'
   }

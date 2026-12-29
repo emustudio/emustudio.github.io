@@ -10,9 +10,11 @@ permalink: /altair8800/vt100-terminal
 
 # VT100 Terminal for Altair8800
 
-The `vt100-terminal` device emulates the DEC VT100, a video terminal introduced by Digital Equipment Corporation
-in 1978. It was one of the first terminals to support ANSI escape codes, and it became so widespread that its
-control sequences turned into a de facto standard. Modern terminal emulators, such as xterm, still build on them.
+The `vt100-terminal` plugin emulates the DEC VT100, a video terminal that Digital Equipment Corporation introduced in 1978.
+This page describes the device window, connection to the Altair, programming examples, and the settings.
+
+The VT100 was one of the first terminals with ANSI escape codes. It became so popular that its codes are now a standard:
+terminal programs such as xterm still use them.
 
 Compared with the [ADM-3A]({{ site.baseurl }}/altair8800/adm3a-terminal), the VT100 offers:
 
@@ -21,7 +23,8 @@ Compared with the [ADM-3A]({{ site.baseurl }}/altair8800/adm3a-terminal), the VT
 - **Screen control** - richer cursor movement and screen-clearing sequences.
 
 Choose the VT100 for software that uses ANSI escape codes, such as some CP/M programs or your own applications.
-Choose the ADM-3A for software written for that terminal.
+Choose the ADM-3A for software written for that terminal. Many CP/M programs let you select the terminal in their
+installation program.
 
 {: .note }
 The original VT100 had no color support. emuStudio adds colors and some newer attributes, such as italic and
@@ -30,52 +33,62 @@ strikethrough, from later ANSI-compatible terminals.
 For the full reference of supported control codes, escape sequences, SGR attributes, and the color palette, see the
 [VT100 terminal guide]({{ site.baseurl }}/brainduck/terminal).
 
-![VT100-terminal]({{ site.baseurl }}/assets/brainduck/DEC_VT100_terminal.jpg)
+![DEC VT100 terminal with a keyboard]({{ site.baseurl }}/assets/brainduck/DEC_VT100_terminal.jpg)
 
-[Original photograph and license](https://commons.wikimedia.org/wiki/File:DEC_VT100_terminal.jpg).
+*DEC VT100 terminal. [Original photograph and license](https://commons.wikimedia.org/wiki/File:DEC_VT100_terminal.jpg){:target="_blank"}.*
 
 ## Original manuals
 
-- [DEC VT100 user and technical documentation](https://vt100.net/)
+- [DEC VT100 user and technical documentation](https://vt100.net/){:target="_blank"}
 
 ## VT100 Window
 
-On the **Emulator** tab, double-click `vt100-terminal` in the device list.
+On the **Emulator** tab, select **VT100 terminal** in **Peripheral devices** and click **Show device...**.
 
-![VT100-terminal window]({{ site.baseurl }}/assets/brainduck/vt100-terminal.png){: style="max-width: 900px; width: 100%; height: auto;" }
+![VT100 terminal window with the CP/M directory on the screen and the status bar below it]({{ site.baseurl }}/assets/altair8800/vt100-terminal.png){: style="max-width: 748px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Terminal display**. Read the Altair’s output and type input when prompted. |
-| <span class="circle">2</span> | **Input indicator**. Turns red when a computer such as BrainDuck waits for terminal input. |
-| <span class="circle">3</span> | **ASCII input**. Enter space-separated byte values instead of typing characters. |
+| <span class="circle">1</span> | **Screen**. Read the output of the Altair and type the input. |
+| <span class="circle">2</span> | **Waiting for input**. The lamp is green when the program waits for a key. |
+| <span class="circle">3</span> | **ASCII codes**. Send characters by their codes. Separate the codes with spaces, for example `27 0x5B`. |
+| <span class="circle">4</span> | **End input**. Tell the program that no more input comes. The input stays ended until reset. |
+| <span class="circle">5</span> | **Clear screen**. Erase the screen. The program and the output file do not change. |
+| <span class="circle">6</span> | **Always on top**. Keep the window above the other windows. |
 
-Focus the terminal and type when the Altair program prompts for input. The [88-SIO board]({{ site.baseurl }}/altair8800/88-sio)
-passes keystrokes to the Altair and sends the program’s output back to the terminal. Click **ASC** to enter a sequence
-of space-separated ASCII values.
+Click the screen and type when the program waits for input. A key alone does not change the screen. The program must send
+the character back through the [88-SIO board]({{ site.baseurl }}/altair8800/88-sio). For keys that send control codes, see
+[Type the input]({{ site.baseurl }}/brainduck/terminal#type-the-input).
 
-While its window is visible, the display repaints at approximately 60 Hz with double-buffering to avoid flicker.
-A block cursor tracks the current write position.
+{: .tip}
+The <kbd>Enter</kbd> key sends a line feed (`0Ah`), while the ADM-3A sends a carriage return (`0Dh`). CP/M accepts both.
+If a program ignores <kbd>Enter</kbd>, for example Microsoft BASIC, set **Enter key** to `CR` in the
+[settings](#configuration), or press <kbd>Ctrl</kbd>+<kbd>M</kbd>.
 
 ## Connect to an Altair8800
 
-Connect `vt100-terminal` to the [88-SIO serial board]({{ site.baseurl }}/altair8800/88-sio). In a computer configuration
-that uses an ADM-3A, replace `adm3A-terminal` with `vt100-terminal` and connect it to `88-sio`.
+The bundled Altair computers have the ADM-3A terminal. To use the VT100 instead:
 
-![Computer schema of MITS Altair8800 with a VT100 terminal connected to 88-SIO]({{ site.baseurl }}/assets/altair8800/altair-vt100-schema.png?capture=2){:style="max-width:471px; width:100%"}
+1. Open the [computer schema]({{ site.baseurl }}/application/computer-schema) of the Altair.
+2. Delete `adm3A-terminal` and add `vt100-terminal`.
+3. Connect it to `88-sio`, as the following image shows, and save the schema.
+4. Open the computer. **Peripheral devices** now lists **VT100 terminal**.
+
+![Computer schema of MITS Altair8800 with a VT100 terminal connected to 88-SIO]({{ site.baseurl }}/assets/altair8800/altair-vt100-schema.png?capture=2){: style="max-width: 544px; width: 100%; height: auto;" }
 
 ## Altair8800 programming examples
 
-When using the VT100 terminal with Altair8800, ANSI escape sequences are sent as raw bytes through the 88-SIO data
-port (default `0x11`). An escape sequence typically starts with the ESC character (ASCII `0x1B`, decimal `27`), followed
-by `[` (ASCII `0x5B`, decimal `91`), then parameters and a final command character.
+To change colors or move the cursor, a program sends an escape sequence through the data port of the 88-SIO, `11h`. The
+sequence starts with the `ESC` character (`27`) and `[`, continues with numbers, and ends with a letter that selects the
+command. For example, `ESC[31m` turns the text red.
 
-The following examples are written in the `as-8080` assembler.
+The following examples start with colors and text attributes, then clear the screen and move the cursor. They are written
+for the [Intel 8080 assembler]({{ site.baseurl }}/altair8800/as-8080).
 
-### Utility: print procedure
+### Print procedure
 
-Each example includes this procedure for printing a null-terminated string.
+Each example contains this procedure, which prints a text that ends with a zero.
 
 {:.code-example}
 ```
@@ -92,7 +105,7 @@ print:
 
 ### Example 1: Red text
 
-This example prints "Hello!" in red on the default (black) background, and resets attributes afterwards.
+This example prints "Hello!" in red and then resets the attributes.
 
 {:.code-example}
 ```
@@ -115,6 +128,8 @@ print:
 
 ### Example 2: Green text on white background
 
+One sequence can set more attributes. Separate their numbers with a semicolon.
+
 {:.code-example}
 ```
     lxi sp, 0FF00h ; stack in writable memory
@@ -135,6 +150,8 @@ print:
 ```
 
 ### Example 3: Bold and underlined text
+
+Text attributes work the same way as colors.
 
 {:.code-example}
 ```
@@ -230,6 +247,8 @@ print:
 
 ### Example 6: Inverse video and strikethrough
 
+This example prints two lines with less common attributes.
+
 {:.code-example}
 ```
     lxi sp, 0FF00h ; stack in writable memory
@@ -258,29 +277,32 @@ print:
 
 ## Configuration
 
-Select `vt100-terminal` in the device list and click **Show settings…**.
+Choose **Emulation → Settings...** and select **VT100 terminal**. The changes take effect when you open the computer next
+time.
 
-![VT100-terminal settings]({{ site.baseurl }}/assets/brainduck/vt100-terminal-settings.png){: style="max-width: 394px; width: 100%; height: auto;" }
+![Settings dialog with VT100 terminal selected, showing the input file, output file, screen size, Enter key and window title]({{ site.baseurl }}/assets/altair8800/vt100-terminal-settings.png){: style="max-width: 737px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Columns**. Set the number of character columns. |
-| <span class="circle">2</span> | **Default columns**. Restore the standard width. |
-| <span class="circle">3</span> | **Rows**. Set the number of character rows. |
-| <span class="circle">4</span> | **Default rows**. Restore the standard height. |
-| <span class="circle">5</span> | **Input file**. Supply input for headless automation. |
-| <span class="circle">6</span> | **Browse input**. Choose the input file. |
-| <span class="circle">7</span> | **Output file**. Save output during headless automation. |
-| <span class="circle">8</span> | **Browse output**. Choose the output file. |
-| <span class="circle">9</span> | **Input delay**. Set the delay between bytes read from the input file. |
-| <span class="circle">10</span> | **Save**. Apply and save the terminal settings. |
+| <span class="circle">1</span> | **Plugin**. Select **VT100 terminal** under **Devices**. |
+| <span class="circle">2</span> | **Input file**. Read the input from a file instead of the keyboard. Keep `-` to use the keyboard. |
+| <span class="circle">3</span> | **Output file**. Save a copy of the output to a file. Keep `-` to use only the screen. |
+| <span class="circle">4</span> | **Columns**. Set the number of characters in a row. |
+| <span class="circle">5</span> | **Rows**. Set the number of rows. |
+| <span class="circle">6</span> | **Enter key**. Choose the code that the <kbd>Enter</kbd> key sends. A real VT100 sends `CR`. |
+| <span class="circle">7</span> | **Window title**. Give the window a name, for example if the computer has more terminals. |
+| <span class="circle">8</span> | **Save**. Save the settings to the computer configuration file. |
+
+### Configuration file
+
+The same settings are in the `settings` table of the device in the computer configuration file.
 
 | Setting | Default | Description |
 | --- | --- | --- |
+| `input_file` | `"-"` | Path to a file with the input. `"-"` means the console in automation, otherwise the keyboard. `""` means no input in automation. |
+| `output_file` | `"-"` | Path to a file for a copy of the output. `"-"` means the console in automation, otherwise only the screen. `""` means no output in automation. |
 | `columns` | `80` | Number of character columns. Use a positive integer. |
-| `inputFileName` | `"vt100-terminal.in"` | Path to the file supplying bytes in headless mode. |
-| `inputReadDelayMillis` | `0` | Delay between input bytes in milliseconds. Use a nonnegative integer. |
-| `outputFileName` | `"vt100-terminal.out"` | Path to the file receiving output in headless mode. Use a different path from the input file. |
 | `rows` | `24` | Number of character rows. Use a positive integer. |
-| `windowTitle` | `""` | Custom title for the terminal window. Leave empty to display **VT100 Terminal**. |
+| `enter_key` | `"LF"` | Character that the <kbd>Enter</kbd> key sends: `"LF"` or `"CR"`. |
+| `window_title` | (empty) | Title of the window. If it is empty, the window has the name of the plugin. |

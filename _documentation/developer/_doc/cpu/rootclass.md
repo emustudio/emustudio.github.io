@@ -1,86 +1,228 @@
 ---
 layout: default
-title: Plugin Root
+title: Plugin root
 nav_order: 1
 parent: Writing a CPU
 permalink: /cpu/rootclass
 ---
 
-{% include analytics.html category="developer" %}
+{% include analytics.html category="developer_cpu" %}
 
 # Plugin root class
 
-Implement [CPU][cpu]{:target="_blank"} on a [plugin root]({{ site.baseurl }}/plugin_basics/#plugin-structure).
-Extend [AbstractCPU][abstractCPU]{:target="_blank"} to use the standard handling for Run, Step, Reset, and
-CPU state notifications. The root handles registration and lifecycle. Put registers and instruction execution
-in the [emulator engine]({{ site.baseurl }}/cpu/engine).
+The root class of a CPU connects instructions with emuStudio. It extends [AbstractCPU][abstractCPU]{:target="_blank"},
+which does what all CPUs have in common: running and pausing, breakpoints, speed, and listeners. Your class adds what is
+special: registers and instructions.
 
-## Sample implementation
+This page describes the plugin and writes the root class of the SSEM CPU. After that, it explains the speed of a CPU,
+contexts for devices, and cycle listeners. The whole class is in [CpuImpl][ssemCpu]{:target="_blank"}.
 
-Wire up the plugin in this order. The [8080 CPU root][cpu-8080]{:target="_blank"} and its
-[plugin descriptor][descriptor-8080]{:target="_blank"} show the Java calls and the corresponding declarations.
+## Describe the plugin
 
-1. Declare the provided `CPUContext` and required `MemoryContext` in `META-INF/emustudio/plugin.toml`. Set
-   `cellType = "java.lang.Byte"` for a byte-addressed CPU. Use the actual cell type for a symbolic machine.
-   Connect the CPU and memory in the computer configuration. See [Plugin contexts]({{ site.baseurl }}/plugin_basics/context).
-2. In the constructor, create a CPU-specific `AbstractCPUContext` and register it with
-   `applicationApi.getContextPool().register(pluginId, context, CPUContext.class)`. Return the same instance from
-   `cpuContext()`. Implement `getInstructionLocation()` on the context so state notifications report the engine's PC.
-3. In `initialize()`, call `getMemory(pluginId, Byte.class)` on the context pool for byte memory. Give that memory
-   to the engine and give the decoder an inspection view of the same address mapping. If you have more than one
-   memory connection of the same type, use named ports to select each provider explicitly.
-4. Route `stepInternal()` and `executeInternal()` to the engine. In `resetInternal(location)`, initialize registers,
-   flags, pending requests, and cached state as appropriate for the CPU, and set its instruction address from `location`.
-   In `setInstructionLocationInternal(location)`, apply the CPU's addressing rules, update the engine's PC, and
-   return whether the requested location was accepted. This lets the debugger move execution to a selected address.
-5. Return the number of CPU-addressable cells from `getAddressSpaceSize()`. For the 8080, return `0x10000`, even if
-   only part of that space maps to installed memory. Return your inspection decoder from `getDecoder()`.
-6. In `destroyInternal()`, remove listeners and detach devices owned by the CPU context. emuStudio stops execution
-   before it destroys the plugin. See [Run states]({{ site.baseurl }}/cpu/runstate).
+A CPU provides `CPUContext` and requires a memory. This is the descriptor of the SSEM CPU:
 
-The 8080 root delegates engine and decoder construction to `InitializerFor8080`. A small plugin can construct both
-in `initialize()` directly. Keep the CPU's live context available for headless execution too.
+{:.code-example}
+```yaml
+type: cpu
+pluginClass: net.emustudio.plugins.cpu.ssem.CpuImpl
+title: SSEM CPU
+version: "@project.version@"
 
-## Optional debugger support
+provides:
+  - context: net.emustudio.emulib.plugin.cpu.CPUContext
+requires:
+  - context: net.emustudio.emulib.plugin.memory.MemoryContext
+    cellType: java.lang.Byte
 
-Implement `getStatusPanel()` to show the parts of the CPU state a user needs to inspect, such as registers and
-flags. Cache the panel if you create it on first use. Check for GUI support before constructing Swing components
-and schedule Swing updates on the event-dispatch thread.
+settings:
+  - name: frequency_khz
+    label: CPU frequency (kHz)
+    type: float
+    default: 2.8
+```
 
-The debugger shows address, mnemonic, and encoding columns using the CPU decoder. Override
-`getDebuggerColumns(Decoder)` if the instruction set needs a different display, such as a separate operand column.
-Use `DebuggerColumn.text()` for a read-only value computed from the instruction address. See
-[DebuggerColumn][debugger-column]{:target="_blank"} for custom values and editing.
+See [Plugin descriptor]({{ site.baseurl }}/plugin_basics/#plugin-descriptor) for all keys.
 
-Use [Optional machine debugging]({{ site.baseurl }}/cpu/debugging) to add watches or report what the CPU executed.
+## Write the class
 
-## CPU Context
+Follow these steps:
 
-Extend `CPUContext` when a device needs CPU-specific operations. For example, the
-[8080 context][context-8080]{:target="_blank"} lets devices attach to I/O ports. Register the object under
-`CPUContext` for the host and under your custom interface for devices. See
-[Plugin contexts]({{ site.baseurl }}/plugin_basics/context).
+1. Declare registers. Make them `volatile` if the debugger reads them, because it works on another thread.
+2. Register a context in the constructor.
+3. Find the memory in `initialize()`.
+4. Implement the methods of `AbstractCPU`.
 
-For example, the 8080 context selects a device by the low byte of the I/O address and passes the full address
-to that device. A device that responds at several low-byte addresses must be attached at each of those slots.
-The ZX Spectrum bus also supports read and write predicates for devices that match selected bits of a full address.
+The first three steps look like this:
+
+{:.code-example}
+```java
+public class CpuImpl extends AbstractCPU {
+    // Written only by the emulation thread, or while the CPU is not running; symbols read them from any thread
+    private volatile int a;
+    private volatile int ci = LINE_MASK;
+    private volatile int pi;
+
+    private MemoryContext<Byte> memory;
+    private volatile Decoder decoder;
+
+    public CpuImpl(long pluginId, ApplicationApi applicationApi, PluginSettings settings) {
+        super(pluginId, applicationApi, settings);
+        applicationApi.getContextPool().register(CPUContext.class, new Context());
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public void initialize() throws PluginInitializationException {
+        memory = applicationApi.getContextPool().getOrThrow(MemoryContext.class);
+        decoder = new DecoderImpl(memory);
+        // ... symbols for the debugger
+    }
+```
+
+`AbstractCPU` leaves these methods to you:
+
+{:.table-responsive}
+{:.table .table-stripped}
+|---
+| Method | What it does
+|-|-
+| `stepInternal()` | Executes one instruction and returns a [run state]({{ site.baseurl }}/cpu/runstate)
+|---
+| `resetInternal(address)` | Sets registers to values after a reset, and PC to the address
+|---
+| `getInstructionLocation()` | Returns the address of the next instruction. Any thread can call it
+|---
+| `setInstructionLocationInternal(address)` | Sets PC, when users jump to an address in the debugger
+|---
+| `getAddressSpaceSize()` | Returns the number of addresses, for example `0x10000` for the 8080
+|===
+
+SSEM has the number of the current line in the register CI, and increments it before it reads an instruction. The debugger
+works with addresses of bytes, so the methods convert between the two:
+
+{:.code-example}
+```java
+@Override
+protected void resetInternal(int address) {
+    a = 0;
+    pi = 0;
+    setInstructionLocationInternal(address);
+}
+
+@Override
+protected int getInstructionLocation() {
+    return ((ci + 1) & LINE_MASK) * 4;
+}
+
+@Override
+protected void setInstructionLocationInternal(int address) {
+    ci = (address / 4 - 1) & LINE_MASK;
+}
+
+@Override
+public int getAddressSpaceSize() {
+    return LINES * 4;
+}
+```
+
+Instructions themselves are on the page [Emulator engine]({{ site.baseurl }}/cpu/engine). SSEM has them directly in the
+root class. Larger CPUs move them with registers to a separate class.
+
+### Change registers safely
+
+Other plugins and tests can change registers only when the CPU does not run. `whileStopped` checks this, and tells the
+debugger about the change:
+
+{:.code-example}
+```java
+void setAccumulator(int value) {
+    whileStopped(() -> {
+        a = value;
+        return null;
+    });
+}
+```
+
+If the CPU is running, it throws `IllegalStateException`.
+
+## CPU speed
+
+Real programs often depend on the speed of the CPU. To have a speed, a CPU needs two things:
+
+- *the setting `frequency_khz`* of the type `float` in the descriptor, and
+- *a call of `addCycles`* after each instruction, with the number of cycles which it took.
+
+`AbstractCPU` then waits when the CPU is ahead of real time. Users see the measured speed in the status panel and can
+change the required one while the program runs. A CPU without the setting runs as fast as it can. Abstract machines such as
+RAM work this way.
+
+See [Emulating accurate timing]({{ site.baseurl }}/cpu/engine#emulating-accurate-timing) for details.
+
+## CPU context {#cpu-context}
+
+[CPUContext][cpuContext]{:target="_blank"} is what other plugins see of the CPU. Extend `AbstractCPUContext`, where only
+one method is missing:
+
+{:.code-example}
+```java
+private final class Context extends AbstractCPUContext {
+    Context() {
+        super(CpuImpl.this);
+    }
+
+    @Override
+    public Decoder getDecoder() {
+        Decoder current = decoder;
+        if (current == null) {
+            throw new IllegalStateException("The CPU is not initialized");
+        }
+        return current;
+    }
+}
+```
+
+If devices should work with the CPU, extend the interface. The 8080 has [Context8080][context8080]{:target="_blank"} with
+these methods:
+
+{:.code-example}
+```java
+public interface Context8080 extends CPUContext {
+
+    boolean attachDevice(int port, DeviceContext<Byte> device);
+
+    void detachDevice(int port);
+
+    void signalInterrupt(byte[] data);
+}
+```
+
+Register the same object under both interfaces, and name both in the descriptor. A CPU can also provide an interface of
+another CPU: Z80 provides `Context8080`, so devices for the 8080 work with it.
+
+Any thread can call `signalInterrupt`. It only remembers the request, and `stepInternal` accepts the interrupt before the
+next instruction.
 
 ## Cycle listeners
 
-`CPUContext.isPassedCyclesSupported()` tells a device whether it can subscribe to CPU timing. Register a
-`CPUContext.PassedCyclesListener` with `addPassedCyclesListener()` during initialization and remove it during
-destruction. `passedCycles(long cyclesDelta)` advances device time by the elapsed cycles. The overload
-`passedCycles(int address, int cycles)` also identifies the address driven during passive memory-bus cycles, allowing
-machine-specific contention handling. Report elapsed time from the engine at the granularity required by the
-devices. If a bus adds wait cycles, include them in the elapsed guest time without charging the base cycles again.
+Devices measure time with cycles of the CPU. They add a listener in `initialize()`:
 
-`getCPUFrequency()` returns kHz; multiply by `1000` when a device requires hertz. Listeners run with CPU execution,
-so audio playback, file encoding, and Swing updates must not block that thread.
+{:.code-example}
+```java
+CPUContext cpu = applicationApi.getContextPool().getOrThrow(CPUContext.class);
+cpu.addPassedCyclesListener(cycles -> elapsedCycles += cycles);
+```
 
+`addCycles` calls the listeners, so the CPU needs no other code. Listeners also run when users step instruction by
+instruction. They have three limits:
 
-[cpu]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/CPU.html
+- They run on the emulation thread, so they must be fast.
+- A CPU without cycles never calls them. `isPassedCyclesSupported()` tells whether it counts them.
+- They learn about cycles after the instruction, or after a group of instructions if the CPU is fast.
+
+If a device must know what happens inside an instruction, the CPU needs a richer context. Z80 has one, see
+[Advance time at bus accesses]({{ site.baseurl }}/cpu/engine#advance-time-at-bus-accesses).
+
 [abstractCPU]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/AbstractCPU.html
-[debugger-column]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/ui/debugger/DebuggerColumn.html
-[cpu-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/CpuImpl.java
-[descriptor-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/resources/META-INF/emustudio/plugin.toml
-[context-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/api/Context8080.java
+[cpuContext]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/CPUContext.html
+[ssemCpu]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/ssem-cpu/src/main/java/net/emustudio/plugins/cpu/ssem/CpuImpl.java
+[context8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/api/Context8080.java

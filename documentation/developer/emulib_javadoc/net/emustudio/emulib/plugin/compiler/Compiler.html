@@ -53,19 +53,15 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
-<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#addCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" tabindex="0">addCompilerListener(CompilerListener)</a></li>
-<li><a href="#removeCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" tabindex="0">removeCompilerListener(CompilerListener)</a></li>
-<li><a href="#compile(java.nio.file.Path,java.util.Optional)" tabindex="0">compile(Path, Optional)</a></li>
-<li><a href="#outputPath(java.nio.file.Path,net.emustudio.emulib.io.FileType)" tabindex="0">outputPath(Path, FileType)</a></li>
-<li><a href="#createLexer()" tabindex="0">createLexer()</a></li>
-<li><a href="#findIncludes(java.nio.file.Path,java.lang.String)" tabindex="0">findIncludes(Path, String)</a></li>
+<li><a href="#compile(java.nio.file.Path,java.nio.file.Path)" tabindex="0">compile(Path, Path)</a></li>
 <li><a href="#getSourceFileTypes()" tabindex="0">getSourceFileTypes()</a></li>
 <li><a href="#getOutputFileTypes()" tabindex="0">getOutputFileTypes()</a></li>
-<li><a href="#isAutomationSupported()" tabindex="0">isAutomationSupported()</a></li>
+<li><a href="#createLexer()" tabindex="0">createLexer()</a></li>
+<li><a href="#addCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" tabindex="0">addCompilerListener(CompilerListener)</a></li>
+<li><a href="#removeCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" tabindex="0">removeCompilerListener(CompilerListener)</a></li>
 </ol>
 </li>
 </ol>
@@ -88,37 +84,19 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">Compiler</span><span class="extends-implements">
 extends <a href="../Plugin.html" title="interface in net.emustudio.emulib.plugin">Plugin</a></span></div>
-<div class="block">Compiler plugin root interface.
+<div class="block">Main interface of a compiler plugin. It is used by emuStudio only; other plugins see the <a href="CompilerContext.html" title="interface in net.emustudio.emulib.plugin.compiler"><code>CompilerContext</code></a>.
 <p>
-Should be implemented by a plugin. There should exist just one implementation.
-Compilers usually extend <a href="AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler"><code>AbstractCompiler</code></a>.</div>
+A compiler should extend <a href="AbstractCompiler.html" title="class in net.emustudio.emulib.plugin.compiler"><code>AbstractCompiler</code></a>.</div>
 </div>
 </section>
 <section class="summary">
 <ul class="summary-list">
-<!-- ======== NESTED CLASS SUMMARY ======== -->
-<li>
-<section class="nested-class-summary" id="nested-class-summary">
-<h2>Nested Class Summary</h2>
-<div class="caption"><span>Nested Classes</span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Interface</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static final class&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="Compiler.IncludeReference.html" class="type-name-link" title="class in net.emustudio.emulib.plugin.compiler">Compiler.IncludeReference</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">A resolved include and the half-open UTF-16 range of its filename in the editor text.</div>
-</div>
-</div>
-</section>
-</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -127,57 +105,40 @@ Compilers usually extend <a href="AbstractCompiler.html" title="class in net.emu
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#addCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" class="member-name-link">addCompilerListener</a><wbr>(<a href="CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a>&nbsp;listener)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Adds compiler listener.</div>
+<div class="block">Adds a listener of compilations.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#compile(java.nio.file.Path,java.util.Optional)" class="member-name-link">compile</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;inputPath,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&gt;&nbsp;outputPath)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#compile(java.nio.file.Path,java.nio.file.Path)" class="member-name-link">compile</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;source,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;output)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Compiles the given input file.</div>
+<div class="block">Compiles a source file into an output file.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="LexicalAnalyzer.html" title="interface in net.emustudio.emulib.plugin.compiler">LexicalAnalyzer</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#createLexer()" class="member-name-link">createLexer</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Creates a lexical analyzer.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="Compiler.IncludeReference.html" title="class in net.emustudio.emulib.plugin.compiler">Compiler.IncludeReference</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#findIncludes(java.nio.file.Path,java.lang.String)" class="member-name-link">findIncludes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;sourceFile,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Finds include targets in the current editor text.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../../io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getOutputFileTypes()" class="member-name-link">getOutputFileTypes</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Output file types in preferred order.</div>
+<div class="block">Creates a lexical analyzer for highlighting of source code.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../../io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getSourceFileTypes()" class="member-name-link">getSourceFileTypes</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getOutputFileTypes()" class="member-name-link">getOutputFileTypes</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Get source file types supported by the compiler.</div>
+<div class="block">Returns types of output files.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#isAutomationSupported()" class="member-name-link">isAutomationSupported</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Determine if automation is supported.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#outputPath(java.nio.file.Path,net.emustudio.emulib.io.FileType)" class="member-name-link">outputPath</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;inputPath,
- <a href="../../io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a>&nbsp;type)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Resolves an output path using the preferred extension of the selected type.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#removeCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" class="member-name-link">removeCompilerListener</a><wbr>(<a href="CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a>&nbsp;listener)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../../io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getSourceFileTypes()" class="member-name-link">getSourceFileTypes</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Removes compiler listener.</div>
+<div class="block">Returns types of source files.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#removeCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)" class="member-name-link">removeCompilerListener</a><wbr>(<a href="CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a>&nbsp;listener)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Removes a listener of compilations.</div>
 </div>
 </div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.emustudio.emulib.plugin.Plugin">Methods inherited from interface&nbsp;<a href="../Plugin.html#method-summary" title="interface in net.emustudio.emulib.plugin">Plugin</a></h3>
-<code><a href="../Plugin.html#destroy()" title="destroy()">destroy</a>, <a href="../Plugin.html#getPluginDescriptor()" title="getPluginDescriptor()">getPluginDescriptor</a>, <a href="../Plugin.html#initialize()" title="initialize()">initialize</a>, <a href="../Plugin.html#isShowSettingsSupported()" title="isShowSettingsSupported()">isShowSettingsSupported</a>, <a href="../Plugin.html#reset()" title="reset()">reset</a>, <a href="../Plugin.html#showSettings(javax.swing.JFrame)" title="showSettings(JFrame)">showSettings</a>, <a href="../Plugin.html#startAutomation()" title="startAutomation()">startAutomation</a>, <a href="../Plugin.html#stopAutomation()" title="stopAutomation()">stopAutomation</a></code></div>
+<code><a href="../Plugin.html#destroy()" title="destroy()">destroy</a>, <a href="../Plugin.html#getDescriptor()" title="getDescriptor()">getDescriptor</a>, <a href="../Plugin.html#initialize()" title="initialize()">initialize</a>, <a href="../Plugin.html#isAutomationSupported()" title="isAutomationSupported()">isAutomationSupported</a>, <a href="../Plugin.html#reset()" title="reset()">reset</a></code></div>
 </section>
 </li>
 </ul>
@@ -190,82 +151,23 @@ Compilers usually extend <a href="AbstractCompiler.html" title="class in net.emu
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="addCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)">
-<h3>addCompilerListener</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">addCompilerListener</span><wbr><span class="parameters">(<a href="CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a>&nbsp;listener)</span></div>
-<div class="block">Adds compiler listener.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>listener</code> - compiler listener</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="removeCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)">
-<h3>removeCompilerListener</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">removeCompilerListener</span><wbr><span class="parameters">(<a href="CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a>&nbsp;listener)</span></div>
-<div class="block">Removes compiler listener.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>listener</code> - compiler listener</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="compile(java.nio.file.Path,java.util.Optional)">
+<section class="detail" id="compile(java.nio.file.Path,java.nio.file.Path)">
 <h3>compile</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">compile</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;inputPath,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&gt;&nbsp;outputPath)</span></div>
-<div class="block">Compiles the given input file. The compiler clears previous publications before starting
-and leaves no publication on failure.
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">compile</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;source,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;output)</span></div>
+<div class="block">Compiles a source file into an output file. The method returns when the compilation is finished.
 <p>
-If output path is not given, it is derived by replacing the source file extension of the input path.</div>
+Errors are reported to <a href="CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler"><code>listeners</code></a>. After a success, the compiler has replaced its annotations
+and the program is in the <a href="CompilerContext.html" title="interface in net.emustudio.emulib.plugin.compiler"><code>CompilerContext</code></a>. After a failure, the compiler has no annotations and the context
+has no program. The memory is not changed in either case.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>inputPath</code> - input file path (source code)</dd>
-<dd><code>outputPath</code> - optional output file path</dd>
-<dt>Throws:</dt>
-<dd><code><a href="CompileException.html" title="class in net.emustudio.emulib.plugin.compiler">CompileException</a></code> - if compilation fails</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="outputPath(java.nio.file.Path,net.emustudio.emulib.io.FileType)">
-<h3>outputPath</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></span>&nbsp;<span class="element-name">outputPath</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;inputPath,
- <a href="../../io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a>&nbsp;type)</span></div>
-<div class="block">Resolves an output path using the preferred extension of the selected type.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="createLexer()">
-<h3>createLexer</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="LexicalAnalyzer.html" title="interface in net.emustudio.emulib.plugin.compiler">LexicalAnalyzer</a></span>&nbsp;<span class="element-name">createLexer</span>()</div>
-<div class="block">Creates a lexical analyzer.</div>
-<dl class="notes">
+<dd><code>source</code> - source file</dd>
+<dd><code>output</code> - output file. Its extension, which is one of <a href="#getOutputFileTypes()"><code>getOutputFileTypes()</code></a>, selects the format.</dd>
 <dt>Returns:</dt>
-<dd>new lexer object</dd>
+<dd>true if the source code was compiled</dd>
 </dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="findIncludes(java.nio.file.Path,java.lang.String)">
-<h3>findIncludes</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Compiler.IncludeReference.html" title="class in net.emustudio.emulib.plugin.compiler">Compiler.IncludeReference</a>&gt;</span>&nbsp;<span class="element-name">findIncludes</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;sourceFile,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
-<div class="block">Finds include targets in the current editor text. Compilers resolve them against
-the source file using the same rules as during compilation.</div>
 </div>
 </section>
 </li>
@@ -274,10 +176,10 @@ the source file using the same rules as during compilation.</div>
 <h3>getSourceFileTypes</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a>&gt;</span>&nbsp;<span class="element-name">getSourceFileTypes</span>()</div>
-<div class="block">Get source file types supported by the compiler.</div>
+<div class="block">Returns types of source files.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>supported source file types</dd>
+<dd>at least one type</dd>
 </dl>
 </div>
 </section>
@@ -287,26 +189,49 @@ the source file using the same rules as during compilation.</div>
 <h3>getOutputFileTypes</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../io/FileType.html" title="class in net.emustudio.emulib.io">FileType</a>&gt;</span>&nbsp;<span class="element-name">getOutputFileTypes</span>()</div>
-<div class="block">Output file types in preferred order. The first type is the default, and the first
-extension of each type is preferred when deriving an output filename.</div>
+<div class="block">Returns types of output files.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the supported output file types</dd>
+<dd>at least one type. The first extension of the first one is the default.</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="isAutomationSupported()">
-<h3>isAutomationSupported</h3>
+<section class="detail" id="createLexer()">
+<h3>createLexer</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isAutomationSupported</span>()</div>
-<div class="block">Determine if automation is supported.</div>
+<div class="member-signature"><span class="return-type"><a href="LexicalAnalyzer.html" title="interface in net.emustudio.emulib.plugin.compiler">LexicalAnalyzer</a></span>&nbsp;<span class="element-name">createLexer</span>()</div>
+<div class="block">Creates a lexical analyzer for highlighting of source code.</div>
 <dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="../Plugin.html#isAutomationSupported()">isAutomationSupported</a></code>&nbsp;in interface&nbsp;<code><a href="../Plugin.html" title="interface in net.emustudio.emulib.plugin">Plugin</a></code></dd>
 <dt>Returns:</dt>
-<dd>true by default</dd>
+<dd>new analyzer</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="addCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)">
+<h3>addCompilerListener</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">addCompilerListener</span><wbr><span class="parameters">(<a href="CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a>&nbsp;listener)</span></div>
+<div class="block">Adds a listener of compilations.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>listener</code> - listener</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="removeCompilerListener(net.emustudio.emulib.plugin.compiler.CompilerListener)">
+<h3>removeCompilerListener</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">removeCompilerListener</span><wbr><span class="parameters">(<a href="CompilerListener.html" title="interface in net.emustudio.emulib.plugin.compiler">CompilerListener</a>&nbsp;listener)</span></div>
+<div class="block">Removes a listener of compilations.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>listener</code> - listener; nothing happens if it is not added</dd>
 </dl>
 </div>
 </section>

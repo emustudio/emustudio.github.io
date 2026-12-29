@@ -28,23 +28,22 @@ the program separately from data, so a program cannot modify its own instruction
 
 ## Supported in emuStudio
 
-![Computer schema for Random Access Machine (RAM)]({{ site.baseurl }}/assets/computer-schemas/RandomAccessMachineRAM.png)
+![Computer schema for Random Access Machine (RAM)]({{ site.baseurl }}/assets/computer-schemas/RandomAccessMachineRAM.png){: style="max-width: 668px; width: 100%; height: auto;" }
 
-The compiler writes to program memory. The CPU uses separate tapes for input, output, and registers.
+The compiler loads programs into the program memory. The CPU works with three tapes, and the label of each connection
+gives the tape its role: `storage` holds the registers, `input` the input symbols, and `output` the results.
 
 | Item | Notes |
 | --- | --- |
 | [`ramc-ram`]({{ site.baseurl }}/ram/ramc-ram) | Assembles programs for the abstract Random Access Machine (RAM). Programs can read and write tapes, address registers directly or indirectly, and jump conditionally. The assembler can save a compiled program image. |
-| [`ram-cpu`]({{ site.baseurl }}/ram/ram-cpu) | Runs programs for the abstract Random Access Machine (RAM). It reads instructions from the program tape and uses separate input, output, and register tapes. The status panel shows where execution is in the program. |
-| [`ram-mem`]({{ site.baseurl }}/ram/ram-mem) | Stores the compiled instruction tape for the abstract RAM machine. Inspect instruction addresses and labels in the memory window, or load a compiled program image. The CPU accesses data registers through a separate storage tape. |
-| [`abstract-tape`]({{ site.baseurl }}/ram/abstract-tape) | Three instances provide the input tape, output tape, and register store. |
+| [`ram-cpu`]({{ site.baseurl }}/ram/ram-cpu) | Runs programs for the abstract Random Access Machine (RAM). It reads instructions from the program memory and uses separate input, output, and register tapes. The status panel shows the accumulator and the next instruction. |
+| [`ram-mem`]({{ site.baseurl }}/ram/ram-mem) | Stores the compiled program, one instruction in each cell. Inspect instruction addresses and labels in the memory window, or load and save a compiled program image. The registers are on a separate tape. |
+| [`abstract-tape`]({{ site.baseurl }}/ram/abstract-tape) | Three instances provide the registers, the input tape, and the output tape. Edit the symbols in the tape windows, or read them from a file. |
 
 ## How RAM works
 
 A RAM consists of five parts: an input tape, an output tape, registers, program memory, and a control unit. The
-following figure shows how they connect:
-
-
+[figure at the top of this page](#random-access-machine-ram) shows how they connect.
 
 - **Input tape** (read-only): Holds the input symbols. Each read advances the head to the next symbol; the head never
   moves back.
@@ -71,8 +70,9 @@ Because RAM is abstract, it ignores the limits of real hardware. The model assum
 emuStudio limits register values to signed 32-bit integers. Check the compiler's
 [numeric limits]({{ site.baseurl }}/ram/ramc-ram#numeric-limits) before using large values.
 
-In short, RAM lets you count the steps of an algorithm without modelling hardware details. The next section maps each
-part of the model to an emuStudio plugin.
+In short, RAM lets you count the steps of an algorithm without modelling hardware details. The table in
+[Supported in emuStudio](#supported-in-emustudio) maps each part of the model to a plugin. To try the machine, run the
+[factorial example]({{ site.baseurl }}/ram/software).
 
 ## Original manuals
 

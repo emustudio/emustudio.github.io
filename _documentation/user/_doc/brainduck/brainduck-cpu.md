@@ -10,54 +10,77 @@ permalink: /brainduck/cpu
 
 # CPU "brainduck-cpu"
 
-Use the CPU status panel to follow BrainDuck's instruction pointer, data pointer, and active cell. Step through a short program to see how each instruction changes the tape.
+Run a brainfuck program and follow the instruction pointer, the data pointer, and the current cell in the CPU status panel.
+Step through a short program to see how each instruction changes the tape.
 
-![BRAINDUCK CPU and memory layout]({{ site.baseurl }}/assets/computer-schemas/BrainDuck.png)
+![BrainDuck computer schema with the CPU connected to byte memory and the VT100 terminal]({{ site.baseurl }}/assets/computer-schemas/BrainDuck.png){: style="max-width: 389px; width: 100%; height: auto;" }
 
-The program which is going to be executed is read from the operating memory, so the CPU must be connected with
-memory (`byte-mem`) to work properly.
+The CPU reads both the program and the data from `byte-mem`. It exchanges bytes with one device, normally
+`vt100-terminal`. Without a device, `,` stores 0 and `.` has no effect.
 
-Connect one I/O device, normally `vt100-terminal`, to run programs that read input or write output.
+- Executes the eight brainfuck instructions and the halt instruction.
+- Supports breakpoints, stepping, and a jump to an address.
+- Runs repeated instructions and simple loops at once, so long programs finish sooner. Stepping still executes one
+  instruction at a time.
 
-The CPU status panel appears on the **Emulator** tab in the main window.
+## Run a program
 
-- Executes the eight brainfuck commands with wrapping byte arithmetic.
-- Reads and writes bytes through the attached terminal.
-- Supports breakpoints and jumping to a specific address. Jumping into the middle of a program can leave its data pointer and loop state inconsistent.
+After you [compile the source]({{ site.baseurl }}/brainduck/compiler), load it and reset the CPU:
+
+1. Click **Load to memory** below the source. emuStudio copies the program into memory.
+2. Switch to **Emulator** and click **Reset**. The CPU finds the end of the program, sets `P` to the next cell, and clears
+   the rest of memory.
+3. Click **Run**. After the program ends, the run state changes to **stopped**.
+
+{: .warning}
+Do not skip the reset. Without it, `P` can point into the new program, and the program overwrites its own instructions.
+
+To run the program again, start with **Reset**; you do not need to load it. Load it again only if it changed its own
+instructions.
 
 ## Status panel
 
-In the following image, you can see the status panel of `brainduck-cpu`.
+The status panel is on the right side of the **Emulator** tab. The following image shows a
+[program that prints one letter]({{ site.baseurl }}/brainduck/examples#print-one-letter), paused inside its loop.
 
-![BrainDuck CPU status panel]({{ site.baseurl }}/assets/brainduck/status-panel.png?capture=2){: style="max-width: 520px; width: 100%; height: auto;" }
+<figure class="guide-screenshot" style="--screenshot-width: 370px">
+  <img src="{{ site.baseurl }}/assets/brainduck/status-panel.png" alt="BrainDuck CPU status panel with IP equal to 000D, P equal to 001A, the current cell 0B, loop level 1, the breakpoint state, and the next instruction +">
+  <span class="circle" style="left: 34%; top: 17.5%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 90%; top: 17.5%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 34%; top: 30.5%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 90%; top: 30.5%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 46%; top: 58%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 68%; top: 87%;" aria-hidden="true">6</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **IP**. Inspect the next program instruction address. |
-| <span class="circle">2</span> | **P**. Inspect the data pointer. |
-| <span class="circle">3</span> | **Pointee**. Inspect the byte at the data pointer. |
-| <span class="circle">4</span> | **Runtime status**. Inspect measured execution time and the current loop nesting level. |
-| <span class="circle">5</span> | **Memory preview**. Inspect nearby data cells. |
+| <span class="circle">1</span> | **IP**. The instruction pointer: the address of the next instruction. |
+| <span class="circle">2</span> | **P**. The data pointer: the address of the current cell. |
+| <span class="circle">3</span> | **(P)**. The byte in the current cell. |
+| <span class="circle">4</span> | **Loop level**. The number of loops around the next instruction. For example, it is 2 at `-` in `[[-]]`. |
+| <span class="circle">5</span> | **Run state**. **breakpoint** means that the CPU is paused and you can step or run. **stopped** means that the program ended; reset the CPU to run it again. |
+| <span class="circle">6</span> | **Next**. The instruction at the address in **IP**, with its meaning in C. |
 
-It is split into three parts. Within the 'Internal status' part, there is shown content of registers `IP` and `P`.
-Register `IP` does not have a counterpart in brainfuck. IP stands for "instruction pointer". The content is pointing at
-the next instruction being executed. Register `P` is commonly known from brainfuck. It is a pointer to data.
+**IP**, **P**, and **(P)** are hexadecimal; the loop level is decimal. The fields are empty while the program runs; click
+**Pause** to see them.
 
-There is the measured execution time, which is reset when the user starts the program and stopped when either the
-program stops or the user stops it.
+### Watch other cells
 
-Loop level shows the depth level of brainfuck loop the program is in. For example, if instruction pointer points into
-the middle of the program `[[-]]`, to the `-` instruction, the loop level is 2.
+The panel shows only the current cell. Choose one of two ways to see the others:
 
-## Running brainfuck programs
+- **Memory window**. [Open byte memory]({{ site.baseurl }}/brainduck/byte-mem#byte-memory-window) to see the whole tape.
+- **Watches**. Type an expression in **Watches** to follow one value. `mem(p)` is the current cell and `mem(p + 1)` is the
+  next one.
 
-**Load to memory** in the source editor resets the CPU automatically after it loads a compiled program. If you load a
-compiled memory image another way, reset the CPU before running it. Otherwise, register `P` can still point into the
-new program, and data writes can overwrite its instructions.
+## Fix a program that stops with an error
 
-Reset scans from the program's start address for the first memory cell containing `0`, then places `P` immediately
-after it. In BrainDuck machine code, `0` is the halt instruction that terminates a compiled program.
+Two errors can stop a brainfuck program. Pause or step near the address in **IP** to find the cause:
+
+- **Unknown instruction**. A bracket has no matching partner, or the program changed its own instructions.
+- **Address fallout**. The program moved `P` below address 0 or beyond the end of memory. A missing `<` or `>` in a loop is
+  a common cause.
 
 ## Configuration
 

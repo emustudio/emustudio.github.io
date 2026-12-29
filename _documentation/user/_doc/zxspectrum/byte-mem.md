@@ -10,145 +10,175 @@ permalink: /zxspectrum/byte-mem
 
 # Operating memory "byte-mem"
 
-Every Spectrum virtual computer stores its RAM in the shared `byte-mem` plugin. The ROM isn't stored here; the
-[Spectrum Bus]({{ site.baseurl }}/zxspectrum/zxspectrum-bus) loads it from the ROM files and maps it together with the
-RAM. On the Spectrum, `byte-mem`:
+The `byte-mem` plugin holds the RAM of every Spectrum computer. The [ZX Spectrum bus]({{ site.baseurl }}/zxspectrum/zxspectrum-bus)
+connects it with the CPU: it adds the ROM and pages the RAM banks of the 128K models. This page describes the memory window,
+the place of each RAM bank, memory images, and the settings. On the Spectrum, `byte-mem`:
 
-- **Holds the RAM banks.** Each 16 KiB bank sits at a fixed offset, one after another.
-- **Lets you inspect and edit RAM.** The memory window shows every bank, including banks paged out of the CPU's view.
-- **Loads memory images.** Binary or Intel HEX files, by hand or at startup.
+- Stores the RAM banks, including the banks that the CPU does not see at the moment.
+- Shows and changes RAM in the memory window.
+- Loads compiled programs, binary images, Intel HEX files, and `CODE` files from tapes.
 
-The bus does the paging, so the `byte-mem` ROM areas and bank switching aren't used. The
-[Altair 8800 byte-mem page]({{ site.baseurl }}/altair8800/byte-mem) describes those features and the full window.
+The ROM is not in this memory. The bus reads it from the [ROM files]({{ site.baseurl }}/zxspectrum/models#choose-rom-files-in-the-computer-editor).
 
 ## Original manuals
 
-These references describe the Spectrum memory maps that the bus builds on top of `byte-mem`:
+These references describe the memory maps of the Spectrum models:
 
 - [Sinclair ZX Spectrum BASIC Programming manual](https://www.worldofspectrum.net/ZXBasicManual/index.html)
 - [Sinclair and Amstrad user guides and service manuals](https://worldofspectrum.org/faq/resources/documents.htm)
 - [ZX Spectrum model, bus, timing, and peripheral reference](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum)
 
-## Byte memory window
+## Byte memory Window
 
-The **Byte Operating Memory** window shows the raw RAM. To open it, click **Show operating memory** in the
-**Emulator** toolbar.
+To open the window, click **Show operating memory** in the toolbar of the **Emulator** tab. The screenshot shows a Spectrum
+128K with the system variables of BASIC at `5C00h` in bank 1.
 
-![Byte memory window with the toolbar, byte table, page and bank controls, and selected value]({{ site.baseurl }}/assets/altair8800/byte-mem.png)
+![Memory window with bank 1 of the Spectrum 128K, the toolbar, the Find row, the table, the page and bank, and the selected value]({{ site.baseurl }}/assets/zxspectrum/byte-mem.png){: style="max-width: 798px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Toolbar**. Load an image, go to an address, find data, switch to ASCII, erase memory, or open settings. |
-| <span class="circle">2</span> | **Byte table**. Select an address or edit a byte. |
-| <span class="circle">3</span> | **Page controls**. Move through memory page by page. |
-| <span class="circle">4</span> | **Selected byte**. Read the address, numeric values, symbol, and label of the selected cell. |
+| <span class="circle">1</span> | **Toolbar**. Load and save images, go to an address, find data, show characters, erase the memory, and set up ROM. |
+| <span class="circle">2</span> | **Find**. Type bytes in hexadecimal, for example `3E 02`. The lists on the right side change the search to a text or a number. |
+| <span class="circle">3</span> | **Table**. One page of 256 bytes. The row and the column together give the address. |
+| <span class="circle">4</span> | **Memory control**. Choose the page and the bank to show. This does not change the paging of the Spectrum. |
+| <span class="circle">5</span> | **Selected value**. The address, value, and character of the selected cell, and its label from the compiled program. |
+
+The [Altair page]({{ site.baseurl }}/altair8800/byte-mem#byte-memory-window) describes each toolbar button and the colors of the cells. On
+the Spectrum, note two differences:
+
+- The addresses `0000h`–`3FFFh` do not show the ROM. On the 48K models they are unused, and on the 128K models they hold a
+  RAM bank.
+- **CPU uses bank** always shows bank 0, because the bus does the paging.
 
 To change a byte:
 
-1. Select a cell, or move to it with the arrow keys.
-2. Type the new value.
-3. Press <kbd>Enter</kbd> to apply it, or <kbd>Esc</kbd> to cancel.
+1. Click a cell, or move to it with the arrow keys.
+2. Type one or two hexadecimal digits, for example `3E`.
+3. Press <kbd>Enter</kbd> to apply the value or <kbd>Esc</kbd> to cancel it.
 
-The cell shows the new value, and the CPU sees it the next time it reads that address.
+The CPU sees the new value the next time it reads that address.
 
-{: .warning }
-The window shows `byte-mem` offsets, not CPU addresses. On the 48K, the screen at CPU address `0x4000` is at offset
-`0x0000`. [Find a CPU address in RAM](#find-a-cpu-address-in-ram) explains the conversion.
+{: .tip }
+On a 48K model, go to `5800h` and change a few bytes when BASIC runs. Each byte is the color of one character of the screen,
+so you see the change at once.
 
 ## Find a CPU address in RAM
 
-The bus places RAM bank *N* at offset *N* × `0x4000` in `byte-mem`. The bank behind a CPU address depends on the model
-and, on paged models, on the current paging state. To find the offset of a CPU address:
+The place of a CPU address in the memory window depends on the model. The 48K models use the CPU address directly. The other
+models have more RAM than the CPU can address, so they use two banks of 64 KiB.
 
-1. Find the model's bank for the address in the table below.
-2. Multiply the bank number by `0x4000`.
-3. Add the low 14 bits of the CPU address (`address & 0x3FFF`).
+### 16K, 48K, Spectrum+, and Timex TC2048
 
-| Model family | `0x4000`–`0x7FFF` | `0x8000`–`0xBFFF` | `0xC000`–`0xFFFF` |
-|---|---|---|---|
-| 16K | Bank 0 | — | — |
-| 48K, Spectrum+, Timex TC2048 | Bank 0 | Bank 1 | Bank 2 |
-| 128K, +2, Pentagon | Bank 5 | Bank 2 | Paged bank 0–7 |
-| +2A, +2B, +3 (normal paging) | Bank 5 | Bank 2 | Paged bank 0–7 |
-| Didaktik Gama ’89 | Bank 0 | Bank 1 or 3 | Bank 2 or 4 |
+The address in the window is the CPU address. For example, the screen is at `4000h`, and a program with `ORG 8000h` is at
+`8000h`.
 
-For example, on the 128K the screen at CPU `0x4000` is in bank 5, at offset `0x14000`. On the 48K, CPU `0x8000` is
-at offset `0x4000`. [Map memory on each model]({{ site.baseurl }}/zxspectrum/models#map-memory-on-each-model)
-describes the paging ports and the +2A/+3 special paging modes.
+### 128K, +2, +2A, +2B, +3, and Pentagon 128K
 
-{: .note }
-Compiled programs and `--program-location` use CPU addresses. A program assembled at `ORG 8000h` runs at CPU
-`0x8000`, whatever offset it occupies in `byte-mem`.
+The memory stores the eight RAM banks of the Spectrum one after another, four in each bank of the window:
+
+| Address in the window | **Memory bank** 0 | **Memory bank** 1 |
+|---|---|---|
+| `0000h`–`3FFFh` | RAM bank 0 | RAM bank 4 |
+| `4000h`–`7FFFh` | RAM bank 1 | RAM bank 5 |
+| `8000h`–`BFFFh` | RAM bank 2 | RAM bank 6 |
+| `C000h`–`FFFFh` | RAM bank 3 | RAM bank 7 |
+
+To find a CPU address:
+
+1. Find which RAM bank the CPU sees at the address. In the normal paging, it is bank 5 at `4000h`, bank 2 at `8000h`, and
+   the bank selected in port `7FFDh` at `C000h`.
+2. Find the RAM bank in the table. Set its column in **Memory bank**.
+3. Add the low 14 bits of the CPU address (`address & 3FFFh`) to the first address in the row.
+
+For example, the screen is at CPU address `4000h`, in RAM bank 5. In the window, it is in memory bank 1 at `4000h`. The
+CPU address `C000h` with RAM bank 0 is in memory bank 0 at `0000h`.
+[Map memory on each model]({{ site.baseurl }}/zxspectrum/models#map-memory-on-each-model) describes the paging ports.
+
+{: .warning }
+**Load to memory** writes a compiled program to memory bank 0 at the address from `ORG`. On the 128K models, only
+`8000h`–`BFFFh` is at the same place for the CPU. Keep programs for direct loading in this range, or
+[load them from tape]({{ site.baseurl }}/zxspectrum/as-z80#load-an-assembled-program-from-tape).
+
+### Didaktik Gama ’89
+
+The address in the window is the CPU address. Memory bank 0 has the RAM at `4000h`–`7FFFh` and the first upper 32 KiB at
+`8000h`–`FFFFh`. Memory bank 1 has the second upper 32 KiB, at the same addresses.
 
 ## Load a memory image
 
-Use a memory image to put data or code into RAM without the assembler or a tape. The two ways differ in when the
-image loads.
+A memory image puts data or code into RAM without the assembler or the tape player. There are two ways. They differ in when
+the image loads:
 
-**By hand.** Click **Load image file…** in the window toolbar and choose a binary or Intel HEX file. For a binary
-file, enter the `byte-mem` offset to load it at. The data appears in the window at once.
+- **By hand**. Click **Load image** in the toolbar of the memory window and choose a file. For a binary file, enter the
+  address and the bank. The data appears in the window at once.
+- **At start**. Add the file to **Image files** in the [settings](#configuration). The memory loads it each time you open the
+  computer.
 
-**At startup.** Add the image in **Settings** (marks 7–10 below) or with the `imageName`, `imageAddress`, and
-`imageBank` settings. The image loads each time the computer opens. Leave `imageBank` at `0` and give the
-`byte-mem` offset in `imageAddress`.
+Both ways use addresses of the memory window, so convert the address first on the 128K models. The extension of the file
+selects the format; see [Image formats]({{ site.baseurl }}/altair8800/byte-mem#image-formats).
 
-To load a program at a CPU address instead, compile it with the [Z80 assembler]({{ site.baseurl }}/zxspectrum/as-z80)
-and click **Load to memory**, or use [`--program-location`]({{ site.baseurl }}/zxspectrum/automation).
+{: .note }
+The ROM of the Spectrum tests and clears RAM when BASIC starts. Load an image after BASIC starts, or start the CPU directly
+at the address of your program.
 
 ## Configuration
 
-On the Spectrum, the only setting that matters is `memorySize`. The bus checks it when the computer opens and
-reports an error if the model needs more RAM.
+To change the settings, choose **Emulation → Settings...** and select **Byte memory**. The changes take effect when you open
+the computer next time. The bundled computers have the right size and banks, so usually you add only images.
 
-![Memory settings]({{ site.baseurl }}/assets/altair8800/byte-mem-settings.png){: style="max-width: 854px; width: 100%; height: auto;" }
+![Settings of the byte memory of the Spectrum 128K, with the size, two banks, the common boundary, and lists of images]({{ site.baseurl }}/assets/zxspectrum/byte-mem-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Banks count**. Keep at 1; the Spectrum Bus does the paging. |
-| <span class="circle">2</span> | **Common boundary**. Not used on the Spectrum. |
-| <span class="circle">3</span> | **ROM ranges**. Leave empty; the ROM comes from the Spectrum Bus. |
-| <span class="circle">4</span> | **Remove ROM range**. Remove the selected read-only range. |
-| <span class="circle">5</span> | **Add ROM range**. Enter the first and last protected offsets. |
-| <span class="circle">6</span> | **Apply at startup**. Save ROM ranges in the plugin settings for the next start. |
-| <span class="circle">7</span> | **Startup images**. Review each image’s path, load offset, and bank. |
-| <span class="circle">8</span> | **Add image**. Add an image to the startup list. |
-| <span class="circle">9</span> | **Remove image**. Remove the selected startup image. |
-| <span class="circle">10</span> | **Load now**. Load the selected image immediately. |
-| <span class="circle">11</span> | **Save**. Save the memory settings. Size and bank changes take effect after reopening the computer. |
+| <span class="circle">1</span> | **Plugin**. Select **Byte memory** under **Memory**. |
+| <span class="circle">2</span> | **Size**. Keep `64K`. |
+| <span class="circle">3</span> | **Number of banks**. See the table below. |
+| <span class="circle">4</span> | **Common boundary**. The first address shared by all banks. The value `0x10000` is the end of the memory, so the banks share nothing. |
+| <span class="circle">5</span> | **Image files**. Files loaded when the computer opens. |
+| <span class="circle">6</span> | **Addresses of binary images**. The address of each image, in the same order. |
+| <span class="circle">7</span> | **Banks of images**. The memory bank of each image, in the same order. |
+| <span class="circle">8</span> | **Save**. Save the settings to the computer configuration file. |
 
-### Set the RAM size
+The section **ROM** is below the images. Leave it empty, because the bus provides the ROM.
 
-Each bundled computer sets `memorySize` to the RAM of its model:
+### Set the memory for a model {#set-the-ram-size}
 
-| `memorySize` | RAM banks | Computers |
-|---|---|---|
-| `16384` | 1 | Sinclair ZX Spectrum 16K |
-| `49152` | 3 | 48K Issue 2 and 3, 48K NTSC, Spectrum+, ZX Spectrum 48K + AY, Timex TC2048 |
-| `81920` | 5 | Didaktik Gama ’89 |
-| `131072` | 8 | 128K, +2, +2A, +2B, +3, Pentagon 128K |
+The models with more than 48 KiB of RAM need two banks without common addresses. Without them, the computer does not open
+and emuStudio shows the required values.
 
-A larger value works but leaves the extra RAM unused. A smaller value stops the computer from opening; see
-[Fix ROM errors]({{ site.baseurl }}/zxspectrum/models#fix-rom-errors).
+| Computers | Size | Number of banks | Common boundary |
+|---|---|---:|---:|
+| 16K, 48K, Spectrum+, 48K + AY, Timex TC2048 | `64K` | 1 | 0 |
+| 128K, +2, +2A, +2B, +3, Pentagon 128K, Didaktik Gama ’89 | `64K` | 2 | 65536 |
 
-### Computer config file settings
+The size is always 64 KiB, also for the 16K. The bus knows how much RAM the model has.
 
-The settings live in the `[MEMORY]` section of the computer config file:
+### Configuration file
+
+The same settings are in the `settings` table of the memory in the computer configuration file:
+
+|---
+|Name | Default value | Valid values | Description
+|-|-|-|-
+|`size` | `"64K"` | `"1"` to `"16M"` | Size of the memory in bytes, for example `"64K"`
+|`banks` | `1` | 1–256 | Number of banks
+|`common_boundary` | `0` | 0 to the memory size | First address shared by all banks
+|`images` | `[]` | List of file paths | Images loaded at start. Relative paths start in `media/`.
+|`image_addresses` | `[]` | List of addresses | Addresses of binary images, in the order of `images`
+|`image_banks` | `[]` | List of bank numbers | Banks of the images, in the order of `images`
+|`rom_starts` | `[]` | List of addresses | First addresses of ROM. Leave empty on the Spectrum.
+|`rom_ends` | `[]` | List of addresses | Last addresses of ROM. Leave empty on the Spectrum.
+|---
+
+For example, the following settings are for a 128K model. They load an image to the RAM bank 7:
 
 ```toml
-[MEMORY]
-settings = { memorySize = 49152 }
+[MEMORY.settings]
+banks = 2
+common_boundary = 0x10000
+images = ["my-images/shadow-screen.bin"]
+image_addresses = [0xC000]
+image_banks = [1]
 ```
-
-| Setting | Default | Description |
-| --- | --- | --- |
-| `memorySize` | `65536` | Memory size (bytes). Type is integer. |
-| `size` | `"64K"` | Older name for the memory size. Type is string. |
-| `banksCount` | `1` | Number of banks. Keep at `1` on the Spectrum. Type is integer. |
-| `commonBoundary` | `0` | Common memory boundary. Not used on the Spectrum. Type is integer. |
-| `imageName0`–`imageName3` | — | Startup image files. Type is string. |
-| `imageAddress0`–`imageAddress3` | — | Load offsets of the startup images. Type is integer. |
-| `imageBank0`–`imageBank3` | `0` | Banks of the startup images. Keep at `0` on the Spectrum. Type is integer. |
-| `ROMfrom0`–`ROMfrom3` | — | First offsets of read-only ranges. Type is integer. |
-| `ROMto0`–`ROMto3` | — | Last offsets of read-only ranges. Type is integer. |

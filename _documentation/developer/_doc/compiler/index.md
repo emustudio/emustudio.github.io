@@ -11,34 +11,44 @@ permalink: /compiler/
 
 # Writing a compiler
 
-A compiler plugin reads a source file and writes a program file. It can also publish the build so a connected
-plugin can load it. The guide builds MiniZ80, a small assembler that turns a few Z80 statements into an Intel HEX
-file. The [bundled Z80 assembler][z80-assembler]{:target="_blank"} shows how the same pieces fit into a full plugin.
+A compiler plugin translates source code to a program for the CPU of a virtual computer. It does three jobs:
 
-1. [Set up the compiler plugin]({{ site.baseurl }}/compiler/setup/) so emuStudio can discover it and call it.
-2. [Write the ANTLR grammar]({{ site.baseurl }}/compiler/grammar/) to recognize tokens, lines, and operands.
-3. [Build the abstract syntax tree]({{ site.baseurl }}/compiler/ast/) with Java node classes and a parser visitor.
-4. [Parse and assemble source]({{ site.baseurl }}/compiler/pipeline/) to resolve labels, encode bytes, and write Intel HEX.
-5. [Write and publish a build]({{ site.baseurl }}/compiler/output/) to offer the result for loading.
-6. [Support the editor]({{ site.baseurl }}/compiler/editor/) with highlighting, comment commands, and include navigation.
-7. [Test and package the compiler]({{ site.baseurl }}/compiler/testing/) and verify a build from the editor and command line.
+- It writes an output file, such as Intel HEX.
+- It offers the program to other plugins, so users can load it to the memory.
+- It tells the editor how to highlight source code.
 
-## Source reads and debugger mappings
+This chapter explains the assembler of SSEM, `as-ssem`. It is small, but it has all parts which a bigger compiler needs.
+This is a program in its language, which computes 5 + 3. Each line starts with an address:
 
-[Record the source files and address ranges]({{ site.baseurl }}/compiler/output/#source-reads-and-debugger-mappings)
-so the debugger can match the loaded program to its source.
+{:.code-example}
+```
+01 LDN 29  -- A = -X
+02 SUB 30  -- A = -X - Y
+03 STO 31  -- store -Sum
+04 LDN 31  -- A = -(-Sum)
+05 STO 31  -- store Sum
+06 STP
 
-### Source-position coordinates
+29 NUM 5   -- X Parameter
+30 NUM 3   -- Y Parameter
+```
 
-[Use code-point columns]({{ site.baseurl }}/compiler/output/#source-position-coordinates) for diagnostics
-and debugger source mappings.
+Source code goes through these steps, and each one has its own class:
 
-## Lexical analyzer
+![Steps of a compiler. The lexer splits text to tokens, the parser makes a parse tree, a visitor makes the program, and the code generator makes bytes. Bytes go to the output file and to the compiler context. Positions of the program lines go to annotations.]({{ site.baseurl }}/assets/compiler-steps.svg)
 
-[Implement the lexical analyzer]({{ site.baseurl }}/compiler/editor/#lexical-analyzer) to highlight source as users type.
+The pages follow the picture:
 
-### Generic editing metadata
+1. [Set up the plugin]({{ site.baseurl }}/compiler/setup/): the root class, file types, and the build file.
+2. [Write the grammar]({{ site.baseurl }}/compiler/grammar/): the lexer and the parser in ANTLR.
+3. [Build the program]({{ site.baseurl }}/compiler/ast/): classes for instructions, made from the parse tree.
+4. [Compile a file]({{ site.baseurl }}/compiler/pipeline/): code generation, errors, and joining all steps.
+5. [Publish the program]({{ site.baseurl }}/compiler/output/): loading to the memory and connection with the debugger.
+6. [Support the editor]({{ site.baseurl }}/compiler/editor/): highlighting of source code.
+7. [Test the compiler]({{ site.baseurl }}/compiler/testing/): unit tests and the command line.
 
-[Add editing metadata]({{ site.baseurl }}/compiler/editor/#generic-editing-metadata) to enable language-aware editor commands.
+The whole source code is in [as-ssem][as-ssem]{:target="_blank"}. After you understand it, look at
+[as-8080-z80][as-z80]{:target="_blank"}, which has labels, expressions, macros, and included files.
 
-[z80-assembler]: https://github.com/emustudio/emuStudio/tree/develop/plugins/compiler/as-z80
+[as-ssem]: https://github.com/emustudio/emuStudio/tree/develop/plugins/compiler/as-ssem
+[as-z80]: https://github.com/emustudio/emuStudio/tree/develop/plugins/compiler/as-8080-z80

@@ -9,20 +9,20 @@ permalink: /altair8800/88-sio
 
 # Serial board 88-SIO
 
-Altair 8800 computer was equipped with serial board called [88-SIO][sio]{:target="_blank"}, or 88-2SIO. It was a device
-which allowed connecting other devices using RS-232 interface. From one side it was attached to CPU on at least two
-ports (most commonly `0x10` and `0x11` for terminal). The other side ended with one physical port allowing to
-connect one device. A variant called 88-2SIO allowed to connect two devices at the same time.
+The `88-sio` plugin connects a serial device, usually a [terminal]({{ site.baseurl }}/altair8800/adm3a-terminal), to the
+CPU of the Altair 8800. This page describes the original boards, the device window, programming of the board, and its
+settings.
 
-Usually, attached devices were:
+MITS made two serial boards with the RS-232 interface. The [88-SIO][sio]{:target="_blank"} had one serial port, which
+occupied two CPU ports. The 88-2SIO had two serial ports, so it could connect two devices at the same time. Terminals,
+line printers, and teletypes with a paper tape reader and punch were the usual devices.
 
-- serial terminal
-- line printer
-- paper tape reader/punch
+The plugin emulates a board with one serial port. It can decode the control register of either board, so it runs software
+written for both.
 
-The following image shows MITS 88-2SIO board.
+![Serial board MITS 88-2SIO with two serial ports]({{ site.baseurl }}/assets/altair8800/88-sio-2.png)
 
-![Serial board MITS 88-SIO-2]({{ site.baseurl }}/assets/altair8800/88-sio-2.png)
+*Serial board MITS 88-2SIO.*
 
 <span id="original-manual"></span>
 
@@ -32,48 +32,59 @@ The following image shows MITS 88-2SIO board.
 
 ## 88-SIO Window
 
-Open the device window to monitor the serial interface.
+In **Emulator → Peripheral devices**, select **MITS 88-SIO** and choose **Show device...**. The **Status** tab shows
+how the board is connected and what it is doing. The **Options** tab changes how the board transforms characters and
+sends interrupts.
 
-![GUI of 88-SIO]({{ site.baseurl }}/assets/altair8800/88-sio.png){: style="max-width: 700px; width: 100%; height: auto;" }
+![Status tab of the 88-SIO window with the connected terminal, CPU ports and registers]({{ site.baseurl }}/assets/altair8800/88-sio.png){: style="max-width: 484px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Attached device**. Identify the terminal or other peripheral connected to the serial board. |
-| <span class="circle">2</span> | **Control channel**. Inspect the serial status and control bits. |
-| <span class="circle">3</span> | **Data channel**. Inspect the received and transmitted byte. |
-| <span class="circle">4</span> | **Clear buffer**. Discard buffered input. |
+| <span class="circle">1</span> | **Device**. Read the name of the device connected to the serial port. |
+| <span class="circle">2</span> | **Status ports and data ports**. Read the CPU ports of the board. All ports in a row lead to the same register. |
+| <span class="circle">3</span> | **Control register**. See which board defines the meaning of control writes, 88-SIO or 88-2SIO. |
+| <span class="circle">4</span> | **Status**. Read the value that a program gets from the [control channel](#control-channel-port-1). |
+| <span class="circle">5</span> | **Input and output lamps**. See whether a received byte waits, whether the board can send, and which interrupts the program enabled. |
+| <span class="circle">6</span> | **Clear buffer**. Discard the received byte that waits for the CPU. The byte is shown on the left. |
+| <span class="circle">7</span> | **Always on top**. Keep the window above the other windows. |
 
-The window shows attached device, control channel and data buffer.
+### Change characters and interrupts
 
-## Features
+![Options tab of the 88-SIO window with character conversions and interrupts]({{ site.baseurl }}/assets/altair8800/88-sio-options.png){: style="max-width: 484px; width: 100%; height: auto;" }
 
-The plugin emulates only basic functionality of the board (e.g. it does not emulate transfer rate). It has the following
-features:
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Clear bit 8 of input / output**. Send only 7-bit characters to the CPU or to the device. MITS BASIC and Altair DOS mark the last letter of a message with bit 8, so turn on the output option for them. |
+| <span class="circle">2</span> | **Input to upper case**. Convert the letters you type. Old software often understands only upper-case commands. |
+| <span class="circle">3</span> | **Map DEL and Map BS**. Replace the Delete and Backspace characters with the one that the software expects. |
+| <span class="circle">4</span> | **Interrupts supported**. Allow the board to interrupt the CPU when the program enables it. |
+| <span class="circle">5</span> | **Input interrupt and Output interrupt**. Choose the `RST` instructions sent to the CPU. |
 
-- allows to connect one device
-- CPU ports are configurable
-- supports input/output interrupts
-- has a GUI
+The options take effect at once and emuStudio saves them to the computer configuration.
+
+{: .tip}
+If a message ends with a strange character, for example `MEMORY SIZ┼`, turn on **Clear bit 8 of output**.
 
 ## Programming
 
-Use the following port reference when the 88-SIO connects an ADM-3A to the CPU. The board transfers bytes, and the
-terminal interprets cursor and display commands.
+A program uses two channels of the board: it reads the status from one and transfers bytes through the other. The board
+only moves bytes. The connected terminal interprets cursor and display commands. The port descriptions below are followed
+by [program examples](#program-example).
 
 ### CPU Ports
 
-Whole communication between the board (and attached device) and CPU is controlled by programming the two ports: Status
-port and Data port. The following table shows the ports and how they are used.
+Each channel is available on several CPU ports. Programs usually use `0x10` and `0x11`.
 
 |---
 |Channel | Address | Input | Output
 |-|-|-|-
-|Control (port 1) | `0x10`, `0x14`, `0x16`, `0x18`  | Read board status | Used for enabling/disabling input/output interrupts.
+|Control (port 1) | `0x10`, `0x14`, `0x16`, `0x18`  | Read board status | Enable or disable interrupts
 |Data (port 2)    | `0x11`, `0x15`, `0x17`, `0x19`  | Read data | Write data
 |---
 
-Now, detailed description of the ports follow. Bits are ordered in a byte as follows:
+The bits of a byte are numbered as follows:
 
     D7 D6 D5 D4 D3 D2 D1 D0
 
@@ -83,57 +94,59 @@ where `D7` is the most significant bit, and `D0` the least significant bit.
 
 *WRITE*:
 
-The bundled MITS Altair 8800 and MITS Altair 8800 (Z80) presets use the [88-2SIO control bits][2sio-manual]{:target="_blank"}.
-Set `D7` to enable receive interrupts. Set `D6:D5` to `01` to enable transmit interrupts. Setting `D1:D0` to
-`11` disables both, as on a master reset. For example, `91h` enables receive interrupts and `31h` enables
-transmit interrupts.
+The control byte enables interrupts. Its meaning depends on the emulated board: the bundled computers use the
+88-2SIO, a custom computer uses the 88-SIO unless you change the
+[`use_2sio_control_register`](#configuration-file) setting.
 
-Custom computer configs with `use2SioControlRegister = false` use `D0` to enable receive interrupts and `D1`
-to enable transmit interrupts. The other control bits are unused in this mode.
+With the [88-2SIO control bits][2sio-manual]{:target="_blank"}:
 
-The plugin signals interrupts as `RST` instructions using the configured vectors, which default to `RST 7`.
-With receive interrupts enabled, a new input byte requests an interrupt. With transmit interrupts enabled, each
-byte sent to the attached device requests an interrupt. In 88-2SIO mode, enabling transmit interrupts while the
-transmitter is ready also requests an interrupt before the first byte is sent.
+- `D7` set to 1 enables input interrupts. For example, `91h`.
+- `D6 D5` set to `01` enables output interrupts. For example, `31h`.
+- `D1 D0` set to `11` resets the board, which disables both.
+
+With the 88-SIO control bits:
+
+- `D0` set to 1 enables input interrupts.
+- `D1` set to 1 enables output interrupts.
+
+The other bits are ignored in both cases.
+
+An interrupt is an `RST` instruction with the configured vector, `RST 7` by default. An input interrupt comes with each
+received byte, an output interrupt after each sent byte. With the 88-2SIO control bits, the board also sends an output
+interrupt at the moment when you enable it, because it is ready to send.
 
 *READ*:
 
-Read status of the device.
+Read the status of the board. The value is `02h`, or `23h` when a received byte waits.
 
-- `D7` : _Output device ready_. Always 0 in the emulator.
-- `D6` : Not used (always 0).
-- `D5`: set while received input is pending, like bit `D0`.
-- `D4`: the current implementation sets this bit when a byte arrives into an empty input queue and clears it when
-  a byte arrives into a nonempty queue. It does not indicate lost bytes; the input queue is unbounded.
-- `D3` : _Framing error_. Value 1 means that data bit has no valid stop bit. In emuStudio, this never happens.
-- `D2` : _Parity error_. Value 1 means that received parity does not agree with selected parity. In emuStudio, this
-  never happens.
-- `D1`: transmitter ready, always 1. CPU output is forwarded immediately.
-- `D0`: received input available. When 1, read the data channel to obtain the next queued byte.
+- `D7`: always 0. On the original board, 0 means that the output device is ready.
+- `D6`: always 0.
+- `D5`: 1 when a received byte waits, the same as `D0`.
+- `D4 D3 D2`: always 0. On the original board, they report a lost byte, a framing error, and a parity error.
+- `D1`: always 1. The board can send, because it passes each byte to the device immediately.
+- `D0`: 1 when a received byte waits. Read it from the data channel.
 
-Poll with `IN 10h` / `ANI 1` for input, and read the byte from `11h`. The corresponding default status after reset
-is `02h` (transmitter ready, no input). Reading an empty data queue returns `00h`.
+To wait for input, repeat `IN 10h` and `ANI 1` until the result is not zero, then read the byte with `IN 11h`.
 
 ### Data channel (port 2)
 
 *WRITE*:
 
-Write data to the attached device.
+Send a byte to the connected device.
 
 *READ*:
 
-Read data from the attached device.
-
-If the attached device sends asynchronously multiple data, the emulated board stores all in a buffer (queue) with
-unlimited capacity, so no data should be lost and can be read anytime.
+Get the received byte, or `00h` if none waits. The board holds one byte. The terminal keeps further keys until the
+program reads the byte, so none is lost.
 
 ### Program example
 
-These examples send and receive terminal data through the 88-SIO ports.
+The following examples print text, read keys, and react to an interrupt. They use the ports `0x10` and `0x11` and the
+88-2SIO control bits of the bundled computers.
 
 #### Print a character on screen
 
-In emuStudio, it is enough to write data to Port 2, e.g.:
+The board is always ready to send, so it is enough to write to the data channel:
 
 {:.code-example}
 ```
@@ -141,11 +154,12 @@ mvi a, 'H'
 out 11h
 mvi a, 'i'
 out 11h
+hlt
 ```
 
 #### Print a string on screen
 
-For writing strings, it is more practical to have a procedure.
+For longer text, use a procedure that sends characters until it finds a zero.
 
 {:.code-example}
 ```
@@ -167,9 +181,9 @@ print:
     jmp print ; and repeat from the beginning
 ```
 
-#### Reading character from keyboard
+#### Read a character from the keyboard {#reading-character-from-keyboard}
 
-Poll Port 1 until bit 0 indicates that a character is ready, then read it from Port 2.
+Poll the control channel until bit 0 is 1, then read the character from the data channel.
 
 {:.code-example}
 ```
@@ -184,11 +198,11 @@ getchar:
     ret
 ```
 
-#### Reading text from keyboard
+#### Read a line from the keyboard {#reading-text-from-keyboard}
 
-Now follows an example, which will read a whole line of characters into memory starting at address in `DE` pair. The
-procedure will interpret some control keys, like: backspace and ENTER keys. Append the `print` routine from the
-preceding example to this program. The 30-byte buffer allows up to 27 input characters plus CR, LF, and NUL.
+This program reads a line into memory at the address in `DE`, then prints it. The procedure handles the Backspace and
+Enter keys. Append the `print` procedure from the [string example](#print-a-string-on-screen). The 30-byte buffer
+allows up to 27 characters plus CR, LF, and NUL.
 
 {:.code-example}
 ```
@@ -270,7 +284,7 @@ getline_ret:       ; end of input
 
 #### Get notified when a key is pressed
 
-In this example, an interrupt is signalled when user presses a key on keyboard.
+In this example, each key press interrupts the program, which prints a message.
 
 {:.code-example}
 ```
@@ -310,106 +324,67 @@ print:
 
 ## Configuration
 
-### Settings
+To change the CPU ports, the control register, or the options of the [device window](#change-characters-and-interrupts),
+choose **Emulation → Settings...** and select **MITS 88-SIO**. The changes take effect when you open the computer next
+time.
 
-Select `88-sio` in the device list and click **Show settings...**. The dialog has three tabs, described below.
-Click **Save** to persist and apply all tabs; press **Esc** to discard edits.
-
-### General settings
-
-The 88-sio plugin can transform transferred bytes to suit the connected device or guest software. These options
-extend the original board's behavior:
-
-![88-SIO CPU ports settings]({{ site.baseurl }}/assets/altair8800/88-sio-settings1.png){: style="max-width: 484px; width: 100%; height: auto;" }
+![Settings dialog with MITS 88-SIO selected, showing character conversions, CPU ports and interrupts]({{ site.baseurl }}/assets/altair8800/88-sio-settings.png){: style="max-width: 737px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **TTY mode**. Clear the high bit of each received byte. |
-| <span class="circle">2</span> | **ANSI mode**. Clear the high bit of each transmitted byte. |
-| <span class="circle">3</span> | **Uppercase input**. Convert received letters to uppercase. |
-| <span class="circle">4</span> | **Delete mapping**. Choose the byte sent for the Delete key. |
-| <span class="circle">5</span> | **Backspace mapping**. Choose the byte sent for Backspace. |
-| <span class="circle">6</span> | **Save**. Apply and save these conversions. |
+| <span class="circle">1</span> | **Plugin**. Select **MITS 88-SIO** under **Devices**. |
+| <span class="circle">2</span> | **Decode control writes as the 88-2SIO**. Choose the meaning of [control bits](#control-channel-port-1). |
+| <span class="circle">3</span> | **Clear bit 8 of input / output**. Pass only 7-bit characters. |
+| <span class="circle">4</span> | **Convert input letters to upper case**. Convert the letters you type. |
+| <span class="circle">5</span> | **Map DEL and Map BS**. Choose the characters that replace Delete and Backspace. |
+| <span class="circle">6</span> | **CPU ports of the status channel**. Add, edit, or remove ports. |
+| <span class="circle">7</span> | **CPU ports of the data channel**. Change them the same way. |
+| <span class="circle">8</span> | **Interrupts supported**. Allow the board to interrupt the CPU. |
+| <span class="circle">9</span> | **Input and output interrupt vector**. Choose the `RST` instructions sent to the CPU. |
+| <span class="circle">10</span> | **Save**. Save the settings to the computer configuration file. |
 
-### CPU Ports settings
+### CPU ports {#cpu-ports-settings}
 
-MITS 88-SIO board in emuStudio is attached to CPU through several ports. In order to support various Altair8800
-configurations
-and thus using wider variety of original software, the device control and data channels are connected to multiple CPU
-ports.
-This makes effectively an impression as if there existed multiple 88-sio cards connected to the same device.
+Altair software was written for various serial boards, so it does not always use the same ports. The plugin can listen on
+several of them at once, as if more boards were connected to the same terminal. The default ports suit most Altair
+software:
 
-The bundled Altair configurations use these CPU ports:
+- Status channel: `0x10`, `0x14`, `0x16`, `0x18`
+- Data channel: `0x11`, `0x15`, `0x17`, `0x19`
 
-- Control channel (or "status port"): `0x10`, `0x14`, `0x16`, `0x18` (most commonly used: `0x10` for terminal)
-- Data channel (or "data port"): `0x11`, `0x15`, `0x17`, `0x19` (most commonly used: `0x11` for terminal)
+If your software does not respond to the keyboard, check which board it expects and add its ports. For example, the
+[CompuPro System Support board][compupro-1]{:target="_blank"} has the status port `0x5C` and the data port `0x5D`. Other
+serial boards of S-100 computers include:
 
-Other S-100 serial boards served the Altair and its compatible computers. Examples include the
-[CompuPro Support Board][compupro-1]{:target="_blank"} (status port `0x5C`, data
-port `0x5D`),
-[CompuPro Interfacer][compupro-if4]{:target="_blank"} (manual [here][compupro-if4-manual]{:target="_blank"}, consuming 8
-CPU ports),
-[Cromemco TU-ART board][cromemco]{:target="_blank"}, [IMS C00480 4-line board][ims-c00480]{:target="_blank"},
-[IMS I/O board][ims-io-board]{:target="_blank"}, [IMSAI SIO Board][imsai-sio]{:target="_blank"},
-[Intersystems 6-SIO][intersystems-6-sio]{:target="_blank"}, etc.
+- [CompuPro Interfacer 4][compupro-if4]{:target="_blank"} with 8 CPU ports ([manual][compupro-if4-manual]{:target="_blank"})
+- [Cromemco TU-ART][cromemco]{:target="_blank"}
+- [IMS C00480 4-line board][ims-c00480]{:target="_blank"} and [IMS I/O board][ims-io-board]{:target="_blank"}
+- [IMSAI SIO][imsai-sio]{:target="_blank"}
+- [Intersystems 6-SIO][intersystems-6-sio]{:target="_blank"}
 
-Open **Show settings… → Connection with CPU** to change the emulated 88-SIO's port aliases.
+A port can belong to one channel of one device only. Otherwise the computer does not open. The plugin emulates the registers of the MITS boards, so software that depends on
+other registers of these boards does not work.
 
-![88-SIO CPU ports settings]({{ site.baseurl }}/assets/altair8800/88-sio-settings2.png?capture=2){: style="max-width: 484px; width: 100%; height: auto;" }
+### Configuration file
 
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Status-port aliases**. These CPU ports expose the same status/control channel. |
-| <span class="circle">2</span> | **Add status port**. Add a status/control-port alias. |
-| <span class="circle">3</span> | **Remove status port**. Remove the selected alias. |
-| <span class="circle">4</span> | **Default status ports**. Restore the standard status/control mapping. |
-| <span class="circle">5</span> | **Data-port aliases**. These CPU ports expose the same data channel. |
-| <span class="circle">6</span> | **Add data port**. Add a data-port alias. |
-| <span class="circle">7</span> | **Remove data port**. Remove the selected alias. |
-| <span class="circle">8</span> | **Default data ports**. Restore the standard data mapping. |
-| <span class="circle">9</span> | **Save**. Apply and save both port lists. |
-
-### Interrupts settings
-
-88-sio supports input and output interrupts. When enabled, an input interrupt signals that data has arrived from the
-connected device; an output interrupt signals that data has been sent to it. The Settings window controls interrupt
-support and the input and output vectors:
-
-![88-SIO CPU ports settings]({{ site.baseurl }}/assets/altair8800/88-sio-settings3.png){: style="max-width: 484px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Interrupts supported**. Enable serial interrupts when supported by the CPU. |
-| <span class="circle">2</span> | **Input vector**. Choose the RST vector for received input. |
-| <span class="circle">3</span> | **Output vector**. Choose the RST vector for output readiness. |
-| <span class="circle">4</span> | **Set default**. Restore the standard interrupt vectors. |
-| <span class="circle">5</span> | **Save**. Apply and save the interrupt settings. |
-
-<span id="configuration-file"></span>
-
-The following table shows all the possible settings of MITS 88-SIO plugin:
+The same settings are in the `settings` table of the device in the computer configuration file.
 
 |---
 |Name | Default value | Valid values | Description
 |-|-|-|-
-|`statusPorts` | `""` (no ports) | Comma-separated port numbers from 0 to 255 | CPU-ports mapped to status port of 88-sio
-|`dataPorts`   | `""` (no ports) | Comma-separated port numbers from 0 to 255 | CPU-ports mapped to data port of 88-sio
-|`clearInputBit8`   | `false` | `true`/`false` | Whether to clear 8th bit of the input written to 88-sio
-|`clearOutputBit8`  | `false` | `true`/`false` | Whether to clear 8th bit of the output, read from 88-sio
-|`inputToUpperCase` | `false` | `true`/`false` | Whether to convert the input written to 88-sio into upper-case
-|`mapDeleteChar`    | `"UNCHANGED"` | `BACKSPACE`, `DELETE`, `UNDERSCORE`, `UNCHANGED` | Maps a "DEL" input key/character to given value. For example, if user presses "DEL" the 88-sio can map it as if user pressed "BACKSPACE".
-|`mapBackspaceChar` | `"UNCHANGED"` | `BACKSPACE`, `DELETE`, `UNDERSCORE`, `UNCHANGED` | Maps a "BACKSPACE" input key/character to given value. For example, if user presses "BACKSPACE" the 88-sio can map it as if user pressed "DEL".
-|`use2SioControlRegister` | `false` | `true`/`false` | Use the 88-2SIO control bits for receive and transmit interrupts. |
-|`interruptsSupported`| `true` | `true`/`false` | Whether interrupts are supported in general. When disabled, they cannot be enabled in software.
-|`inputInterruptVector`  | `7` | 0-7 | Set input interrupt vector. 88-sio will signal an interrupt to the CPU as RST instruction on the input (e.g. a key press) if input interrupts are enabled
-|`outputInterruptVector` | `7` | 0-7 | Set output interrupt vector. 88-sio will signal an interrupt to the CPU as RST instruction on the output (e.g. on displaying a char) if output interrupts are enabled
+|`status_ports` | `[0x10, 0x14, 0x16, 0x18]` | List of numbers 0–255 | CPU ports of the status channel
+|`data_ports`   | `[0x11, 0x15, 0x17, 0x19]` | List of numbers 0–255 | CPU ports of the data channel
+|`use_2sio_control_register` | `false` | `true`/`false` | Decode control writes as the 88-2SIO. The bundled computers use `true`.
+|`clear_input_bit8`   | `false` | `true`/`false` | Clear bit 8 of bytes sent to the CPU
+|`clear_output_bit8`  | `false` | `true`/`false` | Clear bit 8 of bytes sent to the device
+|`input_to_upper_case` | `false` | `true`/`false` | Convert input letters to upper case
+|`map_delete_char`    | `"unchanged"` | `"unchanged"`, `"backspace"`, `"delete"`, `"underscore"` | Character that replaces DEL (`7Fh`) in input and output
+|`map_backspace_char` | `"unchanged"` | `"unchanged"`, `"backspace"`, `"delete"`, `"underscore"` | Character that replaces BS (`08h`) in input and output
+|`interrupts_supported`| `true` | `true`/`false` | Allow interrupts. If `false`, a program cannot enable them.
+|`input_interrupt_vector`  | 7 | 0–7 | Number of the `RST` instruction sent when a byte is received
+|`output_interrupt_vector` | 7 | 0–7 | Number of the `RST` instruction sent when a byte is sent
 |---
-
-The bundled Altair configurations set `statusPorts = "0x10, 0x14, 0x16, 0x18"` and
-`dataPorts = "0x11, 0x15, 0x17, 0x19"`. If these keys are omitted, no CPU ports are attached.
 
 [sio]: http://www.s100computers.com/Hardware%20Folder/MITS/SIO-B/SIO.htm
 [manual]: https://deramp.com/downloads/altair/hardware/sio_serial_interface/88-SIO%20Rev%200%20&%201.pdf

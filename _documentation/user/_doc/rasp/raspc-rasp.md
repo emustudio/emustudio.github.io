@@ -12,8 +12,11 @@ permalink: /rasp/raspc-rasp
 
 Write RASP programs with direct register access, tape input and output, and conditional jumps. Compile them in emuStudio or run the compiler from the command line.
 
-Save source files with the `.rasp` extension. The compiler writes a `.brasp` memory image containing the program
-words, labels, entry point, and input values.
+Source files have the extension `.rasp`. The compiler writes a memory image with the extension `.brasp`. The image
+contains the program, its labels, its start address, and the input values.
+
+This page first shows how to run the compiler from the command line. It then describes the language: numbers, the input
+section, the placement of the program in memory, and the instructions.
 
 ## Original manuals
 
@@ -24,17 +27,27 @@ words, labels, entry point, and input values.
 
 ## Command line
 
-Run this command from the emuStudio installation directory.
+Run the supplied launcher from the emuStudio installation directory:
 
 ```
-java -cp "compiler/*:memory/*:lib/*" net.emustudio.plugins.compiler.rasp.Runner --output program.brasp program.rasp
+bin/raspc-rasp --output program.brasp program.rasp
 ```
 
-On Windows, replace the classpath separators `:` with `;`. Options are `--output`/`-o`, `--help`/`-h`, and `--version`/`-v`. Put options before the input filename.
-Without `--output`, the compiler writes the image beside the source file with the same base name. See
-[RASP automation]({{ site.baseurl }}/rasp/automation) to run from source or boot a compiled image.
+On Windows, use `bin\raspc-rasp.bat`. Options are `--output`/`-o`, `--help`/`-h`, and `--version`/`-v`. Put them before
+the input filename. Without `--output`, the compiler uses the input filename with the `.brasp` extension.
+
+After a successful run, the compiler prints the start address of the program and returns `0`. If the source contains an
+error, it prints the line and column of the error and returns `1`.
+
+To run the compiled file, open it with **Load image** in the
+[memory window]({{ site.baseurl }}/rasp/rasp-mem#load-a-compiled-program). To compile and run in one command, use
+[RASP automation]({{ site.baseurl }}/rasp/automation).
 
 ## Language
+
+A program supplies its input values, chooses its place in memory, and lists its instructions. The following sections
+describe the range of numbers, the input section, the origin, and the instruction set. A [complete program](#code-example)
+closes the page.
 
 ### Numeric limits
 
@@ -44,12 +57,21 @@ The example uses a value within the signed 32-bit range.
 <input> 2147483647
 ```
 
-RASP uses signed 32-bit integers (`-2147483648` through `2147483647`). The compiler rejects literals outside this
-range. Arithmetic wraps on overflow, and integer division truncates toward zero. Division by zero stops execution
-with `BAD_INSTRUCTION`. Register indices must be non-negative.
+RASP uses signed 32-bit integers (`-2147483648` through `2147483647`). The compiler rejects numbers outside this
+range. Arithmetic wraps on overflow, and integer division truncates toward zero. Register numbers are memory addresses,
+so they must be between `0` and `65535`.
 
-Integer literals accept an optional `+` or `-` sign. Use decimal (optional `d` suffix), hexadecimal (`0x` prefix or
-`h` suffix), octal (`o` or `q` suffix), or binary (`b` suffix).
+Write integers with an optional sign in one of these notations:
+
+- decimal: `42` or `42d`
+- hexadecimal: `0x2A` or `2Ah`
+- octal: `52o` or `52q`
+- binary: `101010b`
+
+The following operations stop the program with an error:
+
+- dividing by zero
+- executing a cell without a valid operation code, for example past the last instruction when `HALT` is missing
 
 ### Language syntax
 
@@ -66,8 +88,11 @@ Multiple directives append values in source order.
 <input> 1 2 3 -4 0x10
 ```
 
-CPU reset reloads the supplied values from the beginning of the tape. Each `READ` takes the value at the current
-position and advances the tape. A blank position yields `0`.
+Each CPU reset puts the values on the input tape and moves it to the first one. If the tape reads its symbols
+[from a file]({{ site.baseurl }}/ram/abstract-tape#read-and-save-a-tape-automatically), the file replaces them. A program
+without `<input>` reads what you type on the tape.
+
+Each `READ` takes the value at the current position and advances the tape. `READ` past the last value stores `0`.
 
 #### ORG section
 
@@ -83,12 +108,16 @@ read 0
 The assembler starts placing instructions at address 20 by default, leaving addresses 0–19 for registers, including
 the accumulator at address 0. Instructions with an operand occupy two words. `HALT` occupies one word.
 
-Execution starts at the lowest address emitted by the compiler. If `ORG` blocks overlap, later words overwrite
-earlier ones. A label on the same line as `ORG` keeps the address from before the directive. Put a label after
-`ORG` to name the new address.
+You can use `ORG` several times to place parts of the program at different addresses. Three rules apply:
 
-Registers and instructions share memory. Writing to a register that overlaps the program changes the opcode
-or operand stored there.
+- Execution starts at the first instruction in the source, even if a later `ORG` uses a lower address.
+- Instructions must not overlap and must fit in memory, addresses 0–65535. Otherwise, the compiler reports an error.
+- A label on the same line as `ORG` keeps the address from before the directive. Put the label after `ORG` to name the
+  new address.
+
+{: .warning}
+Registers and instructions share memory. Writing to a register that overlaps the program changes the operation code or
+operand stored there. The compiler does not check this.
 
 #### Instructions section
 
@@ -135,8 +164,10 @@ This example reads `5` from the input tape and writes its factorial, `120`, to t
 1. Open the **Random-Access Stored Program (RASP)** computer in emuStudio and save the example as `factorial.rasp`
    in the source editor.
 2. Choose **Save & Compile source file**. On success, the compiler writes `factorial.brasp`.
-3. Click **Load to memory**. emuStudio replaces the contents of RASP memory and resets the CPU to the entry point.
-4. Switch to **Emulator** and choose **Run**. When the program halts, check for `120` at position 0 of the output tape.
+3. Click **Load to memory**. The program replaces the content of RASP memory.
+4. Switch to **Emulator** and click **Reset**. The CPU moves to address 5 and the input tape receives the value `5`.
+5. Click **Run**. When the run state changes to **stopped**, open **Abstract tape (Output tape)** in **Peripheral
+   devices**. The tape contains `120`.
 
 {:.code-example}
 ```

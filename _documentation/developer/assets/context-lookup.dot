@@ -1,0 +1,15 @@
+digraph context_lookup {
+  rankdir = LR;
+  nodesep = 0.5;
+  ranksep = 1.6;
+  bgcolor = transparent;
+  node [shape = record, style = "rounded,filled", fillcolor = "#f5f6fa", color = "#5c5962", fontname = "Helvetica", fontsize = 12, margin = "0.2,0.12"];
+  edge [color = "#5c5962", fontname = "Helvetica", fontsize = 11];
+
+  cpu [label = "{ RASP CPU | { <input> input | <output> output } }", fillcolor = "#d7e8fb"];
+  input [label = "{ <default> default | abstract-tape\n(input tape) }"];
+  output [label = "{ <default> default | abstract-tape\n(output tape) }"];
+
+  cpu:input:e -> input:default:w [label = " to_port = \"input\" "];
+  cpu:output:e -> output:default:w [label = " to_port = \"output\" "];
+}

@@ -10,12 +10,15 @@ permalink: /ssem/ssem-display
 
 # SSEM Display
 
-Open the SSEM CRT display to see the virtual computer's 32 words as rows of lit and unlit bits. Use it alongside memory to connect each store word with its visible pattern.
+Open the SSEM CRT display to see the virtual computer's 32 words as rows of lit and unlit bits. The display works in two
+ways:
+
+- **With windows**, it shows the store and updates it while the program runs.
+- **Without windows**, it prints the store to the console when the program stops.
 
 SSEM used CRT memory (see [ssem-mem][ssem-mem]), whose patterns were visible on the phosphor screen. In emuStudio,
-separate plugins provide memory and display.
- 
-[At this link][crt]{:target="_blank"} can be seen the original computer.
+separate plugins provide memory and display. The following photo shows the display in the replica of the computer. For
+more about the original, see [David Sharp's Manchester Baby page][crt]{:target="_blank"}.
 
 ![Monitor and control panel in the Manchester Baby replica]({{ site.baseurl }}/assets/ssem/ssem.jpg)
 
@@ -31,20 +34,30 @@ separate plugins provide memory and display.
 
 ## SSEM CRT Window
 
-GUI window of the SSEM display in emuStudio is depicted below:
+Select **SSEM CRT display** in **Peripheral devices** on the **Emulator** tab and click **Show device...**. The following
+image shows the bundled [`ssem.ssem` animation]({{ site.baseurl }}/ssem/software#store-display-example):
 
-![SSEM Display GUI sample look]({{ site.baseurl }}/assets/ssem/ssem-display.png){: style="max-width: 456px; width: 100%; height: auto;" }
+![SSEM CRT display with the program in the upper rows and the letters SSEM in the lower rows]({{ site.baseurl }}/assets/ssem/ssem-display.png){: style="max-width: 456px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Store display**. Each row represents a store line; lit dots show set bits in the 32-bit words. |
+| <span class="circle">1</span> | **Store display**. Each row is a store line, from line 0 at the top to line 31 at the bottom. A lit dot is a set bit. The least significant bit is on the left. |
 
-The display shows memory contents. To edit them, use the [ssem-mem][ssem-mem] window.
+The display only shows the store. To edit it, use the [memory window][ssem-mem].
+
+## Read the store in the console
+
+In [non-interactive automation]({{ site.baseurl }}/ssem/automation), the display prints all 32 store lines when the CPU stops. A `#` is a
+set bit and a `.` is a clear bit. For example, line 29 with the number 5 appears as follows:
+
+```
+29 #.#.............................
+```
 
 ## Configuration
 
 This plugin has no plugin-specific configuration keys.
 
-[crt]: http://www.davidsharp.com/baby/
+[crt]: https://www.davidsharp.com/baby/
 [ssem-mem]: {{ site.baseurl }}/ssem/ssem-mem

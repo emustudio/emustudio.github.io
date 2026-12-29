@@ -1,15 +1,21 @@
-digraph emulation_states {
-  ratio = 1;
-  node [shape = rect];
-  overlap = scale;
-  concentrate=true;
+digraph run_states {
+  rankdir = TB;
+  nodesep = 0.5;
+  ranksep = 0.7;
+  bgcolor = transparent;
+  node [shape = box, style = "rounded,filled", fillcolor = "#f5f6fa", color = "#5c5962", fontname = "Helvetica", fontsize = 12, margin = "0.2,0.12"];
+  edge [color = "#5c5962", fontname = "Helvetica", fontsize = 11];
 
-  breakpoint [ style = filled, fillcolor=lightgrey ];
+  start [shape = circle, width = 0.18, label = "", fillcolor = "#5c5962"];
+  stopped [label = "Stopped\nSTATE_STOPPED_NORMAL\nSTATE_STOPPED_ADDR_FALLOUT\nSTATE_STOPPED_BAD_INSTR"];
+  breakpoint [label = "Paused\nSTATE_STOPPED_BREAK", fillcolor = "#d7e8fb"];
+  running [label = "Running\nSTATE_RUNNING", fillcolor = "#d9f2d9"];
 
-  breakpoint -> running [ label = "run " ];
-  breakpoint -> stopped [ label = "stop " ];
-  breakpoint -> breakpoint  [ label = "step "];
-  running -> stopped [ label = "stop, error " ];
-  running -> breakpoint [ label = "pause, reset " ];
-  stopped -> breakpoint [ label = "reset " ];
+  start -> stopped;
+  stopped -> breakpoint [label = " reset "];
+  breakpoint -> running [label = " run "];
+  running -> breakpoint [label = " pause, reset,\n breakpoint "];
+  breakpoint -> breakpoint [label = " step, reset "];
+  breakpoint -> stopped [label = " stop, or a step\n which ends the program "];
+  running -> stopped [label = " stop, end of the program,\n error "];
 }

@@ -353,7 +353,7 @@ Checksums and headers are not verified.</div>
 <dt>Parameters:</dt>
 <dd><code>position</code> - track and logical sector of the record</dd>
 <dt>Returns:</dt>
-<dd>record data</dd>
+<dd>record data, at most <a href="CpmFormat.html#RECORD_SIZE"><code>CpmFormat.RECORD_SIZE</code></a> bytes</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - if the sector cannot be read, for example because the image ends before it</dd>
 </dl>

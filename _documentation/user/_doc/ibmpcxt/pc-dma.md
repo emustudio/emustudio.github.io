@@ -41,31 +41,28 @@ The plugin implements the 8237A registers that PC/XT software uses:
 
 ## 8237A DMA Window
 
-The status window shows where each channel will put its next byte and whether its transfer is finished. To open it:
+The device window shows where each channel will put its next byte and whether its transfer is finished. To open it:
 
-1. On the **Emulator** tab, select **8237A DMA** in the peripheral devices list.
+1. On the **Emulator** tab, select **8237A DMA** under **Peripheral devices**.
 2. Click **Show device...**.
 
-The **8237A DMA status** window opens. It refreshes every 100 ms, and you can run, pause, or step the emulator
-while it is open.
+The **8237A DMA** window opens. It refreshes every 100 ms, and you can run, pause, or step the emulator while it is open.
 
-<figure class="guide-screenshot" style="--screenshot-width: 466px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-dma-status.png" alt="8237A DMA status window. Channel 0: 0:7292, count 0DEDh, not masked, terminal count set. Channel 1: 0:0202, count 0404h, masked, terminal count clear. Channel 2: 0:54D0, count FFFF hex, masked, terminal count set. Channel 3: 0:7E00, count FFFF hex, masked, terminal count set. Close button">
-  <span class="circle" style="left: 34.5%; top: 57%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 54.7%; top: 57%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 72.3%; top: 57%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 90.3%; top: 57%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 79.4%; top: 87.7%;" aria-hidden="true">5</span>
+<figure class="guide-screenshot" style="--screenshot-width: 414px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-dma-status.png" alt="8237A DMA window. Channel 0: address 0x00E3F, count 0x7240, not masked, terminal count reached. Channel 1: 0x00202, 0x0404, masked, not reached. Channel 2: 0x04FCF, 0xFFFF, masked, reached. Channel 3: 0x02020, 0x4040, masked, not reached.">
+  <span class="circle" style="left: 27.2%; top: 77%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 42.5%; top: 77%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 55.6%; top: 77%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 74.9%; top: 77%;" aria-hidden="true">4</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **Page:offset**. The address of the next byte. Channel 2 shows `0:54D0`, which is physical address `054D0h`. |
-| <span class="circle">2</span> | **Count register**. The bytes left, minus one. `FFFFh` after a transfer means the count wrapped past `0000h`: the channel moved every byte it was programmed for. |
+| <span class="circle">1</span> | **Address**. The physical address of the next byte: the page and the 16-bit offset in one number. Channel 2 shows `0x04FCF`, which is page `0` and offset `4FCFh`. |
+| <span class="circle">2</span> | **Count**. The bytes left, minus one. `0xFFFF` after a transfer means the count wrapped past `0000h`: the channel moved every byte it was programmed for. |
 | <span class="circle">3</span> | **Masked**. **Yes** means the channel ignores requests. Channel 2 masked itself at terminal count because its mode has no auto-initialize. |
-| <span class="circle">4</span> | **Terminal count**. **Set** means the count wrapped since the last guest status read at `08h`. The window itself never clears it. |
-| <span class="circle">5</span> | **Close**. Closes the window. |
+| <span class="circle">4</span> | **Terminal count**. **Reached** means the count wrapped since the last guest status read at `08h`. The window itself never clears it. |
 
 ### Decode the channel rows
 
@@ -74,20 +71,20 @@ finished. The rows in the screenshot decode like this:
 
 | Channel | Row | What it means |
 |:--------|:----|:--------------|
-| 0 | `0:7292`, `0DEDh`, **No**, **Set** | DRAM refresh is running. Each refresh adds 1 to the offset and subtracts 1 from the count, without touching memory. After 3,566 more refreshes, about 54 ms, the count wraps and auto-initialize reloads it. |
-| 1 | `0:0202`, `0404h`, **Yes**, **Clear** | Unused. The values are left over from the BIOS register test, and the channel stays masked. |
-| 2 | `0:54D0`, `FFFFh`, **Yes**, **Set** | The last floppy transfer finished. Its final byte went to `054CFh`. |
-| 3 | `0:7E00`, `FFFFh`, **Yes**, **Set** | The last fixed-disk transfer finished with its final byte at `07DFFh`. For example, a 512-byte read to `07C00h`, where the BIOS loads a boot sector, ends exactly there. |
+| 0 | `0x00E3F`, `0x7240`, **No**, **Reached** | DRAM refresh is running. Each refresh adds 1 to the offset and subtracts 1 from the count, without touching memory. After 29,249 more refreshes, about 441 ms, the count wraps and auto-initialize reloads it. |
+| 1 | `0x00202`, `0x0404`, **Yes**, **No** | Unused. The values are left over from the BIOS register test, and the channel stays masked. |
+| 2 | `0x04FCF`, `0xFFFF`, **Yes**, **Reached** | The last floppy transfer finished. Its final byte went to `04FCEh`. |
+| 3 | `0x02020`, `0x4040`, **Yes**, **No** | No transfer yet, because this machine has no fixed-disk adapter. The values are left over from the BIOS register test. |
 
 {: .note }
-> A channel that still shows **Masked** **No** and a count other than `FFFFh` long after a command is waiting for
+> A channel that still shows **Masked** **No** and a count other than `0xFFFF` long after a command is waiting for
 > its device. Check the device window, for example the [floppy controller]({{ site.baseurl }}/ibmpcxt/pc-floppy),
 > for an error or a missing request.
 
 ## Find the registers of a channel
 
 Each channel has its own address, count, and page register. The floppy and fixed-disk channels are the defaults and
-can be changed in each disk plugin's **Connection with CPU** tab:
+can be changed with **DMA channel** in the settings of **PC floppy drives** and **PC fixed disks**:
 
 | Channel | Use in the preset | Address port | Count port | Page port |
 |:--------|:------------------|:-------------|:-----------|:----------|
@@ -161,8 +158,8 @@ out 0Ah, al          ; unmask channel 2
 
 Next, send a Read Data command to the [floppy controller]({{ site.baseurl }}/ibmpcxt/pc-floppy) with DMA enabled in
 its digital output register (bit 3 of `3F2h`). The controller requests one byte at a time on DRQ 2. After the
-512th byte, the **8237A DMA status** window shows channel 2 as `0:0700`, count `FFFFh`, **Masked** **Yes**, and
-**Terminal count** **Set**. The sector occupies `00500h`–`006FFh`, and the controller raises IRQ 6 when it has
+512th byte, the **8237A DMA** window shows channel 2 with address `0x00700`, count `0xFFFF`, **Masked** **Yes**, and
+**Terminal count** **Reached**. The sector occupies `00500h`–`006FFh`, and the controller raises IRQ 6 when it has
 written its result bytes.
 
 {: .warning }
@@ -172,9 +169,9 @@ written its result bytes.
 
 ## Read a fixed-disk sector by DMA
 
-The fixed-disk adapter uses channel 3 in the same way. With the default Xebec adapter, a mounted image in Drive 0,
-and DMA enabled, this example reads the first sector into physical `28000h`: page `02h`, offset `8000h`, and a
-512-byte buffer within one page.
+The fixed-disk adapter uses channel 3 in the same way. With the Xebec option ROM installed, a mounted image in
+**Drive 0**, and DMA enabled, this example reads the first sector into physical `28000h`: page `02h`, offset `8000h`,
+and a 512-byte buffer within one page.
 
 | Write in this order | Purpose |
 |:--------------------|:--------|
@@ -190,8 +187,8 @@ Next, enable Xebec DMA by writing `01h` to `323h`, select the controller with a 
 `08 00 00 00 01 00` to `320h` using its command handshake. Wait for the result and read the completion byte.
 See the [Xebec sector read]({{ site.baseurl }}/ibmpcxt/pc-disk#program-a-sector-read) for the polling sequence.
 
-On success, the sector occupies `28000h`–`281FFh`, and channel 3 shows `2:8200`, count `FFFFh`, and **Masked**
-**Yes**. The first status read at `08h` has bit 3 set. To write the sector instead, use mode `4Bh` (memory to
+On success, the sector occupies `28000h`–`281FFh`, and channel 3 shows address `0x28200`, count `0xFFFF`, and
+**Masked** **Yes**. The first status read at `08h` has bit 3 set. To write the sector instead, use mode `4Bh` (memory to
 device) and Xebec command `0Ah`.
 
 ## Programming reference
@@ -276,7 +273,7 @@ the next request, which the peripheral still has to raise.
 
 ## Configuration
 
-This plugin has no plugin-specific configuration keys.
+The DMA controller has no settings. Software sets it up through its ports.
 
 [dma-photo]: https://commons.wikimedia.org/wiki/File:IBM_XT_5160_motherboard.jpg
 [dma-photo-license]: https://creativecommons.org/licenses/by-sa/4.0/

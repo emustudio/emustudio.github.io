@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'PC Serial Port'
+title: 'PC serial port'
 nav_order: 21
 parent: IBM PC/XT (5160)
 permalink: /ibmpcxt/pc-serial
@@ -8,11 +8,11 @@ permalink: /ibmpcxt/pc-serial
 
 {% include analytics.html category="IBMPCXT" %}
 
-# PC Serial Port
+# PC serial port
 
-PC Serial Port emulates the 8250 UART of the IBM Asynchronous Communications Adapter. The PC/XT preset installs two
-of them: COM1 at `3F8h` and COM2 at `2F8h`. Each one is connected to its own VT100 terminal, so you can run DOS or
-your own program over a serial line.
+PC serial port emulates the 8250 UART of the IBM Asynchronous Communications Adapter. The PC/XT preset installs two
+of them: **PC serial port #1** is COM1 at `3F8h` and **PC serial port #2** is COM2 at `2F8h`. Each one is connected to its
+own VT100 terminal, so you can run DOS or your own program over a serial line. The port itself has no window.
 
 ![8250 UART soldered to a serial interface card]({{ site.baseurl }}/assets/ibmpcxt/8250-uart.jpg)
 
@@ -22,7 +22,7 @@ your own program over a serial line.
 - **FILES** reads received bytes from one file and writes sent bytes to another.
 - **LOOPBACK** returns every sent byte to the port's own receiver.
 - The baud rate divisor sets the real transfer speed, measured in emulated CPU cycles.
-- The port raises IRQ 4 (COM1) or IRQ 3 (COM2) through the [PC Interrupt Controller]({{ site.baseurl }}/ibmpcxt/pc-pic).
+- The port raises IRQ 4 (COM1) or IRQ 3 (COM2) through the [8259A PIC]({{ site.baseurl }}/ibmpcxt/pc-pic).
 - The 8250 has no FIFO, and parity is not computed. Line status errors other than overrun never occur.
 
 ## Original manuals
@@ -32,28 +32,27 @@ your own program over a serial line.
 
 ## Use DOS over COM1
 
-PC DOS can move its console from the monitor to a serial port with the `ctty` command. This recipe moves it to the
+PC DOS can move its console from the PC display to a serial port with the `ctty` command. This recipe moves it to the
 COM1 terminal and back.
 
 1. Boot PC DOS on the preset, as described in
    [Run PC DOS 2.00]({{ site.baseurl }}/ibmpcxt/software#boot-pc-dos-from-floppy), and wait for the `A>` prompt.
-2. On the **Emulator** tab, double-click **VT100 (vt100-com1)** in **Peripheral devices**. The **COM1 Terminal**
-   window opens.
-3. Click the **IBM CGA display** window, type `ctty aux`, and press <kbd>Enter</kbd>. No new prompt appears on the
-   CGA screen. Instead, the `A>` prompt appears in **COM1 Terminal**.
-4. Click **COM1 Terminal**, type `ver`, and press <kbd>Ctrl</kbd>+<kbd>M</kbd>. DOS prints its version in the
-   terminal.
-5. Next, type `dir /w` and press <kbd>Ctrl</kbd>+<kbd>M</kbd>. The directory listing appears in the terminal.
-6. To return the console to the monitor, type `ctty con` and press <kbd>Ctrl</kbd>+<kbd>M</kbd>. The `A>` prompt
-   appears on the CGA screen again.
+2. On the **Emulator** tab, select **VT100 terminal #1** in **Peripheral devices** and click **Show device...**. The
+   **COM1 terminal** window opens. **VT100 terminal #2** belongs to COM2.
+3. Click the **PC display - CGA** window, type `ctty aux`, and press <kbd>Enter</kbd>. No new prompt appears on the
+   CGA screen. Instead, the `A>` prompt appears in the COM1 terminal.
+4. Click the COM1 terminal, type `ver`, and press <kbd>Enter</kbd>. DOS prints its version in the terminal.
+5. Next, type `dir /w` and press <kbd>Enter</kbd>. The directory listing appears in the terminal.
+6. To return the console to the PC display, type `ctty con` and press <kbd>Enter</kbd>. The `A>` prompt appears
+   on the CGA screen again.
 
-<figure class="guide-screenshot" style="--screenshot-width: 684px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-serial-vt100.png" alt="COM1 Terminal showing the PC DOS 2.00 version and a wide directory listing of drive A, ending with the A> prompt">
-  <span class="circle" style="left: 10.2%; top: 8.4%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 52.3%; top: 18.3%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 14.3%; top: 28.2%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 51.2%; top: 77.6%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 8%; top: 87.6%;" aria-hidden="true">5</span>
+<figure class="guide-screenshot" style="--screenshot-width: 748px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-serial-vt100.png" alt="VT100 terminal of COM1 showing the PC DOS 2.00 version and a wide directory listing of drive A, ending with the A> prompt">
+  <span class="circle" style="left: 11.2%; top: 8.2%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 51.5%; top: 15.5%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 14%; top: 22.7%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 50.5%; top: 59%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 9%; top: 66.4%;" aria-hidden="true">5</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -65,48 +64,46 @@ COM1 terminal and back.
 | <span class="circle">4</span> | **End of the listing**. DOS ends each line with CR LF, which the VT100 interprets. |
 | <span class="circle">5</span> | **Prompt**. DOS waits for the next command over COM1. |
 
-{: .warning }
-> Don't press <kbd>Enter</kbd> in **COM1 Terminal**. The VT100 sends LF (`0Ah`) for <kbd>Enter</kbd>, but DOS ends a
-> command line only on CR (`0Dh`), which <kbd>Ctrl</kbd>+<kbd>M</kbd> sends. Keys without a character, such as the
-> arrow keys, send nothing. If you pressed <kbd>Enter</kbd> by mistake, press <kbd>Ctrl</kbd>+<kbd>M</kbd> to finish
-> the line.
+{: .note }
+> DOS ends a command line only on CR (`0Dh`). The preset therefore sets **Enter key** of both terminals to `CR`; the
+> plugin default is LF (`0Ah`). If DOS ignores <kbd>Enter</kbd> in your own computer, change the setting `enter_key` of
+> `vt100-terminal`, or press <kbd>Ctrl</kbd>+<kbd>M</kbd>. Keys without a character, such as the arrow keys, send
+> nothing.
 
 The terminal window and its controls are described in [VT100 Window]({{ site.baseurl }}/brainduck/terminal#vt100-window).
 
 ## Choose a connection mode
 
-The **Connection** setting decides where the port sends and receives bytes. The three modes are `TERMINAL`, `FILES`,
-and `LOOPBACK`. The table compares them; the subsections explain each one.
+The setting **What is connected to the port** decides where the port sends and receives bytes. The three modes are
+`TERMINAL`, `FILES`, and `LOOPBACK`. The table compares them; the subsections explain each one.
 
 | Mode | Sent bytes go to | Received bytes come from | Use it to |
 |:-----|:-----------------|:-------------------------|:----------|
 | `TERMINAL` | The connected VT100 window | Keys typed in the VT100 window | Work interactively over a serial line |
-| `FILES` | The raw output file | The raw input file | Run serial programs with prepared input and keep the output |
+| `FILES` | **File for transmitted bytes** | **File with bytes to receive** | Run serial programs with prepared input and keep the output |
 | `LOOPBACK` | The port's own receiver | The port's own sent bytes | Test a serial program without a peer |
 
-To change the mode, set **Connection** in the settings (see [Configuration](#configuration)), click **Save**, and
-reopen the virtual computer.
+To change the mode, choose **Emulation → Settings...**, select **PC serial port #1** or **#2**, and set **What is connected
+to the port** (see [Configuration](#configuration)). Click **Save**, then exit emuStudio and open the computer again.
 
 ### Talk to a VT100 terminal
 
 `TERMINAL` is the preset mode. Each byte the guest sends appears in the VT100 window. Each key typed in that window
-waits in an input queue of up to 4096 bytes and arrives at the guest at the programmed baud rate. When the queue is
-full, further keys are lost and the overrun bit is set.
+waits in the terminal and arrives at the guest at the programmed baud rate. If the guest doesn't read a byte before
+the next one arrives, the byte is lost and the overrun bit is set.
 
 ### Exchange data through files
 
-`FILES` replaces the terminal with two files. The VT100 window stays connected but receives nothing, and typed keys
-are ignored.
+`FILES` replaces the terminal with two files. The VT100 window receives nothing, and keys typed there are ignored.
 
-1. Prepare the **Raw input file** with the exact bytes the guest should receive. Leave the field empty if the guest
-   receives nothing.
-2. Set **Raw output file** to the file that should collect the sent bytes. Leave it empty to discard them.
-3. Save the settings and reopen the virtual computer. The input file is read into memory, and the output file is
-   created or truncated to zero length.
+1. Prepare a file with the exact bytes the guest should receive and choose it in **File with bytes to receive**. Leave
+   the field empty if the guest receives nothing.
+2. Set **File for transmitted bytes** to the file that should collect the sent bytes. Leave it empty to discard them.
+3. Click **Save**, then exit emuStudio and open the computer again. emuStudio reads the input file into memory and
+   creates the output file, or empties it if it exists.
 4. Run the program. After the guest programs a baud rate divisor, the input bytes arrive one by one at that rate.
    Each sent byte is written to the output file when its character time ends.
 
-The input file must be a regular file. Otherwise, the computer doesn't open and reports `Input is not a regular file`.
 A reset starts the input again from the first byte. After the last byte, no more data arrives.
 
 For example, `dir > aux` at the DOS prompt writes the 1040-byte directory listing, with CR LF line ends, to the
@@ -118,14 +115,23 @@ output file.
 > `copy aux con` then fails with `Read fault error reading device AUX`. Use file input with programs that program the
 > port and then read it continuously.
 
-When the output file can't be written, the port drops the carrier: the modem status changes from `B0h` to `00h`, and
-the settings dialog shows `Serial file error:` with the reason.
+If a file can't be used, an error dialog appears when the computer opens. The computer still runs, but nothing is
+connected to the port, and the modem status reads `00h`. In automation, the run fails instead. These are the reasons:
+
+| Message | Solution |
+|:--------|:---------|
+| `COM1: Input is not a regular file: ...` | The file with bytes to receive doesn't exist or is a directory. Correct the path. |
+| `COM1: Output is not a regular file: ...` | The path for transmitted bytes is a directory or a device. Choose a file. |
+| `COM1: Input and output must be different files: ...` | Choose two different files. |
+
+If the output file can't be written during the run, the port drops the carrier: the modem status changes from `B0h` to
+`00h`, and the log has a `Cannot write to ...` message.
 
 ### Test with `LOOPBACK`
 
 `LOOPBACK` connects the transmitter to the receiver, like a test plug that wires the transmit line to the receive
-line. Each sent byte goes back into the input queue and arrives after one more character time. The VT100 window
-receives nothing, and typed keys are ignored.
+line. Each sent byte goes back into an input queue of up to 4096 bytes and arrives after one more character time.
+The VT100 window receives nothing, and keys typed there are ignored.
 
 A program can use it to check its send and receive code. After it sets the baud rate divisor, it writes a byte to
 the transmit register, waits until bit 0 of the line status register is set, and reads the same byte back.
@@ -187,9 +193,10 @@ The status and control registers use these bits.
 | Line status | Bit 0: byte received. Bit 1: overrun, cleared when read. Bit 5: transmit holding register empty. Bit 6: transmitter empty. |
 | Modem status | Bit 4 CTS, bit 5 DSR, bit 6 RI, bit 7 DCD. Bits 3–0 flag changes and clear when read. |
 
-The connected port reports CTS, DSR, and DCD, so modem status reads `B0h`. In internal loop mode, DTR appears as DSR,
+With a terminal, files, or the loopback connected, the port reports CTS, DSR, and DCD, so modem status reads `B0h`. In internal loop mode, DTR appears as DSR,
 RTS as CTS, OUT1 as RI, and OUT2 as DCD. The parity bit lengthens each character, but no parity is computed or
-checked. Line status bits 2–4 (parity, framing, break) are always 0.
+checked. Line status bits 2–4 (parity, framing, break) are always 0. Line control bits 4–6 (parity type and break) are stored but have
+no effect.
 
 ### Baud rate and timing
 
@@ -261,38 +268,54 @@ wait_sent:
 message db 'Hello, COM1!', 0Dh, 0Ah, 0
 ```
 
-In `TERMINAL` mode, `Hello, COM1!` appears in **COM1 Terminal**. In `FILES` mode, the output file holds the same
+In `TERMINAL` mode, `Hello, COM1!` appears in the COM1 terminal. In `FILES` mode, the output file holds the same
 14 bytes. The final loop waits for line status bit 6, because the last character is still being shifted out when
 the transmit holding register becomes empty. Without it, `hlt` would stop the computer before the last byte arrives.
 
 ## Configuration
 
-Each serial port has its own settings. On the **Emulator** tab, select **PC Serial Port (pc-serial-com1)** or
-**PC Serial Port (pc-serial-com2)** and click **Show settings...**.
+Each serial port has its own settings. To change them, choose **Emulation → Settings...** and select
+**PC serial port #1** (COM1) or **PC serial port #2** (COM2). The changes take effect when you open the computer next time.
 
-<figure class="guide-screenshot" style="--screenshot-width: 437px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-serial-settings.png" alt="PC Serial Port settings with Serial port COM1, Connection TERMINAL, empty raw input and output files, and Cancel and Save buttons">
-  <span class="circle" style="left: 68.6%; top: 12.4%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 68.6%; top: 27%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 68.6%; top: 41.9%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 68.6%; top: 57%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 78.9%; top: 70.2%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 59.7%; top: 87.6%;" aria-hidden="true">6</span>
+<figure class="guide-screenshot" style="--screenshot-width: 737px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-serial-settings.png" alt="Settings dialog with PC serial port #1 selected. The serial port is COM1, TERMINAL is connected to the port, and both file fields are empty.">
+  <span class="circle" style="left: 23.7%; top: 54.3%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 73.5%; top: 20%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 77.5%; top: 26.8%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 73%; top: 33.7%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 73%; top: 44.3%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 76%; top: 95.8%;" aria-hidden="true">6</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **Serial port**. **COM1** (`3F8h`, IRQ 4) or **COM2** (`2F8h`, IRQ 3). Give the two serial devices different ports. |
-| <span class="circle">2</span> | **Connection**. **TERMINAL**, **FILES**, or **LOOPBACK**, as described in [Choose a connection mode](#choose-a-connection-mode). |
-| <span class="circle">3</span> | **Raw input file**. Bytes the guest receives in `FILES` mode. **Browse…** opens a file chooser. |
-| <span class="circle">4</span> | **Raw output file**. Bytes the guest sends in `FILES` mode. The file is truncated when the computer opens. |
-| <span class="circle">5</span> | **Note**. Changes apply after the virtual computer is reopened. After a failed write, a `Serial file error:` line appears above this note. |
-| <span class="circle">6</span> | **Cancel** and **Save**. **Save** stores the settings in the computer configuration. |
+| <span class="circle">1</span> | **Plugin**. Select **PC serial port #1** or **PC serial port #2** under **Devices**. |
+| <span class="circle">2</span> | **Serial port**. **COM1** (`3F8h`, IRQ 4) or **COM2** (`2F8h`, IRQ 3). Give the two serial devices different ports. |
+| <span class="circle">3</span> | **What is connected to the port**. **TERMINAL**, **FILES**, or **LOOPBACK**, as described in [Choose a connection mode](#choose-a-connection-mode). |
+| <span class="circle">4</span> | **File with bytes to receive**. Bytes the guest receives in `FILES` mode. An empty field means no input. |
+| <span class="circle">5</span> | **File for transmitted bytes**. Bytes the guest sends in `FILES` mode. The file is overwritten when the computer opens. An empty field discards the bytes. |
+| <span class="circle">6</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
 
-| Setting | Default | Description |
-|:--------|:--------|:------------|
-| `port` | `"COM1"` | `"COM1"` or `"COM2"`. The preset sets `"COM2"` for `pc-serial-com2`. |
-| `mode` | `"TERMINAL"` | `"TERMINAL"`, `"FILES"`, or `"LOOPBACK"`. |
-| `inputFileName` | `""` | Raw input file for `FILES` mode. Empty means no input. |
-| `outputFileName` | `""` | Raw output file for `FILES` mode. Empty discards sent bytes. |
+### Edit the configuration file
+
+The same settings are in the `settings` tables of the `pc-serial-com1` and `pc-serial-com2` devices in
+`config/IBMPCXT5160.toml`. Close the computer before you edit the file. This example keeps the bytes sent to COM1 in a
+file:
+
+```toml
+[DEVICE.settings]
+port = "COM1"
+mode = "FILES"
+output_file = "com1.bin"
+```
+
+| Setting | Default | Valid values | Description |
+|:--------|:--------|:-------------|:------------|
+| `port` | `"COM1"` | `"COM1"`, `"COM2"` | Serial port. The preset sets `"COM2"` for `pc-serial-com2`. |
+| `mode` | `"TERMINAL"` | `"TERMINAL"`, `"FILES"`, `"LOOPBACK"` | What is connected to the port. |
+| `input_file` | None | Path to a file | Bytes to receive in `FILES` mode. |
+| `output_file` | None | Path to a file | File for transmitted bytes in `FILES` mode. |
+
+Relative paths start in the current directory. In automation, set the same names with `--set`, for example
+`--set 'device:pc-serial-com1.mode="FILES"'`.

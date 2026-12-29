@@ -10,9 +10,12 @@ permalink: /altair8800/adm3a-terminal
 
 # Terminal LSI ADM-3A
 
-The ADM-3A device emulates the Lear Siegler ADM-3A - a display with keyboard, introduced in 1976 and marketed as the "Dumb Terminal". Its low price
-made it popular with universities and early microcomputer users, including owners of the MITS Altair 8800.
-It provided a keyboard and text display connected to a host computer over a serial link; the host ran the programs.
+The `adm3A-terminal` plugin emulates the Lear Siegler ADM-3A, a screen with a keyboard. This page describes the device
+window, the keys and control codes, drawing of boxes, and the settings.
+
+Lear Siegler introduced the ADM-3A in 1976 as the "Dumb Terminal". It only showed the characters that a computer sent over
+a serial line, and sent back the pressed keys. Its low price made it popular with universities and early microcomputer
+users, including owners of the MITS Altair 8800.
 
 The ADM-3A also has a lasting connection with Unix: Bill Joy used it at the University of California, Berkeley,
 when he developed the vi text editor around 1976. In his [1984 interview](https://archive.org/details/interview-with-bill-joy){:target="_blank"}, Joy recalled that obtaining
@@ -23,7 +26,8 @@ on **H (left), J (down), K (up), and L (right)**. Vi used these letters for move
 key sat where `Tab` is today, making it easy to reach.
 
 ![LSI ADM-3A terminal]({{ site.baseurl }}/assets/altair8800/adm3a.jpg)
-(Image borrowed from [Wikipedia][gui]{:target="_blank"})
+
+*LSI ADM-3A terminal. Photo from [Wikipedia][gui]{:target="_blank"}.*
 
 ## Original manuals
 
@@ -34,195 +38,160 @@ key sat where `Tab` is today, making it easy to reach.
 
 ## ADM-3A Window
 
-Terminal could display 128 ASCII characters (upper-case and lower-case letters, punctuation and numbers).
-Original ADM-3 could display only 64 (only capital-letters and some other). For saving very expensive RAM the
-terminal offered size 12 rows x 80 columns, with optional extension to 24 rows x 80 columns. The size used in the
-emulator is hardcoded to 80 columns x 24 rows.
+In **Emulator → Peripheral devices**, select **LSI ADM-3A terminal** and choose **Show device...**. The screen has 24 rows
+of 80 characters. On the real terminal, 24 rows were an option, because memory was expensive: the basic model had 12.
 
-Besides, the emulator uses "replica" of the original ADM-3A font with anti-aliasing support, double-buffering and
-display frequency 60Hz.
-
-GUI can be seen here:
-
-![ADM-3A terminal with the original font, message box, and numbered display and scrolling controls]({{ site.baseurl }}/assets/altair8800/adm3a-gui.png){: style="max-width: 1024px; width: 100%; height: auto;" }
+![ADM-3A window with the CP/M directory on the screen and the status bar below it]({{ site.baseurl }}/assets/altair8800/adm3a-gui.png){: style="max-width: 1044px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Terminal display**. Read the output sent by the virtual computer and type input when requested. |
-| <span class="circle">2</span> | **Clear**. Clear the terminal display. |
-| <span class="circle">3</span> | **Roll Up**. Scroll the display upward. |
+| <span class="circle">1</span> | **Screen**. Read the output of the program. Click the window and type to send keys to the program. |
+| <span class="circle">2</span> | **Waiting for input**. The lamp is green when the program waits for a key. |
+| <span class="circle">3</span> | **Clear screen**. Erase the screen. The program does not notice. |
+| <span class="circle">4</span> | **Half duplex**. Show each typed key on the screen. Turn it on only for programs that do not send the typed characters back. If you see each character twice, turn it off. |
+| <span class="circle">5</span> | **No artwork**. Show only the text, without the picture of the terminal. |
+| <span class="circle">6</span> | **Font**. Choose the `original` font of the ADM-3A or a `modern` one. |
+| <span class="circle">7</span> | **Always on top**. Keep the window above the other windows. The bundled computers have it on. |
 
-## Keyboard
+emuStudio remembers these options. A reset of the computer clears the screen.
 
-Terminal could generate 128 ASCII characters (upper-case, lower-case, punctuation and numbers). Besides, it could
-generate special control characters which affected current position of the cursor and were not sent to CPU.
+## Keyboard and control codes {#keyboard}
 
-The emulator interprets output bytes 128–255 as IBM code page 437 (CP437). The original font includes all of these
-extended characters, including single- and double-line box borders, shading, and blocks. This is an emuStudio
-extension; the original ADM-3A hardware used a 7-bit character set.
+The terminal uses the same codes in both directions: a key sends a code to the program, and a code from the program prints a
+character or controls the screen. A key alone does not change the screen, unless **Half duplex** is on. The program must
+send its code back.
 
-The terminal can capture control codes (holding `CTRL` plus some key), and special control
-codes (`ESC + '=' + [Y] + [X]`).
-The special code (`ESC=YX`) sets the cursor position: send the row first, then the column, each encoded as its
-zero-based coordinate plus 32. The following subsection lists all possible control and special control key
-combinations.
+### Type control codes
 
-### Control codes
+Letters, digits, and punctuation send their ASCII codes. The following keys send control codes:
 
-The following table shows control codes (`CTRL` plus some key combinations). The table can be found in original manuals.
-The emulator is following it.
+| Key | Code | Meaning |
+|---|---|---|
+| <kbd>Enter</kbd> | `0Dh` | Carriage return |
+| <kbd>Backspace</kbd>, <kbd>←</kbd> | `08h` | Cursor left |
+| <kbd>→</kbd> | `0Ch` | Cursor right |
+| <kbd>↑</kbd> | `0Bh` | Cursor up |
+| <kbd>↓</kbd> | `0Ah` | Cursor down |
+| <kbd>Tab</kbd> | `09h` | Tabulator |
+| <kbd>Esc</kbd> | `1Bh` | Escape |
+| <kbd>Delete</kbd> | `7Fh` | Delete |
+| <kbd>Ctrl</kbd>+<kbd>A</kbd> to <kbd>Ctrl</kbd>+<kbd>Z</kbd> | `01h` to `1Ah` | For example, <kbd>Ctrl</kbd>+<kbd>C</kbd> restarts CP/M. |
+| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | `00h` | Null |
 
-|---
-| Code | ASCII mnemonic | Function in ADM-3A
-|-|-|-
-|`CTRL+@`  | `NUL`   |
-|`CTRL+A`  | `SOH`   |
-|`CTRL+B`  | `STX`   |
-|`CTRL+C`  | `ETX`   |
-|`CTRL+D`  | `EOT`   |
-|`CTRL+E`  | `ENQ`   | Initiates ID message with automatic "Answer Back" option.
-|`CTRL+F`  | `ACK`   |
-|`CTRL+G`  | `BEL`   | Sounds audible beep in ADM-3A (not in emulator yet :( )
-|`CTRL+H`  | `BS`    | Backspace
-|`CTRL+I`  | `HT`    |
-|`CTRL+J`  | `LF`    | Line feed
-|`CTRL+K`  | `VT`    | Upline
-|`CTRL+L`  | `FF`    | Forward space
-|`CTRL+M`  | `CR`    | Return
-|`CTRL+N`  | `SO`    | Unlock keyboard
-|`CTRL+O`  | `SI`    | Lock keyboard
-|`CTRL+P`  | `DLE`   |
-|`CTRL+Q`  | `DC1`   |
-|`CTRL+R`  | `DC2`   |
-|`CTRL+S`  | `DC3`   |
-|`CTRL+T`  | `DC4`   |
-|`CTRL+U`  | `NAK`   |
-|`CTRL+V`  | `SYN`   |
-|`CTRL+W`  | `ETB`   |
-|`CTRL+X`  | `CAN`   |
-|`CTRL+Y`  | `EM`    |
-|`CTRL+Z`  | `SUB`   | Clear screen
-|`CTRL+[`  | `ESC`   | Initiate load cursor
-|`CTRL+\`  | `FS`    |
-|`CTRL+]`  | `GS`    |
-|`CTRL+^`  | `RS`    | Home cursor
-|---
+If a program does not understand <kbd>Backspace</kbd>, let the
+[88-SIO]({{ site.baseurl }}/altair8800/88-sio#change-characters-and-interrupts) board replace its code.
 
-### Absolute cursor position from the keyboard
+### Control the screen {#control-codes}
 
-Terminal allows to set the absolute cursor position, when in "Cursor control Mode" or using "load cursor" operation.
-Emulated terminal does not support the "Cursor control Mode", but "load cursor" is supported.
+A program controls the screen with these codes. The terminal ignores all other codes below `20h`.
 
-The "load cursor" operation can be activated by pressing `ESC` key followed by `=` key. Then the terminal expects
-another two key presses, one representing the row (Y), and the other the column (X) of the cursor.
+| Code | ASCII name | Effect |
+|---|---|---|
+| `05h` | `ENQ` | Print the identification `LSI ADM-3A Terminal` |
+| `08h` | `BS` | Move the cursor left |
+| `0Ah` | `LF` | Move the cursor down. In the last row, the screen scrolls up. |
+| `0Bh` | `VT` | Move the cursor up |
+| `0Ch` | `FF` | Move the cursor right |
+| `0Dh` | `CR` | Move the cursor to the start of the row |
+| `1Ah` | `SUB` | Clear the screen and move the cursor to the top left corner |
+| `1Bh` | `ESC` | Start of the [cursor position](#set-the-cursor-position) sequence |
+| `1Eh` | `RS` | Move the cursor to the top left corner |
 
-X and Y coordinates are translated from the key presses. The following table shows the key-to-coordinate translation
-table.
+Codes from `80h` to `FFh` print the characters of the [code page 437][cp437]{:target="_blank"}, such as lines and blocks.
+The real terminal could not do that. It had only the 7-bit ASCII characters and also a bell and a keyboard lock, which the
+emulator does not have.
 
-|---
-| Key          | Number | Key  | Number | Key  | Number
-|-|-|-|-|-|-
-|`' '` (space) | 0      |`;`   | 27     |`V`   | 54
-|`!`           | 1      |`<`   | 28     |`W`   | 55
-|`"`           | 2      |`=`   | 29     |`X`   | 56
-|`#`           | 3      |`>`   | 30     |`Y`   | 57
-|`$`           | 4      |`?`   | 31     |`Z`   | 58
-|`%`           | 5      |`@`   | 32     |`[`   | 59
-|`&`           | 6      |`A`   | 33     |`\`   | 60
-|`'`           | 7      |`B`   | 34     |`]`   | 61
-|`(`           | 8      |`C`   | 35     |`^`   | 62
-|`)`           | 9      |`D`   | 36     |`_`   | 63
-|`*`           | 10     |`E`   | 37     | `` ` `` (backtick)  | 64
-|`+`           | 11     |`F`   | 38     |`a`   | 65
-|`,`           | 12     |`G`   | 39     |`b`   | 66
-|`-`           | 13     |`H`   | 40     |`c`   | 67
-|`.`           | 14     |`I`   | 41     |`d`   | 68                              
-|`/`           | 15     |`J`   | 42     |`e`   | 69
-|`0`           | 16     |`K`   | 43     |`f`   | 70
-|`1`           | 17     |`L`   | 44     |`g`   | 71
-|`2`           | 18     |`M`   | 45     |`h`   | 72
-|`3`           | 19     |`N`   | 46     |`i`   | 73
-|`4`           | 20     |`O`   | 47     |`j`   | 74
-|`5`           | 21     |`P`   | 48     |`k`   | 75
-|`6`           | 22     |`Q`   | 49     |`l`   | 76
-|`7`           | 23     |`R`   | 50     |`m`   | 77
-|`8`           | 24     |`S`   | 51     |`n`   | 78
-|`9`           | 25     |`T`   | 52     |`o`   | 79 
-|`:`           | 26     |`U`   | 53     |      |
-|---
+### Set the cursor position
 
-## Drawing message boxes
+To move the cursor to any place, send four bytes: `ESC`, `=`, the row, and the column. Rows and columns start at 0. Add
+`20h` to both, so they become printable characters.
 
-Use [code page 437][cp437]{:target="_blank"} character codes to draw boxes, for example:
+For example, row 10 is `2Ah` (`*`) and column 20 is `34h` (`4`). This program prints `HERE` at that position:
 
+```asm
+lxi h, text
+next:
+mov a, m
+inx h
+ora a          ; zero ends the text
+jz done
+out 11h
+jmp next
+done: hlt
+text: db 1Ah, 1Bh, "=*4HERE", 0
 ```
-message:
+
+The first byte, `1Ah`, clears the screen.
+
+## Draw message boxes {#drawing-message-boxes}
+
+The [code page 437][cp437]{:target="_blank"} contains characters for drawing boxes. They join in both fonts. Replace the
+text in the previous program with this one:
+
+```asm
+text:
+db 1Ah
 db 201, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 187, 10, 13
 db 186, "Hello world!", 186, 10, 13
 db 200, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 188
 db 0
 ```
 
-The example displays:
+The program prints a text in a box:
 
-![Hello in a message box]({{ site.baseurl }}/assets/altair8800/hello.png){: style="max-width: 1024px; width: 100%; height: auto;" }
+![ADM-3A screen with the text Hello world! in a box with double lines]({{ site.baseurl }}/assets/altair8800/hello.png){: style="max-width: 1044px; width: 100%; height: auto;" }
 
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Terminal display**. Read the output sent by the virtual computer and type input when requested. |
-| <span class="circle">2</span> | **Clear**. Clear the terminal display. |
-| <span class="circle">3</span> | **Roll Up**. Scroll the display upward. |
-
-Box borders join across character cells in the original font. When using the 88-SIO serial interface, keep
-`clearOutputBit8 = false` so it passes extended character codes to the terminal.
+{: .note}
+If you see letters instead of lines, turn off **Clear bit 8 of output** in the
+[88-SIO window]({{ site.baseurl }}/altair8800/88-sio#change-characters-and-interrupts).
 
 ## Configuration
 
-### Terminal Settings
+Change the half duplex, artwork, and font in the [device window](#adm-3a-window). To redirect the input and output, choose
+**Emulation → Settings...** and select **LSI ADM-3A terminal**. The changes take effect when you open the computer next
+time.
 
-Select `adm3A-terminal` in the device list and click **Show settings...** to open the dialog.
-Click **Save** to persist the settings; press **Esc** to discard edits. After editing the computer config file directly,
-close and reopen the virtual computer.
-
-The "settings" window is shown in the following image:
-
-![ADM-3A terminal settings with numbered input and output files, input delay, font, half duplex, always on top, and Save controls]({{ site.baseurl }}/assets/altair8800/adm3a-settings.png){: style="max-width: 433px; width: 100%; height: auto;" }
+![Settings dialog with LSI ADM-3A terminal selected, showing the input file, output file, half duplex, font and artwork]({{ site.baseurl }}/assets/altair8800/adm3a-settings.png){: style="max-width: 734px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Input file**. Read terminal input from this file in headless automation. |
-| <span class="circle">2</span> | **Browse input**. Choose the input file. |
-| <span class="circle">3</span> | **Output file**. Write terminal output to this file in headless automation. |
-| <span class="circle">4</span> | **Browse output**. Choose the output file. |
-| <span class="circle">5</span> | **Input delay**. Set the delay between bytes read from the input file. |
-| <span class="circle">6</span> | **Font**. Choose the terminal’s display font. |
-| <span class="circle">7</span> | **Half duplex**. Echo locally typed characters in the terminal. |
-| <span class="circle">8</span> | **Always on top**. Keep the display above other windows. |
-| <span class="circle">9</span> | **Save**. Apply and save the terminal settings. |
+| <span class="circle">1</span> | **Plugin**. Select **LSI ADM-3A terminal** under **Devices**. |
+| <span class="circle">2</span> | **Input file**. Type the content of a file for you. Keep `-` to use only the keyboard. |
+| <span class="circle">3</span> | **Output file**. Save a copy of the output to a file. Keep `-` to use only the screen. |
+| <span class="circle">4</span> | **Half duplex**. Show each typed key on the screen. |
+| <span class="circle">5</span> | **Font**. Choose the font of the screen. |
+| <span class="circle">6</span> | **No artwork**. Show only the text in the window. |
+| <span class="circle">7</span> | **Save**. Save the settings to the computer configuration file. |
 
-Terminal behaves differently when emuStudio is run in automatic with "no GUI" mode. At that moment, input is redirected
-to be read from a file (instead of keyboard), and also output is redirected to be written to a file. File names are
-configurable in the computer config file (and they are not allowed to point to the same file).
-Using redirection in GUI mode (whether in automatic mode or not) is not possible.
+### Input and output files
 
-<span id="configuration-file"></span>
+An input file works as a script. The terminal types the next character only when the program waits for a key, so you can
+prepare answers for a longer dialog. End each line with the code that the program expects, usually `0Dh`. Your own keys have precedence. After the last character, use the keyboard. Reset
+starts the file from the beginning.
 
-The following table shows all the possible settings of ADM-3A plugin:
+The output file contains all bytes that the program sent, including control codes. The terminal overwrites the file when
+you reset the computer.
+
+In [automation]({{ site.baseurl }}/altair8800/automation), the value `-` means the console: the terminal reads the
+standard input and prints to the standard output.
+
+### Configuration file
+
+The same settings are in the `settings` table of the device in the computer configuration file.
 
 |---
 |Name | Default value | Valid values | Description
 |-|-|-|-
-|`inputFileName`   | `adm3A-terminal.in`  | Path to existing file | File for reading input (when redirected)
-|`outputFileName`  | `adm3A-terminal.out` | Path to writable file | File for writing output (when redirected)
-|`inputReadDelayMillis`  | 0                    | >= 0 | How long the terminal should wait until it reads next input character from the file (in milliseconds)
-|`halfDuplex`      | false                | true / false | Whether every keystroke will also cause to display it
-|`alwaysOnTop`     | false                | true / false | Whether terminal GUI should be always-on-top of other windows
-|`deviceIndex`     | 0                    | >= 0 | Index of connected device, if this terminal is connected to multiple devices in the schema (nonstandard, advanced use)
-|`font`            | `original`           | `original`, `modern` | Terminal font
+|`input_file`  | `"-"` | Path to a file, `"-"`, or `""` | File with the input. `"-"` means the console in automation, otherwise the keyboard. `""` means no input in automation.
+|`output_file` | `"-"` | Path to a file, `"-"`, or `""` | File for a copy of the output. `"-"` means the console in automation, otherwise only the screen. `""` means no output in automation.
+|`half_duplex` | `false` | `true`/`false` | Show each typed key on the screen
+|`font`        | `"original"` | `"original"`, `"modern"` | Font of the screen
+|`no_artwork`  | `false` | `true`/`false` | Show only the text, without the picture of the terminal
 |---
+
+Relative paths start in the directory where you run emuStudio.
 
 [manual1]: https://bitsavers.org/pdf/learSiegler/ADM_3/ADM3A_Maint.pdf
 [manual2]: https://bitsavers.org/pdf/learSiegler/ADM_3/DP2880486F_ADM3A_UM_Apr86.pdf

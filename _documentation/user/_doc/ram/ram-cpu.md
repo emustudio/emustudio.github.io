@@ -1,7 +1,7 @@
 ---
 layout: default
 title: CPU "ram-cpu"
-nav_order: 3
+nav_order: 4
 parent: RAM
 permalink: /ram/ram-cpu
 ---
@@ -10,41 +10,62 @@ permalink: /ram/ram-cpu
 
 # CPU "ram-cpu"
 
-Use the CPU status panel to read the instruction pointer and follow tape activity as a RAM program executes. The program listing and the storage tape show the code and register contents.
+Run a RAM program and follow the accumulator and the next instruction in the CPU status panel. To see the other registers
+and the input and output symbols, open the [tape windows]({{ site.baseurl }}/ram/abstract-tape).
 
 ![RAM CPU and memory layout]({{ site.baseurl }}/assets/ram/ram-machine.svg)
 
 The `ram-cpu` plugin executes RAM instructions. Although RAM is an abstract machine, emuStudio uses the same CPU plugin
 interface as it does for physical processors.
 
-The plugin requires `ram-mem` and three instances of `abstract-tape`. At startup, the CPU assigns them to storage, input,
-and output, in the order of the `[[DEVICE]]` entries in the computer configuration.
-The bundled RAM configuration supplies these connections.
-
-- Executes arithmetic, direct and indirect register access, and conditional branches.
+- Executes arithmetic, direct and indirect register access, and conditional jumps.
 - Reads sequential input and writes results to separate tapes.
+- Keeps registers on a tape, so a register can hold a number or a text.
+
+## Connect the memory and the tapes
+
+The CPU needs one `ram-mem` and three different instances of `abstract-tape`. The ID of the connection gives each tape
+its role:
+
+| Connection ID | Tape title | Role | At CPU reset |
+| --- | --- | --- | --- |
+| `storage` | **Registers** | Holds the registers. Cell 0 is the accumulator _R<sub>0</sub>_. | Cleared |
+| `input` | **Input tape** | Supplies symbols to `READ`. | Moved to the first symbol. The `<input>` values of the program, if any, replace its symbols. |
+| `output` | **Output tape** | Collects symbols from `WRITE`. | Cleared |
+
+The bundled RAM computer has these connections. If you build your own computer, set the ID at the CPU end of each
+[connection in the schema]({{ site.baseurl }}/application/computer-schema#connect-plugins). The order of the devices does
+not matter.
 
 ## Status panel
 
-In the following image, you can see the status panel of `ram-cpu`.
+The status panel is on the right side of the **Emulator** tab. The following image shows the factorial example, paused
+before the instruction at address 8.
 
-![RAM CPU status panel]({{ site.baseurl }}/assets/ram/ram-cpu-status.png?capture=2){: style="max-width: 380px; width: 100%; height: auto;" }
+<figure class="guide-screenshot" style="--screenshot-width: 370px">
+  <img src="{{ site.baseurl }}/assets/ram/ram-cpu-status.png" alt="RAM CPU status panel with R0 equal to 7, IP equal to 8, the breakpoint state, and the next instruction sub =1">
+  <span class="circle" style="left: 40%; top: 23%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 89%; top: 23%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 46%; top: 57%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 40%; top: 81%;" aria-hidden="true">4</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **R0**. Inspect the accumulator. |
-| <span class="circle">2</span> | **IP**. Inspect the next instruction position. |
-| <span class="circle">3</span> | **Next input**. Preview the symbol at the input-tape head. |
-| <span class="circle">4</span> | **Last output**. Inspect the most recently written output symbol. |
+| <span class="circle">1</span> | **R0**. The accumulator. The field is empty until the program stores a value there. |
+| <span class="circle">2</span> | **IP**. The instruction pointer: the address of the next instruction in program memory. |
+| <span class="circle">3</span> | **Run state**. **breakpoint** means that the CPU is paused and you can step or run. **stopped** means that the program ended; reset the CPU to run it again. |
+| <span class="circle">4</span> | **Next**. The instruction at the address in **IP**. |
 
-**Internal status** shows `R0` (the accumulator) and `IP` (the instruction pointer). `IP` is the address of the next
-instruction in program memory.
+### Watch other registers
 
-The input/output section shows the next unread symbol ("next input") and the last symbol written to the output tape
-("last output"). The tape windows show the same values.
+The panel shows only the accumulator. Choose one of two ways to see the other registers:
 
-**Run state** shows the emulation state, as in other emuStudio CPU plugins. The state "breakpoint" means execution is paused.
+- **Registers tape**. Select **Abstract tape (Registers)** in **Peripheral devices** and click **Show device...** to see
+  all registers.
+- **Watches**. Type an expression in **Watches** to follow one value. `acc` is the accumulator and `r(2)` is
+  _R<sub>2</sub>_.
 
 ## Configuration
 

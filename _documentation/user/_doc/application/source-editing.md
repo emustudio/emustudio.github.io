@@ -20,7 +20,7 @@ Commands act on the focused source view.
 {: .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Reindent**. Reindent source using the compiler's block markers. |
+| <span class="circle">1</span> | **Toggle comment**. Comment or uncomment the selected lines. |
 | <span class="circle">2</span> | **Column Selection Mode**. Toggle rectangular selection in the active view. |
 | <span class="circle">3</span> | **Go to line...**. Move the caret to a source position. |
 | <span class="circle">4</span> | **Indentation...**. Set **Tab size** and choose tabs or spaces. |
@@ -36,10 +36,12 @@ file. An asterisk marks unsaved changes. Closing a modified tab offers save, dis
 file leaves a fresh untitled tab.
 
 Save, Save As, and compilation use the focused source view. In a split, click the view you want to work on first.
-Save other modified files before compiling a source that includes them. Ctrl-click a compiler-identified include path
-to open it in a tab; save the containing file first so relative paths can be resolved.
+Compilation saves all changed files, so included files are always up to date. Files which were never saved are skipped.
 
-The editor uses JetBrains Mono NL. The toolbar's **Font zoom** control and **Ctrl+mouse wheel** change the active view's
+Hold **Ctrl** (**Cmd** on macOS) and click an include path to open the file in a tab. Save the containing file first so
+relative paths can be resolved.
+
+The editor uses the Fira Code font. The toolbar's **Font zoom** control and **Ctrl+mouse wheel** change the active view's
 font size; **Ctrl++** and **Ctrl+-** also zoom. Line numbers and compiler-provided syntax highlighting help identify
 source positions. Undo/redo and cut/copy/paste are available in **Edit** and the toolbar; **Edit → Select All** selects
 the entire document.
@@ -63,11 +65,20 @@ Use the inline search bar to find or replace text in the active source view. See
 ## Text and indentation
 
 **Edit → Toggle comment** uses the active syntax's comment delimiter. In **Edit → Indentation...**, set
-**Tab size** and choose whether to insert tabs or spaces. **Edit → Reindent** uses block markers supplied by the compiler.
+**Tab size** and choose whether to insert tabs or spaces.
 
 ## Navigation
 
-Choose **Edit → Go to line...** and enter `line:column`, with both numbers starting at 1.
+Choose **Edit → Go to line...** and enter `line:column`, with both numbers starting at 1. The column is optional.
+
+## Set breakpoints in the source code
+
+After compiling and loading a program, click the margin beside a source line to add a breakpoint. Click it again to
+remove the breakpoint. The breakpoint also appears in the
+[debugger]({{ site.baseurl }}/application/debugger-analysis#set-and-clear-breakpoints).
+
+The editor finds the address in the result of the last compilation, so compile again after changing the source. Lines
+without code, such as comments, cannot have a breakpoint. The CPU must support breakpoints as well.
 
 ## Display and splits
 
@@ -79,10 +90,10 @@ The virtual computer's compiler provides syntax highlighting and comment delimit
 Display and indentation preferences are saved in application settings.
 
 **Edit → Split view → Split current file** opens two views of one document; edits appear in both. **Split with another
-file…** places two open files side by side. **Close split** restores the tab views. File operations use the focused
+file...** places two open files side by side. **Close split** restores the tab views. File operations use the focused
 source view. Closing a file or opening another file also restores the tab views.
 
-![Two views of hello-world-8080.asm in the split source editor]({{ site.baseurl }}/assets/application/source-split-view.png){: style="max-width: 1100px; width: 100%;" }
+![Two views of count.asm in the split source editor]({{ site.baseurl }}/assets/application/source-split-view.png){: style="max-width: 1100px; width: 100%;" }
 
 ## Keyboard shortcuts
 

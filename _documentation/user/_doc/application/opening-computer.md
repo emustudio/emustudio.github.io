@@ -22,32 +22,31 @@ Available virtual computers include [MITS Altair8800]({{ site.baseurl }}/altair8
 [SSEM]({{ site.baseurl }}/ssem/).
 
 Running emuStudio without a virtual computer selection opens the **Open virtual computer** dialog. To select a virtual computer from
-the command line, use `-cn NAME`, `-cf FILE`, or `-ci INDEX`; `-cl` lists the available names and indexes.
+the command line, use `-cn NAME`, `-cf FILE`, or `-ci INDEX`. `-cl` lists the available names and indexes.
 
 ![Open virtual computer dialog with the MITS Altair8800 configuration selected]({{ site.baseurl }}/assets/application/open-virtual-computer.png){: style="max-width: 900px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Create new computer**. Enter a name, then place and connect plugins in the schema editor. |
+| <span class="circle">1</span> | **Create new computer...**. Enter a name, then place and connect plugins in the schema editor. |
 | <span class="circle">2</span> | **Delete computer**. Delete the selected computer configuration after confirmation. |
-| <span class="circle">3</span> | **Edit computer**. Change the selected virtual computer’s plugins, connections, and layout. |
-| <span class="circle">4</span> | **Rename computer**. Change the selected computer configuration’s name. |
-| <span class="circle">5</span> | **Save schema image**. Export the computer schema as a PNG image. |
-| <span class="circle">6</span> | **Virtual computers**. Select a virtual computer to preview its computer schema. Double-click it or press Enter to open it. |
-| <span class="circle">7</span> | **Plugin details**. Review what each plugin does, open its user documentation, and check plugin JAR paths and plugin settings below the schema preview. |
-| <span class="circle">8</span> | **Open computer**. Load the selected virtual computer. |
-| <span class="circle">9</span> | **Exit**. Close the chooser. |
+| <span class="circle">3</span> | **Edit computer...**. Change the selected virtual computer’s plugins, connections, and layout. |
+| <span class="circle">4</span> | **Rename computer...**. Change the selected computer configuration’s name. |
+| <span class="circle">5</span> | **Save schema image...**. Export the computer schema as a PNG image. |
+| <span class="circle">6</span> | **Virtual computers**. Select a virtual computer to preview it. Double-click it or press <kbd>Enter</kbd> to open it. |
+| <span class="circle">7</span> | **Computer schema**. See how the plugins are connected. Hold <kbd>Ctrl</kbd> and turn the mouse wheel to zoom. |
+| <span class="circle">8</span> | **Fit the computer schema**. Zoom to see the whole schema (<kbd>Ctrl+0</kbd>). |
+| <span class="circle">9</span> | **Computer details**. Read about the computer, open its user documentation, and check the settings of its plugins. |
+| <span class="circle">10</span> | **Exit**. Close the dialog without opening a virtual computer. |
+| <span class="circle">11</span> | **Open**. Open the selected virtual computer. |
 
-The **Virtual computers** list on the left shows the virtual computers from the selected
+The **Virtual computers** list shows the virtual computers from the selected
 [configuration root]({{ site.baseurl }}/application/configuration-file#configuration-and-plugin-roots).
-Select a virtual computer to preview its computer schema on the right. Drag the divider to change the space available to the list and
-preview.
 
-The panel below the schema has a section for each plugin of the selected virtual computer. The section shows the plugin title and
-description, a **User documentation** button when the plugin has documentation, and the plugin name, plugin JAR path, and plugin
-settings. When emuStudio cannot load a plugin, its section explains why. The panel's divider adjusts the space shared with the
-schema preview. Use **Edit computer** to change the computer configuration.
+The details below the schema start with the name and description of the virtual computer. **User documentation** opens
+its guide in a web browser when the computer config file has a link. A table for each plugin follows, with its name,
+file, and plugin settings. Drag the dividers to change the space for the list, schema, and details.
 
-Click **Open computer**, double-click the selected entry, or press <kbd>Enter</kbd> to load it. **Exit** closes the dialog
-without opening a virtual computer.
+To change what you see here, click **Edit computer...** and continue with the
+[schema editor]({{ site.baseurl }}/application/computer-schema).

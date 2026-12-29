@@ -87,7 +87,7 @@ While the server runs, rebuild the guides with `bundle exec rake build:docs` aft
 `_documentation/`. The root server watches the rendered copies under `documentation/`.
 
 When bundled plugin context descriptors change, run `:application:installDist` in the emuStudio checkout, then
-regenerate the tracked catalog data with Python 3.11 or later. Pass the distribution directory when it differs from
+regenerate the tracked catalog data with Python 3 and PyYAML. Pass the distribution directory when it differs from
 the default sibling Gradle installation.
 
 ```bash

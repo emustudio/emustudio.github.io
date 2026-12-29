@@ -10,48 +10,105 @@ permalink: /plugin_basics/loading
 
 # Loading and initialization
 
-emuStudio instantiates and initializes plugins in one thread. Each virtual computer owns one `URLClassLoader` shared
-by its plugins and their dependencies. Classes and resources need unique package names within that virtual computer.
-The application and emuLib APIs are provided by the parent classloader.
+Opening a virtual computer constructs all its plugins, then initializes them. Closing it destroys them. This page
+describes the three phases in the order in which they happen, and which thread calls the plugin in each of them.
 
-## Plugin instantiation
+![Life of plugins: read descriptors, load classes, construct plugins, initialize them, attach the CPU, reset, run, and destroy]({{ site.baseurl }}/assets/plugin-lifecycle.svg)
 
-The loader starts with the plugin JARs selected in the computer config file. It follows their `Plugin-Dependencies` entries
-transitively from the configured plugin root and adds each JAR to the classpath once, including when dependencies form
-a cycle. If a dependency is missing, loading stops before any plugin is constructed. The error names the requesting
-plugin and the expected plugin JAR path.
+## Loading and construction
 
-emuStudio instantiates only the plugin roots selected in the computer config file. For example, a Z80 virtual computer can use
-`Context8080` from `8080-cpu.jar` while instantiating only the Z80 CPU. The loader reads the class name and type
-from each selected JAR's [plugin descriptor]({{ site.baseurl }}/plugin_basics/#plugin-descriptor) and verifies that the class
-implements the declared type.
+emuStudio loads plugins of the computer config file in these steps:
 
-### Constructor
+1. It reads the [descriptor]({{ site.baseurl }}/plugin_basics/#plugin-descriptor) of each plugin JAR. A JAR without a
+   valid descriptor cannot be loaded.
+2. It creates one `URLClassLoader` for all JARs of the virtual computer, so plugins can use classes of each other. The
+   loader also follows the manifest `Class-Path` of each JAR, see
+   [Plugin dependencies]({{ site.baseurl }}/plugin_basics/#plugin-dependencies).
+3. It loads the root class of each plugin and checks that the class implements the interface of its `type`.
+4. It calls the constructor of each plugin.
 
-Read the plugin's settings, create objects the plugin will reuse, and register any
-[contexts]({{ site.baseurl }}/plugin_basics/context) it provides. Registering them now lets other plugins find them
-during initialization.
+If any step fails, the computer does not open, and emuStudio shows which plugin caused it.
 
-## Plugin initialization
+Because of the shared class loader, class names must be unique among plugins. Put classes of a plugin into its own
+package.
 
-After constructing every plugin, emuStudio calls [`Plugin.initialize()`][pluginInitialize]{:target="_blank"} in
-this order.
+### What to do in the constructor
 
-1. Compiler
-2. Memory
-3. CPU
-4. Devices in the order as they are defined in the computer configuration
+Register [contexts]({{ site.baseurl }}/plugin_basics/context) and create objects which do not need other plugins.
+The registration closes when the constructor ends. Other plugins may not exist yet, so do not look up contexts here.
 
-### Initialize the plugin
+The SSEM memory does only this:
 
-Look up the contexts your plugin needs from connected plugins and use them to finish setup. For example, a CPU
-obtains the memory it will execute from. If a required context is missing, let initialization fail.
+{:.code-example}
+```java
+public MemoryImpl(long pluginId, ApplicationApi applicationApi, PluginSettings settings) {
+    super(pluginId, applicationApi, settings);
+    applicationApi.getContextPool().register(MemoryContext.class, context);
+}
+```
+
+## Initialization
+
+When all plugins exist, emuStudio calls [`initialize()`][pluginInitialize]{:target="_blank"} on each of them, once:
+
+1. the compiler,
+2. the memory,
+3. the CPU,
+4. devices, in the order of the computer config file.
+
+After the last one, emuStudio compiles expressions which plugins added to the
+[debugger]({{ site.baseurl }}/cpu/debugging), takes control of the CPU, and resets the computer. The reset calls `reset()`
+of all plugins. The computer is now ready to run.
+
+In automation, emuStudio first asks each plugin with `isAutomationSupported()`. If any plugin returns `false`, the
+computer does not start.
+
+### What to do in `initialize()`
+
+Look up contexts of connected plugins, read [settings]({{ site.baseurl }}/plugin_basics/settings), and start threads if
+the plugin needs any. For example, the SSEM display starts to listen to changes of the memory:
+
+{:.code-example}
+```java
+MemoryContext<Byte> memory = applicationApi.getContextPool().getOrThrow(MemoryContext.class);
+Crt newCrt = new Crt(memory);
+memory.addMemoryListener(newCrt::memoryChanged);
+crt = newCrt;
+```
+
+If the plugin cannot work, throw `PluginInitializationException`. Users see its message. `getOrThrow` throws a subclass
+of it when a context is missing, so required contexts need no other code.
+
+Do not reset or start the computer from `initialize()`. The commands of `MachineControl` have a CPU to control only after
+the initialization.
 
 ## Destruction
 
-Closing a virtual computer destroys devices in reverse configuration order, then the CPU, memory, and compiler.
-It closes the shared plugin classloader and computer configuration after plugin cleanup. A plugin's `destroy()` must
-release its listeners, worker threads, audio resources, and windows. Plugins must leave closing the shared classloader
-to the application. Loading or construction failures also close the loader.
+Closing the computer calls `destroy()` in the opposite order: devices from the last one, the CPU, the memory, and the
+compiler. Afterwards emuStudio closes the class loader.
+
+`destroy()` must release all threads, files, and other resources the plugin holds. It is called even if `initialize()`
+of this or another plugin failed, so check for `null` those fields which `initialize()` sets. Windows made with the
+[GUI]({{ site.baseurl }}/plugin_basics/gui) are closed by emuStudio.
+
+## Threads which call the plugin
+
+Each kind of a call has its thread:
+
+{:.table-responsive}
+{:.table .table-stripped}
+|---
+| Thread | Calls
+|-|-
+| The thread which opens the computer | Constructor, `initialize()`, `destroy()`
+|---
+| Emulation thread | CPU instructions, therefore also `read` and `write` of memory and device contexts during a run, memory listeners, listeners of passed cycles, and `reset()`
+|---
+| UI thread | `showGUI()`, callbacks of widgets, table models
+|===
+
+A plugin is usually called from more of them. Make shared fields `volatile` or `final`, or guard them with a lock. Never
+block the emulation thread or the UI thread. If a device needs to wait, for example for a file or a key, let its own
+thread do it.
 
 [pluginInitialize]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#initialize()

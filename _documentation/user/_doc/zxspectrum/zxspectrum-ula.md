@@ -8,19 +8,18 @@ permalink: /zxspectrum/zxspectrum-ula
 
 {% include analytics.html category="ZXSpectrum" %}
 
-# Spectrum ULA
+# ZX Spectrum ULA
 
-The Spectrum ULA (`zxspectrum-ula`) is the display, keyboard, and sound of every bundled Spectrum. The original
+The ZX Spectrum ULA (`zxspectrum-ula`) is the display, keyboard, and sound of every bundled Spectrum. The original
 Uncommitted Logic Array chip generated the TV picture, scanned the keyboard, and drove the speaker through one I/O
-port. This page first shows how to use the display window, then documents the ports and screen memory that programs
-use. The plugin provides:
+port. This page first shows how to use the window, then describes the ports and the screen memory for programmers, and
+ends with the settings. The plugin provides:
 
-- **Display.** The 256×192 bitmap with colour attributes, border, and FLASH, plus the Timex TC2048 hi-colour and
-  512-pixel modes.
-- **Keyboard.** The 40-key matrix, typed on the host keyboard or clicked on an on-screen overlay.
-- **Beeper.** EAR and MIC output with the voltage levels and EAR feedback of each board issue.
-- **Built-in joysticks.** Arrow keys and Space as joystick input on models with joystick hardware.
-- **Video recording.** MP4 capture of the screen, border, and beeper.
+- **Display**. The 256×192 picture with color attributes, border, and FLASH, and the extra screen modes of the Timex TC2048.
+- **Keyboard**. The 40 keys, typed on the keyboard of the host or clicked by the mouse.
+- **Beeper**. The speaker with the voltage levels of each board issue.
+- **Built-in joysticks**. Arrow keys and Space as a joystick, on models with joystick ports.
+- **Video recording**. An MP4 file with the screen, border, and sound.
 
 ![Ferranti 6C001E7 ZX Spectrum ULA]({{ site.baseurl }}/assets/zxspectrum/ferranti-ula.jpg)
 
@@ -33,74 +32,101 @@ use. The plugin provides:
 
 <span id="display-window"></span>
 
-## Spectrum ULA window
+## ZX Spectrum ULA Window
 
-The window shows the Spectrum screen with its border. To open it, select **Spectrum ULA** in
-**Emulator → Peripheral devices** and click **Show device…**. The title is **ZX Spectrum** for the 48K + AY computer
-and the model name for the others.
+The window is the TV and the keyboard of the Spectrum. To open it:
 
-![ZX Spectrum display with numbered toolbar controls]({{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula.png){: style="max-width: 778px; width: 100%; height: auto;" }
+1. Select the **Emulator** tab.
+2. In **Peripheral devices**, select **ZX Spectrum ULA**.
+3. Click **Show device...**. The window opens with the name of the model in its title.
+
+![Window of the ZX Spectrum ULA with the start-up screen of the Spectrum 48K and the toolbar below it]({{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula.png){: style="max-width: 660px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Display**. The screen and border. Click it to send host key presses to the Spectrum. |
-| <span class="circle">2</span> | **Keyboard opacity**. Show the slider for the on-screen keyboard overlay. |
-| <span class="circle">3</span> | **Beeper volume**. Adjust the beeper volume. |
-| <span class="circle">4</span> | **Video recording**. Start recording, then stop and choose the output file. |
-| <span class="circle">5</span> | **Joystick**. Switch the arrow keys and Space between keyboard and joystick input. |
+| <span class="circle">1</span> | **Display**. The picture with the border. Click it to type on the Spectrum. The picture grows with the window. |
+| <span class="circle">2</span> | **Toolbar**. Keyboard, sound, video, and joystick. The next section describes each control. |
+
+The CPU must run, otherwise the picture does not change. Click **Run emulation** in the **Emulator** tab to start it.
 
 ### Toolbar
 
-The toolbar at the bottom of the window adjusts the overlay and volume, records video, and selects joystick input.
+The toolbar has helpers for the keyboard on the left side, then the sound and the video. The joystick is present only on
+some models.
 
-![ZX Spectrum toolbar with the joystick button on the right]({{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-toolbar.png){: style="max-width: 151px; width: 100%; height: auto;" }
+![Toolbar of the ULA window with the keyboard, clickable keys, volume, record, joystick, and pin buttons]({{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-toolbar.png){: style="max-width: 660px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Keyboard opacity**. Adjust the on-screen keyboard overlay. |
-| <span class="circle">2</span> | **Beeper volume**. Adjust the beeper volume from 0% to 100%. The default is 100%. |
-| <span class="circle">3</span> | **Video recording**. Start or stop recording. |
-| <span class="circle">4</span> | **Joystick**. Select joystick input. The control depends on the computer, as the next table shows. |
+| <span class="circle">1</span> | **Keyboard**. Set the opacity of the [keyboard picture](#show-labels-of-the-keys). Zero hides it. |
+| <span class="circle">2</span> | **Clickable keys**. Show [keys for the mouse](#press-keys-by-the-mouse) below the toolbar. |
+| <span class="circle">3</span> | **Volume**. Set the volume of the speaker. |
+| <span class="circle">4</span> | **Record**. Record a [video](#record-video). Click it again to stop and save the file. |
+| <span class="circle">5</span> | **Joystick**. Switch the arrow keys and <kbd>Space</kbd> between the keyboard and a joystick. |
+| <span class="circle">6</span> | **Always on top**. Keep the window above the other windows. |
 
-The joystick control matches the joystick hardware of the computer:
+The joystick control depends on the joystick ports of the computer:
 
 | Computer | Control | Choices |
 |---|---|---|
-| 48K + AY with [Kempston]({{ site.baseurl }}/zxspectrum/kempston-joystick) connected | Toggle button | **Enable joystick** or **Disable joystick** |
+| 48K + AY with [Kempston]({{ site.baseurl }}/zxspectrum/kempston-joystick) | Button | On or off |
 | Timex TC2048, Pentagon 128K | List | **Keyboard**, **Kempston** |
 | +2, +2A, +2B, +3, Didaktik Gama ’89 | List | **Keyboard**, **Joystick 1**, **Joystick 2** |
 | Other models | None | — |
 
 [Use the built-in joysticks]({{ site.baseurl }}/zxspectrum/models#use-the-built-in-joysticks) shows which port each
-choice drives.
+choice controls.
 
-### On-screen keyboard
+### Type on the Spectrum
 
-The overlay draws the 40-key Spectrum keyboard over the display. Raise the **Keyboard opacity** slider to show it.
-
-![ZX Spectrum on-screen keyboard]({{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-keyboard.png){: style="max-width: 778px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **On-screen keys**. Click a key to press it. At 0% opacity, the overlay ignores the mouse. |
-
-### Type Spectrum keys on a PC keyboard
-
-The display sends host key presses to the Spectrum keyboard matrix while it has focus. Letters, digits, Space, and
-Enter map to the same Spectrum keys. The modifier keys map as follows:
+Click the display first, because the Spectrum gets keys only when the window has the focus. Letters, digits,
+<kbd>Space</kbd>, and <kbd>Enter</kbd> are the same as on the Spectrum. The other keys are:
 
 | Host key | Spectrum key |
 |---|---|
 | <kbd>Shift</kbd> | CAPS SHIFT |
 | <kbd>Ctrl</kbd> or <kbd>Alt</kbd> | SYMBOL SHIFT |
+| <kbd>Shift</kbd>+<kbd>Ctrl</kbd> | Both shifts: the extended mode (cursor **E**) |
 | <kbd>Backspace</kbd> or <kbd>Delete</kbd> | DELETE (CAPS SHIFT + 0) |
+| Arrow keys | Cursor keys (CAPS SHIFT + 5, 6, 7, 8) |
+| Symbols, for example <kbd>"</kbd>, <kbd>+</kbd>, <kbd>:</kbd> | SYMBOL SHIFT with the key that has the symbol |
 
 {: .tip }
-In 48K BASIC, one key enters a whole keyword. For example, <kbd>J</kbd> types `LOAD` and <kbd>Ctrl</kbd>+<kbd>P</kbd>
-types a quote mark.
+In 48K BASIC, one key enters a whole command. For example, `LOAD ""` is <kbd>J</kbd> and two times <kbd>"</kbd>. If your
+keyboard layout does not have the symbol, press <kbd>Ctrl</kbd>+<kbd>P</kbd> for the quote.
+
+The Spectrum keyboard has several symbols and commands on each key. The window helps in two ways: a picture shows the labels,
+and clickable keys work without the host keyboard.
+
+### Show labels of the keys
+
+The picture shows the host keyboard with labels of the Spectrum over the display. It only shows; you cannot click it. When
+you hold a shift, the labels change to the commands and symbols which the keys give with it.
+
+1. Click **Keyboard** in the toolbar. A slider opens.
+2. Move the slider up. The picture appears over the lower part of the display.
+3. Hold <kbd>Shift</kbd> or <kbd>Ctrl</kbd> to see the other labels.
+
+![Picture of the keyboard with Spectrum labels over the display]({{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-keyboard-picture.png){: style="max-width: 660px; width: 100%; height: auto;" }
+
+The window remembers the opacity when you close it. To hide the picture, move the slider to zero.
+
+### Press keys by the mouse
+
+Click **Clickable keys** in the toolbar. The 40 keys of the Spectrum appear below it. Pressed keys are highlighted, including
+the ones you press on the host keyboard.
+
+![Clickable keys of the ZX Spectrum below the toolbar]({{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-keyboard.png){: style="max-width: 660px; width: 100%; height: auto;" }
+
+- A click presses a key for a moment.
+- A shift stays pressed until the next key. For example, click **SYMBOL SHIFT** and then **P** to get a quote. To release the
+  shift without a key, click it again.
+- Both shifts, one after another, switch to the extended mode.
+
+{: .note }
+The CPU must run. A clicked key is released after 4 frames of the picture.
 
 ## Port `0xFE`
 
@@ -111,7 +137,6 @@ section lists how each model decodes the port, then describes the write and read
 |---|---|
 | Sinclair, Amstrad, and Didaktik models | Any even port |
 | Timex TC2048, Pentagon 128K | Low byte `0xFE` |
-| 48K + AY | Any even port for writes. Keyboard reads need a low byte of `0xFE` or `0xFF`. |
 
 ### Write: border, MIC, and EAR
 
@@ -125,7 +150,7 @@ Bit:  7   6   5   4   3   2   1   0
 |---
 | Bits | Name | Description
 |-|-|-
-| 0–2 | Border | Border colour (0–7, same palette as INK and PAPER)
+| 0–2 | Border | Border color (0–7, same palette as INK and PAPER)
 | 3 | MIC | MIC output, used to save tapes and mixed into the beeper
 | 4 | EAR | EAR output, the beeper
 | 5–7 | — | Unused
@@ -155,7 +180,7 @@ the EAR input: the [tape signal]({{ site.baseurl }}/zxspectrum/audiotape-player)
 
 ## Screen memory
 
-The ULA reads the screen from RAM once per frame. The screen has two parts, a bitmap and colour attributes, at
+The ULA reads the screen from RAM once per frame. The screen has two parts, a bitmap and color attributes, at
 `0x4000`–`0x5AFF` in the standard layout. The 128K models and the Timex TC2048 add a second screen.
 
 ### Bitmap (`0x4000`–`0x57FF`)
@@ -173,7 +198,7 @@ rows.
 
 ### Attributes (`0x5800`–`0x5AFF`)
 
-The 768 attribute bytes run left to right and top to bottom. Each byte colours one 8×8 character cell:
+The 768 attribute bytes run left to right and top to bottom. Each byte colors one 8×8 character cell:
 
 ```
 Bit:  7   6   5   4   3   2   1   0
@@ -185,8 +210,8 @@ Bit:  7   6   5   4   3   2   1   0
 |---
 | Bits | Name | Description
 |-|-|-
-| 0–2 | INK (I0–I2) | Foreground colour (0–7)
-| 3–5 | PAPER (P0–P2) | Background colour (0–7)
+| 0–2 | INK (I0–I2) | Foreground color (0–7)
+| 3–5 | PAPER (P0–P2) | Background color (0–7)
 | 6 | BRIGHT (B) | Brighter INK and PAPER
 | 7 | FLASH (F) | INK and PAPER swap every 16 frames
 |---
@@ -221,11 +246,11 @@ the 512-pixel mode fits.
 |---|---|---|
 | 0 | Standard screen | Bitmap and attributes at `0x4000` |
 | 1 | Second screen | Bitmap and attributes at `0x6000` |
-| 2 | Hi-colour | Bitmap at `0x4000`, one attribute byte per 8×1 pixels at `0x6000` |
+| 2 | Hi-color | Bitmap at `0x4000`, one attribute byte per 8×1 pixels at `0x6000` |
 | 6 | Hi-res, 512×192 | Byte columns alternate between `0x4000` and `0x6000` |
 
-In hi-res mode, bits 3–5 of port `0xFF` set the paper colour, the ink is its complement, and both are bright. The
-border shows the paper colour. Bit 6 disables the frame interrupt. A read from port `0xFF` returns the last value
+In hi-res mode, bits 3–5 of port `0xFF` set the paper color, the ink is its complement, and both are bright. The
+border shows the paper color. Bit 6 disables the frame interrupt. A read from port `0xFF` returns the last value
 written.
 
 ## Beeper
@@ -241,7 +266,7 @@ node, so their four combinations give four voltages. The emulator centres these 
 | 1 | Off | 3.66 V | 3.56 V |
 | 1 | On | 3.79 V | 3.70 V |
 
-MIC is on when bit 3 is 1. On the 48K + AY computer, MIC is on when bit 3 is 0.
+MIC is on when bit 3 is 1.
 
 While a tape plays, the tape signal is mixed into the beeper at about 4% of the beeper's peak level, so you hear the
 loading sounds.
@@ -254,30 +279,60 @@ emulator reproduces it per model. The feedback sets bit 6 of a port `0xFE` read:
 | Models | Bit 6 is 1 when |
 |---|---|
 | 16K, 48K Issue 2 | The last write set EAR or MIC on |
-| 48K Issue 3, NTSC, Spectrum+, 128K, +2, Pentagon, Didaktik | The last write set EAR |
-| +2A, +2B, +3, Timex TC2048, 48K + AY | Never (no feedback) |
+| 48K Issue 3, NTSC, Spectrum+, 48K + AY, 128K, +2, Pentagon, Didaktik | The last write set EAR |
+| +2A, +2B, +3, Timex TC2048 | Never (no feedback) |
 
 While the tape drives the EAR input, bit 6 follows the tape signal only.
 
 ## Record video
 
-The window records the screen and beeper audio to an MP4 file.
+The window records the picture and the sound of the speaker to an MP4 file. To record a video:
 
-1. Click **Start video recording** (red circle).
-2. Click **Stop recording and save video** (square).
-3. Choose the output file.
+1. Click **Record** in the toolbar. The recording starts.
+2. Click **Record** again to stop. A file dialog opens.
+3. Choose the file. emuStudio saves the video in the background.
 
-emuStudio finishes the MP4 in the background. Cancelling the file dialog, or closing the window while recording,
-discards the capture.
+If you cancel the dialog or close the window, the recording is lost.
 
-The video has the native screen and border at the emulated frame rate. Window size and the keyboard overlay don't
-affect it.
+Each frame of the Spectrum is one frame of the video, with the border. The size of the window and the keyboard picture do not
+change it.
 
 ## Configuration
 
-The ULA reads two optional output files, used in [automation]({{ site.baseurl }}/zxspectrum/automation#capture-the-screen-and-audio).
+The settings change the border and the keyboard picture, and send the sound and the last screen to files. To change them,
+choose **Emulation → Settings...** and select **ZX Spectrum ULA**. The changes take effect when you open the computer next
+time.
 
-| Setting | Default | Description |
-| --- | --- | --- |
-| `audioOutputFileName` | — | Beeper audio output file: raw 48 kHz, 16-bit, stereo PCM. Type is string. |
-| `outputFileName` | — | Screen output file: the 6,912-byte `.scr` image of the displayed screen. Type is string. |
+![Settings of the ZX Spectrum ULA with the border width, transparency of the keyboard picture, audio file, and screen file]({{ site.baseurl }}/assets/zxspectrum/ula-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **ZX Spectrum ULA** under **Devices**. |
+| <span class="circle">2</span> | **Border width (pixels)**. The part of the border around the picture that the window shows. |
+| <span class="circle">3</span> | **Transparency of the keyboard picture (%)**. The value 100 hides the picture. The slider in the window changes it too. |
+| <span class="circle">4</span> | **Audio file**. A WAV file for the sound. The speaker is then silent. |
+| <span class="circle">5</span> | **Screen file**. An SCR file with the last screen, written when emuStudio exits. |
+| <span class="circle">6</span> | **Window**. Keep the window above others, and open it with the computer. |
+| <span class="circle">7</span> | **Save**. Save the settings to the computer configuration file. |
+
+The two files are useful in [automation]({{ site.baseurl }}/zxspectrum/automation#save-the-screen-and-sound).
+
+### Configuration file
+
+The same settings are in the `settings` of the device `zxspectrum-ula` in the computer configuration file:
+
+|---
+|Name | Default value | Valid values | Description
+|-|-|-|-
+|`border_size` | `32` | `0`, `16`, `32`, `48` | Width of the border in pixels
+|`keyboard_transparency` | `100` | 0–100 | Transparency of the keyboard picture; 100 hides it
+|`audio_file` | — | File path (`.wav`) | WAV file (48 kHz, 16-bit, stereo) written instead of playing the sound
+|`screen_file` | — | File path (`.scr`) | Last screen, 6,912 bytes, written when emuStudio exits
+|---
+
+For example, these settings show the widest border and save the sound:
+
+```toml
+settings = { border_size = 48, audio_file = "beeper.wav" }
+```

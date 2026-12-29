@@ -57,16 +57,14 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(Payload,java.util.OptionalInt,java.util.List,java.util.Map,java.util.List)" tabindex="0">CompiledProgram(Payload, OptionalInt, List, Map, List)</a></li>
+<li><a href="#%3Cinit%3E(P,java.nio.file.Path,java.util.OptionalInt)" tabindex="0">CompiledProgram(P, Path, OptionalInt)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#getPayload()" tabindex="0">getPayload()</a></li>
+<li><a href="#getOutputFile()" tabindex="0">getOutputFile()</a></li>
 <li><a href="#getEntryPoint()" tabindex="0">getEntryPoint()</a></li>
-<li><a href="#getSourceMappings()" tabindex="0">getSourceMappings()</a></li>
-<li><a href="#getSourceTexts()" tabindex="0">getSourceTexts()</a></li>
-<li><a href="#getArtifacts()" tabindex="0">getArtifacts()</a></li>
 </ol>
 </li>
 </ol>
@@ -74,22 +72,22 @@ loadScripts(document, 'script');</script>
 <main role="main">
 <!-- ======== START OF CLASS DATA ======== -->
 <div class="header">
-<h1 title="Class CompiledProgram" class="title">Class CompiledProgram&lt;Payload&gt;</h1>
+<h1 title="Class CompiledProgram" class="title">Class CompiledProgram&lt;P&gt;</h1>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
-<div class="inheritance">net.emustudio.emulib.plugin.compiler.CompiledProgram&lt;Payload&gt;</div>
+<div class="inheritance">net.emustudio.emulib.plugin.compiler.CompiledProgram&lt;P&gt;</div>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>Type Parameters:</dt>
-<dd><span id="type-param-Payload"><code>Payload</code> - immutable program representation supplied by the compiler</span></dd>
+<dd><span id="type-param-P"><code>P</code> - type of the payload, which should be immutable; for example <a href="ByteCode.html" title="class in net.emustudio.emulib.plugin.compiler"><code>ByteCode</code></a></span></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="annotations">@Immutable
-</span><span class="modifiers">public final class </span><span class="element-name type-name-label">CompiledProgram&lt;Payload&gt;</span>
+</span><span class="modifiers">public final class </span><span class="element-name type-name-label">CompiledProgram&lt;P&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Immutable data from a successful build, independent of the files it produced.</div>
+<div class="block">Result of a successful compilation.</div>
 </div>
 </section>
 <section class="summary">
@@ -102,12 +100,12 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(Payload,java.util.OptionalInt,java.util.List,java.util.Map,java.util.List)" class="member-name-link">CompiledProgram</a><wbr>(<a href="#type-param-Payload" title="type parameter in CompiledProgram">Payload</a>&nbsp;payload,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a>&nbsp;entryPoint,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a>&gt;&nbsp;sourceMappings,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;sourceTexts,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="payload/Artifact.html" title="class in net.emustudio.emulib.plugin.compiler.payload">Artifact</a>&gt;&nbsp;artifacts)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(P,java.nio.file.Path,java.util.OptionalInt)" class="member-name-link">CompiledProgram</a><wbr>(<a href="#type-param-P" title="type parameter in CompiledProgram">P</a>&nbsp;payload,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;outputFile,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a>&nbsp;entryPoint)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Creates a compiled program.</div>
+</div>
 </div>
 </section>
 </li>
@@ -122,23 +120,21 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="payload/Artifact.html" title="class in net.emustudio.emulib.plugin.compiler.payload">Artifact</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getArtifacts()" class="member-name-link">getArtifacts</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEntryPoint()" class="member-name-link">getEntryPoint</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Files actually written by the build.</div>
+<div class="block">Returns the address of the first instruction.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEntryPoint()" class="member-name-link">getEntryPoint</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type-param-Payload" title="type parameter in CompiledProgram">Payload</a></code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOutputFile()" class="member-name-link">getOutputFile</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the file into which the compiler saved the program.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type-param-P" title="type parameter in CompiledProgram">P</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPayload()" class="member-name-link">getPayload</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../../application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSourceMappings()" class="member-name-link">getSourceMappings</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSourceTexts()" class="member-name-link">getSourceTexts</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the program itself.</div>
+</div>
 </div>
 </div>
 </div>
@@ -157,14 +153,19 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(Payload,java.util.OptionalInt,java.util.List,java.util.Map,java.util.List)">
-<h3 id="&lt;init&gt;(java.lang.Object,java.util.OptionalInt,java.util.List,java.util.Map,java.util.List)">CompiledProgram</h3>
+<section class="detail" id="&lt;init&gt;(P,java.nio.file.Path,java.util.OptionalInt)">
+<h3 id="&lt;init&gt;(java.lang.Object,java.nio.file.Path,java.util.OptionalInt)">CompiledProgram</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CompiledProgram</span><wbr><span class="parameters">(<a href="#type-param-Payload" title="type parameter in CompiledProgram">Payload</a>&nbsp;payload,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a>&nbsp;entryPoint,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a>&gt;&nbsp;sourceMappings,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;sourceTexts,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="payload/Artifact.html" title="class in net.emustudio.emulib.plugin.compiler.payload">Artifact</a>&gt;&nbsp;artifacts)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CompiledProgram</span><wbr><span class="parameters">(<a href="#type-param-P" title="type parameter in CompiledProgram">P</a>&nbsp;payload,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>&nbsp;outputFile,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a>&nbsp;entryPoint)</span></div>
+<div class="block">Creates a compiled program.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>payload</code> - program itself</dd>
+<dd><code>outputFile</code> - file into which the compiler saved the program</dd>
+<dd><code>entryPoint</code> - address of the first instruction, or empty if the compiler does not know it</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -180,7 +181,25 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getPayload()">
 <h3>getPayload</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-Payload" title="type parameter in CompiledProgram">Payload</a></span>&nbsp;<span class="element-name">getPayload</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="#type-param-P" title="type parameter in CompiledProgram">P</a></span>&nbsp;<span class="element-name">getPayload</span>()</div>
+<div class="block">Returns the program itself.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>payload</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getOutputFile()">
+<h3>getOutputFile</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></span>&nbsp;<span class="element-name">getOutputFile</span>()</div>
+<div class="block">Returns the file into which the compiler saved the program.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>output file</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -189,31 +208,11 @@ loadScripts(document, 'script');</script>
 <h3>getEntryPoint</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalInt.html" title="class or interface in java.util" class="external-link">OptionalInt</a></span>&nbsp;<span class="element-name">getEntryPoint</span>()</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getSourceMappings()">
-<h3>getSourceMappings</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../application/annotations/MemoryAnnotations.Entry.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations.Entry</a>&gt;</span>&nbsp;<span class="element-name">getSourceMappings</span>()</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getSourceTexts()">
-<h3>getSourceTexts</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">getSourceTexts</span>()</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getArtifacts()">
-<h3>getArtifacts</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="payload/Artifact.html" title="class in net.emustudio.emulib.plugin.compiler.payload">Artifact</a>&gt;</span>&nbsp;<span class="element-name">getArtifacts</span>()</div>
-<div class="block">Files actually written by the build. The first is the primary artifact.</div>
+<div class="block">Returns the address of the first instruction. After the memory loaded the program, the next reset sets the CPU to it.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>address, or empty if the compiler does not know it</dd>
+</dl>
 </div>
 </section>
 </li>

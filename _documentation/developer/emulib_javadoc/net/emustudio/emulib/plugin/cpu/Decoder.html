@@ -69,9 +69,8 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations">@NotThreadSafe
-</span><span class="modifiers">public interface </span><span class="element-name type-name-label">Decoder</span></div>
-<div class="block">An instruction decoder interface.</div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">Decoder</span></div>
+<div class="block">Decoder of instructions. The debugger uses it to show the program.</div>
 </div>
 </section>
 <section class="summary">
@@ -87,7 +86,7 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="DecodedInstruction.html" title="interface in net.emustudio.emulib.plugin.cpu">DecodedInstruction</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="DecodedInstruction.html" title="class in net.emustudio.emulib.plugin.cpu">DecodedInstruction</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#decode(int)" class="member-name-link">decode</a><wbr>(int&nbsp;address)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Decodes an instruction.</div>
@@ -110,21 +109,18 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="decode(int)">
 <h3>decode</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="DecodedInstruction.html" title="interface in net.emustudio.emulib.plugin.cpu">DecodedInstruction</a></span>&nbsp;<span class="element-name">decode</span><wbr><span class="parameters">(int&nbsp;address)</span>
-                   throws <span class="exceptions"><a href="InvalidInstructionException.html" title="class in net.emustudio.emulib.plugin.cpu">InvalidInstructionException</a>,
-<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IndexOutOfBoundsException.html" title="class or interface in java.lang" class="external-link">IndexOutOfBoundsException</a></span></div>
-<div class="block">Decodes an instruction.
-
-Callers must serialize access unless the implementation documents concurrent decoding.
-A returned instruction is immutable even after the memory changes.</div>
+<div class="member-signature"><span class="return-type"><a href="DecodedInstruction.html" title="class in net.emustudio.emulib.plugin.cpu">DecodedInstruction</a></span>&nbsp;<span class="element-name">decode</span><wbr><span class="parameters">(int&nbsp;address)</span>
+                   throws <span class="exceptions"><a href="InvalidInstructionException.html" title="class in net.emustudio.emulib.plugin.cpu">InvalidInstructionException</a></span></div>
+<div class="block">Decodes an instruction. It must not have side effects, so it reads the memory with
+<a href="../memory/MemoryContext.html#peek(int)"><code>MemoryContext.peek(int)</code></a>. Any thread can call it.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>address</code> - the logical address of the start of the instruction</dd>
+<dd><code>address</code> - address of the first cell of the instruction</dd>
 <dt>Returns:</dt>
-<dd>the decoded instruction object</dd>
+<dd>decoded instruction</dd>
 <dt>Throws:</dt>
-<dd><code><a href="InvalidInstructionException.html" title="class in net.emustudio.emulib.plugin.cpu">InvalidInstructionException</a></code> - when decoding is not successful</dd>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IndexOutOfBoundsException.html" title="class or interface in java.lang" class="external-link">IndexOutOfBoundsException</a></code> - when required instruction cells are unavailable</dd>
+<dd><code><a href="InvalidInstructionException.html" title="class in net.emustudio.emulib.plugin.cpu">InvalidInstructionException</a></code> - if there is no valid instruction</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IndexOutOfBoundsException.html" title="class or interface in java.lang" class="external-link">IndexOutOfBoundsException</a></code> - if the memory ends before the end of the instruction</dd>
 </dl>
 </div>
 </section>

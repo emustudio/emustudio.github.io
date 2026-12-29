@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Write the ANTLR grammar
+title: Write the grammar
 parent: Writing a compiler
 nav_order: 2
 permalink: /compiler/grammar/
@@ -8,85 +8,122 @@ permalink: /compiler/grammar/
 
 {% include analytics.html category="developer_compiler" %}
 
-# Write the ANTLR grammar
+# Write the grammar
 
-The examples in this guide build a small Z80 assembler called MiniZ80. Its grammar accepts `ORG` with an
-address, `DB` with one byte, `JR` with a label operand, and `HALT`. It also accepts blank lines, comments,
-and label definitions. Use [the sample program]({{ site.baseurl }}/compiler/pipeline/#assign-addresses-and-emit-bytes)
-to check each stage.
+A grammar describes how source code looks. ANTLR generates Java classes from it. There are two grammars, each in its own
+file:
 
-## Define the tokens
+**The lexer grammar** splits text to tokens, such as a number or the word `LDN`. The compiler and the editor both use it.
 
-Save this grammar as `src/main/antlr/MiniZ80Lexer.g4`. Token rules use uppercase names. A fragment such
-as `DIGIT` helps define other tokens and never produces a token on its own.
+**The parser grammar** says in what order tokens can come. Only the compiler uses it.
 
+## Define tokens
+
+A lexer rule has a name in capital letters and a pattern. This is a shorter version of
+[SSEMLexer.g4][lexer]{:target="_blank"}:
+
+{:.code-example}
 ```antlr
-lexer grammar MiniZ80Lexer;
+lexer grammar SSEMLexer;
 
-options { caseInsensitive = true; }
+WS : (' ' | '\t') -> channel(HIDDEN);
+COMMENT: ('//' | '--' | ';' | '#' ) ~[\r\n]*;
+EOL: '\r'? '\n';
 
-ORG     : 'org';
-DB      : 'db';
-JR      : 'jr';
-HALT    : 'halt';
-COLON   : ':';
-HEX     : DIGIT [0-9a-f]* 'h';
-DECIMAL : DIGIT+;
-ID      : [a-z_] [a-z_0-9]*;
-EOL     : '\r'? '\n';
-COMMENT : ';' ~[\r\n]* -> channel(HIDDEN);
-WS      : [ \t]+ -> channel(HIDDEN);
+fragment L: [lL];
+fragment D: [dD];
+fragment N: [nN];
+// ... other letters
 
-fragment DIGIT : [0-9];
+// reserved
+LDN: L D N;
+// ... other instructions
+
+// preprocessor
+START: S T A R T;
+NUM: N U M;
+BNUM: ((B N U M) | (B I N S)) -> pushMode(BIN);
+
+// literals
+NUMBER: [\-]? [0-9]+;
+HEXNUMBER: [\-]? ('0x'|'0X') [0-9a-fA-F]+;
+ERROR : .;
+
+mode BIN;
+BWS : (' ' | '\t') -> channel(HIDDEN);
+BinaryNumber: [01]+ -> popMode;
+BERROR : .;
 ```
 
-- List keywords before `ID` so ties such as `JR` produce the keyword token. ANTLR first takes the longest
-  match, so `jr_loop` is still an identifier.
-- Require a leading digit in a suffix-style hex literal. This makes `0ABh` a number and `ABh` a label name.
-- Keep line endings visible to the parser because they end statements. Put comments and spaces on the hidden
-  channel so `CommonTokenStream` can skip them during parsing and the editor lexer can still see them.
+It shows four things which most languages need:
 
-## Define the line and operand rules
+- *Letters of any case.* A `fragment` is not a token, only a part of other rules. `L D N` matches `LDN`, `ldn`, and `Ldn`.
+- *Hidden tokens.* The parser does not see tokens in the channel `HIDDEN`, but the editor does. Do not use `skip`, or the
+  editor would not know about spaces.
+- *Errors.* The last rule matches any character. The lexer then never fails, and the editor can show what is wrong.
+- *Modes.* `101` is a decimal number, but after `BNUM` it is a binary one. `pushMode` switches to other rules, and
+  `popMode` goes back.
 
-Save the second grammar as `src/main/antlr/MiniZ80Parser.g4`. `tokenVocab` references the lexer grammar.
-Parser rules use lowercase names. The names after `#` become distinct parse-tree types and visitor methods.
+If two rules match a text of the same length, the first one wins. Put reserved words before names.
 
+## Define statements
+
+A parser rule has a name in small letters. This is the whole [SSEMParser.g4][parser]{:target="_blank"}:
+
+{:.code-example}
 ```antlr
-parser grammar MiniZ80Parser;
+parser grammar SSEMParser;
 
-options { tokenVocab = MiniZ80Lexer; }
+options {
+   tokenVocab = SSEMLexer;
+}
 
-program   : (line? EOL)* line? EOF;
-line      : origin | label statement? | statement;
-origin    : ORG address=number;
-label     : name=ID COLON;
-statement : DB value=number # dataByte
-          | JR target=ID    # relativeJump
-          | HALT            # halt
-          ;
-number    : HEX | DECIMAL;
+start:
+ (line EOL line)* EOF
+ | line EOF
+ ;
+
+line:
+  linenumber=(NUMBER|HEXNUMBER) command=statement? comment
+  | comment
+  ;
+
+comment: COMMENT? ;
+
+statement:
+  instr=START
+  | instr=JMP operand=(NUMBER|HEXNUMBER)
+  | instr=JPR operand=(NUMBER|HEXNUMBER)
+  | instr=LDN operand=(NUMBER|HEXNUMBER)
+  | instr=STO operand=(NUMBER|HEXNUMBER)
+  | instr=SUB operand=(NUMBER|HEXNUMBER)
+  | instr=CMP
+  | instr=STP
+  | instr=NUM operand=(NUMBER|HEXNUMBER)
+  | instr=BNUM operand=BinaryNumber
+  ;
 ```
 
-`program` accepts a final statement even when the file has no newline. Requiring `EOF` makes the parser
-check the entire file. A line permits a label by itself or before a statement. `ORG` has its own line so a
-label cannot be attached to a directive that changes the address.
+Two things make the next step easier:
 
-`JR finish` and `finish: HALT` pass the grammar. `JR 12` and `HALT 1` fail because their operands
-do not match the rules. `JR missing` parses successfully because `missing` is an identifier. The
-[assembly pass]({{ site.baseurl }}/compiler/pipeline/#resolve-operands-and-encode) checks whether it is defined.
+- *Names of parts.* `instr=` and `operand=` become fields of generated classes, so Java code reads `ctx.instr`.
+- *`EOF` at the end* of the first rule. Without it, the parser stops at the first text which it does not understand, and
+  reports no error.
 
-## Generate the parser and visitor
+Keep the grammar simple. It does not check that a line number is less than 32, because Java code can give a much better
+message.
 
-From the emuStudio checkout, run the Gradle grammar task after [setting up the MiniZ80 module]({{ site.baseurl }}/compiler/setup/#bundled-antlr-compiler).
+## Check the grammar
 
+Generate the classes and look for warnings:
+
+{:.code-example}
 ```bash
-./gradlew :plugins:compiler:mini-z80:generateGrammarSource
+./gradlew :plugins:compiler:as-ssem:generateGrammarSource
 ```
 
-Look under `plugins/compiler/mini-z80/build/generated-src/antlr/main` for `MiniZ80Lexer`, `MiniZ80Parser`,
-and `MiniZ80ParserBaseVisitor`. The [AST example]({{ site.baseurl }}/compiler/ast/) extends the generated
-visitor. For a grammar with more Z80 instructions, see the bundled [lexer][z80-lexer]{:target="_blank"} and
-[parser][z80-parser]{:target="_blank"}.
+Now `build/generated-src` contains `SSEMLexer`, `SSEMParser`, and `SSEMParserBaseVisitor`. Continue with
+[building the program]({{ site.baseurl }}/compiler/ast/).
 
-[z80-lexer]: https://github.com/emustudio/emuStudio/blob/develop/plugins/compiler/as-z80/src/main/antlr/AsZ80Lexer.g4
-[z80-parser]: https://github.com/emustudio/emuStudio/blob/develop/plugins/compiler/as-z80/src/main/antlr/AsZ80Parser.g4
+[lexer]: https://github.com/emustudio/emuStudio/blob/develop/plugins/compiler/as-ssem/src/main/antlr/SSEMLexer.g4
+[parser]: https://github.com/emustudio/emuStudio/blob/develop/plugins/compiler/as-ssem/src/main/antlr/SSEMParser.g4

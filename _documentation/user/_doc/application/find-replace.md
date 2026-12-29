@@ -12,9 +12,9 @@ permalink: /application/find-replace
 
 Search the active source view with **Ctrl+F** (**Cmd+F** on macOS). Open replacement controls with **Ctrl+R**
 (**Cmd+R** on macOS). The toolbar starts with selected text when you open it from a selection.
-Click **Find** on the source editor toolbar to show or hide Find and Replace.
+Click **Find** on the source editor toolbar to show or hide Find and Replace. Press **Escape** to close it.
 
-![Find and Replace toolbar showing three matches for COUNT and TOTAL in the replacement field]({{ site.baseurl }}/assets/application/find-replace-current.png)
+![Find and Replace toolbar showing three matches for COUNT and TOTAL in the replacement field]({{ site.baseurl }}/assets/application/find-replace-current.png){: style="max-width: 1000px; width: 100%; height: auto;" }
 
 Use **Match case** to distinguish uppercase and lowercase letters. **Whole word** excludes matches next to a letter,
 digit, or underscore. **Regex** interprets the query as a regular expression.
@@ -32,7 +32,7 @@ including unsaved edits.
 
 Enter a query and replacement. Leave **Replace with** empty to delete matching text. **Replace** changes the selected
 match and moves to the next one. If no match is selected, it selects the next match. **Replace All** changes all
-matches within the search boundary in one undo step. The status shows `N replaced` until you use another search
+matches within the search boundary in one undo step. Pressing Enter in the replacement field works like **Replace**. The status shows `N replaced` until you use another search
 action or switch source views.
 
 **Preserve case** changes the replacement to follow each match. For example, replacing `cat` with `dog` changes `cat` to `dog`, `CAT` to `DOG`, and `Cat` to `Dog`. Other mixed capitalization is left as entered. This option controls replacement; **Match case** controls which text is found.

@@ -1,0 +1,37 @@
+digraph plugin_lifecycle {
+  rankdir = TB;
+  newrank = true;
+  nodesep = 0.45;
+  ranksep = 0.45;
+  bgcolor = transparent;
+  fontname = "Helvetica";
+  node [shape = box, style = "rounded,filled", fillcolor = "#ffffff", color = "#5c5962", fontname = "Helvetica", fontsize = 12, margin = "0.18,0.1", width = 1.9, height = 0.6];
+  edge [color = "#5c5962", fontname = "Helvetica", fontsize = 11];
+
+  subgraph cluster_load {
+    label = "1. Loading and construction";
+    labeljust = r; style = "rounded,filled"; color = "#f5f6fa"; fontsize = 13;
+    { rank = same; descriptors [label = "Read descriptors"]; classes [label = "Load classes"]; construct [label = "Constructors\nof all plugins", fillcolor = "#d7e8fb"]; }
+    descriptors -> classes -> construct;
+  }
+  subgraph cluster_init {
+    label = "2. Initialization";
+    labeljust = r; style = "rounded,filled"; color = "#f5f6fa"; fontsize = 13;
+    { rank = same; initialize [label = "initialize()\ncompiler, memory,\nCPU, devices", fillcolor = "#d7e8fb"]; attach [label = "Attach the CPU"]; reset [label = "reset()\nof all plugins", fillcolor = "#d7e8fb"]; }
+    initialize -> attach -> reset;
+  }
+  subgraph cluster_destroy {
+    label = "3. Destruction";
+    labeljust = r; style = "rounded,filled"; color = "#f5f6fa"; fontsize = 13;
+    destroy [label = "destroy()\ndevices, CPU,\nmemory, compiler", fillcolor = "#d7e8fb"];
+  }
+  run [label = "Emulation", fillcolor = "#d9f2d9"];
+  { rank = same; destroy; run; }
+
+  descriptors -> initialize -> destroy [style = invis, weight = 10];
+  classes -> attach [style = invis, weight = 10];
+  construct -> reset -> run [style = invis, weight = 10];
+  construct -> initialize [constraint = false, tailport = s, headport = n];
+  reset -> run;
+  destroy -> run [dir = back, label = " close "];
+}

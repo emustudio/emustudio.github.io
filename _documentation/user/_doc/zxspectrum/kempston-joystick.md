@@ -10,14 +10,16 @@ permalink: /zxspectrum/kempston-joystick
 
 # Kempston Joystick
 
-The Kempston interface was the most common joystick add-on for the 48K Spectrum. Games read it from port `0x1F`
-(`31`). The `kempston-joystick` plugin adds it to **ZX Spectrum 48K + AY** and provides:
+The Kempston interface was the most common joystick add-on for the 48K Spectrum. Games read it from the port `0x1F` (31). The
+`kempston-joystick` plugin adds it to **ZX Spectrum 48K + AY**. This page shows how to play with the keyboard or a gamepad,
+how to check the joystick, and how to change its keys. The plugin provides:
 
-- **Keyboard play.** The arrow keys and <kbd>Space</kbd> act as the joystick by default.
-- **Gamepad play on Linux.** The first readable `/dev/input/js*` device works alongside the keyboard.
-- **Configurable keys.** Assign any key to each direction and to fire.
+- **Keyboard**. The arrow keys and <kbd>Space</kbd> work as the joystick.
+- **Gamepad on Linux**. The first readable `/dev/input/js*` device works together with the keyboard.
+- **Your own keys**. Any key can be a direction or fire.
+- **Picture of the joystick**. A window shows what the game sees.
 
-Other models have joystick hardware on the main board, so they don't use this plugin. See
+Other models have joysticks on the main board and do not need this plugin; see
 [Use the built-in joysticks]({{ site.baseurl }}/zxspectrum/models#use-the-built-in-joysticks).
 
 ![Kempston joystick interface for the ZX Spectrum]({{ site.baseurl }}/assets/zxspectrum/kempston-interface.jpg)
@@ -35,105 +37,115 @@ The Kempston interface had no separate manual. These references cover the Spectr
 
 ## Play with the keyboard
 
-The joystick takes over the bound keys only while you enable it in the display toolbar. To play:
+The keys move the joystick only when you switch it on in the ULA window. To play:
 
-1. Open the [Spectrum ULA display]({{ site.baseurl }}/zxspectrum/zxspectrum-ula#display-window) and load a game
-   that supports Kempston.
-2. Select **Kempston** in the game's control menu.
-3. Click the joystick button in the display toolbar (mark **4**). Its tooltip changes from **Enable joystick** to
-   **Disable joystick**.
-4. With the display focused, use the arrow keys to move and <kbd>Space</kbd> to fire. Hold two directions to move
-   diagonally.
+1. Open the [ULA window]({{ site.baseurl }}/zxspectrum/zxspectrum-ula#display-window) and load a game with Kempston
+   support.
+2. Choose **Kempston** in the menu of the game.
+3. Click **Joystick** in the toolbar of the ULA window (mark **5**). The button stays pressed.
+4. Click the picture of the Spectrum. The arrow keys move and <kbd>Space</kbd> fires. Hold two arrows to move diagonally.
 
-![Spectrum display toolbar with the joystick button marked 4]({{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-toolbar.png){: style="max-width: 151px; width: 100%; height: auto;" }
+![Toolbar of the ULA window with the joystick button marked 5]({{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-toolbar.png){: style="max-width: 660px; width: 100%; height: auto;" }
 
-Click **Disable joystick** to return the keys to the Spectrum keyboard for BASIC or game menus.
+Click **Joystick** again to use the keys for typing, for example in BASIC or in the menu of a game.
 
 {: .note }
-Moving focus away from the display releases all held directions. Joystick input resumes when the display gets focus
-again.
+When the window loses the focus, the joystick returns to the middle. Click the picture of the Spectrum to continue.
+
+## Kempston Joystick Window
+
+The window shows the state of the joystick. Use it to check your keys or a gamepad. To open it:
+
+1. Select the **Emulator** tab.
+2. In **Peripheral devices**, select **Kempston Joystick**.
+3. Click **Show device...**. The keys work also in this window: press an arrow and the joystick moves.
+
+![Window of the Kempston joystick with its picture and the assigned keys]({{ site.baseurl }}/assets/zxspectrum/kempston-joystick.png){: style="max-width: 380px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Joystick**. It moves with the keys and the gamepad. Its button lights when you fire. |
+| <span class="circle">2</span> | **Keys**. The key of each direction and of fire. [Change them](#change-the-keys) in the settings. |
+| <span class="circle">3</span> | **Always on top**. Keep the window above the other windows. |
 
 ## Play with a gamepad on Linux
 
-A gamepad works together with the keyboard; the game sees both. To use one:
+A gamepad works together with the keyboard, and the game sees both. To use one:
 
-1. Connect the gamepad. Linux must expose it as a readable joystick device, such as `/dev/input/js0`.
-2. Select **Kempston** in the game and enable the joystick in the display toolbar.
-3. Keep the display focused. The first two axes move the joystick and the first button fires.
+1. Connect the gamepad. Linux must provide it as a readable device, for example `/dev/input/js0`.
+2. Open the **Kempston Joystick** window and move the gamepad. The picture moves too.
+3. Choose **Kempston** in the game and click **Joystick** in the ULA window.
+4. Keep the focus in the ULA window. The first two axes move and the first button fires.
 
-emuStudio uses the first readable `js` device it finds.
+emuStudio uses the first device that it can read. You can connect the gamepad at any time.
 
-{: .warning }
-Gamepad support hasn't been tested with physical controllers yet.
+{: .note }
+The support of gamepads has not been tested with a real one yet.
 
-## Check input in BASIC
+## Check the joystick in BASIC
 
-A BASIC `IN` reads the interface directly, so it confirms which controls the game sees:
+BASIC reads the joystick by `IN 31`, so it shows the same value as a game sees. The program waits two seconds, so that you
+have time to move the joystick:
 
-1. With the joystick disabled, type `PRINT IN 31` in Sinclair BASIC.
-2. Enable the joystick and hold the control you want to check.
-3. Press <kbd>Enter</kbd>.
+1. Type `PAUSE 100: PRINT IN 31`. Press <kbd>M</kbd> for `PAUSE`, <kbd>Ctrl</kbd>+<kbd>Z</kbd> for the colon, and
+   <kbd>P</kbd> for `PRINT`. For `IN`, press <kbd>Shift</kbd>+<kbd>Ctrl</kbd>, release both keys, and press
+   <kbd>Ctrl</kbd>+<kbd>I</kbd>.
+2. Click **Joystick** in the ULA window and then click the picture.
+3. Press <kbd>Enter</kbd>, then hold an arrow until a number appears.
 
-The screen shows the reading:
+The number tells which controls are active:
 
 | Control | Value |
 |---|---|
-| None | `0` |
-| Right | `1` |
-| Left | `2` |
-| Down | `4` |
-| Up | `8` |
-| Fire | `16` |
+| None | 0 |
+| Right | 1 |
+| Left | 2 |
+| Down | 4 |
+| Up | 8 |
+| Fire | 16 |
 
-Held controls add together. For example, up and fire give `24`.
+The values add together. For example, up with fire gives 24.
 
 ## Configuration
 
-The settings assign host keys to the five joystick controls.
+The settings assign keys of your keyboard to the joystick. The changes take effect when you open the computer next time.
 
 <span id="change-the-keys"></span>
 
 ### Change the keys
 
-1. In **Emulator → Peripheral devices**, select **Kempston** and click **Show settings…**. The **Kempston Joystick
-   Settings** dialog opens.
-2. Select a field, then press the key to assign to it.
-3. Click **OK**.
+1. Choose **Emulation → Settings...** and select **Kempston Joystick**.
+2. Click the button with a key, then press the new key. The button shows its name.
+3. Click **Save** and open the computer again. The **Kempston Joystick** window shows the new keys.
 
-The new keys work immediately. Click **Cancel** to keep the old keys.
-
-<figure class="guide-screenshot" style="--screenshot-width: 450px">
-  <img src="{{ site.baseurl }}/assets/zxspectrum/kempston-joystick-settings.png" alt="Kempston Joystick Settings with the arrow keys and Space assigned">
-  <span class="circle" style="left: 14%; top: 31%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 14%; top: 79%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 63%; top: 92%;" aria-hidden="true">3</span>
-</figure>
+![Settings of the Kempston joystick with the keys of four directions and fire]({{ site.baseurl }}/assets/zxspectrum/kempston-joystick-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
-| --- | --- |
-| <span class="circle">1</span> | **Right**, **Left**, **Down**, and **Up**. Select a field and press the key for that direction. |
-| <span class="circle">2</span> | **Fire**. Select the field and press the fire key. |
-| <span class="circle">3</span> | **OK**. Save the keys. |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Kempston Joystick** under **Devices**. |
+| <span class="circle">2</span> | **Keys**. The key of each direction and of fire. Click a button to set another key. |
+| <span class="circle">3</span> | **Window**. Keep the window above others, and open it with the computer. |
+| <span class="circle">4</span> | **Save**. Save the settings to the computer configuration file. |
 
-### Computer config file settings
+### Configuration file
 
-The dialog stores the keys in the `kempston-joystick` settings of `config/ZxSpectrum48K.toml`. You can also edit
-them there before opening the computer. The values are Java key codes; this example shows the defaults:
+The same settings are in the `settings` of the device `kempston-joystick` in the computer configuration file. The easiest way
+to find the name of a key is to set it in the dialog:
+
+|---
+|Name | Default value | Valid values | Description
+|-|-|-|-
+|`up_key` | `"Up"` | Name of a key | Up
+|`down_key` | `"Down"` | Name of a key | Down
+|`left_key` | `"Left"` | Name of a key | Left
+|`right_key` | `"Right"` | Name of a key | Right
+|`fire_key` | `"Space"` | Name of a key | Fire
+|---
+
+For example, these settings use the letters W, S, A, D, and leave <kbd>Space</kbd> for fire:
 
 ```toml
-[DEVICE.settings]
-rightKey = 39
-leftKey = 37
-downKey = 40
-upKey = 38
-fireKey = 32
+settings = { up_key = "W", down_key = "S", left_key = "A", right_key = "D" }
 ```
-
-| Setting | Default | Description |
-| --- | --- | --- |
-| `downKey` | `40` | Down key (Java key code). Type is integer. |
-| `fireKey` | `32` | Fire key (Java key code). Type is integer. |
-| `leftKey` | `37` | Left key (Java key code). Type is integer. |
-| `rightKey` | `39` | Right key (Java key code). Type is integer. |
-| `upKey` | `38` | Up key (Java key code). Type is integer. |

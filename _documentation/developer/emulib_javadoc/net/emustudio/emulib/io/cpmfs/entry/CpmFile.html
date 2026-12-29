@@ -726,6 +726,7 @@ An entry has 8 bytes for the name and 3 for the extension, padded with spaces. A
 would be cut or would run into the next field, so it is rejected rather than changed. The characters
 <code>&lt; &gt; . , ; : = ? * [ ]</code> are rejected as well, because cpm(5) forbids them: the CP/M command processor
 reads them as delimiters or wildcards and could not reach the file. The dot before the extension is allowed.
+Other characters must be printable ASCII, because an entry has only 7 bits per character.
 <p>
 The name must not be empty or start with a space. A blank first character in the name field marks a broken
 entry for <a href="../CpmFileSystem.html#validateDirectory()"><code>CpmFileSystem.validateDirectory()</code></a>, which accepts such names

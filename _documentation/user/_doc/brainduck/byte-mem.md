@@ -10,8 +10,10 @@ permalink: /brainduck/byte-mem
 
 # Memory `byte-mem`
 
-BrainDuck stores the compiled program and the brainfuck tape in one `byte-mem` memory of 65,536 bytes. This page
-explains how the two regions are laid out and where to find the memory controls.
+Open the memory window to inspect the compiled program and the tape. Both share one memory of 65,536 bytes.
+
+This page first describes the window. It then shows how to find the tape, and lists the settings. BrainDuck needs only the
+default settings: one bank and no ROM.
 
 ## Original manuals
 
@@ -20,128 +22,118 @@ explains how the two regions are laid out and where to find the memory controls.
 
 ## Byte memory Window
 
-Open **Emulator → Show memory…** to browse bytes, inspect banks, and load images.
+To open the window, click **Show operating memory** in the toolbar of the **Emulator** tab.
 
-![Byte memory window with the toolbar, byte table, page and bank controls, and selected value]({{ site.baseurl }}/assets/altair8800/byte-mem.png)
-
-{: .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Toolbar**. Load an image, go to an address, find data, switch to ASCII, erase memory, or open settings. |
-| <span class="circle">2</span> | **Byte table**. Select an address or edit a writable byte. |
-| <span class="circle">3</span> | **Page and bank controls**. Browse memory or inspect a different physical bank. |
-| <span class="circle">4</span> | **Selected byte**. Read the address, numeric values, symbol, and label for the selected cell. |
-
-Use **Load image file...** to load binary or Intel HEX data, **Go to address** to select a cell, and **Find sequence**
-to search for text or bytes. **Find next** and **Find previous** move between matches. **Toggle ASCII mode** switches between
-characters and byte values. **Erase memory** clears the content, and **Settings** opens bank, ROM and startup-image
-settings.
-
-The memory table supports page navigation and shows the selected cell's address, byte value and character.
-The **Bank** selector changes the inspection bank without switching the CPU's active bank.
-
-1. Select a cell or move to it with the arrow keys.
-2. Type the new value to begin editing.
-3. Press <kbd>Enter</kbd> to apply the change or <kbd>Esc</kbd> to cancel.
-
-
-The memory window lets you inspect and edit cells, load and save memory images, and search for text or bytes.
-BrainDuck uses the same `byte-mem` plugin as other virtual computers; see the
-[full byte-mem guide]({{ site.baseurl }}/altair8800/byte-mem) for every control and configuration key, including memory
-size, startup images, ROM ranges, and banks.
-
-{: .note}
-BrainDuck programs normally use a single writable bank. Leave ROM ranges and banks unset unless you need them.
-
-## Find the program and the tape
-
-The compiled program and the tape share one address space, so you can inspect both in the same memory window:
-
-1. **Program.** The program starts at address `0` and ends with a halt byte (`0`).
-2. **Tape.** On reset, the CPU sets the data pointer `P` to the address right after that halt byte.
-3. **Free cells.** Every cell from `P` to the end of memory is tape space, initially zero.
-
-After you reset the virtual computer, open the memory window and go to the address shown as **P** in the
-[CPU panel]({{ site.baseurl }}/brainduck/cpu). That cell is the first tape cell.
-
-{: .warning}
-The tape is not protected from the program. Moving the data pointer below its start address (`<`) lets the program
-overwrite its own instructions.
-
-## Configuration
-
-Settings window can be opened by clicking on "settings" icon in the main GUI window:
-
-![Memory settings]({{ site.baseurl }}/assets/altair8800/byte-mem-settings.png){: style="max-width: 854px; width: 100%; height: auto;" }
+<figure class="guide-screenshot" style="--screenshot-width: 700px">
+  <img src="{{ site.baseurl }}/assets/brainduck/byte-mem.png" alt="Byte memory window with a compiled brainfuck program in the first two rows, the next instruction highlighted at address 000D, and the tape cell 001A selected">
+  <span class="circle" style="left: 45%; top: 3.9%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 50%; top: 64%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 88.5%; top: 12.9%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 58%; top: 76.5%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 46%; top: 90.5%;" aria-hidden="true">5</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Banks count**. Set the number of memory banks. |
-| <span class="circle">2</span> | **Common boundary**. Set the first address shared through bank 0. |
-| <span class="circle">3</span> | **ROM ranges**. Review read-only address ranges. |
-| <span class="circle">4</span> | **Remove ROM range**. Remove the selected read-only range. |
-| <span class="circle">5</span> | **Add ROM range**. Enter the first and last protected addresses. |
-| <span class="circle">6</span> | **Apply at startup**. Save ROM ranges in the plugin settings for the next start. |
-| <span class="circle">7</span> | **Startup images**. Review each image’s path, load address, and bank. |
-| <span class="circle">8</span> | **Add image**. Add an image to the startup list. |
-| <span class="circle">9</span> | **Remove image**. Remove the selected startup image. |
-| <span class="circle">10</span> | **Load now**. Load the selected image immediately. |
-| <span class="circle">11</span> | **Save**. Save the memory settings. Bank changes take effect after reopening the virtual computer. |
+| <span class="circle">1</span> | **Toolbar**. Load or save an image, go to an address, find data, show characters, erase the memory, or protect addresses as ROM. |
+| <span class="circle">2</span> | **Byte table**. One page of 256 bytes. The row and the column together give the address. |
+| <span class="circle">3</span> | **Next instruction**. The red cell is at the address in **IP**. |
+| <span class="circle">4</span> | **Memory control**. Choose the page and the bank. **Memory bank** is disabled because BrainDuck has one bank. |
+| <span class="circle">5</span> | **Selected value**. The address of the selected cell and its value in decimal, octal, hexadecimal, and binary. |
 
-### ROM areas
+The following table lists the toolbar buttons from left to right:
 
-Some computers map firmware or game cartridges into read-only memory (ROM) at fixed addresses. Programs then access
-ROM like ordinary memory.
+| Button | Shortcut | Action |
+| --- | --- | --- |
+| **Load image** | <kbd>Ctrl</kbd>+<kbd>O</kbd> | Loads a file into memory, for example a compiled `.hex` file. |
+| **Dump** | <kbd>Ctrl</kbd>+<kbd>S</kbd> | Saves the memory as Intel HEX, binary, or text. |
+| **Go to** | <kbd>Ctrl</kbd>+<kbd>G</kbd> | Selects the cell at an address. |
+| **Find** | <kbd>Ctrl</kbd>+<kbd>F</kbd> | Finds bytes or text. |
+| **Find next**, **Find previous** | <kbd>F3</kbd>, <kbd>Shift</kbd>+<kbd>F3</kbd> | Moves between the matches. |
+| **ASCII** | — | Switches between byte values and characters. |
+| **Erase** | — | Clears the memory, including the program. |
+| **ROM** | — | Protects addresses until you close emuStudio. |
 
-ROM areas emulate this mapping. You can define multiple ROM areas, and they can overlap. Software running in the
-emulator cannot change ROM cells; writes to them are ignored. You also cannot edit ROM cells in the memory table;
-change them by loading a new memory image.
+### Edit a cell
 
-Removing part of a ROM area splits it. For example, removing `0x32 - 0x46` from `0x0A - 0x64` leaves two areas:
-`0x0A - 0x31` and `0x47 - 0x64`.
+1. Click a cell, or move to it with the arrow keys. <kbd>Page Up</kbd> and <kbd>Page Down</kbd> turn pages.
+2. Type the new value as one or two hexadecimal digits, for example `3E`. For a decimal value, add `d`: `62d`.
+3. Press <kbd>Enter</kbd> to apply the change or <kbd>Esc</kbd> to cancel it.
 
-### Memory bank-switching
+## Find the program and the tape
 
-Bank switching lets a CPU use more memory than its address space can reach. Memory is split into banks, each the size
-of the address space, and only the selected bank is visible at a time. Banks can be parts of one memory or separate
-storage, such as cartridges. Programs usually select a bank by writing to an I/O port, but some systems use special
-memory addresses instead.
+The memory has two regions:
 
-For example, the Intel 8080 and Z80 use 16-bit addresses, so they see 64 KiB (`0000h`–`FFFFh`) at a time. Exposing
-2 MiB requires `2 MiB / 64 KiB = 32` banks, all mapped to the same addresses.
+- **Program**. It starts at address 0 and ends with the byte `00`, the halt instruction. Each byte is one instruction.
+- **Tape**. It starts at the next address and continues to the end of memory. **Reset** clears it.
 
-Many systems also keep a common region that is never switched out. In `byte-mem`:
+In the image above, the program occupies addresses `0000`–`0018`, and the tape starts at `0019`. To find the tape of your
+program:
 
-- `size` is the size of **each bank**.
-- Addresses below `commonBoundary` (**Common boundary** in the settings) use the selected bank.
-- Addresses at or above `commonBoundary` always use bank 0.
+1. Reset the CPU and read the value of **P** in the [status panel]({{ site.baseurl }}/brainduck/cpu#status-panel).
+2. In the memory window, click **Go to** and enter the address with the prefix `0x`, for example `0x0019`. The selected cell is the first cell of the tape.
 
-With the default boundary of 0, the whole address space is common. Set the boundary to `size` for fully separate banks.
+To read the program region, use this table:
+
+| Byte | Instruction | Byte | Instruction |
+|:--:|:--:|:--:|:--:|
+| `00` | `;` (halt) | `05` | `.` |
+| `01` | `>` | `06` | `,` |
+| `02` | `<` | `07` | `[` |
+| `03` | `+` | `08` | `]` |
+| `04` | `-` | | |
+
+{: .warning}
+Nothing protects the program from its own writes. If a program moves `P` to the left of the tape, it can overwrite its
+instructions. [Load the program again]({{ site.baseurl }}/brainduck/cpu#run-a-program) after such a run.
+
+## Configuration
+
+To change the memory size, banks, ROM, or the images loaded at start, choose **Emulation → Settings...** and select **Byte
+memory**. The changes take effect when you open the computer next time.
+
+<figure class="guide-screenshot" style="--screenshot-width: 688px">
+  <img src="{{ site.baseurl }}/assets/brainduck/byte-mem-settings.png" alt="Settings dialog with Byte memory selected, showing the size, the number of banks, the common boundary, and the list of images loaded at start">
+  <span class="circle" style="left: 22.5%; top: 13.2%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 60.5%; top: 20%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 70%; top: 26.6%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 70%; top: 36.8%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 61.5%; top: 56%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 74%; top: 95.6%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Byte memory** under **Memory**. |
+| <span class="circle">2</span> | **Size (kB)**. Choose 64 or 1024. |
+| <span class="circle">3</span> | **Number of banks**. Keep 1. The BrainDuck CPU does not switch banks. |
+| <span class="circle">4</span> | **Common boundary**. The first address shared by all banks. It has no effect with one bank. |
+| <span class="circle">5</span> | **Images loaded at start**. Files to load when the computer opens. Scroll down for their addresses and banks, and for ROM ranges. |
+| <span class="circle">6</span> | **Save**. Save the settings to the computer configuration file. |
+
+### Configuration file
+
+You can also edit the `[MEMORY.settings]` table of the computer configuration file:
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `banksCount` | `1` | Number of banks. Type is integer. |
-| `commonBoundary` | `0` | Common memory boundary. Type is integer. |
-| `imageAddress0` | — | Image address 0. Type is integer. |
-| `imageAddress1` | — | Image address 1. Type is integer. |
-| `imageAddress2` | — | Image address 2. Type is integer. |
-| `imageAddress3` | — | Image address 3. Type is integer. |
-| `imageBank0` | `0` | Image bank 0. Type is integer. |
-| `imageBank1` | `0` | Image bank 1. Type is integer. |
-| `imageBank2` | `0` | Image bank 2. Type is integer. |
-| `imageBank3` | `0` | Image bank 3. Type is integer. |
-| `imageName0` | — | Image file 0. Type is string. |
-| `imageName1` | — | Image file 1. Type is string. |
-| `imageName2` | — | Image file 2. Type is string. |
-| `imageName3` | — | Image file 3. Type is string. |
-| `memorySize` | `65536` | Memory size (bytes). Type is integer. |
-| `ROMfrom0` | — | ROM start address 0. Type is integer. |
-| `ROMfrom1` | — | ROM start address 1. Type is integer. |
-| `ROMfrom2` | — | ROM start address 2. Type is integer. |
-| `ROMfrom3` | — | ROM start address 3. Type is integer. |
-| `ROMto0` | — | ROM end address 0. Type is integer. |
-| `ROMto1` | — | ROM end address 1. Type is integer. |
-| `ROMto2` | — | ROM end address 2. Type is integer. |
-| `ROMto3` | — | ROM end address 3. Type is integer. |
-| `size` | `"64K"` | Memory size. Type is string. |
+| `size_kb` | `64` | Size of each bank in kilobytes, `64` or `1024`. |
+| `banks` | `1` | Number of banks, 1–256. |
+| `common_boundary` | `0` | First address shared by all banks. |
+| `images` | empty | List of files to load at start: Intel HEX, binary, TAP, or TZX. Relative paths start in `media/`. |
+| `image_addresses` | empty | List of load addresses for binary images, in the order of `images`. |
+| `image_banks` | empty | List of banks for the images, in the same order. |
+| `rom_starts` | empty | List of the first addresses of ROM ranges. |
+| `rom_ends` | empty | List of the last addresses of ROM ranges, in the order of `rom_starts`. |
+
+For example, the following settings give programs a tape of almost 1 MB:
+
+```toml
+[MEMORY.settings]
+size_kb = 1024
+```
+
+Other computers use banks and ROM. See the [Altair 8800 memory guide]({{ site.baseurl }}/altair8800/byte-mem) for these
+topics.

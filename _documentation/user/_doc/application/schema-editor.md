@@ -10,87 +10,139 @@ permalink: /application/computer-schema
 
 # Computer schema
 
-Use the Schema Editor to choose a virtual computer's compiler, CPU, memory, and devices. The plugin library is on the
-left, the canvas is in the center, and the selected plugin's settings and connections are on the right.
+A computer schema shows the plugins of a virtual computer and their connections. Each box is a compiler, CPU, memory, or
+device plugin. Arrows show which plugins use each other's contexts.
 
-A computer schema shows the visual layout of a virtual computer’s plugins and their connections. Each box represents
-a compiler, CPU, memory, or device plugin. Arrows show which plugins can access each other's contexts.
+This page first describes the Schema Editor window. The next sections show how to place plugins, change their settings,
+and connect them. The last section assigns abstract tapes to their roles in the RAM and RASP computers.
 
-In the [Open virtual computer dialog]({{ site.baseurl }}/application/opening-computer), select a virtual computer and click
-**Edit computer**, or click **Create new computer** to start a new computer configuration.
+## Open the Schema Editor
 
-Use **Plugins** and **Details** to show or hide either side pane. Use **Fit** to see the whole schema, and **−** and
-**+** to adjust the zoom. The **Grid** and spacing controls set snapping on the canvas.
+1. Open the [Open virtual computer dialog]({{ site.baseurl }}/application/opening-computer).
+2. Select a virtual computer and click **Edit computer**, or click **Create new computer** and enter a name.
+   The Schema Editor opens.
+
+![Schema Editor with the RAM computer and the selected RAM CPU]({{ site.baseurl }}/assets/application/computer-schema-editor.png)
+
+The window has three parts:
+
+- **Plugins** on the left is the library of plugins you can place.
+- **Computer schema** in the center is the canvas. Its toolbar has tools for connecting and deleting, the grid, and the zoom.
+- The right side shows the settings and connections of the selected plugin. If no plugin is selected, it shows
+  the **Description** and **Documentation URL** of the computer, and you can edit both.
+
+Hold the pointer over a toolbar button to see what it does. The **−** and **+** buttons in the headings collapse and
+expand the side panes.
+
+Click **Save & Close** to keep your changes. The editor writes them to the computer config file.
+
+{: .warning}
+Closing the window in any other way discards your changes without asking. Only the grid settings are kept, because they
+belong to the application.
 
 ## Place and move plugins
 
-A virtual computer can have one compiler, one CPU, one memory plugin, and multiple devices. Search for a plugin by
-name, purpose, or tag. Drag it onto the canvas, or select it and click where you want it.
+A virtual computer can have one compiler, one CPU, one memory, and any number of devices.
 
-Placing a compiler, CPU, or memory plugin replaces the existing plugin of that type and keeps its connections.
-To replace a device, select it on the canvas, click **Replace plugin…**, choose a replacement, and click the canvas.
-An unavailable plugin's box shows its JAR name. Its settings and connections stay available while you review or replace it.
+To place a plugin:
 
-With no drawing tool active, drag boxes to move them, or drag their borders to resize them. Drag across an empty area
-to select several boxes and lines. Hold <kbd>Ctrl</kbd> or <kbd>Shift</kbd> and click boxes to extend a selection. Press <kbd>Delete</kbd>
-to remove selected items. Press <kbd>Esc</kbd> to cancel an active tool.
+1. Find it in **Plugins**. **Search plugins** looks in the names, descriptions, types, and categories.
+2. Drag the plugin onto the canvas, or click it and then click a place on the canvas. Its box appears there.
 
-Use **Save & Close** to keep schema changes. Closing the editor with the window's close button discards unsaved schema
-changes; grid preferences are application settings and take effect immediately.
+A new compiler, CPU, or memory replaces the old one and takes over its connections. To replace a device, delete the old one,
+place the new one, and connect it again.
 
-## Edit instance settings
+To arrange the schema, make sure no tool is active in the toolbar. Then use the mouse and keyboard:
 
-Select a plugin on the canvas to open its settings. Edit a value in the table or use **Edit TOML…** for lists and
-tables. **Add setting…** offers the declared keys that have no stored value. The editor displays existing
-undeclared values as read-only and preserves them. **Save & Close** writes the edits to this instance in the
-computer config file.
+| Action | Result |
+| --- | --- |
+| Drag a box | Moves the plugin |
+| Drag the border of a box | Resizes the box |
+| Drag across an empty area | Selects the boxes and lines inside |
+| <kbd>Ctrl</kbd> or <kbd>Shift</kbd> and click | Adds an item to the selection |
+| <kbd>Delete</kbd> | Deletes the selected items |
+| <kbd>Esc</kbd> | Turns off the active tool |
+
+## Edit plugin settings
+
+Select a plugin on the canvas. The **Settings** table on the right lists its settings. A setting without a stored value
+shows its default.
+
+- To change a value, edit it in the table.
+- To return to the default, select the setting and click **Remove**.
+- To change a list, or to see all settings in one window, click **Edit…**. Double-clicking the plugin's box opens the same
+  window.
+
+The settings belong to this one plugin in this computer. Another computer with the same plugin keeps its own values.
 
 ## Connect plugins
 
-A connection grants the source plugin access to contexts published by the destination plugin. The arrow points from
-the plugin requesting access to the plugin providing it. A bidirectional connection permits access in both directions.
+A connection lets one plugin use the contexts of another. The arrow points from the plugin that uses a context to
+the plugin that provides it. A connection in both directions has an arrow at each end.
 
 ![A bidirectional connection between the 8080 CPU and byte memory]({{ site.baseurl }}/assets/application/cpu-memory-connection.png)
 
-The **Connections** section lists what the selected plugin needs. For a missing connection, preview a matching
-provider on the canvas and choose **Apply connection**. If the schema has no match, **Find provider…** opens the
-library for that requirement. A known mismatch stays visible with an explanation. An **Unverified** plugin remains
-selectable. **Context match** confirms the declared context lookup. emuStudio checks I/O port ownership when the
-computer starts.
+To connect two plugins:
 
-You can wire plugins manually and save the schema when warnings remain.
+1. If both plugins use each other, turn on **New connections go in both directions** in the toolbar.
+2. Click **Draw a connection** in the toolbar.
+3. Click the plugin that uses the context. A line follows the pointer.
+4. Optionally, click empty places on the canvas to lead the line around other boxes.
+5. Click the plugin that provides the context. The connection appears and the tool turns off.
 
-1. Choose **Wire**. Turn on **Both directions** if both plugins need access.
-2. Click the first plugin. A temporary line follows the pointer.
-3. Click any intermediate points, then click the destination plugin. The connection appears in the schema.
-4. Choose **Save & Close** to keep the connection. Press <kbd>Esc</kbd> to cancel an unfinished line.
+Two plugins can have only one connection. To switch it between one and both directions later, select one of the plugins and use **Both?** in
+the **Connections** table.
 
-With no drawing tool active, drag an intermediate point to move it. Drag a line segment to add another point, or
-right-click an existing point to remove it.
+To change the shape of a line, drag it to add a point. Drag a point to move it, or right-click the point to remove it.
 
-### Keep tape roles stable
+### Fix connection problems
 
-The bundled RAM and RASP computers bind each tape role to a specific device instance. You can reorder the devices
-in the computer's TOML file and each tape keeps its role. The schema editor checks and saves these bindings.
+A plugin with a problem has a **!** badge on its box. Select the plugin and read the messages below the **Connections**
+table. For example, *Registers is not connected* on the RAM CPU means that the storage tape is missing.
 
-To add a binding in a custom computer, edit the corresponding `[[connections]]` entry in its TOML file. For example,
-on the RASP output connection with the tape at `from` and the CPU at `to`, add the following:
+You can save a schema with problems, but the computer might not open until you fix them.
+
+### Set connection IDs
+
+Some plugins use several connections of the same kind. Connection IDs tell them apart. Each end of a connection has an ID,
+and most connections keep `default` at both ends. The canvas shows any other ID beside the line.
+
+To set an ID:
+
+1. Double-click the connection line. The **Connection** dialog shows the ID at each plugin.
+2. Choose an ID that the plugin offers, or type it. An ID starts with a lowercase letter and has up to 32 lowercase
+   letters, digits, or hyphens.
+3. Click **OK**. The ID appears beside the line.
+
+You can also edit the IDs under **From port** and **To port** in the **Connections** table.
+
+## Assign tape roles in RAM and RASP
+
+The RAM and RASP computers use several abstract tapes. The CPU finds each tape by the connection ID at the CPU's end.
+The order of the tapes in the config file doesn't matter.
+
+| Computer | Tape | ID at the CPU |
+| --- | --- | --- |
+| RAM | Registers (storage) | `storage` |
+| RAM | Input tape | `input` |
+| RAM | Output tape | `output` |
+| RASP | Input tape | `input` |
+| RASP | Output tape | `output` |
+
+The bundled computers already have these IDs. In your own computer, connect each tape with the CPU in both directions and
+[set the ID](#set-connection-ids) at the CPU. Keep `default` at the tape.
+
+In the computer config file, the IDs are the `from_port` and `to_port` keys of a connection. A missing key means `default`.
+In this example, the CPU is at the `to` end, so its ID is in `to_port`:
 
 ```toml
-[[connections.context_bindings]]
-requester = "to"
-interface = "net.emustudio.plugins.device.abstracttape.api.AbstractTapeContext"
-required_index = 1
-provided_index = 0
+[[connections]]
+from = "ID of the tape"
+to = "ID of the CPU"
+to_port = "input"
+bidirectional = true
+points = []
 ```
 
-`requester` identifies the CPU endpoint. Use `"from"` when the CPU is the connection's source. A connection must
-be bidirectional for a requester at `to`. The `required_index` comes from the CPU's descriptor, and
-`provided_index` comes from the tape's descriptor. Abstract tape uses provider index `0` for every instance.
-
-| Computer | Required indexes |
-| --- | --- |
-| RAM | `0` storage, `1` input, `2` output |
-| RASP | `0` input, `1` output |
-
-Existing configurations without bindings continue to select tapes by device order.
+{: .warning}
+Without these IDs, the computer doesn't open. The error message names the missing ID, for example `storage`.

@@ -1,50 +1,37 @@
 {% assign setup = include.program -%}
+{% assign entry = setup.entry_address | default: "`0xFF00`" -%}
 {% if setup.profile == "z80" or setup.profile == "banked" -%}
-1. Copy `MITSAltair8800Z80.toml` in your [configuration folder]({{ '/application/configuration-file#configuration-and-plugin-roots' | relative_url }}). Give the copy a unique `name` and select it in the computer picker.
-1. Choose **Edit computer**. In [Memory settings]({{ '/altair8800/byte-mem#memory-settings' | relative_url }}), set {% if setup.profile == "banked" %}**Banks count** to **8** and **Common boundary** to `0xC000`{% else %}**Banks count** to **1** and **Common boundary** to `0x0000`{% endif %}. Keep SIMH pseudo connected to the CPU, memory, and PTR/PTP.
-1. Replace ADM-3A with **VT100** and connect it to **88-SIO** in both directions. Pair status ports `0x10`, `0x14`, `0x16`, and `0x18` with data ports `0x11`, `0x15`, `0x17`, and `0x19`, respectively.
-{% if setup.hard_disks -%}
-1. {% if setup.hard_disk_optional %}For the optional hard {% if setup.hard_disks.size == 1 %}disk{% else %}disks{% endif %}, set{% else %}Set{% endif %} **88-HDSK** to **SIMH** and connect it to the CPU and byte-memory in both directions. Use **32 sectors per track** and **128 bytes per sector**.
+1. [Open the computer]({{ '/application/opening-computer' | relative_url }}) **MITS Altair8800 (Z80)**.
+{% if setup.vt100 -%}
+1. [Replace ADM-3A with VT100]({{ '/altair8800/vt100-terminal#connect-to-an-altair8800' | relative_url }}), because {{ setup.name }} uses its codes to control the screen. Set **Enter key** of the terminal to `CR`.
 {% endif -%}
-1. Save and reopen the computer. Open **VT100**.
 {% if setup.hard_disks -%}
-1. Mount {% for disk in setup.hard_disks %}`{{ disk }}` in 88-HDSK drive {{ forloop.index0 }}{% if forloop.first %} (I:){% else %} (J:){% endif %}{% unless forloop.last %} and {% endunless %}{% endfor %}{% if setup.hard_disk_optional %} if using the optional hard disk setup{% endif %}.
-{% endif -%}
-{% if setup.app_disk -%}
-1. Download [Schorn’s CP/M 2.2](https://schorn.ch/cpm/zip/cpm2.zip) for the boot disk.
+1. {% if setup.hard_disk_optional %}For the optional hard {% if setup.hard_disks.size == 1 %}disk{% else %}disks{% endif %}, [switch{% else %}[Switch{% endif %} 88-HDSK to the SIMH controller]({{ '/altair8800/88-hdsk#use-the-simh-controller' | relative_url }}). In its window, mount {% for disk in setup.hard_disks %}`{{ disk }}` in drive {% if forloop.first %}A (I: in CP/M){% else %}B (J: in CP/M){% endif %}{% unless forloop.last %} and {% endunless %}{% endfor %}.
 {% endif -%}
 {% else -%}
-1. Open **MITS Altair8800** with the Intel 8080 and **64 KiB** of byte-memory.
+1. [Open the computer]({{ '/application/opening-computer' | relative_url }}) **MITS Altair8800** with the Intel 8080.
 {% unless setup.profile == "panel" -%}
-1. In **88-SIO**, enable status/data ports `0x10`/`0x11`{% if setup.profile == "floppy" %} and `0x00`/`0x01`{% endif %}. Enable uppercase input and clear output bit 8. Open **ADM-3A** with half-duplex disabled.
+1. In the [88-SIO window]({{ '/altair8800/88-sio#change-characters-and-interrupts' | relative_url }}), turn on **Clear bit 8 of output** and **Input to upper case**.
 {% endunless -%}
 {% if setup.profile == "mini" -%}
-1. Copy `MITSAltair8800.toml` in your [configuration folder]({{ '/application/configuration-file#configuration-and-plugin-roots' | relative_url }}). Give the copy a unique `name`, then use **Edit computer** to replace **88-DCDD** with **88-MDS** and connect it to the CPU. Save and reopen the copy.
-1. In **88-MDS**, use **35 tracks**, **16 sectors per track**, and **137 bytes per sector** for each mounted drive.
+1. In [Altair Floppy settings]({{ '/altair8800/88-floppy#configuration' | relative_url }}), set **Controller** to **MDS** for 5.25-inch minidisks. Save the settings and open the computer again.
 {% elsif setup.profile == "hard" -%}
-1. Set **88-HDSK** to **MITS**. Keep it connected to **88-4PIO**, which connects to the CPU. Set 88-4PIO to base port `0xA0` with two PIAs. Save and reopen if you change the hardware.
-1. Mount `hdbasic-300-5-c-acct.dsk` as unit 0 removable (`image0`) and `hdbasic-300-5-f.dsk` as unit 0 fixed (`image1`). Use **406 cylinders**, **2 surfaces**, **24 sectors**, and **256 bytes per sector**.
+1. In the [88-HDSK window]({{ '/altair8800/88-hdsk#mits-drives' | relative_url }}), mount `hdbasic-300-5-c-acct.dsk` as the removable disk of drive 0 and `hdbasic-300-5-f.dsk` as its fixed disk.
 {% endif -%}
 {% endif -%}
 {% if setup.disks.size > 0 -%}
-{% if setup.profile == "mini" -%}
-1. In **88-MDS**, mount {{ setup.disks | join: ", " }}.
-{% else -%}
-1. In **88-DCDD**, set each mounted drive to **32 sectors per track** and **137 bytes per sector**. Mount {{ setup.disks | join: ", " }}.
-{% endif -%}
+1. In the [88-floppy window]({{ '/altair8800/88-floppy#mount-a-disk-image' | relative_url }}), mount {{ setup.disks | join: ", " }}.
 {% endif -%}
 {% if setup.sense -%}
-1. In **Altair Panel**, set the sense switches A15–A8 to {{ setup.sense }}.
+1. On the [front panel]({{ '/altair8800/altair8800-frontpanel#use-the-sense-switches' | relative_url }}), set the sense switches A15–A8 to {{ setup.sense }}.
 {% endif -%}
-{% if setup.boot_steps -%}
-{% for step in setup.boot_steps -%}
-1. {{ step }}
-{% endfor -%}
-{% elsif setup.loader -%}
-1. Click **Reset**. In the memory window, choose **Load image file...** and load {{ setup.loader }} {% if setup.load_address == "`0`" %}with offset{% else %}at{% endif %} {{ setup.load_address }}{% if setup.profile == "z80" or setup.profile == "banked" %} in bank 0{% endif %}.
+{% if setup.loader -%}
+1. Click **Reset emulation**. In the [memory window]({{ '/altair8800/byte-mem#byte-memory-window' | relative_url }}), click **Load image** and choose {{ setup.loader }}{% unless setup.loader contains ".HEX" %}. Enter the address {{ setup.load_address }}{% if setup.profile == "z80" %} and bank 0{% endif %}{% endunless %}.
 {% unless setup.profile == "panel" -%}
-1. In the execution toolbar, choose **Jump to address**, enter {{ setup.entry_address }}, and click **Run**.
+1. Click **Jump to address**, enter {{ entry }}, and click **Run**.
 {% endunless -%}
+{% else -%}
+1. Click **Reset emulation**, then **Jump to address**. Enter {{ entry }}, the address of the boot ROM, and click **Run**.
 {% endif -%}
 {% if setup.app_disk -%}
 1. At `A>`, enter `B:`.

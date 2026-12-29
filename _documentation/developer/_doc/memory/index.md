@@ -9,58 +9,183 @@ permalink: /memory/
 
 # Writing a memory
 
-A memory plugin root usually extends [AbstractPlugin][abstractPlugin]{:target="_blank"} and implements
-[Memory][memory]{:target="_blank"}. Register the memory context in the constructor under `MemoryContext` (and any
-custom interface), so that other plugins can obtain it with `contextPool.getMemory(pluginID, cellType)`.
+A memory stores what the CPU executes. It has two main classes: the *memory context*, which other plugins use for reading
+and writing, and the *plugin root*, which connects the context with emuStudio. This page writes both for the memory of
+the SSEM computer, which has 32 lines of 32 bits. After that, it adds loading of programs, and a window.
 
-Choose the cell type that matches the virtual computer. Byte-addressed memory uses `Byte`. A virtual computer that executes typed
-instructions can store those objects directly. Extend [AbstractMemoryContext][abstractMemoryContext]{:target="_blank"}
-to use its listener support. Notify listeners when memory changes so views can refresh.
+All code is from the plugin [ssem-mem][ssemMem]{:target="_blank"}.
 
-## Cell type, size, and annotations
+## Describe the plugin
 
-Count addresses and ranges in cells. Implement `getCellTypeClass()` so consumers can check the type when they
-look up the context. Implement `getSize()` for the provider's storage. The debugger uses `CPU.getAddressSpaceSize()`
-to validate CPU-visible addresses, which can differ from the current storage size.
+The [descriptor]({{ site.baseurl }}/plugin_basics/#plugin-descriptor) tells which class is the plugin root, which
+contexts the plugin provides, and which it uses. The compiler is optional, because a computer can work without it:
 
-Override `MemoryContext.peek(address)` when ordinary reads trigger timing, device effects, or access events.
-Use the same address mapping as an ordinary CPU read. The debugger can then inspect the current value without
-changing the virtual computer.
+{:.code-example}
+```yaml
+type: memory
+pluginClass: net.emustudio.plugins.memory.ssem.MemoryImpl
+title: SSEM memory (Williams–Kilburn tube)
+version: "@project.version@"
 
-Read labels and source mappings through `ApplicationApi.getAnnotations()`. Annotations use CPU-visible addresses and
-ranges whose end address is excluded. All plugins in the virtual computer see the same annotations.
-
-An annotation has an owner ID and an entry ID. After a successful compilation and load, a compiler can atomically
-replace its own source mappings, preserving annotations from other owners:
-
-```java
-MemoryAnnotations annotations = applicationApi.getAnnotations();
-MemoryAnnotations.Entry mapping = new MemoryAnnotations.Entry(
-        pluginID, entryId, address, address + 1, "source", "",
-        SourceCodePosition.of(line, column, sourcePath.toString()));
-annotations.replaceOwner(pluginID, List.of(mapping));
+provides:
+  - context: net.emustudio.emulib.plugin.memory.MemoryContext
+    cellType: java.lang.Byte
+requires:
+  - context: net.emustudio.emulib.plugin.compiler.CompilerContext
+    optional: true
 ```
 
-This example replaces the compiler's entries with one mapping. Supply the entire set in a real compilation.
-See [source-position coordinates]({{ site.baseurl }}/compiler/#source-position-coordinates) for line and column rules.
+The cell type is the smallest unit with its own address. Most memories have `Byte`. The Random Access Machine stores whole
+instructions, so its cell type is a class with an instruction. Users can connect a CPU only to a memory with the cell
+type which the CPU requires.
 
-## Guest accesses
+## Write the context
 
-Use memory-change listeners to refresh a view. For the instruction address, read `CPUContext.getInstructionLocation()`
-and treat `-1` as unavailable. Remove listeners when the view closes and send Swing updates to the event-dispatch
-thread.
+[MemoryContext][memoryContext]{:target="_blank"} is what CPUs and devices see. Extend
+[AbstractMemoryContext][abstractMemoryContext]{:target="_blank"}, which already manages listeners, and implement reads
+and writes:
 
-Guest access watchpoints use the CPU's [execution callbacks]({{ site.baseurl }}/cpu/debugging#engine-integration).
-Instruction fetches count as reads. Write events record attempts, including writes rejected by ROM. Reading memory
-from a debugger view should produce no guest access events.
+{:.code-example}
+```java
+@ThreadSafe
+public class MemoryContextImpl extends AbstractMemoryContext<Byte> {
+    public static final int LINES = 32;
+    public static final int NUMBER_OF_CELLS = LINES * 4;
 
-## Shared GUI actions
+    @GuardedBy("this")
+    private final byte[] cells = new byte[NUMBER_OF_CELLS];
 
-Implement the clear-and-refresh, image load, and dump actions that your memory plugin offers in its own Swing interface.
-Run file and other blocking work outside the event-dispatch thread
-(e.g. with a `SwingWorker`), disabling the triggering action until the work and its result handling finish.
+    @Override
+    public Byte read(int address) {
+        return peek(address);
+    }
+
+    @Override
+    public void write(int address, Byte value) {
+        checkRange(address, 1);
+        synchronized (this) {
+            cells[address] = value;
+        }
+        notifyMemoryChanged(address, address);
+    }
+
+    @Override
+    public Byte peek(int address) {
+        checkRange(address, 1);
+        synchronized (this) {
+            return cells[address];
+        }
+    }
+
+    @Override
+    public Class<Byte> getCellType() {
+        return Byte.class;
+    }
+
+    // ... read and write of more cells
+}
+```
+
+The contract has four rules:
+
+- *A wrong address throws `IndexOutOfBoundsException`.* If an instruction causes it, the CPU stops with the state "address
+  fallout".
+- *Every change calls `notifyMemoryChanged`* with the first and the last changed address. Windows and displays then draw
+  the new content. Call it after you release locks, because listeners are foreign code.
+- *`peek` has no side effects.* The debugger reads the memory with it. Usually it is the same as `read`. It differs if
+  reading does something in the real computer, such as a change of a bank.
+- *A write to a read-only cell does nothing.* It is not an error, because real computers ignore it too.
+
+The emulation thread reads the memory while windows read and write it, so the context must be thread-safe. SSEM executes
+only hundreds of instructions per second and can afford a lock. For a fast CPU, a lock in each access is expensive. The
+byte memory therefore works without locks on the read path.
+
+If the memory has more functions, such as banks or ROM, extend `MemoryContext` with your own interface and
+[register the context]({{ site.baseurl }}/plugin_basics/context) under both.
+
+## Write the plugin root
+
+The root extends [AbstractPlugin][abstractPlugin]{:target="_blank"}, implements [Memory][memory]{:target="_blank"}, and
+registers the context in its constructor:
+
+{:.code-example}
+```java
+public class MemoryImpl extends AbstractPlugin implements Memory {
+    private final MemoryContextImpl context = new MemoryContextImpl();
+    private final MemoryImage image = new MemoryImage(context);
+    private MemoryWindow window; // UI thread only
+
+    public MemoryImpl(long pluginId, ApplicationApi applicationApi, PluginSettings settings) {
+        super(pluginId, applicationApi, settings);
+        applicationApi.getContextPool().register(MemoryContext.class, context);
+    }
+
+    @Override
+    public void reset() {
+        // The memory keeps its content
+    }
+
+    // ...
+}
+```
+
+`reset()` must not erase the memory. Users load the program first and reset the computer after that, so the program would
+be lost.
+
+## Load compiled programs
+
+A compiler does not know the memory. Instead, it offers `CompilerContext`, and everything that can accept a program adds a
+*program loader* to it. The memory adds its loader in `initialize()`:
+
+{:.code-example}
+```java
+@Override
+@SuppressWarnings("unchecked")
+public void initialize() throws PluginInitializationException {
+    applicationApi.getContextPool().get(CompilerContext.class)
+            .ifPresent(compiler -> compiler.addProgramLoader("memory", new Loader()));
+}
+```
+
+`get` returns an `Optional`, so the memory works also in a computer without a compiler. The name of the loader is what
+users see in **Load to memory**.
+
+The loader says which programs it can accept, and writes them:
+
+{:.code-example}
+```java
+private final class Loader implements ProgramLoader<ByteCode> {
+
+    @Override
+    public boolean canLoad(CompiledProgram<ByteCode> program) {
+        Object payload = program.getPayload();
+        return (payload instanceof ByteCode) && MemoryImage.fits((ByteCode) payload);
+    }
+
+    @Override
+    public void load(CompiledProgram<ByteCode> program) throws IOException {
+        image.load(program.getPayload(), program.getEntryPoint());
+    }
+}
+```
+
+`ByteCode` is a program made of bytes with addresses. Check the type of the payload, because a different compiler can
+produce something else. The loader only writes the program and must not reset the computer. Users reset it before they
+run the program, and the CPU then starts at the entry point. See [Output and loading]({{ site.baseurl }}/compiler/output)
+for the compiler side.
+
+## Add a window
+
+A memory usually has a window with a table of cells. The [GUI page]({{ site.baseurl }}/plugin_basics/gui) shows the
+window of this memory: its toolbar, its table model, and how the table follows changes of the memory.
+
+Memory windows often have the same commands. Offer those which make sense: load an image from a file, dump the content to
+a file, and erase the memory. See [File loaders]({{ site.baseurl }}/plugin_basics/file_loaders) for reading images.
+
+To show labels and comments of cells, read [annotations]({{ site.baseurl }}/plugin_basics/annotations).
 
 [memory]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/memory/Memory.html
 [memoryContext]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/memory/MemoryContext.html
 [abstractPlugin]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/AbstractPlugin.html
-[abstractMemoryContext]: {{ site.baseurl}}/emulib_javadoc/net/emustudio/emulib/plugin/memory/AbstractMemoryContext.html
+[abstractMemoryContext]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/memory/AbstractMemoryContext.html
+[ssemMem]: https://github.com/emustudio/emuStudio/tree/develop/plugins/memory/ssem-mem

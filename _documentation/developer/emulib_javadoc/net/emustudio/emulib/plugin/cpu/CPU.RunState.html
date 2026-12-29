@@ -98,7 +98,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public static enum </span><span class="element-name type-name-label">CPU.RunState</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a>&gt;</span></div>
-<div class="block">The run state of the CPU.</div>
+<div class="block">State of a CPU.</div>
 </div>
 </section>
 <section class="summary">
@@ -122,23 +122,23 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code><a href="#STATE_RUNNING" class="member-name-link">STATE_RUNNING</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">CPU is running.</div>
+<div class="block">The CPU executes instructions.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="#STATE_STOPPED_ADDR_FALLOUT" class="member-name-link">STATE_STOPPED_ADDR_FALLOUT</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">CPU is stopped because of address fallout error.</div>
+<div class="block">The CPU used an address which does not exist.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="#STATE_STOPPED_BAD_INSTR" class="member-name-link">STATE_STOPPED_BAD_INSTR</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">CPU is stopped because of instruction fallout (unknown instruction) error.</div>
+<div class="block">The CPU could not execute an instruction.</div>
 </div>
 <div class="col-first odd-row-color"><code><a href="#STATE_STOPPED_BREAK" class="member-name-link">STATE_STOPPED_BREAK</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">CPU is in breakpoint state (paused).</div>
+<div class="block">The CPU is paused.</div>
 </div>
 <div class="col-first even-row-color"><code><a href="#STATE_STOPPED_NORMAL" class="member-name-link">STATE_STOPPED_NORMAL</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">CPU is stopped (naturally or by user) and should not be run until it is reset.</div>
+<div class="block">The CPU was stopped by the program or by the user.</div>
 </div>
 </div>
 </section>
@@ -156,7 +156,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the name of the state for users.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#valueOf(java.lang.String)" class="member-name-link">valueOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -193,7 +195,7 @@ the order they are declared.</div>
 <h3>STATE_STOPPED_NORMAL</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></span>&nbsp;<span class="element-name">STATE_STOPPED_NORMAL</span></div>
-<div class="block">CPU is stopped (naturally or by user) and should not be run until it is reset.</div>
+<div class="block">The CPU was stopped by the program or by the user. It must be reset before it can run again.</div>
 </div>
 </section>
 </li>
@@ -202,7 +204,7 @@ the order they are declared.</div>
 <h3>STATE_STOPPED_BREAK</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></span>&nbsp;<span class="element-name">STATE_STOPPED_BREAK</span></div>
-<div class="block">CPU is in breakpoint state (paused).</div>
+<div class="block">The CPU is paused. It can go on.</div>
 </div>
 </section>
 </li>
@@ -211,7 +213,7 @@ the order they are declared.</div>
 <h3>STATE_STOPPED_ADDR_FALLOUT</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></span>&nbsp;<span class="element-name">STATE_STOPPED_ADDR_FALLOUT</span></div>
-<div class="block">CPU is stopped because of address fallout error. It should not be run until it is reset.</div>
+<div class="block">The CPU used an address which does not exist. It must be reset before it can run again.</div>
 </div>
 </section>
 </li>
@@ -220,8 +222,7 @@ the order they are declared.</div>
 <h3>STATE_STOPPED_BAD_INSTR</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></span>&nbsp;<span class="element-name">STATE_STOPPED_BAD_INSTR</span></div>
-<div class="block">CPU is stopped because of instruction fallout (unknown instruction) error. It should not be run until it
-is reset.</div>
+<div class="block">The CPU could not execute an instruction. It must be reset before it can run again.</div>
 </div>
 </section>
 </li>
@@ -230,7 +231,7 @@ is reset.</div>
 <h3>STATE_RUNNING</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></span>&nbsp;<span class="element-name">STATE_RUNNING</span></div>
-<div class="block">CPU is running.</div>
+<div class="block">The CPU executes instructions.</div>
 </div>
 </section>
 </li>
@@ -282,9 +283,12 @@ not permitted.)</div>
 <h3>toString</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">toString</span>()</div>
+<div class="block">Returns the name of the state for users.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html#toString()" title="class or interface in java.lang" class="external-link">toString</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Enum.html" title="class or interface in java.lang" class="external-link">Enum</a>&lt;<a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a>&gt;</code></dd>
+<dt>Returns:</dt>
+<dd>name</dd>
 </dl>
 </div>
 </section>

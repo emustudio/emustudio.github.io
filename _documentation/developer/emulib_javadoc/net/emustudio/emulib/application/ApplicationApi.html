@@ -53,22 +53,17 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
-<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
-<li><a href="#field-detail" tabindex="0">Field Details</a>
-<ol class="toc-list">
-<li><a href="#UNAVAILABLE" tabindex="0">UNAVAILABLE</a></li>
-</ol>
-</li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#getRunMode()" tabindex="0">getRunMode()</a></li>
+<li><a href="#getContextPool()" tabindex="0">getContextPool()</a></li>
 <li><a href="#getMachineControl()" tabindex="0">getMachineControl()</a></li>
 <li><a href="#getAnnotations()" tabindex="0">getAnnotations()</a></li>
-<li><a href="#getContextPool()" tabindex="0">getContextPool()</a></li>
-<li><a href="#getDialogs()" tabindex="0">getDialogs()</a></li>
+<li><a href="#getConsole()" tabindex="0">getConsole()</a></li>
+<li><a href="#getDebugging()" tabindex="0">getDebugging()</a></li>
 <li><a href="#getGUI()" tabindex="0">getGUI()</a></li>
-<li><a href="#setProgramLocation(int)" tabindex="0">setProgramLocation(int)</a></li>
-<li><a href="#getProgramLocation()" tabindex="0">getProgramLocation()</a></li>
+<li><a href="#getDialogs()" tabindex="0">getDialogs()</a></li>
 </ol>
 </li>
 </ol>
@@ -81,32 +76,18 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations">@ThreadSafe
-</span><span class="modifiers">public interface </span><span class="element-name type-name-label">ApplicationApi</span></div>
-<div class="block">emuStudio application API.
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">ApplicationApi</span></div>
+<div class="block">Services which emuStudio offers to a plugin.
 <p>
-Plugins can use it for the communication with emuStudio.</div>
+Every plugin gets its own instance in the constructor. A plugin must not give it to other plugins, because emuStudio
+uses it to recognize the caller: for example, the <a href="#getContextPool()"><code>context pool</code></a> returns contexts of the
+plugins which are connected to the caller.
+<p>
+Any thread can call all methods at any time.</div>
 </div>
 </section>
 <section class="summary">
 <ul class="summary-list">
-<!-- =========== FIELD SUMMARY =========== -->
-<li>
-<section class="field-summary" id="field-summary">
-<h2>Field Summary</h2>
-<div class="caption"><span>Fields</span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Field</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static final <a href="ApplicationApi.html" title="interface in net.emustudio.emulib.application">ApplicationApi</a></code></div>
-<div class="col-second even-row-color"><code><a href="#UNAVAILABLE" class="member-name-link">UNAVAILABLE</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Unavailable API for creating plugins outside emuStudio, such as in tests.</div>
-</div>
-</div>
-</section>
-</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -118,40 +99,45 @@ Plugins can use it for the communication with emuStudio.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="annotations/MemoryAnnotations.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="annotations/Annotations.html" title="interface in net.emustudio.emulib.application.annotations">Annotations</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getAnnotations()" class="member-name-link">getAnnotations</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Returns the active computer's live annotations, or null when unavailable.</div>
+<div class="block">Returns notes attached to memory addresses.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getContextPool()" class="member-name-link">getContextPool</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Console.html" title="interface in net.emustudio.emulib.application">Console</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getConsole()" class="member-name-link">getConsole</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Get context pool.</div>
+<div class="block">Returns the console, which plugins use for input and output in automation.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="ui/Dialogs.html" title="interface in net.emustudio.emulib.application.ui">Dialogs</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="plugins/ContextPool.html" title="interface in net.emustudio.emulib.application.plugins">ContextPool</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getContextPool()" class="member-name-link">getContextPool</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Returns contexts of the connected plugins.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="debugging/Debugging.html" title="interface in net.emustudio.emulib.application.debugging">Debugging</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getDebugging()" class="member-name-link">getDebugging</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Returns named values and expressions for the debugger and the status panel of the CPU.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../ui/Dialogs.html" title="interface in net.emustudio.emulib.ui">Dialogs</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getDialogs()" class="member-name-link">getDialogs</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Get dialogs object.</div>
+<div class="block">Returns messages and questions for the user.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="ui/GUI.html" title="interface in net.emustudio.emulib.application.ui">GUI</a></code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="../ui/GUI.html" title="interface in net.emustudio.emulib.ui">GUI</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getGUI()" class="member-name-link">getGUI</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Get GUI object.</div>
+<div class="block">Returns the factory of plugin windows.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="MachineControl.html" title="interface in net.emustudio.emulib.application">MachineControl</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getMachineControl()" class="member-name-link">getMachineControl</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Returns controls for the virtual computer.</div>
+<div class="block">Returns the control of the whole computer.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getProgramLocation()" class="member-name-link">getProgramLocation</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="RunMode.html" title="enum class in net.emustudio.emulib.application">RunMode</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getRunMode()" class="member-name-link">getRunMode</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Gets program start location (usually a memory address).</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#setProgramLocation(int)" class="member-name-link">setProgramLocation</a><wbr>(int&nbsp;location)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Sets program start location (usually a memory address).</div>
+<div class="block">Returns the way emuStudio runs.</div>
 </div>
 </div>
 </div>
@@ -162,44 +148,21 @@ Plugins can use it for the communication with emuStudio.</div>
 </section>
 <section class="details">
 <ul class="details-list">
-<!-- ============ FIELD DETAIL =========== -->
-<li>
-<section class="field-details" id="field-detail">
-<h2>Field Details</h2>
-<ul class="member-list">
-<li>
-<section class="detail" id="UNAVAILABLE">
-<h3>UNAVAILABLE</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="ApplicationApi.html" title="interface in net.emustudio.emulib.application">ApplicationApi</a></span>&nbsp;<span class="element-name">UNAVAILABLE</span></div>
-<div class="block">Unavailable API for creating plugins outside emuStudio, such as in tests.</div>
-</div>
-</section>
-</li>
-</ul>
-</section>
-</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="getMachineControl()">
-<h3>getMachineControl</h3>
+<section class="detail" id="getRunMode()">
+<h3>getRunMode</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="MachineControl.html" title="interface in net.emustudio.emulib.application">MachineControl</a></span>&nbsp;<span class="element-name">getMachineControl</span>()</div>
-<div class="block">Returns controls for the virtual computer. Commands are available after initialization
-and until shutdown begins.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getAnnotations()">
-<h3>getAnnotations</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="annotations/MemoryAnnotations.html" title="class in net.emustudio.emulib.application.annotations">MemoryAnnotations</a></span>&nbsp;<span class="element-name">getAnnotations</span>()</div>
-<div class="block">Returns the active computer's live annotations, or null when unavailable.</div>
+<div class="member-signature"><span class="return-type"><a href="RunMode.html" title="enum class in net.emustudio.emulib.application">RunMode</a></span>&nbsp;<span class="element-name">getRunMode</span>()</div>
+<div class="block">Returns the way emuStudio runs.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>run mode, always the same</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -207,10 +170,8 @@ and until shutdown begins.</div>
 <section class="detail" id="getContextPool()">
 <h3>getContextPool</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="ContextPool.html" title="interface in net.emustudio.emulib.application">ContextPool</a></span>&nbsp;<span class="element-name">getContextPool</span>()</div>
-<div class="block">Get context pool.
-<p>
-Context pool is used for registration and obtaining plugin contexts, which are used in plugin communication.</div>
+<div class="member-signature"><span class="return-type"><a href="plugins/ContextPool.html" title="interface in net.emustudio.emulib.application.plugins">ContextPool</a></span>&nbsp;<span class="element-name">getContextPool</span>()</div>
+<div class="block">Returns contexts of the connected plugins.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>context pool</dd>
@@ -219,17 +180,55 @@ Context pool is used for registration and obtaining plugin contexts, which are u
 </section>
 </li>
 <li>
-<section class="detail" id="getDialogs()">
-<h3>getDialogs</h3>
+<section class="detail" id="getMachineControl()">
+<h3>getMachineControl</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="ui/Dialogs.html" title="interface in net.emustudio.emulib.application.ui">Dialogs</a></span>&nbsp;<span class="element-name">getDialogs</span>()</div>
-<div class="block">Get dialogs object.
-<p>
-Dialogs object can be used by plugins to display common dialogs like information/error messages, or ask user
-for input, like read integer/double value or ask for confirmation.</div>
+<div class="member-signature"><span class="return-type"><a href="MachineControl.html" title="interface in net.emustudio.emulib.application">MachineControl</a></span>&nbsp;<span class="element-name">getMachineControl</span>()</div>
+<div class="block">Returns the control of the whole computer.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>dialogs object</dd>
+<dd>machine control</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getAnnotations()">
+<h3>getAnnotations</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="annotations/Annotations.html" title="interface in net.emustudio.emulib.application.annotations">Annotations</a></span>&nbsp;<span class="element-name">getAnnotations</span>()</div>
+<div class="block">Returns notes attached to memory addresses.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>annotations. The calling plugin owns those which it adds.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getConsole()">
+<h3>getConsole</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Console.html" title="interface in net.emustudio.emulib.application">Console</a></span>&nbsp;<span class="element-name">getConsole</span>()</div>
+<div class="block">Returns the console, which plugins use for input and output in automation.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>console</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if emuStudio is not in automation, see <a href="RunMode.html#isAutomation()"><code>RunMode.isAutomation()</code></a></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getDebugging()">
+<h3>getDebugging</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="debugging/Debugging.html" title="interface in net.emustudio.emulib.application.debugging">Debugging</a></span>&nbsp;<span class="element-name">getDebugging</span>()</div>
+<div class="block">Returns named values and expressions for the debugger and the status panel of the CPU.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>debugging</dd>
 </dl>
 </div>
 </section>
@@ -238,47 +237,24 @@ for input, like read integer/double value or ask for confirmation.</div>
 <section class="detail" id="getGUI()">
 <h3>getGUI</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="ui/GUI.html" title="interface in net.emustudio.emulib.application.ui">GUI</a></span>&nbsp;<span class="element-name">getGUI</span>()</div>
-<div class="block">Get GUI object.
-<p>
-GUI object can be used by plugins to create common Swing components like labels, buttons, panels, etc.
-The implementation is provided by the host application.</div>
+<div class="member-signature"><span class="return-type"><a href="../ui/GUI.html" title="interface in net.emustudio.emulib.ui">GUI</a></span>&nbsp;<span class="element-name">getGUI</span>()</div>
+<div class="block">Returns the factory of plugin windows.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>GUI object, or null if GUI is not available</dd>
+<dd>user interface; it works in every run mode</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="setProgramLocation(int)">
-<h3>setProgramLocation</h3>
+<section class="detail" id="getDialogs()">
+<h3>getDialogs</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">setProgramLocation</span><wbr><span class="parameters">(int&nbsp;location)</span></div>
-<div class="block">Sets program start location (usually a memory address).
-<p>
-This method is usually called by a compiler when it finishes compilation process, if it's clear at
-which memory location the compiled program starts. The start location is then used by CPU, in a reset
-operation - PC (program counter, or something similar) is usually set to this location.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>location</code> - program start location (usually a memory address)</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getProgramLocation()">
-<h3>getProgramLocation</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">getProgramLocation</span>()</div>
-<div class="block">Gets program start location (usually a memory address).
-<p>
-This method is usually called by a CPU in a reset operation - PC (program counter, or something similar) is
-usually set to this location.</div>
+<div class="member-signature"><span class="return-type"><a href="../ui/Dialogs.html" title="interface in net.emustudio.emulib.ui">Dialogs</a></span>&nbsp;<span class="element-name">getDialogs</span>()</div>
+<div class="block">Returns messages and questions for the user.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>program's start address in memory</dd>
+<dd>dialogs; in automation they do not wait for the user</dd>
 </dl>
 </div>
 </section>

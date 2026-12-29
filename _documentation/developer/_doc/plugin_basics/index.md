@@ -11,9 +11,36 @@ permalink: /plugin_basics/
 
 # Plugin basics
 
-Package each plugin as a JAR and put it in the matching `compiler/`, `cpu/`, `memory/`, or `device/` directory
-of the emuStudio installation. Bundled plugin sources are grouped by type under `plugins/` in the emuStudio
-repository.
+A plugin is a JAR with a root class and a descriptor. This page covers what every plugin has in common: its name, its
+root class, its descriptor, its dependencies, and its place in the emuStudio build. The pages below it cover one topic
+each.
+
+- [Loading and initialization]({{ site.baseurl }}/plugin_basics/loading) lists what emuStudio calls and when.
+- [Plugin contexts]({{ site.baseurl }}/plugin_basics/context) connect plugins with each other. The
+  [context catalog]({{ site.baseurl }}/plugin_basics/context_catalog) lists all contexts of bundled plugins.
+- [Plugin settings]({{ site.baseurl }}/plugin_basics/settings) hold what users configure for each computer.
+- [GUI]({{ site.baseurl }}/plugin_basics/gui) builds windows and dialogs.
+- [Automation and console]({{ site.baseurl }}/plugin_basics/automation) run a plugin without a user.
+- [Annotations]({{ site.baseurl }}/plugin_basics/annotations) attach labels, comments, and breakpoints to addresses.
+- [Utility classes]({{ site.baseurl }}/plugin_basics/utility_classes) and
+  [File loaders]({{ site.baseurl }}/plugin_basics/file_loaders) save you from writing common code.
+
+Samples in this documentation come from the plugins of the [SSEM][ssem]{:target="_blank"} computer unless the text says
+otherwise. They are small, and together they cover all plugin types.
+
+{:.table-responsive}
+{:.table .table-stripped}
+|---
+| Plugin | Type | Shows
+|-|-|-
+| [`as-ssem`][as-ssem]{:target="_blank"} | Compiler | Lexer, parser, code generation, command-line runner
+|---
+| [`ssem-cpu`][ssem-cpu]{:target="_blank"} | CPU | Instruction emulation, generated decoder, debugger symbols
+|---
+| [`ssem-mem`][ssem-mem]{:target="_blank"} | Memory | Thread-safe memory, program loader, window with a table
+|---
+| [`ssem-display`][ssem-display]{:target="_blank"} | Device | Memory listener, text screen, console output
+|===
 
 ## Naming conventions
 
@@ -25,31 +52,33 @@ plugin supports. Add the manufacturer when it helps identify the model.
 |---
 | Plugin type | Naming convention | Examples
 |-|-|-
-| Compiler | `as-[cpu type]` for assemblers, or a language/computer abbreviation | `as-8080`, `as-z80`, `brainc-brainduck`, `ramc-ram`, `raspc-rasp`
+| Compiler | `as-[cpu type]` for assemblers, or a language/computer abbreviation | `as-8086`, `as-ssem`, `brainc-brainduck`, `ramc-ram`
 |---
-| CPU | `[cpu model]-cpu`, or `[computer type]-cpu` | `8080-cpu`, `z80-cpu`, `ram-cpu`, `brainduck-cpu`
+| CPU | `[cpu model]-cpu`, or `[computer type]-cpu` | `8080-cpu`, `z80-cpu`, `ram-cpu`, `ssem-cpu`
 |---
-| Memory | `[some feature]-mem`, or `[computer type]-mem` | `byte-mem`, `ram-mem`, `rasp-mem`
+| Memory | `[some feature]-mem`, or `[computer type]-mem` | `byte-mem`, `ram-mem`, `ssem-mem`
 |---
-| Device | `[device model]-[device type]` | `88-dcdd`, `88-sio`, `adm3a-terminal`, `simh-pseudo`, `vt100-terminal`
+| Device | `[device model]-[device type]` | `88-floppy`, `88-sio`, `adm3A-terminal`, `simh-pseudo`, `vt100-terminal`
 |===
 
 Plugin JAR names use letters, digits, hyphens and underscores, as in `z80-cpu.jar` and `audio-ay3_8910-chip.jar`.
-Use the actual filename when setting the plugin's `path` in a computer configuration; filenames can be case-sensitive.
+Use the actual filename when setting the plugin's `path` in a computer config file; filenames can be case-sensitive.
 
 ## Plugin structure
 
-emuStudio reads `META-INF/emustudio/plugin.toml` from the plugin JAR to show the plugin in the computer editor
-before it creates an instance of the class named in `pluginClass`.
+A plugin needs a root class and a descriptor which names it. emuStudio reads the descriptor first, so it can list the
+plugin in the schema editor without loading any class.
 
-- Define the plugin's `title`, `description`, `documentationUrl`, `version`, and `copyright` in the descriptor.
-  emuStudio uses this file as the sole source of plugin metadata.
-- The root class must be public and concrete. It must implement [CPU][cpu]{:target="_blank"}, [Device][device]{:target="_blank"},
-  [Memory][memory]{:target="_blank"}, or [Compiler][compiler]{:target="_blank"}.
-- Set `type` to `cpu`, `device`, `memory`, or `compiler` to match the interface.
-- Provide a public constructor with parameters `long`, [ApplicationApi][applicationApi]{:target="_blank"}, and [PluginSettings][pluginSettings]{:target="_blank"}, in that order. emuStudio passes these values when it creates the plugin.
+The root class must:
 
-This device example uses `AbstractPlugin` to keep the constructor arguments available to its lifecycle methods.
+- be public, with a public constructor which takes `long`, [ApplicationApi][applicationApi]{:target="_blank"}, and
+  [PluginSettings][pluginSettings]{:target="_blank"}, in this order,
+- implement the interface of its type: [Compiler][compiler]{:target="_blank"}, [CPU][cpu]{:target="_blank"},
+  [Memory][memory]{:target="_blank"}, or [Device][device]{:target="_blank"}.
+
+[AbstractPlugin][abstractPlugin]{:target="_blank"} keeps the constructor arguments in protected fields and reads the
+descriptor. CPUs and compilers extend `AbstractCPU` and `AbstractCompiler`, which are based on it. This is a complete
+device which does nothing:
 
 {:.code-example}
 ```java
@@ -61,241 +90,226 @@ public class SamplePlugin extends AbstractPlugin implements Device {
         super(pluginId, applicationApi, settings);
     }
 
-    // Implement the Device methods here.
+    @Override
+    public boolean isAutomationSupported() {
+        return true;
+    }
+
+    @Override
+    public boolean isGuiSupported() {
+        return false;
+    }
+
+    @Override
+    public void initialize() throws PluginInitializationException {
+    }
+
+    @Override
+    public void showGUI() {
+    }
+
+    @Override
+    public void reset() {
+    }
+
+    @Override
+    public void destroy() {
+    }
 }
 ```
 
-[AbstractPlugin][abstractPlugin]{:target="_blank"} stores the constructor arguments in three protected fields.
+The three arguments have these roles:
 
-Use `getPluginDescriptor()` to read metadata from a plugin instance. To read a descriptor before creating the plugin,
-use `PluginDescriptor.forClass(...)` when the class is available or `PluginDescriptor.read(...)` when you have its JAR.
+- `pluginId` is a unique number of this instance. Use it to tell apart several instances of one plugin, for example in a
+  log.
+- `applicationApi` offers services of emuStudio, see the table below.
+- `settings` hold values from the computer config file.
 
-- Pass the assigned `pluginID` to operations that identify the caller, such as registering or looking up a context.
-- Use `applicationApi` to access host services such as the context pool, dialogs, and shared Swing controls.
-- Use `settings` to read plugin settings and save user choices.
+`ApplicationApi` gives each plugin its own view of the services, so no method asks who calls it.
 
-Use the [MachineControl][machineControl]{:target="_blank"} service from `applicationApi.getMachineControl()` for controls
-that start, pause, step, or reset the CPU. Submit commands after initialization and handle their asynchronous results.
+{:.table-responsive}
+{:.table .table-stripped}
+|---
+| Method | Service
+|-|-
+| `getContextPool()` | [Contexts]({{ site.baseurl }}/plugin_basics/context) of connected plugins
+|---
+| `getMachineControl()` | [Starting, pausing, and resetting]({{ site.baseurl }}/cpu/runstate#control-the-cpu-from-a-plugin) the computer
+|---
+| `getDebugging()` | [Symbols, columns, and entries]({{ site.baseurl }}/cpu/debugging) of the debugger and the CPU panel
+|---
+| `getAnnotations()` | [Labels, comments, and breakpoints]({{ site.baseurl }}/plugin_basics/annotations)
+|---
+| `getGUI()`, `getDialogs()` | [Windows and dialogs]({{ site.baseurl }}/plugin_basics/gui)
+|---
+| `getRunMode()`, `getConsole()` | [Automation]({{ site.baseurl }}/plugin_basics/automation)
+|===
 
-See [Loading and initialization]({{ site.baseurl }}/plugin_basics/loading) for when to set up the plugin and
-register or look up [plugin contexts]({{ site.baseurl }}/plugin_basics/context).
+## Plugin descriptor
 
-### Plugin descriptor
+The descriptor is the only source of plugin metadata. Put it at `src/main/resources/META-INF/emustudio/plugin.yaml` in a
+Gradle module. This is the descriptor of the SSEM CPU:
 
-Put the descriptor at `src/main/resources/META-INF/emustudio/plugin.toml` in a Gradle module. Use a short
-`title` and describe what the user can do with the plugin in `description`. Computer Information shows the description
-and uses `documentationUrl` for its **User documentation** button. The Schema Editor searches the title, purpose,
-category, JAR name, and tags.
+{:.code-example}
+```yaml
+type: cpu
+pluginClass: net.emustudio.plugins.cpu.ssem.CpuImpl
+title: SSEM CPU
+version: "@project.version@"
+description: Emulator of SSEM machine
+documentationUrl: https://www.emustudio.net/documentation/user/ssem/
+copyright: © Copyright 2006-@today.year@, Peter Jakubčo
 
-```toml
-pluginClass = "org.example.terminal.SamplePlugin"
-type = "device"
-title = "Sample terminal"
-description = "Displays guest output over a serial channel."
-documentationUrl = "https://example.org/sample-terminal"
-version = "1.2.3"
-copyright = "Copyright 2026 Example Author"
-category = "peripheral"
-tags = ["display", "serial"]
-provides = []
+provides:
+  - context: net.emustudio.emulib.plugin.cpu.CPUContext
+requires:
+  - context: net.emustudio.emulib.plugin.memory.MemoryContext
+    cellType: java.lang.Byte
 
-[[requires]]
-interface = "net.emustudio.emulib.plugin.device.DeviceContext"
-readType = "java.lang.Byte"
-writeType = "java.lang.Byte"
-
-[settings.columns]
-label = "Columns"
-type = "integer"
-default = 80
+settings:
+  - name: frequency_khz
+    label: CPU frequency (kHz)
+    type: float
+    default: 2.8
 ```
 
-Choose one device category. A `peripheral` represents an endpoint, a `controller` operates a peripheral or
-performs a machine operation, an `interconnect` routes requests, and a `composite` models several device
-roles. Devices with no declared category appear under **Other**. Add tags for traits such as `audio` or `input`.
+The keys fall into three groups: metadata, contexts, and settings. An unknown key is an error, so emuStudio reports
+typing mistakes.
 
-Declare each static context registration in `provides` and each static lookup in `requires`. Use an empty
-array for a side with no contexts. Omit a list when the contract depends on a setting or on runtime behavior.
-Set `optional = true` on a lookup the plugin can skip when no provider is accessible. See
-[Plugin contexts]({{ site.baseurl }}/plugin_basics/context) for named ports and connection direction, and the
-[Context catalog]({{ site.baseurl }}/plugin_basics/context_catalog) for examples. Keep these declarations in sync with
-the plugin's calls to the context pool. See [PluginDescriptor][pluginDescriptor]{:target="_blank"} for the full contract.
+{:.table-responsive}
+{:.table .table-stripped}
+|---
+| Key | Required | Meaning
+|-|-|-
+| `type` | yes | `compiler`, `cpu`, `memory`, or `device`
+|---
+| `pluginClass` | yes | Full name of the root class
+|---
+| `title` | yes | Name of the plugin as users see it
+|---
+| `version` | yes | Version of the plugin. Quote a version which looks like a number, such as `"1.0"`
+|---
+| `category` | devices only | `bus`, `cpu`, `storage`, `communication`, `display`, `sound`, `input`, or `other`
+|---
+| `description` | no | What the user can do with the plugin
+|---
+| `documentationUrl` | no | Page with user documentation
+|---
+| `copyright` | no | Copyright notice
+|---
+| `provides`, `requires` | no | Contexts which the plugin [registers and looks up]({{ site.baseurl }}/plugin_basics/context)
+|---
+| `settings` | no | [Plugin settings]({{ site.baseurl }}/plugin_basics/settings) which users can edit
+|===
 
-Declare editable instance settings under `settings`. Use the same keys the plugin reads from
-`PluginSettings`. Give each entry a `label` and a `type`, with a `default` or `choices` where applicable.
-Define list item types under `items` and table keys under `keys`.
+The emuStudio build replaces `@project.version@` with the version of emuStudio and `@today.year@` with the current year.
 
-```toml
-[settings.palette]
-label = "Palette"
-type = "list"
-items = { type = "string" }
-
-[settings.serial]
-label = "Serial options"
-type = "table"
-
-[settings.serial.keys.baud]
-label = "Baud rate"
-type = "integer"
-choices = [9600, 19200]
-```
-
-Use `string`, `boolean`, `integer`, `float`, `list`, or `table` for standard TOML values. Date and
-time values use `local-date`, `local-time`, `local-date-time`, or `offset-date-time`. The descriptor holds
-the definitions. The computer config file holds the values for each plugin instance.
-
-### Version and copyright metadata
-
-Put `version` and `copyright` in the plugin descriptor. Bundled Gradle modules use `version = "@project.version@"`.
-Gradle expands the token with the same `project.version` as the JAR manifest's `Implementation-Version`.
-Computer Information and automation logs read the metadata from the descriptor in each plugin's own JAR.
-
-### Settings
-
-Use `PluginSettings` for options users set per computer, such as a display scale or input file. Store them under
-unprefixed keys in the plugin's settings table in the computer config file. Use typed getters and supply defaults for missing `Optional`
-values so the plugin can start with an empty settings table. Match the defaults declared in the plugin descriptor.
-Use `getArray()` for lists of strings and `getSubSettings()` for groups of related options.
-
-Call `set(key, value)` after validating and accepting a change. It saves immediately on the calling thread.
-Pass `null` to remove a setting and let the next read use the default.
-
-```java
-int scale = settings.getInt("scale").orElse(2);
-// After the user applies a valid new scale:
-settings.set("scale", selectedScale);
-```
-
-Read `emustudio.*` keys to adapt to application settings. These keys are read-only to plugins.
-Check `settings.getBoolean(PluginSettings.EMUSTUDIO_NO_GUI).orElse(false)` before creating Swing windows. During
-`auto --no-gui`, emuStudio sets this flag and enables AWT headless mode before constructing plugins. Keep machine logic
-usable without a window and release plugin resources in `destroy()`.
-
-### Automatic emulation
-
-During automatic emulation, emuStudio calls
-[`Plugin.startAutomation()`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#startAutomation%28%29)
-after reset in both windowed and headless runs. Load configured input, open output logs, or start workers here.
-Keep this work independent of `showGUI()`. Complete the future once the plugin is ready for the first guest instruction.
-Complete it exceptionally if setup fails.
-
-Use `inputFileName` and `outputFileName` for a plugin's primary automation files when it has them. Give additional
-files names that describe what they contain.
-
-At the end of the run, emuStudio calls
-[`Plugin.stopAutomation()`]({{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/Plugin.html#stopAutomation%28%29)
-and waits for its future before closing the virtual computer. Cancel pending automation events and signal any automation workers
-to stop. Return promptly, then complete the future once those workers have stopped accessing the virtual computer. Handle cleanup
-even if startup failed partway through or was skipped.
-
-Both default implementations complete immediately.
-
-### Shared Swing helpers
-
-Use the [GUI][gui]{:target="_blank"} factory from `applicationApi.getGUI()` to build Swing controls that match
-emuStudio. If the factory is unavailable, skip window creation. Use `gui.styleTable(table)` for an existing `JTable`.
-Create and update controls on the event-dispatch thread. Use a `SwingWorker` for tasks such as loading a large file.
-
-Use [DialogBase][dialogBase]{:target="_blank"} for plugin dialogs. It refreshes their layout against the native window
-insets each time they appear, including modal dialogs and dialogs reopened after disposal. Escape closes the dialog
-when the focused control leaves the key available. Override `shouldCloseOnEscape()` for windows that forward Escape
-to an emulated keyboard. For other Swing windows,
-call `GUI.relayoutOnShow(window)` once on the EDT before showing the window for the first time. The helper prevents
-temporary gaps around the contents while preserving the window size.
-
-Use `GUI.shortenToFit(text, component, width)` when a long file path must fit in a label. It measures the component's
-font and inserts a middle ellipsis, so users can still recognize the start of the path and the filename. Recalculate
-the text when the value, font, or available width changes. At very narrow widths, it returns only the dots that fit,
-or an empty string. Keep the full path in a tooltip or another control.
-
-### GUI icons
-
-Package the icon in each module that uses it so it is available from that module's JAR. For example, put `clear.png`
-in the `icons` resource directory relative to `MyPanel`'s package and load it with
-`GUI.loadIcon("icons/clear.png", MyPanel.class)`. Look up the SVG source for bundled artwork in the emuStudio
-repository's `resources/icons/manifest.json`.
-
-Include `clear@2x.png` next to `clear.png` at twice the width and height for sharper rendering on high-resolution
-displays. When both files are present, `loadIcon()` returns an `ImageIcon` backed by a `BaseMultiResolutionImage`,
-which preserves the base icon's logical size. The base image works on its own. If it is missing, `loadIcon()` returns
-`null`.
-
-When using `gui.toolbarButton(action)` for an icon-only button, put the icon in `Action.SMALL_ICON` and the operation
-name, such as `Clear output`, in `Action.SHORT_DESCRIPTION`. The factory uses the description for the tooltip and
-accessible name so users can identify the button without interpreting the icon.
+`getDescriptor()` returns the parsed descriptor of a plugin instance. Take texts from it instead of repeating them; the
+SSEM display uses `getDescriptor().getTitle()` as the title of its window. See
+[PluginDescriptor][pluginDescriptor]{:target="_blank"} for the full contract.
 
 ## Third-party dependencies
 
-Bundle private third-party libraries in the plugin JAR so users can install it as a single file. Mark the libraries
-emuStudio provides as compile-time dependencies, such as Gradle `compileOnly`, so the plugin uses the host's copies
-at runtime. emuStudio bundles the following libraries.
+A plugin sees three groups of classes: the Java platform, the libraries which emuStudio shares, and JARs of plugins in
+the same virtual computer. The shared libraries are:
 
-- [emuLib][emulib]{:target="_blank"} `net.emustudio:emulib` for the plugin API
-- [ANTLR4 runtime][antlr-runtime]{:target="_blank"} `4.13.2` for generated parsers
-- [SLF4J][slf4j]{:target="_blank"} `2.0.17` for logging
-- [Picocli][picoli]{:target="_blank"} `4.7.7` for command-line parsing
+- [emuLib][emulib]{:target="_blank"} `net.emustudio:emulib` with the plugin API,
+- [ANTLR runtime][antlr-runtime]{:target="_blank"} for generated parsers,
+- [SLF4J][slf4j]{:target="_blank"} for logging,
+- the libraries of emuLib for YAML and video files.
 
-Use the versions declared in the target emuStudio checkout's `build.gradle` when building for that checkout.
+Declare the shared libraries as `compileOnly`, so the plugin uses the copies of emuStudio. Their versions are in the
+`libs` table of the root [`build.gradle`][buildGradle]{:target="_blank"}. The root build does this for emuLib and SLF4J
+in all bundled plugins; compilers add the ANTLR runtime.
+
+Bundle any other library in the plugin JAR, so users can install the plugin as a single file. Other classes of
+emuStudio are hidden from plugins, so a bundled library cannot clash with a version which emuStudio uses. All plugins of
+a virtual computer share one class loader. If two plugins could bundle different versions of the same library, relocate
+its packages.
 
 ## Plugin dependencies
 
-Declare a plugin dependency when your plugin uses classes from another plugin JAR. For example, the Z80 CPU uses
-`Context8080` from the 8080 CPU. In the emuStudio build, it declares `cpuLib project(":plugins:cpu:8080-cpu")`.
-Gradle writes the direct dependency to `META-INF/MANIFEST.MF` as `Plugin-Dependencies: cpu:8080-cpu` so the loader
-can make those classes available to the Z80 CPU. To add a plugin instance to the virtual computer, select it separately in the
-computer configuration.
+A plugin which implements or uses an interface from another plugin depends on its JAR. Two steps are possible: the first
+is needed always, the second only sometimes.
 
-If you package the JAR yourself, write the `Plugin-Dependencies` entry in its manifest. List each dependency as
-`type:artifact`, separated by spaces, with the JAR's base name as the artifact. Install each dependency JAR at the
-corresponding location under the configured plugin root. For example, emuStudio looks for `cpu:8080-cpu` at
-`cpu/8080-cpu.jar`. The loader rejects plugin JARs containing a manifest `Class-Path` field or a `META-INF/INDEX.LIST`
-file.
+1. Add the other plugin to the compile classpath. The SSEM plugins need only emuLib, but a device for the Altair
+   computer uses `Context8080` from the 8080 CPU:
+
+   {:.code-example}
+   ```groovy
+   dependencies {
+     compileOnly project(':plugins:cpu:8080-cpu')
+   }
+   ```
+
+   This is enough if the other plugin is always in the same virtual computer, because plugins of a virtual computer can
+   use classes of each other.
+
+2. List the JAR in the manifest `Class-Path` if the plugin needs the classes even when the other plugin is not in the
+   virtual computer. The path is relative to the plugin JAR. The Z80 CPU does it, because its `ContextZ80` extends
+   `Context8080` and no computer has both CPUs:
+
+   {:.code-example}
+   ```groovy
+   jar {
+     manifest {
+       attributes('Class-Path': '8080-cpu.jar')
+     }
+   }
+   ```
+
+`Class-Path` makes classes available. It does not add an instance of the other plugin to the virtual computer; users do
+that in the schema editor.
 
 ## Incorporating a plugin in emuStudio
 
-To ship a plugin with emuStudio, add its module under `plugins/<type>/<name>` and register it in `settings.gradle`.
-The application build then installs the plugin JAR under its type directory, such as `compiler/`.
+emuStudio installs every module of its Gradle build which has the path `:plugins:<type>:<name>`. To ship a plugin with
+emuStudio:
 
-When the plugin is part of a new bundled virtual computer, add the computer config file to
-`application/src/main/files/config` so users can select the virtual computer with its plugins and settings in place.
+1. Put its module to `plugins/<type>/<name>`. Its `build.gradle` contains only what is specific for the plugin, because
+   the root `build.gradle` configures all plugins.
+2. Add `include ':plugins:<type>:<name>'` to `settings.gradle`. The distribution now has the JAR in the directory of its
+   type, for example `cpu/ssem-cpu.jar`.
+3. If the plugin belongs to a new virtual computer, add the computer config file to `application/src/main/files/config`.
+   The computer now appears in the **Open computer** dialog.
+4. Run `./gradlew :application:installDist` and start emuStudio from `application/build/install/emuStudio`.
 
-Use a `distributionFiles` copy spec to install files users open directly from the distribution, such as sample source.
-The application includes each plugin's copy spec alongside its JAR. Group sample programs by virtual computer under
-`examples/<computer>/`. If the plugin uses the shared ANTLR compiler convention, put sample programs in
-`src/main/examples` and set `examplesDirectory` to the virtual computer's directory under `examples/`, such as
-`brainduck` or `altair8800/8080`.
+Three optional parts of a module also get to the distribution:
 
-If users should be able to run the plugin's tool directly from the command line, set `moduleMainClass` to the class
-with its `main` method. The build generates Unix and Windows launchers named after the module. For example, `as-z80`
-uses this entry point for its assembler.
+- *Example programs* of a compiler are in `src/main/examples`. Set `ext.examplesDirectory = 'ssem'` to install them to
+  `examples/ssem`.
+- *Other files* in `src/main/files` are copied to the root of the distribution with their directories.
+- *A command-line launcher* is generated for each plugin JAR with a `Main-Class`:
 
-{:.code-example}
-```groovy
-ext {
-    moduleMainClass = 'net.emustudio.plugins.compiler.asZ80.Runner'
-}
-```
+  {:.code-example}
+  ```groovy
+  jar {
+    manifest {
+      attributes('Main-Class': 'net.emustudio.plugins.compiler.ssem.Runner')
+    }
+  }
+  ```
 
-The launchers in `bin/` put the plugin JAR and application libraries on the classpath. If the tool calls code from
-another plugin, add that project to `toolPluginLib` so the launcher includes its JAR. The RAM compiler uses this for
-`ram-mem`. To pass JVM flags, users can set the launcher's options variable. Its default name is the uppercased
-launcher name with hyphens replaced by underscores and `_OPTS` appended, as in `AS_Z80_OPTS`. Set `moduleJvmOptions`
-if the launcher needs a different variable name.
+  Unix and Windows launchers are in `bin/` and have the name of the JAR, here `bin/as-ssem`. Their classpath contains
+  the JAR, plugins from its `compileOnly` dependencies, and `lib`. Users pass JVM options in a variable with the name of
+  the launcher, here `AS_SSEM_OPTS`. Set `ext.moduleJvmOptions` to rename it.
+
+[ssem]: https://www.emustudio.net/documentation/user/ssem/
+[as-ssem]: https://github.com/emustudio/emuStudio/tree/develop/plugins/compiler/as-ssem
+[ssem-cpu]: https://github.com/emustudio/emuStudio/tree/develop/plugins/cpu/ssem-cpu
+[ssem-mem]: https://github.com/emustudio/emuStudio/tree/develop/plugins/memory/ssem-mem
+[ssem-display]: https://github.com/emustudio/emuStudio/tree/develop/plugins/device/ssem-display
+[buildGradle]: https://github.com/emustudio/emuStudio/blob/develop/build.gradle
 
 [emulib]: https://central.sonatype.com/artifact/net.emustudio/emulib
 [antlr-runtime]: https://www.antlr.org/
 [slf4j]: https://www.slf4j.org/
-[picoli]: https://picocli.info/
 
-[pluginSettings]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/settings/PluginSettings.html
+[pluginSettings]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/PluginSettings.html
 [applicationApi]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/ApplicationApi.html
-[cpu]: {{ site.baseurl}}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/CPU.html
+[cpu]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/CPU.html
 [device]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/device/Device.html
 [memory]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/memory/Memory.html
 [compiler]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/compiler/Compiler.html
-[pluginDescriptor]: https://github.com/emustudio/emuLib/blob/3b1cb8bd659821a959aa2deeb1a802d0ee285f57/src/main/java/net/emustudio/emulib/plugin/PluginDescriptor.java
-[machineControl]: https://github.com/emustudio/emuLib/blob/3220ca5d080bcfc51dcb7a6879b99931c1dce8f5/src/main/java/net/emustudio/emulib/application/MachineControl.java
+[pluginDescriptor]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/PluginDescriptor.html
 [abstractPlugin]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/AbstractPlugin.html
-[gui]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/application/ui/GUI.html
-[dialogBase]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/components/DialogBase.html

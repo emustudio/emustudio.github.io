@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Device "pc-speaker"
-description: "Check host audio and volume in the PC Speaker window, see how port 61h and PIT channel 2 drive the PC/XT speaker, and program a 440 Hz tone."
+description: "Check host audio and volume in the PC speaker window, see how port 61h and PIT channel 2 drive the PC/XT speaker, and program a 440 Hz tone."
 nav_order: 10
 parent: IBM PC/XT (5160)
 permalink: /ibmpcxt/pc-speaker
@@ -9,7 +9,7 @@ permalink: /ibmpcxt/pc-speaker
 
 {% include analytics.html category="IBMPCXT" %}
 
-# PC Speaker
+# PC speaker
 
 The `pc-speaker` plugin plays the PC/XT speaker through the host audio output. Guest software drives it as on the
 original board: two bits of PPI port `61h` control channel 2 of the 8253 timer and pass its output to the speaker.
@@ -37,42 +37,41 @@ The plugin turns the speaker line into host sound:
 
 <span id="adjust-the-volume"></span>
 
-## PC Speaker Window
+## PC speaker window
 
-The window shows whether host audio is open and sets the volume. To open it:
+The device window sets the volume. To open it:
 
-1. On the **Emulator** tab, select **PC Speaker** in the peripheral devices list.
+1. On the **Emulator** tab, select **PC speaker** under **Peripheral devices**.
 2. Click **Show device...**.
 
-The **PC Speaker** window opens. It can stay open while the emulator runs, so you can change the volume during a
-tone.
+The **PC speaker** window opens. It can stay open while the emulator runs, so you can change the volume during a tone.
 
-<figure class="guide-screenshot" style="--screenshot-width: 361px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-speaker-status.png" alt="PC Speaker window: Host audio output On; Volume slider at the right end with the label 100%; Close button">
-  <span class="circle" style="left: 40.2%; top: 19.4%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 29.8%; top: 42.9%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 73.1%; top: 77.6%;" aria-hidden="true">3</span>
+<figure class="guide-screenshot" style="--screenshot-width: 277px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-speaker-status.png" alt="PC speaker window with the Volume slider at the right end">
+  <span class="circle" style="left: 60%; top: 50%;" aria-hidden="true">1</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **Host audio output**. **On** means emuStudio opened a host audio line. It does not mean that the guest is playing a tone. **Off** means the line could not open, so the guest runs silently. |
-| <span class="circle">2</span> | **Volume**. Drag the slider to set the level from `0%` to `100%`. The level changes at once, and emuStudio saves it as `volumePercent` when you release the slider. `0%` mutes the speaker. Here it is at the default, `100%`. |
-| <span class="circle">3</span> | **Close**. Closes the window. The volume stays as set. |
+| <span class="circle">1</span> | **Volume**. Drag the slider to set the level from 0% at the left end to 100% at the right end. The level changes at once, and emuStudio saves it with the computer. The left end mutes the speaker. Here it is at the default, 100%. |
+
+If the host has no working sound output, **No audio device can be opened** appears above the slider. The guest then runs
+as usual, but without sound.
 
 ### Find out why the speaker is silent
 
 A silent speaker has one of three causes: the host, the volume, or the guest program. Check them in this order:
 
-1. In the **PC Speaker** window, check that **Host audio output** reads **On**. If it reads **Off**, check the host
-   sound device, then open the computer again.
-2. Check that **Volume** is above `0%`.
+1. Open the **PC speaker** window. If it shows **No audio device can be opened**, check the host sound device, then open
+   the computer again.
+2. Check that the **Volume** slider is not at the left end.
 3. Open the [8253 PIT window]({{ site.baseurl }}/ibmpcxt/pc-pit#inspect-timer-status) and watch channel 2. A tone
    needs a changing **Count**. A frozen count means that the program has not set port `61h` bit 0.
 
-If the count changes and the speaker is still silent, the program has not set port `61h` bit 1. The next section
-explains both bits.
+If the count changes and the speaker is still silent, the program has not set port `61h` bit 1. The
+[motherboard window]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#inspect-motherboard-status) shows both bits on its
+**Port B** tab, and the next section explains them.
 
 ## How the speaker makes sound
 
@@ -187,9 +186,10 @@ To run it:
 
 1. Assemble and load the program as described in
    [Assemble and run your own program]({{ site.baseurl }}/ibmpcxt/as-8086#assemble-and-run-your-own-program).
-2. Click **Run**. The speaker plays the tone, and then the CPU stops at the final `HLT`.
+2. Click **Reset emulation**, then **Run emulation**. The speaker plays the tone, and then the CPU stops
+   at the final `HLT`.
 3. Open the [8253 PIT window]({{ site.baseurl }}/ibmpcxt/pc-pit#inspect-timer-status). Channel 2 shows
-   `3 · Square wave`, and its count stays frozen because gate 2 is low again.
+   `3: Square wave`, and its count stays frozen because gate 2 is low again.
 
 Each taken `LOOP` costs about 17 clock cycles. The delay therefore lasts about 4 × 65,536 × 17 / 4,773,000 Hz =
 0.93 s of emulated time, about 410 periods of the tone.
@@ -231,24 +231,38 @@ The tone example writes `B6h` (`1011 0110b`) to port `43h`. The table splits it 
 
 ## Configuration
 
-The speaker has no settings window, so **Show settings...** does nothing. The **Volume** slider in the
-[PC Speaker window](#pc-speaker-window) stores `volumePercent`.
+The volume is the only setting. You can change it in two places: the device window or the settings dialog.
 
-<figure class="guide-screenshot" style="--screenshot-width: 361px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-speaker-status.png" alt="PC Speaker window with the Volume slider at 100%">
-  <span class="circle" style="left: 29.8%; top: 42.9%;" aria-hidden="true">1</span>
+The **Volume** slider in the [PC speaker window](#pc-speaker-window) works at once and saves the value.
+
+The settings dialog holds the same value. Choose **Emulation → Settings...** and select **PC speaker**. The changes take
+effect when you open the computer next time.
+
+<figure class="guide-screenshot" style="--screenshot-width: 737px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-speaker-settings.png" alt="Settings dialog with PC speaker selected and Volume (%) set to 100">
+  <span class="circle" style="left: 4.1%; top: 39.4%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 66%; top: 19.7%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 76%; top: 95.8%;" aria-hidden="true">3</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **Volume**. Sets `volumePercent` when you release the slider. |
+| <span class="circle">1</span> | **Plugin**. Select **PC speaker** under **Devices**. |
+| <span class="circle">2</span> | **Volume (%)**. A whole number from 0 to 100. |
+| <span class="circle">3</span> | **Save**. Save the settings to the computer configuration file. |
 
-| Key | Type | Default | Description |
-|:----|:-----|:--------|:------------|
-| `volumePercent` | Integer | `100` | Volume from 0 to 100 percent. Values outside this range are clamped when the device is created. |
+### Configuration file
 
-Headless automation runs the guest timer and the PPI as usual, but it opens no host audio line, so no sound plays.
+The same setting is in the `settings` table of the device in the computer configuration file.
+
+|---
+|Name | Default value | Valid values | Description
+|-|-|-|-
+|`volume` | 100 | 0–100 | Volume in percent. A lower value counts as 0 and a higher one as 100.
+|---
+
+Automation runs the guest timer and the PPI as usual, but it opens no host audio line, so no sound plays.
 
 [speaker-photo]: https://computers.popcorn.cx/ibm/pc-xt/pc-xt-04.jpg
 [speaker-photo-license]: https://creativecommons.org/licenses/by-sa/2.5/

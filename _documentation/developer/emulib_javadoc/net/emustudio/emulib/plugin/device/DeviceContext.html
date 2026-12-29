@@ -53,15 +53,16 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#getReadType()" tabindex="0">getReadType()</a></li>
-<li><a href="#getWriteType()" tabindex="0">getWriteType()</a></li>
-<li><a href="#canRead(int)" tabindex="0">canRead(int)</a></li>
-<li><a href="#canWrite(int)" tabindex="0">canWrite(int)</a></li>
-<li><a href="#readData(int)" tabindex="0">readData(int)</a></li>
-<li><a href="#writeData(int,W)" tabindex="0">writeData(int, W)</a></li>
+<li><a href="#getDataType()" tabindex="0">getDataType()</a></li>
+<li><a href="#canRead()" tabindex="0">canRead()</a></li>
+<li><a href="#canWrite()" tabindex="0">canWrite()</a></li>
+<li><a href="#getReadState(int)" tabindex="0">getReadState(int)</a></li>
+<li><a href="#read(int)" tabindex="0">read(int)</a></li>
+<li><a href="#write(int,T)" tabindex="0">write(int, T)</a></li>
 </ol>
 </li>
 </ol>
@@ -69,13 +70,12 @@ loadScripts(document, 'script');</script>
 <main role="main">
 <!-- ======== START OF CLASS DATA ======== -->
 <div class="header">
-<h1 title="Interface DeviceContext" class="title">Interface DeviceContext&lt;R,<wbr>W&gt;</h1>
+<h1 title="Interface DeviceContext" class="title">Interface DeviceContext&lt;T&gt;</h1>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>Type Parameters:</dt>
-<dd><span id="type-param-R"><code>R</code> - type read from the device, or <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link"><code>Void</code></a> for a write-only device</span></dd>
-<dd><span id="type-param-W"><code>W</code> - type written to the device, or <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link"><code>Void</code></a> for a read-only device</span></dd>
+<dd><span id="type-param-T"><code>T</code> - type of data, for example <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Byte.html" title="class or interface in java.lang" class="external-link"><code>Byte</code></a></span></dd>
 </dl>
 <dl class="notes">
 <dt>All Superinterfaces:</dt>
@@ -83,16 +83,35 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations">@ThreadSafe
-</span><span class="modifiers">public interface </span><span class="element-name type-name-label">DeviceContext&lt;R,<wbr>W&gt;</span><span class="extends-implements">
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">DeviceContext&lt;T&gt;</span><span class="extends-implements">
 extends <a href="../Context.html" title="interface in net.emustudio.emulib.plugin">Context</a></span></div>
-<div class="block">Addressed data exchange with a device. Each context defines its address space and the values it
-transfers. Addresses can represent I/O ports, registers, or positions in a device.
-A device may expose multiple contexts for separate address spaces.</div>
+<div class="block">Data lines of a device.
+<p>
+A device is attached like the real one: in <a href="../Plugin.html#initialize()"><code>Plugin.initialize()</code></a> it gets the context of a
+bus or of a CPU, and gives it its own context together with ports it wants to use. The context of the bus or of the CPU has
+a method for it, for example <code>attachDevice(int port, DeviceContext&lt;Byte&gt; context)</code>. The CPU then calls
+<a href="#read(int)"><code>read(int)</code></a> and <a href="#write(int,T)"><code>write(int, Object)</code></a> on the emulation thread.</div>
 </div>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- ======== NESTED CLASS SUMMARY ======== -->
+<li>
+<section class="nested-class-summary" id="nested-class-summary">
+<h2>Nested Class Summary</h2>
+<div class="caption"><span>Nested Classes</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Interface</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="DeviceContext.ReadState.html" class="type-name-link" title="enum class in net.emustudio.emulib.plugin.device">DeviceContext.ReadState</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">State of the input of a device.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -104,43 +123,40 @@ A device may expose multiple contexts for separate address spaces.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#canRead(int)" class="member-name-link">canRead</a><wbr>(int&nbsp;port)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Returns whether this device responds to a read at the full I/O port address.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#canWrite(int)" class="member-name-link">canWrite</a><wbr>(int&nbsp;port)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Returns whether this device responds to a write at the full I/O port address.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a><wbr>&lt;? super <a href="#type-param-R" title="type parameter in DeviceContext">R</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getReadType()" class="member-name-link">getReadType</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#canRead()" class="member-name-link">canRead</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Returns the exact read value class after type erasure.</div>
+<div class="block">Tells whether the device can be read at all.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a><wbr>&lt;? super <a href="#type-param-W" title="type parameter in DeviceContext">W</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getWriteType()" class="member-name-link">getWriteType</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#canWrite()" class="member-name-link">canWrite</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Returns the exact write value class after type erasure.</div>
+<div class="block">Tells whether the device can be written at all.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#type-param-R" title="type parameter in DeviceContext">R</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#readData(int)" class="member-name-link">readData</a><wbr>(int&nbsp;address)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a><wbr>&lt;<a href="#type-param-T" title="type parameter in DeviceContext">T</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getDataType()" class="member-name-link">getDataType</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Reads one value at the given address.</div>
+<div class="block">Returns the type of data.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="DeviceContext.ReadState.html" title="enum class in net.emustudio.emulib.plugin.device">DeviceContext.ReadState</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getReadState(int)" class="member-name-link">getReadState</a><wbr>(int&nbsp;address)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">Tells whether the device has a value to read.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#type-param-T" title="type parameter in DeviceContext">T</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#read(int)" class="member-name-link">read</a><wbr>(int&nbsp;address)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Reads a value from the device.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#writeData(int,W)" class="member-name-link">writeData</a><wbr>(int&nbsp;address,
- <a href="#type-param-W" title="type parameter in DeviceContext">W</a>&nbsp;value)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#write(int,T)" class="member-name-link">write</a><wbr>(int&nbsp;address,
+ <a href="#type-param-T" title="type parameter in DeviceContext">T</a>&nbsp;value)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Writes one value at the given address.</div>
+<div class="block">Writes a value to the device.</div>
 </div>
 </div>
 </div>
 </div>
-<div class="inherited-list">
-<h3 id="methods-inherited-from-class-net.emustudio.emulib.plugin.Context">Methods inherited from interface&nbsp;<a href="../Context.html#method-summary" title="interface in net.emustudio.emulib.plugin">Context</a></h3>
-<code><a href="../Context.html#getName()" title="getName()">getName</a></code></div>
 </section>
 </li>
 </ul>
@@ -153,93 +169,98 @@ A device may expose multiple contexts for separate address spaces.</div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="getReadType()">
-<h3>getReadType</h3>
+<section class="detail" id="getDataType()">
+<h3>getDataType</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? super <a href="#type-param-R" title="type parameter in DeviceContext">R</a>&gt;</span>&nbsp;<span class="element-name">getReadType</span>()</div>
-<div class="block">Returns the exact read value class after type erasure.</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;<a href="#type-param-T" title="type parameter in DeviceContext">T</a>&gt;</span>&nbsp;<span class="element-name">getDataType</span>()</div>
+<div class="block">Returns the type of data. It is the <code>cellType</code> in the plugin descriptor.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the read value class, or <code>Void.class</code> for a write-only endpoint</dd>
+<dd>class of the values which are read and written</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="getWriteType()">
-<h3>getWriteType</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? super <a href="#type-param-W" title="type parameter in DeviceContext">W</a>&gt;</span>&nbsp;<span class="element-name">getWriteType</span>()</div>
-<div class="block">Returns the exact write value class after type erasure.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the write value class, or <code>Void.class</code> for a read-only endpoint</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="canRead(int)">
+<section class="detail" id="canRead()">
 <h3>canRead</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canRead</span><wbr><span class="parameters">(int&nbsp;port)</span></div>
-<div class="block">Returns whether this device responds to a read at the full I/O port address.
-The default accepts every address in the port slots where the device is attached.</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">canRead</span>()</div>
+<div class="block">Tells whether the device can be read at all. The other side asks only once, when the device is attached.</div>
 <dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>port</code> - full I/O port address</dd>
 <dt>Returns:</dt>
-<dd>true if the device responds to the read</dd>
+<dd>true if <a href="#read(int)"><code>read(int)</code></a> is supported; always the same</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="canWrite(int)">
+<section class="detail" id="canWrite()">
 <h3>canWrite</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canWrite</span><wbr><span class="parameters">(int&nbsp;port)</span></div>
-<div class="block">Returns whether this device responds to a write at the full I/O port address.
-The default accepts every address in the port slots where the device is attached.</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">canWrite</span>()</div>
+<div class="block">Tells whether the device can be written at all. The other side asks only once, when the device is attached.</div>
 <dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>port</code> - full I/O port address</dd>
 <dt>Returns:</dt>
-<dd>true if the device responds to the write</dd>
+<dd>true if <a href="#write(int,T)"><code>write(int, Object)</code></a> is supported; always the same</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="readData(int)">
-<h3>readData</h3>
+<section class="detail" id="getReadState(int)">
+<h3>getReadState</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="#type-param-R" title="type parameter in DeviceContext">R</a></span>&nbsp;<span class="element-name">readData</span><wbr><span class="parameters">(int&nbsp;address)</span></div>
-<div class="block">Reads one value at the given address. A read may change device state.</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="DeviceContext.ReadState.html" title="enum class in net.emustudio.emulib.plugin.device">DeviceContext.ReadState</a></span>&nbsp;<span class="element-name">getReadState</span><wbr><span class="parameters">(int&nbsp;address)</span></div>
+<div class="block">Tells whether the device has a value to read. The other side should ask before <a href="#read(int)"><code>read(int)</code></a> if a missing value
+matters, for example if the program waits for a key. The method returns at once and does not take the value.
+<p>
+Devices whose value is always valid do not have to override it.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>address</code> - address in this context's address space</dd>
+<dd><code>address</code> - address or port. A device with only one ignores it.</dd>
 <dt>Returns:</dt>
-<dd>the result of the read</dd>
+<dd>state of the input; <a href="DeviceContext.ReadState.html#READY"><code>DeviceContext.ReadState.READY</code></a> if the device does not override this method</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/UnsupportedOperationException.html" title="class or interface in java.lang" class="external-link">UnsupportedOperationException</a></code> - if this context is write-only</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/UnsupportedOperationException.html" title="class or interface in java.lang" class="external-link">UnsupportedOperationException</a></code> - if <a href="#canRead()"><code>canRead()</code></a> is false</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the device cannot be read at this address</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="writeData(int,W)">
-<h3 id="writeData(int,java.lang.Object)">writeData</h3>
+<section class="detail" id="read(int)">
+<h3>read</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">writeData</span><wbr><span class="parameters">(int&nbsp;address,
- <a href="#type-param-W" title="type parameter in DeviceContext">W</a>&nbsp;value)</span></div>
-<div class="block">Writes one value at the given address.</div>
+<div class="member-signature"><span class="return-type"><a href="#type-param-T" title="type parameter in DeviceContext">T</a></span>&nbsp;<span class="element-name">read</span><wbr><span class="parameters">(int&nbsp;address)</span></div>
+<div class="block">Reads a value from the device. It must not wait for the value, because the CPU could not be paused or stopped. If no
+value is ready, see <a href="#getReadState(int)"><code>getReadState(int)</code></a>, the device returns what the real one would, for example 0 or the last
+value.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>address</code> - address in this context's address space</dd>
-<dd><code>value</code> - the value to write</dd>
+<dd><code>address</code> - address or port. A device with only one ignores it.</dd>
+<dt>Returns:</dt>
+<dd>value</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/UnsupportedOperationException.html" title="class or interface in java.lang" class="external-link">UnsupportedOperationException</a></code> - if this context is read-only</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/UnsupportedOperationException.html" title="class or interface in java.lang" class="external-link">UnsupportedOperationException</a></code> - if <a href="#canRead()"><code>canRead()</code></a> is false</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the device cannot be read at this address</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="write(int,T)">
+<h3 id="write(int,java.lang.Object)">write</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">write</span><wbr><span class="parameters">(int&nbsp;address,
+ <a href="#type-param-T" title="type parameter in DeviceContext">T</a>&nbsp;value)</span></div>
+<div class="block">Writes a value to the device. Nothing happens if the device cannot be written at this address.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>address</code> - address or port. A device with only one ignores it.</dd>
+<dd><code>value</code> - value</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/UnsupportedOperationException.html" title="class or interface in java.lang" class="external-link">UnsupportedOperationException</a></code> - if <a href="#canWrite()"><code>canWrite()</code></a> is false</dd>
 </dl>
 </div>
 </section>

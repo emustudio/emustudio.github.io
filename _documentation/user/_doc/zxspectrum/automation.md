@@ -10,101 +10,109 @@ permalink: /zxspectrum/automation
 
 # Automation for ZX Spectrum
 
-Automation runs a Spectrum virtual computer from one command, with or without its windows. This page starts with
-a complete run, then shows how to choose another model, play tapes from a script, and capture the screen and audio.
-The last section lists the settings each plugin reads in automation.
+Automation runs a Spectrum computer from one command, with or without its windows. This page starts with a complete run. Then
+it shows how to choose another model, play tapes from a script, and save the screen and sound to files. The last section
+lists the settings of each plugin.
 
-![Headless emuStudio run for ZX Spectrum]({{ site.baseurl }}/assets/zxspectrum/headless-automation.png)
+![Terminal with a run of border_stripes.asm without windows, which ends with a normal stop and creates screen.scr]({{ site.baseurl }}/assets/zxspectrum/headless-automation.png){: style="max-width: 504px; width: 100%; height: auto;" }
 
 ## Run a program from the command line
 
-These commands assemble the beeper example from `examples/zx-spectrum/` and run it on **ZX Spectrum 48K + AY**.
-Put `48.rom` in the directory where you start emuStudio first. Run this command for an interactive session:
-
-    ./emuStudio automation -cf config/ZxSpectrum48K.toml --input-file examples/zx-spectrum/twinkle_beeper.asm --program-location 32768
-
-The command works in three steps:
-
-1. emuStudio opens the virtual computer from `config/ZxSpectrum48K.toml`.
-2. The assembler compiles the example and loads it at address 32768 (`0x8000`).
-3. Automation opens the device windows and starts the CPU at that address.
-
-The tune plays through the beeper. For a bounded run without windows, add `--no-gui` and a time limit:
-
-    ./emuStudio automation -cf config/ZxSpectrum48K.toml --input-file examples/zx-spectrum/twinkle_beeper.asm --program-location 32768 --no-gui --waitmax 5000
-
-The run ends when the program stops or after 5 seconds. With interrupts disabled, the example's `HALT` stops the
-CPU. With interrupts enabled, the frame interrupt resumes its loop, so `--waitmax` ends the run.
-
-## Choose the computer and ROMs {#configuration-file}
-
-The examples use `config/ZxSpectrum48K.toml`. To run another model, pass its computer config file with `-cf`; the
-[Models and ROM setup]({{ site.baseurl }}/zxspectrum/models#bundled-virtual-computers) page lists the files and
-their ROMs. Each run reads ROM paths from the file, so set them once in the computer editor. To use other ROM
-files for one run, override the bus settings with `--set`. This command boots a 128K and plays a tape:
+The following command compiles the example `border_stripes.asm`, runs it on **ZX Spectrum 48K + AY** without windows, and
+saves the screen. Download
+[border_stripes.asm]({{ site.baseurl }}/assets/zxspectrum/examples/border_stripes.asm){:download=""} to the installation
+directory of emuStudio, and run the command there:
 
 {:.code-example}
 ```sh
-./emuStudio automation -cf config/ZxSpectrum128K.toml \
-  --set 'device:zxspectrum-bus.rom0FileName="/path/to/128-0.rom"' \
-  --set 'device:zxspectrum-bus.rom1FileName="/path/to/128-1.rom"' \
-  --set 'device:audiotape-player.inputFileName="/path/to/game.tap"'
+./emuStudio -cf config/ZxSpectrum48K.toml \
+  -i border_stripes.asm \
+  auto --no-gui --waitmax 5000 \
+  --set 'device:zxspectrum-ula.screen_file="screen.scr"'
+```
+
+The command works in four steps:
+
+1. emuStudio opens the computer from `config/ZxSpectrum48K.toml`.
+2. The assembler compiles the example, and the memory loads it at `8000h`.
+3. The CPU starts at `8000h`, without BASIC, so interrupts are disabled. The program draws its stripes and stops at `HALT`.
+4. The ULA writes the last screen to `screen.scr` in the current directory.
+
+The log ends with `Emulation completed`. If a program does not stop, `--waitmax` ends the run after the given number of
+milliseconds.
+
+To see the windows during the run, leave out `--no-gui`. The [application guide]({{ site.baseurl }}/application/automation) describes all
+options.
+
+## Choose the computer and ROMs {#configuration-file}
+
+Each model has its own computer configuration file. Pass it with `-cf`;
+[Bundled virtual computers]({{ site.baseurl }}/zxspectrum/models#bundled-virtual-computers) lists the files and their ROMs. All of them except the
+Pentagon run without other files.
+
+To use other ROMs for one run, override the setting of the bus with `--set`. This command starts a 128K with ROMs from
+your directory and loads a tape:
+
+{:.code-example}
+```sh
+./emuStudio -cf config/ZxSpectrum128K.toml auto \
+  --set 'device:zxspectrum-bus.roms=["/path/to/128-0.rom", "/path/to/128-1.rom"]' \
+  --set 'device:audiotape-player.input_file="/path/to/game.tap"'
 ```
 
 {: .warning }
-Each computer config file sets its own CPU clock with `frequency_khz`. Overriding `model` doesn't change the clock or
-the RAM size, so pick the bundled file for the model you want instead.
+Do not change the setting `model` of the bus to get another computer. The CPU clock, the memory banks, and the devices
+belong to the model too. Choose the configuration file of the model you want.
+
+{: .note }
+In automation, a missing or wrong ROM, tape, or disk image ends the run with an error. Without automation, the computer
+opens and shows the error.
 
 ## Play tapes from a script
 
-The tape player can load and play tapes on its own during automation. Choose one of two settings for each run:
+The tape player can load and play tapes by itself. Choose one of two settings; they cannot be combined:
 
-- `inputFileName` loads one TAP or TZX file and plays it.
-- `automationEvents` runs a sequence of tape events, such as loading several tapes with pauses between them.
+- `input_file` loads one TAP or TZX file and plays it from the start of the run.
+- `automation_events` is a list of steps, for example a delay before the tape or more tapes in one run.
 
 {: .note }
-Tape automation only plays the tape. Start the ROM's loader yourself: type `LOAD ""` in 48K BASIC or choose the
-tape loader from a 128K menu. The CPU must be running for the tape to advance.
+The tape player only plays the tape. The program in the Spectrum must read it: enter `LOAD ""` in 48K BASIC, or choose the
+tape loader in the menu of a 128K model.
 
-Each event in `automationEvents` has the form `TYPE:parameter`:
+Each item of `automation_events` is one step:
 
-| Event | Format | Effect |
+| Step | Format | Effect |
 | --- | --- | --- |
-| Load tape | `LOAD_TAPE:/path/to/file.tap` | Loads a tape into the player. |
-| Play tape | `PLAY:` | Starts playback and waits until the tape ends. |
-| Stop tape | `STOP:` | Stops playback. |
-| Reset tape | `RESET:` | Stops playback and unloads the tape. |
-| Unload tape | `UNLOAD:` | Stops playback and unloads the tape. |
-| Delay | `DELAY:5` | Waits for the given number of seconds. |
+| Load tape | `LOAD_TAPE:/path/to/file.tap` | Load a tape. |
+| Play tape | `PLAY` | Play the tape and wait until it ends. |
+| Stop tape | `STOP` | Stop the tape. |
+| Reset player | `RESET` | Stop the tape and eject it. |
+| Unload tape | `UNLOAD` | Stop the tape and eject it. |
+| Delay | `DELAY:5` | Wait for the number of seconds of the emulated time. |
 
-To add a sequence, put the array in the `audiotape-player` settings of the computer config file:
+Put the list into the settings of the device `audiotape-player` in the computer configuration file:
 
 {:.code-example}
 ```toml
-# Add to the existing audiotape-player [DEVICE.settings] table.
-automationEvents = [
-    "LOAD_TAPE:/path/to/game.tap",
-    "DELAY:3",
-    "PLAY:"
-]
+settings = { automation_events = ["LOAD_TAPE:/path/to/game.tap", "DELAY:5", "PLAY"] }
 ```
 
-The sequence starts with the run in both modes. During ordinary emulation, start it from the **Events** tab of the
-[Tape Player]({{ site.baseurl }}/zxspectrum/audiotape-player) window.
+The steps start when the computer resets at the beginning of the run. Without automation, edit and start them in the
+**Automation** tab of the [tape player]({{ site.baseurl }}/zxspectrum/audiotape-player#play-tapes-automatically).
 
-## Capture the screen and audio
+## Save the screen and sound
 
-Without windows, the Spectrum devices write their output to files. Set these keys with `--set` or in the computer
-config file:
+The devices of the Spectrum can write their output to files. Set the names with `--set` or in the computer configuration
+file:
 
 | Output | Setting | Format |
 | --- | --- | --- |
-| Final screen | `device:zxspectrum-ula.outputFileName` | 6,912-byte `.scr` file with the bitmap and attributes |
-| Beeper audio | `device:zxspectrum-ula.audioOutputFileName` | Raw 48 kHz, 16-bit, stereo PCM |
-| AY audio | `device:audio-ay3_8910-chip.outputFileName` | Raw 48 kHz, 16-bit, stereo PCM |
+| Last screen | `device:zxspectrum-ula.screen_file` | `.scr` file of 6,912 bytes with the bitmap and attributes |
+| Speaker | `device:zxspectrum-ula.audio_file` | WAV, 48 kHz, 16-bit, stereo |
+| AY chip | `device:audio-ay3_8910-chip.audio_file` | WAV, 48 kHz, 16-bit, stereo |
 
-Audio capture works without host audio playback. On the 128K models, the screen file contains the screen that is
-on display at the end of the run, normal or shadow.
+The ULA writes the screen when emuStudio exits. On the 128K models, it is the screen on display at that moment, normal or
+shadow. The sound goes to the file instead of the loudspeaker, so it works on machines without audio.
 
 ## Headless settings by plugin
 
@@ -114,98 +122,86 @@ more than once, use its zero-based position in the device list.
 
 ### `as-z80`
 
-There are no plugin-specific configuration keys for headless operation.
-
-### `z80-cpu`
-
-The bundled Spectrum computers set `frequency_khz` to their model's clock: 3500 for the PAL 48K models, 3528 for
-NTSC, 3547 for the 128K models, and 3584 for the Pentagon.
+These settings are for TAP and TZX output. They do not change a program loaded to memory.
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `frequency_khz` | `4000` | CPU frequency (kHz). Type is integer. |
+| `tape_name` | `""` | Name of the program on the tape. If empty, the name of the output file. Type is string. |
+| `tzx_pause_ms` | `1000` | Pause after a TZX block in milliseconds. Type is integer. |
+| `tzx_turbo` | `false` | Use custom pulses. The [assembler page]({{ site.baseurl }}/zxspectrum/as-z80#configuration) lists their settings. Type is boolean. |
+
+### `z80-cpu`
+
+Each bundled computer sets the [clock of its model]({{ site.baseurl }}/zxspectrum/z80-cpu#clock-and-bus-timing).
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `frequency_khz` | `4000` | CPU frequency in kHz, for example `3546.9`. Type is number. |
 
 ### `byte-mem`
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `banksCount` | `1` | Number of banks. Type is integer. |
-| `commonBoundary` | `0` | Common memory boundary. Type is integer. |
-| `imageAddress0` | — | Image address 0. Type is integer. |
-| `imageAddress1` | — | Image address 1. Type is integer. |
-| `imageAddress2` | — | Image address 2. Type is integer. |
-| `imageAddress3` | — | Image address 3. Type is integer. |
-| `imageBank0` | `0` | Image bank 0. Type is integer. |
-| `imageBank1` | `0` | Image bank 1. Type is integer. |
-| `imageBank2` | `0` | Image bank 2. Type is integer. |
-| `imageBank3` | `0` | Image bank 3. Type is integer. |
-| `imageName0` | — | Image file 0. Type is string. |
-| `imageName1` | — | Image file 1. Type is string. |
-| `imageName2` | — | Image file 2. Type is string. |
-| `imageName3` | — | Image file 3. Type is string. |
-| `memorySize` | `65536` | Memory size (bytes). Type is integer. |
-| `ROMfrom0` | — | ROM start address 0. Type is integer. |
-| `ROMfrom1` | — | ROM start address 1. Type is integer. |
-| `ROMfrom2` | — | ROM start address 2. Type is integer. |
-| `ROMfrom3` | — | ROM start address 3. Type is integer. |
-| `ROMto0` | — | ROM end address 0. Type is integer. |
-| `ROMto1` | — | ROM end address 1. Type is integer. |
-| `ROMto2` | — | ROM end address 2. Type is integer. |
-| `ROMto3` | — | ROM end address 3. Type is integer. |
-| `size` | `"64K"` | Memory size. Type is string. |
+| `size` | `"64K"` | Size of the memory. Type is string. |
+| `banks` | `1` | Number of banks, 1–256. Type is integer. |
+| `common_boundary` | `0` | First address shared by all banks. Type is integer. |
+| `images` | `[]` | Images loaded at start. Type is list of strings. |
+| `image_addresses` | `[]` | Addresses of binary images. Type is list of integers. |
+| `image_banks` | `[]` | Banks of images. Type is list of integers. |
+| `rom_starts`, `rom_ends` | `[]` | First and last addresses of ROM. Leave empty on the Spectrum. Type is list of integers. |
 
 ### `zxspectrum-ula`
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `audioOutputFileName` | — | Beeper audio output file. Type is string. |
-| `outputFileName` | — | Screen output file. Type is string. |
+| `screen_file` | — | File for the last screen. Type is string. |
+| `audio_file` | — | WAV file for the sound of the speaker. Type is string. |
+| `border_size` | `32` | Border in pixels: `0`, `16`, `32`, or `48`. Type is integer. |
+| `keyboard_transparency` | `100` | Transparency of the keyboard picture, 0–100. Only with windows. Type is integer. |
 
 ### `zxspectrum-bus`
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `model` | `"ZX_SPECTRUM_48K"` | Spectrum model. Values are `"ZX_SPECTRUM_48K"`, `"ZX_SPECTRUM_16K"`, `"ZX_SPECTRUM_48K_ISSUE_2"`, `"ZX_SPECTRUM_48K_ISSUE_3"`, `"ZX_SPECTRUM_48K_NTSC"`, `"ZX_SPECTRUM_PLUS"`, `"ZX_SPECTRUM_128K"`, `"ZX_SPECTRUM_PLUS_2"`, `"ZX_SPECTRUM_PLUS_2A"`, `"ZX_SPECTRUM_PLUS_2B"`, `"ZX_SPECTRUM_PLUS_3"`, `"TIMEX_TC2048"`, `"PENTAGON_128K"`, `"DIDAKTIK_GAMA_89"`. |
-| `rom0FileName` | `""` | ROM 0 (16 KiB). Type is string. |
-| `rom1FileName` | `""` | ROM 1 (16 KiB). Type is string. |
-| `rom2FileName` | `""` | ROM 2 (16 KiB). Type is string. |
-| `rom3FileName` | `""` | ROM 3 (16 KiB). Type is string. |
+| `model` | `"ZX_SPECTRUM_48K"` | Model of the Spectrum. The [bus page]({{ site.baseurl }}/zxspectrum/zxspectrum-bus#configuration) lists the values. Type is string. |
+| `roms` | `[]` | ROM files of 16 KiB in the order of pages. Type is list of strings. |
+| `timing` | `"model"` | Timing of the ULA: `"model"`, `"early"`, or `"late"`. Type is string. |
 
 ### `audiotape-player`
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `automationEvents` | `[]` | Automation events. Type is list. |
-| `inputFileName` | — | Tape input file. Type is string. |
-| `showGuiAtStartup` | `false` | Open the tape player window when the computer opens. Type is boolean. |
+| `input_file` | — | Tape loaded and played at the start of the run. Type is string. |
+| `automation_events` | `[]` | Steps with tapes. Type is list of strings. |
 
 ### `audio-ay3_8910-chip`
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `outputFileName` | — | Audio output file. Type is string. |
-| `portWiring` | `["0xFFFD","0xBFFD","0xFFFD","0xC002"]` | AY port wiring: register-select port, data-write port, readback ports, and address mask. Type is list. |
-| `ioPortAInput` | `-1` | Byte returned by disconnected AY port A in input mode, from `0` to `255`. Use `-1` for normal register readback. |
+| `audio_file` | — | WAV file for the sound. Type is string. |
+| `port_wiring` | `"automatic"` | Ports of the chip: `"automatic"`, `"spectrum"`, `"amstrad"`, `"timex"`, or `"custom"`. Type is string. |
+| `select_port` | `0xFFFD` | With `"custom"`, port which selects a register. Type is integer. |
+| `data_port` | `0xBFFD` | With `"custom"`, port which writes the register. Type is integer. |
+| `read_ports` | `[0xFFFD]` | With `"custom"`, ports which read the register. Type is list of integers. |
+| `port_mask` | `0xC002` | With `"custom"`, address bits which the chip decodes. Type is integer. |
+| `io_port_a_input` | — | Value on the input of port A, 0–255. Type is integer. |
 
 ### `kempston-joystick`
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `downKey` | `40` | Down key (Java key code). Type is integer. |
-| `fireKey` | `32` | Fire key (Java key code). Type is integer. |
-| `leftKey` | `37` | Left key (Java key code). Type is integer. |
-| `rightKey` | `39` | Right key (Java key code). Type is integer. |
-| `upKey` | `38` | Up key (Java key code). Type is integer. |
+| `up_key`, `down_key`, `left_key`, `right_key` | `"Up"`, `"Down"`, `"Left"`, `"Right"` | Keys for the directions. Type is string. |
+| `fire_key` | `"Space"` | Key for fire. Type is string. |
 
 ### `zxspectrum-plus3-disk`
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `imageFileName` | `""` | Startup disk image. Type is string. |
+| `image` | — | DSK image mounted at start. Type is string. |
 
 ### `zxspectrum-beta128`
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `romFileName` | `"trdos.rom"` | TR-DOS ROM. Type is string. |
-| `imageFileName` | `""` | Startup disk image. Type is string. |
+| `rom_file` | `"zx-spectrum/trdos.rom"` | TR-DOS ROM of 16 KiB. The Pentagon uses `"pentagon-128k/trdos.rom"`. Type is string. |
+| `image` | — | TRD image mounted at start. Type is string. |

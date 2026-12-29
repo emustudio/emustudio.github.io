@@ -53,15 +53,8 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
-<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
-<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
-<li><a href="#field-detail" tabindex="0">Field Details</a>
-<ol class="toc-list">
-<li><a href="#listeners" tabindex="0">listeners</a></li>
-</ol>
-</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E()" tabindex="0">AbstractMemoryContext()</a></li>
@@ -69,13 +62,9 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#areMemoryNotificationsEnabled()" tabindex="0">areMemoryNotificationsEnabled()</a></li>
-<li><a href="#setMemoryNotificationsEnabled(boolean)" tabindex="0">setMemoryNotificationsEnabled(boolean)</a></li>
-<li><a href="#addMemoryListener(net.emustudio.emulib.plugin.memory.MemoryContext.MemoryListener)" tabindex="0">addMemoryListener(MemoryContext.MemoryListener)</a></li>
-<li><a href="#removeMemoryListener(net.emustudio.emulib.plugin.memory.MemoryContext.MemoryListener)" tabindex="0">removeMemoryListener(MemoryContext.MemoryListener)</a></li>
-<li><a href="#notifyMemoryContentChanged(int,int)" tabindex="0">notifyMemoryContentChanged(int, int)</a></li>
-<li><a href="#notifyMemoryContentChanged(int)" tabindex="0">notifyMemoryContentChanged(int)</a></li>
-<li><a href="#notifyMemorySizeChanged()" tabindex="0">notifyMemorySizeChanged()</a></li>
+<li><a href="#addMemoryListener(net.emustudio.emulib.plugin.memory.MemoryListener)" tabindex="0">addMemoryListener(MemoryListener)</a></li>
+<li><a href="#removeMemoryListener(net.emustudio.emulib.plugin.memory.MemoryListener)" tabindex="0">removeMemoryListener(MemoryListener)</a></li>
+<li><a href="#notifyMemoryChanged(int,int)" tabindex="0">notifyMemoryChanged(int, int)</a></li>
 </ol>
 </li>
 </ol>
@@ -83,58 +72,30 @@ loadScripts(document, 'script');</script>
 <main role="main">
 <!-- ======== START OF CLASS DATA ======== -->
 <div class="header">
-<h1 title="Class AbstractMemoryContext" class="title">Class AbstractMemoryContext&lt;CellType&gt;</h1>
+<h1 title="Class AbstractMemoryContext" class="title">Class AbstractMemoryContext&lt;C&gt;</h1>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
-<div class="inheritance">net.emustudio.emulib.plugin.memory.AbstractMemoryContext&lt;CellType&gt;</div>
+<div class="inheritance">net.emustudio.emulib.plugin.memory.AbstractMemoryContext&lt;C&gt;</div>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>Type Parameters:</dt>
-<dd><span id="type-param-CellType"><code>CellType</code> - the memory cell type</span></dd>
+<dd><span id="type-param-C"><code>C</code> - type of a cell</span></dd>
 </dl>
 <dl class="notes">
 <dt>All Implemented Interfaces:</dt>
-<dd><code><a href="../Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>, <a href="MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a>&lt;CellType&gt;</code></dd>
+<dd><code><a href="../Context.html" title="interface in net.emustudio.emulib.plugin">Context</a>, <a href="MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a>&lt;C&gt;</code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations">@ThreadSafe
-</span><span class="modifiers">public abstract class </span><span class="element-name type-name-label">AbstractMemoryContext&lt;CellType&gt;</span>
+<div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name type-name-label">AbstractMemoryContext&lt;C&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
-implements <a href="MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a>&lt;CellType&gt;</span></div>
-<div class="block">This class implements some fundamental functionality of MemoryContext
-interface, that can be useful in the programming of the own memory context.</div>
+implements <a href="MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a>&lt;C&gt;</span></div>
+<div class="block">Base class of a memory context. It implements listeners.</div>
 </div>
 </section>
 <section class="summary">
 <ul class="summary-list">
-<!-- ======== NESTED CLASS SUMMARY ======== -->
-<li>
-<section class="nested-class-summary" id="nested-class-summary">
-<h2>Nested Class Summary</h2>
-<div class="inherited-list">
-<h3 id="nested-classes-inherited-from-class-net.emustudio.emulib.plugin.memory.MemoryContext">Nested classes/interfaces inherited from interface&nbsp;<a href="MemoryContext.html#nested-class-summary" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a></h3>
-<code><a href="MemoryContext.MemoryListener.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext.MemoryListener</a></code></div>
-</section>
-</li>
-<!-- =========== FIELD SUMMARY =========== -->
-<li>
-<section class="field-summary" id="field-summary">
-<h2>Field Summary</h2>
-<div class="caption"><span>Fields</span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Field</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>protected final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="MemoryContext.MemoryListener.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext.MemoryListener</a>&gt;</code></div>
-<div class="col-second even-row-color"><code><a href="#listeners" class="member-name-link">listeners</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">List of all memory listeners.</div>
-</div>
-</div>
-</section>
-</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -147,7 +108,7 @@ interface, that can be useful in the programming of the own memory context.</div
 <div class="col-first even-row-color"><code>protected </code></div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">AbstractMemoryContext</a>()</code></div>
 <div class="col-last even-row-color">
-<div class="block">Constructs new abstract memory context.</div>
+<div class="block">Creates the context.</div>
 </div>
 </div>
 </section>
@@ -163,41 +124,21 @@ interface, that can be useful in the programming of the own memory context.</div
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addMemoryListener(net.emustudio.emulib.plugin.memory.MemoryContext.MemoryListener)" class="member-name-link">addMemoryListener</a><wbr>(<a href="MemoryContext.MemoryListener.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext.MemoryListener</a>&nbsp;listener)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addMemoryListener(net.emustudio.emulib.plugin.memory.MemoryListener)" class="member-name-link">addMemoryListener</a><wbr>(<a href="MemoryListener.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryListener</a>&nbsp;listener)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds a listener onto listeners list</div>
+<div class="block">Adds a listener of changes.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#areMemoryNotificationsEnabled()" class="member-name-link">areMemoryNotificationsEnabled</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected final void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#notifyMemoryChanged(int,int)" class="member-name-link">notifyMemoryChanged</a><wbr>(int&nbsp;from,
+ int&nbsp;to)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Determine if notifications of memory changes are globally enabled or disabled.</div>
+<div class="block">Calls listeners.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#notifyMemoryContentChanged(int)" class="member-name-link">notifyMemoryContentChanged</a><wbr>(int&nbsp;location)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeMemoryListener(net.emustudio.emulib.plugin.memory.MemoryListener)" class="member-name-link">removeMemoryListener</a><wbr>(<a href="MemoryListener.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryListener</a>&nbsp;listener)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Notify all listeners that memory content has changed at given positions.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#notifyMemoryContentChanged(int,int)" class="member-name-link">notifyMemoryContentChanged</a><wbr>(int&nbsp;fromLocation,
- int&nbsp;toLocation)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Notify all listeners that memory content has changed at given positions.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#notifyMemorySizeChanged()" class="member-name-link">notifyMemorySizeChanged</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Notify listeners that memory size has changed.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeMemoryListener(net.emustudio.emulib.plugin.memory.MemoryContext.MemoryListener)" class="member-name-link">removeMemoryListener</a><wbr>(<a href="MemoryContext.MemoryListener.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext.MemoryListener</a>&nbsp;listener)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Removes the listener from listeners list</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setMemoryNotificationsEnabled(boolean)" class="member-name-link">setMemoryNotificationsEnabled</a><wbr>(boolean&nbsp;enabled)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Enable/disable notifications of memory changes globally.</div>
+<div class="block">Removes a listener of changes.</div>
 </div>
 </div>
 </div>
@@ -206,36 +147,14 @@ interface, that can be useful in the programming of the own memory context.</div
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
 <div class="inherited-list">
-<h3 id="methods-inherited-from-class-net.emustudio.emulib.plugin.Context">Methods inherited from interface&nbsp;<a href="../Context.html#method-summary" title="interface in net.emustudio.emulib.plugin">Context</a></h3>
-<code><a href="../Context.html#getName()" title="getName()">getName</a></code></div>
-<div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.emustudio.emulib.plugin.memory.MemoryContext">Methods inherited from interface&nbsp;<a href="MemoryContext.html#method-summary" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a></h3>
-<code><a href="MemoryContext.html#clear()" title="clear()">clear</a>, <a href="MemoryContext.html#getCellTypeClass()" title="getCellTypeClass()">getCellTypeClass</a>, <a href="MemoryContext.html#getSize()" title="getSize()">getSize</a>, <a href="MemoryContext.html#peek(int)" title="peek(int)">peek</a>, <a href="MemoryContext.html#read(int)" title="read(int)">read</a>, <a href="MemoryContext.html#read(int,int)" title="read(int, int)">read</a>, <a href="MemoryContext.html#write(int,CellType)" title="write(int, CellType)">write</a>, <a href="MemoryContext.html#write(int,CellType%5B%5D)" title="write(int, CellType[])">write</a>, <a href="MemoryContext.html#write(int,CellType%5B%5D,int)" title="write(int, CellType[], int)">write</a></code></div>
+<code><a href="MemoryContext.html#getCellType()" title="getCellType()">getCellType</a>, <a href="MemoryContext.html#peek(int)" title="peek(int)">peek</a>, <a href="MemoryContext.html#read(int)" title="read(int)">read</a>, <a href="MemoryContext.html#read(int,int)" title="read(int, int)">read</a>, <a href="MemoryContext.html#write(int,C)" title="write(int, C)">write</a>, <a href="MemoryContext.html#write(int,C%5B%5D)" title="write(int, C[])">write</a></code></div>
 </section>
 </li>
 </ul>
 </section>
 <section class="details">
 <ul class="details-list">
-<!-- ============ FIELD DETAIL =========== -->
-<li>
-<section class="field-details" id="field-detail">
-<h2>Field Details</h2>
-<ul class="member-list">
-<li>
-<section class="detail" id="listeners">
-<h3>listeners</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="MemoryContext.MemoryListener.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext.MemoryListener</a>&gt;</span>&nbsp;<span class="element-name">listeners</span></div>
-<div class="block">List of all memory listeners. The listeners are objects implementing
-the IMemoryListener interface. Methods within the listeners are called
-on some events that happen inside memory (e.g. value change).</div>
-</div>
-</section>
-</li>
-</ul>
-</section>
-</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -246,7 +165,7 @@ on some events that happen inside memory (e.g. value change).</div>
 <h3>AbstractMemoryContext</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name">AbstractMemoryContext</span>()</div>
-<div class="block">Constructs new abstract memory context.</div>
+<div class="block">Creates the context.</div>
 </div>
 </section>
 </li>
@@ -259,107 +178,50 @@ on some events that happen inside memory (e.g. value change).</div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="areMemoryNotificationsEnabled()">
-<h3>areMemoryNotificationsEnabled</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">areMemoryNotificationsEnabled</span>()</div>
-<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="MemoryContext.html#areMemoryNotificationsEnabled()">MemoryContext</a></code></span></div>
-<div class="block">Determine if notifications of memory changes are globally enabled or disabled.</div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="MemoryContext.html#areMemoryNotificationsEnabled()">areMemoryNotificationsEnabled</a></code>&nbsp;in interface&nbsp;<code><a href="MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a>&lt;<a href="#type-param-CellType" title="type parameter in AbstractMemoryContext">CellType</a>&gt;</code></dd>
-<dt>Returns:</dt>
-<dd>true if notifications are enabled, false if disabled.</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setMemoryNotificationsEnabled(boolean)">
-<h3>setMemoryNotificationsEnabled</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setMemoryNotificationsEnabled</span><wbr><span class="parameters">(boolean&nbsp;enabled)</span></div>
-<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="MemoryContext.html#setMemoryNotificationsEnabled(boolean)">MemoryContext</a></code></span></div>
-<div class="block">Enable/disable notifications of memory changes globally.
-<p>
-Enabled by default. Usually it is disabled by CPU when in a "running" state.</div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="MemoryContext.html#setMemoryNotificationsEnabled(boolean)">setMemoryNotificationsEnabled</a></code>&nbsp;in interface&nbsp;<code><a href="MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a>&lt;<a href="#type-param-CellType" title="type parameter in AbstractMemoryContext">CellType</a>&gt;</code></dd>
-<dt>Parameters:</dt>
-<dd><code>enabled</code> - - true if enabled, false if disabled.</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="addMemoryListener(net.emustudio.emulib.plugin.memory.MemoryContext.MemoryListener)">
+<section class="detail" id="addMemoryListener(net.emustudio.emulib.plugin.memory.MemoryListener)">
 <h3>addMemoryListener</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addMemoryListener</span><wbr><span class="parameters">(<a href="MemoryContext.MemoryListener.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext.MemoryListener</a>&nbsp;listener)</span></div>
-<div class="block">Adds a listener onto listeners list</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addMemoryListener</span><wbr><span class="parameters">(<a href="MemoryListener.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryListener</a>&nbsp;listener)</span></div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="MemoryContext.html#addMemoryListener(net.emustudio.emulib.plugin.memory.MemoryListener)">MemoryContext</a></code></span></div>
+<div class="block">Adds a listener of changes.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="MemoryContext.html#addMemoryListener(net.emustudio.emulib.plugin.memory.MemoryContext.MemoryListener)">addMemoryListener</a></code>&nbsp;in interface&nbsp;<code><a href="MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a>&lt;<a href="#type-param-CellType" title="type parameter in AbstractMemoryContext">CellType</a>&gt;</code></dd>
+<dd><code><a href="MemoryContext.html#addMemoryListener(net.emustudio.emulib.plugin.memory.MemoryListener)">addMemoryListener</a></code>&nbsp;in interface&nbsp;<code><a href="MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a>&lt;<a href="#type-param-C" title="type parameter in AbstractMemoryContext">C</a>&gt;</code></dd>
 <dt>Parameters:</dt>
-<dd><code>listener</code> - listener object</dd>
+<dd><code>listener</code> - listener</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="removeMemoryListener(net.emustudio.emulib.plugin.memory.MemoryContext.MemoryListener)">
+<section class="detail" id="removeMemoryListener(net.emustudio.emulib.plugin.memory.MemoryListener)">
 <h3>removeMemoryListener</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">removeMemoryListener</span><wbr><span class="parameters">(<a href="MemoryContext.MemoryListener.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext.MemoryListener</a>&nbsp;listener)</span></div>
-<div class="block">Removes the listener from listeners list</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">removeMemoryListener</span><wbr><span class="parameters">(<a href="MemoryListener.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryListener</a>&nbsp;listener)</span></div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="MemoryContext.html#removeMemoryListener(net.emustudio.emulib.plugin.memory.MemoryListener)">MemoryContext</a></code></span></div>
+<div class="block">Removes a listener of changes.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="MemoryContext.html#removeMemoryListener(net.emustudio.emulib.plugin.memory.MemoryContext.MemoryListener)">removeMemoryListener</a></code>&nbsp;in interface&nbsp;<code><a href="MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a>&lt;<a href="#type-param-CellType" title="type parameter in AbstractMemoryContext">CellType</a>&gt;</code></dd>
+<dd><code><a href="MemoryContext.html#removeMemoryListener(net.emustudio.emulib.plugin.memory.MemoryListener)">removeMemoryListener</a></code>&nbsp;in interface&nbsp;<code><a href="MemoryContext.html" title="interface in net.emustudio.emulib.plugin.memory">MemoryContext</a>&lt;<a href="#type-param-C" title="type parameter in AbstractMemoryContext">C</a>&gt;</code></dd>
 <dt>Parameters:</dt>
-<dd><code>listener</code> - listener object</dd>
+<dd><code>listener</code> - listener; nothing happens if it is not added</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="notifyMemoryContentChanged(int,int)">
-<h3>notifyMemoryContentChanged</h3>
+<section class="detail" id="notifyMemoryChanged(int,int)">
+<h3>notifyMemoryChanged</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">notifyMemoryContentChanged</span><wbr><span class="parameters">(int&nbsp;fromLocation,
- int&nbsp;toLocation)</span></div>
-<div class="block">Notify all listeners that memory content has changed at given positions.
-<p>
-This method should be called by a memory context, whenever a <code>write()</code> is invoked.</div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">notifyMemoryChanged</span><wbr><span class="parameters">(int&nbsp;from,
+ int&nbsp;to)</span></div>
+<div class="block">Calls listeners. The memory must call it after every write and after every switch of a bank. It must not hold a lock
+which a listener could wait for.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>fromLocation</code> - from location</dd>
-<dd><code>toLocation</code> - to location</dd>
+<dd><code>from</code> - address of the first changed cell</dd>
+<dd><code>to</code> - address of the last changed cell</dd>
 </dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="notifyMemoryContentChanged(int)">
-<h3>notifyMemoryContentChanged</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">notifyMemoryContentChanged</span><wbr><span class="parameters">(int&nbsp;location)</span></div>
-<div class="block">Notify all listeners that memory content has changed at given positions.
-<p>
-This method should be called by a memory context, whenever a <code>write()</code> is invoked.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>location</code> - memory location</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="notifyMemorySizeChanged()">
-<h3>notifyMemorySizeChanged</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">notifyMemorySizeChanged</span>()</div>
-<div class="block">Notify listeners that memory size has changed.</div>
 </div>
 </section>
 </li>

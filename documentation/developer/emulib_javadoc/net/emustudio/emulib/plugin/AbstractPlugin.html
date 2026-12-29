@@ -58,19 +58,19 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
-<li><a href="#pluginID" tabindex="0">pluginID</a></li>
+<li><a href="#pluginId" tabindex="0">pluginId</a></li>
 <li><a href="#applicationApi" tabindex="0">applicationApi</a></li>
 <li><a href="#settings" tabindex="0">settings</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(long,net.emustudio.emulib.application.ApplicationApi,net.emustudio.emulib.application.settings.PluginSettings)" tabindex="0">AbstractPlugin(long, ApplicationApi, PluginSettings)</a></li>
+<li><a href="#%3Cinit%3E(long,net.emustudio.emulib.application.ApplicationApi,net.emustudio.emulib.application.PluginSettings)" tabindex="0">AbstractPlugin(long, ApplicationApi, PluginSettings)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#getPluginDescriptor()" tabindex="0">getPluginDescriptor()</a></li>
+<li><a href="#getDescriptor()" tabindex="0">getDescriptor()</a></li>
 </ol>
 </li>
 </ol>
@@ -97,7 +97,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name type-name-label">AbstractPlugin</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="Plugin.html" title="interface in net.emustudio.emulib.plugin">Plugin</a></span></div>
-<div class="block">Base class of every plugin root class. Holds the three constructor arguments every plugin receives.</div>
+<div class="block">Base class of the main class of a plugin. It keeps the arguments of the constructor and reads the descriptor.</div>
 </div>
 </section>
 <section class="summary">
@@ -113,13 +113,19 @@ implements <a href="Plugin.html" title="interface in net.emustudio.emulib.plugin
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>protected final <a href="../application/ApplicationApi.html" title="interface in net.emustudio.emulib.application">ApplicationApi</a></code></div>
 <div class="col-second even-row-color"><code><a href="#applicationApi" class="member-name-link">applicationApi</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Services of emuStudio.</div>
+</div>
 <div class="col-first odd-row-color"><code>protected final long</code></div>
-<div class="col-second odd-row-color"><code><a href="#pluginID" class="member-name-link">pluginID</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code>protected final <a href="../application/settings/PluginSettings.html" title="interface in net.emustudio.emulib.application.settings">PluginSettings</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#pluginId" class="member-name-link">pluginId</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">ID which emuStudio assigned to this plugin.</div>
+</div>
+<div class="col-first even-row-color"><code>protected final <a href="../application/PluginSettings.html" title="interface in net.emustudio.emulib.application">PluginSettings</a></code></div>
 <div class="col-second even-row-color"><code><a href="#settings" class="member-name-link">settings</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Settings of this plugin.</div>
+</div>
 </div>
 </section>
 </li>
@@ -128,14 +134,16 @@ implements <a href="Plugin.html" title="interface in net.emustudio.emulib.plugin
 <section class="constructor-summary" id="constructor-summary">
 <h2>Constructor Summary</h2>
 <div class="caption"><span>Constructors</span></div>
-<div class="summary-table two-column-summary">
-<div class="table-header col-first">Constructor</div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier</div>
+<div class="table-header col-second">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(long,net.emustudio.emulib.application.ApplicationApi,net.emustudio.emulib.application.settings.PluginSettings)" class="member-name-link">AbstractPlugin</a><wbr>(long&nbsp;pluginID,
+<div class="col-first even-row-color"><code>protected </code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(long,net.emustudio.emulib.application.ApplicationApi,net.emustudio.emulib.application.PluginSettings)" class="member-name-link">AbstractPlugin</a><wbr>(long&nbsp;pluginId,
  <a href="../application/ApplicationApi.html" title="interface in net.emustudio.emulib.application">ApplicationApi</a>&nbsp;applicationApi,
- <a href="../application/settings/PluginSettings.html" title="interface in net.emustudio.emulib.application.settings">PluginSettings</a>&nbsp;settings)</code></div>
+ <a href="../application/PluginSettings.html" title="interface in net.emustudio.emulib.application">PluginSettings</a>&nbsp;settings)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates new plugin instance.</div>
+<div class="block">Creates the plugin.</div>
 </div>
 </div>
 </section>
@@ -151,10 +159,10 @@ implements <a href="Plugin.html" title="interface in net.emustudio.emulib.plugin
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPluginDescriptor()" class="member-name-link">getPluginDescriptor</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDescriptor()" class="member-name-link">getDescriptor</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the descriptor declared by this plugin's root class.</div>
+<div class="block">Returns the descriptor of this plugin.</div>
 </div>
 </div>
 </div>
@@ -164,7 +172,7 @@ implements <a href="Plugin.html" title="interface in net.emustudio.emulib.plugin
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.emustudio.emulib.plugin.Plugin">Methods inherited from interface&nbsp;<a href="Plugin.html#method-summary" title="interface in net.emustudio.emulib.plugin">Plugin</a></h3>
-<code><a href="Plugin.html#destroy()" title="destroy()">destroy</a>, <a href="Plugin.html#initialize()" title="initialize()">initialize</a>, <a href="Plugin.html#isAutomationSupported()" title="isAutomationSupported()">isAutomationSupported</a>, <a href="Plugin.html#isShowSettingsSupported()" title="isShowSettingsSupported()">isShowSettingsSupported</a>, <a href="Plugin.html#reset()" title="reset()">reset</a>, <a href="Plugin.html#showSettings(javax.swing.JFrame)" title="showSettings(JFrame)">showSettings</a>, <a href="Plugin.html#startAutomation()" title="startAutomation()">startAutomation</a>, <a href="Plugin.html#stopAutomation()" title="stopAutomation()">stopAutomation</a></code></div>
+<code><a href="Plugin.html#destroy()" title="destroy()">destroy</a>, <a href="Plugin.html#initialize()" title="initialize()">initialize</a>, <a href="Plugin.html#isAutomationSupported()" title="isAutomationSupported()">isAutomationSupported</a>, <a href="Plugin.html#reset()" title="reset()">reset</a></code></div>
 </section>
 </li>
 </ul>
@@ -177,10 +185,11 @@ implements <a href="Plugin.html" title="interface in net.emustudio.emulib.plugin
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="pluginID">
-<h3>pluginID</h3>
+<section class="detail" id="pluginId">
+<h3>pluginId</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">pluginID</span></div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">pluginId</span></div>
+<div class="block">ID which emuStudio assigned to this plugin.</div>
 </div>
 </section>
 </li>
@@ -189,6 +198,7 @@ implements <a href="Plugin.html" title="interface in net.emustudio.emulib.plugin
 <h3>applicationApi</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="../application/ApplicationApi.html" title="interface in net.emustudio.emulib.application">ApplicationApi</a></span>&nbsp;<span class="element-name">applicationApi</span></div>
+<div class="block">Services of emuStudio.</div>
 </div>
 </section>
 </li>
@@ -196,7 +206,8 @@ implements <a href="Plugin.html" title="interface in net.emustudio.emulib.plugin
 <section class="detail" id="settings">
 <h3>settings</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="../application/settings/PluginSettings.html" title="interface in net.emustudio.emulib.application.settings">PluginSettings</a></span>&nbsp;<span class="element-name">settings</span></div>
+<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="../application/PluginSettings.html" title="interface in net.emustudio.emulib.application">PluginSettings</a></span>&nbsp;<span class="element-name">settings</span></div>
+<div class="block">Settings of this plugin.</div>
 </div>
 </section>
 </li>
@@ -209,18 +220,18 @@ implements <a href="Plugin.html" title="interface in net.emustudio.emulib.plugin
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(long,net.emustudio.emulib.application.ApplicationApi,net.emustudio.emulib.application.settings.PluginSettings)">
+<section class="detail" id="&lt;init&gt;(long,net.emustudio.emulib.application.ApplicationApi,net.emustudio.emulib.application.PluginSettings)">
 <h3>AbstractPlugin</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">AbstractPlugin</span><wbr><span class="parameters">(long&nbsp;pluginID,
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name">AbstractPlugin</span><wbr><span class="parameters">(long&nbsp;pluginId,
  <a href="../application/ApplicationApi.html" title="interface in net.emustudio.emulib.application">ApplicationApi</a>&nbsp;applicationApi,
- <a href="../application/settings/PluginSettings.html" title="interface in net.emustudio.emulib.application.settings">PluginSettings</a>&nbsp;settings)</span></div>
-<div class="block">Creates new plugin instance.</div>
+ <a href="../application/PluginSettings.html" title="interface in net.emustudio.emulib.application">PluginSettings</a>&nbsp;settings)</span></div>
+<div class="block">Creates the plugin.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>pluginID</code> - plugin ID</dd>
-<dd><code>applicationApi</code> - emuStudio API</dd>
-<dd><code>settings</code> - plugin custom settings</dd>
+<dd><code>pluginId</code> - ID of the plugin</dd>
+<dd><code>applicationApi</code> - services of emuStudio</dd>
+<dd><code>settings</code> - settings of the plugin</dd>
 </dl>
 </div>
 </section>
@@ -234,17 +245,18 @@ implements <a href="Plugin.html" title="interface in net.emustudio.emulib.plugin
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="getPluginDescriptor()">
-<h3>getPluginDescriptor</h3>
+<section class="detail" id="getDescriptor()">
+<h3>getDescriptor</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></span>&nbsp;<span class="element-name">getPluginDescriptor</span>()</div>
-<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="Plugin.html#getPluginDescriptor()">Plugin</a></code></span></div>
-<div class="block">Returns the descriptor declared by this plugin's root class.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PluginDescriptor.html" title="class in net.emustudio.emulib.plugin">PluginDescriptor</a></span>&nbsp;<span class="element-name">getDescriptor</span>()</div>
+<div class="block">Returns the descriptor of this plugin.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="Plugin.html#getPluginDescriptor()">getPluginDescriptor</a></code>&nbsp;in interface&nbsp;<code><a href="Plugin.html" title="interface in net.emustudio.emulib.plugin">Plugin</a></code></dd>
+<dd><code><a href="Plugin.html#getDescriptor()">getDescriptor</a></code>&nbsp;in interface&nbsp;<code><a href="Plugin.html" title="interface in net.emustudio.emulib.plugin">Plugin</a></code></dd>
 <dt>Returns:</dt>
-<dd>the plugin descriptor</dd>
+<dd>descriptor, always the same</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the descriptor is missing or invalid</dd>
 <dt>See Also:</dt>
 <dd>
 <ul class="tag-list-long">

@@ -10,16 +10,17 @@ permalink: /zxspectrum/as-z80
 
 # Assembler "as-z80"
 
-The Z80 assembler (`as-z80`) turns Z80 source code into machine code for the virtual Spectrum. It can load the program
-straight into RAM or write a TAP or TZX tape that the Spectrum loads like a real cassette. This page covers:
+The Z80 assembler (`as-z80`) turns Z80 source code into machine code for the virtual Spectrum. You can load the program
+straight into RAM, or write a TAP or TZX tape that the Spectrum loads like a real cassette. This page covers:
 
 - running a program from the editor;
 - compiling from the command line;
 - loading a program from tape and building multi-block tapes;
-- Spectrum memory, ports, and ROM routines in assembly.
+- Spectrum memory, ports, and ROM routines in assembly;
+- the settings of tapes.
 
 All Spectrum models share this assembler with the [MITS Altair8800]({{ site.baseurl }}/altair8800/as-z80). The Altair
-page holds the full reference for syntax, expressions, directives, macros, and
+page has the full reference for syntax, expressions, directives, macros, and
 [output formats]({{ site.baseurl }}/altair8800/as-z80#output-files).
 
 ## Original manuals
@@ -29,8 +30,8 @@ page holds the full reference for syntax, expressions, directives, macros, and
 
 ## Run a program from the editor
 
-The quickest way to test code is to compile it in the editor and run it from RAM. This program turns the border red
-and stops.
+The quickest way to test code is to compile it in the editor and start it directly in RAM. This program turns the border
+red and stops:
 
 ```asm
     ORG 8000h
@@ -42,17 +43,38 @@ finished:
     JR finished
 ```
 
-1. [Open a Spectrum computer]({{ site.baseurl }}/zxspectrum/models#choose-rom-files-in-the-computer-editor) with its
-   ROM set, for example **Sinclair ZX Spectrum 48K Issue 3**.
-2. In the editor, create `border.asm` with the program above.
-3. Click **Save & Compile source file**. The output pane reports **Compiled** and the entry point `0x8000`.
-4. Click **Load to memory**. emuStudio writes the bytes at `8000h` and sets the CPU to start there.
-5. In **Emulator → Peripheral devices**, select **Spectrum ULA** and click **Show device…**.
-6. Click **Run**. The border turns red.
+1. Open a Spectrum computer, for example **Sinclair ZX Spectrum 48K Issue 3**.
+2. In the **Source code editor** tab, create the file `border.asm` with the program above.
+3. Click **Save & Compile source file**. The status shows **Compiled to border.hex**, and the output ends with
+   `Program starts at 0x8000`.
+4. Click **Load to memory**. The output shows `Loaded to memory. The next reset starts the program at 0x8000.`
+5. In the **Emulator** tab, select **ZX Spectrum ULA** in **Peripheral devices** and click **Show device...**.
+6. Click **Reset emulation**, then **Run emulation**. The border turns red, and the CPU stops at `HALT`.
 
-{: .note }
-The program starts without the ROM start-up, so interrupts are off and the BASIC system variables are not set. To
-call ROM routines that use them, or to return to BASIC, [load the program from tape](#load-an-assembled-program-from-tape).
+{: .warning }
+Do not skip the reset. Without it, the CPU starts in the ROM, which clears RAM and erases your program.
+
+The program starts without BASIC: interrupts are disabled and the system variables are not set. Programs that need BASIC
+or the ROM routines can start in one of two ways:
+
+- **From BASIC in the same session**, described in the next section. It is quicker when you change the program often.
+- **From tape**, described in [Load an assembled program from tape](#load-an-assembled-program-from-tape). It works like on
+  a real Spectrum.
+
+### Start the program from BASIC
+
+1. Open the computer and the **ZX Spectrum ULA** window. Click **Run emulation** and wait for the message
+   `© 1982 Sinclair Research Ltd`.
+2. In the **Source code editor** tab, compile the program and click **Load to memory**. The emulation pauses.
+3. In the **Emulator** tab, click **Run emulation**, without a reset. BASIC continues.
+4. In the display, enter `RANDOMIZE USR 32768`: press <kbd>T</kbd>, <kbd>Shift</kbd>+<kbd>Ctrl</kbd>, then <kbd>L</kbd>,
+   type `32768`, and press <kbd>Enter</kbd>. The program starts at `8000h`.
+
+A program that ends with `RET` returns to BASIC, which reports `0 OK`. Then you can change the source and repeat steps 2–4.
+
+{: .tip }
+<kbd>Shift</kbd>+<kbd>Ctrl</kbd> presses CAPS SHIFT and SYMBOL SHIFT together, which switches the 48K editor to
+extended mode. The next key then types the keyword printed above it, such as `CODE` on <kbd>I</kbd>.
 
 <span id="compile-from-the-command-line"></span>
 
@@ -93,28 +115,22 @@ routines and return to the BASIC prompt. This version of `border.asm` ends with 
     RET
 ```
 
-1. Build `border.tap` with the [command line](#command-line), or choose `tap` beside **Save & Compile source file**
-   and compile. The tape holds one CODE block named `border` that loads at `8000h`. Do not click **Load to memory**.
-2. If you clicked **Load to memory** earlier in this session, close emuStudio, then
-   [open the Spectrum again]({{ site.baseurl }}/application/opening-computer).
-3. Show the **Spectrum ULA** display and click **Run**. Wait for the `© 1982 Sinclair Research Ltd` message.
-4. In the [Tape Player]({{ site.baseurl }}/zxspectrum/audiotape-player#load-a-tape), select `border.tap` and click
-   **Load**.
-5. Click the Spectrum display and enter `CLEAR 32767`: press <kbd>X</kbd>, type `32767`, and press <kbd>Enter</kbd>.
-   BASIC reports `0 OK`.
-6. Enter `LOAD "" CODE`: press <kbd>J</kbd>, <kbd>Ctrl</kbd>+<kbd>P</kbd> twice, <kbd>Shift</kbd>+<kbd>Ctrl</kbd>,
-   then <kbd>I</kbd> and <kbd>Enter</kbd>.
-7. In the Tape Player, click **Play**. The Spectrum shows `Bytes: border` and then `0 OK`.
-8. Enter `RANDOMIZE USR 32768`: press <kbd>T</kbd>, <kbd>Shift</kbd>+<kbd>Ctrl</kbd>, then <kbd>L</kbd>, type
+1. Build `border.tap` with the [command line](#command-line), or choose `tap` in the list beside **Save & Compile source
+   file** and compile. The tape has one `CODE` file named `border` that loads at `8000h`. Do not click **Load to memory**.
+2. Open the **ZX Spectrum ULA** and **Audio tape player** windows and click **Run emulation**. Wait for the message
+   `© 1982 Sinclair Research Ltd`.
+3. In the [tape player]({{ site.baseurl }}/zxspectrum/audiotape-player#load-a-tape), choose the directory with `border.tap`, select the
+   tape, and click **Load**.
+4. In the display, enter `CLEAR 32767`: press <kbd>X</kbd>, type `32767`, and press <kbd>Enter</kbd>. BASIC reports `0 OK`.
+5. Enter `LOAD "" CODE`: press <kbd>J</kbd>, <kbd>"</kbd> twice, <kbd>Shift</kbd>+<kbd>Ctrl</kbd>, then <kbd>I</kbd> and
+   <kbd>Enter</kbd>.
+6. In the tape player, click **Play**. The Spectrum shows `Bytes: border` and then `0 OK`.
+7. Enter `RANDOMIZE USR 32768`: press <kbd>T</kbd>, <kbd>Shift</kbd>+<kbd>Ctrl</kbd>, then <kbd>L</kbd>, type
    `32768`, and press <kbd>Enter</kbd>. The border turns red and BASIC reports `0 OK`.
 
 {: .note }
-**Load to memory** makes `8000h` the CPU start address, so **Reset** restarts at `8000h` instead of in the ROM.
-Opening the computer again restores the normal start.
-
-{: .tip }
-<kbd>Shift</kbd>+<kbd>Ctrl</kbd> presses CAPS SHIFT and SYMBOL SHIFT together, which switches the 48K editor to
-extended mode. The next key then types the keyword printed above it, such as `CODE` on <kbd>I</kbd>.
+After **Load to memory**, every reset starts at the address of the program instead of the ROM. To start BASIC again, close
+emuStudio and open the computer.
 
 ### Put several blocks on one tape
 
@@ -140,9 +156,9 @@ picture:
 
 1. Compile `stripes.asm` with the default `hex` format. The assembler writes `stripes.hex` and `stripes.tap`.
    `EMPTY` clears the tape first, so each compilation rebuilds it.
-2. Start the Spectrum and load `stripes.tap` in the Tape Player, as in steps 2–4 above.
-3. Enter the commands on one line, separated by <kbd>Ctrl</kbd>+<kbd>Z</kbd> (`:`), so the ROM waits for the next
-   block while the tape plays:
+2. Start the Spectrum and load `stripes.tap` in the tape player, as in steps 2–3 above.
+3. Enter these commands on one line. The keyword `CLEAR` is on <kbd>X</kbd>, and the colon is on your keyboard or on
+   <kbd>Ctrl</kbd>+<kbd>Z</kbd>. One line lets the ROM wait for the next block while the tape plays:
 
    ```
    CLEAR 32767: LOAD "" CODE: LOAD "" CODE: RANDOMIZE USR 32768
@@ -155,10 +171,8 @@ picture:
 The whole-program output and the `SAVE` destinations must have different filenames. Compiling `stripes.asm` with the
 `tap` format fails, because the output would also be `stripes.tap`.
 
-[Save part of a program]({{ site.baseurl }}/altair8800/as-z80#save-part-of-a-program) lists the BASIC, NUMBERS,
-CHARS, and HEADLESS block types. To set the tape name or TZX timings of the whole-program output, choose
-**Project → Compiler settings…**; [Output files]({{ site.baseurl }}/altair8800/as-z80#output-files) explains the
-options.
+[Save part of a program]({{ site.baseurl }}/altair8800/as-z80#save-part-of-a-program) lists the other types of blocks: BASIC, NUMBERS,
+CHARS, and HEADLESS.
 
 ## Language
 
@@ -222,7 +236,7 @@ wait_space:
 | Port | Device | Use |
 |---|---|---|
 | `FEh` | [ULA]({{ site.baseurl }}/zxspectrum/zxspectrum-ula#port-0xfe) | Border, beeper, MIC output, keyboard and EAR input |
-| `7FFDh`, `1FFDh` | [Spectrum Bus]({{ site.baseurl }}/zxspectrum/zxspectrum-bus#io-port-dispatch) | Memory paging on the 128K models |
+| `7FFDh`, `1FFDh` | [ZX Spectrum bus]({{ site.baseurl }}/zxspectrum/zxspectrum-bus#io-port-dispatch) | Memory paging on the 128K models |
 | `FFFDh`, `BFFDh` | [AY-3-8910]({{ site.baseurl }}/zxspectrum/audio-ay3_8910-chip) | Sound chip register select and data |
 | `1Fh` | [Kempston]({{ site.baseurl }}/zxspectrum/kempston-joystick) | Joystick input |
 
@@ -261,7 +275,7 @@ On the 128K models, these addresses are valid while the 48 BASIC ROM is paged in
 ### Make a beeper tone
 
 The speaker follows the EAR bit (bit 4) of port `FEh`. Toggling it in a timed loop plays a tone. This example plays
-about 335 Hz for about 0.75 seconds; compile it in the editor and click **Run**.
+about 335 Hz for about 0.75 seconds. [Run it from the editor](#run-a-program-from-the-editor).
 
 {:.code-example}
 ```
@@ -303,3 +317,43 @@ finished:
 A longer delay gives a lower note. The bundled
 [Twinkle Twinkle Little Star]({{ site.baseurl }}/zxspectrum/software#twinklebeeperasm) example plays a melody the same
 way, and the [Beeper]({{ site.baseurl }}/zxspectrum/zxspectrum-ula#beeper) section explains the EAR and MIC levels.
+
+## Configuration
+
+The settings of the assembler change the tapes that it writes: the name of the program and the timing of TZX blocks. They do
+not change the machine code. To change them, choose **Emulation → Settings...** and select **Zilog Z80 Assembler**. The changes
+take effect when you open the computer next time.
+
+![Settings of the Zilog Z80 Assembler, with the program name and the timing of TZX tapes]({{ site.baseurl }}/assets/zxspectrum/as-z80-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Zilog Z80 Assembler** under **Compiler**. |
+| <span class="circle">2</span> | **Save**. Save the settings to the computer configuration file. |
+
+The defaults are the timings of the ROM, so `LOAD` reads the tape. With **Use custom TZX timing (turbo blocks)**, the
+assembler uses the pulse lengths below it, and the program needs its own loader. The same settings are in the
+`[COMPILER.settings]` table of the computer configuration file:
+
+|---
+|Name | Default value | Valid values | Description
+|-|-|-|-
+|`tape_name` | `""` | Text | Name of the program on the tape, up to 10 characters. If empty, it is the name of the output file.
+|`tzx_pause_ms` | `1000` | 0–65535 | Pause after a TZX block in milliseconds
+|`tzx_turbo` | `false` | `true`, `false` | Use the custom timing below
+|`tzx_pilot_pulse` | `2168` | 1–65535 | Length of a pilot pulse in T-states
+|`tzx_pilot_pulses` | `3223` | 0–65535 | Number of pilot pulses
+|`tzx_sync1_pulse`, `tzx_sync2_pulse` | `667`, `735` | 1–65535 | Lengths of the two sync pulses
+|`tzx_zero_pulse`, `tzx_one_pulse` | `855`, `1710` | 1–65535 | Lengths of the pulses of bits 0 and 1
+|`tzx_tone_pulse` | `2168` | 1–65535 | Length of a pulse of the tone before data
+|`tzx_tone_pulses` | `0` | 0–65535 | Number of pulses of the tone before data; 0 means no tone
+|---
+
+For example, these settings name the program `GAME` and shorten the pause between blocks:
+
+```toml
+[COMPILER.settings]
+tape_name = "GAME"
+tzx_pause_ms = 500
+```

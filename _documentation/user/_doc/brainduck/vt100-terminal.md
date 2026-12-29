@@ -10,29 +10,25 @@ permalink: /brainduck/terminal
 
 # Device `vt100-terminal` {#terminal-vt100-terminal}
 
-The VT100 terminal provides keyboard input and screen output. It supports ANSI escape
-sequences and can read input and write output through host files in headless mode.
+Use the VT100 terminal to read the output of a brainfuck program and to type its input. Programs can also send control
+sequences to change colors, move the cursor, and clear the screen.
 
-DEC introduced the VT100 terminal in 1978. Its cursor movement, screen controls and other functions use ASCII control
-sequences, many of which are also supported by modern terminals.
+This page first shows the window and the keyboard. It then lists the control codes and sequences that a program can send,
+and describes the settings. DEC introduced the original VT100 in 1978, and modern terminals still use many of its sequences.
 
 ![VT100-terminal]({{ site.baseurl }}/assets/brainduck/DEC_VT100_terminal.jpg)
 (Author: Jason Scott – Flickr: IMG_9976, CC BY 2.0, [available here][vt100-image]{:target="_blank"})
 
-VT100-terminal plugin for emuStudio implements a substantial portion of the VT100/ANSI escape-sequence set, following the
-[DEC ANSI parser model][dec-parser]{:target="_blank"}. Supported features include:
+The plugin implements a large part of the VT100 and ANSI control sequences, following the
+[DEC ANSI parser model][dec-parser]{:target="_blank"}:
 
-- Full VT100/ANSI state-machine parser for escape sequences
-- 256 indexed foreground and background colors, including 8 standard and 8 bright ANSI colors
-- Text attributes: bold, dim/faint, italic, underline, blink, inverse, hidden, strikethrough
-- Cursor movement (up, down, forward, backward, absolute positioning)
-- Erase operations (display, line, character)
-- Insert/delete operations (lines and characters)
-- Save/restore cursor position (including graphic rendition)
-- Scroll up/down with configurable scrolling region (DECSTBM)
-- Configurable display size (columns × rows)
-- Keyboard input; binary codes can be entered with special dialog
-- Automation support (file-based I/O for headless mode)
+- Cursor movement and absolute positioning
+- Erasing, inserting, and deleting of characters and lines
+- Scrolling, with a configurable scrolling region
+- Text styles: bold, dim, italic, underline, blink, inverse, hidden, and strikethrough
+- 256 foreground and background colors
+- Configurable number of columns and rows
+- Input and output through the console or files in [automation]({{ site.baseurl }}/brainduck/automation)
 
 <span id="original-manual"></span>
 
@@ -44,68 +40,87 @@ VT100-terminal plugin for emuStudio implements a substantial portion of the VT10
 
 ## VT100 Window
 
-On the **Emulator** tab, double-click `vt100-terminal` in the device list.
+To open the window, select **VT100 terminal** in **Peripheral devices** on the **Emulator** tab and click **Show
+device...**. The following image shows the bundled tic-tac-toe game, which waits for your move.
 
-![VT100-terminal window]({{ site.baseurl }}/assets/brainduck/vt100-terminal.png){: style="max-width: 900px; width: 100%; height: auto;" }
-
-{: .list .control-list .screenshot-controls}
-| Mark | Explanation |
-|:--:|:--|
-| <span class="circle">1</span> | **Terminal display**. Read the virtual computer’s output and type input when prompted. |
-| <span class="circle">2</span> | **Input indicator**. A red indicator means the virtual computer is waiting for input. |
-| <span class="circle">3</span> | **ASCII input**. Enter space-separated byte values instead of typing characters. |
-
-Each `.` (dot) instruction sends a byte from the BrainDuck CPU to the terminal for display.
-
-Input cannot be entered anytime. In brainfuck, the input is requested through `,` instruction. Only when CPU
-encounters `,` (comma) instruction, the user is asked to enter input. This situation is marked with a red icon in the
-bottom-left corner:
-
-![Input is enabled in VT100-terminal window]({{ site.baseurl }}/assets/brainduck/vt100-terminal-input.png){: style="max-width: 900px; width: 100%; height: auto;" }
+<figure class="guide-screenshot" style="--screenshot-width: 900px">
+  <img src="{{ site.baseurl }}/assets/brainduck/vt100-terminal-input.png" alt="VT100 terminal window with a tic-tac-toe board, the cursor behind the prompt, and the green lamp Waiting for input">
+  <span class="circle" style="left: 50%; top: 48%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 14.5%; top: 97.3%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 94%; top: 97.3%;" aria-hidden="true">3</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Terminal display**. Read the virtual computer’s output and type input when prompted. |
-| <span class="circle">2</span> | **Input indicator**. A red indicator means the virtual computer is waiting for input. |
-| <span class="circle">3</span> | **Input by ASCII code**. Open a dialog to enter space-separated byte values. |
+| <span class="circle">1</span> | **Screen**. Read the output of the program. Click here before you type. The block is the cursor, where the next character appears. |
+| <span class="circle">2</span> | **Waiting for input**. The lamp is green while the program waits for a key, and dark otherwise. |
+| <span class="circle">3</span> | **Clear screen**. Clears the screen. The waiting input and the output file do not change. |
 
-While its window is visible, the display repaints at approximately 60 Hz with double-buffering to avoid flicker.
-A block cursor tracks the current write position.
+When you **Reset** the computer, the terminal clears the screen and discards the keys that the program has not read.
+
+<span id="keyboard"></span>
+
+## Type the input
+
+A program reads one byte with each `,` instruction. To supply it:
+
+1. Run the program and wait until **Waiting for input** turns green.
+2. Click the screen and type a character. The program continues.
+3. If the program reads a whole line, press <kbd>Enter</kbd> at its end.
+4. If the program reads until the end of input, press <kbd>Ctrl</kbd>+<kbd>D</kbd>. From now on, each `,` stores 0. To type
+   again, reset the computer.
+
+You can also type ahead: the terminal keeps the keys until the program reads them.
+
+{: .note}
+The terminal does not show the keys you type. A character appears only if the program prints it.
+
+The following table lists the keys that send control codes:
+
+| Key | Byte |
+| --- | --- |
+| <kbd>Enter</kbd> | `0Ah` (line feed), or `0Dh` (carriage return) if you change the [setting](#configuration) `enter_key` |
+| <kbd>Backspace</kbd> | `08h` |
+| <kbd>Tab</kbd> | `09h` |
+| <kbd>Esc</kbd> | `1Bh` |
+| <kbd>Delete</kbd> | `7Fh` |
+| <kbd>Ctrl</kbd>+<kbd>A</kbd> … <kbd>Ctrl</kbd>+<kbd>Z</kbd> | `01h` … `1Ah`, except <kbd>Ctrl</kbd>+<kbd>D</kbd>, which ends the input |
+| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | `00h` |
+
+The terminal ignores characters with a code above `FFh`. To send arbitrary bytes, read them from an
+[input file](#configuration).
 
 ## Display
 
-The plugin defaults to **80 columns × 24 rows**; the bundled BrainDuck computer configuration sets **130 × 50**. Both dimensions
-are configurable in settings. The display manages a character buffer
-(video memory) and a parallel attribute buffer of the same size. Each cell carries its own video attribute
-(foreground color, background color, and style flags).
+The bundled BrainDuck computer has a screen of 130 columns and 50 rows. You can change the size in the
+[settings](#configuration).
 
-The display supports scrolling — it rolls up when the cursor moves past the bottom row, and rolls down on reverse index
-at the top row.
+The terminal displays characters with codes `20h`–`7Eh`. After the last column, the next character continues on the next
+row. When the cursor moves below the last row, the screen scrolls up.
 
 ## Control codes
 
-The following table shows C0 control codes handled by the terminal:
+A program controls the terminal with single-byte codes and with longer sequences. This section lists the single-byte codes;
+the next two sections describe the sequences.
+
+### C0 control codes
 
 |---
 | Code | ASCII mnemonic | Function
 |-|-|-
-| `0x05` | `ENQ` | Sends answerback message
-| `0x07` | `BEL` | Bell (no audible beep yet)
-| `0x08` | `BS`  | Backspace — moves cursor one position to the left
-| `0x09` | `HT`  | Horizontal tabulation — moves cursor forward by 4 positions
-| `0x0A` | `LF`  | Line feed — moves cursor down one row and performs carriage return
-| `0x0B` | `VT`  | Vertical tabulation — same as line feed
-| `0x0C` | `FF`  | Form feed — same as line feed
-| `0x0D` | `CR`  | Carriage return — moves cursor to the beginning of current line
-| `0x0E` | `SO`  | Shift out (Lock shift G1) — recognized but no action
-| `0x0F` | `SI`  | Shift in (Lock shift G0) — recognized but no action
-| `0x11` | `DC1` | Device control 1 (XON) — recognized but no action
-| `0x13` | `DC3` | Device control 3 (XOFF) — recognized but no action
-| `0x18` | `CAN` | Cancel — aborts current escape sequence
-| `0x1A` | `SUB` | Substitute — aborts current escape sequence, displays `¿`
-| `0x1B` | `ESC` | Escape — begins an escape sequence
+| `0x08` | `BS`  | Backspace: moves the cursor one column to the left
+| `0x09` | `HT`  | Horizontal tab: moves the cursor to the next tab stop. Initially, there is a stop every 8 columns.
+| `0x0A` | `LF`  | Line feed: moves the cursor to the first column of the next row
+| `0x0B` | `VT`  | Vertical tab: same as line feed
+| `0x0C` | `FF`  | Form feed: same as line feed
+| `0x0D` | `CR`  | Carriage return: moves the cursor to the first column
+| `0x18` | `CAN` | Cancel: ends the current sequence without executing it
+| `0x1A` | `SUB` | Substitute: ends the current sequence and displays `¿`
+| `0x1B` | `ESC` | Escape: starts an escape sequence
 |---
+
+The terminal ignores the other codes below `0x20`, including the bell (`BEL`).
 
 ### C1 control codes (8-bit)
 
@@ -114,10 +129,8 @@ The following table shows C0 control codes handled by the terminal:
 |-|-|-
 | `0x84` | IND  | Index — moves cursor down, scrolls if at bottom
 | `0x85` | NEL  | Next line — moves cursor down (scrolls if needed) and performs carriage return
-| `0x88` | HTS  | Horizontal tab set
+| `0x88` | HTS  | Horizontal tab set — sets a tab stop at the cursor column
 | `0x8D` | RI   | Reverse index — moves cursor up, scrolls down if at top
-| `0x8E` | SS2  | Single shift 2 — recognized; character-set switching is not implemented
-| `0x8F` | SS3  | Single shift 3 — recognized; character-set switching is not implemented
 | `0x90` | DCS  | Begins a device control string; the payload is parsed but has no effect
 | `0x98` | SOS  | Begins a start-of-string payload, which is ignored
 | `0x9B` | CSI  | Begins a control sequence (equivalent to `ESC [`)
@@ -137,11 +150,10 @@ The following escape sequences are recognized (triggered by `ESC` followed by a 
 | `ESC D` | IND (Index) | Moves cursor down one row; scrolls display up if at bottom row
 | `ESC M` | RI (Reverse Index) | Moves cursor up one row; scrolls display down if at top row
 | `ESC E` | NEL (Next Line) | Moves cursor down (scrolls if needed) and performs carriage return
+| `ESC H` | HTS (Horizontal Tab Set) | Sets a tab stop at the cursor column
 | `ESC 7` | DECSC (Save Cursor) | Saves current cursor position and graphic rendition
 | `ESC 8` | DECRC (Restore Cursor) | Restores previously saved cursor position and graphic rendition
 |---
-
-**Reset emulation** clears the screen and discards any pending escape sequence.
 
 ## CSI (Control Sequence Introducer) sequences
 
@@ -162,6 +174,17 @@ semicolons, and a final character that identifies the function.
 |---
 
 CUP and HVP count rows and columns from 1. An omitted or zero row or column defaults to 1.
+
+### Tab stops
+
+|---
+| Sequence | Name | Function
+|-|-|-
+| `CSI 0 g` | TBC (Tab Clear) | Clears the tab stop at the cursor column
+| `CSI 3 g` | TBC | Clears all tab stops
+|---
+
+To set a tab stop, use `ESC H`.
 
 ### Erase operations
 
@@ -188,6 +211,8 @@ CUP and HVP count rows and columns from 1. An omitted or zero row or column defa
 | `CSI n P` | DCH (Delete Character) | Deletes `n` characters at cursor position (default 1); characters to the right shift left
 |---
 
+IL and DL work inside the [scrolling region](#scrolling-region). They do nothing when the cursor is outside it.
+
 ### Scrolling region
 
 |---
@@ -208,7 +233,7 @@ semicolons, and terminated by `m`. Multiple parameters can be combined in a sing
 | Code | Function | Reset code
 |-|-|-
 | `0`  | Reset all attributes to default | —
-| `1`  | Bold (also maps standard foreground color to its bright variant) | `22`
+| `1`  | Bold (also changes a standard foreground color to its bright variant) | `22`
 | `2`  | Dim / faint (halves the foreground color intensity) | `22`
 | `3`  | Italic | `23`
 | `4`  | Underline | `24`
@@ -310,59 +335,72 @@ The program sends `ESC[31m`, prints `HI` in red, then sends `ESC[0m` to restore 
 
 The program sends `ESC[2J` to clear the display and `ESC[3;5H` to move the cursor to row 3, column 5. It then prints `X`.
 
-## Keyboard
-
-The terminal captures key events from the terminal window and sends ASCII bytes to the connected CPU or device.
-Keys with character codes above `0xFF` are ignored.
-
-When the CPU is waiting for input, a red status icon appears in the bottom-left corner of the terminal window. An "ASC"
-button next to it allows entering raw ASCII codes via a dialog — useful for sending control characters or binary values
-that are not easily typed on the host keyboard.
-
 ## Known limitations
 
-- DCS, OSC, SOS, PM, and APC string payloads are parsed or discarded but have no effect.
-- Bell (`BEL`) does not produce audible sound.
-- Truecolor requests (`38;2;r;g;b` and `48;2;r;g;b`) leave colors unchanged.
-- Shift Out / Shift In do not switch character sets.
+The terminal differs from a real VT100 and from modern terminals in these points:
+
+- The bell (`BEL`) makes no sound.
+- Requests for 24-bit colors (`38;2;r;g;b` and `48;2;r;g;b`) do not change the color.
+- There is one character set. Codes that switch sets (`SO`, `SI`, `SS2`, `SS3`) have no effect.
+- The content of DCS, OSC, SOS, PM, and APC strings is ignored.
 
 ## Configuration
 
-### VT100-terminal Settings
+To change the size of the screen or to use files for input and output, choose **Emulation → Settings...** and select
+**VT100 terminal**. The changes take effect when you open the computer next time.
 
-Select `vt100-terminal` in the device list and click **Show settings…**.
-
-![VT100-terminal settings]({{ site.baseurl }}/assets/brainduck/vt100-terminal-settings.png){: style="max-width: 394px; width: 100%; height: auto;" }
+<figure class="guide-screenshot" style="--screenshot-width: 688px">
+  <img src="{{ site.baseurl }}/assets/brainduck/vt100-terminal-settings.png" alt="Settings dialog with VT100 terminal selected, showing the input file, the output file, 130 columns, and 50 rows">
+  <span class="circle" style="left: 23.3%; top: 20.7%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 60%; top: 20%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 60%; top: 30.6%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 62%; top: 41%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 62%; top: 47.4%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 74%; top: 95.6%;" aria-hidden="true">6</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Columns**. Set the number of character columns. |
-| <span class="circle">2</span> | **Default columns**. Restore the standard width. |
-| <span class="circle">3</span> | **Rows**. Set the number of character rows. |
-| <span class="circle">4</span> | **Default rows**. Restore the standard height. |
-| <span class="circle">5</span> | **Input file**. Supply input for headless automation. |
-| <span class="circle">6</span> | **Browse input**. Choose the input file. |
-| <span class="circle">7</span> | **Output file**. Save output during headless automation. |
-| <span class="circle">8</span> | **Browse output**. Choose the output file. |
-| <span class="circle">9</span> | **Input delay**. Set the delay between bytes read from the input file. |
-| <span class="circle">10</span> | **Save**. Apply and save the terminal settings. |
+| <span class="circle">1</span> | **Plugin**. Select **VT100 terminal** under **Devices**. |
+| <span class="circle">2</span> | **Input file**. Read the input from a file instead of the keyboard. Keep `-` to use the keyboard. |
+| <span class="circle">3</span> | **Output file**. Save a copy of the output to a file. Keep `-` to use only the screen. |
+| <span class="circle">4</span> | **Columns**. Set the number of characters in a row. |
+| <span class="circle">5</span> | **Rows**. Set the number of rows. |
+| <span class="circle">6</span> | **Save**. Save the settings to the computer configuration file. |
 
-<span id="configuration-file"></span>
+Each reset starts the input file from its beginning and empties the output file.
 
-Set these keys in the existing `[DEVICE.settings]` table for `vt100-terminal` in the computer config file.
-Relative file paths resolve against emuStudio's working directory. Reopen the virtual computer to apply edits made to the file.
+### Configuration file
+
+You can also edit the `[DEVICE.settings]` table of `vt100-terminal` in the computer configuration file:
 
 |---
 |Name | Default value | Valid values | Description
 |-|-|-|-
-|`inputFileName`       | `vt100-terminal.in`  | Path to readable file | File for reading input (when redirected)
-|`outputFileName`      | `vt100-terminal.out` | Path to a writable file different from the input | File created or truncated for writing output (when redirected)
-|`inputReadDelayMillis`| 0                    | >= 0 | How long the terminal should wait until it reads next input character from the file (in milliseconds)
-|`columns`             | 80                   | > 0  | Number of terminal columns 
-|`rows`                | 24                   | > 0  | Number of terminal rows
-|`windowTitle`         | `""`                 | String | Custom title for the terminal window. Leave empty to display **VT100 Terminal**. |
+|`input_file`  | `"-"` | `"-"`, `""` or a path to a file | Source of the input. `"-"` means the console in automation, otherwise the keyboard. `""` means no input in automation, so a program which reads it waits.
+|`output_file` | `"-"` | `"-"`, `""` or a path to a file | Copy of the output. `"-"` means the console in automation, otherwise only the screen. `""` means no output in automation.
+|`columns`     | 80    | > 0 | Number of columns. The bundled BrainDuck computer sets 130.
+|`rows`        | 24    | > 0 | Number of rows. The bundled BrainDuck computer sets 50.
+|`enter_key`   | `"LF"` | `"LF"`, `"CR"` | Character that the <kbd>Enter</kbd> key sends. Brainfuck programs expect LF. A real VT100 sends CR.
 |---
+
+Relative paths start in the directory where you run emuStudio. If the input file cannot be read, the input is empty and the
+log contains an error.
+
+For example, the following settings read the input from a file and use a smaller screen:
+
+```toml
+[DEVICE.settings]
+input_file = "input.txt"
+output_file = "-"
+columns = 80
+rows = 24
+```
+
+{: .note}
+emuStudio 0.52 replaced `inputFileName` and `outputFileName` with `input_file` and `output_file`, and removed
+`inputReadDelayMillis` and `windowTitle`. Rename the keys in your own computer configuration files.
 
 [vt100-image]: https://commons.wikimedia.org/w/index.php?curid=29457452
 [dec-parser]: https://vt100.net/emu/dec_ansi_parser

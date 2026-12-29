@@ -52,5 +52,5 @@
   <path d="M53 116V210" stroke="#586b84" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
   <text x="278" y="304" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#586b84" text-anchor="middle">Channel 2 masks itself at TC because mode 46h has no auto-initialize.</text>
   <text x="278" y="324" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#586b84" text-anchor="middle">Address = page × 10000h + offset.   Count = bytes − 1.</text>
-  <text x="278" y="344" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#586b84" text-anchor="middle">Afterwards the window shows channel 2 as 0:0700, count FFFFh.</text>
+  <text x="278" y="344" font-family="DejaVu Sans, Verdana, sans-serif" font-size="12" fill="#586b84" text-anchor="middle">Afterwards the window shows channel 2 at address 0x00700, count 0xFFFF.</text>
 </svg>

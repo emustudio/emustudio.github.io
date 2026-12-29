@@ -36,11 +36,19 @@ bundle exec rake build
 ```
 
 The build renders both documentation sites into `documentation/`, builds the root website, and checks the generated
-output. Commit the source pages; generated site output is ignored by Git.
+output. The directory `documentation/` is in `.gitignore`, but its files are tracked. To commit their changes, stage them
+with `git add -u -- documentation`.
 
-The emuLib API reference is generated under `_documentation/developer/emulib_javadoc/`. Use the emuLib version
-pinned in emuStudio's `build.gradle` and JDK 25 to match the committed reference format. With emuLib beside this
-repository, run the following command.
+## Update generated content
+
+Two parts of the developer documentation are generated from other repositories. Do not edit them by hand. A normal site
+build uses the committed files and does not generate them again.
+
+### emuLib API reference
+
+The reference is in `_documentation/developer/emulib_javadoc/`. Generate it when the public API changes. Use the emuLib
+version from `build.gradle` of emuStudio, and JDK 25 to keep the format of the committed files. If emuLib is beside this
+repository, run:
 
 {:.code-example}
 ```sh
@@ -49,9 +57,22 @@ bundle exec rake build:api
 bundle exec rake 'build:api[/path/to/emuLib]'
 ```
 
-This runs `sh gradlew javadoc` in emuLib, replaces the bundled reference with `build/docs/javadoc/`, and removes trailing
-whitespace emitted by Javadoc during import. Include that generated tree when public APIs change; do not hand-edit its
-HTML. The normal site build uses the committed reference and does not regenerate it.
+The command runs `sh gradlew javadoc` in emuLib and replaces the directory with the result.
+
+### Context catalog
+
+The [context catalog]({{ site.baseurl }}/plugin_basics/context_catalog) lists contexts which bundled plugins provide and
+require. Generate it when a plugin descriptor changes. It needs Python 3 with PyYAML, and an installed emuStudio:
+
+1. In the emuStudio repository, run `./gradlew :application:installDist`.
+2. In this repository, run:
+
+   {:.code-example}
+   ```sh
+   bundle exec rake 'build:context_catalog[../emuStudio/application/build/install/emuStudio]'
+   ```
+
+The command writes `_documentation/developer/_data/context_catalog.json`. The page shows the new data after the next build.
 
 ## Write and review the guides
 

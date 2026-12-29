@@ -6,125 +6,187 @@ parent: Writing a CPU
 permalink: /cpu/disassembler
 ---
 
-{% include analytics.html category="developer" %}
+{% include analytics.html category="developer_cpu" %}
 
 # Instruction decoder
 
-`CPU.getDecoder()` exposes the CPU's [Decoder][decoder]{:target="_blank"}. The debugger uses it to list
-instructions by address, including instructions that have never executed. This page defines the decoder contract
-and shows how an Edigen specification supplies it for a byte-oriented CPU.
+A decoder changes bytes in the memory to text such as `LDN 25`. The debugger uses it to list a program, including
+instructions which have never been executed. The emulator engine does not need it.
 
-## Decoded instruction
+There are two ways to get a decoder:
 
-`Decoder.decode(int address)` accepts the logical address of an instruction's first cell. A successful call
-returns an immutable [DecodedInstruction][decoded]{:target="_blank"} with four values.
+**Generate it** if instructions are bytes. You describe the instructions in a file, and [Edigen][edigen]{:target="_blank"}
+generates the class. Almost all bundled CPUs do it.
 
-| Method | Value |
-|---|---|
-| `address()` | The logical start address in the CPU's address units. |
-| `length()` | A positive count of occupied addressable cells. |
-| `mnemonic()` | The mnemonic and any operands, rendered as text. |
-| `encoding()` | The captured instruction encoding, rendered as text. |
+**Write it by hand** if the memory holds something else than bytes. The Random Access Machine has whole instructions in
+its memory, so its decoder has only a few lines.
 
-The encoding and length describe the same cells. `C6 01` occupies two byte cells. The handwritten
-[RAM decoder][decoder-ram]{:target="_blank"} reports a length of one for an instruction stored as a single object.
-Returning a result captures the values at decode time. Later changes to memory leave the result intact.
+This page explains what a decoder returns, shows both ways, and ends with tests.
 
-`decode` throws `InvalidInstructionException` when it cannot decode an instruction, for example when no rule
-matches an unsupported opcode. It throws `IndexOutOfBoundsException` when required cells are unavailable, such as
-when an instruction is cut short at the end of memory. Callers must serialize access unless the decoder documents
-concurrent use.
+## Decoded instruction {#decoded-instruction}
 
-### Memory inspection
+[Decoder][decoder]{:target="_blank"} has one method, `decode(int address)`. It returns a
+[DecodedInstruction][decoded]{:target="_blank"} with four values:
 
-Each instruction cell uses the same address mapping as an execution fetch, including active banks, segment
-translation, and address wrapping where applicable. Decoding must leave guest state intact. Memory plugins with
-side-effecting reads must provide side-effect-free inspection through
-[`MemoryContext.peek()`]({{ site.baseurl }}/memory/#cell-type-size-and-annotations).
+{:.table-responsive}
+{:.table .table-stripped}
+|---
+| Method | Value
+|-|-
+| `getAddress()` | Address of the first cell of the instruction
+|---
+| `getLength()` | Number of cells which the instruction takes, at least 1
+|---
+| `getText()` | Text for users, with operands
+|---
+| `getOpcode()` | Bytes of the instruction. It is empty if the memory does not hold bytes
+|===
 
-A decoder that calls `read()` needs an inspection view when ordinary reads have side effects. The
-[8080 initializer][initializer-8080]{:target="_blank"} gives the decoder that view and gives the engine execution memory.
+A decoder must follow these rules:
 
-## Observed instruction flow
+- It reads the memory with `peek`. Then listing a program has no side effects.
+- It works on any thread, also when the CPU runs. Do not keep a state in its fields.
+- It throws `InvalidInstructionException` if it does not know the instruction, and `IndexOutOfBoundsException` if the
+  instruction does not fit in the memory. The debugger expects both, and shows no instruction then.
 
-A decoder can obtain a branch operand from the encoding. The engine reports the resulting program counter when
-the instruction executes. See [Runtime instruction flow]({{ site.baseurl }}/cpu/debugging#runtime-instruction-flow).
+The CPU returns the decoder from [its context]({{ site.baseurl }}/cpu/rootclass#cpu-context).
 
-## Edigen specification
+## Generate a decoder with Edigen
 
-[Edigen][edigen]{:target="_blank"} generates a Java decoder for byte-addressed memory from an `.eds` file. The
-`%%` separator divides the bit patterns from the text formats. The
-[EDS language reference][eds-language]{:target="_blank"} defines the full syntax and operand transforms.
+Follow these steps:
 
-### Decoder section
+1. Apply the [Edigen Gradle plugin][edigen-gradle]{:target="_blank"} in `build.gradle`, and name the class to generate.
+   In plugins outside of the emuStudio repository, also give the version, 2.0.0 or newer:
 
-Above `%%`, `root` lists the entry rules in matching order. Each variant specifies fixed bits and may capture
-fields of a given width. A field can also select a variant of another rule. The full
-[8080 specification][eds-8080]{:target="_blank"} uses `alui(3)` to select among immediate arithmetic operations
-such as `ADI` and `ACI`.
+   ```groovy
+   plugins {
+     id 'net.emustudio.edigen-gradle-plugin'
+   }
 
-A specification may include a final root rule that consumes one byte and renders it as data when the earlier
-rules fail to match. The CPU engine defines execution behavior for that byte independently.
+   edigen {
+     decoderName = 'net.emustudio.plugins.cpu.ssem.DecoderImpl'
+   }
+   ```
 
-### Disassembler section
+2. Describe instructions in the file `src/main/edigen/cpu.eds`. The next section explains it.
+3. Build the project. The class is now in `build/generated-sources/edigen`, and Gradle compiles it with other sources.
+4. Create the decoder in `initialize()` of the CPU:
 
-Below `%%`, each format pairs a string with a list of field names. The format applies when its field names
-exactly match the set of fields the decoder captured. The listed order supplies the arguments to the format string.
+   ```java
+   memory = applicationApi.getContextPool().getOrThrow(MemoryContext.class);
+   decoder = new DecoderImpl(memory);
+   ```
 
-### Formatting in rule names
+After you load a program, the debugger shows its instructions.
 
-The default template also supports format specifiers in quoted variant names. For example, `"jr %s, %X"` can
-render a captured condition and offset. `%%` represents a literal percent sign in a format string.
+### Describe the instructions
 
-### 8080 example
-
-This specification covers `NOP` and the `ADI` encoding used in the
-[engine walkthrough]({{ site.baseurl }}/cpu/engine#walk-through-an-8080-addition).
+The specification has two parts divided by `%%`. The first part describes bits, and the second one describes text. This is
+the whole specification of SSEM:
 
 {:.code-example}
 ```text
-root instruction;
+root instruction, data;
 
-instruction =
-    "nop": 00000000 |
-    "adi": 11000110 immediate(8);
+instruction = "JMP": line(5)     ignore8(8) 000 ignore16(16) |
+              "JPR": line(5)     ignore8(8) 100 ignore16(16) |
+              "LDN": line(5)     ignore8(8) 010 ignore16(16) |
+              "STO": line(5)     ignore8(8) 110 ignore16(16) |
+              "SUB": line(5)     ignore8(8) 001 ignore16(16) |
+              "CMP": 00000       ignore8(8) 011 ignore16(16) |
+              "STP": 00000       ignore8(8) 111 ignore16(16);
+
+data = data: data(32);
 
 %%
 
-"%s %Xh" = instruction immediate;
-"%s"     = instruction;
+"%s %d" = instruction line(bit_reverse) ignore8 ignore16;
+"%s" = instruction ignore8 ignore16;
+"NUM %d" = data(bit_reverse);
 ```
 
-| Input | Captured fields | Mnemonic | Length in cells |
-|---|---|---|---|
-| `00` | `instruction = nop` | `nop` | 1 |
-| `C6 01` | `instruction = adi`, `immediate = 1` | `adi 1h` | 2 |
+*The first part* consists of rules:
 
-## Gradle integration
+- `root` names the rules to try, in this order. If the bits are not an `instruction`, they are `data`.
+- A rule has variants divided by `|`. The variant `"LDN"` matches if there is `010` after 13 bits.
+- `line(5)` takes 5 bits and gives them the name `line`.
 
-In a Gradle CPU project, apply the [Edigen Gradle plugin][edigen-gradle]{:target="_blank"} and set the generated
-class name.
+*The second part* says how to print them. Edigen selects the format which has exactly the names found by the rules. `%s`
+prints text and `%d` a decimal number. SSEM stores the lowest bit first, so `bit_reverse` turns the bits around.
+
+The following table shows results for a few inputs:
+
+{:.table-responsive}
+{:.table .table-stripped}
+|---
+| Bytes | What matches | Text
+|-|-|-
+| `9B E2 FC 3F` | `instruction` = LDN, `line` = `10011` | `LDN 25`
+|---
+| `00 07 00 00` | `instruction` = STP | `STP`
+|---
+| `A0 05 00 00` | No instruction, so `data` | `NUM 40965`
+|===
+
+Larger CPUs also share rules between instructions and use prefixes. See the
+[8080 specification][eds-8080]{:target="_blank"} and the [EDS language reference][eds-language]{:target="_blank"}.
+
+## Write a decoder by hand
+
+This is the whole [decoder of RAM][decoder-ram]{:target="_blank"}. One cell of the memory is one instruction, so the length
+is always 1:
 
 {:.code-example}
-```groovy
-plugins {
-    id 'net.emustudio.edigen-gradle-plugin' version '1.6.0'
-}
+```java
+class DecoderImpl implements Decoder {
+    private static final byte[] NO_BYTES = new byte[0];
 
-edigen {
-    decoderName = 'example.cpu.DecoderImpl'
+    private final RamMemoryContext memory;
+
+    DecoderImpl(RamMemoryContext memory) {
+        this.memory = Objects.requireNonNull(memory);
+    }
+
+    @Override
+    public DecodedInstruction decode(int address) throws InvalidInstructionException {
+        RamInstruction instruction = memory.peek(address);
+        if (instruction == null) {
+            throw new InvalidInstructionException("No instruction at address " + address);
+        }
+        return new DecodedInstruction(address, 1, instruction.toString(), NO_BYTES);
+    }
 }
 ```
 
-The default input is `src/main/edigen/cpu.eds`. The `generateSources` task writes Java sources under
-`build/generated-sources/edigen/` by default and supplies them to Java compilation.
-Construct `example.cpu.DecoderImpl` with the byte-memory inspection view during CPU initialization.
+## Test the decoder
+
+A test writes bytes to a memory and compares the text. `ByteMemoryStub` comes from the
+[CPU testing suite]({{ site.baseurl }}/cpu/#test-instructions):
+
+{:.code-example}
+```java
+public class DecoderTest {
+    private final ByteMemoryStub memory = new ByteMemoryStub(Numbers.Strategy.REVERSE_BITS);
+    private final DecoderImpl decoder = new DecoderImpl(memory);
+
+    @Test
+    public void testLDN() throws InvalidInstructionException {
+        memory.setMemory(new short[]{0x9B, 0xE2, 0xFC, 0x3F});
+
+        DecodedInstruction instruction = decoder.decode(0);
+        assertEquals("LDN 25", instruction.getText());
+        assertEquals(4, instruction.getLength());
+        assertArrayEquals(new byte[]{(byte) 0x9B, (byte) 0xE2, (byte) 0xFC, 0x3F}, instruction.getOpcode());
+    }
+```
+
+Test each kind of instruction, and also bytes which are not an instruction. Use the same bytes in tests of the engine,
+because the decoder and the engine must agree on the length.
 
 [edigen]: https://github.com/emustudio/edigen
-[eds-language]: https://github.com/emustudio/edigen/blob/1.6.0/docs/_eds-language.adoc
+[eds-language]: https://github.com/emustudio/edigen/blob/develop/docs/_eds-language.adoc
 [edigen-gradle]: https://github.com/emustudio/edigen-gradle-plugin
 [decoder]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/Decoder.html
 [decoded]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/plugin/cpu/DecodedInstruction.html
-[initializer-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/java/net/emustudio/plugins/cpu/intel8080/api/DefaultInitializer.java
 [eds-8080]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/8080-cpu/src/main/edigen/cpu.eds
-[decoder-ram]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/ram-cpu/src/main/java/net/emustudio/plugins/cpu/ram/gui/RamDecoder.java
+[decoder-ram]: https://github.com/emustudio/emuStudio/blob/develop/plugins/cpu/ram-cpu/src/main/java/net/emustudio/plugins/cpu/ram/DecoderImpl.java

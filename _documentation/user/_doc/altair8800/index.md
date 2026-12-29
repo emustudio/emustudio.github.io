@@ -1,7 +1,7 @@
 ---
 layout: default
 title: MITS Altair8800
-description: "MITS Altair 8800 emulator in emuStudio — emulate an early personal computer with Intel 8080 and Zilog Z80 CPUs, 88-DCDD floppy, ADM-3A and VT100 terminals."
+description: "MITS Altair 8800 emulator in emuStudio — emulate an early personal computer with Intel 8080 and Zilog Z80 CPUs, 88-DCDD and 88-MDS floppy disks, ADM-3A and VT100 terminals."
 nav_order: 3
 has_children: true
 has_toc: false
@@ -12,7 +12,8 @@ permalink: /altair8800/
 
 # MITS Altair8800
 
-Choose **MITS Altair8800** for the Intel 8080 or **MITS Altair8800 (Z80)** for the Zilog Z80. Both use a serial terminal and disk devices. Start with a short assembly program, then configure the hardware needed by the original software you want to run.
+emuStudio emulates the MITS Altair 8800, one of the first personal computers, with an Intel 8080 or a Zilog Z80
+processor. This page introduces the original machine, then the two computers bundled with emuStudio and their devices.
 
 The MITS Altair 8800 was introduced in 1975 with an Intel 8080 CPU, 256 bytes of memory, and no display or keyboard.
 Designed by Ed Roberts, it helped make the personal computer accessible to enthusiasts. As Wikipedia states:
@@ -22,14 +23,15 @@ Designed by Ed Roberts, it helped make the personal computer accessible to enthu
 
 ![MITS Altair8800 with LSI ADM-3A terminal and floppy drive]({{ site.baseurl }}/assets/altair8800/altair8800.png)
 
-The Altair became one of the early commercially successful personal computers. MITS sold the machines by mail,
-directly from the factory. Enthusiasts developed hardware and software for a computer they could own and use at home,
-rather than sharing a mainframe through batch jobs.
+## The original machine
+
+MITS sold the Altair by mail, directly from the factory, as a kit or assembled. Enthusiasts developed hardware and
+software for a computer they could own and use at home, instead of sharing a mainframe.
 
 In 1975, Paul Allen and Bill Gates wrote Altair BASIC, a version of the BASIC programming language for the machine.
 That work led to the founding of Microsoft.
 
-Basic configuration of MITS Altair 8800 was:
+The original Altair 8800 had these parts:
 
 |---
 | Item | Notes
@@ -37,8 +39,8 @@ Basic configuration of MITS Altair 8800 was:
 |Processor | Intel 8080 or 8080a
 |Speed | 2 MHz
 |RAM | from 256 bytes to 64 kB
-|ROM | optional; usually EPROM Intel 1702 with 256 bytes (They were used for various bootloaders)
-|Storage | optional; paper tapes, cassette tapes or 5.25" or 8" floppy disks (MITS 88-DCDD)
+|ROM | optional; usually EPROM Intel 1702 with 256 bytes that holds a boot loader
+|Storage | optional; paper tapes, cassette tapes or 5.25" or 8" floppy disks (MITS 88-MDS and 88-DCDD)
 |Extensions | at first 16 slots, later 18 slots
 |Bus | famous [S-100][s100]{:target="_blank"}
 |Video | none
@@ -48,54 +50,75 @@ Basic configuration of MITS Altair 8800 was:
 
 ## Supported in emuStudio
 
+emuStudio has two Altair computers. They differ in the processor, the memory, and one device each. The tables in this
+section list the differences, and [Plugins in both computers](#plugins-in-both-computers) lists the rest.
+
 ### MITS Altair8800
 
-![Computer schema for MITS Altair8800]({{ site.baseurl }}/assets/computer-schemas/MITSAltair8800.png)
+![Computer schema for MITS Altair8800]({{ site.baseurl }}/assets/computer-schemas/MITSAltair8800.png){: style="max-width: 552px; width: 100%; height: auto;" }
 
-The schema shows the compiler, processor, memory, and devices connected in the bundled preset.
+This computer has the Intel 8080 at 2 MHz, 64 kB of memory, and the front panel. Choose it for original MITS software and
+for programs that you enter with the switches.
 
-| Item | Notes |
-| --- | --- |
-| [`as-8080`]({{ site.baseurl }}/altair8800/as-8080) | Assembles Intel 8080 source into memory. |
-| [`8080-cpu`]({{ site.baseurl }}/altair8800/8080-cpu) | Emulates the Intel 8080, the 8-bit processor used in the Altair 8800. It executes 8080 instructions, handles interrupts and port I/O, and lets you inspect registers and flags, step through code, or adjust the clock speed. |
-| [`byte-mem`]({{ site.baseurl }}/altair8800/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
-| [`88-dcdd`]({{ site.baseurl }}/altair8800/88-dcdd) | Emulates the MITS 88-DCDD floppy controller for the Altair 8800. Mount floppy images to boot systems such as Altair DOS or CP/M. The drive window lets you select a drive and inspect its state. |
-| [`88-sio`]({{ site.baseurl }}/altair8800/88-sio) | Emulates the MITS 88-SIO serial board between the Altair CPU and a serial terminal. Configure CPU port aliases, character conversions, and interrupt settings to match the guest software. |
-| [`adm3a-terminal`]({{ site.baseurl }}/altair8800/adm3a-terminal) | Connects an emulated ADM-3A terminal to the serial interface. |
-| [`88-pio`]({{ site.baseurl }}/altair8800/88-pio) | Emulates the MITS 88-PIO parallel latches or the Motorola 6820-based 88-4PIO interface. Attach a parallel peripheral and use the device window to view registers and test handshakes. |
-| [`88-ptr-ptp`]({{ site.baseurl }}/altair8800/88-ptr-ptp) | Emulates the Altair paper tape reader and punch. The configurable CPU ports default to 12h and 13h for SIMH compatibility. The reader feeds bytes from a host file to an Altair program. The punch saves bytes written by the program to a host file. |
-| [`88-hdsk`]({{ site.baseurl }}/altair8800/88-hdsk) | Provides the configured hard-disk interface. |
-| [`altair8800-frontpanel`]({{ site.baseurl }}/altair8800/altair8800-frontpanel) | Enter programs with the address and data switches, control the CPU, and watch the bus lamps. |
+|---
+| Plugin | What it does
+|-|-
+| [`as-8080`]({{ site.baseurl }}/altair8800/as-8080) | Compiles Intel 8080 assembly source files.
+| [`8080-cpu`]({{ site.baseurl }}/altair8800/8080-cpu) | Emulates the Intel 8080. Shows registers and flags, and sets the CPU frequency.
+| [`altair8800-frontpanel`]({{ site.baseurl }}/altair8800/altair8800-frontpanel) | Front panel with switches and bus lamps.
+|---
 
 ### MITS Altair8800 (Z80)
 
-![Computer schema for MITS Altair8800 (Z80)]({{ site.baseurl }}/assets/computer-schemas/MITSAltair8800Z80.png)
+![Computer schema for MITS Altair8800 (Z80)]({{ site.baseurl }}/assets/computer-schemas/MITSAltair8800Z80.png){: style="max-width: 734px; width: 100%; height: auto;" }
 
-The schema shows the compiler, processor, memory, and devices connected in the bundled preset.
+This computer has the Zilog Z80 at 4 MHz, memory with 8 banks, and the SIMH pseudo device. Choose it for software made for
+the SIMH emulator, such as CP/M 3.
 
-| Item | Notes |
-| --- | --- |
-| [`as-z80`]({{ site.baseurl }}/altair8800/as-z80) | Assembles Z80 source into memory. |
-| [`z80-cpu`]({{ site.baseurl }}/altair8800/z80-cpu) | Emulates the Zilog Z80, the 8-bit processor used in the ZX Spectrum and Z80-based Altair configurations. The debugger shows main and alternate registers, flags, and interrupt state. You can adjust the emulated clock speed and step through instructions. |
-| [`byte-mem`]({{ site.baseurl }}/altair8800/byte-mem) | Holds the machine’s byte-addressable RAM and any configured image data. |
-| [`88-dcdd`]({{ site.baseurl }}/altair8800/88-dcdd) | Emulates the MITS 88-DCDD floppy controller for the Altair 8800. Mount floppy images to boot systems such as Altair DOS or CP/M. The drive window lets you select a drive and inspect its state. |
-| [`88-sio`]({{ site.baseurl }}/altair8800/88-sio) | Emulates the MITS 88-SIO serial board between the Altair CPU and a serial terminal. Configure CPU port aliases, character conversions, and interrupt settings to match the guest software. |
-| [`adm3a-terminal`]({{ site.baseurl }}/altair8800/adm3a-terminal) | Connects an emulated ADM-3A terminal to the serial interface. |
-| [`88-pio`]({{ site.baseurl }}/altair8800/88-pio) | Emulates the MITS 88-PIO parallel latches or the Motorola 6820-based 88-4PIO interface. Attach a parallel peripheral and use the device window to view registers and test handshakes. |
-| [`88-ptr-ptp`]({{ site.baseurl }}/altair8800/88-ptr-ptp) | Emulates the Altair paper tape reader and punch. The configurable CPU ports default to 12h and 13h for SIMH compatibility. The reader feeds bytes from a host file to an Altair program. The punch saves bytes written by the program to a host file. |
-| [`simh-pseudo`]({{ site.baseurl }}/altair8800/simh-pseudo) | Provides the SIMH host services used by compatible guest software. |
-| [`88-hdsk`]({{ site.baseurl }}/altair8800/88-hdsk) | Provides the configured hard-disk interface. |
+|---
+| Plugin | What it does
+|-|-
+| [`as-z80`]({{ site.baseurl }}/altair8800/as-z80) | Compiles Zilog Z80 assembly source files.
+| [`z80-cpu`]({{ site.baseurl }}/altair8800/z80-cpu) | Emulates the Zilog Z80. Shows main and alternate registers, flags, and the interrupt state.
+| [`simh-pseudo`]({{ site.baseurl }}/altair8800/simh-pseudo) | SIMH services for programs: memory banks, clock, timers, and access to files.
+|---
 
-The [88-MDS minidisk controller]({{ site.baseurl }}/altair8800/88-mds) and [VT100 terminal]({{ site.baseurl }}/altair8800/vt100-terminal) can be added to a custom setup. See [the software guide]({{ site.baseurl }}/altair8800/software) for configurations that need them.
+## Plugins in both computers
+
+Both computers have the same memory plugin and the same disk, serial, parallel, and tape devices:
+
+|---
+| Plugin | What it does
+|-|-
+| [`byte-mem`]({{ site.baseurl }}/altair8800/byte-mem) | Memory with RAM, ROM areas, and banks. Loads images at start.
+| [`88-floppy`]({{ site.baseurl }}/altair8800/88-floppy) | 8-inch and 5.25-inch floppy disks. Copies files between CP/M disks and your computer.
+| [`88-hdsk`]({{ site.baseurl }}/altair8800/88-hdsk) | Hard disks of the MITS 88-HDSK or of SIMH.
+| [`88-sio`]({{ site.baseurl }}/altair8800/88-sio) | Serial board that connects the CPU with a terminal.
+| [`adm3a-terminal`]({{ site.baseurl }}/altair8800/adm3a-terminal) | LSI ADM-3A terminal with a screen and a keyboard.
+| [`88-pio`]({{ site.baseurl }}/altair8800/88-pio) | Parallel boards 88-PIO and 88-4PIO.
+| [`88-ptr-ptp`]({{ site.baseurl }}/altair8800/88-ptr-ptp) | Paper tape reader and punch that use files as tapes.
+|---
+
+The [VT100 terminal]({{ site.baseurl }}/altair8800/vt100-terminal) is not in the bundled computers. You can
+[connect it]({{ site.baseurl }}/altair8800/vt100-terminal#connect-to-an-altair8800) in the computer editor.
+
+## Start using the computer
+
+Both computers have a CP/M 2.2 disk in drive A and a boot ROM. Continue according to what you want to do:
+
+- To start CP/M, follow [How to run CP/M 2.2]({{ site.baseurl }}/altair8800/software#cpm-22).
+- To run other original software, open the [software guide]({{ site.baseurl }}/altair8800/software).
+- To write a program, see the assembler for the [Intel 8080]({{ site.baseurl }}/altair8800/as-8080) or the
+  [Zilog Z80]({{ site.baseurl }}/altair8800/as-z80).
+- To run programs without a window, see [Automation]({{ site.baseurl }}/altair8800/automation).
 
 ## Original manuals
 
-- [MITS Altair 8800 Operator’s Manual](https://vtda.org/docs/computing/MITS/MITS_Altari8800OperatorsManual_1975.pdf)
-- [Altair 8800 assembly, theory of operation, and schematics](https://archive.retro.co.za/mirrors/ccc/www.classiccmp.org/dunfield/altair/altair6.htm)
-- [MITS hardware, disk, BASIC, DOS, and CP/M manuals](https://altairclone.com/altair_manuals.htm)
-- [SIMH simulator source and hardware references](https://github.com/simh/simh)
+- [MITS Altair 8800 Operator’s Manual](https://vtda.org/docs/computing/MITS/MITS_Altari8800OperatorsManual_1975.pdf){:target="_blank"}
+- [Altair 8800 assembly, theory of operation, and schematics](https://archive.retro.co.za/mirrors/ccc/www.classiccmp.org/dunfield/altair/altair6.htm){:target="_blank"}
+- [MITS hardware, disk, BASIC, DOS, and CP/M manuals](https://altairclone.com/altair_manuals.htm){:target="_blank"}
+- [SIMH simulator source and hardware references](https://github.com/simh/simh){:target="_blank"}
 
-[simh]: http://simh.trailing-edge.com/
 [s100]: https://en.wikipedia.org/wiki/S-100_bus
 [ados]: http://altairclone.com/downloads/manuals/Altair%20DOS%20User's%20Manual.pdf
 [cpm]: http://www.classiccmp.org/dunfield/r/cpm22.pdf

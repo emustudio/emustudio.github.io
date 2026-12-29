@@ -53,21 +53,20 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
-<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#getRunState()" tabindex="0">getRunState()</a></li>
 <li><a href="#getInstructionLocation()" tabindex="0">getInstructionLocation()</a></li>
-<li><a href="#getCpuFrequencyKhz()" tabindex="0">getCpuFrequencyKhz()</a></li>
-<li><a href="#addCPUListener(net.emustudio.emulib.plugin.cpu.CPUContext.CPUListener)" tabindex="0">addCPUListener(CPUContext.CPUListener)</a></li>
-<li><a href="#removeCPUListener(net.emustudio.emulib.plugin.cpu.CPUContext.CPUListener)" tabindex="0">removeCPUListener(CPUContext.CPUListener)</a></li>
-<li><a href="#isInterruptSupported()" tabindex="0">isInterruptSupported()</a></li>
-<li><a href="#signalInterrupt(byte%5B%5D)" tabindex="0">signalInterrupt(byte[])</a></li>
-<li><a href="#getCPUFrequency()" tabindex="0">getCPUFrequency()</a></li>
+<li><a href="#getDecoder()" tabindex="0">getDecoder()</a></li>
+<li><a href="#getTargetFrequencyKHz()" tabindex="0">getTargetFrequencyKHz()</a></li>
+<li><a href="#setTargetFrequencyKHz(double)" tabindex="0">setTargetFrequencyKHz(double)</a></li>
+<li><a href="#getMeasuredFrequencyKHz()" tabindex="0">getMeasuredFrequencyKHz()</a></li>
 <li><a href="#isPassedCyclesSupported()" tabindex="0">isPassedCyclesSupported()</a></li>
-<li><a href="#addPassedCyclesListener(net.emustudio.emulib.plugin.cpu.CPUContext.PassedCyclesListener)" tabindex="0">addPassedCyclesListener(CPUContext.PassedCyclesListener)</a></li>
-<li><a href="#removePassedCyclesListener(net.emustudio.emulib.plugin.cpu.CPUContext.PassedCyclesListener)" tabindex="0">removePassedCyclesListener(CPUContext.PassedCyclesListener)</a></li>
+<li><a href="#addCPUListener(net.emustudio.emulib.plugin.cpu.CPUListener)" tabindex="0">addCPUListener(CPUListener)</a></li>
+<li><a href="#removeCPUListener(net.emustudio.emulib.plugin.cpu.CPUListener)" tabindex="0">removeCPUListener(CPUListener)</a></li>
+<li><a href="#addPassedCyclesListener(net.emustudio.emulib.emulation.PassedCyclesListener)" tabindex="0">addPassedCyclesListener(PassedCyclesListener)</a></li>
+<li><a href="#removePassedCyclesListener(net.emustudio.emulib.emulation.PassedCyclesListener)" tabindex="0">removePassedCyclesListener(PassedCyclesListener)</a></li>
 </ol>
 </li>
 </ol>
@@ -88,111 +87,85 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="annotations">@ThreadSafe
-</span><span class="modifiers">public interface </span><span class="element-name type-name-label">CPUContext</span><span class="extends-implements">
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">CPUContext</span><span class="extends-implements">
 extends <a href="../Context.html" title="interface in net.emustudio.emulib.plugin">Context</a></span></div>
-<div class="block">CPU context can be used by plugins which are connected to CPU.
+<div class="block">Basic context of a CPU. A CPU plugin usually extends it with its own methods, for example for attaching devices to ports
+and for interrupts.
 <p>
-Custom CPU contexts can extend the runtime functionality accessible to plugins. Plugins which need the specific
-CPU contexts, should declare a dependency on the CPU plugin.</div>
+All methods can be called from any thread. While the CPU is running, returned values can be out of date.</div>
 </div>
 </section>
 <section class="summary">
 <ul class="summary-list">
-<!-- ======== NESTED CLASS SUMMARY ======== -->
-<li>
-<section class="nested-class-summary" id="nested-class-summary">
-<h2>Nested Class Summary</h2>
-<div class="caption"><span>Nested Classes</span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Interface</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static interface&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="CPUContext.CPUListener.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.CPUListener</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Callbacks must not wait for machine commands.</div>
-</div>
-<div class="col-first odd-row-color"><code>static interface&nbsp;</code></div>
-<div class="col-second odd-row-color"><code><a href="CPUContext.PassedCyclesListener.html" class="type-name-link" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.PassedCyclesListener</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">Listener for passed CPU cycles</div>
-</div>
-</div>
-</section>
-</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#addCPUListener(net.emustudio.emulib.plugin.cpu.CPUContext.CPUListener)" class="member-name-link">addCPUListener</a><wbr>(<a href="CPUContext.CPUListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.CPUListener</a>&nbsp;listener)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#addCPUListener(net.emustudio.emulib.plugin.cpu.CPUListener)" class="member-name-link">addCPUListener</a><wbr>(<a href="CPUListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUListener</a>&nbsp;listener)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Registers execution notifications.</div>
+<div class="block">Adds a listener of the state of the CPU.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#addPassedCyclesListener(net.emustudio.emulib.plugin.cpu.CPUContext.PassedCyclesListener)" class="member-name-link">addPassedCyclesListener</a><wbr>(<a href="CPUContext.PassedCyclesListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.PassedCyclesListener</a>&nbsp;passedCyclesListener)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#addPassedCyclesListener(net.emustudio.emulib.emulation.PassedCyclesListener)" class="member-name-link">addPassedCyclesListener</a><wbr>(<a href="../../emulation/PassedCyclesListener.html" title="interface in net.emustudio.emulib.emulation">PassedCyclesListener</a>&nbsp;listener)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Adds passed cycles listener</div>
+<div class="block">Adds a listener of executed cycles.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getCPUFrequency()" class="member-name-link">getCPUFrequency</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Get CPU frequency in kHz</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>float</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getCpuFrequencyKhz()" class="member-name-link">getCpuFrequencyKhz</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Measured execution frequency in kHz, or NaN when unavailable.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getInstructionLocation()" class="member-name-link">getInstructionLocation</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Decoder.html" title="interface in net.emustudio.emulib.plugin.cpu">Decoder</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getDecoder()" class="member-name-link">getDecoder</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Current instruction address, or -1 when unavailable.</div>
+<div class="block">Returns the decoder of instructions.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getInstructionLocation()" class="member-name-link">getInstructionLocation</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Returns the address of the next instruction.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getMeasuredFrequencyKHz()" class="member-name-link">getMeasuredFrequencyKHz</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Returns the speed which the CPU really has.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getRunState()" class="member-name-link">getRunState</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Current CPU run state.</div>
+<div class="block">Returns the state of the CPU.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#isInterruptSupported()" class="member-name-link">isInterruptSupported</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Determine whether this CPU supports interrupts.</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getTargetFrequencyKHz()" class="member-name-link">getTargetFrequencyKHz</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Returns the speed which the CPU tries to keep.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#isPassedCyclesSupported()" class="member-name-link">isPassedCyclesSupported</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Determines if this CPU context supports providing passed cycles</div>
+<div class="block">Tells whether the CPU counts cycles.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#removeCPUListener(net.emustudio.emulib.plugin.cpu.CPUContext.CPUListener)" class="member-name-link">removeCPUListener</a><wbr>(<a href="CPUContext.CPUListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.CPUListener</a>&nbsp;listener)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#removeCPUListener(net.emustudio.emulib.plugin.cpu.CPUListener)" class="member-name-link">removeCPUListener</a><wbr>(<a href="CPUListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUListener</a>&nbsp;listener)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Removes a listener when its view or plugin is disposed.</div>
+<div class="block">Removes a listener of the state of the CPU.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#removePassedCyclesListener(net.emustudio.emulib.plugin.cpu.CPUContext.PassedCyclesListener)" class="member-name-link">removePassedCyclesListener</a><wbr>(<a href="CPUContext.PassedCyclesListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.PassedCyclesListener</a>&nbsp;passedCyclesListener)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#removePassedCyclesListener(net.emustudio.emulib.emulation.PassedCyclesListener)" class="member-name-link">removePassedCyclesListener</a><wbr>(<a href="../../emulation/PassedCyclesListener.html" title="interface in net.emustudio.emulib.emulation">PassedCyclesListener</a>&nbsp;listener)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Removes given passed cycles listener</div>
+<div class="block">Removes a listener of executed cycles.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#signalInterrupt(byte%5B%5D)" class="member-name-link">signalInterrupt</a><wbr>(byte[]&nbsp;data)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Send interrupt signal to the CPU.</div>
-</div>
-</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#setTargetFrequencyKHz(double)" class="member-name-link">setTargetFrequencyKHz</a><wbr>(double&nbsp;kHz)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Changes the speed of the CPU, for example when the program asks a device for it.</div>
 </div>
 </div>
-<div class="inherited-list">
-<h3 id="methods-inherited-from-class-net.emustudio.emulib.plugin.Context">Methods inherited from interface&nbsp;<a href="../Context.html#method-summary" title="interface in net.emustudio.emulib.plugin">Context</a></h3>
-<code><a href="../Context.html#getName()" title="getName()">getName</a></code></div>
+</div>
+</div>
 </section>
 </li>
 </ul>
@@ -209,7 +182,11 @@ CPU contexts, should declare a dependency on the CPU plugin.</div>
 <h3>getRunState</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="CPU.RunState.html" title="enum class in net.emustudio.emulib.plugin.cpu">CPU.RunState</a></span>&nbsp;<span class="element-name">getRunState</span>()</div>
-<div class="block">Current CPU run state.</div>
+<div class="block">Returns the state of the CPU.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>state</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -218,72 +195,67 @@ CPU contexts, should declare a dependency on the CPU plugin.</div>
 <h3>getInstructionLocation</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">getInstructionLocation</span>()</div>
-<div class="block">Current instruction address, or -1 when unavailable.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getCpuFrequencyKhz()">
-<h3>getCpuFrequencyKhz</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">float</span>&nbsp;<span class="element-name">getCpuFrequencyKhz</span>()</div>
-<div class="block">Measured execution frequency in kHz, or NaN when unavailable.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="addCPUListener(net.emustudio.emulib.plugin.cpu.CPUContext.CPUListener)">
-<h3>addCPUListener</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">addCPUListener</span><wbr><span class="parameters">(<a href="CPUContext.CPUListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.CPUListener</a>&nbsp;listener)</span></div>
-<div class="block">Registers execution notifications. Callbacks may run outside Swing.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="removeCPUListener(net.emustudio.emulib.plugin.cpu.CPUContext.CPUListener)">
-<h3>removeCPUListener</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">removeCPUListener</span><wbr><span class="parameters">(<a href="CPUContext.CPUListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.CPUListener</a>&nbsp;listener)</span></div>
-<div class="block">Removes a listener when its view or plugin is disposed.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="isInterruptSupported()">
-<h3>isInterruptSupported</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isInterruptSupported</span>()</div>
-<div class="block">Determine whether this CPU supports interrupts.</div>
+<div class="block">Returns the address of the next instruction.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>true, if interrupts are supported, false otherwise</dd>
+<dd>address</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="signalInterrupt(byte[])">
-<h3>signalInterrupt</h3>
+<section class="detail" id="getDecoder()">
+<h3>getDecoder</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">signalInterrupt</span><wbr><span class="parameters">(byte[]&nbsp;data)</span></div>
-<div class="block">Send interrupt signal to the CPU.</div>
+<div class="member-signature"><span class="return-type"><a href="Decoder.html" title="interface in net.emustudio.emulib.plugin.cpu">Decoder</a></span>&nbsp;<span class="element-name">getDecoder</span>()</div>
+<div class="block">Returns the decoder of instructions.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>decoder, always the same</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getTargetFrequencyKHz()">
+<h3>getTargetFrequencyKHz</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getTargetFrequencyKHz</span>()</div>
+<div class="block">Returns the speed which the CPU tries to keep.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>frequency in kHz; <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Double.html#POSITIVE_INFINITY" title="class or interface in java.lang" class="external-link"><code>Double.POSITIVE_INFINITY</code></a> means unlimited, and NaN means that the speed of the CPU
+cannot be set</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setTargetFrequencyKHz(double)">
+<h3>setTargetFrequencyKHz</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">setTargetFrequencyKHz</span><wbr><span class="parameters">(double&nbsp;kHz)</span></div>
+<div class="block">Changes the speed of the CPU, for example when the program asks a device for it. It takes effect at once, even if the
+CPU is running. Unlike a change made by the user, it is not saved to settings.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>data</code> - data bus</dd>
+<dd><code>kHz</code> - frequency in kHz; <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Double.html#POSITIVE_INFINITY" title="class or interface in java.lang" class="external-link"><code>Double.POSITIVE_INFINITY</code></a> means unlimited</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the frequency is not positive, or the CPU does not allow it</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/UnsupportedOperationException.html" title="class or interface in java.lang" class="external-link">UnsupportedOperationException</a></code> - if the speed of the CPU cannot be set, see <a href="#getTargetFrequencyKHz()"><code>getTargetFrequencyKHz()</code></a></dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="getCPUFrequency()">
-<h3>getCPUFrequency</h3>
+<section class="detail" id="getMeasuredFrequencyKHz()">
+<h3>getMeasuredFrequencyKHz</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getCPUFrequency</span>()</div>
-<div class="block">Get CPU frequency in kHz</div>
+<div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">getMeasuredFrequencyKHz</span>()</div>
+<div class="block">Returns the speed which the CPU really has.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>CPU frequency in kHz or 0 if it is not supported</dd>
+<dd>frequency in kHz, or NaN if it is not known, for example because the CPU is not running</dd>
 </dl>
 </div>
 </section>
@@ -293,36 +265,62 @@ CPU contexts, should declare a dependency on the CPU plugin.</div>
 <h3>isPassedCyclesSupported</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">isPassedCyclesSupported</span>()</div>
-<div class="block">Determines if this CPU context supports providing passed cycles</div>
+<div class="block">Tells whether the CPU counts cycles.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>true if passed cycles is supported by this CPU; false otherwise</dd>
+<dd>true if <a href="../../emulation/PassedCyclesListener.html" title="interface in net.emustudio.emulib.emulation"><code>PassedCyclesListener</code></a> is called</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="addPassedCyclesListener(net.emustudio.emulib.plugin.cpu.CPUContext.PassedCyclesListener)">
+<section class="detail" id="addCPUListener(net.emustudio.emulib.plugin.cpu.CPUListener)">
+<h3>addCPUListener</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">addCPUListener</span><wbr><span class="parameters">(<a href="CPUListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUListener</a>&nbsp;listener)</span></div>
+<div class="block">Adds a listener of the state of the CPU.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>listener</code> - listener</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="removeCPUListener(net.emustudio.emulib.plugin.cpu.CPUListener)">
+<h3>removeCPUListener</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">removeCPUListener</span><wbr><span class="parameters">(<a href="CPUListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUListener</a>&nbsp;listener)</span></div>
+<div class="block">Removes a listener of the state of the CPU.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>listener</code> - listener; nothing happens if it is not registered</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="addPassedCyclesListener(net.emustudio.emulib.emulation.PassedCyclesListener)">
 <h3>addPassedCyclesListener</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">addPassedCyclesListener</span><wbr><span class="parameters">(<a href="CPUContext.PassedCyclesListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.PassedCyclesListener</a>&nbsp;passedCyclesListener)</span></div>
-<div class="block">Adds passed cycles listener</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">addPassedCyclesListener</span><wbr><span class="parameters">(<a href="../../emulation/PassedCyclesListener.html" title="interface in net.emustudio.emulib.emulation">PassedCyclesListener</a>&nbsp;listener)</span></div>
+<div class="block">Adds a listener of executed cycles. The emulation thread calls it after every instruction, so it must be fast.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>passedCyclesListener</code> - passed cycles listener</dd>
+<dd><code>listener</code> - listener</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="removePassedCyclesListener(net.emustudio.emulib.plugin.cpu.CPUContext.PassedCyclesListener)">
+<section class="detail" id="removePassedCyclesListener(net.emustudio.emulib.emulation.PassedCyclesListener)">
 <h3>removePassedCyclesListener</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">removePassedCyclesListener</span><wbr><span class="parameters">(<a href="CPUContext.PassedCyclesListener.html" title="interface in net.emustudio.emulib.plugin.cpu">CPUContext.PassedCyclesListener</a>&nbsp;passedCyclesListener)</span></div>
-<div class="block">Removes given passed cycles listener</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">removePassedCyclesListener</span><wbr><span class="parameters">(<a href="../../emulation/PassedCyclesListener.html" title="interface in net.emustudio.emulib.emulation">PassedCyclesListener</a>&nbsp;listener)</span></div>
+<div class="block">Removes a listener of executed cycles.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>passedCyclesListener</code> - passed cycles listener</dd>
+<dd><code>listener</code> - listener; nothing happens if it is not registered</dd>
 </dl>
 </div>
 </section>

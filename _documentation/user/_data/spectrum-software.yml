@@ -6,7 +6,7 @@
       anchors: ["manic-miner","classic-48k-games"]
       introduction: "Matthew Smith’s 1983 platform game sends Miner Willy into 20 caverns. Collect each key and reach the flashing exit before the air runs out. The first cavern already has a mining robot on patrol and platforms that crumble underfoot. Later rooms add hazards such as conveyor belts, so the safest route can matter as much as the timing of a jump."
       screenshot: "gameplay-manic-miner.png"
-      alt: "Willy and a yellow guardian in the Central Cavern"
+      alt: "Miner Willy in the Central Cavern"
       download: "https://worldofspectrum.net/item/0003012/"
       download_label: "Manic Miner from the archive"
       prepare:
@@ -20,14 +20,14 @@
       anchors: ["jet-set-willy"]
       introduction: "Matthew Smith’s 1984 sequel opens the morning after Miner Willy’s party. Maria bars the bedroom until Willy collects the items his guests left behind. The mansion’s rooms connect in a maze of stairs, ropes and moving hazards. You can explore much of the house in different orders, so finding a reliable route becomes part of the game."
       screenshot: "gameplay-jet-set-willy.png"
-      alt: "Willy dodging a blue enemy on the Top Landing"
+      alt: "Willy in The Bathroom"
       download: "https://worldofspectrum.net/item/0002589/"
       download_label: "Jet Set Willy from the archive"
       prepare:
         - "On the archive page, choose a 48K TAP or TZX release. Extract the tape image if the download is an archive."
       steps:
-        - "Use the archive’s colour-code sheet if the game requests a code."
-        - "At the title screen, press **Enter** to start in the bathroom."
+        - "The game asks for a colour code. Find the grid position on the colour-code sheet of the archive and enter the four colours with the keys **1** to **4**."
+        - "At the title screen, press **Enter** to start in The Bathroom."
 
     - id: "head-over-heels"
       name: "Head over Heels"
@@ -42,8 +42,8 @@
       prepare:
         - "On the archive page, choose a 48K TAP or TZX release. Extract the tape image if the download is an archive."
       steps:
-        - "Press **Enter** at the title screen. Press **Enter** to accept **Keys/Key Joystick**."
-        - "At the game menu, highlight **Play the Game** and press **Enter**."
+        - "Press any key when the picture appears. In **Select Joystick**, press **Enter** to play with the keyboard."
+        - "In the red menu, highlight **Play the Game** and press **Enter**. The map of the Blacktooth Empire appears."
 
     - id: "kontrabant"
       name: "Kontrabant"
@@ -58,17 +58,16 @@
       prepare:
         - "On the archive page, download the tape archive and extract `Kontrabant.tzx`."
       steps:
-        - "Leave the tape playing through the illustrated title screen. At normal speed, wait about five minutes for the Slovenian welcome screen."
-        - "Focus the display, press **A**, type `VEN`, and press **Enter** to go outside."
+        - "Leave the tape playing through the illustrated title screen. At normal speed, wait about five minutes for the red line **Požgečkaj za nadaljevanje**."
+        - "Focus the display and press **A** to continue. At the prompt, type `VEN` and press **Enter** to go outside."
 
     - id: "tetris-2"
       name: "Tetris 2"
       method: "tape"
       model: "Amstrad ZX Spectrum +2"
-      roms: ["plus2-0.rom", "plus2-1.rom"]
       loader: "Tape Loader"
       introduction: "František Fuka’s falling-block puzzle has a two-player mode with separate wells and scores. Build complete horizontal lines before the blocks reach the top. The menu lets you choose independent play, change the controls, and select 128K music. On the +2, you can hear the AY soundtrack while both players use the same keyboard."
-      loading: "The +2 loads the tape from its startup menu, the same way it reads the cassette in its built-in deck. In emuStudio, Tape Player supplies the tape signal."
+      loading: "The +2 loads the tape from its startup menu, the same way it reads the cassette in its built-in deck. In emuStudio, the audio tape player supplies the tape signal."
       screenshot: "software/tetris-2-plus2.png"
       alt: "The Tetris 2 menu showing independent players and 128K music"
       file: "Tetris2.tap"
@@ -85,21 +84,21 @@
       method: "tape"
       introduction: "David Durčák and Marián Ferko’s puzzle game sends two explorers through rooms full of switches and platforms. A switch one explorer can reach may open a route for the other, so plan where to leave each character before moving on. Ultrasoft published the Spectrum original in 1994."
       screenshot: "gameplay-quadrax.png"
-      alt: "Two explorers in a room with platforms and machinery"
-      file: "Quadrax.tap"
+      alt: "Two explorers in a small cave"
+      file: "Quadrax.tzx"
       download: "https://cs.speccy.cz/games/Quadrax.zip"
       download_label: "the Quadrax ZIP archive"
       archive: true
       steps:
-        - "At the main menu, press **1** to start."
+        - "Press any key at the picture. In the main menu, press **1** to start."
 
     - id: "towdie"
       name: "Towdie"
       method: "tape"
       introduction: "DSA Computer Graphics made this Slovak arcade adventure, published by Ultrasoft in 1994. Explore the kingdom of Alkria, collect objects, and work out where to use them. The story unfolds across illustrated locations populated by characters including a cook and a smith."
       screenshot: "gameplay-towdie.png"
-      alt: "Towdie beside a wooden platform and brightly coloured rocks"
-      file: "Towdie.tap"
+      alt: "Towdie among red and cyan rocks by a tree"
+      file: "Towdie.tzx"
       download: "https://cs.speccy.cz/games/Towdie.zip"
       download_label: "the Towdie ZIP archive"
       archive: true
@@ -128,14 +127,14 @@
       download_label: "the Podraz 3 ZIP archive"
       archive: true
       steps:
-        - "Press **Enter** on the introduction to open the in-game terminal."
+        - "Wait until the whole introduction is on the screen, then press **Enter** to open the in-game terminal."
 
     - id: "horace-goes-skiing"
       name: "Horace Goes Skiing"
       method: "tape"
       model: "Sinclair ZX Spectrum 16K"
       introduction: "William Tang’s game sends Horace through traffic to rent skis. First get across the road and back with your skis, then steer through the slalom gates on the mountain. Horace starts with a cash allowance, and road accidents cost money, so reaching the snow is a challenge of its own."
-      loading: "The game fits in the original 16 KiB of RAM. Sinclair BASIC loads the image through Tape Player, just as the real machine reads a cassette through its EAR socket."
+      loading: "The game fits in the original 16 KiB of RAM. Sinclair BASIC loads the image through the audio tape player, just as the real machine reads a cassette through its EAR socket."
       screenshot: "software/horace-goes-skiing.png"
       alt: "Horace waiting to cross the road to the ski rental shop"
       file: "HSKIING.TAP"
@@ -152,27 +151,26 @@
       name: "Donkey Kong (tape)"
       method: "tape"
       model: "Amstrad ZX Spectrum +2B"
-      roms: ["plus2a-0.rom", "plus2a-1.rom", "plus2a-2.rom", "plus2a-3.rom"]
       loader: "Loader"
       introduction: "Artonapilos’s Spectrum adaptation recreates the arcade game’s four stages. Climb the girders and dodge barrels on the way to Pauline. The author devised colour effects to keep the large sprites and scenery readable on the Spectrum. On the +2B, extended memory adds a high-score table, and the AY chip plays the music."
-      loading: "Use the +2B startup loader with the tape image. Tape Player supplies the cassette signal that the physical +2B would read from its built-in deck."
+      loading: "Use the +2B startup loader with the tape image. The audio tape player supplies the cassette signal that the physical +2B would read from its built-in deck."
       screenshot: "software/donkey-kong-plus2b.png"
-      alt: "Donkey Kong’s opening girders and ladders on the Spectrum +2B"
+      alt: "Donkey Kong carrying Pauline up the girders on the Spectrum +2B"
       file: "dk-spectrum.tap"
       download: "https://artonapilos.itch.io/donkey-kong"
       download_label: "Donkey Kong from the author’s site"
       prepare:
         - "Choose the `dk-spectrum.tap` download."
       steps:
-        - "Press any key after loading. At the controls screen, press **1** for keyboard and **Enter** to start."
+        - "Press any key after loading and again at the title and high-score screens. In the controls menu, press **1** for keyboard and **Enter** to start."
 
     - id: "hi-color-hero"
       name: "Hi-Color Hero"
       method: "tape"
+      letters: true
       model: "Timex TC2048"
-      roms: ["tc2048.rom"]
       introduction: "Pete’s Hobby’s shooter uses the Timex extended colour mode to draw targets and laser fire. Clear each wave with as few shots as you can. The game has ten waves and five types of targets. Moving toward the centre speeds up the action, so you can set a faster pace as your aim improves."
-      loading: "Use the TC2048 cassette release and its standard BASIC loader. The game expects the Timex display circuitry and Kempston joystick input."
+      loading: "The bundled TC2048 starts with OpenSE BASIC, where you type each command letter by letter. The game expects the Timex display circuitry and Kempston joystick input."
       screenshot: "software/hi-color-hero.png"
       alt: "Hi-Color Hero displaying its multicolour stripes and score in emuStudio"
       file: "hihe_TC_V1_0_00.tap"
@@ -181,18 +179,18 @@
       prepare:
         - "Choose **Hi-Color Hero TC2048 V1.0.00**."
       steps:
-        - "Select **Kempston** in the Spectrum display toolbar. Focus the display and press **Space** to start."
+        - "Choose **Kempston** in the joystick list of the **ZX Spectrum ULA** toolbar. Focus the display and press **Space** to start."
         - "Use the arrow keys to move and **Space** to fire."
 
     - id: "didaktik-mur"
       name: "Múr"
       method: "tape"
+      letters: true
       model: "Didaktik Gama ’89"
-      roms: ["dgama89.rom"]
       introduction: "This brick-breaking game comes from the Didaktik Gama introductory cassette. It shows what Gama BASIC can do with a bat, a ball, and a wall of bricks. The opening screen presents the game as a programming example, and the Slovak instructions explain how to speed up the bat for a long return."
-      loading: "Load the standalone Múr tape from the archive. Gama BASIC reads the standard cassette signal through Tape Player."
+      loading: "The bundled Gama starts with OpenSE BASIC, where you type each command letter by letter. The archive holds several tapes of the Gama cassette; load the one with Múr alone."
       screenshot: "software/didaktik-mur.png"
-      alt: "Múr running on the Didaktik Gama with the paddle under the coloured bricks"
+      alt: "Múr on the Didaktik Gama, with a brick wall, a ball, and a paddle"
       file: "didaktik_gama89_tape_MUR_game.tap"
       download: "https://ci5.speccy.cz/files/kazetadidaktigama.zip"
       download_label: "the Didaktik Gama cassette archive"
@@ -209,11 +207,11 @@
       anchors: ["bundled-examples","border_stripesasm","borderstripesasm"]
       file: "border_stripes.asm"
       introduction: "Fill the screen with bright yellow and blue vertical stripes. The blue border frames the bitmap so you can see which part of the picture the program draws. The Spectrum stores the pixel pattern and its colours separately. Here the same two colours cover the entire image, so the alternating stripes come from the bitmap alone."
-      loading: "The bundled assembler loads the program directly into RAM at `0x8000`. On a real Spectrum, you would first transfer the assembled bytes to RAM and start them at that address."
+      loading: "**Load to memory** copies the compiled program directly into RAM at `0x8000`. On a real Spectrum, you would first transfer the assembled bytes to RAM and start them at that address."
       screenshot: "software/border-stripes.png"
       alt: "Bright yellow and blue vertical stripes inside a blue border"
       steps:
-        - "Check for yellow and blue stripes across the display."
+        - "Check for yellow and blue stripes across the display. The program then stops at `HALT`."
 
     - id: "ay-ode-to-joy"
       name: "Ode to Joy (AY)"
@@ -222,10 +220,11 @@
       anchors: ["ayodetojoyasm","ay_ode_to_joyasm"]
       file: "ay_ode_to_joy.asm"
       introduction: "Hear the opening of Beethoven’s “Ode to Joy” in three voices. The AY chip can produce three independent tones, so the melody and its accompaniment can sound at the same time. The waveform monitor shows the combined signal from those voices as the arrangement progresses."
-      loading: "The assembler loads the demo into RAM at `0x8000`. The 48K + AY preset supplies the three-channel AY chip found in later Spectrums and external 48K sound interfaces."
+      loading: "**Load to memory** copies the compiled demo into RAM at `0x8000`. The 48K + AY preset supplies the three-channel AY chip found in later Spectrums and external 48K sound interfaces."
       device: "AY-3-8910"
       screenshot: "software/ay-ode-to-joy.png"
-      alt: "Mixed output from the Ode to Joy demo in emuStudio's AY waveform monitor"
+      window_width: 532
+      alt: "The waveform of three voices in the AY-3-8910 window"
       prepare:
         - "Enable host audio."
       steps:
@@ -238,9 +237,10 @@
       anchors: ["twinklebeeperasm","twinkle_beeperasm"]
       file: "twinkle_beeper.asm"
       introduction: "The 48K Spectrum’s built-in beeper plays the first seven notes of the familiar melody. The beeper produces a tone when the program switches its output rapidly between two levels. A higher note uses a shorter interval between switches, so the same simple output can play the whole phrase."
-      loading: "The assembler loads the demo directly into RAM at `0x8000`. Use the 48K preset for the original beeper and its 3.5 MHz timing."
+      loading: "**Load to memory** copies the compiled demo directly into RAM at `0x8000`. Use the 48K preset for the original beeper and its 3.5 MHz timing."
       screenshot: "software/twinkle-beeper.png"
-      alt: "The emuStudio debugger stopped at the beeper output instruction"
+      window_width: 1000
+      alt: "The emuStudio debugger paused in the beeper loop"
       prepare:
         - "Enable host audio."
       steps:
@@ -256,24 +256,11 @@
       screenshot: "software/sjasmplus-relocation.png"
       alt: "A green SjASMPlus wordmark scrolling across the Spectrum screen"
       steps:
-        - "At **Enter address**, click **Stop** in Tape Player. Focus the display, type `32768`, and press **Enter**. Click **Play** to restart the tape. BASIC searches for the code block."
-        - "Wait for the scrolling wordmark. Click **Stop** in the emulator when you finish."
+        - "At **Enter address**, click **Stop** in **Audio tape player**. Focus the display, type `32768`, and press **Enter**. Click **Play** to restart the tape. BASIC searches for the code block."
+        - "Wait for the scrolling wordmark. Click **Stop emulation** when you finish."
       links:
         - label: "SjASMPlus source and documentation"
           url: "https://github.com/z00m128/sjasmplus"
-
-    - id: "sjasmplus-taplib"
-      name: "SjASMPlus TapLib Example"
-      method: "tape"
-      file: "Example.tap"
-      introduction: "Busy soft’s TapLib example packages a short machine-code program and its BASIC loader into one tape. After loading, the program copies bytes from ROM into screen memory. The Spectrum reads those bytes as pixels and colour attributes, which turns part of the ROM into the colourful pattern shown here."
-      loading: "Assemble the host-side example to create a TAP with a BASIC launcher. The virtual Spectrum then reads the generated cassette image and starts the routine at `0x8000`."
-      prepare:
-        - "Install [SjASMPlus](https://github.com/z00m128/sjasmplus)."
-        - "Copy `Example.asm` and `TapLib.asm` from `media/zx-spectrum/sjasmplus/TapLib/` to a writable folder."
-        - "In that folder, run `sjasmplus Example.asm` to create `Example.tap`."
-      screenshot: "software/sjasmplus-taplib.png"
-      alt: "A Spectrum bitmap showing the ROM bytes copied by the TapLib example"
 
 - category: "Music demos"
   programs:
@@ -281,12 +268,11 @@
       name: "Acoustic Dreams"
       method: "tape"
       model: "Sinclair ZX Spectrum 128K"
-      roms: ["128-0.rom", "128-1.rom"]
       loader: "Tape Loader"
       introduction: "The Gasman’s 1997 demo collects AY tunes in an on-screen jukebox. It opens with an animated title before presenting a list of tracks. The 128K Spectrum’s sound chip supplies the music, so you can use this tape to hear several pieces on the same machine without loading each one separately."
-      loading: "The 128K cassette loader starts the demo’s menu. Tape Player supplies the cassette signal, and the 128K preset supplies the AY sound chip."
+      loading: "The 128K cassette loader starts the demo’s menu. The audio tape player supplies the cassette signal, and the 128K preset supplies the AY sound chip."
       screenshot: "software/acoustic-dreams.png"
-      alt: "The Acoustic Dreams music demo in the Sinclair ZX Spectrum 128K preset"
+      alt: "The title screen of the Acoustic Dreams music demo"
       file: "Acoustic Dreams (1997)(Gasman)(48K-128K).tap"
       download: "https://www.planetemu.net/rom/sinclair-zx-spectrum-demos-tap/acoustic-dreams-1997-gasman-48k-128k"
       download_label: "the Acoustic Dreams tape archive"
@@ -300,7 +286,6 @@
       name: "128 Music"
       method: "tape"
       model: "Amstrad ZX Spectrum +2A"
-      roms: ["plus2a-0.rom", "plus2a-1.rom", "plus2a-2.rom", "plus2a-3.rom"]
       loader: "Loader"
       introduction: "Castor Cracking Group’s 1987 music demo accompanies a detailed spaceship illustration with AY sound. The title and ship share the screen while the tune plays. This is the first of the group’s two 128 Music releases, and it gives the +2A’s cassette loader and sound chip a short workout."
       loading: "Load the image from the +2A startup menu. The virtual tape deck supplies the cassette signal, and the +2A preset has the AY chip the demo uses."
@@ -323,9 +308,7 @@
       screenshot: "software/z80full.png"
       alt: "z80test Full output on the emuStudio Spectrum display"
       file: "z80full.tap"
-      download: "https://zxe.io/depot/software/ZX%20Spectrum/Zilog%20Z80%20CPU%20Test%20Suite%20v1.2a%20%282023-12-02%29%28Rak%2C%20Patrik%29%5B%21%5D.zip"
-      archive: true
-      download_label: "z80test v1.2a archive"
+      directory: "media/zx-spectrum/z80test/"
       steps:
         - "Press **Y** at each `scroll?` prompt to continue through the results."
       reference: "All tests passed."
@@ -340,9 +323,7 @@
       screenshot: "software/z80flags.png"
       alt: "z80test Flags output on the emuStudio Spectrum display"
       file: "z80flags.tap"
-      download: "https://zxe.io/depot/software/ZX%20Spectrum/Zilog%20Z80%20CPU%20Test%20Suite%20v1.2a%20%282023-12-02%29%28Rak%2C%20Patrik%29%5B%21%5D.zip"
-      archive: true
-      download_label: "z80test v1.2a archive"
+      directory: "media/zx-spectrum/z80test/"
       steps:
         - "Press **Y** at each `scroll?` prompt to continue through the results."
       reference: "All tests passed."
@@ -357,9 +338,7 @@
       screenshot: "software/z80doc.png"
       alt: "z80test Documented output on the emuStudio Spectrum display"
       file: "z80doc.tap"
-      download: "https://zxe.io/depot/software/ZX%20Spectrum/Zilog%20Z80%20CPU%20Test%20Suite%20v1.2a%20%282023-12-02%29%28Rak%2C%20Patrik%29%5B%21%5D.zip"
-      archive: true
-      download_label: "z80test v1.2a archive"
+      directory: "media/zx-spectrum/z80test/"
       steps:
         - "Press **Y** at each `scroll?` prompt to continue through the results."
       reference: "All tests passed."
@@ -374,9 +353,7 @@
       screenshot: "software/z80docflags.png"
       alt: "z80test Documented Flags output on the emuStudio Spectrum display"
       file: "z80docflags.tap"
-      download: "https://zxe.io/depot/software/ZX%20Spectrum/Zilog%20Z80%20CPU%20Test%20Suite%20v1.2a%20%282023-12-02%29%28Rak%2C%20Patrik%29%5B%21%5D.zip"
-      archive: true
-      download_label: "z80test v1.2a archive"
+      directory: "media/zx-spectrum/z80test/"
       steps:
         - "Press **Y** at each `scroll?` prompt to continue through the results."
       reference: "All tests passed."
@@ -391,9 +368,7 @@
       screenshot: "software/z80ccf.png"
       alt: "z80test CCF output on the emuStudio Spectrum display"
       file: "z80ccf.tap"
-      download: "https://zxe.io/depot/software/ZX%20Spectrum/Zilog%20Z80%20CPU%20Test%20Suite%20v1.2a%20%282023-12-02%29%28Rak%2C%20Patrik%29%5B%21%5D.zip"
-      archive: true
-      download_label: "z80test v1.2a archive"
+      directory: "media/zx-spectrum/z80test/"
       steps:
         - "Press **Y** at each `scroll?` prompt to continue through the results."
       reference: "All tests passed."
@@ -421,9 +396,7 @@
       screenshot: "software/z80memptr.png"
       alt: "z80test MEMPTR output on the emuStudio Spectrum display"
       file: "z80memptr.tap"
-      download: "https://zxe.io/depot/software/ZX%20Spectrum/Zilog%20Z80%20CPU%20Test%20Suite%20v1.2a%20%282023-12-02%29%28Rak%2C%20Patrik%29%5B%21%5D.zip"
-      archive: true
-      download_label: "z80test v1.2a archive"
+      directory: "media/zx-spectrum/z80test/"
       steps:
         - "Press **Y** at each `scroll?` prompt to continue through the results."
       reference: "All tests passed."
@@ -457,7 +430,7 @@
       alt: "Z80 Block Instruction Flags output on the emuStudio Spectrum display"
       file: "z80bltst.tap"
       download: "https://raw.githubusercontent.com/MrKWatkins/ZXSpectrumNextTests/develop/Tests/ZX48_ZX128/Z80BlockInstructionFlags/z80bltst.tap"
-      reference: "The flag checks and HF-vs-B log passed. The October run skipped the first INIR and INDR cases, shown as `unexpected IN 1F,FE,FF`, on a setup without Kempston input."
+      reference: "All flag checks and the HF-vs-B log pass and are green. The 48K has no Kempston joystick, so the first INIR and INDR rows show `unexpected IN 1F,FE,FF`."
       links:
         - label: "Upstream source and test notes"
           url: "https://github.com/MrKWatkins/ZXSpectrumNextTests/tree/develop/Tests/ZX48_ZX128/Z80BlockInstructionFlags"
@@ -485,8 +458,8 @@
       file: "int_skip.tap"
       directory: "media/zx-spectrum/int-skip/"
       steps:
-        - "Read the final result screen. Click **Stop** to end the final loop."
-      reference: "Two interrupt service entries per interrupt. DD, FD, EI and DI defer or block acceptance. SCF followed by CCF allows it. IFF2 checks passed."
+        - "Read the final result screen. Click **Stop emulation** to end the final loop."
+      reference: "Two interrupt service entries per interrupt. DD, FD, DDFD, EI, and DI defer or block acceptance. SCF followed by CCF allows it. The IFF2 reading with `LD A,I` and `LD A,R` shows **CPU bug**, as on a real NMOS Z80."
       links:
         - label: "Upstream source and test notes"
           url: "https://github.com/MrKWatkins/ZXSpectrumNextTests/tree/develop/Tests/ZX48_ZX128/Z80IntSkip"
@@ -500,9 +473,9 @@
       file: "zexall.tap"
       download: "https://zxe.io/depot/software/ZX%20Spectrum/Z80%20Full%20Instruction%20Set%20Exerciser%20for%20Spectrum%20%282018%29%28Harston%2C%20Jonathan%20Graham%29%5B%21%5D.tap"
       steps:
-        - "Leave emulation running while the instruction groups finish. A full run can take hours."
+        - "Leave emulation running while the instruction groups finish. At 3.5 MHz, a full run takes many hours. [Speed up the computer](z80-cpu#speed-up-the-computer) to finish it in about two hours."
         - "Press **Y** at each `scroll?` prompt to continue."
-      reference: "All 67 instruction groups reported OK when checked independently."
+      reference: "All 67 instruction groups report `OK`. The test ends with `Tests complete`."
       anchors: ["additional-cpu-interrupt-and-memory-tests"]
 
     - id: "zexdoc"
@@ -514,9 +487,9 @@
       file: "zexdoc.tap"
       download: "https://zxe.io/depot/software/ZX%20Spectrum/Z80%20Documented%20Instruction%20Set%20Exerciser%20for%20Spectrum%20%282018%29%28Harston%2C%20Jonathan%20Graham%29%5B%21%5D.tap"
       steps:
-        - "Leave emulation running while the instruction groups finish. A full run can take hours."
+        - "Leave emulation running while the instruction groups finish. At 3.5 MHz, a full run takes many hours. [Speed up the computer](z80-cpu#speed-up-the-computer) to finish it in about two hours."
         - "Press **Y** at each `scroll?` prompt to continue."
-      reference: "All 67 instruction groups reported OK when checked independently."
+      reference: "All 67 instruction groups report `OK`. The test ends with `Tests complete`."
 
     - id: "z80tests"
       name: "Woodmass Z80 Test Suite"
@@ -697,7 +670,7 @@
       download_label: "ULA Test 3 TAP"
       steps:
         - "Keep the `FFFF` / `FFFE` defaults when comparing with the reference."
-      reference: "In the default `FFFF` / `FFFE` scan, rows 14329–14473 matched the 48K reference."
+      reference: "In the default `FFFF` / `FFFE` scan, rows 14329–14473 show the bytes that the ULA reads. The other rows show the idle bus."
       links:
         - label: "Spectrum test catalog and reference screens"
           url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
@@ -727,7 +700,7 @@
       download_label: "48K NEC Contention Test Suite TAP"
       steps:
         - "Select each of the six tests from the menu and compare its screen with the published reference."
-      reference: "All six menu tests matched their published screens."
+      reference: "All six menu tests match their published screens. In the first test, emuStudio also draws the snow effect, which the reference has disabled."
       links:
         - label: "Spectrum test catalog and reference screens"
           url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
@@ -811,7 +784,7 @@
       file: "IR Contention (2023-01-08)(Woodmass, Mark)[!].tap"
       download: "https://zxe.io/depot/software/ZX%20Spectrum/IR%20Contention%20%282023-01-08%29%28Woodmass%2C%20Mark%29%5B%21%5D.tap"
       download_label: "I/R Refresh Contention TAP"
-      reference: "The display and border bands matched the 48K reference with snow disabled."
+      reference: "The display and border bands match the 48K reference. A few dots differ, because emuStudio draws the snow effect and the reference has it disabled."
       links:
         - label: "Spectrum test catalog and reference screens"
           url: "https://github.com/redcode/ZXSpectrum/wiki/Tests"
@@ -824,18 +797,16 @@
       introduction: "The +3 disk edition of Artonapilos’s arcade adaptation starts from the built-in drive. Climb the girders, jump the barrels, and rescue Pauline. The game opens with an animation before the first stage, and the +3’s extra memory makes the introduction, controls, and high-score table available between games."
       loading: "The +3 boot menu loads this edition through its disk drive. In emuStudio, mount the DSK in the virtual drive before selecting the loader."
       screenshot: "software/donkey-kong-plus3.png"
-      alt: "Donkey Kong running from its disk image on the Spectrum +3"
+      alt: "The first stage of Donkey Kong, with Kong at the top and Mario at the bottom"
       download: "https://artonapilos.itch.io/donkey-kong"
       download_label: "Donkey Kong from the author’s site"
       prepare:
         - "Choose the `dk-spectrum.dsk` download."
       steps:
-        - "In **Open virtual computer**, select **Amstrad ZX Spectrum +3** and click **Edit computer**."
-        - "In **Spectrum Bus → Settings**, use **Browse…** to set **ROM 0** through **ROM 3** to `plus3-0.rom`, `plus3-1.rom`, `plus3-2.rom`, and `plus3-3.rom`, in that order."
-        - "Click **Save & Close**, then **Open computer**."
-        - "In **Emulator → Peripheral devices**, open **ZX Spectrum +3 Disk**. Click **Mount…** and select `dk-spectrum.dsk`."
-        - "Open **Spectrum ULA** and click **Run**. Highlight **Loader** in the boot menu and press **Enter**."
-        - "Press any key after loading. At the controls screen, press **1** for keyboard and **Enter** to start."
+        - "In **Open virtual computer**, select **Amstrad ZX Spectrum +3** and click **Open**."
+        - "In **Emulator → Peripheral devices**, open **ZX Spectrum +3 Disk**. Click **Mount...** and select `dk-spectrum.dsk`."
+        - "Open **ZX Spectrum ULA** and click **Run emulation**. Highlight **Loader** in the boot menu and press **Enter**."
+        - "Press any key after loading and again at the title and high-score screens. In the controls menu, press **1** for keyboard and **Enter** to start."
 
     - id: "int-skip-trd"
       name: "Int Skip (TR-DOS disk)"
@@ -846,37 +817,11 @@
       screenshot: "software/int-skip-trd.png"
       alt: "Int Skip result screen on the emuStudio Pentagon 128K"
       steps:
-        - "In **Open virtual computer**, select **Pentagon 128K (1991)** and click **Edit computer**."
-        - "In **Spectrum Bus → Settings**, browse to `pentagon-0.rom` for **ROM 0 (16 KiB)** and `pentagon-1.rom` for **ROM 1 (16 KiB)**."
-        - "Select **Beta 128 Disk** and browse to `trdos.rom` for **TR-DOS ROM**."
-        - "Click **Save & Close**, then **Open computer**."
-        - "In **Emulator → Peripheral devices**, open **Beta 128 Disk**, click **Mount…**, and select `media/zx-spectrum/int-skip/int_skip.trd` from the emuStudio installation."
-        - "Open **Spectrum ULA** and click **Run**. In the boot menu, press **Shift+6** until **TR-DOS** is highlighted, then press **Enter**."
-        - "At the `A>` prompt, press **R** to enter `RUN`, then press **Enter**. Read the result screen and click **Stop** to end the final loop."
+        - "emuStudio does not include the ROMs of the Pentagon. Before the first start, copy your `pentagon-0.rom`, `pentagon-1.rom`, and `trdos.rom` to `media/pentagon-128k/` in the emuStudio installation. See [Install the Pentagon ROMs](models#install-the-pentagon-roms)."
+        - "In **Open virtual computer**, select **Pentagon 128K (1991)** and click **Open**."
+        - "In **Emulator → Peripheral devices**, open **Beta 128 Disk Interface**, click **Mount...**, and select `media/zx-spectrum/int-skip/int_skip.trd` from the emuStudio installation."
+        - "Open **ZX Spectrum ULA** and click **Run emulation**. In the boot menu, press **Shift+6** until **TR-DOS** is highlighted, then press **Enter**."
+        - "At the `A>` prompt, press **R** to enter `RUN`, then press **Enter**. Read the result screen and click **Stop emulation** to end the final loop."
       links:
         - label: "Upstream source and test notes"
           url: "https://github.com/MrKWatkins/ZXSpectrumNextTests/tree/develop/Tests/ZX48_ZX128/Z80IntSkip"
-
-- category: "Software for other hardware"
-  programs:
-    - id: "speccyboot"
-      screenshot_unavailable: true
-      name: "SpeccyBoot 1.4"
-      model: "a Spectrum with SpeccyBoot"
-      anchors: ["speccyboot-and-spectrum-next"]
-      introduction: "SpeccyBoot is firmware for an Ethernet add-on. It lets a Spectrum fetch programs over the network using BOOTP and TFTP. The server supplies the boot settings and file, so a machine fitted with the peripheral can start software from another computer without transferring it to a cassette."
-      loading: "The firmware runs on SpeccyBoot’s Ethernet interface. Use the original peripheral on a Spectrum or configure the emulated interface in Fuse."
-      steps:
-        - "Find `media/zx-spectrum/speccyboot/speccyboot-1.4.rom` in the emuStudio installation."
-        - "Follow the [SpeccyBoot setup for Fuse](https://patrikpersson.github.io/speccyboot/emulation.html) to configure the peripheral and the BOOTP/TFTP server."
-
-    - id: "setautoexec"
-      screenshot_unavailable: true
-      name: "NextZXOS Test Runner"
-      model: "ZX Spectrum Next"
-      introduction: "This launcher installs a NextZXOS startup program that advances through the upstream Spectrum Next tests. It uses the Next’s extra display, storage and CPU facilities. The runner records which test comes next so it can pick up after a restart. The suite covers features such as sprites, display layers, and the Next’s extra Z80 instructions."
-      loading: "Run the launcher in NextBASIC on a Spectrum Next or an emulator with NextZXOS and its storage. The 48K model runs the separate 48K-compatible test tapes under **CPU diagnostics**."
-      steps:
-        - "Open `media/zx-spectrum-next/test-tools/` in the emuStudio installation and read `setautoexec.bas.txt`."
-        - "Copy the [upstream Spectrum Next tests](https://github.com/MrKWatkins/ZXSpectrumNextTests) to the paths listed in `setautoexec.bas.txt`."
-        - 'Load `setautoexec.tap` in NextBASIC with `LOAD ""`. Press a key at **Overwrite autoexec.bas?** to save the startup program to `c:/NextZXOS/autoexec.bas`.'
