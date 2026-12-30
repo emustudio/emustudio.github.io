@@ -48,21 +48,50 @@ The device window shows where each channel will put its next byte and whether it
 
 The **8237A DMA** window opens. It refreshes every 100 ms, and you can run, pause, or step the emulator while it is open.
 
-<figure class="guide-screenshot" style="--screenshot-width: 414px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-dma-status.png" alt="8237A DMA window. Channel 0: address 0x00E3F, count 0x7240, not masked, terminal count reached. Channel 1: 0x00202, 0x0404, masked, not reached. Channel 2: 0x04FCF, 0xFFFF, masked, reached. Channel 3: 0x02020, 0x4040, masked, not reached.">
-  <span class="circle" style="left: 27.2%; top: 77%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 42.5%; top: 77%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 55.6%; top: 77%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 74.9%; top: 77%;" aria-hidden="true">4</span>
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 369px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-dma-status.png" alt="8237A DMA window. Channel 0: address 0x0DB93, count 0xA4EC, not masked, terminal count reached. Channel 1: 0x00202, 0x0404, masked, not reached. Channel 2: 0x053F0, 0xFFFF, masked, reached. Channel 3: 0x02020, 0x4040, masked, not reached.">
+  <span class="circle" style="left: 17.8%; top: 26.97%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 51.67%; top: 26.97%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 62.24%; top: 26.97%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 85.14%; top: 26.81%;" aria-hidden="true">4</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
-| <span class="circle">1</span> | **Address**. The physical address of the next byte: the page and the 16-bit offset in one number. Channel 2 shows `0x04FCF`, which is page `0` and offset `4FCFh`. |
+| <span class="circle">1</span> | **Address**. The physical address of the next byte: the page and the 16-bit offset in one number. Channel 2 shows `0x053F0`, which is page `0` and offset `53F0h`. |
 | <span class="circle">2</span> | **Count**. The bytes left, minus one. `0xFFFF` after a transfer means the count wrapped past `0000h`: the channel moved every byte it was programmed for. |
 | <span class="circle">3</span> | **Masked**. **Yes** means the channel ignores requests. Channel 2 masked itself at terminal count because its mode has no auto-initialize. |
 | <span class="circle">4</span> | **Terminal count**. **Reached** means the count wrapped since the last guest status read at `08h`. The window itself never clears it. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **8237A DMA** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window. The picture is from another run, so
+channel 0 has other values.
+
+<figure class="guide-screenshot" style="--screenshot-width: 444px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-dma-status-terminal.png" alt="8237A DMA window in the terminal version with one row for each channel">
+  <span class="circle" style="left: 17.03%; top: 58.01%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 61.15%; top: 58.01%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 61.15%; top: 74.39%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 73.31%; top: 74.39%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Address**. The physical address of the next byte: the page and the 16-bit offset in one number. Channel 2 shows `0x053F0`, which is page `0` and offset `53F0h`. |
+| <span class="circle">2</span> | **Count**. The bytes left, minus one. `0xFFFF` after a transfer means the count wrapped past `0000h`: the channel moved every byte it was programmed for. |
+| <span class="circle">3</span> | **Masked**. **Yes** means the channel ignores requests. Channel 2 masked itself at terminal count because its mode has no auto-initialize. |
+| <span class="circle">4</span> | **Terminal count**. **Reached** means the count wrapped since the last guest status read at `08h`. The window itself never clears it. |
+
+</div>
+</div>
 
 ### Decode the channel rows
 
@@ -71,9 +100,9 @@ finished. The rows in the screenshot decode like this:
 
 | Channel | Row | What it means |
 |:--------|:----|:--------------|
-| 0 | `0x00E3F`, `0x7240`, **No**, **Reached** | DRAM refresh is running. Each refresh adds 1 to the offset and subtracts 1 from the count, without touching memory. After 29,249 more refreshes, about 441 ms, the count wraps and auto-initialize reloads it. |
+| 0 | `0x0DB93`, `0xA4EC`, **No**, **Reached** | DRAM refresh is running. Each refresh adds 1 to the offset and subtracts 1 from the count, without touching memory. After 42,221 more refreshes, about 637 ms, the count wraps and auto-initialize reloads it. |
 | 1 | `0x00202`, `0x0404`, **Yes**, **No** | Unused. The values are left over from the BIOS register test, and the channel stays masked. |
-| 2 | `0x04FCF`, `0xFFFF`, **Yes**, **Reached** | The last floppy transfer finished. Its final byte went to `04FCEh`. |
+| 2 | `0x053F0`, `0xFFFF`, **Yes**, **Reached** | The last floppy transfer finished. Its final byte went to `053EFh`. |
 | 3 | `0x02020`, `0x4040`, **Yes**, **No** | No transfer yet, because this machine has no fixed-disk adapter. The values are left over from the BIOS register test. |
 
 {: .note }

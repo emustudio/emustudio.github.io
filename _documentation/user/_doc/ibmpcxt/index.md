@@ -47,7 +47,7 @@ uses. The values follow IBM's standard assignments for the 5160.
 | [`pc-disk`]({{ site.baseurl }}/ibmpcxt/pc-disk) | Xebec fixed disk adapter with two drives. Installed only after you set its option ROM. | `320h`–`323h`, IRQ 5, DMA 3, ROM at `C8000h` |
 | [`pc-video`]({{ site.baseurl }}/ibmpcxt/pc-video) | CGA display with an on-screen keyboard. Switchable to the monochrome MDA. | CGA: `3D0h`–`3DFh`, `B8000h` |
 | [`pc-speaker`]({{ site.baseurl }}/ibmpcxt/pc-speaker) | Plays the speaker signal on the host sound card. | Driven by `61h` and timer channel 2 |
-| [`i8087-coprocessor`]({{ site.baseurl }}/ibmpcxt/i8087-coprocessor) | Intel 8087 floating-point unit. Not installed in the preset; you can enable it in the settings. | NMI |
+| [`i8087-coprocessor`]({{ site.baseurl }}/ibmpcxt/i8087-coprocessor) | Intel 8087 floating-point unit. To get a PC/XT without it, remove the plugin. | NMI |
 | [`pc-parallel`]({{ site.baseurl }}/ibmpcxt/pc-parallel) | Three printer ports that keep the printed bytes. | `3BCh`, `378h`, `278h`, IRQ 7 |
 | [`pc-serial`]({{ site.baseurl }}/ibmpcxt/pc-serial) | Two 8250 serial port chips: COM1 and COM2. | COM1 `3F8h` IRQ 4, COM2 `2F8h` IRQ 3 |
 | [`vt100-terminal`]({{ site.baseurl }}/brainduck/terminal) | Two terminals attached to the serial ports: **VT100 terminal #1** to COM1 and **VT100 terminal #2** to COM2. | – |
@@ -64,9 +64,8 @@ in detail.
 
 1. Choose **IBM PC/XT (5160)** in the [computer chooser]({{ site.baseurl }}/application/opening-computer) and select the
    **Emulator** tab.
-1. In **Peripheral devices**, double-click **PC floppy drives**. In the **Drive A:** section, click **Mount...** and
-   select the DOS system diskette image. The line below **Image** shows `180 KiB`. See
-   [the diskette guide]({{ site.baseurl }}/ibmpcxt/pc-floppy).
+1. In **Peripheral devices**, double-click **PC floppy drives**. Select drive **A:**, click **Mount...**, and
+   choose the DOS system diskette image. **Size** shows `180 KiB`. See [the diskette guide]({{ site.baseurl }}/ibmpcxt/pc-floppy).
 1. Double-click **PC display**. The **PC display - CGA** window opens.
 1. Click **Reset emulation**, then **Run emulation**. The BIOS tests the hardware and prints the POST summary shown in
    the next section.
@@ -74,9 +73,27 @@ in detail.
    again at the time prompt. DOS shows the `A>` prompt.
 1. Type `ver` and press **Enter**. DOS answers `IBM Personal Computer DOS Version  2.00`.
 
-<figure class="guide-screenshot" style="--screenshot-width: 667px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 1051px">
   <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-dos-cga.png" alt="PC display after the commands ver and dir a:*.com /w: PC DOS reports version 2.00 and lists 20 files with 31232 bytes free">
 </figure>
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **PC display** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen. The picture is made of
+characters. All keys except <kbd>F11</kbd> and <kbd>F12</kbd> go to the computer. <kbd>F11</kbd> shows only the
+picture.
+
+<figure class="guide-screenshot" style="--screenshot-width: 759px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-dos-cga-terminal.png" alt="PC display in the terminal version after the commands ver and dir a:*.com /w">
+</figure>
+
+</div>
+</div>
 
 After the `A>` prompt appears, the computer is ready. The screenshot shows `ver` followed by `dir a:*.com /w`, which
 lists the 20 `.COM` files on the PC DOS 2.00 system diskette.
@@ -88,25 +105,57 @@ lists the 20 `.COM` files on the PC DOS 2.00 system diskette.
 ## Read the POST screen
 
 The power-on self-test (POST) summary is the fastest way to check the configuration. GLaBIOS prints what it found on
-the motherboard and the expansion cards before it loads DOS. The screenshot shows the preset without a fixed disk.
+the motherboard and the expansion cards before it loads DOS. The screenshot shows the preset, which has no fixed disk.
 
-<figure class="guide-screenshot" style="--screenshot-width: 667px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-post-cga.png" alt="GLaBIOS start-up screen: RAM 640 KB OK, CPU 8088, LPT 03BC 0378 0278, FDD 4, Video CGA, FPU None, and COM 03F8 02F8. Below, PC DOS asks for a new date">
-  <span class="circle" style="left: 32%; top: 20.6%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 62%; top: 20.6%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 69%; top: 27.4%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 32%; top: 30.8%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 44%; top: 37.5%;" aria-hidden="true">5</span>
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 1051px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-post-cga.png" alt="GLaBIOS start-up screen: RAM 640 KB OK, CPU 8088, LPT 03BC 0378 0278, FDD 4, Video CGA, FPU 8087, and COM 03F8 02F8. Below, PC DOS asks for a new date">
+  <span class="circle" style="left: 30.51%; top: 28.48%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 50.87%; top: 28.22%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 54.86%; top: 33.49%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 24.42%; top: 36.48%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 28.55%; top: 43.95%;" aria-hidden="true">5</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
 | <span class="circle">1</span> | **RAM** `640 KB OK` and, below it, **CPU** `8088`. The memory test passed for the RAM set in the [motherboard settings]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#configuration), and the [CPU]({{ site.baseurl }}/ibmpcxt/8086-cpu) runs as an 8088. |
-| <span class="circle">2</span> | **Video** `CGA` and, below it, **FPU** `None`. The BIOS reads both from the [SW1 switches]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#sw1-equipment-switches). **FPU** shows `8087` after you enable the [coprocessor]({{ site.baseurl }}/ibmpcxt/i8087-coprocessor#configuration). |
+| <span class="circle">2</span> | **Video** `CGA` and, below it, **FPU** `8087`. The BIOS reads both from the [SW1 switches]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#sw1-equipment-switches). Without the [8087]({{ site.baseurl }}/ibmpcxt/i8087-coprocessor#add-or-remove-the-8087), **FPU** shows `None`. |
 | <span class="circle">3</span> | **LPT** `03BC 0378 0278` and **COM** `03F8 02F8`. The BIOS found three [printer ports]({{ site.baseurl }}/ibmpcxt/pc-parallel), so LPT1 is `3BCh`, and two [serial ports]({{ site.baseurl }}/ibmpcxt/pc-serial), COM1 at `3F8h` and COM2 at `2F8h`. |
 | <span class="circle">4</span> | **FDD** `4`. The motherboard reports four [diskette drives]({{ site.baseurl }}/ibmpcxt/pc-floppy), A: through D:. |
 | <span class="circle">5</span> | DOS has loaded from drive A: and asks for the date. The emulated clock starts at `1-01-1980`. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **PC display** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen. The picture is made of
+characters. All keys except <kbd>F11</kbd> and <kbd>F12</kbd> go to the computer. <kbd>F11</kbd> shows only the
+picture.
+
+<figure class="guide-screenshot" style="--screenshot-width: 759px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/ibm-xt-post-cga-terminal.png" alt="GLaBIOS start-up screen: RAM 640 KB OK, CPU 8088, LPT 03BC 0378 0278, FDD 4, Video CGA, FPU 8087, and COM 03F8 02F8. Below, PC DOS asks for a new date">
+  <span class="circle" style="left: 27.19%; top: 22.06%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 58.3%; top: 22.06%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 65.42%; top: 29.04%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 17.7%; top: 34.28%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 21.26%; top: 44.76%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **RAM** `640 KB OK` and, below it, **CPU** `8088`. The memory test passed for the RAM set in the [motherboard settings]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#configuration), and the [CPU]({{ site.baseurl }}/ibmpcxt/8086-cpu) runs as an 8088. |
+| <span class="circle">2</span> | **Video** `CGA` and, below it, **FPU** `8087`. The BIOS reads both from the [SW1 switches]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#sw1-equipment-switches). Without the [8087]({{ site.baseurl }}/ibmpcxt/i8087-coprocessor#add-or-remove-the-8087), **FPU** shows `None`. |
+| <span class="circle">3</span> | **LPT** `03BC 0378 0278` and **COM** `03F8 02F8`. The BIOS found three [printer ports]({{ site.baseurl }}/ibmpcxt/pc-parallel), so LPT1 is `3BCh`, and two [serial ports]({{ site.baseurl }}/ibmpcxt/pc-serial), COM1 at `3F8h` and COM2 at `2F8h`. |
+| <span class="circle">4</span> | **FDD** `4`. The motherboard reports four [diskette drives]({{ site.baseurl }}/ibmpcxt/pc-floppy), A: through D:. |
+| <span class="circle">5</span> | DOS has loaded from drive A: and asks for the date. The emulated clock starts at `1-01-1980`. |
+
+</div>
+</div>
 
 With a [fixed disk]({{ site.baseurl }}/ibmpcxt/pc-disk#attach-a-fixed-disk-image) and its option ROM, GLaBIOS prints more
 lines:

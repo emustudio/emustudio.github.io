@@ -43,14 +43,17 @@ instructions.
 The status panel is on the right side of the **Emulator** tab. The following image shows a
 [program that prints one letter]({{ site.baseurl }}/brainduck/examples#print-one-letter), paused inside its loop.
 
-<figure class="guide-screenshot" style="--screenshot-width: 370px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 376px">
   <img src="{{ site.baseurl }}/assets/brainduck/status-panel.png" alt="BrainDuck CPU status panel with IP equal to 000D, P equal to 001A, the current cell 0B, loop level 1, the breakpoint state, and the next instruction +">
-  <span class="circle" style="left: 34%; top: 17.5%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 90%; top: 17.5%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 34%; top: 30.5%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 90%; top: 30.5%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 46%; top: 58%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 68%; top: 87%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 9.61%; top: 17.79%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 49.78%; top: 17.79%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 19.19%; top: 30.29%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 25.04%; top: 27.16%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 41.53%; top: 57.81%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 17.59%; top: 87.24%;" aria-hidden="true">6</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -62,6 +65,35 @@ The status panel is on the right side of the **Emulator** tab. The following ima
 | <span class="circle">4</span> | **Loop level**. The number of loops around the next instruction. For example, it is 2 at `-` in `[[-]]`. |
 | <span class="circle">5</span> | **Run state**. **breakpoint** means that the CPU is paused and you can step or run. **stopped** means that the program ended; reset the CPU to run it again. |
 | <span class="circle">6</span> | **Next**. The instruction at the address in **IP**, with its meaning in C. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), the same values are in the
+**CPU** section at the right side of the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 399px">
+  <img src="{{ site.baseurl }}/assets/brainduck/status-panel-terminal.png" alt="CPU section of the terminal version with IP equal to 0x000D, P equal to 0x001A, the current cell 0x0B, loop level 1, the breakpoint state, and the next instruction +">
+  <span class="circle" style="left: 49.4%; top: 27.1%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 49.4%; top: 37%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 44.9%; top: 46%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 38.1%; top: 54%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 58.4%; top: 65.8%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 53.9%; top: 81.7%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **IP**. The instruction pointer: the address of the next instruction. |
+| <span class="circle">2</span> | **P**. The data pointer: the address of the current cell. |
+| <span class="circle">3</span> | **(P)**. The byte in the current cell. |
+| <span class="circle">4</span> | **Loop level**. The number of loops around the next instruction. |
+| <span class="circle">5</span> | **State**. **breakpoint** means that the CPU is paused and you can step or run. **stopped** means that the program ended. |
+| <span class="circle">6</span> | **Next**. The instruction at the address in **IP**, with its meaning in C. |
+
+</div>
+</div>
 
 **IP**, **P**, and **(P)** are hexadecimal; the loop level is decimal. The fields are empty while the program runs; click
 **Pause** to see them.

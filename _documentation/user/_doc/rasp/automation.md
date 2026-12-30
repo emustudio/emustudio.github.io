@@ -83,7 +83,7 @@ Relative paths start in the directory where you run emuStudio. To keep the files
 
 ## Headless settings by plugin
 
-Only the tapes have settings. To change one for a single run, use
+The memory and the tapes have settings. To change one for a single run, use
 [`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings).
 
 ### `raspc-rasp`
@@ -96,7 +96,13 @@ There are no plugin-specific configuration keys for headless operation.
 
 ### `rasp-mem`
 
-There are no plugin-specific configuration keys for headless operation.
+The target of `--set` is `memory`.
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `image` | — | Path to a compiled `.brasp` program, loaded when the computer opens, so it runs without its source. A relative path starts in `media/`. |
+| `input_file` | — | Path to a text file with one number on each line, written over the program at each reset. A relative path starts in the current directory. |
+| `input_address` | `0` | Address of the first number of `input_file`, from `0` to `65535`. |
 
 ### `abstract-tape`
 

@@ -16,7 +16,42 @@ permalink: /brainduck/
 compiles these instructions into machine code for an abstract CPU and adds `;` as an explicit halt instruction. It is a
 [von Neumann][vonneumann]{:target="_blank"} computer: the program and its data share one memory.
 
-![VT100 terminal window with the Mandelbrot set drawn by a bundled brainfuck program]({{ site.baseurl }}/assets/brainduck/vt100-terminal.png)
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 1718px">
+  <img src="{{ site.baseurl }}/assets/brainduck/vt100-terminal.png" alt="VT100 terminal window with the Mandelbrot set drawn by a bundled brainfuck program">
+  <span class="circle" style="left: 50%; top: 47%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 8.48%; top: 97.32%;" aria-hidden="true">2</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Output of the program**. Letters draw the Mandelbrot set. |
+| <span class="circle">2</span> | **Waiting for input**. The lamp is dark, because the program does not read any keys. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **VT100 terminal** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen. The window needs a terminal of
+at least 133 × 54 characters.
+
+<figure class="guide-screenshot" style="--screenshot-width: 1209px">
+  <img src="{{ site.baseurl }}/assets/brainduck/vt100-terminal-terminal.png" alt="VT100 window in the terminal version with the Mandelbrot set drawn by a bundled brainfuck program">
+  <span class="circle" style="left: 60%; top: 29.8%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 16.7%; top: 93.9%;" aria-hidden="true">2</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Output of the program**. Letters draw the Mandelbrot set. |
+| <span class="circle">2</span> | **Waiting for input**. The lamp is dark, because the program does not read any keys. |
+
+</div>
+</div>
 
 ## Supported in emuStudio
 

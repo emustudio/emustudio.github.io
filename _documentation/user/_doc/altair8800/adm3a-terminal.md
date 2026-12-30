@@ -41,7 +41,19 @@ key sat where `Tab` is today, making it easy to reach.
 In **Emulator → Peripheral devices**, select **LSI ADM-3A terminal** and choose **Show device...**. The screen has 24 rows
 of 80 characters. On the real terminal, 24 rows were an option, because memory was expensive: the basic model had 12.
 
-![ADM-3A window with the CP/M directory on the screen and the status bar below it]({{ site.baseurl }}/assets/altair8800/adm3a-gui.png){: style="max-width: 1044px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 1044px">
+  <img src="{{ site.baseurl }}/assets/altair8800/adm3a-gui.png" alt="ADM-3A window with the CP/M directory on the screen and the status bar below it">
+  <span class="circle" style="left: 68%; top: 44%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 13.06%; top: 97.25%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 76.18%; top: 97.09%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 84.13%; top: 94.84%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 87.2%; top: 95.35%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 98.59%; top: 97.25%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 96.58%; top: 94.56%;" aria-hidden="true">7</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -53,6 +65,43 @@ of 80 characters. On the real terminal, 24 rows were an option, because memory w
 | <span class="circle">5</span> | **No artwork**. Show only the text, without the picture of the terminal. |
 | <span class="circle">6</span> | **Font**. Choose the `original` font of the ADM-3A or a `modern` one. |
 | <span class="circle">7</span> | **Always on top**. Keep the window above the other windows. The bundled computers have it on. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **LSI ADM-3A terminal**
+in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen. The window stays open and
+keeps the text.
+
+The screen takes all other keys. To use the controls below it:
+
+1. Press <kbd>Shift</kbd>+<kbd>Tab</kbd>. The focus moves from the screen to **Font**.
+2. Move between the controls with <kbd>Tab</kbd>, <kbd>Shift</kbd>+<kbd>Tab</kbd>, or the arrow keys.
+3. Press <kbd>Space</kbd> to change the selected control.
+4. Press <kbd>Tab</kbd> on **Font** to return to the screen, or <kbd>Esc</kbd> to close the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 759px">
+  <img src="{{ site.baseurl }}/assets/altair8800/adm3a-terminal.png" alt="ADM-3A window in the terminal version with the CP/M directory on the screen and the status bar below it">
+  <span class="circle" style="left: 34.3%; top: 8.2%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 26%; top: 85.4%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 39.3%; top: 83.1%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 58.3%; top: 83.1%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 71.3%; top: 83.1%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 87.3%; top: 83.1%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Screen**. Read the output of the program and type. All keys except the keys of emuStudio go to the program. |
+| <span class="circle">2</span> | **Waiting for input**. The lamp `●` is lit when the program waits for a key. |
+| <span class="circle">3</span> | **Clear screen**. Erase the screen. The program does not notice. |
+| <span class="circle">4</span> | **Half duplex**. Show each typed key on the screen. |
+| <span class="circle">5</span> | **No artwork**. Show only the text, without the picture of the terminal. It affects only the graphical version. |
+| <span class="circle">6</span> | **Font**. Choose the `original` font of the ADM-3A or a `modern` one. It affects only the graphical version. |
+
+</div>
+</div>
 
 emuStudio remembers these options. A reset of the computer clears the screen.
 
@@ -140,7 +189,37 @@ db 0
 
 The program prints a text in a box:
 
-![ADM-3A screen with the text Hello world! in a box with double lines]({{ site.baseurl }}/assets/altair8800/hello.png){: style="max-width: 1044px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 1044px">
+  <img src="{{ site.baseurl }}/assets/altair8800/hello.png" alt="ADM-3A screen with the text Hello world! in a box with double lines">
+  <span class="circle" style="left: 34.5%; top: 24%;" aria-hidden="true">1</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Output of the program**. The text in a box with double lines. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **LSI ADM-3A terminal**
+in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen.
+
+<figure class="guide-screenshot" style="--screenshot-width: 759px">
+  <img src="{{ site.baseurl }}/assets/altair8800/hello-terminal.png" alt="ADM-3A window in the terminal version with the text Hello world! in a box with double lines">
+  <span class="circle" style="left: 20.1%; top: 8.2%;" aria-hidden="true">1</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Output of the program**. The box characters look the same as in the graphical version. |
+
+</div>
+</div>
 
 {: .note}
 If you see letters instead of lines, turn off **Clear bit 8 of output** in the
@@ -152,7 +231,19 @@ Change the half duplex, artwork, and font in the [device window](#adm-3a-window)
 **Emulation → Settings...** and select **LSI ADM-3A terminal**. The changes take effect when you open the computer next
 time.
 
-![Settings dialog with LSI ADM-3A terminal selected, showing the input file, output file, half duplex, font and artwork]({{ site.baseurl }}/assets/altair8800/adm3a-settings.png){: style="max-width: 734px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 680px">
+  <img src="{{ site.baseurl }}/assets/altair8800/adm3a-settings.png" alt="Settings dialog with LSI ADM-3A terminal selected, showing the input file, output file, half duplex, font and artwork">
+  <span class="circle" style="left: 26.5%; top: 43.27%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 40.02%; top: 20.7%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 44.66%; top: 31.47%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 45.17%; top: 42.03%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 36.79%; top: 52.28%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 44.88%; top: 59.01%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 88.78%; top: 95.65%;" aria-hidden="true">7</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -164,6 +255,37 @@ time.
 | <span class="circle">5</span> | **Font**. Choose the font of the screen. |
 | <span class="circle">6</span> | **No artwork**. Show only the text in the window. |
 | <span class="circle">7</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **LSI ADM-3A terminal** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 894px">
+  <img src="{{ site.baseurl }}/assets/altair8800/adm3a-settings-terminal.png" alt="Settings dialog in the terminal version with LSI ADM-3A terminal selected and its settings on the right side">
+  <span class="circle" style="left: 22.24%; top: 43.99%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.34%; top: 28.68%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 25.34%; top: 40.98%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 43.46%; top: 53.01%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 25.34%; top: 65.03%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 42.45%; top: 68.04%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 81.71%; top: 86.08%;" aria-hidden="true">7</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **LSI ADM-3A terminal** under **Devices**. |
+| <span class="circle">2</span> | **Input file**. Type the content of a file for you. Keep `-` to use only the keyboard. |
+| <span class="circle">3</span> | **Output file**. Save a copy of the output to a file. Keep `-` to use only the screen. |
+| <span class="circle">4</span> | **Half duplex**. Show each typed key on the screen. |
+| <span class="circle">5</span> | **Font**. Choose the font of the screen. |
+| <span class="circle">6</span> | **No artwork**. Show only the text in the window. |
+| <span class="circle">7</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
 
 ### Input and output files
 
@@ -182,13 +304,13 @@ standard input and prints to the standard output.
 The same settings are in the `settings` table of the device in the computer configuration file.
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`input_file`  | `"-"` | Path to a file, `"-"`, or `""` | File with the input. `"-"` means the console in automation, otherwise the keyboard. `""` means no input in automation.
-|`output_file` | `"-"` | Path to a file, `"-"`, or `""` | File for a copy of the output. `"-"` means the console in automation, otherwise only the screen. `""` means no output in automation.
-|`half_duplex` | `false` | `true`/`false` | Show each typed key on the screen
-|`font`        | `"original"` | `"original"`, `"modern"` | Font of the screen
-|`no_artwork`  | `false` | `true`/`false` | Show only the text, without the picture of the terminal
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`input_file`  | `string` | `"-"` | Path to a file, `"-"`, or `""` | File with the input. `"-"` means the console in automation, otherwise the keyboard. `""` means no input in automation.
+|`output_file` | `string` | `"-"` | Path to a file, `"-"`, or `""` | File for a copy of the output. `"-"` means the console in automation, otherwise only the screen. `""` means no output in automation.
+|`half_duplex` | `boolean` | `false` | `true`/`false` | Show each typed key on the screen
+|`font`        | `string` | `"original"` | `"original"`, `"modern"` | Font of the screen
+|`no_artwork`  | `boolean` | `false` | `true`/`false` | Show only the text, without the picture of the terminal
 |---
 
 Relative paths start in the directory where you run emuStudio.

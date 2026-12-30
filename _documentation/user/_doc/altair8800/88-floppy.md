@@ -94,7 +94,18 @@ shows what the computer does with the drives.
 
 <span id="drives"></span>
 
-![Drives tab with two mounted images, the details of drive A and its CP/M files]({{ site.baseurl }}/assets/altair8800/88-floppy-drives.png){: style="max-width: 839px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 795px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-floppy-drives.png" alt="Drives tab with two mounted images, the details of drive A and its CP/M files">
+  <span class="circle" style="left: 14.07%; top: 13.66%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 5.15%; top: 30.91%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 51.31%; top: 30.15%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 53.57%; top: 50.33%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 97.15%; top: 87.09%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 98.48%; top: 97.07%;" aria-hidden="true">6</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -105,6 +116,34 @@ shows what the computer does with the drives.
 | <span class="circle">4</span> | **CP/M files**. Read the directory of the selected drive with the user area of each file. Hold <kbd>Ctrl</kbd> or <kbd>Shift</kbd> to select more files. |
 | <span class="circle">5</span> | **File buttons**. **Upload...** copies host files to user area 0, **Download...** copies the selected files to the host, **Delete** removes them, and **Refresh** reads the directory again. |
 | <span class="circle">6</span> | **Always on top**. Keep the window above the other windows. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Altair Floppy** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window. <kbd>Left</kbd> and <kbd>Right</kbd> on
+a tab switch the tabs.
+
+<figure class="guide-screenshot" style="--screenshot-width: 885px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-floppy-drives-terminal.png" alt="Drives tab in the terminal version with two mounted images, the details of drive A, and its CP/M files">
+  <span class="circle" style="left: 53%; top: 10.6%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 4.2%; top: 31%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 54.1%; top: 26.7%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 58.1%; top: 37.3%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 87.6%; top: 90.2%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Buttons**. **Mount...** (<kbd>Ctrl+O</kbd>) inserts an image into the selected drive, **Unmount** ejects it, and **New CP/M image...** creates a blank data disk. |
+| <span class="circle">2</span> | **Drives A–P**. Select a drive with the arrow keys to see its details on the right. <kbd>Space</kbd> in the column **Write protect** protects the disk. |
+| <span class="circle">3</span> | **Format and geometry of the selected drive**. The CP/M format controls the file list. The sector size and sectors per track apply to the computer, too. |
+| <span class="circle">4</span> | **CP/M files**. Read the directory of the selected drive with the user area of each file. |
+| <span class="circle">5</span> | **File buttons**. **Upload...** copies a host file to user area 0, **Download...** copies the selected file to the host, **Delete** removes it, and **Refresh** reads the directory again. |
+
+</div>
+</div>
 
 ### Mount a disk image
 
@@ -148,7 +187,17 @@ file.
 
 The **Controller** tab shows the state of the drive that the computer uses.
 
-![Controller tab with the drive used by the computer, status lamps, interrupt options and CPU ports]({{ site.baseurl }}/assets/altair8800/88-floppy-controller.png){: style="max-width: 839px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 795px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-floppy-controller.png" alt="Controller tab with the drive used by the computer, status lamps, interrupt options and CPU ports">
+  <span class="circle" style="left: 25.03%; top: 12.36%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 9.93%; top: 38.72%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 9.68%; top: 76.9%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 12.45%; top: 53.25%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 41.75%; top: 25.7%;" aria-hidden="true">5</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -158,6 +207,34 @@ The **Controller** tab shows the state of the drive that the computer uses.
 | <span class="circle">3</span> | **Status 2**. Read the value of [Port 2](#port-2-default-address-0x09). The lamp is on when the sector can be read. |
 | <span class="circle">4</span> | **Interrupts**. Allow the controller to send interrupts when the program enables them, and choose the `RST` instruction sent to the CPU. The change takes effect at once. |
 | <span class="circle">5</span> | **CPU ports**. Read the port numbers. Change them in [settings](#cpu-ports-settings). |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Altair Floppy** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window. <kbd>Left</kbd> and <kbd>Right</kbd> on
+a tab switch the tabs.
+
+<figure class="guide-screenshot" style="--screenshot-width: 570px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-floppy-controller-terminal.png" alt="Controller tab in the terminal version with the drive used by the computer, status lamps, interrupts, and CPU ports">
+  <span class="circle" style="left: 45.6%; top: 13%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 17.2%; top: 39.3%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 17.2%; top: 82.2%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 66.6%; top: 13%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 65%; top: 25.1%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Drive used by the computer**. Read the head position: track, sector, and offset of the next byte in the sector. |
+| <span class="circle">2</span> | **Status 1**. Read the value of [Port 1](#port-1-default-address-0x08) in binary. A lamp `●` is on when its bit is 0, which means that the state is active. |
+| <span class="circle">3</span> | **Status 2**. Read the value of [Port 2](#port-2-default-address-0x09). The lamp is on when the sector can be read. |
+| <span class="circle">4</span> | **Interrupts**. Press <kbd>Space</kbd> to allow or forbid interrupts, and choose the `RST` instruction from the list. The change takes effect at once. |
+| <span class="circle">5</span> | **CPU ports**. Read the port numbers. Change them in [settings](#cpu-ports-settings). |
+
+</div>
+</div>
 
 The Status 1 lamps show these bits:
 
@@ -174,7 +251,17 @@ Mount images in the [device window](#mount-a-disk-image). To change the controll
 start, choose **Emulation → Settings...** and select **Altair Floppy**. The changes take effect when you open the
 computer next time.
 
-![Settings dialog with Altair Floppy selected, showing the controller choice and disk images mounted at start]({{ site.baseurl }}/assets/altair8800/88-floppy-settings.png){: style="max-width: 737px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 680px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-floppy-settings.png" alt="Settings dialog with Altair Floppy selected, showing the controller choice and disk images mounted at start">
+  <span class="circle" style="left: 19.58%; top: 25%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 41.13%; top: 16.29%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 57.38%; top: 23.57%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 51.72%; top: 52.14%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 88.78%; top: 97%;" aria-hidden="true">5</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -185,6 +272,38 @@ computer next time.
 | <span class="circle">4</span> | **Write-protected drives**. Set the protection of each drive the same way. |
 | <span class="circle">5</span> | **Save**. Save the settings to the computer configuration file. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **Altair Floppy** in the list. Two pictures show the settings, because they
+need scrolling.
+
+<figure class="guide-screenshot" style="--screenshot-width: 894px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-floppy-settings-terminal.png" alt="Settings dialog in the terminal version with Altair Floppy selected and its settings on the right side">
+  <span class="circle" style="left: 16.2%; top: 25.77%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.34%; top: 28.19%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 25.34%; top: 37.88%;" aria-hidden="true">3</span>
+</figure>
+
+<figure class="guide-screenshot" style="--screenshot-width: 894px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-floppy-settings-terminal-2.png" alt="Settings dialog in the terminal version with Altair Floppy selected, scrolled down to the next settings">
+  <span class="circle" style="left: 25.34%; top: 23.12%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 81.71%; top: 88.78%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Altair Floppy** under **Devices**. |
+| <span class="circle">2</span> | **Controller**. Choose `DCDD` or `MDS`. |
+| <span class="circle">3</span> | **Disk images mounted at start**. Select a drive and choose **Edit…** to set or replace its image, or **Clear** to leave the drive empty. |
+| <span class="circle">4</span> | **Write-protected drives**. Set the protection of each drive the same way. |
+| <span class="circle">5</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
+
 Scroll down for the sector sizes, sectors per track, CP/M formats, CPU ports, and interrupts.
 
 ### Configuration file
@@ -192,20 +311,20 @@ Scroll down for the sector sizes, sectors per track, CP/M formats, CPU ports, an
 The same settings are in the `settings` table of the device in the computer configuration file.
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`controller_type`      | `"DCDD"` | `"DCDD"`, `"MDS"` | Emulated controller
-|`images`               | empty | List of up to 16 paths | Images mounted when the computer opens. An empty path leaves the drive empty. Relative paths start in the `media/` directory of emuStudio.
-|`read_only`            | empty | List of up to 16 `true`/`false` values | Write protection of drives. A missing item means `false`.
-|`sector_sizes`         | empty | List of up to 16 numbers, 1–65535 | Bytes in a sector (`DCDD` only). A missing item or 0 means 137.
-|`sectors_per_track`    | empty | List of up to 16 numbers, 1–32 | Sectors in a track (`DCDD` only). A missing item or 0 means 32.
-|`cpm_formats`          | empty | List of up to 16 format IDs | CP/M formats of drives. An empty or missing item means the automatic choice.
-|`cpm_format_catalog`   | `"config/88-floppy/cpm-formats.yaml"` | Path to a file | [CP/M format file](#disk-formats)
-|`status_port`          | 0x08 | 0–255 | Port 1: drive selection and status
-|`control_port`         | 0x09 | 0–255 | Port 2: control and sector position
-|`data_port`            | 0x0A | 0–255 | Port 3: data
-|`interrupts_supported` | `true` | `true`/`false` | Whether the controller can send interrupts
-|`interrupt_vector`     | 7 | 0–7 | Number of the `RST` instruction sent to the CPU
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`controller_type`      | `string` | `"DCDD"` | `"DCDD"`, `"MDS"` | Emulated controller
+|`images`               | list of `string` | empty | List of up to 16 paths | Images mounted when the computer opens. An empty path leaves the drive empty. Relative paths start in the `media/` directory of emuStudio.
+|`read_only`            | list of `boolean` | empty | List of up to 16 `true`/`false` values | Write protection of drives. A missing item means `false`.
+|`sector_sizes`         | list of `integer` | empty | List of up to 16 numbers, 1–65535 | Bytes in a sector (`DCDD` only). A missing item or 0 means 137.
+|`sectors_per_track`    | list of `integer` | empty | List of up to 16 numbers, 1–32 | Sectors in a track (`DCDD` only). A missing item or 0 means 32.
+|`cpm_formats`          | list of `string` | empty | List of up to 16 format IDs | CP/M formats of drives. An empty or missing item means the automatic choice.
+|`cpm_format_catalog`   | `string` | `"config/88-floppy/cpm-formats.yaml"` | Path to a file | [CP/M format file](#disk-formats)
+|`status_port`          | `integer` | 0x08 | 0–255 | Port 1: drive selection and status
+|`control_port`         | `integer` | 0x09 | 0–255 | Port 2: control and sector position
+|`data_port`            | `integer` | 0x0A | 0–255 | Port 3: data
+|`interrupts_supported` | `boolean` | `true` | `true`/`false` | Whether the controller can send interrupts
+|`interrupt_vector`     | `integer` | 7 | 0–7 | Number of the `RST` instruction sent to the CPU
 |---
 
 For example, the following settings emulate the 88-MDS with a protected system disk in drive A and a data disk in
@@ -665,7 +784,7 @@ The mask must be zero or a contiguous run of low bits within the derived maximum
 
 ### Sector operations (`sectorOps`)
 
-In CP/M, data records are usually prefixed and/or appended with additional data like checksum in order to obtain full
+In CP/M, data records are usually prefixed and/or appended with additional data like checksum to obtain a full
 sector. A CP/M data record has 128 bytes (this is fixed for all CP/M versions). But standard Altair 8" diskette had
 capacity
 of 137 bytes, thus still having available space of 9 bytes.

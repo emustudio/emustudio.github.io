@@ -31,7 +31,46 @@ These assembly-language examples demonstrate register operations, jumps, and seq
 
 The bundled RAM program computes the factorial of the first input symbol.
 
-![RAM tapes after the factorial run: 8 on the input tape, 40320 on the output tape, and the registers]({{ site.baseurl }}/assets/ram/ram-tapes.png)
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 830px">
+  <img src="{{ site.baseurl }}/assets/ram/ram-tapes.png" alt="RAM tapes after the factorial run: 8 on the input tape, 40320 on the output tape, and the registers">
+  <span class="circle" style="left: 15.4%; top: 31.41%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 52.09%; top: 31.41%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 85.46%; top: 43.24%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Input tape**. The program read the symbol `8`. |
+| <span class="circle">2</span> | **Output tape**. The program wrote the factorial of 8. |
+| <span class="circle">3</span> | **Registers**. Each row is a register. The register `2` holds the result. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), open the tapes one after
+another from **Plugin windows**, and switch between them with <kbd>F12</kbd>. The following image shows the three
+windows below each other.
+
+<figure class="guide-screenshot" style="--screenshot-width: 624px">
+  <img src="{{ site.baseurl }}/assets/ram/ram-tapes-terminal.png" alt="Windows of the input tape, output tape, and registers in the terminal version after the factorial example">
+  <span class="circle" style="left: 5.6%; top: 13.8%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 11.4%; top: 48.1%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 28.7%; top: 83.8%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Input tape**. The program read the symbol `8`. |
+| <span class="circle">2</span> | **Output tape**. The program wrote the factorial of 8. |
+| <span class="circle">3</span> | **Registers**. Each row is a register. The register `2` holds the result. |
+
+</div>
+</div>
 
 Compile the program, then load it into program memory. The reset puts the input symbol `8` from the source on the input
 tape.

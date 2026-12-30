@@ -42,33 +42,61 @@ The window shows the screen and passes your keystrokes to the emulated XT keyboa
    **Peripheral devices**. The **PC display - CGA** window opens.
 2. Click the picture. It receives your keys from now on.
 3. Type. For example, at the PC DOS `A>` prompt type `ver` and press <kbd>Enter</kbd>. DOS prints its version.
-4. Next, click **Keyboard** at the bottom left. The on-screen IBM XT keyboard opens at the bottom of the window. The
-   window keeps its size, so enlarge it if the picture or the keys are too small.
-5. Click a key on the on-screen keyboard. The guest gets the key press and its release.
+4. Next, click **Keyboard** <span class="circle">2</span> at the bottom left. The picture of the IBM XT keyboard opens below the
+   display. Enlarge the window if the keys are too small.
+5. Click a key in the picture. The guest gets the key press and its release.
 
-<figure class="guide-screenshot" style="--screenshot-width: 900px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-video-keyboard.png" alt="PC display window with the PC DOS 2.00 version, a listing of 20 COM files, the Keyboard button, the Contrast and Brightness sliders, and the on-screen IBM XT keyboard">
-  <span class="circle" style="left: 60%; top: 62%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 3.8%; top: 79.8%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 22%; top: 84%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 45%; top: 84%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 62%; top: 84%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 16.2%; top: 97.7%;" aria-hidden="true">6</span>
-  <span class="circle" style="left: 91%; top: 84%;" aria-hidden="true">7</span>
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 1051px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-video-keyboard.png" alt="PC display window with the picture of the IBM color monitor. It shows the PC DOS 2.00 version and a listing of 20 COM files. On the right are the power button and the contrast and brightness knobs, below the picture of the IBM XT keyboard">
+  <span class="circle" style="left: 59.95%; top: 46.56%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 7.47%; top: 68.23%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 10.51%; top: 68.27%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 92.07%; top: 37.33%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 92.26%; top: 45.13%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 92.07%; top: 52.2%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 10.48%; top: 73.19%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 18.8%; top: 86.09%;" aria-hidden="true">8</span>
+  <span class="circle" style="left: 88.5%; top: 73.19%;" aria-hidden="true">9</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
-| --- | --- |
-| <span class="circle">1</span> | **Picture**. Click it to type. Here it shows the output of `ver` and `dir a:*.com /w`. It grows with the window in whole multiples of its size, so the dots stay sharp. |
+|:--:|:--|
+| <span class="circle">1</span> | **Picture**. Click it to type. Here it shows the output of `ver` and `dir a:*.com /w`. The monitor grows with the window. |
 | <span class="circle">2</span> | **Keyboard**. Show or hide the on-screen keyboard. |
-| <span class="circle">3</span> | **Contrast**. Drag the slider to change the contrast of the picture. It starts in the middle. |
-| <span class="circle">4</span> | **Brightness**. Drag the slider to make the picture darker or brighter. It starts in the middle. |
-| <span class="circle">5</span> | **On-screen keyboard**. The 83 keys of the IBM XT keyboard. Each click sends the XT scan codes of the key. |
-| <span class="circle">6</span> | **Modifier keys**. <kbd>Alt</kbd>, <kbd>Ctrl</kbd>, and both <kbd>Shift</kbd> keys stay down. The first click holds the key, and the second click releases it. To send <kbd>Ctrl</kbd>+<kbd>C</kbd>, click <kbd>Ctrl</kbd>, <kbd>C</kbd>, and <kbd>Ctrl</kbd> again. |
-| <span class="circle">7</span> | **Numeric keypad**. It also carries the cursor keys. The arrow keys of your keyboard and <kbd>Home</kbd>, <kbd>End</kbd>, <kbd>PgUp</kbd>, <kbd>PgDn</kbd>, <kbd>Ins</kbd>, and <kbd>Del</kbd> send these keypad keys. |
+| <span class="circle">3</span> | **No artwork**. Show only the picture and plain keys, without the monitor. The contrast and brightness are then buttons in the toolbar. |
+| <span class="circle">4</span> | **Power**. Switch the monitor off or on. The computer keeps running. The monochrome monitor has no power button. |
+| <span class="circle">5</span> | **Contrast**. Drag the knob, or scroll the mouse wheel over it. |
+| <span class="circle">6</span> | **Brightness**. Drag the knob, or scroll the mouse wheel over it. |
+| <span class="circle">7</span> | **On-screen keyboard**. The 83 keys of the IBM XT keyboard. Each click sends the XT scan codes of the key. |
+| <span class="circle">8</span> | **Modifier keys**. <kbd>Alt</kbd>, <kbd>Ctrl</kbd>, and both <kbd>Shift</kbd> keys stay down. The first click holds the key, and the second click releases it. To send <kbd>Ctrl</kbd>+<kbd>C</kbd>, click <kbd>Ctrl</kbd>, <kbd>C</kbd>, and <kbd>Ctrl</kbd> again. |
+| <span class="circle">9</span> | **Numeric keypad**. It also carries the cursor keys. The arrow keys of your keyboard and <kbd>Home</kbd>, <kbd>End</kbd>, <kbd>PgUp</kbd>, <kbd>PgDn</kbd>, <kbd>Ins</kbd>, and <kbd>Del</kbd> send these keypad keys. |
 
-The sliders change only the picture in the window. They don't change video memory or the
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **PC display** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen.
+
+<figure class="guide-screenshot" style="--screenshot-width: 759px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-video-keyboard-terminal.png" alt="PC display in the terminal version after the commands ver and dir a:*.com /w">
+  <span class="circle" style="left: 8.81%; top: 53.49%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 3.47%; top: 90.17%;" aria-hidden="true">2</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Picture**. The text of the display. In a graphics mode, the picture is made of characters. |
+| <span class="circle">2</span> | **Keys of the window**. All other keys go to the computer. The window has no on-screen keyboard and no knobs. |
+
+</div>
+</div>
+
+The knobs change only the picture in the window. They don't change video memory or the
 [screen text file](#save-the-screen-text-to-a-file). The window repaints the picture about 30 times per second.
 
 <kbd>Tab</kbd> and <kbd>Esc</kbd> go to the guest as well, so they don't move the focus or close the window. The XT
@@ -91,16 +119,40 @@ open the computer again after the change.
 4. Open **PC display** again. The title of the window is **PC display - MDA**.
 5. Click **Run emulation**. The GLaBIOS start-up screen appears in green and reports `Video [ Mono ]`.
 
-<figure class="guide-screenshot" style="--screenshot-width: 740px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-video-mda-post.png" alt="GLaBIOS start-up screen in green on the MDA display. It reports Video Mono, FPU 8087, LPT 03BC 0378 0278, COM 03F8 02F8, and FDD 4. Below, PC DOS asks for a new date">
-  <span class="circle" style="left: 61.5%; top: 20.5%;" aria-hidden="true">1</span>
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 1239px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-video-mda-post.png" alt="GLaBIOS start-up screen in green on the IBM monochrome monitor. It reports Video Mono, FPU 8087, LPT 03BC 0378 0278, COM 03F8 02F8, and FDD 4. Below, PC DOS asks for a new date">
+  <span class="circle" style="left: 54.19%; top: 24.86%;" aria-hidden="true">1</span>
 </figure>
 
-The BIOS reads the installed adapter from the SW1 equipment switches and reports it in **Video**
-<span class="circle">1</span>: `Mono` for MDA and `CGA` for CGA. With CGA, SW1‑5 is ON and SW1‑6 is OFF (CGA 80×25). With
-MDA, both are OFF, and the switch byte changes from `EDh` to `FDh` in a computer with 640 KiB of RAM and no 8087. The
-screenshot was taken with the [8087]({{ site.baseurl }}/ibmpcxt/i8087-coprocessor) enabled, so GLaBIOS also reports
-`FPU [ 8087 ]`, and the byte is `FFh`. The board sets these switches from the plugin settings, so there is nothing else to
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Video**. The adapter that the BIOS found: `Mono` for MDA and `CGA` for CGA. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **PC display** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen.
+
+<figure class="guide-screenshot" style="--screenshot-width: 759px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-video-mda-post-terminal.png" alt="GLaBIOS start-up screen on the MDA display in the terminal version. It reports Video Mono">
+  <span class="circle" style="left: 59.49%; top: 22.06%;" aria-hidden="true">1</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Video**. The adapter that the BIOS found: `Mono` for MDA and `CGA` for CGA. |
+
+</div>
+</div>
+
+The BIOS reads the installed adapter from the SW1 equipment switches. With CGA, SW1‑5 is ON and SW1‑6 is OFF (CGA
+80×25). With MDA, both are OFF, so the switch byte of the preset changes from `EFh` to `FFh`. The board sets these switches from the plugin settings, so there is nothing else to
 set. See [SW1 equipment switches]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#sw1-equipment-switches).
 
 {: .note }
@@ -287,21 +339,57 @@ horizontal retrace on MDA. Bit 3 is 1 during vertical retrace. MDA also returns 
 The settings choose the adapter and the file for the screen text. To change them, choose **Emulation → Settings...** and
 select **PC display**. The changes take effect when you open the computer next time.
 
-<figure class="guide-screenshot" style="--screenshot-width: 737px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 724px">
   <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-video-settings.png" alt="Settings dialog with PC display selected. The display adapter is CGA and the output file is empty.">
-  <span class="circle" style="left: 18.5%; top: 35.7%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 61.5%; top: 16.6%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 66%; top: 23.5%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 76%; top: 95.8%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 16.87%; top: 47.41%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 45.19%; top: 17.39%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 44.5%; top: 23.81%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 52.99%; top: 37.47%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 41.25%; top: 55.07%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 89.46%; top: 95.65%;" aria-hidden="true">6</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
-| --- | --- |
+|:--:|:--|
 | <span class="circle">1</span> | **Plugin**. Select **PC display** under **Devices**. |
 | <span class="circle">2</span> | **Display adapter**. **CGA** or **MDA**. |
-| <span class="circle">3</span> | **Output file**. The file for the [screen text](#save-the-screen-text-to-a-file), written when automation ends. An empty field means no file. |
-| <span class="circle">4</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+| <span class="circle">3</span> | **No artwork**. Show only the screen and the toolbar, without the pictures of the monitor and the keyboard. The [toolbar button](#type-in-the-pc-display-window) changes the same setting. |
+| <span class="circle">4</span> | **CGA flicker and snow**. Copy the faults of the original CGA: the screen flickers when the BIOS scrolls text, and snow appears when a program writes to the memory during drawing. |
+| <span class="circle">5</span> | **Output file**. The file for the [screen text](#save-the-screen-text-to-a-file), written when automation ends. An empty field means no file. |
+| <span class="circle">6</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **PC display** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 885px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-video-settings-terminal.png" alt="Settings dialog in the terminal version with PC display selected and its settings on the right side">
+  <span class="circle" style="left: 13.31%; top: 38.66%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.59%; top: 21.35%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 43.9%; top: 27.02%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 53.05%; top: 41.49%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 25.59%; top: 67.01%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 81.53%; top: 86.87%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **PC display** under **Devices**. |
+| <span class="circle">2</span> | **Display adapter**. **CGA** or **MDA**. |
+| <span class="circle">3</span> | **No artwork**. Show only the screen and the toolbar, without the pictures of the monitor and the keyboard. The [toolbar button](#type-in-the-pc-display-window) changes the same setting. |
+| <span class="circle">4</span> | **CGA flicker and snow**. Copy the faults of the original CGA: the screen flickers when the BIOS scrolls text, and snow appears when a program writes to the memory during drawing. |
+| <span class="circle">5</span> | **Output file**. The file for the [screen text](#save-the-screen-text-to-a-file), written when automation ends. An empty field means no file. |
+| <span class="circle">6</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+
+</div>
+</div>
 
 ### Edit the configuration file
 
@@ -313,9 +401,11 @@ before you edit the file. This example selects the monochrome adapter:
 display = "MDA"
 ```
 
-| Setting | Default | Valid values | Description |
-|:--------|:--------|:-------------|:------------|
-| `display` | `"CGA"` | `"CGA"`, `"MDA"` | Display adapter. |
-| `output_file` | None | Path to a file | File for the screen text, written when automation ends. A relative path starts in the current directory. |
+| Setting | Type | Default | Valid values | Description |
+|:--------|:-----|:--------|:-------------|:------------|
+| `display` | `string` | `"CGA"` | `"CGA"`, `"MDA"` | Display adapter. |
+| `no_artwork` | `boolean` | `false` | `true`, `false` | Show only the screen and the toolbar, without the pictures of the monitor and the keyboard. |
+| `cga_flicker` | `boolean` | `false` | `true`, `false` | Copy the timing and picture of the original CGA, with its flicker and snow. |
+| `output_file` | `string` | None | Path to a file | File for the screen text, written when automation ends. A relative path starts in the current directory. |
 
 In automation, set the same names with `--set`, for example `--set 'device:pc-video.display="MDA"'`.

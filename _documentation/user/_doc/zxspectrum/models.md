@@ -65,7 +65,17 @@ configuration file. Three rules apply to both:
 4. Click **Save**.
 5. Start emuStudio again and open the computer. It starts with the new ROMs.
 
-![Settings of the ZX Spectrum bus of the Spectrum 128K, with the model, two ROM pages, and the timing of the ULA]({{ site.baseurl }}/assets/zxspectrum/spectrum-model-rom-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 676px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/spectrum-model-rom-settings.png" alt="Settings of the ZX Spectrum bus of the Spectrum 128K, with the model, two ROM pages, and the timing of the ULA">
+  <span class="circle" style="left: 23.92%; top: 39.96%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 37.6%; top: 26.92%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 42.63%; top: 33.44%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 47.29%; top: 77.85%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 88.71%; top: 95.65%;" aria-hidden="true">5</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -75,6 +85,33 @@ configuration file. Three rules apply to both:
 | <span class="circle">3</span> | **ROM pages**. The ROM files in the order of pages. |
 | <span class="circle">4</span> | **Timing of the ULA**. Keep `model`. See [Frame timing]({{ site.baseurl }}/zxspectrum/zxspectrum-bus#frame-timing). |
 | <span class="circle">5</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **ZX Spectrum bus** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 894px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/spectrum-model-rom-settings-terminal.png" alt="Settings dialog in the terminal version with ZX Spectrum bus selected and its settings on the right side">
+  <span class="circle" style="left: 18.22%; top: 37.97%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.34%; top: 40.98%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 25.34%; top: 50%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 25.34%; top: 71.04%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 81.71%; top: 86.08%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **ZX Spectrum bus** under **Devices**. |
+| <span class="circle">2</span> | **Model**. Keep the model of the bundled computer. |
+| <span class="circle">3</span> | **ROM pages**. The ROM files in the order of pages. |
+| <span class="circle">4</span> | **Timing of the ULA**. Keep `model`. See [Frame timing]({{ site.baseurl }}/zxspectrum/zxspectrum-bus#frame-timing). |
+| <span class="circle">5</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
 
 {: .warning }
 Changing **Model** alone does not turn one computer into another. The CPU clock, the banks of the memory, and the
@@ -137,8 +174,8 @@ emuStudio checks the ROM files when you open the computer. Each message names th
 | --- | --- |
 | Cannot read ROM file *path* | Check the path in **ROM pages**. Relative paths start in `media/`. |
 | ROM file *path* must have 16384 bytes | Use a raw image of one page. Split a file of 32 KiB or 64 KiB into pages first. |
-| *Model* needs *N* ROM file(s) in setting roms, but there are *M* | Add or remove files in **ROM pages**. |
-| *Model* needs the byte memory with settings banks = 2 and common_boundary = 65536 | Set both in **Byte memory**; see [Set the memory for a model]({{ site.baseurl }}/zxspectrum/byte-mem#set-the-ram-size). |
+| *Model* needs *N* ROM file(s) in setting `roms`, but there are *M* | Add or remove files in **ROM pages**. |
+| *Model* needs the byte memory with settings `banks = 2` and `common_boundary = 65536` | Set both in **Byte memory**; see [Set the memory for a model]({{ site.baseurl }}/zxspectrum/byte-mem#set-the-ram-size). |
 
 After the first two errors, the computer opens anyway, but the page reads `FFh` and the Spectrum does not start. Fix the
 path in **Emulation → Settings...**, save it, and start emuStudio again. The other two errors stop the computer from
@@ -265,7 +302,33 @@ The other models have no joystick hardware. To use a built-in joystick:
 The game responds to the arrow keys. Select **Keyboard** to give the arrow keys and <kbd>Space</kbd> back to the
 Spectrum keyboard.
 
-![Toolbar of the display of the Amstrad ZX Spectrum +2 with Joystick 1 selected]({{ site.baseurl }}/assets/zxspectrum/spectrum-sinclair-joystick.png){: style="max-width: 300px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 300px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/spectrum-sinclair-joystick.png" alt="Toolbar of the display of the Amstrad ZX Spectrum +2 with Joystick 1 selected">
+</figure>
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **ZX Spectrum ULA**
+in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen. Press
+<kbd>Shift</kbd>+<kbd>Tab</kbd> to reach the list below the picture, <kbd>Enter</kbd> to open it, and the arrow keys
+to choose a joystick.
+
+<figure class="guide-screenshot" style="--screenshot-width: 1173px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/spectrum-sinclair-joystick-terminal.png" alt="Bottom of the ULA window of the ZX Spectrum +2 in the terminal version with the volume and the list of joysticks">
+  <span class="circle" style="left: 35.04%; top: 30.9%;" aria-hidden="true">1</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Joystick**. Choose **Keyboard**, **Joystick 1**, or **Joystick 2**. |
+
+</div>
+</div>
 
 ## Run tape and disk software
 

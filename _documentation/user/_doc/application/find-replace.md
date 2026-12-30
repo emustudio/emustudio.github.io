@@ -14,7 +14,20 @@ Search the active source view with **Ctrl+F** (**Cmd+F** on macOS). Open replace
 (**Cmd+R** on macOS). The toolbar starts with selected text when you open it from a selection.
 Click **Find** on the source editor toolbar to show or hide Find and Replace. Press **Escape** to close it.
 
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
 ![Find and Replace toolbar showing three matches for COUNT and TOTAL in the replacement field]({{ site.baseurl }}/assets/application/find-replace-current.png){: style="max-width: 1000px; width: 100%; height: auto;" }
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), open the **Program** tab.
+Press <kbd>Ctrl+F</kbd> to find text, <kbd>Ctrl+G</kbd> to find the next match, and <kbd>Ctrl+R</kbd> to replace text.
+The buttons **Find**, **Next**, and **Replace** do the same.
+
+</div>
+</div>
 
 Use **Match case** to distinguish uppercase and lowercase letters. **Whole word** excludes matches next to a letter,
 digit, or underscore. **Regex** interprets the query as a regular expression.

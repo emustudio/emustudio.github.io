@@ -47,7 +47,20 @@ depends on the selected board.
 
 With the 88-4PIO, the window lists all channels at the top. Click a channel to see its details below.
 
-![88-4PIO window with the list of channels and the details of PIA 1, side A]({{ site.baseurl }}/assets/altair8800/88-pio-gui.png){: style="max-width: 568px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 511px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-pio-gui.png" alt="88-4PIO window with the list of channels and the details of PIA 1, side A">
+  <span class="circle" style="left: 63.24%; top: 4.36%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 16.86%; top: 9.17%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 52.68%; top: 53.85%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 25.86%; top: 56.37%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 91.23%; top: 64.9%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 52.68%; top: 75%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 16.08%; top: 85.58%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 97.98%; top: 96.75%;" aria-hidden="true">8</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -61,12 +74,54 @@ With the 88-4PIO, the window lists all channels at the top. Click a channel to s
 | <span class="circle">7</span> | **Direction**. See which lines are outputs (1) and which are inputs (0). |
 | <span class="circle">8</span> | **Always on top**. Keep the window above the other windows. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **MITS 88-PIO** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 732px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-pio-terminal.png" alt="88-4PIO window in the terminal version with the list of channels and the details of PIA 1, side A">
+  <span class="circle" style="left: 61.4%; top: 8.1%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.7%; top: 25.8%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 24.5%; top: 52.4%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 61.7%; top: 54.9%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 88.7%; top: 59.7%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 46.9%; top: 71.8%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 74%; top: 79.1%;" aria-hidden="true">7</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Connection**. Read the name of the connected peripheral, the CPU ports of the board, and the interrupt. |
+| <span class="circle">2</span> | **Channels**. Compare the registers of all channels. Press <kbd>Space</kbd> on a channel to see its details. The lamp `●` is lit when the channel requests an interrupt. |
+| <span class="circle">3</span> | **Control register**. Read the value that a program gets from the control port. |
+| <span class="circle">4</span> | **Data port accesses**. See whether the second port of the channel leads to the direction register or to the data. |
+| <span class="circle">5</span> | **Lines C1 and C2**. See the flags of the handshake lines, whether they can interrupt, and which edge sets the flag. |
+| <span class="circle">6</span> | **Input pins and output pins**. Read the current level of the eight lines. |
+| <span class="circle">7</span> | **Direction**. See which lines are outputs (1) and which are inputs (0). |
+
+</div>
+</div>
+
 ### Operate the 88-PIO by hand
 
 The 88-PIO window shows the latches and lets you act as the connected device. Use it to test a program without any
 peripheral.
 
-![88-PIO window with status lamps, latches and controls of the connected device]({{ site.baseurl }}/assets/altair8800/88-pio-8212-gui.png){: style="max-width: 411px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 365px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-pio-8212-gui.png" alt="88-PIO window with status lamps, latches and controls of the connected device">
+  <span class="circle" style="left: 27.44%; top: 4.32%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 18.67%; top: 27.41%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 20.86%; top: 47.33%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 72.24%; top: 76.74%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 45.94%; top: 83.96%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 97.17%; top: 96.39%;" aria-hidden="true">6</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -77,6 +132,33 @@ peripheral.
 | <span class="circle">4</span> | **Input byte and Strobe input**. Enter a byte and send it to the board, as the device would do. |
 | <span class="circle">5</span> | **Output device ready**. Turn it on to tell the program that the device took the output byte. |
 | <span class="circle">6</span> | **Always on top**. Keep the window above the other windows. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **MITS 88-PIO** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 552px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-pio-8212-terminal.png" alt="88-PIO window in the terminal version with status lamps, latches, and controls of the connected device">
+  <span class="circle" style="left: 40.6%; top: 14.4%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 3.1%; top: 31.2%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 42.2%; top: 58%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 59%; top: 79.5%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 43.9%; top: 84.9%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Connection**. Read the CPU ports of the board and the interrupt. |
+| <span class="circle">2</span> | **Status**. See the ready flags that the program reads and the interrupts it enabled. |
+| <span class="circle">3</span> | **Latches**. Read the last byte received from the device and the last byte written by the program. |
+| <span class="circle">4</span> | **Input byte and Strobe input**. Enter a byte and send it to the board, as the device would do. |
+| <span class="circle">5</span> | **Output device ready**. Press <kbd>Space</kbd> to turn it on, which tells the program that the device took the output byte. |
+
+</div>
+</div>
 
 ## Original 88-PIO
 
@@ -180,7 +262,18 @@ In a custom computer, connect `88-hdsk` to `88-pio` in the computer schema.
 To select the board and its CPU ports, choose **Emulation → Settings...** and select **MITS 88-PIO**. The changes take
 effect when you open the computer next time.
 
-![Settings dialog with MITS 88-PIO selected, showing the board, CPU port, number of chips and interrupt]({{ site.baseurl }}/assets/altair8800/88-pio-settings.png){: style="max-width: 737px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 680px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-pio-settings.png" alt="Settings dialog with MITS 88-PIO selected, showing the board, CPU port, number of chips and interrupt">
+  <span class="circle" style="left: 19.73%; top: 37.36%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 39.58%; top: 19.38%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 46.64%; top: 29.72%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 56.35%; top: 45.16%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 50.47%; top: 63.14%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 88.78%; top: 96.55%;" aria-hidden="true">6</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -192,6 +285,35 @@ effect when you open the computer next time.
 | <span class="circle">5</span> | **Interrupt vector**. Choose the `RST` instruction sent to the CPU. |
 | <span class="circle">6</span> | **Save**. Save the settings to the computer configuration file. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **MITS 88-PIO** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 921px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-pio-settings-terminal.png" alt="Settings dialog in the terminal version with MITS 88-PIO selected and its settings on the right side">
+  <span class="circle" style="left: 13.81%; top: 42.73%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 26.55%; top: 12.29%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 26.55%; top: 28.19%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 26.55%; top: 52.42%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 26.55%; top: 76.66%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 82.25%; top: 88.78%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **MITS 88-PIO** under **Devices**. |
+| <span class="circle">2</span> | **Board**. Choose 88-4PIO or 88-PIO. The dialog fills in the usual first port of the board. |
+| <span class="circle">3</span> | **First CPU port**. Enter the first port of the board. |
+| <span class="circle">4</span> | **Number of 6820 chips**. Choose how many PIAs the 88-4PIO has. |
+| <span class="circle">5</span> | **Interrupt vector**. Choose the `RST` instruction sent to the CPU. |
+| <span class="circle">6</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
+
 {: .warning}
 Two devices cannot use the same CPU port. If they do, the computer does not open.
 
@@ -200,12 +322,12 @@ Two devices cannot use the same CPU port. If they do, the computer does not open
 The same settings are in the `settings` table of the device in the computer configuration file.
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`board_type` | `"88-4PIO"` | `"88-4PIO"`, `"88-PIO"` | Emulated board
-|`base_port` | `0xA0` for 88-4PIO, `0x04` for 88-PIO | 88-4PIO: multiples of 16 from `0x00` to `0xF0`; 88-PIO: even numbers from `0x00` to `0xFE` | First CPU port
-|`pia_count` | 2 | 1–4 | Number of PIAs of the 88-4PIO
-|`interrupt_vector` | 7 | 0–7 | Number of the `RST` instruction sent when the board requests an interrupt
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`board_type` | `string` | `"88-4PIO"` | `"88-4PIO"`, `"88-PIO"` | Emulated board
+|`base_port` | `integer` | `0xA0` for 88-4PIO, `0x04` for 88-PIO | 88-4PIO: multiples of 16 from `0x00` to `0xF0`; 88-PIO: even numbers from `0x00` to `0xFE` | First CPU port
+|`pia_count` | `integer` | 2 | 1–4 | Number of PIAs of the 88-4PIO
+|`interrupt_vector` | `integer` | 7 | 0–7 | Number of the `RST` instruction sent when the board requests an interrupt
 |---
 
 For example, these settings select the 88-PIO at its default ports:

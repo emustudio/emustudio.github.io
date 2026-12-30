@@ -46,15 +46,37 @@ The device window sets the volume. To open it:
 
 The **PC speaker** window opens. It can stay open while the emulator runs, so you can change the volume during a tone.
 
-<figure class="guide-screenshot" style="--screenshot-width: 277px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 272px">
   <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-speaker-status.png" alt="PC speaker window with the Volume slider at the right end">
-  <span class="circle" style="left: 60%; top: 50%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 23.58%; top: 25.93%;" aria-hidden="true">1</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 | --- | --- |
 | <span class="circle">1</span> | **Volume**. Drag the slider to set the level from 0% at the left end to 100% at the right end. The level changes at once, and emuStudio saves it with the computer. The left end mutes the speaker. Here it is at the default, 100%. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **PC speaker** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 309px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-speaker-status-terminal.png" alt="PC speaker window in the terminal version with the Volume slider at 100">
+  <span class="circle" style="left: 25.93%; top: 46.19%;" aria-hidden="true">1</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Volume**. Press <kbd>Left</kbd> or <kbd>Right</kbd> to change the level. emuStudio saves it with the computer. Level 0 mutes the speaker. |
+
+</div>
+</div>
 
 If the host has no working sound output, **No audio device can be opened** appears above the slider. The guest then runs
 as usual, but without sound.
@@ -71,7 +93,7 @@ A silent speaker has one of three causes: the host, the volume, or the guest pro
 
 If the count changes and the speaker is still silent, the program has not set port `61h` bit 1. The
 [motherboard window]({{ site.baseurl }}/ibmpcxt/ibm-xt-board#inspect-motherboard-status) shows both bits on its
-**Port B** tab, and the next section explains them.
+**8255A** tab, and the next section explains them.
 
 ## How the speaker makes sound
 
@@ -238,11 +260,14 @@ The **Volume** slider in the [PC speaker window](#pc-speaker-window) works at on
 The settings dialog holds the same value. Choose **Emulation → Settings...** and select **PC speaker**. The changes take
 effect when you open the computer next time.
 
-<figure class="guide-screenshot" style="--screenshot-width: 737px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 724px">
   <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-speaker-settings.png" alt="Settings dialog with PC speaker selected and Volume (%) set to 100">
-  <span class="circle" style="left: 4.1%; top: 39.4%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 66%; top: 19.7%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 76%; top: 95.8%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 17.7%; top: 51.14%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 42.08%; top: 20.5%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 89.46%; top: 95.65%;" aria-hidden="true">3</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -252,14 +277,37 @@ effect when you open the computer next time.
 | <span class="circle">2</span> | **Volume (%)**. A whole number from 0 to 100. |
 | <span class="circle">3</span> | **Save**. Save the settings to the computer configuration file. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **PC speaker** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 894px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-speaker-settings-terminal.png" alt="Settings dialog in the terminal version with PC speaker selected and its settings on the right side">
+  <span class="circle" style="left: 13.18%; top: 41.49%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.34%; top: 27.05%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 81.71%; top: 86.87%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **PC speaker** under **Devices**. |
+| <span class="circle">2</span> | **Volume (%)**. A whole number from 0 to 100. |
+| <span class="circle">3</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
+
 ### Configuration file
 
 The same setting is in the `settings` table of the device in the computer configuration file.
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`volume` | 100 | 0–100 | Volume in percent. A lower value counts as 0 and a higher one as 100.
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`volume` | `integer` | 100 | 0–100 | Volume in percent. A lower value counts as 0 and a higher one as 100.
 |---
 
 Automation runs the guest timer and the PPI as usual, but it opens no host audio line, so no sound plays.

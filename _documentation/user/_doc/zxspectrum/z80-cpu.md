@@ -34,7 +34,18 @@ The status panel shows the registers and sets the CPU frequency. It is in the **
 [debugger]({{ site.baseurl }}/application/main-window#run-and-inspect-the-computer). The registers have values only when
 the CPU does not run.
 
-![CPU status panel of the Z80 paused in the Spectrum ROM, with the registers, flags, interrupts, and run control]({{ site.baseurl }}/assets/zxspectrum/z80-status.png){: style="max-width: 370px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 376px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/z80-status.png" alt="CPU status panel of the Z80 paused in the Spectrum ROM, with the registers, flags, interrupts, and run control">
+  <span class="circle" style="left: 62.15%; top: 7.42%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 88.61%; top: 26.65%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 25.84%; top: 45.53%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 69.99%; top: 55.54%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 21.32%; top: 64.88%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 41.53%; top: 79.77%;" aria-hidden="true">6</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -45,6 +56,35 @@ the CPU does not run.
 | <span class="circle">4</span> | **Flags**. Sign, zero, half carry, parity or overflow, subtract, and carry. |
 | <span class="circle">5</span> | **Interrupts**. The flip-flops `IFF1` and `IFF2`, and the interrupt mode `IM`. |
 | <span class="circle">6</span> | **Run control**. The state of the CPU, the frequency, and the next instruction. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), the registers are in the
+**CPU** section at the right side. Move there with <kbd>Tab</kbd> and scroll with the arrow keys.
+
+<figure class="guide-screenshot" style="--screenshot-width: 399px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/z80-status-terminal.png" alt="CPU section of the terminal version with the main, alternate, and special registers, flags, interrupts, and state of the Z80">
+  <span class="circle" style="left: 26.9%; top: 4.5%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 49.4%; top: 29%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 44.9%; top: 52.8%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 17.8%; top: 69.6%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 29.1%; top: 82.6%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 13.3%; top: 90.1%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Registers**. The 8-bit registers and their pairs in hexadecimal. |
+| <span class="circle">2</span> | **Alternate registers**. They follow the main registers, so there are no tabs. |
+| <span class="circle">3</span> | **Special registers**. `PC`, `SP`, `IX`, `IY`, `I`, and `R`. The rows `(SP)` and `(HL)` show the memory at the addresses in `SP` and `HL`. |
+| <span class="circle">4</span> | **Flags**. Sign, zero, half carry, parity or overflow, subtract, and carry. |
+| <span class="circle">5</span> | **Interrupts**. The flip-flops `IFF1` and `IFF2`, and the interrupt mode `IM`. |
+| <span class="circle">6</span> | **CPU**. The state of the CPU, the measured frequency, and the next instruction. |
+
+</div>
+</div>
 
 ### Speed up the computer
 
@@ -97,7 +137,15 @@ flags, and timing on the virtual Spectrum. Run them after you change the CPU clo
 To change the frequency, choose **Emulation → Settings...** and select **Zilog Z80 CPU**. The change takes effect when you
 open the computer next time.
 
-![Settings of the Zilog Z80 CPU with the CPU frequency]({{ site.baseurl }}/assets/zxspectrum/z80-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 676px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/z80-settings.png" alt="Settings of the Zilog Z80 CPU with the CPU frequency">
+  <span class="circle" style="left: 21.55%; top: 21.33%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 49.95%; top: 17.18%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 88.71%; top: 95.65%;" aria-hidden="true">3</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -106,14 +154,37 @@ open the computer next time.
 | <span class="circle">2</span> | **CPU frequency (kHz)**. Keep the value of the model from [Clock and bus timing](#clock-and-bus-timing). |
 | <span class="circle">3</span> | **Save**. Save the settings to the computer configuration file. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **Zilog Z80 CPU** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 606px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/z80-settings-terminal.png" alt="Settings dialog in the terminal version with Zilog Z80 CPU selected and its settings on the right side">
+  <span class="circle" style="left: 23.62%; top: 26.98%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 29.95%; top: 34.31%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 73.02%; top: 86.68%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Zilog Z80 CPU** under **CPU**. |
+| <span class="circle">2</span> | **CPU frequency (kHz)**. Keep the value of the model from [Clock and bus timing](#clock-and-bus-timing). |
+| <span class="circle">3</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
+
 ### Configuration file
 
 The same setting is in the `settings` table of the CPU in the computer configuration file:
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`frequency_khz` | `4000` | > 0 | CPU frequency in kHz
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`frequency_khz` | `float` | `4000` | > 0 | CPU frequency in kHz
 |---
 
 For example, the bundled 48K computers have these settings:

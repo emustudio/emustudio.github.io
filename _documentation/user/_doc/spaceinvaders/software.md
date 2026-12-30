@@ -34,7 +34,27 @@ controls without any ROM. The following links describe the original hardware and
 
 The original arcade shooter uses four Intel 8080 program ROMs.
 
-![Space Invaders in emuStudio with a game in progress]({{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-screen.png){: style="max-width: 468px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 468px">
+  <img src="{{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-screen.png" alt="Space Invaders in emuStudio with a game in progress">
+</figure>
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Space Invaders
+display** in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen. The picture is
+drawn with characters. A larger terminal shows more detail. Press <kbd>C</kbd> to insert a coin and <kbd>1</kbd> to
+start.
+
+<figure class="guide-screenshot" style="--screenshot-width: 1128px">
+  <img src="{{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-screen-terminal.png" alt="Space Invaders in the terminal version with a game in progress, drawn with characters">
+</figure>
+
+</div>
+</div>
 
 emuStudio loads each 2 KiB ROM to the address it has on the arcade board. The display supplies the interrupts and the
 controls.

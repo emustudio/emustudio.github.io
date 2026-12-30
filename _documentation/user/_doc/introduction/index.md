@@ -18,7 +18,7 @@ Its plugin API lets developers implement real or abstract computers.
 
 Emulators such as [MAME][mame]{:target="_blank"} and [simh][simh]{:target="_blank"} preserve computing history.
 emuStudio also aims to reproduce technical details and historical behavior, with a focus on programming and
-experimenting with emulated computer. It provides a source editor, debugger, and virtual computer designer.
+experimenting with virtual computers. It provides a source editor, a debugger, and a computer designer.
 
 The user guide explains how to use and program each virtual computer. The
 [developer guide](/documentation/developer/) explains plugin APIs and implementation contracts.

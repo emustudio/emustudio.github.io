@@ -324,7 +324,14 @@ The settings of the assembler change the tapes that it writes: the name of the p
 not change the machine code. To change them, choose **Emulation → Settings...** and select **Zilog Z80 Assembler**. The changes
 take effect when you open the computer next time.
 
-![Settings of the Zilog Z80 Assembler, with the program name and the timing of TZX tapes]({{ site.baseurl }}/assets/zxspectrum/as-z80-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 676px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/as-z80-settings.png" alt="Settings of the Zilog Z80 Assembler, with the program name and the timing of TZX tapes">
+  <span class="circle" style="left: 26.58%; top: 11.92%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 88.71%; top: 96.22%;" aria-hidden="true">2</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -332,22 +339,43 @@ take effect when you open the computer next time.
 | <span class="circle">1</span> | **Plugin**. Select **Zilog Z80 Assembler** under **Compiler**. |
 | <span class="circle">2</span> | **Save**. Save the settings to the computer configuration file. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **Zilog Z80 Assembler** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 777px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/as-z80-settings-terminal.png" alt="Settings dialog in the terminal version with Zilog Z80 Assembler selected and its settings on the right side">
+  <span class="circle" style="left: 25.43%; top: 11.88%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 78.96%; top: 88.78%;" aria-hidden="true">2</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Zilog Z80 Assembler** under **Compiler**. |
+| <span class="circle">2</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
+
 The defaults are the timings of the ROM, so `LOAD` reads the tape. With **Use custom TZX timing (turbo blocks)**, the
 assembler uses the pulse lengths below it, and the program needs its own loader. The same settings are in the
 `[COMPILER.settings]` table of the computer configuration file:
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`tape_name` | `""` | Text | Name of the program on the tape, up to 10 characters. If empty, it is the name of the output file.
-|`tzx_pause_ms` | `1000` | 0–65535 | Pause after a TZX block in milliseconds
-|`tzx_turbo` | `false` | `true`, `false` | Use the custom timing below
-|`tzx_pilot_pulse` | `2168` | 1–65535 | Length of a pilot pulse in T-states
-|`tzx_pilot_pulses` | `3223` | 0–65535 | Number of pilot pulses
-|`tzx_sync1_pulse`, `tzx_sync2_pulse` | `667`, `735` | 1–65535 | Lengths of the two sync pulses
-|`tzx_zero_pulse`, `tzx_one_pulse` | `855`, `1710` | 1–65535 | Lengths of the pulses of bits 0 and 1
-|`tzx_tone_pulse` | `2168` | 1–65535 | Length of a pulse of the tone before data
-|`tzx_tone_pulses` | `0` | 0–65535 | Number of pulses of the tone before data; 0 means no tone
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`tape_name` | `string` | `""` | Text | Name of the program on the tape, up to 10 characters. If empty, it is the name of the output file.
+|`tzx_pause_ms` | `integer` | `1000` | 0–65535 | Pause after a TZX block in milliseconds
+|`tzx_turbo` | `boolean` | `false` | `true`, `false` | Use the custom timing below
+|`tzx_pilot_pulse` | `integer` | `2168` | 1–65535 | Length of a pilot pulse in T-states
+|`tzx_pilot_pulses` | `integer` | `3223` | 0–65535 | Number of pilot pulses
+|`tzx_sync1_pulse`, `tzx_sync2_pulse` | `integer` | `667`, `735` | 1–65535 | Lengths of the two sync pulses
+|`tzx_zero_pulse`, `tzx_one_pulse` | `integer` | `855`, `1710` | 1–65535 | Lengths of the pulses of bits 0 and 1
+|`tzx_tone_pulse` | `integer` | `2168` | 1–65535 | Length of a pulse of the tone before data
+|`tzx_tone_pulses` | `integer` | `0` | 0–65535 | Number of pulses of the tone before data; 0 means no tone
 |---
 
 For example, these settings name the program `GAME` and shorten the pause between blocks:

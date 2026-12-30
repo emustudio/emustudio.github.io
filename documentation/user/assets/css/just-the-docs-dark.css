@@ -7959,4 +7959,71 @@ table.control-list.screenshot-controls .circle {
   }
 }
 
+.ui-tabs {
+  margin: 1rem 0 1.5rem;
+}
+.ui-tabs > .ui-tab {
+  scroll-margin-top: 80px;
+}
+.ui-tabs > .ui-tab > :first-child {
+  margin-top: 0;
+}
+.ui-tabs > .ui-tab > :last-child {
+  margin-bottom: 0;
+}
+.ui-tabs > .ui-tab::before {
+  content: attr(data-tab);
+  display: block;
+  margin: 1rem 0 0.5rem;
+  color: #f5f6fa;
+  font-weight: 500;
+}
+.ui-tabs > .ui-tab img {
+  max-width: 100%;
+  height: auto;
+}
+
+.ui-tab-list {
+  display: flex;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #44434d;
+}
+.ui-tab-list button {
+  min-height: 44px;
+  margin-bottom: -1px;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #e6e1e8;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ui-tab-list button:hover {
+  color: rgb(93.8194444444, 161.0416666667, 251.1805555556);
+}
+.ui-tab-list button:focus-visible {
+  outline: 2px solid rgb(93.8194444444, 161.0416666667, 251.1805555556);
+  outline-offset: -2px;
+}
+.ui-tab-list button[aria-selected=true] {
+  border-bottom-color: rgb(93.8194444444, 161.0416666667, 251.1805555556);
+  color: rgb(93.8194444444, 161.0416666667, 251.1805555556);
+}
+
+@media screen {
+  .ui-tabs-ready > .ui-tab::before {
+    content: none;
+  }
+}
+@media print {
+  .ui-tab-list {
+    display: none;
+  }
+  .ui-tabs > .ui-tab[hidden] {
+    display: block !important;
+  }
+}
+
 /*# sourceMappingURL=just-the-docs-dark.css.map */

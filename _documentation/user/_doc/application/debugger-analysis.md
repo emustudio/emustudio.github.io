@@ -15,13 +15,18 @@ browse instructions, set breakpoints, and annotate addresses. Open **Emulator â†
 while they execute. Both tabs share the CPU status and watches.
 
 {: .note}
-Watches and breakpoints last until you close emuStudio. Annotations and recordings can be saved to files.
+emuStudio saves breakpoints, watches, and annotations of each computer and
+[restores them]({{ site.baseurl }}/application/configuration-file#breakpoints-watches-and-annotations) when you open it again.
+Annotations and recordings can also be saved to files.
 
 ## Browse the instruction listing
 
 The listing shows the program in memory as instructions, starting around the program counter (PC). Compile and load a
 program first, as described in
 [Write and compile a program]({{ '/application/main-window#write-and-compile-a-program' | relative_url }}).
+
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
 
 ![8080 instruction listing with a breakpoint, the current instruction, a flow arrow, and an annotated range]({{ site.baseurl }}/assets/application/debugger-demo-instructions.png){: style="max-width: 800px; width: 100%; height: auto;" }
 
@@ -34,6 +39,33 @@ program first, as described in
 | <span class="circle">4</span> | **Annotated range**. A tinted background marks addresses with your annotation. |
 | <span class="circle">5</span> | **Page controls**. Browse memory, return to the current instruction, or fold repeated instructions. |
 | <span class="circle">6</span> | **Annotation controls**. Find, add, edit, remove, open, or save annotations. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), the listing is in the
+**Debugger** tab.
+
+<figure class="guide-screenshot" style="--screenshot-width: 588px">
+  <img src="{{ site.baseurl }}/assets/application/debugger-instructions-terminal.png" alt="Instruction listing of the terminal version with a breakpoint at the current instruction, labels, opcodes, and comments">
+  <span class="circle" style="left: 1.38%; top: 27.29%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 41.58%; top: 28.55%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 59.95%; top: 28.55%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 61.48%; top: 94.16%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 22.81%; top: 97.94%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Breakpoint**. An asterisk in the first column marks an instruction with a breakpoint. Press <kbd>Enter</kbd> on a row to add or remove one. |
+| <span class="circle">2</span> | **Current instruction**. The colored row is the instruction to be executed next. |
+| <span class="circle">3</span> | **Comment**. Press <kbd>Enter</kbd> in this column to write or edit a comment. |
+| <span class="circle">4</span> | **Page buttons**. Browse memory, or return to the current instruction. |
+| <span class="circle">5</span> | **Breakpoints**. Open the list of [all breakpoints](#set-and-clear-breakpoints). |
+
+</div>
+</div>
 
 Labels and comments come from the compiled source code. Bytes which are not a valid instruction appear as `unknown`.
 
@@ -129,6 +161,9 @@ Addresses are decimal numbers. `end` is the address after the last one in the ra
 A watch shows the value of an expression each time the CPU stops. Use watches to follow the few registers and memory
 cells which matter while you step.
 
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
 ![Watches with three expressions and their values]({{ site.baseurl }}/assets/application/debugger-demo-watches.png){: style="max-width: 380px; width: 100%; height: auto;" }
 
 {: .control-list .screenshot-controls}
@@ -138,6 +173,33 @@ cells which matter while you step.
 | <span class="circle">2</span> | **Remove**. Remove the selected watch. |
 | <span class="circle">3</span> | **Symbols...**. List registers and functions which you can use with this CPU. |
 | <span class="circle">4</span> | **Watches**. Read the values. Edit an expression in the table to change it, or clear it to remove the watch. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), the watches are on the right
+side of the main screen.
+
+<figure class="guide-screenshot" style="--screenshot-width: 399px">
+  <img src="{{ site.baseurl }}/assets/application/debugger-watches-terminal.png" alt="Watches section of the terminal version with three expressions and their values">
+  <span class="circle" style="left: 46.62%; top: 15.78%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 75.94%; top: 25.18%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 47.74%; top: 27.53%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 38.13%; top: 78.22%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 78.2%; top: 73.51%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Expression**. Type an expression in the empty row and press <kbd>Enter</kbd> to add it. |
+| <span class="circle">2</span> | **Symbols**. List registers and functions which you can use with this CPU. |
+| <span class="circle">3</span> | **Watches**. Read the values. |
+| <span class="circle">4</span> | **Format**. Choose how to show the selected value. |
+| <span class="circle">5</span> | **Up, Down, and Remove**. Move or remove the selected watch. |
+
+</div>
+</div>
 
 1. Type an expression, for example `hex(hl, 16)`, and press <kbd>Enter</kbd>. The watch appears in the table.
 2. Choose **Step forward**. The value updates, and turns bold if it changed.
@@ -187,7 +249,20 @@ need to find out how the program got into its current state.
 4. Pause or stop the CPU. The recorded instructions appear in the table.
 5. Choose **Stop the recording** to finish it.
 
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
 ![New recording dialog with a choice of instructions to keep]({{ site.baseurl }}/assets/application/recording-dialog.png){: style="max-width: 390px; width: 100%; height: auto;" }
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+The [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal) cannot record execution. Instead,
+set a breakpoint before the interesting place, then go through the instructions with <kbd>F7</kbd> and follow the
+**CPU** and **Watches** sections.
+
+</div>
+</div>
 
 The dialog offers three ways to limit a recording:
 
@@ -204,6 +279,9 @@ continue with the same recording.
 
 ### Inspect recorded state
 
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
 ![Recording with a table of executed instructions and the registers before and after the selected one]({{ site.baseurl }}/assets/application/debugger-demo-history.png){: style="max-width: 900px; width: 100%; height: auto;" }
 
 {: .control-list .screenshot-controls}
@@ -214,6 +292,15 @@ continue with the same recording.
 | <span class="circle">3</span> | **Page controls**. Browse longer recordings, or fold repeated instructions. |
 | <span class="circle">4</span> | **State**. Compare registers and memory before and after the selected instruction. |
 | <span class="circle">5</span> | **State toolbar**. Show unchanged registers, or find the previous write to a memory cell. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+The [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal) has no **Recording** tab. The
+**CPU** and **Watches** sections show the state at the current instruction only.
+
+</div>
+</div>
 
 1. Select a recording, then select an instruction in its table. The state shows what the instruction changed.
 2. Turn on **Show also registers which did not change** to see all registers.

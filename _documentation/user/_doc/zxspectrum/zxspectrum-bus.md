@@ -198,7 +198,17 @@ The settings choose the model, its ROM files, and the timing of the ULA. The bun
 usually you set only the ROM files. To change the settings, choose **Emulation → Settings...** and select **ZX Spectrum
 bus**. The changes take effect when you open the computer next time.
 
-![Settings of the ZX Spectrum bus of the Spectrum 128K, with the model, two ROM pages, and the timing of the ULA]({{ site.baseurl }}/assets/zxspectrum/spectrum-model-rom-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 676px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/spectrum-model-rom-settings.png" alt="Settings of the ZX Spectrum bus of the Spectrum 128K, with the model, two ROM pages, and the timing of the ULA">
+  <span class="circle" style="left: 23.92%; top: 39.96%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 37.6%; top: 26.92%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 42.63%; top: 33.44%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 47.29%; top: 77.85%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 88.71%; top: 95.65%;" aria-hidden="true">5</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -208,6 +218,33 @@ bus**. The changes take effect when you open the computer next time.
 | <span class="circle">3</span> | **ROM pages**. ROM files in the order of pages. The buttons add, edit, remove, and move a file. |
 | <span class="circle">4</span> | **Timing of the ULA**. `model` is the usual timing of the model. `early` and `late` choose the [variant](#early-and-late-timing). |
 | <span class="circle">5</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **ZX Spectrum bus** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 894px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/spectrum-model-rom-settings-terminal.png" alt="Settings dialog in the terminal version with ZX Spectrum bus selected and its settings on the right side">
+  <span class="circle" style="left: 18.22%; top: 37.97%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.34%; top: 40.98%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 25.34%; top: 50%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 25.34%; top: 71.04%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 81.71%; top: 86.08%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **ZX Spectrum bus** under **Devices**. |
+| <span class="circle">2</span> | **Model**. Keep the model of the bundled computer. |
+| <span class="circle">3</span> | **ROM pages**. ROM files in the order of pages. The buttons add, edit, remove, and move a file. |
+| <span class="circle">4</span> | **Timing of the ULA**. `model` is the usual timing of the model. `early` and `late` choose the [variant](#early-and-late-timing). |
+| <span class="circle">5</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
 
 [Choose ROM files]({{ site.baseurl }}/zxspectrum/models#choose-rom-files-in-the-computer-editor) lists the files that each
 model needs.
@@ -221,11 +258,11 @@ Open the configuration of the other model instead.
 The same settings are in the `settings` of the device `zxspectrum-bus` in the computer configuration file:
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`model` | `"ZX_SPECTRUM_48K"` | A model from the list below | Model of the Spectrum
-|`roms` | `[]` | List of file paths | ROM files of 16,384 bytes in the order of pages. Relative paths start in `media/`.
-|`timing` | `"model"` | `"model"`, `"early"`, `"late"` | Timing of the ULA
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`model` | `string` | `"ZX_SPECTRUM_48K"` | A model from the list below | Model of the Spectrum
+|`roms` | list of `string` | `[]` | List of file paths | ROM files of 16,384 bytes in the order of pages. Relative paths start in `media/`.
+|`timing` | `string` | `"model"` | `"model"`, `"early"`, `"late"` | Timing of the ULA
 |---
 
 The values of `model` are `ZX_SPECTRUM_48K`, `ZX_SPECTRUM_16K`, `ZX_SPECTRUM_48K_ISSUE_2`, `ZX_SPECTRUM_48K_ISSUE_3`,

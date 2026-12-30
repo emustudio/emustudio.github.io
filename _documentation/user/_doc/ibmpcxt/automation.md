@@ -249,7 +249,7 @@ leaves the plugin default in place.
 
 ### Plugins without settings
 
-`as-8086`, `pc-pic`, `pc-pit`, and `pc-dma` have no settings. Any `--set` for them stops the run.
+`as-8086`, `pc-pic`, `pc-pit`, `pc-dma`, and `i8087-coprocessor` have no settings. Any `--set` for them stops the run.
 
 ### `8086-cpu`
 
@@ -262,7 +262,7 @@ leaves the plugin default in place.
 
 | Setting | Plugin default | Preset value | Purpose and accepted values |
 |:--|:--|:--|:--|
-| `size_kb` | `64` | `1024` | Memory size in KiB: `64` or `1024`. The PC/XT motherboard needs `1024`. |
+| `size` | `"64K"` | `"1M"` | Memory size in bytes: a number from 1 to 16M with an optional suffix `K` or `M`, for example `"48K"`, `"1M"`, or `"0x4000"`. The PC/XT motherboard needs `"1M"`. |
 | `banks` | `1` | — | Number of memory banks, `1` to `256`. |
 | `common_boundary` | `0` | — | Address where the memory shared by all banks starts. |
 | `images` | `[]` | — | List of memory images (Intel HEX or binary files) to load at start. |
@@ -294,6 +294,8 @@ leaves the plugin default in place.
 | Setting | Plugin default | Preset value | Purpose and accepted values |
 |:--|:--|:--|:--|
 | `display` | `"CGA"` | `"CGA"` | Display adapter: `"CGA"` or `"MDA"`. |
+| `no_artwork` | `false` | `false` | Hides the pictures of the monitor and the keyboard in the window. It has no effect without windows. |
+| `cga_flicker` | `false` | `false` | Copies the timing and picture faults of the original CGA. |
 | `output_file` | None | — | File that receives the final text screen when the run ends. |
 
 ### `pc-speaker`
@@ -307,15 +309,9 @@ leaves the plugin default in place.
 | Setting | Plugin default | Preset value | Purpose and accepted values |
 |:--|:--|:--|:--|
 | `firmware` | `"ibm-pc-xt/xt-bios.bin"` | `"ibm-pc-xt/xt-bios.bin"` | System BIOS ROM of 8, 16, 32, 40, or 64 KiB. Headless runs need the file. |
-| `ram_kb` | `640` | — | Conventional RAM in KiB, `64` to `640` in steps of 64. |
+| `ram_kb` | `640` | — | Conventional RAM in KiB, `64` to `640` in steps of 16. |
 | `input_file` | None | — | File with keys typed after start. See [Send keystrokes](#send-keystrokes). |
 | `input_delay_ms` | `2500` | — | Emulated milliseconds from reset before typing starts. Must not be negative. |
-
-### `i8087-coprocessor`
-
-| Setting | Plugin default | Preset value | Purpose and accepted values |
-|:--|:--|:--|:--|
-| `enabled` | `true` | `false` | Installs the 8087. The preset leaves the socket empty. |
 
 ### `pc-parallel`
 
@@ -342,3 +338,4 @@ leaves the plugin default in place.
 | `columns` | `80` | — | Terminal width in characters. |
 | `rows` | `24` | — | Terminal height in rows. |
 | `enter_key` | `"LF"` | `"CR"` | Character that the <kbd>Enter</kbd> key sends: `"LF"` or `"CR"`. It doesn't change bytes from a file. |
+| `window_title` | None | `"COM1 terminal"` (`vt100-com1`), `"COM2 terminal"` (`vt100-com2`) | Title of the window. It has no effect without windows. |

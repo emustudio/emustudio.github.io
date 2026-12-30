@@ -26,13 +26,16 @@ _R<sub>i</sub>_ is the cell at address _i_. Input and output are on [abstract ta
 To open the window, click **Show operating memory** in the toolbar of the **Emulator** tab. The following image shows the
 factorial example before it runs. Addresses 0–4 are free for registers and the program starts at address 5.
 
-<figure class="guide-screenshot" style="--screenshot-width: 440px">
-  <img src="{{ site.baseurl }}/assets/rasp/rasp-memory.png?capture=2" alt="RASP memory window with the toolbar, the program input, and the addresses, labels, values, and instructions of the factorial example">
-  <span class="circle" style="left: 29%; top: 4.8%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 39%; top: 10.4%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 35%; top: 15.7%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 50%; top: 15.7%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 89%; top: 15.7%;" aria-hidden="true">5</span>
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 438px">
+  <img src="{{ site.baseurl }}/assets/rasp/rasp-memory.png" alt="RASP memory window with the toolbar, the program input, and the addresses, labels, values, and instructions of the factorial example">
+  <span class="circle" style="left: 26.41%; top: 7%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 32%; top: 15.7%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 27.21%; top: 23.19%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 60.31%; top: 27.83%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 77.21%; top: 23.19%;" aria-hidden="true">5</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -43,6 +46,33 @@ factorial example before it runs. Addresses 0–4 are free for registers and the
 | <span class="circle">3</span> | **Address** and **Label**. The position of the cell and its label in the source. |
 | <span class="circle">4</span> | **Value**. The number in the cell: a register, an operation code, or an operand. You can edit it. |
 | <span class="circle">5</span> | **Instruction**. The instruction that starts in the cell. Its operand is in the next cell. Jumps show the address of their target. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **RASP memory** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 516px">
+  <img src="{{ site.baseurl }}/assets/rasp/rasp-memory-terminal.png" alt="RASP memory window in the terminal version with the buttons, the program input, and the addresses, values, and instructions of the factorial example">
+  <span class="circle" style="left: 87.5%; top: 9%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 43.4%; top: 14.4%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 27.7%; top: 19.7%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 61.3%; top: 39.3%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 75.3%; top: 60.7%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Buttons**. **Load image** opens a compiled program, **Dump** saves the memory to a file, and **Erase** sets all cells to 0 and removes the labels. |
+| <span class="circle">2</span> | **Input**. The `<input>` values of the program. **(from the tape)** means that the program has none and reads what is on the input tape. |
+| <span class="circle">3</span> | **Address** and **Label**. The position of the cell and its label in the source. |
+| <span class="circle">4</span> | **Value**. The number in the cell: a register, an operation code, or an operand. Press <kbd>Enter</kbd> to edit it. |
+| <span class="circle">5</span> | **Instruction**. The instruction that starts in the cell. Its operand is in the next cell. Jumps show the address of their target. |
+
+</div>
+</div>
 
 The table ends at the last used cell.
 
@@ -60,8 +90,43 @@ The table ends at the last used cell.
 The following image shows the operation code at address 27 before the change is confirmed. The number `7` means `ADD =`
 and `9` means `SUB =`, so the instruction `add =1` becomes `sub =1`.
 
-![Editing the value at address 27, with 9 typed in the cell of the instruction add =1]({{ site.baseurl }}/assets/rasp/rasp-memory-edit.png?capture=2){: style="max-width: 440px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
 
+<figure class="guide-screenshot" style="--screenshot-width: 438px">
+  <img src="{{ site.baseurl }}/assets/rasp/rasp-memory-edit.png" alt="Editing the value at address 27, with 9 typed in the cell of the instruction add =1">
+  <span class="circle" style="left: 33.03%; top: 93.48%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 95.13%; top: 93.62%;" aria-hidden="true">2</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Value**. Delete the `7`, type `9`, and press <kbd>Enter</kbd>. |
+| <span class="circle">2</span> | **Instruction**. After the change, the row shows `sub =1`. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select the value at address 27
+with the arrow keys and press <kbd>Enter</kbd>. The **Edit Value** dialog opens with the current value.
+
+<figure class="guide-screenshot" style="--screenshot-width: 516px">
+  <img src="{{ site.baseurl }}/assets/rasp/rasp-memory-edit-terminal.png" alt="Edit Value dialog in the terminal version with the value 7 of the instruction add =1 at address 27">
+  <span class="circle" style="left: 12%; top: 14.4%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 32.6%; top: 22.4%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 73.5%; top: 82.2%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Value**. Delete the `7` and type `9`. |
+| <span class="circle">2</span> | **OK**. Press <kbd>Enter</kbd> to store the new value. |
+| <span class="circle">3</span> | **Edited cell**. After the change, the row shows `9` and `sub =1`. |
+
+</div>
+</div>
 {: .warning}
 An invalid operation code stops the program with **instruction fallout**. A reset does not restore the original value.
 Load the program again to get it back.
@@ -83,4 +148,14 @@ their values, and so does any instruction that the program changed.
 
 ## Configuration
 
-This plugin has no plugin-specific configuration keys.
+Set these keys in the `[MEMORY.settings]` table of the computer configuration file:
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `image` | `string` | — | Path to a compiled `.brasp` program, loaded when the computer opens, so it runs without its source. A relative path starts in `media/`. |
+| `input_file` | `string` | — | Path to a text file with one number on each line: decimal, or hexadecimal such as `0x1F`. A relative path starts in the current directory. |
+| `input_address` | `integer` | `0` | Address of the first number of `input_file`, from `0` to `65535`. |
+
+The memory keeps its content after a reset, but the numbers of `input_file` are written over it at each reset.
+
+If a file is missing or wrong, an error appears and the memory works without it. Automation stops with the error instead.

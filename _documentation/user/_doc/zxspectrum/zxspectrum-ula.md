@@ -40,7 +40,14 @@ The window is the TV and the keyboard of the Spectrum. To open it:
 2. In **Peripheral devices**, select **ZX Spectrum ULA**.
 3. Click **Show device...**. The window opens with the name of the model in its title.
 
-![Window of the ZX Spectrum ULA with the start-up screen of the Spectrum 48K and the toolbar below it]({{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula.png){: style="max-width: 660px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 660px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula.png" alt="Window of the ZX Spectrum ULA, which loads Manic Miner from the tape, with the toolbar below the picture">
+  <span class="circle" style="left: 50%; top: 18%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 22.07%; top: 95.69%;" aria-hidden="true">2</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -48,24 +55,77 @@ The window is the TV and the keyboard of the Spectrum. To open it:
 | <span class="circle">1</span> | **Display**. The picture with the border. Click it to type on the Spectrum. The picture grows with the window. |
 | <span class="circle">2</span> | **Toolbar**. Keyboard, sound, video, and joystick. The next section describes each control. |
 
-The CPU must run, otherwise the picture does not change. Click **Run emulation** in the **Emulator** tab to start it.
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
 
-### Toolbar
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **ZX Spectrum ULA**
+in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen.
 
-The toolbar has helpers for the keyboard on the left side, then the sound and the video. The joystick is present only on
-some models.
-
-![Toolbar of the ULA window with the keyboard, clickable keys, volume, record, joystick, and pin buttons]({{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-toolbar.png){: style="max-width: 660px; width: 100%; height: auto;" }
+<figure class="guide-screenshot" style="--screenshot-width: 1083px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-terminal.png" alt="ZX Spectrum ULA in the terminal version with the title of Manic Miner drawn with characters">
+  <span class="circle" style="left: 71.19%; top: 31.49%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 24.65%; top: 89.58%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 49.58%; top: 95.24%;" aria-hidden="true">3</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
-| <span class="circle">1</span> | **Keyboard**. Set the opacity of the [keyboard picture](#show-labels-of-the-keys). Zero hides it. |
-| <span class="circle">2</span> | **Clickable keys**. Show [keys for the mouse](#press-keys-by-the-mouse) below the toolbar. |
-| <span class="circle">3</span> | **Volume**. Set the volume of the speaker. |
-| <span class="circle">4</span> | **Record**. Record a [video](#record-video). Click it again to stop and save the file. |
-| <span class="circle">5</span> | **Joystick**. Switch the arrow keys and <kbd>Space</kbd> between the keyboard and a joystick. |
-| <span class="circle">6</span> | **Always on top**. Keep the window above the other windows. |
+| <span class="circle">1</span> | **Display**. The picture with the border, drawn with characters. Type here on the Spectrum. A terminal with more columns and rows shows more detail. |
+| <span class="circle">2</span> | **Controls**. Volume and joystick. The next section describes them. |
+| <span class="circle">3</span> | **Hint**. <kbd>Shift</kbd>+<kbd>Tab</kbd> moves to the controls and <kbd>F11</kbd> shows only the picture. |
+
+</div>
+</div>
+
+The CPU must run, otherwise the picture does not change. Click **Run emulation** in the **Emulator** tab to start it.
+
+### Toolbar
+
+The toolbar has the keyboard on the left side, then the sound and the video. The joystick is present only on
+some models.
+
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 660px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-toolbar.png" alt="Toolbar of the ULA window with the keyboard, volume, record, joystick, and pin buttons">
+  <span class="circle" style="left: 3.8%; top: 82%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 8.3%; top: 82%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 12.9%; top: 82%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 19.1%; top: 82%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 96.5%; top: 82%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Keyboard**. Show or hide the [keyboard](#use-the-on-screen-keyboard) below the toolbar. |
+| <span class="circle">2</span> | **Volume**. Set the volume of the speaker. |
+| <span class="circle">3</span> | **Record**. Record a [video](#record-video). Click it again to stop and save the file. |
+| <span class="circle">4</span> | **Joystick**. Switch the arrow keys and <kbd>Space</kbd> between the keyboard and a joystick. |
+| <span class="circle">5</span> | **Always on top**. Keep the window above the other windows. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+The controls are below the picture. Press <kbd>Shift</kbd>+<kbd>Tab</kbd> to reach them. The on-screen keyboard and
+video recording are only in the graphical version.
+
+<figure class="guide-screenshot" style="--screenshot-width: 1083px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-toolbar-terminal.png" alt="Controls of the ULA window in the terminal version">
+  <span class="circle" style="left: 24.65%; top: 11.17%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 37.95%; top: 42.24%;" aria-hidden="true">2</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Volume**. Set the volume of the speaker with the arrow keys. |
+| <span class="circle">2</span> | **Joystick**. Switch the arrow keys and <kbd>Space</kbd> between the keyboard and a joystick. |
+
+</div>
+</div>
 
 The joystick control depends on the joystick ports of the computer:
 
@@ -97,36 +157,44 @@ Click the display first, because the Spectrum gets keys only when the window has
 In 48K BASIC, one key enters a whole command. For example, `LOAD ""` is <kbd>J</kbd> and two times <kbd>"</kbd>. If your
 keyboard layout does not have the symbol, press <kbd>Ctrl</kbd>+<kbd>P</kbd> for the quote.
 
-The Spectrum keyboard has several symbols and commands on each key. The window helps in two ways: a picture shows the labels,
-and clickable keys work without the host keyboard.
+The Spectrum keyboard has several symbols and commands on each key. The on-screen keyboard shows them all.
 
-### Show labels of the keys
+<span id="show-labels-of-the-keys"></span>
+<span id="press-keys-by-the-mouse"></span>
 
-The picture shows the host keyboard with labels of the Spectrum over the display. It only shows; you cannot click it. When
-you hold a shift, the labels change to the commands and symbols which the keys give with it.
+### Use the on-screen keyboard
 
-1. Click **Keyboard** in the toolbar. A slider opens.
-2. Move the slider up. The picture appears over the lower part of the display.
-3. Hold <kbd>Shift</kbd> or <kbd>Ctrl</kbd> to see the other labels.
+The window can show the keyboard of the Spectrum 48K with all its labels. You can read the labels and press the keys with the
+mouse:
 
-![Picture of the keyboard with Spectrum labels over the display]({{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-keyboard-picture.png){: style="max-width: 660px; width: 100%; height: auto;" }
+1. Click **Keyboard** in the toolbar. The keyboard appears below the toolbar.
+2. Click a key. The program gets it, and the display keeps the focus, so you can also continue on the host keyboard.
+3. Click **Keyboard** again to hide the keyboard.
 
-The window remembers the opacity when you close it. To hide the picture, move the slider to zero.
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
 
-### Press keys by the mouse
+<figure class="guide-screenshot" style="--screenshot-width: 918px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-keyboard.png" alt="Window of the ULA with the picture of the Spectrum keyboard below the toolbar. SYMBOL SHIFT is pressed">
+</figure>
 
-Click **Clickable keys** in the toolbar. The 40 keys of the Spectrum appear below it. Pressed keys are highlighted, including
-the ones you press on the host keyboard.
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
 
-![Clickable keys of the ZX Spectrum below the toolbar]({{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-keyboard.png){: style="max-width: 660px; width: 100%; height: auto;" }
+The [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal) does not have the on-screen keyboard.
+Type on the host keyboard, as in the [table above](#type-on-the-spectrum).
 
-- A click presses a key for a moment.
+</div>
+</div>
+
+- A key stays pressed while you hold the mouse button.
 - A shift stays pressed until the next key. For example, click **SYMBOL SHIFT** and then **P** to get a quote. To release the
   shift without a key, click it again.
 - Both shifts, one after another, switch to the extended mode.
+- Keys that you hold on the host keyboard look pressed, too. In the picture above, it is **SYMBOL SHIFT**.
 
 {: .note }
-The CPU must run. A clicked key is released after 4 frames of the picture.
+The CPU must run, otherwise the program does not notice the key.
 
 ## Port `0xFE`
 
@@ -303,18 +371,55 @@ The settings change the border and the keyboard picture, and send the sound and 
 choose **Emulation → Settings...** and select **ZX Spectrum ULA**. The changes take effect when you open the computer next
 time.
 
-![Settings of the ZX Spectrum ULA with the border width, transparency of the keyboard picture, audio file, and screen file]({{ site.baseurl }}/assets/zxspectrum/ula-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 676px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/ula-settings.png" alt="Settings of the ZX Spectrum ULA with the border width, audio file, and screen file">
+  <span class="circle" style="left: 24.51%; top: 36.34%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 54.46%; top: 27.33%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 40.48%; top: 33.95%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 41.37%; top: 44.72%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 48.69%; top: 59.83%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 88.71%; top: 95.65%;" aria-hidden="true">6</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
 | <span class="circle">1</span> | **Plugin**. Select **ZX Spectrum ULA** under **Devices**. |
 | <span class="circle">2</span> | **Border width (pixels)**. The part of the border around the picture that the window shows. |
-| <span class="circle">3</span> | **Transparency of the keyboard picture (%)**. The value 100 hides the picture. The slider in the window changes it too. |
-| <span class="circle">4</span> | **Audio file**. A WAV file for the sound. The speaker is then silent. |
-| <span class="circle">5</span> | **Screen file**. An SCR file with the last screen, written when emuStudio exits. |
-| <span class="circle">6</span> | **Window**. Keep the window above others, and open it with the computer. |
-| <span class="circle">7</span> | **Save**. Save the settings to the computer configuration file. |
+| <span class="circle">3</span> | **Audio file**. A WAV file for the sound. The speaker is then silent. |
+| <span class="circle">4</span> | **Screen file**. An SCR file with the last screen, written when emuStudio exits. |
+| <span class="circle">5</span> | **Window**. Keep the window above others, and open it with the computer. |
+| <span class="circle">6</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **ZX Spectrum ULA** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 894px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/ula-settings-terminal.png" alt="Settings dialog in the terminal version with ZX Spectrum ULA selected and its settings on the right side">
+  <span class="circle" style="left: 18.22%; top: 36.33%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.34%; top: 46.58%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 25.34%; top: 56.83%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 25.34%; top: 67.09%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 81.71%; top: 84.17%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **ZX Spectrum ULA** under **Devices**. |
+| <span class="circle">2</span> | **Border width (pixels)**. The part of the border around the picture that the window shows. |
+| <span class="circle">3</span> | **Audio file**. A WAV file for the sound. The speaker is then silent. |
+| <span class="circle">4</span> | **Screen file**. An SCR file with the last screen, written when emuStudio exits. |
+| <span class="circle">5</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
 
 The two files are useful in [automation]({{ site.baseurl }}/zxspectrum/automation#save-the-screen-and-sound).
 
@@ -323,12 +428,11 @@ The two files are useful in [automation]({{ site.baseurl }}/zxspectrum/automatio
 The same settings are in the `settings` of the device `zxspectrum-ula` in the computer configuration file:
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`border_size` | `32` | `0`, `16`, `32`, `48` | Width of the border in pixels
-|`keyboard_transparency` | `100` | 0–100 | Transparency of the keyboard picture; 100 hides it
-|`audio_file` | — | File path (`.wav`) | WAV file (48 kHz, 16-bit, stereo) written instead of playing the sound
-|`screen_file` | — | File path (`.scr`) | Last screen, 6,912 bytes, written when emuStudio exits
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`border_size` | `integer` | `32` | `0`, `16`, `32`, `48` | Width of the border in pixels
+|`audio_file` | `string` | — | File path (`.wav`) | WAV file (48 kHz, 16-bit, stereo) written instead of playing the sound
+|`screen_file` | `string` | — | File path (`.scr`) | Last screen, 6,912 bytes, written when emuStudio exits
 |---
 
 For example, these settings show the widest border and save the sound:

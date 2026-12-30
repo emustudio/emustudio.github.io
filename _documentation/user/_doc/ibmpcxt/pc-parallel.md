@@ -37,8 +37,8 @@ the result.
 2. Type `dir > prn` and press <kbd>Enter</kbd>. DOS prints the listing instead of showing it, and the `A>` prompt
    returns.
 3. Next, on the **Emulator** tab, double-click **PC parallel printer** in **Peripheral devices**. The
-   **PC parallel printer** window opens with **I/O port** set to **3BCh**. It reports `1040 bytes printed`.
-4. Click **Print text...** to print the listing on a printer, or **Save...** to keep the bytes in a file. The buttons are
+   **PC parallel printer** window opens with **Port** set to **3BCh**. It shows the listing and reports `1,040 bytes printed`.
+4. Click **Print as text...** to print the listing on a printer, or **Save...** to keep the bytes in a file. The buttons are
    described in [PC parallel printer window](#pc-parallel-printer-window).
 
 To print a text file, use `copy` instead, for example `copy readme.txt prn`. The bytes go to the same port.
@@ -78,40 +78,75 @@ the bytes only in memory. In automation, the run fails instead. These are the us
 
 ## PC parallel printer window
 
-The window shows how much each port has printed and offers four ways to use the bytes. Open it by double-clicking
+The window shows what each port has printed and offers four ways to use the bytes. Open it by double-clicking
 **PC parallel printer** on the **Emulator** tab. If no port is installed, the device has no window.
 
-<figure class="guide-screenshot" style="--screenshot-width: 438px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-parallel-window.png" alt="PC parallel printer window with I/O port 3BCh, 1040 bytes printed, and the Save, Print text, Send to a printer, and Clear buttons">
-  <span class="circle" style="left: 36%; top: 22.6%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 35%; top: 50%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 10.5%; top: 97%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 32%; top: 97%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 62.5%; top: 97%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 89.5%; top: 97%;" aria-hidden="true">6</span>
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 443px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-parallel-window.png" alt="PC parallel printer window with port 3BCh, the text of the printed directory listing, 1,040 bytes printed, and the buttons Save, Print as text, Print original bytes, and Clear">
+  <span class="circle" style="left: 36.83%; top: 8.72%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 80.29%; top: 40.16%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 29.38%; top: 70.47%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 16.74%; top: 79.72%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 43.15%; top: 79.53%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 77.47%; top: 80.31%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 95.64%; top: 79.53%;" aria-hidden="true">7</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
-| --- | --- |
-| <span class="circle">1</span> | **I/O port**. Select an installed port. The status and buttons below apply to this port. |
-| <span class="circle">2</span> | **Status**. The number of bytes printed since the computer opened or since the last **Clear**. It updates four times per second. `, the buffer is full` or `, cannot write the output file: ...` can follow. |
-| <span class="circle">3</span> | **Save...**. Save the printed bytes unchanged to a file. You can't choose the output file of a port. |
-| <span class="circle">4</span> | **Print text...**. Open the print dialog of your system and print the bytes as text. See [Print the bytes as text](#print-the-bytes-as-text). |
-| <span class="circle">5</span> | **Send to a printer...**. Choose a printer and send the bytes unchanged. See [Send the bytes to a printer](#send-the-bytes-to-a-printer). |
+|:--:|:--|
+| <span class="circle">1</span> | **Port**. Select an installed port. The text, status, and buttons below apply to this port. |
+| <span class="circle">2</span> | **Printed text**. The printed bytes as DOS text. Before the first byte, it reads **LPT1 has no output**. |
+| <span class="circle">3</span> | **Status**. The number of bytes printed since the computer opened or since the last **Clear**. `, the buffer is full` or `, cannot write the output file: ...` can follow. |
+| <span class="circle">4</span> | **Save...**, also <kbd>Ctrl</kbd>+<kbd>S</kbd>. Save the printed bytes unchanged to a file. You can't choose the output file of a port. |
+| <span class="circle">5</span> | **Print as text...**, also <kbd>Ctrl</kbd>+<kbd>P</kbd>. Open the print dialog of your system and print the bytes as text. See [Print the bytes as text](#print-the-bytes-as-text). |
+| <span class="circle">6</span> | **Print original bytes...**. Choose a printer and send the bytes unchanged. See [Send the bytes to a printer](#send-the-bytes-to-a-printer). |
+| <span class="circle">7</span> | **Clear**. After confirmation, remove the bytes of the selected port from memory. The output file doesn't change. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **PC parallel
+printer** in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window. It does not print as
+text. Save the bytes instead.
+
+<figure class="guide-screenshot" style="--screenshot-width: 516px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-parallel-window-terminal.png" alt="PC parallel printer window in the terminal version with port LPT1, the printed directory listing, and the buttons Save, Print original bytes, and Clear">
+  <span class="circle" style="left: 54.36%; top: 6.8%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 42.15%; top: 46.33%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 38.2%; top: 75.68%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 1.57%; top: 92.18%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 82.27%; top: 83.01%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 86.63%; top: 79.34%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Port**. Select an installed port. The text, status, and buttons below apply to this port. |
+| <span class="circle">2</span> | **Printed text**. The printed bytes as DOS text. Before the first byte, it reads **LPT1 has no output**. |
+| <span class="circle">3</span> | **Status**. The number of bytes printed since the computer opened or since the last **Clear**. `, the buffer is full` or `, cannot write the output file: ...` can follow. |
+| <span class="circle">4</span> | **Save...**, also <kbd>Ctrl</kbd>+<kbd>S</kbd>. Save the printed bytes unchanged to a file. You can't choose the output file of a port. |
+| <span class="circle">5</span> | **Print original bytes...**. Choose a printer and send the bytes unchanged. See [Send the bytes to a printer](#send-the-bytes-to-a-printer). |
 | <span class="circle">6</span> | **Clear**. After confirmation, remove the bytes of the selected port from memory. The output file doesn't change. |
+
+</div>
+</div>
 
 The four buttons work only when the selected port has printed bytes and no print job is running.
 
 {: .tip }
 > Click **Clear** before you print a new document. The buttons always use all bytes of the port.
 
-Two buttons print on a real printer: **Print text...** and **Send to a printer...**. The first one suits plain text on any
+Two buttons print on a real printer: **Print as text...** and **Print original bytes...**. The first one suits plain text on any
 printer. The second one suits output with control codes or graphics on a printer that understands them.
 
 ### Print the bytes as text
 
-**Print text...** prints the bytes in a 10-point fixed-width font. It converts them as follows:
+**Print as text...** prints the bytes in a 10-point fixed-width font. It converts them as follows:
 
 - Characters are decoded as code page 437, so box-drawing characters print correctly.
 - CR, LF, and CR LF end a line. Lines longer than the page width wrap.
@@ -123,7 +158,7 @@ If your system has no printer, emuStudio shows `This computer has no printer.`
 
 ### Send the bytes to a printer
 
-**Send to a printer...** sends the original bytes, including control codes. Select the printer in the **Printer** list of the
+**Print original bytes...** sends the original bytes, including control codes. Select the printer in the **Printer** list of the
 **Print** dialog. On systems with CUPS, such as Linux and macOS, the list has all printers, and emuStudio submits the job
 with `lp -o raw`. On Windows, it has only the printers that accept raw data. If there is none, emuStudio shows
 `This computer has no printer which accepts the original bytes.`
@@ -227,12 +262,15 @@ appends the same 18 bytes to it.
 The settings choose the installed ports and their output files. To change them, choose **Emulation → Settings...** and
 select **PC parallel printer**. The changes take effect when you open the computer next time.
 
-<figure class="guide-screenshot" style="--screenshot-width: 737px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 724px">
   <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-parallel-settings.png" alt="Settings dialog with PC parallel printer selected. The printer ports 3BCh, 378h, and 278h are installed, and their output file fields are empty.">
-  <span class="circle" style="left: 24.6%; top: 50.6%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 63.5%; top: 19.7%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 75%; top: 30%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 76%; top: 95.8%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 22.68%; top: 59.96%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 58.45%; top: 19.42%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 61.21%; top: 29.88%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 89.46%; top: 95.82%;" aria-hidden="true">4</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -242,6 +280,31 @@ select **PC parallel printer**. The changes take effect when you open the comput
 | <span class="circle">2</span> | **Printer port 3BCh is installed**. Clear it to remove the port. The BIOS then doesn't find it, and the remaining ports move up to lower LPT numbers. Ports 378h and 278h have the same option. |
 | <span class="circle">3</span> | **File for bytes printed to port 3BCh**. Printed bytes are appended to this file. An empty field keeps them only in memory. Ports 378h and 278h have the same field. |
 | <span class="circle">4</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **PC parallel printer** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 858px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-parallel-settings-terminal.png" alt="Settings dialog in the terminal version with PC parallel printer selected and its settings on the right side">
+  <span class="circle" style="left: 23.13%; top: 55.67%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 64.16%; top: 25.51%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 25.35%; top: 38.66%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 80.94%; top: 86.87%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **PC parallel printer** under **Devices**. |
+| <span class="circle">2</span> | **Printer port 3BCh is installed**. Clear it to remove the port. The BIOS then doesn't find it, and the remaining ports move up to lower LPT numbers. Ports 378h and 278h have the same option. |
+| <span class="circle">3</span> | **File for bytes printed to port 3BCh**. Printed bytes are appended to this file. An empty field keeps them only in memory. Ports 378h and 278h have the same field. |
+| <span class="circle">4</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+
+</div>
+</div>
 
 ### Edit the configuration file
 
@@ -256,10 +319,10 @@ enabled_278 = false
 output_file_3bc = "printer.txt"
 ```
 
-| Setting | Default | Valid values | Description |
-|:--------|:--------|:-------------|:------------|
-| `enabled_3bc`, `enabled_378`, `enabled_278` | `true` | `true`, `false` | Installs the port at `3BCh`, `378h`, or `278h`. |
-| `output_file_3bc`, `output_file_378`, `output_file_278` | None | Path to a file | File for bytes printed to the port. Bytes are appended. |
+| Setting | Type | Default | Valid values | Description |
+|:--------|:-----|:--------|:-------------|:------------|
+| `enabled_3bc`, `enabled_378`, `enabled_278` | `boolean` | `true` | `true`, `false` | Installs the port at `3BCh`, `378h`, or `278h`. |
+| `output_file_3bc`, `output_file_378`, `output_file_278` | `string` | None | Path to a file | File for bytes printed to the port. Bytes are appended. |
 
 Relative paths start in the current directory. In automation, set the same names with `--set`, for example
 `--set 'device:pc-parallel.output_file_3bc="printer.txt"'`.

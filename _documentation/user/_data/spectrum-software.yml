@@ -223,6 +223,17 @@
       loading: "**Load to memory** copies the compiled demo into RAM at `0x8000`. The 48K + AY preset supplies the three-channel AY chip found in later Spectrums and external 48K sound interfaces."
       device: "AY-3-8910"
       screenshot: "software/ay-ode-to-joy.png"
+      marks:
+        - {left: 50, top: 18, text: "**Waveform**. The combined signal of the three voices."}
+        - {left: 50, top: 90, text: "**Volume**. The loudness of the chip."}
+      terminal:
+        introduction: "In the [terminal version](../application/main-window#work-in-a-terminal), select **AY-3-8910** in **Plugin windows** and press <kbd>Enter</kbd>. The window draws the waveform with characters. <kbd>F12</kbd> returns to the main screen."
+        screenshot: "ay-waveform-terminal.png"
+        width: 993
+        alt: "The waveform of three voices in the AY-3-8910 window of the terminal version"
+        marks:
+          - {left: 96.2, top: 41.5, text: "**Waveform**. The last samples of all three channels together. A flat line means silence."}
+          - {left: 65.4, top: 86, text: "**Volume**. The volume of the chip."}
       window_width: 532
       alt: "The waveform of three voices in the AY-3-8910 window"
       prepare:
@@ -239,6 +250,19 @@
       introduction: "The 48K Spectrum’s built-in beeper plays the first seven notes of the familiar melody. The beeper produces a tone when the program switches its output rapidly between two levels. A higher note uses a shorter interval between switches, so the same simple output can play the whole phrase."
       loading: "**Load to memory** copies the compiled demo directly into RAM at `0x8000`. Use the 48K preset for the original beeper and its 3.5 MHz timing."
       screenshot: "software/twinkle-beeper.png"
+      marks:
+        - {left: 30.4, top: 56.1, text: "**Next instruction**. The program is paused in `delay_half_period`, which sets the length of a half-wave."}
+        - {left: 53.9, top: 61, text: "**Loop**. The jump goes back to `dec de` until the counter reaches zero."}
+        - {left: 78.8, top: 64.7, text: "**State of the CPU**. `breakpoint` means that the program is paused and can continue."}
+      terminal:
+        introduction: "The [terminal version](../application/main-window#work-in-a-terminal) shows the same loop in the **Debugger** tab. Compile and load the program in the **Program** tab."
+        screenshot: "software/twinkle-beeper-terminal.png"
+        width: 1002
+        alt: "The debugger of the terminal version paused in the beeper loop"
+        marks:
+          - {left: 35.7, top: 36.5, text: "**Next instruction**. The program is paused in `delay_half_period`, which sets the length of a half-wave."}
+          - {left: 37.9, top: 44, text: "**Loop**. The jump goes back to `dec de` until the counter reaches zero."}
+          - {left: 81.3, top: 4.6, text: "**State of the CPU**. `breakpoint` means that the program is paused and can continue."}
       window_width: 1000
       alt: "The emuStudio debugger paused in the beeper loop"
       prepare:

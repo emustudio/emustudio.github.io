@@ -41,7 +41,16 @@ The window has tape images on the left side and the inserted tape on the right s
 2. In **Peripheral devices**, select **Audio tape player**.
 3. Click **Show device...**. The window shows the tapes from the last directory.
 
-![Window of the audio tape player with the list of tapes, the player toolbar, the state of the tape, and the table with its content]({{ site.baseurl }}/assets/zxspectrum/audiotape-player.png){: style="max-width: 748px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 750px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/audiotape-player.png" alt="Window of the audio tape player with the list of tapes, the player toolbar, the state of the tape, and the table with its content">
+  <span class="circle" style="left: 10.71%; top: 55.11%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 54.57%; top: 13.69%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 50.5%; top: 24.68%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 85.5%; top: 70.74%;" aria-hidden="true">4</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -50,6 +59,31 @@ The window has tape images on the left side and the inserted tape on the right s
 | <span class="circle">2</span> | **Player toolbar**. **Play** plays the tape from the beginning, **Stop** stops it, and **Eject** takes it out. **Save content...** saves the table to a text file. |
 | <span class="circle">3</span> | **Tape**, **Status**, and **Played**. The name of the file, the state (**No tape**, **Stopped**, or **Playing**), and how much of the tape has passed. |
 | <span class="circle">4</span> | **Content of the tape**. What the tape contains and when. The row in play is selected. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Audio tape player**
+in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 831px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/audiotape-player-terminal.png" alt="Audio tape player in the terminal version with Manic Miner in the player and the table with the content of the tape">
+  <span class="circle" style="left: 22.76%; top: 28.19%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 82.49%; top: 12.03%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 77.08%; top: 19.3%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 73.83%; top: 40.31%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Available tapes**. The directory with its TAP and TZX files. Select a tape and press <kbd>Enter</kbd> to insert it. **Browse...** opens another directory, and **Refresh** reads the directory again. |
+| <span class="circle">2</span> | **Player toolbar**. **Play** plays the tape from the beginning, **Stop** stops it, and **Eject** takes it out. **Save content...** saves the table to a text file. |
+| <span class="circle">3</span> | **Tape**, **Status**, and **Played**. The name of the file, the state (**No tape**, **Stopped**, or **Playing**), and how much of the tape has passed. |
+| <span class="circle">4</span> | **Content of the tape**. What the tape contains and when. The row in play is selected. |
+
+</div>
+</div>
 
 ## Load a tape
 
@@ -131,7 +165,15 @@ Some events are parts of the signal, and the others only inform about the tape:
 The **Automation** tab has a list of steps, which the player performs one after another. For example, it loads a tape, waits
 3 seconds, and plays it. The steps are saved in the settings, so they are ready when you open the computer next time.
 
-![Automation tab of the audio tape player with its toolbar, the list of steps, and the choice of a new step]({{ site.baseurl }}/assets/zxspectrum/tape-events.png){: style="max-width: 748px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 750px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/tape-events.png" alt="Automation tab of the audio tape player with its toolbar, the list of steps, and the choice of a new step">
+  <span class="circle" style="left: 58.3%; top: 13.69%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 80.17%; top: 55.11%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 71.63%; top: 87.45%;" aria-hidden="true">3</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -139,6 +181,30 @@ The **Automation** tab has a list of steps, which the player performs one after 
 | <span class="circle">1</span> | **Toolbar**. **Play** performs the steps from the first one and **Stop** stops them. **Remove**, **Up**, and **Down** change the selected step. |
 | <span class="circle">2</span> | **List of steps**. A step which the player does not understand is red and is skipped. |
 | <span class="circle">3</span> | **New step**. Choose the type and click **Add**. The step goes to the end of the list. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Audio tape player**
+in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window. Select the **Automation** tab with
+the arrow keys.
+
+<figure class="guide-screenshot" style="--screenshot-width: 651px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/tape-events-terminal.png" alt="Automation tab of the audio tape player in the terminal version with three steps and the choice of a new step">
+  <span class="circle" style="left: 88.71%; top: 22.83%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 52.76%; top: 44%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 80.41%; top: 78.22%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Toolbar**. **Play** performs the steps from the first one and **Stop** stops them. **Remove**, **Up**, and **Down** change the selected step. |
+| <span class="circle">2</span> | **List of steps**. A step which the player does not understand is red and is skipped. |
+| <span class="circle">3</span> | **New step**. Choose the type and click **Add**. The step goes to the end of the list. |
+
+</div>
+</div>
 
 To prepare and play the steps:
 
@@ -249,7 +315,19 @@ The settings remember the directories and the steps from the window, and choose 
 choose **Emulation → Settings...** and select **Audio tape player**. The changes take effect when you open the computer next
 time.
 
-![Settings of the audio tape player with the tape image, automation steps, and directories]({{ site.baseurl }}/assets/zxspectrum/tape-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 676px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/tape-settings.png" alt="Settings of the audio tape player with the tape image, automation steps, and directories">
+  <span class="circle" style="left: 23.84%; top: 33.6%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 42.55%; top: 15.92%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 47.29%; top: 23.73%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 56.53%; top: 47.45%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 47.95%; top: 54.94%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 48.69%; top: 82.01%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 88.71%; top: 96.66%;" aria-hidden="true">7</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -262,6 +340,35 @@ time.
 | <span class="circle">6</span> | **Window**. Keep the window above others, and open it with the computer. |
 | <span class="circle">7</span> | **Save**. Save the settings to the computer configuration file. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **Audio tape player** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 876px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/tape-settings-terminal.png" alt="Settings dialog in the terminal version with Audio tape player selected and its settings on the right side">
+  <span class="circle" style="left: 20.62%; top: 37.27%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 24.83%; top: 24.24%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 24.83%; top: 34.72%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 24.83%; top: 55.09%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 24.83%; top: 65.28%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 81.34%; top: 88.2%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Audio tape player** under **Devices**. |
+| <span class="circle">2</span> | **Tape image**. A tape which is played in [automation]({{ site.baseurl }}/zxspectrum/automation#play-tapes-from-a-script). |
+| <span class="circle">3</span> | **Automation steps**. The steps from the [Automation tab](#play-tapes-automatically), in their text form. |
+| <span class="circle">4</span> | **Directory with tape images**. The directory which the window shows. |
+| <span class="circle">5</span> | **Recent directories**. The directories which the window offers. The newest one is the first. |
+| <span class="circle">6</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
+
 <span id="configuration-file"></span>
 
 ### Configuration file
@@ -270,12 +377,12 @@ The same settings are in the `settings` of the device `audiotape-player` in the 
 start in `media/` of the emuStudio installation:
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`input_file` | — | File path (`.tap`, `.tzx`) | Tape played when automation starts
-|`automation_events` | `[]` | List of steps | Steps performed in automation. They cannot be combined with `input_file`.
-|`tape_directory` | `media/` | Directory path | Directory which the window shows
-|`recent_directories` | `[]` | List of directory paths | Directories which the window offers
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`input_file` | `string` | — | File path (`.tap`, `.tzx`) | Tape played when automation starts
+|`automation_events` | list of `string` | `[]` | List of steps | Steps performed in automation. They cannot be combined with `input_file`.
+|`tape_directory` | `string` | `media/` | Directory path | Directory which the window shows
+|`recent_directories` | list of `string` | `[]` | List of directory paths | Directories which the window offers
 |---
 
 For example, these settings load and play a tape from your directory:

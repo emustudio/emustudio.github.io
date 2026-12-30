@@ -118,7 +118,7 @@ The compiler settings affect only TAP and TZX output, which this computer does n
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `size_kb` | `64` | Memory size in kB, `64` or `1024`. Keep `64`. |
+| `size` | `"64K"` | Memory size in bytes: a number from 1 to 16M with an optional suffix `K` or `M`, for example `"48K"`, `"1M"`, or `"0x4000"`. Keep `"64K"`. |
 | `banks` | `1` | Number of banks, 1–256. Keep `1`. |
 | `common_boundary` | `0` | First address shared by all banks. |
 | `images` | None | List of files loaded at start. Relative paths start in `media/`. |
@@ -132,6 +132,7 @@ The compiler settings affect only TAP and TZX output, which this computer does n
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
 | `color_overlay` | `true` | Color the picture as on the cabinet, or use `false` for white pixels only. |
+| `sound_enabled` | `true` | Sound of the game. With `false`, the [audio file](#record-the-sound) is silent too. |
 | `sound_samples_directory` | `"space-invaders/sounds"` | Directory with `0.wav`–`9.wav`. A relative path starts in `media/`. |
 | `input_file` | None | File with the [held controls](#hold-a-control). |
 | `audio_file` | None | `.wav` file for the [sound](#record-the-sound). |

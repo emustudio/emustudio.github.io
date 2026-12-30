@@ -49,12 +49,15 @@ The device window shows which IRQs are waiting, blocked, and being handled. To o
 The **8259A PIC** window opens. It refreshes every 100 ms while the emulation runs. The screenshot shows the PIC while
 the CPU is paused inside the timer interrupt handler.
 
-<figure class="guide-screenshot" style="--screenshot-width: 582px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 527px">
   <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-pic-status.png" alt="8259A PIC window: Vectors 0x08 - 0x0F; Requested 0x02 with IRQ 1 set; Masked 0xBC with IRQ 7, 5, 4, 3, and 2 set; In service 0x01 with IRQ 0 set">
-  <span class="circle" style="left: 30.9%; top: 9.7%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 23.5%; top: 36.6%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 32.5%; top: 47.1%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 23.5%; top: 57.6%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 32.67%; top: 4.78%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 96.9%; top: 19.57%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 97.66%; top: 26.18%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 96.52%; top: 32.69%;" aria-hidden="true">4</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -64,6 +67,32 @@ the CPU is paused inside the timer interrupt handler.
 | <span class="circle">2</span> | **Requested**. The interrupt request register (IRR). `0x02` = `0000 0010b`: IRQ 1 (keyboard) is pending. |
 | <span class="circle">3</span> | **Masked**. The interrupt mask register (IMR). `0xBC` = `1011 1100b`: IRQ 7, 5, 4, 3, and 2 are masked. IRQ 6, 1, and 0 can interrupt. |
 | <span class="circle">4</span> | **In service**. The in-service register (ISR). `0x01`: the IRQ 0 timer handler is running and has not sent EOI yet. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **8259A PIC** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window. The picture shows the PIC while DOS
+waits for a key, so no interrupt is requested or in service.
+
+<figure class="guide-screenshot" style="--screenshot-width: 615px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-pic-status-terminal.png" alt="8259A PIC window in the terminal version: Requested 0x00, Masked 0xBC, In service 0x00">
+  <span class="circle" style="left: 32.05%; top: 21.98%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 96.83%; top: 48.19%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 96.83%; top: 64.57%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 86.59%; top: 69.66%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Vectors**. `0x08 - 0x0F`: IRQ 0 calls `INT 08h` and IRQ 7 calls `INT 0Fh`. |
+| <span class="circle">2</span> | **Requested**. The interrupt request register (IRR). `0x00`: no interrupt is pending. |
+| <span class="circle">3</span> | **Masked**. The interrupt mask register (IMR). `0xBC` = `1011 1100b`: IRQ 7, 5, 4, 3, and 2 are masked. IRQ 6, 1, and 0 can interrupt. |
+| <span class="circle">4</span> | **In service**. The in-service register (ISR). `0x00`: no interrupt handler is running. |
+
+</div>
+</div>
 
 Each row has one column per line, from **IRQ 7** down to **IRQ 0**. A set bit shows a bold `1`, a clear bit a dimmed
 `0`. **Value** shows the whole row as one byte.

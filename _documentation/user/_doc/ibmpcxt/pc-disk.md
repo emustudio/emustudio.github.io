@@ -39,31 +39,63 @@ resized and converted to JPEG. [CC0 1.0][disk-photo-license]{:target="_blank"}.*
 
 ## PC fixed disks window
 
-The window has one section for each drive and a **Controller** line with the registers of the adapter. Use the drive
-sections to change disks, and the **Controller** line to watch a program that drives the hardware.
+The window has two tabs. **Drives** lists the drives and changes their disks. **Controller** shows the registers of the
+adapter, so you can watch a program that drives the hardware.
 
 To open the window, choose **PC fixed disks** in **Emulator → Peripheral devices** and click **Show device...**. It
 refreshes every 100 ms. The screenshot shows **Drive 0** after `dir e:` in PC DOS 2.00.
 
-<figure class="guide-screenshot" style="--screenshot-width: 608px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-disk-status.png" alt="PC fixed disks window. Drive 0 holds xt-fixed.img, 10 MB, cylinder 0, head 0, sector 9. Drive 1 is empty. Neither drive is write-protected and both Busy lamps are off. The Controller line shows Status 0x01, Mask 0x00, Sense 0x00, Results 0, IRQ 5, DMA 3.">
-  <span class="circle" style="left: 64.14%; top: 17.35%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 81.41%; top: 7.55%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 1.97%; top: 28.78%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 26.15%; top: 36.53%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 74.84%; top: 28.78%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 84.29%; top: 87.96%;" aria-hidden="true">6</span>
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 559px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-disk-status.png" alt="PC fixed disks window with drive 0 selected: xt-fixed.img, 10 MB, cylinder 0, head 0, sector 9. Drive 1 is empty.">
+  <span class="circle" style="left: 20.6%; top: 24.5%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 14.16%; top: 16.62%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 58.17%; top: 24.87%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 78.74%; top: 34.17%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 67.92%; top: 50.88%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 70.07%; top: 56.66%;" aria-hidden="true">6</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
-| --- | --- |
-| <span class="circle">1</span> | **Image**. The mounted image file. The field is read-only and empty when the drive has no disk. |
-| <span class="circle">2</span> | **Mount...** and **Unmount**. Attach a disk image, or remove it. **Unmount** is disabled for an empty drive. |
-| <span class="circle">3</span> | **Write-protected**. Cleared by default. When selected, the guest can read the disk, but every write fails. |
-| <span class="circle">4</span> | **Busy**. Lit while the controller works on a command for this drive. |
-| <span class="circle">5</span> | Disk size, **cylinder**, **head**, and **sector**. The address in the last command block for the drive. All three count from 0. An empty drive shows **Empty**. |
-| <span class="circle">6</span> | **Controller**. The registers, the IRQ line, and the DMA channel. See [Read the Controller line](#read-the-controller-line). Without an option ROM, it shows **Not installed (set the option ROM)**. |
+|:--:|:--|
+| <span class="circle">1</span> | **Drives**. The name of the image in each drive. Select a drive to see its details on the right. A drive without an image has an empty name. |
+| <span class="circle">2</span> | **Mount...** and **Unmount**. Put an image into the selected drive, or take it out. <kbd>Ctrl</kbd>+<kbd>O</kbd> and a double-click on a drive also mount an image. |
+| <span class="circle">3</span> | **Write protect**. Cleared by default. When selected, the guest can read the disk, but every write fails. |
+| <span class="circle">4</span> | **Selected drive**. The path of the image and its **Size**. An empty drive shows **No image**. |
+| <span class="circle">5</span> | **Cylinder**, **Head**, and **Sector**. The position of the last sector which the controller transferred. |
+| <span class="circle">6</span> | **Busy**. Lit while the drive performs a command. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **PC fixed disks** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 831px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-disk-status-terminal.png" alt="PC fixed disks window in the terminal version with the list of drives on the left and the selected drive on the right">
+  <span class="circle" style="left: 6.52%; top: 42.84%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 34.84%; top: 21.34%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 43.5%; top: 29.94%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 87.91%; top: 50%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 68.41%; top: 71.49%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 68.41%; top: 84.39%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Drives**. The name of the image in each drive. Select a drive to see its details on the right. A drive without an image has an empty name. |
+| <span class="circle">2</span> | **Mount...** and **Unmount**. Put an image into the selected drive, or take it out. <kbd>Ctrl</kbd>+<kbd>O</kbd> and a double-click on a drive also mount an image. |
+| <span class="circle">3</span> | **Write protect**. Cleared by default. When selected, the guest can read the disk, but every write fails. |
+| <span class="circle">4</span> | **Selected drive**. The path of the image and its **Size**. An empty drive shows **No image**. |
+| <span class="circle">5</span> | **Cylinder**, **Head**, and **Sector**. The position of the last sector which the controller transferred. |
+| <span class="circle">6</span> | **Busy**. Lit while the drive performs a command. |
+
+</div>
+</div>
 
 <span id="mount-or-eject-an-image"></span>
 
@@ -89,14 +121,14 @@ ROM of the adapter. Later, you can change disks in the window.
 
 **In the window.** These steps change a disk when the option ROM is already installed.
 
-1. Click **Mount...** <span class="circle">2</span> in the section of the drive. The file chooser lists `.img`, `.dsk`, `.bin`,
-   `.ima`, and `.raw` files.
-2. Choose the image. Its path appears in **Image** <span class="circle">1</span>, and the line below shows the disk
-   size, for example `10 MB` <span class="circle">5</span>.
+1. Select the drive <span class="circle">1</span> and click **Mount...** <span class="circle">2</span>. The file chooser lists `.img`,
+   `.dsk`, `.bin`, `.ima`, and `.raw` files.
+2. Choose the image. Its name appears in the list, and **Size** shows its size, for example `10 MB`
+   <span class="circle">4</span>.
 3. Click **Reset emulation**, then **Run emulation**. The BIOS finds the size of the disk only when the computer starts.
 
-To remove a disk, click **Unmount** <span class="circle">2</span>. The field becomes empty and the line below shows
-**Empty**.
+To remove a disk, select its drive and click **Unmount** <span class="circle">2</span>. The drive then shows
+**No image**.
 
 emuStudio finds the disk size from the length of the file, see [Supported disk sizes](#supported-disk-sizes). Changes in
 the window apply at once. emuStudio saves them in the computer configuration and mounts the images again when you open
@@ -124,27 +156,65 @@ disk. These are the usual reasons:
 | `... must contain exactly 5, 10, 15 or 25 MB` | The file has another length. Use a raw image with one of the exact lengths in [Supported disk sizes](#supported-disk-sizes). |
 | `Image already mounted: ...` | The image is in the other drive, or another program has locked the file. Unmount it there first. |
 
-### Read the Controller line
+<span id="read-the-controller-line"></span>
 
-The **Controller** line <span class="circle">6</span> shows the adapter after a completed command. Each value in the
-screenshot comes from the last steps of that command:
+### Read the Controller tab
 
-| Field | Value | Meaning |
-|:------|:------|:--------|
-| **Status** | `0x01` | [Status register](#status-register-bits) at `321h`. Only REQ is set. The guest read the completion byte, so the controller waits for the next command. |
-| **Mask** | `0x00` | The last value written to `323h`. The option ROM writes `00h` when a command ends, which disables DMA and IRQ requests. |
-| **Sense** | `0x00` | The saved error code that [Request Sense](#request-sense) returns. The command ended without error. |
-| **Results** | 0 | Unread result bytes at `320h`. The completion byte was read. |
-| **IRQ**, **DMA** | 5, 3 | The interrupt line and the DMA channel from the [settings](#configuration). `(pending)` after the channel means that a data command waits for it. |
+The **Controller** tab shows the adapter. A lit lamp is a bit with the value 1. The values in the screenshot remain after
+a completed command:
 
-BUSY is clear in the status register, so both **Busy** lamps are off.
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
 
-### Find the image sector
+<figure class="guide-screenshot" style="--screenshot-width: 559px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-disk-controller-tab.png" alt="Controller tab: status 0x01, DMA and IRQ mask 0x00, selected drive 0, sense 0x00, no unread result bytes, IRQ 5, DMA channel 3">
+  <span class="circle" style="left: 36.52%; top: 14.11%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 36.52%; top: 52.76%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 74.09%; top: 19.6%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 78.38%; top: 25.13%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 74.09%; top: 30.65%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 64.34%; top: 39.2%;" aria-hidden="true">6</span>
+</figure>
 
-The position of a drive leads to a place in the image file. A 10 MB disk has 4 heads and 17 sectors per track, so
-cylinder 0, head 0, sector 9 of **Drive 0** is image sector `(0 × 4 + 0) × 17 + 9 = 9`, at byte offset 9 × 512 = 4,608.
-The position names the first sector of the last command, which can continue with the sectors after it.
-[Supported disk sizes](#supported-disk-sizes) has the formula for all disks.
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Status**. The [status register](#status-register-bits) at `321h`. Only REQ is set. The guest read the completion byte, so the controller waits for the next command. |
+| <span class="circle">2</span> | **DMA and IRQ mask**. The last value written to `323h`. The option ROM writes `00h` when a command ends, which disables DMA and IRQ requests. |
+| <span class="circle">3</span> | **Selected drive**. The drive of the last command. |
+| <span class="circle">4</span> | **Sense**. The saved error code that [Request Sense](#request-sense) returns. The command ended without error. |
+| <span class="circle">5</span> | **Unread result bytes**. The result bytes which wait at `320h`. The completion byte was read. |
+| <span class="circle">6</span> | **Connection**. The interrupt line and the DMA channel from the [settings](#configuration). Without an option ROM, the tab shows **Not installed (set the option ROM)**. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **PC fixed disks** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window. Select the **Controller** tab with
+the arrow keys.
+
+<figure class="guide-screenshot" style="--screenshot-width: 579px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-disk-controller-tab-terminal.png" alt="Controller tab in the terminal version with the registers of the controller">
+  <span class="circle" style="left: 13.84%; top: 19.64%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 29.38%; top: 68.34%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 79.53%; top: 25.14%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 81.87%; top: 32.48%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 86.53%; top: 48.17%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 73.32%; top: 50%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Status**. The [status register](#status-register-bits) at `321h`. Only REQ is set. The guest read the completion byte, so the controller waits for the next command. |
+| <span class="circle">2</span> | **DMA and IRQ mask**. The last value written to `323h`. The option ROM writes `00h` when a command ends, which disables DMA and IRQ requests. |
+| <span class="circle">3</span> | **Selected drive**. The drive of the last command. |
+| <span class="circle">4</span> | **Sense**. The saved error code that [Request Sense](#request-sense) returns. The command ended without error. |
+| <span class="circle">5</span> | **Unread result bytes**. The result bytes which wait at `320h`. The completion byte was read. |
+| <span class="circle">6</span> | **Connection**. The interrupt line and the DMA channel from the [settings](#configuration). Without an option ROM, the tab shows **Not installed (set the option ROM)**. |
+
+</div>
+</div>
 
 ## Prepare a fixed disk
 
@@ -195,7 +265,25 @@ diskettes and the first fixed disk becomes **E:**. No setting changes this, and 
 
 The listing shows the root directory of the fixed disk:
 
-![CGA display of PC DOS 2.00. The ver command prints IBM Personal Computer DOS Version 2.00. The dir e: command prints Volume in drive E has no label, Directory of E:\, COMMAND.COM of 17664 bytes dated 3-08-83 12:00p, and 1 File(s) 10543104 bytes free]({{ site.baseurl }}/assets/ibmpcxt/pc-disk-dos-e.png){: style="max-width: 667px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 1051px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-disk-dos-e.png" alt="CGA display of PC DOS 2.00. The ver command prints IBM Personal Computer DOS Version 2.00. The dir e: command prints Volume in drive E has no label, Directory of E:\, COMMAND.COM of 17664 bytes dated 3-08-83 12:00p, and 1 File(s) 10543104 bytes free">
+</figure>
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **PC display** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen.
+
+<figure class="guide-screenshot" style="--screenshot-width: 759px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-disk-dos-e-terminal.png" alt="PC display in the terminal version after dir e:, which lists COMMAND.COM on drive E">
+</figure>
+
+</div>
+</div>
 
 `COMMAND.COM` is the only visible file, because `FORMAT /S` also copied the hidden system files. The disk has
 10,543,104 bytes free.
@@ -254,15 +342,15 @@ does the work in six steps. The diagram shows the bytes it sends, and the list b
    0. The ROM checks bit 0 of `321h` after the block.
 4. **Unmask and transfer.** Write `03h` to `0Ah` to unmask DMA channel 3, and clear bit 5 of the
    [8259A PIC]({{ site.baseurl }}/ibmpcxt/pc-pic) mask at port `21h` to unmask IRQ 5. DMA channel 3 moves the
-   512 bytes of image sector 0 to `0000:7C00h`. Until the channel is unmasked, the status is `08h` and the
-   [Controller line](#read-the-controller-line) shows `DMA 3 (pending)`.
+   512 bytes of image sector 0 to `0000:7C00h`. Until the channel is unmasked, the status is
+   `08h`: only BUSY is set.
 5. **Take the completion interrupt.** The status changes to `2Eh` (IRQ, BUSY, C/D, and I/O), and the controller raises
    IRQ 5, which calls `INT 0Dh`. The ROM's handler sends EOI `20h` to port `20h`, then masks DMA channel 3 and IRQ 5
    again.
 6. **Read the completion byte.** `IN 320h` returns `00h`: bit 5 is the drive (0) and bit 1 is clear, so there is no
    error. The status returns to `01h`. Finally, the ROM writes `00h` to `323h`.
 
-After this read, the **Controller** line shows the same values as in the screenshot, and **Drive 0** shows cylinder 0,
+After this read, the **Controller** tab shows the same values as in the screenshot, and **Drive 0** shows cylinder 0,
 head 0, sector 0.
 
 ### Ports
@@ -399,15 +487,18 @@ The settings hold the option ROM, the disks for the start of the computer, the i
 change them, choose **Emulation → Settings...** and select **PC fixed disks**. The changes take effect when you open the
 computer next time.
 
-<figure class="guide-screenshot" style="--screenshot-width: 737px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 724px">
   <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-disk-settings.png" alt="Settings dialog with PC fixed disks selected. The option ROM of the adapter is ibm-pc-xt/xebec.rom. Drive 0 has the image ibm-pc-xt/xt-fixed.img and drive 1 has none. Neither drive is write-protected. The interrupt request line is 5 and the DMA channel is 3.">
-  <span class="circle" style="left: 17.9%; top: 31.93%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 85.23%; top: 19.94%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 85.23%; top: 31.53%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 50.85%; top: 39.39%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 63.92%; top: 61.59%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 63.92%; top: 68.47%;" aria-hidden="true">6</span>
-  <span class="circle" style="left: 79.55%; top: 95.78%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 19.64%; top: 41.47%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 54.51%; top: 19.84%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 60.31%; top: 30.95%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 55.55%; top: 38.69%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 49.61%; top: 60.32%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 43.81%; top: 66.67%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 89.46%; top: 95.83%;" aria-hidden="true">7</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -420,6 +511,37 @@ computer next time.
 | <span class="circle">5</span> | **Interrupt request line**. Line of the [8259A PIC]({{ site.baseurl }}/ibmpcxt/pc-pic). The IBM option ROM uses 5, which the BIOS maps to `INT 0Dh`. |
 | <span class="circle">6</span> | **DMA channel**. Channel of the [8237A DMA]({{ site.baseurl }}/ibmpcxt/pc-dma) controller. The IBM option ROM uses 3. |
 | <span class="circle">7</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **PC fixed disks** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 858px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-disk-settings-terminal.png" alt="Settings dialog in the terminal version with PC fixed disks selected and its settings on the right side">
+  <span class="circle" style="left: 17.89%; top: 32.99%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.35%; top: 26.93%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 62.06%; top: 38.66%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 59.97%; top: 47.16%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 25.35%; top: 72.69%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 41.08%; top: 78.36%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 80.94%; top: 86.87%;" aria-hidden="true">7</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **PC fixed disks** under **Devices**. |
+| <span class="circle">2</span> | **Option ROM of the adapter**. Type the path or choose **Browse…**, which lists `.bin` and `.rom` files. Without the ROM, the adapter is not installed. |
+| <span class="circle">3</span> | **Disk image of drive 0 mounted at start**. An empty field means no disk. **Drive 1** has the same field. |
+| <span class="circle">4</span> | **Drive 0 is write-protected**. Select it to keep the guest from writing to the disk. **Drive 1** has the same option. |
+| <span class="circle">5</span> | **Interrupt request line**. Line of the [8259A PIC]({{ site.baseurl }}/ibmpcxt/pc-pic). The IBM option ROM uses 5, which the BIOS maps to `INT 0Dh`. |
+| <span class="circle">6</span> | **DMA channel**. Channel of the [8237A DMA]({{ site.baseurl }}/ibmpcxt/pc-dma) controller. The IBM option ROM uses 3. |
+| <span class="circle">7</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+
+</div>
+</div>
 
 {: .note }
 > If an image is missing or has a wrong size, the computer still opens. An error dialog names the setting, for example
@@ -460,13 +582,13 @@ before you edit the file. This example installs the adapter with one disk:
 settings = { option_rom = "ibm-pc-xt/xebec.rom", image_0 = "ibm-pc-xt/xt-fixed.img" }
 ```
 
-| Setting | Default | Valid values | Description |
-|:--------|:--------|:-------------|:------------|
-| `option_rom` | None | Path to a raw option ROM | ROM of the adapter. Required when an image is set. |
-| `image_0`, `image_1` | None | Path to a raw image of a [supported size](#supported-disk-sizes) | Disk in the drive when the computer opens. |
-| `read_only_0`, `read_only_1` | `false` | `true`, `false` | Write protection of the drive. With `true`, every write fails. |
-| `irq` | `5` | `0`–`7` | Interrupt request line. |
-| `dma_channel` | `3` | `0`–`3` | DMA channel. |
+| Setting | Type | Default | Valid values | Description |
+|:--------|:-----|:--------|:-------------|:------------|
+| `option_rom` | `string` | None | Path to a raw option ROM | ROM of the adapter. Required when an image is set. |
+| `image_0`, `image_1` | `string` | None | Path to a raw image of a [supported size](#supported-disk-sizes) | Disk in the drive when the computer opens. |
+| `read_only_0`, `read_only_1` | `boolean` | `false` | `true`, `false` | Write protection of the drive. With `true`, every write fails. |
+| `irq` | `integer` | `5` | `0`–`7` | Interrupt request line. |
+| `dma_channel` | `integer` | `3` | `0`–`3` | DMA channel. |
 
 If the file has a `[DEVICE.settings]` table for this device instead of the `settings = { }` line, put each setting on its own
 line in that table. A relative path starts in the `media/` directory of the emuStudio installation.

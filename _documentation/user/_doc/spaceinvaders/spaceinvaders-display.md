@@ -37,7 +37,18 @@ part how to program the device, and the last part how to configure it.
 On the **Emulator** tab, select **Space Invaders display** in **Peripheral devices** and click **Show device...**, or
 double-click it. The following image shows a one-player game:
 
-![Space Invaders game window with numbered recording button, volume, score, invaders, player area, and lives and credits]({{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-screen.png){: style="max-width: 468px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 468px">
+  <img src="{{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-screen.png" alt="Space Invaders game window with numbered recording button, volume, score, invaders, player area, and lives and credits">
+  <span class="circle" style="left: 9.43%; top: 95.42%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 37.54%; top: 95.51%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 35%; top: 12%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 90%; top: 27%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 90%; top: 67%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 40%; top: 91.5%;" aria-hidden="true">6</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -48,6 +59,37 @@ double-click it. The following image shows a one-player game:
 | <span class="circle">4</span> | **Invaders**. Track the advancing formation. |
 | <span class="circle">5</span> | **Player area**. Move the cannon and fire from behind the shields. |
 | <span class="circle">6</span> | **Lives and credits**. Check the remaining lives and inserted coins. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Space Invaders
+display** in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen. The picture is
+drawn with characters. A larger terminal shows more detail. Press <kbd>C</kbd> to insert a coin and <kbd>1</kbd> to
+start. Video recording is only in the graphical version.
+
+<figure class="guide-screenshot" style="--screenshot-width: 1128px">
+  <img src="{{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-display-terminal.png" alt="Space Invaders in the terminal version with a game in progress, drawn with characters">
+  <span class="circle" style="left: 2.7%; top: 91.64%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 11.87%; top: 91.64%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 85.9%; top: 3.97%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 84.31%; top: 36.81%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 32.45%; top: 76.39%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 32.45%; top: 89.17%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Sound**. Turn the sound on or off. |
+| <span class="circle">2</span> | **Volume**. Choose the loudness from 0 % to 100 %. It starts at 25 %. |
+| <span class="circle">3</span> | **Score**. Read the scores of both players and the high score. |
+| <span class="circle">4</span> | **Invaders**. Track the advancing formation. |
+| <span class="circle">5</span> | **Player area**. Move the cannon and fire from behind the shields. |
+| <span class="circle">6</span> | **Lives and credits**. Check the remaining lives and inserted coins. |
+
+</div>
+</div>
 
 Resize the window to enlarge the picture. It grows in whole steps, so all pixels keep the same size.
 
@@ -220,18 +262,65 @@ A program that does not use interrupts can keep them disabled with `DI`; the pic
 To change the settings, choose **Emulation → Settings...** and select **Space Invaders display**. The changes take effect
 when you open the computer next time.
 
-![Settings dialog with Space Invaders display selected, showing the colors, sound samples, and files for automation]({{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-settings.png){: style="max-width: 737px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 694px">
+  <img src="{{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-settings.png" alt="Settings dialog with Space Invaders display selected, showing the colors, sound samples, and files for automation">
+  <span class="circle" style="left: 27.98%; top: 31.59%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 56.36%; top: 23.38%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 41.67%; top: 29.15%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 57.52%; top: 38.63%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 56.29%; top: 47.65%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 41.6%; top: 57.04%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 42.46%; top: 66.43%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 89%; top: 96.21%;" aria-hidden="true">8</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
 | <span class="circle">1</span> | **Plugin**. Select **Space Invaders display** under **Devices**. |
 | <span class="circle">2</span> | **Colors as on the cabinet**. Show the red and green strips of the cabinet. Clear it for white pixels only. |
-| <span class="circle">3</span> | **Directory with sound samples**. Choose the directory with your files `0.wav`–`9.wav`. |
-| <span class="circle">4</span> | **Controls held in automation**. Choose a file with controls for [automation]({{ site.baseurl }}/spaceinvaders/automation#hold-a-control). |
-| <span class="circle">5</span> | **Audio file**. Write the sound to a file instead of playing it. |
-| <span class="circle">6</span> | **Screen file**. Write the last picture to a file when emuStudio exits. |
-| <span class="circle">7</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+| <span class="circle">3</span> | **Sound**. Clear it to turn off the sound, also in the audio file and in videos. The **Sound** button in the window changes the same setting. |
+| <span class="circle">4</span> | **Directory with sound samples**. Choose the directory with your files `0.wav`–`9.wav`. |
+| <span class="circle">5</span> | **Controls held in automation**. Choose a file with controls for [automation]({{ site.baseurl }}/spaceinvaders/automation#hold-a-control). |
+| <span class="circle">6</span> | **Audio file**. Write the sound to a file instead of playing it. |
+| <span class="circle">7</span> | **Screen file**. Write the last picture to a file when emuStudio exits. |
+| <span class="circle">8</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **Space Invaders display** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 894px">
+  <img src="{{ site.baseurl }}/assets/spaceinvaders/spaceinvaders-settings-terminal.png" alt="Settings dialog in the terminal version with Space Invaders display selected and its settings on the right side">
+  <span class="circle" style="left: 25.26%; top: 28.19%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 56.54%; top: 30.61%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 37.42%; top: 37.88%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 25.34%; top: 47.58%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 25.34%; top: 57.27%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 25.34%; top: 66.96%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 25.34%; top: 76.66%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 81.71%; top: 88.78%;" aria-hidden="true">8</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Space Invaders display** under **Devices**. |
+| <span class="circle">2</span> | **Colors as on the cabinet**. Show the red and green strips of the cabinet. Clear it for white pixels only. |
+| <span class="circle">3</span> | **Sound**. Clear it to turn off the sound, also in the audio file and in videos. The **Sound** button in the window changes the same setting. |
+| <span class="circle">4</span> | **Directory with sound samples**. Choose the directory with your files `0.wav`–`9.wav`. |
+| <span class="circle">5</span> | **Controls held in automation**. Choose a file with controls for [automation]({{ site.baseurl }}/spaceinvaders/automation#hold-a-control). |
+| <span class="circle">6</span> | **Audio file**. Write the sound to a file instead of playing it. |
+| <span class="circle">7</span> | **Screen file**. Write the last picture to a file when emuStudio exits. |
+| <span class="circle">8</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+
+</div>
+</div>
 
 <span id="configuration-file"></span>
 
@@ -243,16 +332,18 @@ edit the file.
 ```toml
 [DEVICE.settings]
 color_overlay = true
+sound_enabled = true
 sound_samples_directory = "space-invaders/sounds"
 ```
 
-| Setting | Default | Description |
-|:--------|:--------|:------------|
-| `color_overlay` | `true` | Red pixels at the top, white in the middle, and green at the bottom. With `false`, all pixels are white. |
-| `sound_samples_directory` | `"space-invaders/sounds"` | Directory with the files `0.wav`–`9.wav`. A relative path starts in `media/`. |
-| `input_file` | None | File with controls held during automation, one name per line. Normal use ignores it. |
-| `audio_file` | None | `.wav` file which receives the sound. The sound is not played. |
-| `screen_file` | None | `.png` file which receives the last picture. |
+| Setting | Type | Default | Description |
+|:--------|:-----|:--------|:------------|
+| `color_overlay` | `boolean` | `true` | Red pixels at the top, white in the middle, and green at the bottom. With `false`, all pixels are white. |
+| `sound_enabled` | `boolean` | `true` | Sound of the game. With `false`, the audio file and recorded videos are silent too. |
+| `sound_samples_directory` | `string` | `"space-invaders/sounds"` | Directory with the files `0.wav`–`9.wav`. A relative path starts in `media/`. |
+| `input_file` | `string` | None | File with controls held during automation, one name per line. Normal use ignores it. |
+| `audio_file` | `string` | None | `.wav` file which receives the sound. The sound is not played. |
+| `screen_file` | `string` | None | `.png` file which receives the last picture. |
 
 Relative paths in the last three settings start in the directory where you run emuStudio.
 
@@ -269,7 +360,7 @@ and `--set` rejects them. If you keep your own copy of `SpaceInvaders.toml`, rep
 | Display | `colorOverlay` | `color_overlay` |
 | Display | `soundSamplesDirectory` | `sound_samples_directory`. Relative paths now start in `media/`. |
 | Display | `scale` | None. Resize the window. |
-| Display | `soundEnabled` | None. Choose **Volume** `0 %` for silence. |
+| Display | `soundEnabled` | `sound_enabled` |
 | Display | `controlsFileName` | `input_file` |
 | Display | `audioFileName` | `audio_file` |
 | Display | `screenFileName` | `screen_file` |
@@ -277,4 +368,4 @@ and `--set` rejects them. If you keep your own copy of `SpaceInvaders.toml`, rep
 | Memory | `imageAddress0`, `imageAddress1`, … | `image_addresses`, one list |
 | Memory | `imageBank0`, `imageBank1`, … | `image_banks`, one list |
 | Memory | `ROMfrom0`, `ROMto0`, … | `rom_starts` and `rom_ends`, two lists |
-| Memory | `memorySize`, `banksCount`, `commonBoundary` | `size_kb`, `banks`, `common_boundary`. The defaults suit this computer. |
+| Memory | `memorySize`, `banksCount`, `commonBoundary` | `size`, `banks`, `common_boundary`. The defaults suit this computer. |

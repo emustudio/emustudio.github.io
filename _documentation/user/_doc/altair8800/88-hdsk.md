@@ -43,7 +43,19 @@ drives. The right side shows the geometry and the CP/M files of the selected dri
 
 The SIMH controller has 16 drives, named A to P. You can change the geometry of each one.
 
-![Hard-disk window with the SIMH controller, a mounted image, its geometry and CP/M files]({{ site.baseurl }}/assets/altair8800/88-hdsk-gui.png){: style="max-width: 827px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 783px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-hdsk-gui.png" alt="Hard-disk window with the SIMH controller, a mounted image, its geometry and CP/M files">
+  <span class="circle" style="left: 17.4%; top: 7.19%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 16.12%; top: 23.48%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 50.1%; top: 28.99%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 52.65%; top: 54.49%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 97.92%; top: 86.81%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 17.47%; top: 95.07%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 98.5%; top: 7.19%;" aria-hidden="true">7</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -56,6 +68,35 @@ The SIMH controller has 16 drives, named A to P. You can change the geometry of 
 | <span class="circle">6</span> | **Last operation**. See the drive, track, and sector that the computer read or wrote last. |
 | <span class="circle">7</span> | **Always on top**. Keep the window above the other windows. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Altair HDSK** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 858px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-hdsk-terminal.png" alt="Hard-disk window in the terminal version with the SIMH controller, a mounted image, its geometry, and CP/M files">
+  <span class="circle" style="left: 70.5%; top: 10.7%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 4.2%; top: 33.9%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 60%; top: 28.5%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 56.8%; top: 39.3%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 88.3%; top: 76.8%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 24.2%; top: 82.2%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Buttons**. **Mount...** (<kbd>Ctrl+O</kbd>) inserts an image into the selected drive, **Unmount** removes it. **New image...** creates an empty disk, and **New CP/M image...** creates a disk with an empty CP/M file system. |
+| <span class="circle">2</span> | **Drives A–P**. Select a drive with the arrow keys to see its details. <kbd>Space</kbd> in the column **Write protect** protects the disk; the computer then gets an error when it writes to it. |
+| <span class="circle">3</span> | **Geometry**. Set the sector size and sectors per track. The change takes effect at once. The number of tracks follows from the size of the image. |
+| <span class="circle">4</span> | **CP/M files**. Read the directory of the disk with the user area of each file. |
+| <span class="circle">5</span> | **File buttons**. [Copy files](#copy-cpm-files) between the image and your computer, or delete them. |
+| <span class="circle">6</span> | **Last operation**. See the drive, track, and sector that the computer read or wrote last. |
+
+</div>
+</div>
+
 {: .note}
 These letters are not the CP/M drive letters. For example, CP/M 2.2 for AltairZ80 uses A: to H: for floppy disks, so
 hard-disk drive A is I: in CP/M.
@@ -65,7 +106,19 @@ hard-disk drive A is I: in CP/M.
 The MITS controller has four drives, numbered 0 to 3. Each has a **removable** and a **fixed** disk with its own image. The
 geometry cannot change.
 
-![Hard-disk window with the MITS controller and an image in the removable disk of drive 0]({{ site.baseurl }}/assets/altair8800/88-hdsk-mits-gui.png){: style="max-width: 909px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 855px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-hdsk-mits-gui.png" alt="Hard-disk window with the MITS controller and an image in the removable disk of drive 0">
+  <span class="circle" style="left: 15.91%; top: 6.9%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 23.93%; top: 23.48%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 53.28%; top: 28.12%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 58.6%; top: 57.68%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 97.96%; top: 86.81%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 16.12%; top: 95.07%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 98.6%; top: 7.48%;" aria-hidden="true">7</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -77,6 +130,35 @@ geometry cannot change.
 | <span class="circle">5</span> | **File buttons**. [Copy files](#copy-cpm-files) between the image and your computer, or delete them. |
 | <span class="circle">6</span> | **Last operation**. Read the last command of the controller, its unit and buffer, and the resulting status. |
 | <span class="circle">7</span> | **Always on top**. Keep the window above the other windows. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Altair HDSK** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 957px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-hdsk-mits-terminal.png" alt="Hard-disk window in the terminal version with the MITS controller and an image in the removable disk of drive 0">
+  <span class="circle" style="left: 63.2%; top: 9.3%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 5.8%; top: 38%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 65%; top: 38%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 62.2%; top: 50%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 90.4%; top: 74%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 21.8%; top: 80.1%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Buttons**. **Mount...** (<kbd>Ctrl+O</kbd>) inserts an image into the selected drive, **Unmount** removes it. **New image...** creates an empty disk, and **New CP/M image...** creates a disk with an empty CP/M file system. |
+| <span class="circle">2</span> | **Drives 0–3**. Select the removable or fixed disk of a drive with the arrow keys. <kbd>Space</kbd> in the column **Write protect** protects the disk; the computer then gets an error when it writes to it. |
+| <span class="circle">3</span> | **Geometry**. Read the heads, sector size, sectors per track, and tracks of the disk. |
+| <span class="circle">4</span> | **CP/M files**. Read the directory of the disk with the user area of each file. |
+| <span class="circle">5</span> | **File buttons**. [Copy files](#copy-cpm-files) between the image and your computer, or delete them. |
+| <span class="circle">6</span> | **Last operation**. Read the last command of the controller, its unit and buffer, and the resulting status. |
+
+</div>
+</div>
 
 ### Mount a disk image {#images-and-geometry}
 
@@ -217,7 +299,17 @@ The bundled computers have the MITS controller. CP/M disks made for AltairZ80 ne
 Mount images in the [device window](#images-and-geometry). To change the controller or the images mounted at start, choose
 **Emulation → Settings...** and select **Altair HDSK**. The changes take effect when you open the computer next time.
 
-![Settings dialog with Altair HDSK selected, showing the controller, disk images and write protection]({{ site.baseurl }}/assets/altair8800/88-hdsk-settings.png){: style="max-width: 737px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 680px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-hdsk-settings.png" alt="Settings dialog with Altair HDSK selected, showing the controller, disk images and write protection">
+  <span class="circle" style="left: 19%; top: 37.57%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 40.54%; top: 14%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 57.38%; top: 21.29%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 51.72%; top: 52.43%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 88.78%; top: 97%;" aria-hidden="true">5</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -228,6 +320,38 @@ Mount images in the [device window](#images-and-geometry). To change the control
 | <span class="circle">4</span> | **Write-protected drives**. Set the protection of each drive the same way. |
 | <span class="circle">5</span> | **Save**. Save the settings to the computer configuration file. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **Altair HDSK** in the list. Two pictures show the settings, because they
+need scrolling.
+
+<figure class="guide-screenshot" style="--screenshot-width: 912px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-hdsk-settings-terminal.png" alt="Settings dialog in the terminal version with Altair HDSK selected and its settings on the right side">
+  <span class="circle" style="left: 13.93%; top: 52.42%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 24.84%; top: 23.17%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 24.84%; top: 33.04%;" aria-hidden="true">3</span>
+</figure>
+
+<figure class="guide-screenshot" style="--screenshot-width: 912px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-hdsk-settings-terminal-2.png" alt="Settings dialog in the terminal version with Altair HDSK selected, scrolled down to the next settings">
+  <span class="circle" style="left: 24.84%; top: 23.17%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 82.07%; top: 88.78%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Altair HDSK** under **Devices**. |
+| <span class="circle">2</span> | **Controller**. Choose `SIMH` or `MITS`. The controllers need different connections in the computer schema. |
+| <span class="circle">3</span> | **Disk images mounted at start**. Select a drive and choose **Edit…** to set its image, or **Clear** to leave the drive empty. Each row shows the SIMH drive and the MITS disk. |
+| <span class="circle">4</span> | **Write-protected drives**. Set the protection of each drive the same way. |
+| <span class="circle">5</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
+
 Scroll down for the sector sizes and sectors per track of SIMH drives.
 
 ### Configuration file
@@ -235,13 +359,13 @@ Scroll down for the sector sizes and sectors per track of SIMH drives.
 The same settings are in the `settings` table of the device in the computer configuration file.
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`controller_type` | `"SIMH"` | `"SIMH"`, `"MITS"` | Emulated controller. The bundled computers use `"MITS"`.
-|`images` | empty | List of up to 16 paths | Images mounted when the computer opens. An empty path leaves the drive empty. Relative paths start in the `media/` directory of emuStudio.
-|`read_only` | empty | List of up to 16 `true`/`false` values | Write protection of drives. A missing item means `false`.
-|`sector_sizes` | empty | List of up to 16 numbers: 128, 256, 512, 1024 | Bytes in a sector (`SIMH` only). A missing item or 0 means 128.
-|`sectors_per_track` | empty | List of up to 16 numbers, 1–255 | Sectors in a track (`SIMH` only). A missing item or 0 means 32.
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`controller_type` | `string` | `"SIMH"` | `"SIMH"`, `"MITS"` | Emulated controller. The bundled computers use `"MITS"`.
+|`images` | list of `string` | empty | List of up to 16 paths | Images mounted when the computer opens. An empty path leaves the drive empty. Relative paths start in the `media/` directory of emuStudio.
+|`read_only` | list of `boolean` | empty | List of up to 16 `true`/`false` values | Write protection of drives. A missing item means `false`.
+|`sector_sizes` | list of `integer` | empty | List of up to 16 numbers: 128, 256, 512, 1024 | Bytes in a sector (`SIMH` only). A missing item or 0 means 128.
+|`sectors_per_track` | list of `integer` | empty | List of up to 16 numbers, 1–255 | Sectors in a track (`SIMH` only). A missing item or 0 means 32.
 |---
 
 The order of SIMH items is A to P. The order of MITS items is drive 0 removable, drive 0 fixed, drive 1 removable, and so

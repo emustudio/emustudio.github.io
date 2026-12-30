@@ -2029,6 +2029,17 @@
       name: "Kill the Bit"
       introduction: "Dean McDaniel wrote Kill the Bit for the Altair in 1975. The upper address lamps form the entire display, and a missed light can leave another bit to catch on the next pass. Flip the switch beneath the lit lamp at the right moment, then flip it back before the pattern returns."
       screenshot: "software/kill-the-bit.png"
+      marks:
+        - {left: 54.1, top: 32.2, text: "**Moving bit**. The lit lamp shows its position."}
+        - {left: 54, top: 43.5, text: "**Switch under the lamp**. Flip it at the right moment to put out the bit, then flip it back."}
+      terminal:
+        introduction: "In the [terminal version](../application/main-window#work-in-a-terminal), select **Altair front panel** in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>Tab</kbd> moves between the switches and <kbd>Space</kbd> flips the selected one."
+        screenshot: "software/kill-the-bit-terminal.png"
+        width: 1119
+        alt: "Kill the Bit on the front panel of the terminal version, with address lamp A8 lit"
+        marks:
+          - {left: 59.2, top: 43.6, text: "**Moving bit**. The lit lamp shows its position."}
+          - {left: 55.4, top: 63, text: "**Switch under the lamp**. Flip it at the right moment to put out the bit, then flip it back."}
       loading: "The game displays bits on the upper address lamps and reads the sense switches. The Altair front panel of emuStudio supplies both."
       profile: "panel"
       download: "https://altairclone.com/downloads/front_panel/KILLBITS.HEX"
@@ -2045,6 +2056,19 @@
       name: "Pong (front panel)"
       introduction: "This two-player Pong uses the Altair’s front panel as both display and controller. The ball is a single light that travels across the address lamps. Each player controls one switch at an end of the row. Time your switch movement to send the light back and keep the volley going."
       screenshot: "software/pong.png"
+      marks:
+        - {left: 48.8, top: 32.2, text: "**Ball**. The lit address lamp."}
+        - {left: 10.4, top: 46.4, text: "**Left paddle**. Switch A15."}
+        - {left: 54, top: 43.5, text: "**Right paddle**. Switch A8."}
+      terminal:
+        introduction: "In the [terminal version](../application/main-window#work-in-a-terminal), select **Altair front panel** in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>Tab</kbd> moves between the switches and <kbd>Space</kbd> flips the selected one."
+        screenshot: "software/pong-terminal.png"
+        width: 1119
+        alt: "Pong on the front panel of the terminal version, with the ball at address lamp A8"
+        marks:
+          - {left: 59.2, top: 43.6, text: "**Ball**. The lit address lamp."}
+          - {left: 16.8, top: 56.4, text: "**Left paddle**. Switch A15."}
+          - {left: 55.4, top: 63, text: "**Right paddle**. Switch A8."}
       loading: "This version uses the original front panel as the display and input. The Intel 8080 configuration includes that panel."
       profile: "panel"
       download: "https://altairclone.com/downloads/front_panel/PONG.HEX"

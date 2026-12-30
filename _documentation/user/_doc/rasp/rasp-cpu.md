@@ -44,12 +44,16 @@ The registers are in memory, so a reset does not clear them. It only moves the C
 The status panel is on the right side of the **Emulator** tab. The following image shows the
 [factorial example]({{ site.baseurl }}/rasp/software#run-factorial), paused before the instruction at address 15.
 
-<figure class="guide-screenshot" style="--screenshot-width: 370px">
-  <img src="{{ site.baseurl }}/assets/rasp/rasp-cpu-status.png?capture=3" alt="RASP CPU status panel with R0 equal to 5, IP equal to 15, the breakpoint state, and the next instruction jgtz ok">
-  <span class="circle" style="left: 40%; top: 21%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 89%; top: 21%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 46%; top: 56%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 40%; top: 80%;" aria-hidden="true">4</span>
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 376px">
+  <img src="{{ site.baseurl }}/assets/rasp/rasp-cpu-status.png" alt="RASP CPU status panel with R0 equal to 5, IP equal to 15, the breakpoint state, and the next instruction jgtz ok">
+  <span class="circle" style="left: 16.53%; top: 17.08%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 56.69%; top: 17.08%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 26.64%; top: 32.08%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 41.53%; top: 69.5%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 30.89%; top: 87.75%;" aria-hidden="true">5</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -57,8 +61,36 @@ The status panel is on the right side of the **Emulator** tab. The following ima
 |:--:|:--|
 | <span class="circle">1</span> | **R0**. The accumulator, which is the value at address 0. |
 | <span class="circle">2</span> | **IP**. The instruction pointer: the memory address of the next instruction. |
-| <span class="circle">3</span> | **Run state**. **breakpoint** means that the CPU is paused and you can step or run. **stopped** means that the program ended; reset the CPU to run it again. |
-| <span class="circle">4</span> | **Next**. The instruction at the address in **IP**. **unknown** means that the cell does not contain a valid operation code. |
+| <span class="circle">3</span> | **Input / output**. The next number on the input tape, and the last one on the output tape. |
+| <span class="circle">4</span> | **Run state**. **breakpoint** means that the CPU is paused and you can step or run. **stopped** means that the program ended; reset the CPU to run it again. |
+| <span class="circle">5</span> | **Next**. The instruction at the address in **IP**. **unknown** means that the cell does not contain a valid operation code. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), the same values are in the
+**CPU** section at the right side of the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 399px">
+  <img src="{{ site.baseurl }}/assets/rasp/rasp-cpu-status-terminal.png" alt="CPU section of the terminal version with R0 equal to 5, IP equal to 15, the breakpoint state, and the next instruction jgtz ok">
+  <span class="circle" style="left: 45.5%; top: 27.1%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 48.9%; top: 35%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 33.6%; top: 57.9%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 65.8%; top: 73.8%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 59%; top: 85.6%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **R0**. The accumulator, which is the value at address 0. |
+| <span class="circle">2</span> | **IP**. The instruction pointer: the memory address of the next instruction. |
+| <span class="circle">3</span> | **Next input** and **Last output**. The symbol that the next `READ` takes, and the symbol that the last `WRITE` printed. |
+| <span class="circle">4</span> | **State**. **breakpoint** means that the CPU is paused and you can step or run. **stopped** means that the program ended. |
+| <span class="circle">5</span> | **Next**. The instruction at the address in **IP**. |
+
+</div>
+</div>
 
 If the program ends with an error, the run state gives the reason. For example, **stopped (instruction fallout)** means
 that the CPU found an invalid operation code or divided by zero.

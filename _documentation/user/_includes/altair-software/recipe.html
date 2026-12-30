@@ -13,7 +13,13 @@
 {{ program.introduction }}
 
 {% if program.screenshot -%}
+{% if program.terminal -%}
+{% assign screenshot = '/assets/altair8800/' | append: program.screenshot -%}
+{% assign alt = program.name | append: ' running in emuStudio' -%}
+{% include software-tabs.html assets='/assets/altair8800/' src=screenshot alt=alt width=996 marks=program.marks terminal=program.terminal %}
+{% else -%}
 <img src="{{ '/assets/altair8800/' | append: program.screenshot | relative_url }}" alt="{{ program.name | escape }} running in emuStudio" width="512" loading="lazy">
+{% endif -%}
 
 {% endif -%}
 {% if program.requirements -%}

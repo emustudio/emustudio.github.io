@@ -53,7 +53,15 @@ in them.
 Click **Show operating memory** in the toolbar of the **Emulator** tab. The following image shows the bundled
 `addition.ssem` before it stores the result in line 31:
 
-![SSEM memory window with the addition program in lines 1 to 6 and the numbers 5 and 3 in lines 29 and 30]({{ site.baseurl }}/assets/ssem/ssem-memory.png){: style="max-width: 944px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 900px">
+  <img src="{{ site.baseurl }}/assets/ssem/ssem-memory.png" alt="SSEM memory window with the addition program in lines 1 to 6 and the numbers 5 and 3 in lines 29 and 30">
+  <span class="circle" style="left: 12.97%; top: 5.81%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 6.05%; top: 18.93%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 76.91%; top: 14.38%;" aria-hidden="true">3</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -61,6 +69,30 @@ Click **Show operating memory** in the toolbar of the **Emulator** tab. The foll
 | <span class="circle">1</span> | **Toolbar**. From left to right: **Load image**, **Dump**, and **Erase**. |
 | <span class="circle">2</span> | **Bit columns**. A dot marks a set bit. The columns `L` hold the store line of an instruction, and the columns `I` hold its opcode. |
 | <span class="circle">3</span> | **Hex, Dec, and Char**. The same word as a hexadecimal number, a signed decimal number, and four characters. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **SSEM memory
+(Williams–Kilburn tube)** in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window. The table
+shows 12 lines at once; scroll it with the arrow keys.
+
+<figure class="guide-screenshot" style="--screenshot-width: 903px">
+  <img src="{{ site.baseurl }}/assets/ssem/ssem-memory-terminal.png" alt="SSEM memory window in the terminal version with the addition program in lines 1 to 6">
+  <span class="circle" style="left: 50%; top: 11.5%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 39%; top: 15.7%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 74.9%; top: 14.3%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Buttons**. From left to right: **Load image**, **Dump**, and **Erase**. |
+| <span class="circle">2</span> | **Bit columns**. `●` marks a set bit; press <kbd>Enter</kbd> on a bit to invert it. The columns `L` hold the store line of an instruction, and the columns `I` hold its opcode. |
+| <span class="circle">3</span> | **Hex, Dec, and Char**. The same word as a hexadecimal number, a signed decimal number, and four characters. |
+
+</div>
+</div>
 
 ### Edit a store line
 
@@ -87,7 +119,18 @@ The toolbar works with the whole store:
 
 ## Configuration
 
-This plugin has no plugin-specific configuration keys.
+Set these keys in the `[MEMORY.settings]` table of the computer configuration file:
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `image` | `string` | — | Path to a compiled `.bssem` program, loaded when the computer opens, so it runs without its source. A relative path starts in `media/`. |
+| `input_file` | `string` | — | Path to a binary file with 32-bit words in the format of the store. A relative path starts in the current directory. |
+| `input_address` | `integer` | `0` | Address of the first word of `input_file`: the store line multiplied by 4, from `0` to `124`. |
+
+The store keeps its content after a reset, but the words of `input_file` are written over it at each reset. Use the file to run
+one program with different data.
+
+If a file is missing or wrong, an error appears and the memory works without it. Automation stops with the error instead.
 
 [tube]: https://en.wikipedia.org/wiki/Manchester_Small-Scale_Experimental_Machine#Williams-Kilburn_tube
 [edsac]: https://en.wikipedia.org/wiki/EDSAC

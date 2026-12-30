@@ -15,6 +15,9 @@ Use **File** to manage source tabs and **Edit** to work in the focused source vi
 The **Edit** menu provides column selection, text transformation, go-to-line, display, and split-view commands.
 Commands act on the focused source view.
 
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
 ![Edit menu with numbered controls for text editing, column selection, navigation, and editor views]({{ site.baseurl }}/assets/application/source-edit-menu.png){: style="max-width: 350px; width: 100%; height: auto;" }
 
 {: .control-list .screenshot-controls}
@@ -27,6 +30,16 @@ Commands act on the focused source view.
 | <span class="circle">5</span> | **Token colors...**. Set syntax highlighting colors. |
 | <span class="circle">6</span> | **Soft wrap**. Wrap long lines in the focused view. |
 | <span class="circle">7</span> | **Split view**. Open a second view. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+The [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal) has no such menu. Its editor has
+buttons for files, undo, the clipboard, and search. See [Edit source code in a terminal]({{ site.baseurl
+}}/application/main-window#edit-source-code-in-a-terminal).
+
+</div>
+</div>
 
 ## Files and tabs
 
@@ -93,7 +106,19 @@ Display and indentation preferences are saved in application settings.
 file...** places two open files side by side. **Close split** restores the tab views. File operations use the focused
 source view. Closing a file or opening another file also restores the tab views.
 
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
 ![Two views of count.asm in the split source editor]({{ site.baseurl }}/assets/application/source-split-view.png){: style="max-width: 1100px; width: 100%;" }
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+The [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal) has an editor with a single
+view. To see two places of a file at once, use the graphical version.
+
+</div>
+</div>
 
 ## Keyboard shortcuts
 

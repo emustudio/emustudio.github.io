@@ -31,7 +31,42 @@ Use these assembly programs to explore a machine where instructions and data sha
 
 The bundled RASP program computes the factorial of the number on the input tape.
 
-![RASP tapes after the factorial run: 5 on the input tape and 120 on the output tape]({{ site.baseurl }}/assets/rasp/rasp-tapes.png)
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 553px">
+  <img src="{{ site.baseurl }}/assets/rasp/rasp-tapes.png" alt="RASP tapes after the factorial run: 5 on the input tape and 120 on the output tape">
+  <span class="circle" style="left: 22.91%; top: 31.97%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 75.62%; top: 31.97%;" aria-hidden="true">2</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Input tape**. The program read the number `5`. |
+| <span class="circle">2</span> | **Output tape**. The program wrote the factorial of 5. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), open the tapes one after
+another from **Plugin windows**, and switch between them with <kbd>F12</kbd>. The following image shows the two windows
+below each other.
+
+<figure class="guide-screenshot" style="--screenshot-width: 732px">
+  <img src="{{ site.baseurl }}/assets/rasp/rasp-tapes-terminal.png" alt="Windows of the input and output tape in the terminal version after the factorial example">
+  <span class="circle" style="left: 4.8%; top: 23.5%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 7.3%; top: 75.6%;" aria-hidden="true">2</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Input tape**. The program read the number `5`. |
+| <span class="circle">2</span> | **Output tape**. The program wrote the factorial of 5. |
+
+</div>
+</div>
 
 Compile the program and load it into memory. The source contains no input, so type the number on the input tape before
 the run.

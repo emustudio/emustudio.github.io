@@ -36,7 +36,15 @@ The window shows the disk in the drive. You can change the disk when the compute
 2. In **Peripheral devices**, select **Beta 128 Disk Interface**.
 3. Click **Show device...**. The window shows drive A.
 
-![Window of the Beta 128 disk interface with a mounted TRD image]({{ site.baseurl }}/assets/zxspectrum/beta128-disk-drive.png){: style="max-width: 426px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 420px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/beta128-disk-drive.png" alt="Window of the Beta 128 disk interface with a mounted TRD image">
+  <span class="circle" style="left: 17.42%; top: 21.65%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 33.14%; top: 57.69%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 35.04%; top: 74.62%;" aria-hidden="true">3</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -44,6 +52,29 @@ The window shows the disk in the drive. You can change the disk when the compute
 | <span class="circle">1</span> | **Mount...** and **Unmount**. Insert a TRD image to the drive, or take it out. <kbd>Ctrl</kbd>+<kbd>O</kbd> also mounts an image. |
 | <span class="circle">2</span> | **Image**. The name of the file, or **none**. Point at the name to see the whole path. |
 | <span class="circle">3</span> | **Status**. **Writable**, or **Write-protected** if the file is read-only. An empty drive shows **Empty**. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Beta 128 Disk
+Interface** in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 489px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/beta128-disk-drive-terminal.png" alt="Beta 128 disk interface in the terminal version with a mounted TRD image">
+  <span class="circle" style="left: 59.2%; top: 19.43%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 42.15%; top: 42.6%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 34.79%; top: 54.19%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Mount...** and **Unmount**. Insert a TRD image to the drive, or take it out. <kbd>Ctrl</kbd>+<kbd>O</kbd> also mounts an image. |
+| <span class="circle">2</span> | **Image**. The name of the file, or **none**. |
+| <span class="circle">3</span> | **Status**. **Writable**, or **Write-protected** if the file is read-only. An empty drive shows **Empty**. |
+
+</div>
+</div>
 
 {: .note }
 Without the TR-DOS ROM, the interface is not connected and has no window. [Set the ROM](#set-the-rom-and-startup-image) first.
@@ -166,7 +197,17 @@ The changes in the settings take effect when you open the computer next time.
 3. To prepare a disk, choose a TRD image in **Disk image**.
 4. Click **Save** and open the computer again. The window of the interface is available and drive A has the disk.
 
-![Settings of the Beta 128 disk interface with the TR-DOS ROM file and the disk image]({{ site.baseurl }}/assets/zxspectrum/beta128-disk-settings.png){: style="max-width: 779px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 693px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/beta128-disk-settings.png" alt="Settings of the Beta 128 disk interface with the TR-DOS ROM file and the disk image">
+  <span class="circle" style="left: 27.73%; top: 50.72%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 49.16%; top: 23.6%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 58.75%; top: 34.78%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 49.95%; top: 49.48%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 88.99%; top: 95.65%;" aria-hidden="true">5</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -176,6 +217,31 @@ The changes in the settings take effect when you open the computer next time.
 | <span class="circle">3</span> | **Disk image**. A TRD image mounted when the computer opens. Leave it empty for an empty drive. |
 | <span class="circle">4</span> | **Window**. Keep the window above others, and open it with the computer. |
 | <span class="circle">5</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **Beta 128 Disk Interface** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 894px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/beta128-disk-settings-terminal.png" alt="Settings dialog in the terminal version with Beta 128 Disk Interface selected and its settings on the right side">
+  <span class="circle" style="left: 26.27%; top: 72.01%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.34%; top: 42.66%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 25.34%; top: 57.34%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 81.71%; top: 83.01%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Beta 128 Disk Interface** under **Devices**. |
+| <span class="circle">2</span> | **TR-DOS ROM file**. The 16 KiB ROM of the interface. |
+| <span class="circle">3</span> | **Disk image**. A TRD image mounted when the computer opens. Leave it empty for an empty drive. |
+| <span class="circle">4</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
 
 If the ROM is missing or has another size, emuStudio shows an error and opens the computer without the interface. In
 [automation]({{ site.baseurl }}/zxspectrum/automation), the computer does not start.
@@ -187,10 +253,10 @@ The same settings are in the `settings` of the device `zxspectrum-beta128` in `c
 in `media/` of the emuStudio installation:
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`rom_file` | `"zx-spectrum/trdos.rom"` | File path (16384 bytes) | TR-DOS ROM. The Pentagon uses `pentagon-128k/trdos.rom`.
-|`image` | — | File path (`.trd`) | Disk mounted when the computer opens
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`rom_file` | `string` | `"zx-spectrum/trdos.rom"` | File path (16384 bytes) | TR-DOS ROM. The Pentagon uses `pentagon-128k/trdos.rom`.
+|`image` | `string` | — | File path (`.trd`) | Disk mounted when the computer opens
 |---
 
 For example:

@@ -34,7 +34,37 @@ Run reconstructions of the Manchester Baby’s original programs or try a modern
 
 The bundled display program animates letters in the Manchester Baby’s store.
 
-![Store display in emuStudio]({{ site.baseurl }}/assets/ssem/ssem-display.png)
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 444px">
+  <img src="{{ site.baseurl }}/assets/ssem/ssem-display.png" alt="Store display in emuStudio">
+  <span class="circle" style="left: 90%; top: 30%;" aria-hidden="true">1</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Store display**. Each row is a store line, from line 0 at the top to line 31 at the bottom. A lit dot is a set bit. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **SSEM CRT display** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 327px">
+  <img src="{{ site.baseurl }}/assets/ssem/ssem-display-terminal.png" alt="SSEM CRT display in the terminal version with the program in the upper rows and the letters SSEM in the lower rows">
+  <span class="circle" style="left: 69.3%; top: 36.6%;" aria-hidden="true">1</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Store display**. Each row is a store line, from line 0 at the top to line 31 at the bottom. A lit dot is a set bit. |
+
+</div>
+</div>
 
 The assembler writes words directly into the 32-word store. The CRT display shows those words as light and dark bits.
 
@@ -124,12 +154,37 @@ See the [assembler guide]({{ site.baseurl }}/ssem/as-ssem) for the instruction s
 
 The bundled [ssem.ssem][ssem-ssem]{:target="_blank"} animates the text “SSEM” by changing memory words:
 
-![SSEM store display running the bundled text animation]({{ site.baseurl }}/assets/ssem/ssem-display.png){: style="max-width: 456px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 444px">
+  <img src="{{ site.baseurl }}/assets/ssem/ssem-display.png" alt="SSEM store display running the bundled text animation">
+  <span class="circle" style="left: 90%; top: 30%;" aria-hidden="true">1</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
 | <span class="circle">1</span> | **Store display**. Each row represents a store line; lit dots show set bits in the 32-bit words. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **SSEM CRT display** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 327px">
+  <img src="{{ site.baseurl }}/assets/ssem/ssem-display-terminal.png" alt="SSEM CRT display in the terminal version with the program in the upper rows and the letters SSEM in the lower rows">
+  <span class="circle" style="left: 69.3%; top: 36.6%;" aria-hidden="true">1</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Store display**. Each row is a store line, from line 0 at the top to line 31 at the bottom. A lit dot is a set bit. |
+
+</div>
+</div>
 
 <details markdown="1">
 <summary>Play the SSEM store animation</summary>
@@ -152,7 +207,7 @@ the changes described in the next section.
 - [Neil Croft's Technical Introduction to Programming the Baby (PDF)][tutorial]{:target="_blank"}. A beginner's guide
   with addition and subtraction examples, single-stepping exercises, and a discussion of the original 1948 program.
   Its control-panel instructions refer to David Sharp's simulator.
-- [gobaby examples][gobaby]{:target="_blank"}. Three compact assembly listings: `simple_calc.asm`, `factor.asm`, and
+- [`gobaby` examples][gobaby]{:target="_blank"}. Three compact assembly listings: `simple_calc.asm`, `factor.asm`, and
   `primegen.asm`. Compare their source syntax with `as-ssem` before compiling.
 - [SSEM Programmer's Reference Manual][reference]{:target="_blank"}. Instruction details and examples of addition,
   indirect jumps, instruction modification, and counters stored in spare instruction bits.

@@ -21,6 +21,8 @@ ID other than `default` tells apart several contexts of one type.
 <input id="context-search" class="form-control" type="search" placeholder="For example, serial or 88-floppy">
 <p id="context-empty" role="status" hidden>No contexts match the search.</p>
 
+<!-- vale off -->
+
 {% for context in site.data.context_catalog %}
 <section class="context-entry" aria-labelledby="{{ context.name }}">
   <h2 id="{{ context.name }}">{{ context.name }}</h2>
@@ -63,5 +65,7 @@ ID other than `default` tells apart several contexts of one type.
   {% endif %}
 </section>
 {% endfor %}
+
+<!-- vale on -->
 
 <script defer src="{{ site.baseurl }}/assets/js/context-catalog.js"></script>

@@ -37,12 +37,37 @@ more about the original, see [David Sharp's Manchester Baby page][crt]{:target="
 Select **SSEM CRT display** in **Peripheral devices** on the **Emulator** tab and click **Show device...**. The following
 image shows the bundled [`ssem.ssem` animation]({{ site.baseurl }}/ssem/software#store-display-example):
 
-![SSEM CRT display with the program in the upper rows and the letters SSEM in the lower rows]({{ site.baseurl }}/assets/ssem/ssem-display.png){: style="max-width: 456px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 444px">
+  <img src="{{ site.baseurl }}/assets/ssem/ssem-display.png" alt="SSEM CRT display with the program in the upper rows and the letters SSEM in the lower rows">
+  <span class="circle" style="left: 90%; top: 30%;" aria-hidden="true">1</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
 | <span class="circle">1</span> | **Store display**. Each row is a store line, from line 0 at the top to line 31 at the bottom. A lit dot is a set bit. The least significant bit is on the left. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **SSEM CRT display** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 327px">
+  <img src="{{ site.baseurl }}/assets/ssem/ssem-display-terminal.png" alt="SSEM CRT display in the terminal version with the program in the upper rows and the letters SSEM in the lower rows">
+  <span class="circle" style="left: 69.3%; top: 36.6%;" aria-hidden="true">1</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Store display**. Each row is a store line, from line 0 at the top to line 31 at the bottom. A lit dot is a set bit. The least significant bit is on the left. |
+
+</div>
+</div>
 
 The display only shows the store. To edit it, use the [memory window][ssem-mem].
 
