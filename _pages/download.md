@@ -24,9 +24,9 @@ reading_page: true
 Install Java 11 or later, then unpack the archive into a directory you can write to. Use the TAR archive on Linux
 to preserve executable permissions. Run the launcher from the unpacked directory.
 
-- On Linux, run <code class="download-launcher">./emuStudio</code>.
+- On Linux, run `./emuStudio`.
 
-- On Windows, run <code class="download-launcher">emuStudio.bat</code>.
+- On Windows, run `emuStudio.bat`.
 
 ### Packages with bundled Java
 
@@ -35,9 +35,15 @@ Use these steps when a package is available for your platform.
 
 - **Linux portable archive.** Extract the archive and run `emuStudio/bin/emuStudio`. The same launcher accepts
   terminal commands such as `automation --help`.
-- **Linux Flatpak.** When emuStudio is available on Flathub, install it from your software center or run
-  `flatpak install flathub net.emustudio.emuStudio`. To install a downloaded bundle, run
-  `flatpak install --user FILE.flatpak`, replacing `FILE.flatpak` with its filename. Launch emuStudio from the app menu.
+- **Linux Flatpak.** When emuStudio is available on Flathub, install it from your software center or run:
+  ```text
+  flatpak install flathub net.emustudio.emuStudio
+  ```
+  To install a downloaded bundle, replace `FILE.flatpak` with its filename and run:
+  ```text
+  flatpak install --user FILE.flatpak
+  ```
+  Launch emuStudio from the app menu.
 - **Windows.** Run the EXE installer. It installs emuStudio for your user account without administrator rights.
   Open emuStudio from the Start menu.
 - **macOS.** Open the PKG that matches your Mac (Apple Silicon or Intel) and follow the installer. Open emuStudio
@@ -51,14 +57,25 @@ keeps your working copies.
 
 ## Software for virtual computers {#software-for-emulated-computers}
 
-Software is essential for emulators as it is for computers. For emulators, software is usually preserved in disk images,
-ROM images, magnetic tapes in a digitalized form, and there are probably even more options. It then depends solely on
-the specific emulator, how it loads the software in.
+Each virtual computer has a page with software to try, where to get it, and the steps to start it. The historical
+computers run original software and the abstract machines run example programs.
 
-The virtual computer guides explain how to obtain and load software, or provide examples for the abstract machines.
+### Historical computers
 
-- [MITS Altair8800]({{ site.baseurl }}/documentation/user/altair8800/)
-- [ZX Spectrum]({{ site.baseurl }}/documentation/user/zxspectrum/)
-- [Space Invaders]({{ site.baseurl }}/documentation/user/spaceinvaders/)
-- [BrainDuck]({{ site.baseurl }}/documentation/user/brainduck/)
-- [SSEM]({{ site.baseurl }}/documentation/user/ssem/)
+Most of this software comes from public archives as disk, tape, or ROM images.
+
+- **[MITS Altair 8800]({{ site.baseurl }}/documentation/user/altair8800/software)**: CP/M, Altair DOS, programming languages, office
+  applications, and games. A CP/M 2.2 disk is included.
+- **[ZX Spectrum]({{ site.baseurl }}/documentation/user/zxspectrum/software)**: games, music demos, and diagnostics on tape and disk.
+- **[IBM PC/XT (5160)]({{ site.baseurl }}/documentation/user/ibmpcxt/software)**: PC DOS and programs on diskette images.
+- **[Space Invaders]({{ site.baseurl }}/documentation/user/spaceinvaders/software)**: the arcade game. You need to supply its ROM images.
+- **[SSEM (Baby)]({{ site.baseurl }}/documentation/user/ssem/software)**: reconstructions of the first programs for the Manchester Baby.
+
+### Abstract machines
+
+The example programs are included as source code, ready to compile and run.
+
+- **[BrainDuck]({{ site.baseurl }}/documentation/user/brainduck/software)**: brainfuck programs, starting with "Hello, World!".
+- **[RAM]({{ site.baseurl }}/documentation/user/ram/software)**: assembly programs for the Random Access Machine, such as a factorial.
+- **[RASP]({{ site.baseurl }}/documentation/user/rasp/software)**: assembly programs for a machine that keeps instructions and data in the
+  same memory.
