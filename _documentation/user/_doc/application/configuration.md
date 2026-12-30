@@ -243,6 +243,8 @@ those of the source editor.
 | `schemaGridGap` | positive integer | `20` | Grid spacing in pixels; the editor's **Grid spacing** field offers values from `5` to `250`. |
 | `theme` | `"LIGHT"`, `"DARK"` | `"LIGHT"` | Set from [**View → Theme**]({{ '/application/main-window#change-the-theme' | relative_url }}). Unsupported values use `"LIGHT"`. |
 | `saveDebuggerState` | `true` / `false` | `true` | Save [breakpoints, watches, and annotations](#breakpoints-watches-and-annotations) of each computer. Set from **Emulation → Save breakpoints, watches and annotations**. |
+| `reopenLastProject` | `true` / `false` | `true` | Open the last [project]({{ site.baseurl }}/application/projects) at startup. Set from **Project → Reopen last project at startup**. |
+| `lastProject` | path | none | `project.emu` of the last project. **Close Project** removes it. |
 
 ### Source editor preferences
 

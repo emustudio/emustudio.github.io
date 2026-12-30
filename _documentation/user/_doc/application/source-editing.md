@@ -50,9 +50,12 @@ file leaves a fresh untitled tab.
 
 Save, Save As, and compilation use the focused source view. In a split, click the view you want to work on first.
 Compilation saves all changed files, so included files are always up to date. Files which were never saved are skipped.
+In a [project]({{ site.baseurl }}/application/projects), compilation translates the main file instead of the focused
+one, and **File → Open** starts in the project folder.
 
-Hold **Ctrl** (**Cmd** on macOS) and click an include path to open the file in a tab. Save the containing file first so
-relative paths can be resolved.
+Hold **Ctrl** (**Cmd** on macOS) and click an include path to open the file in a tab. The editor searches the
+[same folders as the compiler]({{ site.baseurl }}/application/projects#include-search-order). Save the containing file
+first so relative paths can be resolved.
 
 The editor uses the Fira Code font. The toolbar's **Font zoom** control and **Ctrl+mouse wheel** change the active view's
 font size; **Ctrl++** and **Ctrl+-** also zoom. Line numbers and compiler-provided syntax highlighting help identify
