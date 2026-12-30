@@ -260,12 +260,18 @@ li > p { margin-bottom: 0.5rem; }
         }
     }
 
+    .home-workflow-automation img,
+    .home-workflow-chip img,
     .home-workflow-instructions img,
-    .home-workflow-terminal img,
-    .home-workflow-source img {
+    .home-workflow-recording img,
+    .home-workflow-source img,
+    .home-workflow-tui img {
         max-width: none;
         height: auto;
     }
+
+    .home-workflow-automation img,
+    .home-workflow-chip img { width: 130%; }
 
     // The sample instructions start halfway down the debugger capture.
     .home-workflow-instructions img {
@@ -273,19 +279,19 @@ li > p { margin-bottom: 0.5rem; }
         transform: translateY(-30%);
     }
 
-    // Frame the terminal text without the documentation callout.
-    .home-workflow-terminal img { width: 122%; }
+    // Frame the recorded instructions without the toolbar and its callouts.
+    .home-workflow-recording img {
+        width: 165%;
+        transform: translateY(-12%);
+    }
 
     .home-workflow-source img { width: 165%; }
+
+    .home-workflow-tui img { width: 125%; }
 
     .home-workflow-schema img {
         object-fit: cover;
         object-position: center top;
-    }
-
-    .home-workflow-display img {
-        object-fit: cover;
-        object-position: center bottom;
     }
 
     .home-support {

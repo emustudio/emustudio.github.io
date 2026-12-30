@@ -11,6 +11,120 @@ computers:
     - { name: RAM, guide: ram }
     - { name: RASP, guide: rasp }
     - { name: SSEM (Baby), guide: ssem }
+workflows:
+    - id: build
+      title: Build a virtual computer
+      guide: application/computer-schema
+      image: documentation/user/assets/altair8800/altair-8080-schema.png
+      alt: "MITS Altair 8800 schema showing the Intel 8080 CPU, memory, compiler, and terminal"
+      width: 1104
+      height: 788
+      crop: schema
+    - id: write
+      title: Write and assemble programs
+      guide: application/main-window#write-and-compile-a-program
+      image: documentation/user/assets/application/source-code-editor.png
+      alt: "Intel 8080 assembly code in the source editor"
+      width: 2160
+      height: 1460
+      crop: source
+    - id: map
+      title: Jump from instructions to source
+      guide: application/debugger-analysis#go-to-the-source-code
+      image: files/images/source-mapping.png
+      alt: "Go to source code chosen for the instruction at address 03F2, and line 11 of the source that produced it"
+      width: 1140
+      height: 600
+    - id: step
+      title: Step through instructions
+      guide: application/debugger-analysis
+      image: documentation/user/assets/application/debugger-demo-instructions.png
+      alt: "Highlighted Intel 8080 instruction in the debugger"
+      width: 1626
+      height: 1490
+      crop: instructions
+    - id: jumps
+      title: See the jumps your program took
+      guide: application/debugger-analysis#move-through-the-listing
+      image: files/images/jumps.png
+      alt: "Arrows beside Intel 8080 instructions, drawn from each executed jump to its target"
+      width: 1140
+      height: 600
+    - id: annotate
+      title: Annotate code and data
+      guide: application/debugger-analysis#annotate-instructions-and-data
+      image: files/images/annotations.png
+      alt: "Instruction listing with notes, and two ranges of instructions highlighted in blue and pink"
+      width: 1140
+      height: 600
+    - id: watch
+      title: Follow values with watches
+      guide: application/debugger-analysis#watch-registers-and-memory
+      image: files/images/watches.png
+      alt: "Watch expressions with values of registers, memory, and the next instruction"
+      width: 740
+      height: 390
+    - id: record
+      title: Review a recorded run
+      guide: application/debugger-analysis#record-executed-instructions
+      image: documentation/user/assets/application/debugger-demo-history.png
+      alt: "Recorded Intel 8080 instructions with the registers and memory each one changed"
+      width: 1626
+      height: 1490
+      crop: recording
+    - id: speed
+      title: Slow down or speed up the CPU
+      guide: application/main-window#change-the-cpu-frequency
+      image: files/images/cpu-speed.png
+      alt: "Running Intel 8080 with its frequency set to unlimited, reaching 442.69 MHz"
+      width: 700
+      height: 368
+    - id: chip
+      title: Look inside hardware chips
+      guide: ibmpcxt/i8087-coprocessor#read-the-8087-status-window
+      image: documentation/user/assets/ibmpcxt/i8087-status.png
+      alt: "Registers of the Intel 8087 coprocessor holding pi, the binary logarithm of 10, and 1"
+      width: 1364
+      height: 920
+      crop: chip
+    - id: disk
+      title: Exchange files with CP/M disks
+      guide: altair8800/88-floppy#exchange-files-with-a-running-cpm
+      image: files/images/cpm-disk.png
+      alt: "Files on a CP/M disk with two of them selected, and the Upload, Download, and Delete buttons"
+      width: 760
+      height: 400
+    - id: video
+      title: Save the screen as video
+      guide: zxspectrum/zxspectrum-ula#record-video
+      image: files/images/record-video.png
+      alt: "ZX Spectrum screen with the word emuStudio between rainbow stripes, and the Record button pressed below it"
+      width: 1320
+      height: 695
+    - id: tui
+      title: Work in a terminal
+      guide: application/main-window#work-in-a-terminal
+      image: documentation/user/assets/application/debugger-workspace-terminal.png
+      alt: "Text version of emuStudio with the debugger, CPU registers, watches, and plugin windows"
+      width: 2004
+      height: 1544
+      crop: tui
+    - id: automate
+      title: Automate emulation
+      guide: application/automation
+      image: documentation/user/assets/altair8800/headless-automation.png
+      alt: "Command that compiles and runs an Altair program without a window, with its log"
+      width: 1270
+      height: 854
+      crop: automation
+    - id: plugin
+      title: Write your own plugin
+      docs: developer
+      guide: plugin_basics/
+      image: files/images/plugin.png
+      alt: "Java code of the Manchester Baby display plugin, next to the picture it draws"
+      width: 1140
+      height: 600
 ---
 
 {% include analytics.html category="root" %}
@@ -53,62 +167,18 @@ computers:
 <section class="home-section" aria-labelledby="getting-started-title">
     <h2 id="getting-started-title">Getting started</h2>
     <ul class="home-workflows list-unstyled">
-        <li>
-            <a href="{{ base }}documentation/user/application/computer-schema" aria-labelledby="workflow-build">
-                <div class="home-workflow-image home-workflow-schema">
-                    <img src="{{ site.baseurl }}/documentation/user/assets/altair8800/altair-8080-schema.png"
-                         alt="MITS Altair 8800 schema showing the Intel 8080 CPU, memory, compiler, and terminal"
-                         width="405" height="303" loading="lazy"/>
-                </div>
-                <h3 id="workflow-build">Build a virtual computer</h3>
-            </a>
-        </li>
-        <li>
-            <a href="{{ base }}documentation/user/application/main-window#write-and-compile-a-program" aria-labelledby="workflow-write">
-                <div class="home-workflow-image home-workflow-source">
-                    <img src="{{ site.baseurl }}/documentation/user/assets/application/source-code-editor.png"
-                         alt="Intel 8080 assembly code in the source editor" width="1280" height="900" loading="lazy"/>
-                </div>
-                <h3 id="workflow-write">Write and assemble programs</h3>
-            </a>
-        </li>
-        <li>
-            <a href="{{ base }}documentation/user/application/debugger-analysis" aria-labelledby="workflow-step">
-                <div class="home-workflow-image home-workflow-instructions">
-                    <img src="{{ site.baseurl }}/documentation/user/assets/application/debugger-demo-instructions.png"
-                         alt="Highlighted Intel 8080 instruction in the debugger" width="1280" height="900" loading="lazy"/>
-                </div>
-                <h3 id="workflow-step">Step through instructions</h3>
-            </a>
-        </li>
-        <li>
-            <a href="{{ base }}documentation/user/altair8800/software" aria-labelledby="workflow-software">
-                <div class="home-workflow-image home-workflow-terminal">
-                    <img src="{{ site.baseurl }}/documentation/user/assets/altair8800/software-cpm3.png"
-                         alt="CP/M 3 directory listing at the Altair terminal" width="900" height="728" loading="lazy"/>
-                </div>
-                <h3 id="workflow-software">Run real software</h3>
-            </a>
-        </li>
-        <li>
-            <a href="{{ base }}documentation/user/ssem/software#store-display-example" aria-labelledby="workflow-memory">
-                <div class="home-workflow-image home-workflow-display">
-                    <img src="{{ site.baseurl }}/documentation/user/assets/ssem/ssem-display.png"
-                         alt="Manchester Baby’s display showing an animation drawn in memory" width="632" height="632"
-                         loading="lazy"/>
-                </div>
-                <h3 id="workflow-memory">See memory in action</h3>
-            </a>
-        </li>
-        <li>
-            <a href="{{ base }}documentation/user/application/automation" aria-labelledby="workflow-automate">
-                <div class="home-workflow-image">
-                    <img src="{{ base }}files/images/automation-preview.png"
-                         alt="Headless emulation command and its compiler log" width="660" height="348" loading="lazy"/>
-                </div>
-                <h3 id="workflow-automate">Automate emulation</h3>
-            </a>
-        </li>
+        {% for workflow in page.workflows %}
+            <li>
+                <a href="{{ base }}documentation/{{ workflow.docs | default: "user" }}/{{ workflow.guide }}" aria-labelledby="workflow-{{ workflow.id }}">
+                    <div class="home-workflow-image{% if workflow.crop %} home-workflow-{{ workflow.crop }}{% endif %}">
+                        <img src="{{ base }}{{ workflow.image }}"
+                             alt="{{ workflow.alt }}" width="{{ workflow.width }}" height="{{ workflow.height }}"
+                             loading="lazy"/>
+                    </div>
+                    <h3 id="workflow-{{ workflow.id }}">{{ workflow.title }}</h3>
+                </a>
+            </li>
+        {% endfor %}
     </ul>
 </section>
 
