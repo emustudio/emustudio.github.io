@@ -73,6 +73,7 @@
       tab.setAttribute("aria-controls", panel.id);
       panel.setAttribute("role", "tabpanel");
       panel.setAttribute("aria-labelledby", tab.id);
+      panel.tabIndex = 0;
       tabList.append(tab);
       return { name, tab, panel };
     });
@@ -97,9 +98,18 @@
     target.scrollIntoView();
   }
 
+  // Following a link to the current hash does not fire hashchange.
+  function handleLink(event) {
+    const link = event.target.closest("a[href]");
+    if (link && link.hash && link.href === location.href) {
+      showLinkedTarget();
+    }
+  }
+
   if (groups.length > 0) {
     selectEverywhere(storedName());
     window.addEventListener("hashchange", showLinkedTarget);
+    document.addEventListener("click", handleLink);
     showLinkedTarget();
   }
 }

@@ -250,6 +250,9 @@ for breakpoints, annotations, watches, and recordings.
 **Run control** shows two frequencies. **CPU frequency** is the speed the CPU should keep, and **Runtime frequency** is
 the speed it reached. The first one appears only for CPUs which can change it.
 
+In the terminal version, both are in the **CPU** section and have the name **Frequency**. The row among the registers is
+the speed the CPU reached, and the field at the bottom of the section is the speed it should keep.
+
 Type a number with `kHz`, `MHz` or `GHz`, for example `4 MHz`, or type `unlimited` to run as fast as possible. A number
 without a unit is in kHz. Press <kbd>Enter</kbd> to apply the value. Some CPUs offer a list of frequencies instead.
 
