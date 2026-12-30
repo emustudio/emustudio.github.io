@@ -36,7 +36,19 @@ In **Emulator → Peripheral devices**, select **MITS 88-SIO** and choose **Show
 how the board is connected and what it is doing. The **Options** tab changes how the board transforms characters and
 sends interrupts.
 
-![Status tab of the 88-SIO window with the connected terminal, CPU ports and registers]({{ site.baseurl }}/assets/altair8800/88-sio.png){: style="max-width: 484px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 435px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-sio.png" alt="Status tab of the 88-SIO window with the connected terminal, CPU ports and registers">
+  <span class="circle" style="left: 17.97%; top: 21.25%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 22.56%; top: 36.1%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 26.7%; top: 40.05%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 41.88%; top: 59.4%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 96.02%; top: 66.35%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 91.07%; top: 78.75%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 97.63%; top: 96.32%;" aria-hidden="true">7</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -49,9 +61,49 @@ sends interrupts.
 | <span class="circle">6</span> | **Clear buffer**. Discard the received byte that waits for the CPU. The byte is shown on the left. |
 | <span class="circle">7</span> | **Always on top**. Keep the window above the other windows. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **MITS 88-SIO** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window. <kbd>Left</kbd> and <kbd>Right</kbd> on
+a tab switch the tabs.
+
+<figure class="guide-screenshot" style="--screenshot-width: 615px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-sio-terminal.png" alt="Status tab of the 88-SIO window in the terminal version with the connected terminal, CPU ports, and registers">
+  <span class="circle" style="left: 58.8%; top: 23.5%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 63.2%; top: 34%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 58.8%; top: 43.6%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 32.4%; top: 62.8%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 61.7%; top: 72.4%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 86.6%; top: 82%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Device**. Read the name of the device connected to the serial port. |
+| <span class="circle">2</span> | **Status ports and data ports**. Read the CPU ports of the board. All ports in a row lead to the same register. |
+| <span class="circle">3</span> | **Control register**. See which board defines the meaning of control writes, 88-SIO or 88-2SIO. |
+| <span class="circle">4</span> | **Status**. Read the value that a program gets from the [control channel](#control-channel-port-1). |
+| <span class="circle">5</span> | **Input and output lamps**. See whether a received byte waits, whether the board can send, and which interrupts the program enabled. |
+| <span class="circle">6</span> | **Clear buffer**. Discard the received byte that waits for the CPU. The byte is shown on the left. |
+
+</div>
+</div>
+
 ### Change characters and interrupts
 
-![Options tab of the 88-SIO window with character conversions and interrupts]({{ site.baseurl }}/assets/altair8800/88-sio-options.png){: style="max-width: 484px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 435px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-sio-options.png" alt="Options tab of the 88-SIO window with character conversions and interrupts">
+  <span class="circle" style="left: 39.46%; top: 28.88%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 38.66%; top: 35.56%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 31.3%; top: 50.95%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 40.03%; top: 66.35%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 27.16%; top: 77.93%;" aria-hidden="true">5</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -61,6 +113,33 @@ sends interrupts.
 | <span class="circle">3</span> | **Map DEL and Map BS**. Replace the Delete and Backspace characters with the one that the software expects. |
 | <span class="circle">4</span> | **Interrupts supported**. Allow the board to interrupt the CPU when the program enables it. |
 | <span class="circle">5</span> | **Input interrupt and Output interrupt**. Choose the `RST` instructions sent to the CPU. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), move to the tab **Options**
+with <kbd>Right</kbd>. <kbd>Space</kbd> changes a check box and <kbd>Enter</kbd> opens a list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 345px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-sio-options-terminal.png" alt="Options tab of the 88-SIO window in the terminal version with character conversions and interrupts">
+  <span class="circle" style="left: 75.4%; top: 28.3%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 70.2%; top: 37.2%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 83.2%; top: 40.4%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 72.8%; top: 69.2%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 49.3%; top: 75.6%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Clear bit 8 of input / output**. Send only 7-bit characters to the CPU or to the device. MITS BASIC and Altair DOS mark the last letter of a message with bit 8, so turn on the output option for them. |
+| <span class="circle">2</span> | **Input to upper case**. Convert the letters you type. Old software often understands only upper-case commands. |
+| <span class="circle">3</span> | **Map DEL and Map BS**. Replace the Delete and Backspace characters with the one that the software expects. |
+| <span class="circle">4</span> | **Interrupts supported**. Allow the board to interrupt the CPU when the program enables it. |
+| <span class="circle">5</span> | **Input interrupt and Output interrupt**. Choose the `RST` instructions sent to the CPU. |
+
+</div>
+</div>
 
 The options take effect at once and emuStudio saves them to the computer configuration.
 
@@ -328,7 +407,22 @@ To change the CPU ports, the control register, or the options of the [device win
 choose **Emulation → Settings...** and select **MITS 88-SIO**. The changes take effect when you open the computer next
 time.
 
-![Settings dialog with MITS 88-SIO selected, showing character conversions, CPU ports and interrupts]({{ site.baseurl }}/assets/altair8800/88-sio-settings.png){: style="max-width: 737px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 680px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-sio-settings.png" alt="Settings dialog with MITS 88-SIO selected, showing character conversions, CPU ports and interrupts">
+  <span class="circle" style="left: 19.73%; top: 17.93%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 66.79%; top: 9.13%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 50.98%; top: 13.95%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 64.51%; top: 23.31%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 48.26%; top: 26.4%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 60.98%; top: 34.36%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 59.8%; top: 49.34%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 54.29%; top: 70.46%;" aria-hidden="true">8</span>
+  <span class="circle" style="left: 51.64%; top: 74.81%;" aria-hidden="true">9</span>
+  <span class="circle" style="left: 88.78%; top: 98.03%;" aria-hidden="true">10</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -343,6 +437,48 @@ time.
 | <span class="circle">8</span> | **Interrupts supported**. Allow the board to interrupt the CPU. |
 | <span class="circle">9</span> | **Input and output interrupt vector**. Choose the `RST` instructions sent to the CPU. |
 | <span class="circle">10</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **MITS 88-SIO** in the list. Two pictures show the settings, because they
+need scrolling.
+
+<figure class="guide-screenshot" style="--screenshot-width: 903px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-sio-settings-terminal.png" alt="Settings dialog in the terminal version with MITS 88-SIO selected and its settings on the right side">
+  <span class="circle" style="left: 14.06%; top: 33.04%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 67.94%; top: 21.93%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 51.99%; top: 33.04%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 66.94%; top: 50%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 25.08%; top: 57.27%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 26.08%; top: 71.81%;" aria-hidden="true">6</span>
+</figure>
+
+<figure class="guide-screenshot" style="--screenshot-width: 903px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-sio-settings-terminal-2.png" alt="Settings dialog in the terminal version with MITS 88-SIO selected, scrolled down to the next settings">
+  <span class="circle" style="left: 26.08%; top: 12.24%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 52.99%; top: 66.96%;" aria-hidden="true">8</span>
+  <span class="circle" style="left: 26.08%; top: 76.66%;" aria-hidden="true">9</span>
+  <span class="circle" style="left: 81.89%; top: 88.78%;" aria-hidden="true">10</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **MITS 88-SIO** under **Devices**. |
+| <span class="circle">2</span> | **Decode control writes as the 88-2SIO**. Choose the meaning of [control bits](#control-channel-port-1). |
+| <span class="circle">3</span> | **Clear bit 8 of input / output**. Pass only 7-bit characters. |
+| <span class="circle">4</span> | **Convert input letters to upper case**. Convert the letters you type. |
+| <span class="circle">5</span> | **Map DEL and Map BS**. Choose the characters that replace Delete and Backspace. |
+| <span class="circle">6</span> | **CPU ports of the status channel**. Add, edit, or remove ports. |
+| <span class="circle">7</span> | **CPU ports of the data channel**. Change them the same way. |
+| <span class="circle">8</span> | **Interrupts supported**. Allow the board to interrupt the CPU. |
+| <span class="circle">9</span> | **Input and output interrupt vector**. Choose the `RST` instructions sent to the CPU. |
+| <span class="circle">10</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
 
 ### CPU ports {#cpu-ports-settings}
 
@@ -371,19 +507,19 @@ other registers of these boards does not work.
 The same settings are in the `settings` table of the device in the computer configuration file.
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`status_ports` | `[0x10, 0x14, 0x16, 0x18]` | List of numbers 0–255 | CPU ports of the status channel
-|`data_ports`   | `[0x11, 0x15, 0x17, 0x19]` | List of numbers 0–255 | CPU ports of the data channel
-|`use_2sio_control_register` | `false` | `true`/`false` | Decode control writes as the 88-2SIO. The bundled computers use `true`.
-|`clear_input_bit8`   | `false` | `true`/`false` | Clear bit 8 of bytes sent to the CPU
-|`clear_output_bit8`  | `false` | `true`/`false` | Clear bit 8 of bytes sent to the device
-|`input_to_upper_case` | `false` | `true`/`false` | Convert input letters to upper case
-|`map_delete_char`    | `"unchanged"` | `"unchanged"`, `"backspace"`, `"delete"`, `"underscore"` | Character that replaces DEL (`7Fh`) in input and output
-|`map_backspace_char` | `"unchanged"` | `"unchanged"`, `"backspace"`, `"delete"`, `"underscore"` | Character that replaces BS (`08h`) in input and output
-|`interrupts_supported`| `true` | `true`/`false` | Allow interrupts. If `false`, a program cannot enable them.
-|`input_interrupt_vector`  | 7 | 0–7 | Number of the `RST` instruction sent when a byte is received
-|`output_interrupt_vector` | 7 | 0–7 | Number of the `RST` instruction sent when a byte is sent
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`status_ports` | list of `integer` | `[0x10, 0x14, 0x16, 0x18]` | List of numbers 0–255 | CPU ports of the status channel
+|`data_ports`   | list of `integer` | `[0x11, 0x15, 0x17, 0x19]` | List of numbers 0–255 | CPU ports of the data channel
+|`use_2sio_control_register` | `boolean` | `false` | `true`/`false` | Decode control writes as the 88-2SIO. The bundled computers use `true`.
+|`clear_input_bit8`   | `boolean` | `false` | `true`/`false` | Clear bit 8 of bytes sent to the CPU
+|`clear_output_bit8`  | `boolean` | `false` | `true`/`false` | Clear bit 8 of bytes sent to the device
+|`input_to_upper_case` | `boolean` | `false` | `true`/`false` | Convert input letters to upper case
+|`map_delete_char`    | `string` | `"unchanged"` | `"unchanged"`, `"backspace"`, `"delete"`, `"underscore"` | Character that replaces DEL (`7Fh`) in input and output
+|`map_backspace_char` | `string` | `"unchanged"` | `"unchanged"`, `"backspace"`, `"delete"`, `"underscore"` | Character that replaces BS (`08h`) in input and output
+|`interrupts_supported`| `boolean` | `true` | `true`/`false` | Allow interrupts. If `false`, a program cannot enable them.
+|`input_interrupt_vector`  | `integer` | 7 | 0–7 | Number of the `RST` instruction sent when a byte is received
+|`output_interrupt_vector` | `integer` | 7 | 0–7 | Number of the `RST` instruction sent when a byte is sent
 |---
 
 [sio]: http://www.s100computers.com/Hardware%20Folder/MITS/SIO-B/SIO.htm

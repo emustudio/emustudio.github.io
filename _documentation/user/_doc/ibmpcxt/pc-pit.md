@@ -49,14 +49,17 @@ The device window shows the mode and live count of each channel. To open it:
 The **8253 PIT** window opens. It refreshes every 100 ms while you run or step the emulator. Reading the window does not
 disturb latched counts or the byte order of guest reads.
 
-<figure class="guide-screenshot" style="--screenshot-width: 718px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-pit-live-status.png" alt="8253 PIT window. Channel 0: mode 3: Square wave, Binary, count 17956, register 0x4624. Channel 1: mode 2: Rate generator, Binary, count 15, register 0x000F. Channel 2: mode 3: Square wave, Binary, count 1080, register 0x0438.">
-  <span class="circle" style="left: 7%; top: 77%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 20%; top: 77%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 50%; top: 77%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 60.5%; top: 77%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 30%; top: 44.3%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 34%; top: 57.7%;" aria-hidden="true">6</span>
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 640px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-pit-live-status.png" alt="8253 PIT window. Channel 0: mode 3: Square wave, Binary, count 37068, register 0x90CC. Channel 1: mode 2: Rate generator, Binary, count 15, register 0x000F. Channel 2: mode 3: Square wave, Binary, count 1180, register 0x049C.">
+  <span class="circle" style="left: 5.02%; top: 14.56%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 27.45%; top: 14.56%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 54.09%; top: 14.56%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 64.01%; top: 14.56%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 29.32%; top: 20.87%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 63.15%; top: 26.97%;" aria-hidden="true">6</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -65,9 +68,39 @@ disturb latched counts or the byte order of guest reads.
 | <span class="circle">1</span> | **Channel**. One row per counter: 0, 1, and 2. |
 | <span class="circle">2</span> | **Mode**. Channel 0 runs `3: Square wave`, the BIOS setting for the system tick. |
 | <span class="circle">3</span> | **Counting**. **Binary** on all three channels. **BCD** appears after a control word with bit 0 set. |
-| <span class="circle">4</span> | **Count**. The live count in decimal. **Register** and **Binary** show the same value in hexadecimal and binary. Channel 0 is at 17956 (`0x4624`): 8,978 ticks, about 7.5 ms, before **OUT 0** changes level. |
+| <span class="circle">4</span> | **Count**. The live count in decimal. **Register** and **Binary** show the same value in hexadecimal and binary. Channel 0 is at 37068 (`0x90CC`): 18,534 ticks, about 15.5 ms, before **OUT 0** changes level. |
 | <span class="circle">5</span> | Channel 1 runs `2: Rate generator` and counts from 18 down to 1. At count 15, the next refresh request comes in 15 ticks, about 12.6 µs. |
-| <span class="circle">6</span> | Channel 2, the speaker channel, holds 1080 (`0x0438`) in mode 3. |
+| <span class="circle">6</span> | Channel 2, the speaker channel, holds 1180 (`0x049C`) in mode 3. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **8253 PIT** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window. The picture is from another run, so
+the counts differ.
+
+<figure class="guide-screenshot" style="--screenshot-width: 786px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-pit-live-status-terminal.png" alt="8253 PIT window in the terminal version with one row for each channel">
+  <span class="circle" style="left: 4.54%; top: 40.81%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 28.58%; top: 37.04%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 55.15%; top: 40.81%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 60.88%; top: 55.89%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 32.02%; top: 52.12%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 63.17%; top: 67.2%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Channel**. One row per counter: 0, 1, and 2. |
+| <span class="circle">2</span> | **Mode**. Channel 0 runs `3: Square wave`, the BIOS setting for the system tick. |
+| <span class="circle">3</span> | **Counting**. **Binary** on all three channels. **BCD** appears after a control word with bit 0 set. |
+| <span class="circle">4</span> | **Count**. The live count in decimal. **Register** and **Binary** show the same value in hexadecimal and binary. Channel 0 is at 46186 (`0xB46A`). |
+| <span class="circle">5</span> | Channel 1 runs `2: Rate generator` and counts from 18 down to 1, here 12. |
+| <span class="circle">6</span> | Channel 2, the speaker channel, holds 1180 (`0x049C`) in mode 3. |
+
+</div>
+</div>
 
 ### Check that a channel is running
 

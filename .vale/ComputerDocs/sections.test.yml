@@ -31,3 +31,39 @@
     | --- | --- |
     | frequency_khz | 2000 |
   contains: ComputerDocs.Configuration
+
+- name: accepts a tabbed window screenshot with its own controls table
+  rule: PluginWindow.yml
+  input: |
+    # Audio Tape Player
+
+    ## Tape Player Window
+
+    <div class="ui-tabs" markdown="1">
+    <div class="ui-tab" data-tab="Graphical" markdown="1">
+
+    ![Window]({{ site.baseurl }}/assets/zxspectrum/player.png)
+
+    | Mark | Control |
+    | --- | --- |
+    | 1 | Play |
+
+    </div>
+    </div>
+  want: ''
+
+- name: rejects a tabbed window screenshot without a controls table
+  rule: PluginWindow.yml
+  input: |
+    # Audio Tape Player
+
+    ## Tape Player Window
+
+    <div class="ui-tabs" markdown="1">
+    <div class="ui-tab" data-tab="Graphical" markdown="1">
+
+    ![Window]({{ site.baseurl }}/assets/zxspectrum/player.png)
+
+    </div>
+    </div>
+  contains: ComputerDocs.PluginWindow

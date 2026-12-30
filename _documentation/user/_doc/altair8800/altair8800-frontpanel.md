@@ -31,16 +31,19 @@ does not.
 
 In **Emulator → Peripheral devices**, select **Altair front panel** and choose **Show device...**.
 
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
 <figure class="guide-screenshot" style="--screenshot-width: 996px">
   <img src="{{ site.baseurl }}/assets/altair8800/frontpanel-window.png" alt="Altair front panel with status, data and address lamps, 16 switches, and buttons">
-  <span class="circle" style="left: 32%; top: 8.7%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 78%; top: 8.7%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 60%; top: 22.3%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 44%; top: 35.6%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 89%; top: 35.6%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 24%; top: 66.2%;" aria-hidden="true">6</span>
-  <span class="circle" style="left: 45%; top: 66.2%;" aria-hidden="true">7</span>
-  <span class="circle" style="left: 66%; top: 66.2%;" aria-hidden="true">8</span>
+  <span class="circle" style="left: 29.65%; top: 7.7%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 76.53%; top: 7.7%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 57.86%; top: 21.46%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 53.64%; top: 33.79%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 96.72%; top: 33.79%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 25.28%; top: 59.36%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 56.91%; top: 59.13%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 77.89%; top: 59.13%;" aria-hidden="true">8</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -54,6 +57,40 @@ In **Emulator → Peripheral devices**, select **Altair front panel** and choose
 | <span class="circle">6</span> | **Execution**. Stop and run the CPU, or run one instruction. **Power** stops the CPU and turns off the lamps. |
 | <span class="circle">7</span> | **Memory**. **Examine** shows the byte at the address on the switches. **Deposit** writes the data switches to the shown address. The **next** buttons move to the next address first. |
 | <span class="circle">8</span> | **Reset and protection**. **Reset** starts the CPU at address 0. **Clear I/O** resets the devices. **Protect** makes the whole memory read-only until you click **Unprotect**. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Altair front panel**
+in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window. <kbd>Tab</kbd> moves between the
+controls. <kbd>Space</kbd> flips a switch and <kbd>Enter</kbd> presses a button. The window is 121 columns wide.
+
+<figure class="guide-screenshot" style="--screenshot-width: 1119px">
+  <img src="{{ site.baseurl }}/assets/altair8800/frontpanel-window-terminal.png" alt="Altair front panel in the terminal version with status, data, and address lamps, 16 switches, and buttons">
+  <span class="circle" style="left: 25.5%; top: 13.8%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 82.2%; top: 10.6%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 59.2%; top: 28.1%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 44%; top: 46.8%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 60%; top: 49%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 17.2%; top: 77.2%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 59.6%; top: 80.4%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 82.6%; top: 75.6%;" aria-hidden="true">8</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Status and control lamps**. A lit lamp is `●`. See [Read the lamps](#read-the-lamps). |
+| <span class="circle">2</span> | **Data lamps**. The byte on the data bus. |
+| <span class="circle">3</span> | **Address lamps**. The address on the bus. |
+| <span class="circle">4</span> | **Sense switches**. The upper half of an address. A program can read them, see [Use the sense switches](#use-the-sense-switches). |
+| <span class="circle">5</span> | **Address and data switches**. The lower half of an address, or a data byte. |
+| <span class="circle">6</span> | **Execution**. Stop and run the CPU, or run one instruction. **Power** stops the CPU and turns off the lamps. |
+| <span class="circle">7</span> | **Memory**. **Examine** shows the byte at the address on the switches. **Deposit** writes the data switches to the shown address. The **next** buttons move to the next address first. |
+| <span class="circle">8</span> | **Reset and protection**. **Reset** starts the CPU at address 0. **Clear I/O** resets the devices. **Protect** makes the whole memory read-only until you press **Unprotect**. |
+
+</div>
+</div>
 
 A switch that is up means 1. The memory, **Clear I/O**, and protection buttons work only when the CPU is stopped. The
 auxiliary switches do nothing.
@@ -88,7 +125,45 @@ To run it and read the result:
 
 The data lamps show `0000 1000`, which is 8:
 
-![Altair front panel after the program ran, with switch 7 up, address lamp A7 on, and data lamp D3 on]({{ site.baseurl }}/assets/altair8800/frontpanel-result.png){: style="max-width: 996px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 996px">
+  <img src="{{ site.baseurl }}/assets/altair8800/frontpanel-result.png" alt="Altair front panel after the program ran, with switch 7 up, address lamp A7 on, and data lamp D3 on">
+  <span class="circle" style="left: 78.74%; top: 14.55%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 58.86%; top: 27.97%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 60.72%; top: 43.38%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **D3**. The only lit data lamp, with the value 8. |
+| <span class="circle">2</span> | **A7**. The address on the bus is `0x80`. |
+| <span class="circle">3</span> | **Switch 7**. It is up, which selects the address `0x80`. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+The [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal) shows the same result. A lit lamp
+is `●` and a switch that is up is `[x]`.
+
+<figure class="guide-screenshot" style="--screenshot-width: 1119px">
+  <img src="{{ site.baseurl }}/assets/altair8800/frontpanel-result-terminal.png" alt="Altair front panel in the terminal version after the program ran, with switch 7 up, address lamp A7 on, and data lamp D3 on">
+  <span class="circle" style="left: 84.2%; top: 15.3%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 64.9%; top: 34%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 60.9%; top: 53.2%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **D3**. The only lit data lamp, with the value 8. |
+| <span class="circle">2</span> | **A7**. The address on the bus is `0x80`. |
+| <span class="circle">3</span> | **Switch 7**. It is up, which selects the address `0x80`. |
+
+</div>
+</div>
 
 ## Read the lamps
 

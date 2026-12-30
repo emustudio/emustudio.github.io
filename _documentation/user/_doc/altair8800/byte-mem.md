@@ -30,7 +30,18 @@ byte. This page describes the memory window, ROM and bank switching, the setting
 
 To open the window, click **Show operating memory** in the toolbar of the **Emulator** tab.
 
-![Memory window with a small program at address 0, the toolbar, the Find row, the table, the page and bank, and the selected value]({{ site.baseurl }}/assets/altair8800/byte-mem.png){: style="max-width: 798px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 798px">
+  <img src="{{ site.baseurl }}/assets/altair8800/byte-mem.png" alt="Memory window with a small program at address 0, the toolbar, the Find row, the table, the page and bank, and the selected value">
+  <span class="circle" style="left: 41.2%; top: 3.95%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 76.41%; top: 9.01%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 85%; top: 57%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 63.57%; top: 77.09%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 8.4%; top: 94.79%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 98.47%; top: 3.95%;" aria-hidden="true">6</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -41,6 +52,31 @@ To open the window, click **Show operating memory** in the toolbar of the **Emul
 | <span class="circle">4</span> | **Memory control**. Choose the page and the bank to show. **CPU uses bank** tells which bank the CPU sees. |
 | <span class="circle">5</span> | **Selected value**. The address, value, and character of the selected cell, and its label from the compiled program. |
 | <span class="circle">6</span> | **Always on top**. Keep the window above the other windows. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Byte memory** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 849px">
+  <img src="{{ site.baseurl }}/assets/altair8800/byte-mem-terminal.png" alt="Memory window in the terminal version with a small program at address 0, the buttons, the table, the page and bank, and the selected value">
+  <span class="circle" style="left: 28.8%; top: 10.3%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 53.2%; top: 16.9%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 73.3%; top: 66.9%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 85%; top: 80%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Buttons**. Load and save images, go to an address, find data, show characters, erase the memory, and set up ROM. A line at the bottom describes the button and its key. See the table of buttons below. |
+| <span class="circle">2</span> | **Table**. One page of 256 bytes. The first row holds the low digits of the addresses. The rows have no labels: each one starts 16 bytes after the previous one. Scroll with the arrow keys and press <kbd>Enter</kbd> to change a value. |
+| <span class="circle">3</span> | **Memory control**. Choose the page and the bank to show. **CPU uses bank** tells which bank the CPU sees. |
+| <span class="circle">4</span> | **Selected value**. The address, value, and character of the selected cell, and its label from the compiled program. |
+
+</div>
+</div>
 
 The background of a cell has a meaning:
 
@@ -136,7 +172,22 @@ With the default common boundary, 0, all addresses are common, so the banks have
 To change the banks, ROM, or the images loaded at start, choose **Emulation → Settings...** and select **Byte memory**. The
 changes take effect when you open the computer next time.
 
-![Settings dialog with Byte memory selected, showing the size, banks, common boundary, images and ROM ranges]({{ site.baseurl }}/assets/altair8800/byte-mem-settings.png){: style="max-width: 737px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 680px">
+  <img src="{{ site.baseurl }}/assets/altair8800/byte-mem-settings.png" alt="Settings dialog with Byte memory selected, showing the size, banks, common boundary, images and ROM ranges">
+  <span class="circle" style="left: 20.02%; top: 12.07%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 36.13%; top: 7.53%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 49%; top: 15.92%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 50.1%; top: 18.43%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 43.7%; top: 29.15%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 58.04%; top: 37.11%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 48.41%; top: 46.63%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 54.58%; top: 61.59%;" aria-hidden="true">8</span>
+  <span class="circle" style="left: 54.29%; top: 72.15%;" aria-hidden="true">9</span>
+  <span class="circle" style="left: 88.78%; top: 98.18%;" aria-hidden="true">10</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -151,6 +202,48 @@ changes take effect when you open the computer next time.
 | <span class="circle">8</span> | **First addresses of ROM**. Set where each ROM range starts. |
 | <span class="circle">9</span> | **Last addresses of ROM**. Set where each ROM range ends, in the same order. The last address is in ROM, too. |
 | <span class="circle">10</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **Byte memory** in the list. Two pictures show the settings, because they
+need scrolling.
+
+<figure class="guide-screenshot" style="--screenshot-width: 903px">
+  <img src="{{ site.baseurl }}/assets/altair8800/byte-mem-settings-terminal.png" alt="Settings dialog in the terminal version with Byte memory selected and its settings on the right side">
+  <span class="circle" style="left: 15.56%; top: 24.35%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 26.08%; top: 28.19%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 26.08%; top: 62.12%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 26.08%; top: 76.66%;" aria-hidden="true">4</span>
+</figure>
+
+<figure class="guide-screenshot" style="--screenshot-width: 903px">
+  <img src="{{ site.baseurl }}/assets/altair8800/byte-mem-settings-terminal-2.png" alt="Settings dialog in the terminal version with Byte memory selected, scrolled down to the next settings">
+  <span class="circle" style="left: 25.08%; top: 12.24%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 26.08%; top: 33.04%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 26.08%; top: 40.31%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 26.08%; top: 66.96%;" aria-hidden="true">8</span>
+  <span class="circle" style="left: 26.08%; top: 81.51%;" aria-hidden="true">9</span>
+  <span class="circle" style="left: 81.89%; top: 88.78%;" aria-hidden="true">10</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Byte memory** under **Memory**. |
+| <span class="circle">2</span> | **Banks of images**. Set the bank of each image, in the same order. |
+| <span class="circle">3</span> | **First addresses of ROM**. Set where each ROM range starts. |
+| <span class="circle">4</span> | **Last addresses of ROM**. Set where each ROM range ends, in the same order. The last address is in ROM, too. |
+| <span class="circle">5</span> | **Size**. Enter `64K` for the Altair. The Intel 8080 and Z80 cannot use more. |
+| <span class="circle">6</span> | **Number of banks**. Set 1 if you do not need bank switching. |
+| <span class="circle">7</span> | **Common boundary**. Set the first address shared by all banks. |
+| <span class="circle">8</span> | **Image files**. Add files that the memory loads when the computer opens. |
+| <span class="circle">9</span> | **Addresses of binary images**. Set the load address of each image, in the same order. |
+| <span class="circle">10</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
 
 ### Image formats
 
@@ -170,16 +263,16 @@ opens the computer without it. In automation, the emulation does not start.
 The same settings are in the `settings` table of the memory in the computer configuration file.
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`size`            | `"64K"` | 1 to 16M bytes, for example `"48K"`, `"1M"`, or `"0x4000"` | Size of the memory. A program that uses an address above it stops.
-|`banks`           | `1`  | 1–256 | Number of banks
-|`common_boundary` | `0`  | 0 to the memory size | First address shared by all banks
-|`images`          | `[]` | List of file paths | Images loaded at start. Relative paths start in `media/`.
-|`image_addresses` | `[]` | List of addresses | Load addresses of binary images, in the order of `images`
-|`image_banks`     | `[]` | List of bank numbers | Banks of the images, in the order of `images`
-|`rom_starts`      | `[]` | List of addresses | First addresses of ROM ranges
-|`rom_ends`        | `[]` | List of addresses | Last addresses of ROM ranges, in the order of `rom_starts`
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`size`            | `string` | `"64K"` | 1 to 16M bytes, for example `"48K"`, `"1M"`, or `"0x4000"` | Size of the memory. A program that uses an address above it stops.
+|`banks`           | `integer` | `1`  | 1–256 | Number of banks
+|`common_boundary` | `integer` | `0`  | 0 to the memory size | First address shared by all banks
+|`images`          | list of `string` | `[]` | List of file paths | Images loaded at start. Relative paths start in `media/`.
+|`image_addresses` | list of `integer` | `[]` | List of addresses | Load addresses of binary images, in the order of `images`
+|`image_banks`     | list of `integer` | `[]` | List of bank numbers | Banks of the images, in the order of `images`
+|`rom_starts`      | list of `integer` | `[]` | List of addresses | First addresses of ROM ranges
+|`rom_ends`        | list of `integer` | `[]` | List of addresses | Last addresses of ROM ranges, in the order of `rom_starts`
 |---
 
 For example, the following settings create 8 banks, load the disk boot loader to `FF00h`, and protect it from writes:

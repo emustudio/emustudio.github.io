@@ -22,7 +22,20 @@ and connect them. The last section assigns abstract tapes to their roles in the 
 2. Select a virtual computer and click **Edit computer**, or click **Create new computer** and enter a name.
    The Schema Editor opens.
 
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
 ![Schema Editor with the RAM computer and the selected RAM CPU]({{ site.baseurl }}/assets/application/computer-schema-editor.png)
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+The [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal) has no schema editor. Create the
+computer in the graphical version, or edit its [configuration file]({{ site.baseurl }}/application/configuration-file)
+in a text editor. Both versions open the same computers.
+
+</div>
+</div>
 
 The window has three parts:
 
@@ -80,7 +93,20 @@ The settings belong to this one plugin in this computer. Another computer with t
 A connection lets one plugin use the contexts of another. The arrow points from the plugin that uses a context to
 the plugin that provides it. A connection in both directions has an arrow at each end.
 
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
 ![A bidirectional connection between the 8080 CPU and byte memory]({{ site.baseurl }}/assets/application/cpu-memory-connection.png)
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+The [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal) has no schema editor. In the
+[configuration file]({{ site.baseurl }}/application/configuration-file), each connection is one `[[connections]]` table.
+For a connection in both directions, set `bidirectional = true`.
+
+</div>
+</div>
 
 To connect two plugins:
 

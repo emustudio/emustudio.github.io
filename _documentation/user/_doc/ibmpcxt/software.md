@@ -46,7 +46,7 @@ The system BIOS starts DOS from the diskette in drive A, just as on a physical P
 
 1. Obtain the [PC DOS 2.00 system diskette](https://diskettes.pcjs.org/pcx86/sys/dos/ibm/2.00/PCDOS200-DISK1.json){:target="_blank"} as a 180 KiB [raw image](#get-the-bios-and-system-diskette).
 1. Open **IBM PC/XT (5160)** and select the **Emulator** tab.
-1. In **Peripheral devices**, double-click **PC floppy drives**. In the **Drive A:** section, click **Mount...** and select the system diskette. Its path appears in **Image**. Leave **Write-protected** selected.
+1. In **Peripheral devices**, double-click **PC floppy drives**. Select drive **A:**, click **Mount...**, and choose the system diskette. Its name appears in the list. Leave **Write protect** selected.
 1. Double-click **PC display**. Click **Reset emulation**, then **Run emulation**. The GLaBIOS startup screen appears, and DOS starts from the diskette.
 1. Click the picture in the **PC display** window, so that it receives your keys.
 1. At the date and time prompts, press **Enter** to accept the values shown.
@@ -80,8 +80,8 @@ The computer needs a system BIOS to start and a system diskette to boot DOS. emu
 ### Mount a software diskette
 
 1. Boot DOS from **A:** or from your fixed disk.
-1. In **Peripheral devices**, double-click **PC floppy drives**. In the **Drive B:** section, click **Mount...** and select the image. The diskette is in the drive at once, and the line below **Image** shows its size.
-1. Keep **Write-protected** selected unless the program needs to write to the diskette.
+1. In **Peripheral devices**, double-click **PC floppy drives**. Select drive **B:**, click **Mount...**, and choose the image. The diskette is in the drive at once, and **Size** shows its size.
+1. Keep **Write protect** selected unless the program needs to write to the diskette.
 1. Click the picture in the **PC display** window. Enter `B:` and `DIR` to check the diskette, then start the program.
 1. To boot from a software diskette, mount it in **A:** and click **Reset emulation**, then **Run emulation**.
 
@@ -146,7 +146,7 @@ The emuStudio installation has four 8086 programs in `examples/ibm-pc-xt/`. They
 | **Mount...** shows `Cannot mount ...` and `must contain exactly ...`. | The image has a wrong length. Use a raw image of a supported [floppy size]({{ site.baseurl }}/ibmpcxt/pc-floppy#supported-disk-sizes) or [fixed-disk size]({{ site.baseurl }}/ibmpcxt/pc-disk#supported-disk-sizes). |
 | **Mount...** shows `Image already mounted: ...`. | One image can be in one drive only. Unmount it from the other drive first. |
 | The BIOS runs but DOS does not start. | Mount a bootable system diskette in **A:**, then click **Reset emulation** and **Run emulation**. |
-| A program can't write to its diskette. | Clear **Write-protected** for the drive in the **PC floppy drives** window. |
+| A program can't write to its diskette. | Clear **Write protect** for the drive in the **PC floppy drives** window. |
 | Typing does nothing. | [Click the picture in the **PC display** window]({{ site.baseurl }}/ibmpcxt/pc-video#open-the-monitor-and-use-the-keyboard). |
 | The date returns to 1 January 1980. | The XT has no battery-backed clock. Enter the date and time at startup if you need accurate timestamps. |
 | Fixed-disk utilities cannot see the disk. | Set **Option ROM of the adapter** and **Disk image of drive 0 mounted at start** in the [PC fixed disks settings]({{ site.baseurl }}/ibmpcxt/pc-disk#configuration), then exit emuStudio and open the computer again. |

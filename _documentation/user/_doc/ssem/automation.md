@@ -70,7 +70,7 @@ two options:
 
 ## Headless settings by plugin
 
-Only the CPU has a setting. To change it for a single run, use
+The CPU and the memory have settings. To change one for a single run, use
 [`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings).
 
 ### `as-ssem`
@@ -82,10 +82,17 @@ There are no plugin-specific configuration keys for headless operation.
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
 | `frequency_khz` | `2.8` | CPU frequency in kHz. Use a positive number, or `inf` for an unlimited frequency. |
+| `output_file` | `"ssem.out"` | Path to the file with the [result](#read-the-result). `""` means no file. |
 
 ### `ssem-mem`
 
-There are no plugin-specific configuration keys for headless operation.
+The target of `--set` is `memory`.
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `image` | — | Path to a compiled `.bssem` program, loaded when the computer opens, so it runs without its source. A relative path starts in `media/`. |
+| `input_file` | — | Path to a binary file with 32-bit words, written over the program at each reset. A relative path starts in the current directory. |
+| `input_address` | `0` | Address of the first word of `input_file`: the store line multiplied by 4, from `0` to `124`. |
 
 ### `ssem-display`
 

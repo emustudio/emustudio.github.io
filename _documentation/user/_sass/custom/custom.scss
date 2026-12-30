@@ -173,3 +173,83 @@ table.control-list.screenshot-controls {
         }
     }
 }
+
+// One window in the graphical and in the terminal version. Without JavaScript and in print, both are shown.
+.ui-tabs {
+    margin: $sp-4 0 $sp-5;
+
+    > .ui-tab {
+        // Keeps the tab buttons in view when a link opens this tab.
+        scroll-margin-top: 80px;
+
+        > :first-child {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+
+        &::before {
+            content: attr(data-tab);
+            display: block;
+            margin: $sp-4 0 $sp-2;
+            color: $body-heading-color;
+            font-weight: 500;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    }
+}
+
+.ui-tab-list {
+    display: flex;
+    margin-bottom: $sp-4;
+    border-bottom: $border $border-color;
+
+    button {
+        min-height: 44px;
+        margin-bottom: -1px;
+        padding: $sp-2 $sp-4;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        background: transparent;
+        color: $body-text-color;
+        font: inherit;
+        font-weight: 500;
+        cursor: pointer;
+
+        &:hover {
+            color: $link-color;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $link-color;
+            outline-offset: -2px;
+        }
+
+        &[aria-selected="true"] {
+            border-bottom-color: $link-color;
+            color: $link-color;
+        }
+    }
+}
+
+@media screen {
+    .ui-tabs-ready > .ui-tab::before {
+        content: none;
+    }
+}
+
+@media print {
+    .ui-tab-list {
+        display: none;
+    }
+
+    .ui-tabs > .ui-tab[hidden] {
+        display: block !important;
+    }
+}

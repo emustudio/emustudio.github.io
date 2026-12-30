@@ -43,11 +43,14 @@ The plugin implements a large part of the VT100 and ANSI control sequences, foll
 To open the window, select **VT100 terminal** in **Peripheral devices** on the **Emulator** tab and click **Show
 device...**. The following image shows the bundled tic-tac-toe game, which waits for your move.
 
-<figure class="guide-screenshot" style="--screenshot-width: 900px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 1068px">
   <img src="{{ site.baseurl }}/assets/brainduck/vt100-terminal-input.png" alt="VT100 terminal window with a tic-tac-toe board, the cursor behind the prompt, and the green lamp Waiting for input">
-  <span class="circle" style="left: 50%; top: 48%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 14.5%; top: 97.3%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 94%; top: 97.3%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 50%; top: 40%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 12.8%; top: 94.81%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 97.53%; top: 94.49%;" aria-hidden="true">3</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -56,6 +59,38 @@ device...**. The following image shows the bundled tic-tac-toe game, which waits
 | <span class="circle">1</span> | **Screen**. Read the output of the program. Click here before you type. The block is the cursor, where the next character appears. |
 | <span class="circle">2</span> | **Waiting for input**. The lamp is green while the program waits for a key, and dark otherwise. |
 | <span class="circle">3</span> | **Clear screen**. Clears the screen. The waiting input and the output file do not change. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **VT100 terminal** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen. <kbd>Down</kbd> or
+<kbd>Shift</kbd>+<kbd>Tab</kbd> moves from the screen to the buttons below it. On a button, <kbd>Esc</kbd> closes the
+window.
+
+The window needs a terminal of at least 133 × 54 characters, because the bundled computer has a screen of 130 columns
+and 50 rows. For a smaller terminal, [change the size of the screen](#configuration-file), as in the following image.
+
+<figure class="guide-screenshot" style="--screenshot-width: 759px">
+  <img src="{{ site.baseurl }}/assets/brainduck/vt100-terminal-input-terminal.png" alt="VT100 window in the terminal version with a tic-tac-toe board, the prompt, and the lit lamp Waiting for input">
+  <span class="circle" style="left: 7%; top: 20.4%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 26%; top: 88.4%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 48.8%; top: 88.4%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 67.2%; top: 86.7%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 81.4%; top: 86.7%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Screen**. Read the output of the program and type. |
+| <span class="circle">2</span> | **Waiting for input**. The lamp `●` is lit while the program waits for a key. |
+| <span class="circle">3</span> | **ASCII codes**. Send characters by their codes. Separate the codes with spaces, for example `27 0x5B`. |
+| <span class="circle">4</span> | **End input**. Tell the program that no more input comes. The input stays ended until reset. |
+| <span class="circle">5</span> | **Clear screen**. Erase the screen. The program and the output file do not change. |
+
+</div>
+</div>
 
 When you **Reset** the computer, the terminal clears the screen and discards the keys that the program has not read.
 
@@ -349,14 +384,17 @@ The terminal differs from a real VT100 and from modern terminals in these points
 To change the size of the screen or to use files for input and output, choose **Emulation → Settings...** and select
 **VT100 terminal**. The changes take effect when you open the computer next time.
 
-<figure class="guide-screenshot" style="--screenshot-width: 688px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 645px">
   <img src="{{ site.baseurl }}/assets/brainduck/vt100-terminal-settings.png" alt="Settings dialog with VT100 terminal selected, showing the input file, the output file, 130 columns, and 50 rows">
-  <span class="circle" style="left: 23.3%; top: 20.7%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 60%; top: 20%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 60%; top: 30.6%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 62%; top: 41%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 62%; top: 47.4%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 74%; top: 95.6%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 22.82%; top: 18.81%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 36.77%; top: 18.62%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 38.24%; top: 28.31%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 37.31%; top: 37.43%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 34.29%; top: 43.67%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 88.17%; top: 96.09%;" aria-hidden="true">6</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -369,6 +407,35 @@ To change the size of the screen or to use files for input and output, choose **
 | <span class="circle">5</span> | **Rows**. Set the number of rows. |
 | <span class="circle">6</span> | **Save**. Save the settings to the computer configuration file. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **VT100 terminal** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 894px">
+  <img src="{{ site.baseurl }}/assets/brainduck/vt100-terminal-settings-terminal.png" alt="Settings dialog in the terminal version with VT100 terminal selected and its settings on the right side">
+  <span class="circle" style="left: 17.21%; top: 17.93%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.34%; top: 24.29%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 25.34%; top: 34.72%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 25.34%; top: 44.91%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 25.34%; top: 52.55%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 81.71%; top: 88.2%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **VT100 terminal** under **Devices**. |
+| <span class="circle">2</span> | **Input file**. Read the input from a file instead of the keyboard. Keep `-` to use the keyboard. |
+| <span class="circle">3</span> | **Output file**. Save a copy of the output to a file. Keep `-` to use only the screen. |
+| <span class="circle">4</span> | **Columns**. Set the number of characters in a row. |
+| <span class="circle">5</span> | **Rows**. Set the number of rows. |
+| <span class="circle">6</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
+
 Each reset starts the input file from its beginning and empties the output file.
 
 ### Configuration file
@@ -376,13 +443,14 @@ Each reset starts the input file from its beginning and empties the output file.
 You can also edit the `[DEVICE.settings]` table of `vt100-terminal` in the computer configuration file:
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`input_file`  | `"-"` | `"-"`, `""` or a path to a file | Source of the input. `"-"` means the console in automation, otherwise the keyboard. `""` means no input in automation, so a program which reads it waits.
-|`output_file` | `"-"` | `"-"`, `""` or a path to a file | Copy of the output. `"-"` means the console in automation, otherwise only the screen. `""` means no output in automation.
-|`columns`     | 80    | > 0 | Number of columns. The bundled BrainDuck computer sets 130.
-|`rows`        | 24    | > 0 | Number of rows. The bundled BrainDuck computer sets 50.
-|`enter_key`   | `"LF"` | `"LF"`, `"CR"` | Character that the <kbd>Enter</kbd> key sends. Brainfuck programs expect LF. A real VT100 sends CR.
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`input_file`  | `string` | `"-"` | `"-"`, `""` or a path to a file | Source of the input. `"-"` means the console in automation, otherwise the keyboard. `""` means no input in automation, so a program which reads it waits.
+|`output_file` | `string` | `"-"` | `"-"`, `""` or a path to a file | Copy of the output. `"-"` means the console in automation, otherwise only the screen. `""` means no output in automation.
+|`columns`     | `integer` | 80    | > 0 | Number of columns. The bundled BrainDuck computer sets 130.
+|`rows`        | `integer` | 24    | > 0 | Number of rows. The bundled BrainDuck computer sets 50.
+|`enter_key`   | `string` | `"LF"` | `"LF"`, `"CR"` | Character that the <kbd>Enter</kbd> key sends. Brainfuck programs expect LF. A real VT100 sends CR.
+|`window_title` | `string` | (empty) | Any text | Title of the window. If it is empty, the window has the name of the plugin.
 |---
 
 Relative paths start in the directory where you run emuStudio. If the input file cannot be read, the input is empty and the
@@ -399,8 +467,9 @@ rows = 24
 ```
 
 {: .note}
-emuStudio 0.52 replaced `inputFileName` and `outputFileName` with `input_file` and `output_file`, and removed
-`inputReadDelayMillis` and `windowTitle`. Rename the keys in your own computer configuration files.
+emuStudio 0.52 renamed some settings. See
+[Renamed and removed settings]({{ site.baseurl }}/application/configuration-file#renamed-and-removed-settings) before you
+use your own computer configuration file from an older version.
 
 [vt100-image]: https://commons.wikimedia.org/w/index.php?curid=29457452
 [dec-parser]: https://vt100.net/emu/dec_ansi_parser

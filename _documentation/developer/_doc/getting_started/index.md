@@ -116,6 +116,8 @@ library:
 
 ## Publications
 
+<!-- vale Vale.Terms = NO -->
+
 |---
 | emuStudio version | Year | Reference
 |-|-|-
@@ -133,6 +135,8 @@ library:
 |---
 | 3.6b1 | 2008 | [Software-based CPU emulation][emulation-2008]{:target="_blank"}
 |===
+
+<!-- vale Vale.Terms = YES -->
 
 
 [vonNeumann]: https://en.wikipedia.org/wiki/Von_Neumann_architecture

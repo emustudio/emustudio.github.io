@@ -35,7 +35,16 @@ The window shows the disk in the drive and the state of the drive. To open it:
 2. In **Peripheral devices**, select **ZX Spectrum +3 Disk**.
 3. Click **Show device...**. The window shows drive A.
 
-![Window of the +3 disk drive with a mounted DSK image]({{ site.baseurl }}/assets/zxspectrum/plus3-disk-drive.png){: style="max-width: 431px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 425px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/plus3-disk-drive.png" alt="Window of the +3 disk drive with a mounted DSK image">
+  <span class="circle" style="left: 17.22%; top: 17.93%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 42.28%; top: 47.77%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 74.98%; top: 63.06%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 44.86%; top: 78.66%;" aria-hidden="true">4</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -44,6 +53,31 @@ The window shows the disk in the drive and the state of the drive. To open it:
 | <span class="circle">2</span> | **Image**. The name of the file, or **none**. Point at the name to see the whole path. |
 | <span class="circle">3</span> | **Format**. **Standard DSK** or **Extended DSK**, always write-protected. An empty drive shows **Empty**. |
 | <span class="circle">4</span> | **Cylinder** and **Motor**. The position of the head. The lamp lights when the motor is on. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **ZX Spectrum +3
+Disk** in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 489px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/plus3-disk-drive-terminal.png" alt="ZX Spectrum +3 disk drive in the terminal version with a mounted DSK image and the motor on">
+  <span class="circle" style="left: 59.2%; top: 17.42%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 49.51%; top: 38.18%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 75.77%; top: 45.97%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 48.16%; top: 60.38%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Mount...** and **Unmount**. Insert a DSK image to the drive, or take it out. <kbd>Ctrl</kbd>+<kbd>O</kbd> also mounts an image. |
+| <span class="circle">2</span> | **Image**. The name of the file, or **none**. |
+| <span class="circle">3</span> | **Format**. **Standard DSK** or **Extended DSK**, always write-protected. An empty drive shows **Empty**. |
+| <span class="circle">4</span> | **Cylinder** and **Motor**. The position of the head. The lamp lights when the motor is on. |
+
+</div>
+</div>
 
 <span id="mount-and-load-a-disk"></span>
 
@@ -100,7 +134,16 @@ the settings only to prepare a disk in advance. The change takes effect when you
 2. Choose the DSK image in **Disk image mounted at start**.
 3. Click **Save** and open the computer again. Drive A has the disk.
 
-![Settings of the +3 disk drive with the disk image mounted at start]({{ site.baseurl }}/assets/zxspectrum/plus3-disk-settings.png){: style="max-width: 771px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 681px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/plus3-disk-settings.png" alt="Settings of the +3 disk drive with the disk image mounted at start">
+  <span class="circle" style="left: 26.97%; top: 51.14%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 58.03%; top: 24.02%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 49.07%; top: 38.72%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 88.79%; top: 95.65%;" aria-hidden="true">4</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -109,6 +152,29 @@ the settings only to prepare a disk in advance. The change takes effect when you
 | <span class="circle">2</span> | **Disk image mounted at start**. A DSK image. Leave it empty for an empty drive. |
 | <span class="circle">3</span> | **Window**. Keep the window above others, and open it with the computer. |
 | <span class="circle">4</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **ZX Spectrum +3 Disk** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 876px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/plus3-disk-settings-terminal.png" alt="Settings dialog in the terminal version with ZX Spectrum +3 Disk selected and its settings on the right side">
+  <span class="circle" style="left: 22.68%; top: 68.34%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 24.83%; top: 42.66%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 81.34%; top: 83.01%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **ZX Spectrum +3 Disk** under **Devices**. |
+| <span class="circle">2</span> | **Disk image mounted at start**. A DSK image. Leave it empty for an empty drive. |
+| <span class="circle">3</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
 
 If the image is missing or is not a DSK file, emuStudio shows an error and the drive stays empty. In
 [automation]({{ site.baseurl }}/zxspectrum/automation), the computer does not start.
@@ -119,9 +185,9 @@ The same setting is in the `settings` of the device `zxspectrum-plus3-disk` in `
 start in `media/` of the emuStudio installation:
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`image` | — | File path (`.dsk`, `.edsk`) | Disk mounted when the computer opens
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`image` | `string` | — | File path (`.dsk`, `.edsk`) | Disk mounted when the computer opens
 |---
 
 For example:

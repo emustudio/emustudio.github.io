@@ -15,7 +15,7 @@ tests of the SSEM assembler from the lexer to the finished plugin.
 
 ## Test the steps
 
-These two tests need only strings. The helper methods are in [Utils][utils]{:target="_blank"}.
+These two tests need only strings. The helper methods are in [`Utils`][utils]{:target="_blank"}.
 
 **The lexer** makes the right tokens. The method tries small and capital letters:
 

@@ -41,31 +41,64 @@ programs or data on **B:**.
 
 ## PC floppy drives window
 
-The window has one section for each drive and a **Controller** line with the registers of the uPD765. Use the drive
-sections to change diskettes, and the **Controller** line to watch a program that drives the hardware.
+The window has two tabs. **Drives** lists the drives and changes their diskettes. **Controller** shows the registers of the
+uPD765, so you can watch a program that drives the hardware.
 
 To open the window, choose **PC floppy drives** in **Emulator → Peripheral devices** and click **Show device...**. It
 refreshes every 100 ms. The screenshot shows the drives while DOS reads files from **B:**.
 
-<figure class="guide-screenshot" style="--screenshot-width: 608px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-floppy-status.png" alt="PC floppy drives window. Drive A holds pcdos200.img, 180 KiB, cylinder 0, head 0, sector 7. Drive B holds pcdos200-companion.img, 180 KiB, cylinder 12, head 0, sector 7, and its Motor lamp is lit. Drives C and D are empty. All drives are write-protected. The Controller line shows Status 0x80, Output 0x2D, Command 0x06, Results 0, IRQ 6, DMA 2.">
-  <span class="circle" style="left: 64.14%; top: 10.1%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 81.41%; top: 4.39%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 1.97%; top: 16.75%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 26.15%; top: 42.16%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 78.54%; top: 37.65%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 89.64%; top: 92.99%;" aria-hidden="true">6</span>
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 559px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-floppy-status.png" alt="PC floppy drives window with drive B selected: pcdos200-companion.img, 180 KiB, cylinder 18, head 0, sector 2, and the Motor lamp lit. Drive A holds pcdos200.img. Drives C and D are empty.">
+  <span class="circle" style="left: 20.6%; top: 24.5%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 14.16%; top: 16.62%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 58.17%; top: 24.87%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 81.6%; top: 33.92%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 67.92%; top: 50.88%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 70.78%; top: 56.16%;" aria-hidden="true">6</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
-| --- | --- |
-| <span class="circle">1</span> | **Image**. The mounted image file. The field is read-only and empty when the drive has no diskette. |
-| <span class="circle">2</span> | **Mount...** and **Unmount**. Insert a diskette image, or eject it. **Unmount** is disabled for an empty drive. |
-| <span class="circle">3</span> | **Write-protected**. Selected by default. The guest can read the diskette, but every write fails. |
-| <span class="circle">4</span> | **Motor**. Lit while the motor bit of the drive is set in the output register. In the screenshot, only the motor of **B:** runs. |
-| <span class="circle">5</span> | Disk size, **cylinder**, **head**, and **sector**. The cylinder comes from the last Seek or Recalibrate. The head and sector ID belong to the last sector transferred or reported by Read ID. An empty drive shows **Empty**. |
-| <span class="circle">6</span> | **Controller**. The registers, the IRQ line, and the DMA channel. See [Read the Controller line](#read-the-controller-line). |
+|:--:|:--|
+| <span class="circle">1</span> | **Drives**. The name of the image in each drive. Select a drive to see its details on the right. A drive without an image has an empty name. |
+| <span class="circle">2</span> | **Mount...** and **Unmount**. Put an image into the selected drive, or take it out. <kbd>Ctrl</kbd>+<kbd>O</kbd> and a double-click on a drive also mount an image. |
+| <span class="circle">3</span> | **Write protect**. Selected by default. The guest can read the diskette, but every write fails. |
+| <span class="circle">4</span> | **Selected drive**. The path of the image and its **Size**. An empty drive shows **No image**. |
+| <span class="circle">5</span> | **Cylinder**, **Head**, and **Sector**. The cylinder comes from the last Seek or Recalibrate. The head and sector ID belong to the last sector transferred or reported by Read ID. |
+| <span class="circle">6</span> | **Motor**. Lit while the motor bit of the drive is set in the output register. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **PC floppy drives**
+in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window. The picture shows drive **A:**
+selected.
+
+<figure class="guide-screenshot" style="--screenshot-width: 885px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-floppy-status-terminal.png" alt="PC floppy drives window in the terminal version with the list of drives on the left and the selected drive on the right">
+  <span class="circle" style="left: 6.19%; top: 39.69%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 32.71%; top: 19.9%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 43.9%; top: 27.82%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 88.64%; top: 46.04%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 67.29%; top: 65.83%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 68.31%; top: 77.71%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Drives**. The name of the image in each drive. Select a drive to see its details on the right. A drive without an image has an empty name. |
+| <span class="circle">2</span> | **Mount...** and **Unmount**. Put an image into the selected drive, or take it out. <kbd>Ctrl</kbd>+<kbd>O</kbd> and a double-click on a drive also mount an image. |
+| <span class="circle">3</span> | **Write protect**. Selected by default. The guest can read the diskette, but every write fails. |
+| <span class="circle">4</span> | **Selected drive**. The path of the image and its **Size**. An empty drive shows **No image**. |
+| <span class="circle">5</span> | **Cylinder**, **Head**, and **Sector**. The cylinder comes from the last Seek or Recalibrate. The head and sector ID belong to the last sector transferred or reported by Read ID. |
+| <span class="circle">6</span> | **Motor**. Lit while the motor bit of the drive is set in the output register. |
+
+</div>
+</div>
 
 <span id="mount-or-eject-an-image"></span>
 
@@ -73,21 +106,21 @@ refreshes every 100 ms. The screenshot shows the drives while DOS reads files fr
 
 Mounting an image puts a diskette in a drive. You can do it at any time, and the guest sees the diskette at once.
 
-1. Click **Mount...** <span class="circle">2</span> in the section of the drive. The file chooser lists `.img`, `.dsk`, `.bin`,
-   `.ima`, and `.raw` files.
-2. Choose the image. Its path appears in **Image** <span class="circle">1</span>, and the line below shows the disk
-   size, for example `180 KiB` <span class="circle">5</span>.
-3. Clear **Write-protected** <span class="circle">3</span> if the guest must write to the diskette.
+1. Select the drive <span class="circle">1</span> and click **Mount...** <span class="circle">2</span>. The file chooser lists `.img`,
+   `.dsk`, `.bin`, `.ima`, and `.raw` files.
+2. Choose the image. Its name appears in the list, and **Size** shows its size, for example `180 KiB`
+   <span class="circle">4</span>.
+3. Clear **Write protect** <span class="circle">3</span> if the guest must write to the diskette.
 
-To eject a diskette, click **Unmount** <span class="circle">2</span>. The field becomes empty and the line below shows
-**Empty**. To swap a diskette, click **Mount...** again: the image you choose replaces the mounted one.
+To eject a diskette, select its drive and click **Unmount** <span class="circle">2</span>. The drive then shows
+**No image**. To swap a diskette, click **Mount...** again: the image you choose replaces the mounted one.
 
 emuStudio finds the disk size from the length of the file, see [Supported disk sizes](#supported-disk-sizes). It saves
 the images and write protection in the computer configuration and mounts them again when you open the computer next
 time.
 
 {: .warning }
-> With **Write-protected** cleared, guest writes go straight to the image file, and there is no undo. Make a copy of an
+> With **Write protect** cleared, guest writes go straight to the image file, and there is no undo. Make a copy of an
 > image that you want to keep. Unmount an image before you edit or replace its file on the host.
 
 {: .tip }
@@ -102,37 +135,80 @@ diskette. These are the usual reasons:
 | `... must contain exactly 160, 180, 320 or 360 KiB` | The file has another length. Convert the image to a raw file of a [supported size](#supported-disk-sizes). |
 | `Image already mounted: ...` | The image is in another drive, or another program has locked the file. Unmount it there first. |
 
-### Read the Controller line
+<span id="read-the-controller-line"></span>
 
-The **Controller** line <span class="circle">6</span> shows what the controller did last. In the screenshot, the last
-command, which read from **B:**, is complete:
+### Read the Controller tab
 
-| Field | Value | Meaning |
-|:------|:------|:--------|
-| **Status** | `0x80` | [Main status register](#main-status-register) at `3F4h`. The controller is idle and waits for a command. |
-| **Output** | `0x2D` | [Digital output register](#digital-output-register-bits), the last value written to `3F2h`. |
-| **Command** | `0x06` | Low five bits of the last command byte. `06h` is Read Data. |
-| **Results** | 0 | Unread result bytes at `3F5h`. The guest read all seven bytes of the last result. |
-| **IRQ**, **DMA** | 6, 2 | The interrupt line and the DMA channel from the [settings](#configuration). |
+The **Controller** tab shows what the controller did last. A lit lamp is a bit with the value 1. In the screenshot, the
+last command, which read from **B:**, is complete:
 
-The output register controls the motors, the drive selection, and the reset line. `2Dh` is `0010 1101` in binary:
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
 
-| Bits | Value in `2Dh` | Meaning |
-|:-----|:---------------|:--------|
-| 7–4 | `0010` | Motor of **B:** on, which lights its lamp. Motors of **D:**, **C:**, and **A:** off. |
-| 3 | `1` | IRQ and DMA requests enabled. |
-| 2 | `1` | Controller running, not held in reset. |
-| 1–0 | `01` | Drive **B:** selected. |
+<figure class="guide-screenshot" style="--screenshot-width: 559px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-floppy-controller-tab.png" alt="Controller tab: main status 0x80, digital output 0x2D, selected drive B, command 0x06, no unread result bytes, IRQ 6, DMA channel 2">
+  <span class="circle" style="left: 39.92%; top: 14.11%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 39.92%; top: 47.24%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 79.28%; top: 19.6%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 82.5%; top: 25.13%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 78.21%; top: 30.65%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 68.46%; top: 39.2%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Main status**. The [main status register](#main-status-register) at `3F4h`. `0x80`: the controller is idle and waits for a command. |
+| <span class="circle">2</span> | **Digital output**. The [digital output register](#digital-output-register-bits), the last value written to `3F2h`, with its bits. |
+| <span class="circle">3</span> | **Selected drive**. Bits 1 and 0 of the digital output register. |
+| <span class="circle">4</span> | **Command**. The low five bits of the last command byte. `06h` is Read Data. |
+| <span class="circle">5</span> | **Unread result bytes**. The result bytes which wait at `3F5h`. The guest read all seven bytes of the last result. |
+| <span class="circle">6</span> | **Connection**. The interrupt line and the DMA channel from the [settings](#configuration). |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **PC floppy drives**
+in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window. Select the **Controller** tab with
+the arrow keys. The picture shows
+drive **A:** after its motor stopped, so the digital output is `0x0C`.
+
+<figure class="guide-screenshot" style="--screenshot-width: 606px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-floppy-controller-tab-terminal.png" alt="Controller tab in the terminal version with the registers of the controller">
+  <span class="circle" style="left: 34.01%; top: 14.59%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.1%; top: 50%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 80.45%; top: 20.61%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 82.67%; top: 26.62%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 87.13%; top: 39.48%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 74.5%; top: 40.98%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Main status**. The [main status register](#main-status-register) at `3F4h`. `0x80`: the controller is idle and waits for a command. |
+| <span class="circle">2</span> | **Digital output**. The [digital output register](#digital-output-register-bits), the last value written to `3F2h`, with its bits. |
+| <span class="circle">3</span> | **Selected drive**. Bits 1 and 0 of the digital output register. |
+| <span class="circle">4</span> | **Command**. The low five bits of the last command byte. `06h` is Read Data. |
+| <span class="circle">5</span> | **Unread result bytes**. The result bytes which wait at `3F5h`. The guest read all seven bytes of the last result. |
+| <span class="circle">6</span> | **Connection**. The interrupt line and the DMA channel from the [settings](#configuration). |
+
+</div>
+</div>
+
+The output register controls the motors, the drive selection, and the reset line. Its two lowest bits select the drive.
+`2Dh` is `0010 1101` in binary, so the motor of **B:** runs, IRQ and DMA requests are enabled, the controller is not in
+reset, and drive **B:** (`01`) is selected.
 
 ### Find the image sector
 
 The position of a drive leads to a place in the image file. A 180 KiB diskette has 1 head and 9 sectors per track, and
-sectors count from 1. The two drives in the screenshot give:
+sectors count from 1. The position of **B:** in the screenshot is cylinder 18, head 0, and sector 2:
 
-| Drive | Position | Image sector | Byte offset |
-|:------|:---------|:-------------|:------------|
-| **A:** | Cylinder 0, head 0, sector 7 | `(0 × 1 + 0) × 9 + (7 − 1) = 6` | 6 × 512 = 3,072 |
-| **B:** | Cylinder 12, head 0, sector 7 | `(12 × 1 + 0) × 9 + (7 − 1) = 114` | 114 × 512 = 58,368 |
+```text
+image sector = (18 × 1 + 0) × 9 + (2 − 1) = 163
+byte offset  = 163 × 512 = 83,456
+```
 
 [Supported disk sizes](#supported-disk-sizes) has the formula for all diskettes.
 
@@ -142,7 +218,7 @@ The IBM PC/XT starts from drive **A:**, just like the original. These steps boot
 ROM. Get the diskette image as described in
 [Get the BIOS and system diskette]({{ site.baseurl }}/ibmpcxt/software#get-the-bios-and-system-diskette).
 
-1. [Mount](#mount-a-diskette-image) `pcdos200.img` in **A:**. The line below the image shows `180 KiB`.
+1. [Mount](#mount-a-diskette-image) `pcdos200.img` in **A:**. **Size** shows `180 KiB`.
 2. Click **Reset emulation**, then **Run emulation**.
 3. Watch the display. GLaBIOS shows its start-up screen with `FDD [ 4 ]` and then reads the boot sector from **A:**.
    The **Motor** lamp of **A:** is lit while the motor runs.
@@ -421,14 +497,17 @@ The settings hold the diskettes for the start of the computer, the interrupt lin
 choose **Emulation → Settings...** and select **PC floppy drives**. The changes take effect when you open the computer
 next time. To change a diskette at once, [mount it in the window](#mount-a-diskette-image) instead.
 
-<figure class="guide-screenshot" style="--screenshot-width: 737px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 724px">
   <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-floppy-settings.png" alt="Settings dialog with PC floppy drives selected. Drive A has the image ibm-pc-xt/pcdos200.img and drive B ibm-pc-xt/pcdos200-companion.img. Drives C and D have no image. All four drives are write-protected. The interrupt request line is 6 and the DMA channel is 2.">
-  <span class="circle" style="left: 19.6%; top: 22.42%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 85.23%; top: 16.64%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 50.85%; top: 22.89%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 64.2%; top: 65.23%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 64.2%; top: 70.7%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 79.55%; top: 96.64%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 21.57%; top: 31.95%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 60.59%; top: 17.22%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 55.69%; top: 23.43%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 49.61%; top: 66.89%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 43.81%; top: 72.19%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 89.46%; top: 96.52%;" aria-hidden="true">6</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -440,6 +519,35 @@ next time. To change a diskette at once, [mount it in the window](#mount-a-diske
 | <span class="circle">4</span> | **Interrupt request line**. Line of the [8259A PIC]({{ site.baseurl }}/ibmpcxt/pc-pic). The BIOS and DOS expect 6. |
 | <span class="circle">5</span> | **DMA channel**. Channel of the [8237A DMA]({{ site.baseurl }}/ibmpcxt/pc-dma) controller. The BIOS and DOS expect 2. |
 | <span class="circle">6</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **PC floppy drives** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 831px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-floppy-settings-terminal.png" alt="Settings dialog in the terminal version with PC floppy drives selected and its settings on the right side">
+  <span class="circle" style="left: 20.6%; top: 21.73%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 63%; top: 16.88%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 60.83%; top: 25.77%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 25.09%; top: 76.66%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 41.34%; top: 81.51%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 80.32%; top: 88.78%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **PC floppy drives** under **Devices**. |
+| <span class="circle">2</span> | **Disk image of drive A mounted at start**. Type the path or choose **Browse…**. An empty field means no diskette. Drives **B** to **D** have the same field. |
+| <span class="circle">3</span> | **Drive A is write-protected**. Clear it if the guest must write to the diskette. Drives **B** to **D** have the same option. |
+| <span class="circle">4</span> | **Interrupt request line**. Line of the [8259A PIC]({{ site.baseurl }}/ibmpcxt/pc-pic). The BIOS and DOS expect 6. |
+| <span class="circle">5</span> | **DMA channel**. Channel of the [8237A DMA]({{ site.baseurl }}/ibmpcxt/pc-dma) controller. The BIOS and DOS expect 2. |
+| <span class="circle">6</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+
+</div>
+</div>
 
 Change the interrupt line or the DMA channel only for software that uses other lines.
 
@@ -458,12 +566,12 @@ before you edit the file. This example starts with a protected system diskette i
 settings = { image_a = "ibm-pc-xt/pcdos200.img", image_b = "ibm-pc-xt/work.img", read_only_b = false }
 ```
 
-| Setting | Default | Valid values | Description |
-|:--------|:--------|:-------------|:------------|
-| `image_a`, `image_b`, `image_c`, `image_d` | None | Path to a raw image of a [supported size](#supported-disk-sizes) | Diskette in the drive when the computer opens. |
-| `read_only_a`, `read_only_b`, `read_only_c`, `read_only_d` | `true` | `true`, `false` | Write protection of the drive. With `false`, the guest can write to the image. |
-| `irq` | `6` | `0`–`7` | Interrupt request line. |
-| `dma_channel` | `2` | `0`–`3` | DMA channel. |
+| Setting | Type | Default | Valid values | Description |
+|:--------|:-----|:--------|:-------------|:------------|
+| `image_a`, `image_b`, `image_c`, `image_d` | `string` | None | Path to a raw image of a [supported size](#supported-disk-sizes) | Diskette in the drive when the computer opens. |
+| `read_only_a`, `read_only_b`, `read_only_c`, `read_only_d` | `boolean` | `true` | `true`, `false` | Write protection of the drive. With `false`, the guest can write to the image. |
+| `irq` | `integer` | `6` | `0`–`7` | Interrupt request line. |
+| `dma_channel` | `integer` | `2` | `0`–`3` | DMA channel. |
 
 If the file has a `[DEVICE.settings]` table for this device instead of the `settings = { }` line, put each setting on its own
 line in that table. A relative path starts in the `media/` directory of the emuStudio installation.

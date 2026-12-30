@@ -42,10 +42,35 @@ The keys move the joystick only when you switch it on in the ULA window. To play
 1. Open the [ULA window]({{ site.baseurl }}/zxspectrum/zxspectrum-ula#display-window) and load a game with Kempston
    support.
 2. Choose **Kempston** in the menu of the game.
-3. Click **Joystick** in the toolbar of the ULA window (mark **5**). The button stays pressed.
+3. Click **Joystick** in the toolbar of the ULA window. The button stays pressed.
 4. Click the picture of the Spectrum. The arrow keys move and <kbd>Space</kbd> fires. Hold two arrows to move diagonally.
 
-![Toolbar of the ULA window with the joystick button marked 5]({{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-toolbar.png){: style="max-width: 660px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 660px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-toolbar.png" alt="Toolbar of the ULA window. The joystick button is the last one on the left side">
+</figure>
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **ZX Spectrum ULA**
+in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen. Press
+<kbd>Shift</kbd>+<kbd>Tab</kbd> to reach the **Joystick** checkbox and <kbd>Enter</kbd> to change it.
+
+<figure class="guide-screenshot" style="--screenshot-width: 1083px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/zxspectrum-ula-toolbar-terminal.png" alt="Bottom of the ULA window in the terminal version with the volume and the Joystick checkbox">
+  <span class="circle" style="left: 37.95%; top: 42.24%;" aria-hidden="true">1</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Joystick**. Turn it on to use the arrow keys and <kbd>Space</kbd> as the joystick. |
+
+</div>
+</div>
 
 Click **Joystick** again to use the keys for typing, for example in BASIC or in the menu of a game.
 
@@ -60,7 +85,15 @@ The window shows the state of the joystick. Use it to check your keys or a gamep
 2. In **Peripheral devices**, select **Kempston Joystick**.
 3. Click **Show device...**. The keys work also in this window: press an arrow and the joystick moves.
 
-![Window of the Kempston joystick with its picture and the assigned keys]({{ site.baseurl }}/assets/zxspectrum/kempston-joystick.png){: style="max-width: 380px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 380px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/kempston-joystick.png" alt="Window of the Kempston joystick with its picture and the assigned keys">
+  <span class="circle" style="left: 88%; top: 14%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 61.36%; top: 85.93%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 85.5%; top: 95.5%;" aria-hidden="true">3</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -68,6 +101,27 @@ The window shows the state of the joystick. Use it to check your keys or a gamep
 | <span class="circle">1</span> | **Joystick**. It moves with the keys and the gamepad. Its button lights when you fire. |
 | <span class="circle">2</span> | **Keys**. The key of each direction and of fire. [Change them](#change-the-keys) in the settings. |
 | <span class="circle">3</span> | **Always on top**. Keep the window above the other windows. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Kempston Joystick**
+in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 462px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/kempston-joystick-terminal.png" alt="Kempston joystick window in the terminal version with a lamp for each direction and the assigned keys">
+  <span class="circle" style="left: 70.45%; top: 29.79%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 97.73%; top: 47.54%;" aria-hidden="true">2</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Joystick**. The lamp of a direction, or of **Fire**, lights while you hold it. |
+| <span class="circle">2</span> | **Keys**. The key of each direction and of fire. [Change them](#change-the-keys) in the settings. |
+
+</div>
+</div>
 
 ## Play with a gamepad on Linux
 
@@ -119,7 +173,16 @@ The settings assign keys of your keyboard to the joystick. The changes take effe
 2. Click the button with a key, then press the new key. The button shows its name.
 3. Click **Save** and open the computer again. The **Kempston Joystick** window shows the new keys.
 
-![Settings of the Kempston joystick with the keys of four directions and fire]({{ site.baseurl }}/assets/zxspectrum/kempston-joystick-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 676px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/kempston-joystick-settings.png" alt="Settings of the Kempston joystick with the keys of four directions and fire">
+  <span class="circle" style="left: 24.88%; top: 51.14%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 51.5%; top: 23.71%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 48.69%; top: 63.15%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 88.71%; top: 95.65%;" aria-hidden="true">4</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -129,19 +192,42 @@ The settings assign keys of your keyboard to the joystick. The changes take effe
 | <span class="circle">3</span> | **Window**. Keep the window above others, and open it with the computer. |
 | <span class="circle">4</span> | **Save**. Save the settings to the computer configuration file. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **Kempston Joystick** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 894px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/kempston-joystick-settings-terminal.png" alt="Settings dialog in the terminal version with Kempston Joystick selected and its settings on the right side">
+  <span class="circle" style="left: 20.23%; top: 68.34%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.34%; top: 42.66%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 81.71%; top: 83.01%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Kempston Joystick** under **Devices**. |
+| <span class="circle">2</span> | **Keys**. The key of each direction and of fire. Choose a button and press another key. |
+| <span class="circle">3</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
+
 ### Configuration file
 
 The same settings are in the `settings` of the device `kempston-joystick` in the computer configuration file. The easiest way
 to find the name of a key is to set it in the dialog:
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`up_key` | `"Up"` | Name of a key | Up
-|`down_key` | `"Down"` | Name of a key | Down
-|`left_key` | `"Left"` | Name of a key | Left
-|`right_key` | `"Right"` | Name of a key | Right
-|`fire_key` | `"Space"` | Name of a key | Fire
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`up_key` | `string` | `"Up"` | Name of a key | Up
+|`down_key` | `string` | `"Down"` | Name of a key | Down
+|`left_key` | `string` | `"Left"` | Name of a key | Left
+|`right_key` | `string` | `"Right"` | Name of a key | Right
+|`fire_key` | `string` | `"Space"` | Name of a key | Fire
 |---
 
 For example, these settings use the letters W, S, A, D, and leave <kbd>Space</kbd> for fire:

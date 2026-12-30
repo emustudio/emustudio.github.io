@@ -27,8 +27,8 @@ Three terms repeat below:
 Use a standard type of emuLib whenever it is enough, because any plugin can then work with yours. When it is not
 enough, define your own interface.
 
-**Standard types** are [MemoryContext][memoryContext]{:target="_blank"}, [CPUContext][cpuContext]{:target="_blank"},
-[DeviceContext][deviceContext]{:target="_blank"}, and [CompilerContext][compilerContext]{:target="_blank"}. The first and
+**Standard types** are [`MemoryContext`][memoryContext]{:target="_blank"}, [`CPUContext`][cpuContext]{:target="_blank"},
+[`DeviceContext`][deviceContext]{:target="_blank"}, and [`CompilerContext`][compilerContext]{:target="_blank"}. The first and
 the third have a type parameter for the data they carry, such as `Byte`.
 
 **Custom types** extend [Context][context]{:target="_blank"} or a standard type. For example, `Context8080` of the 8080

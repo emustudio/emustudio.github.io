@@ -45,7 +45,18 @@ For the full reference of supported control codes, escape sequences, SGR attribu
 
 On the **Emulator** tab, select **VT100 terminal** in **Peripheral devices** and click **Show device...**.
 
-![VT100 terminal window with the CP/M directory on the screen and the status bar below it]({{ site.baseurl }}/assets/altair8800/vt100-terminal.png){: style="max-width: 748px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 1068px">
+  <img src="{{ site.baseurl }}/assets/altair8800/vt100-terminal.png" alt="VT100 terminal window with the CP/M directory on the screen and the status bar below it">
+  <span class="circle" style="left: 80%; top: 12%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 12.8%; top: 94.81%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 91.63%; top: 94.49%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 97.43%; top: 94.7%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 96.03%; top: 86.86%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 97.39%; top: 80.83%;" aria-hidden="true">6</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -56,6 +67,35 @@ On the **Emulator** tab, select **VT100 terminal** in **Peripheral devices** and
 | <span class="circle">4</span> | **End input**. Tell the program that no more input comes. The input stays ended until reset. |
 | <span class="circle">5</span> | **Clear screen**. Erase the screen. The program and the output file do not change. |
 | <span class="circle">6</span> | **Always on top**. Keep the window above the other windows. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **VT100 terminal** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen. <kbd>Down</kbd> or
+<kbd>Shift</kbd>+<kbd>Tab</kbd> moves from the screen to the buttons below it. On a button, <kbd>Esc</kbd> closes the
+window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 759px">
+  <img src="{{ site.baseurl }}/assets/altair8800/vt100-terminal-terminal.png" alt="VT100 window in the terminal version with the CP/M directory on the screen and the status bar below it">
+  <span class="circle" style="left: 34.3%; top: 8.5%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 26%; top: 88.4%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 48.8%; top: 88.4%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 67.2%; top: 86.7%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 81.4%; top: 86.7%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Screen**. Read the output of the Altair and type the input. |
+| <span class="circle">2</span> | **Waiting for input**. The lamp `●` is lit when the program waits for a key. |
+| <span class="circle">3</span> | **ASCII codes**. Send characters by their codes. Separate the codes with spaces, for example `27 0x5B`. |
+| <span class="circle">4</span> | **End input**. Tell the program that no more input comes. The input stays ended until reset. |
+| <span class="circle">5</span> | **Clear screen**. Erase the screen. The program and the output file do not change. |
+
+</div>
+</div>
 
 Click the screen and type when the program waits for input. A key alone does not change the screen. The program must send
 the character back through the [88-SIO board]({{ site.baseurl }}/altair8800/88-sio). For keys that send control codes, see
@@ -280,7 +320,20 @@ print:
 Choose **Emulation → Settings...** and select **VT100 terminal**. The changes take effect when you open the computer next
 time.
 
-![Settings dialog with VT100 terminal selected, showing the input file, output file, screen size, Enter key and window title]({{ site.baseurl }}/assets/altair8800/vt100-terminal-settings.png){: style="max-width: 737px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 680px">
+  <img src="{{ site.baseurl }}/assets/altair8800/vt100-terminal-settings.png" alt="Settings dialog with VT100 terminal selected, showing the input file, output file, screen size, Enter key and window title">
+  <span class="circle" style="left: 21.64%; top: 38.92%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 40.02%; top: 18.62%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 41.42%; top: 28.31%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 40.54%; top: 37.43%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 37.67%; top: 43.67%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 40.91%; top: 50.28%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 44.66%; top: 62.38%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 88.78%; top: 96.09%;" aria-hidden="true">8</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -294,15 +347,48 @@ time.
 | <span class="circle">7</span> | **Window title**. Give the window a name, for example if the computer has more terminals. |
 | <span class="circle">8</span> | **Save**. Save the settings to the computer configuration file. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **VT100 terminal** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 894px">
+  <img src="{{ site.baseurl }}/assets/altair8800/vt100-terminal-settings-terminal.png" alt="Settings dialog in the terminal version with VT100 terminal selected and its settings on the right side">
+  <span class="circle" style="left: 17.21%; top: 17.93%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.34%; top: 24.29%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 25.34%; top: 34.72%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 25.34%; top: 44.91%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 25.34%; top: 52.55%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 33.39%; top: 50%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 25.34%; top: 70.38%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 81.71%; top: 88.2%;" aria-hidden="true">8</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **VT100 terminal** under **Devices**. |
+| <span class="circle">2</span> | **Input file**. Read the input from a file instead of the keyboard. Keep `-` to use the keyboard. |
+| <span class="circle">3</span> | **Output file**. Save a copy of the output to a file. Keep `-` to use only the screen. |
+| <span class="circle">4</span> | **Columns**. Set the number of characters in a row. |
+| <span class="circle">5</span> | **Rows**. Set the number of rows. |
+| <span class="circle">6</span> | **Enter key**. Choose the code that the <kbd>Enter</kbd> key sends. A real VT100 sends `CR`. |
+| <span class="circle">7</span> | **Window title**. Give the window a name, for example if the computer has more terminals. |
+| <span class="circle">8</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
+
 ### Configuration file
 
 The same settings are in the `settings` table of the device in the computer configuration file.
 
-| Setting | Default | Description |
-| --- | --- | --- |
-| `input_file` | `"-"` | Path to a file with the input. `"-"` means the console in automation, otherwise the keyboard. `""` means no input in automation. |
-| `output_file` | `"-"` | Path to a file for a copy of the output. `"-"` means the console in automation, otherwise only the screen. `""` means no output in automation. |
-| `columns` | `80` | Number of character columns. Use a positive integer. |
-| `rows` | `24` | Number of character rows. Use a positive integer. |
-| `enter_key` | `"LF"` | Character that the <kbd>Enter</kbd> key sends: `"LF"` or `"CR"`. |
-| `window_title` | (empty) | Title of the window. If it is empty, the window has the name of the plugin. |
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `input_file` | `string` | `"-"` | Path to a file with the input. `"-"` means the console in automation, otherwise the keyboard. `""` means no input in automation. |
+| `output_file` | `string` | `"-"` | Path to a file for a copy of the output. `"-"` means the console in automation, otherwise only the screen. `""` means no output in automation. |
+| `columns` | `integer` | `80` | Number of character columns. Use a positive integer. |
+| `rows` | `integer` | `24` | Number of character rows. Use a positive integer. |
+| `enter_key` | `string` | `"LF"` | Character that the <kbd>Enter</kbd> key sends: `"LF"` or `"CR"`. |
+| `window_title` | `string` | (empty) | Title of the window. If it is empty, the window has the name of the plugin. |

@@ -28,16 +28,53 @@ control unit and the ALU:
 The status panel is on the right side of the **Emulator** tab. The following image shows the bundled `addition.ssem`
 after two steps:
 
-![SSEM CPU status panel with A equal to -8, CI equal to 2, PI equal to 0000801E, and the next instruction STO 31]({{ site.baseurl }}/assets/ssem/ssem-status-panel.png){: style="max-width: 370px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 376px">
+  <img src="{{ site.baseurl }}/assets/ssem/ssem-status-panel.png" alt="SSEM CPU status panel with A equal to -8, CI equal to 2, PI equal to 0000801E, and the next instruction STO 31">
+  <span class="circle" style="left: 9.08%; top: 14.11%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 57.89%; top: 20.72%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 63.74%; top: 24.03%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 57.49%; top: 33.26%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 41.53%; top: 55.37%;" aria-hidden="true">5</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
 |:--:|:--|
 | <span class="circle">1</span> | **A**. The accumulator as a signed decimal number. |
-| <span class="circle">2</span> | **A (hex)**. The same accumulator in hexadecimal. |
-| <span class="circle">3</span> | **CI**. The control instruction: the store line of the last executed instruction. |
+| <span class="circle">2</span> | **A (hex)** and **A (bin)**. The same accumulator in hexadecimal and in binary. |
+| <span class="circle">3</span> | **CI**. The control instruction: the store line of the last executed instruction, in decimal and in binary. |
 | <span class="circle">4</span> | **PI**. The present instruction: the word that the CPU fetched from line **CI**, in hexadecimal. |
 | <span class="circle">5</span> | **Run control**. Read the run state, set the CPU frequency, and compare it with the measured runtime frequency. **Next** shows the instruction that the next step executes. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), the same values are in the
+**CPU** section at the right side of the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 399px">
+  <img src="{{ site.baseurl }}/assets/ssem/ssem-status-panel-terminal.png" alt="CPU section of the terminal version with A equal to -8, CI equal to 2, PI equal to 0x0000801E, and the next instruction STO 31">
+  <span class="circle" style="left: 38.1%; top: 23.4%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 56.2%; top: 30.3%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 44.9%; top: 50%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 56.2%; top: 56.8%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 56.2%; top: 70.5%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **A**. The accumulator as a signed decimal number. |
+| <span class="circle">2</span> | **A (hex)** and **A (bin)**. The same accumulator in hexadecimal and in binary. |
+| <span class="circle">3</span> | **CI**. The control instruction: the store line of the last executed instruction, in decimal and in binary. |
+| <span class="circle">4</span> | **PI**. The present instruction: the word that the CPU fetched from line **CI**, in hexadecimal. |
+| <span class="circle">5</span> | **CPU**. Read the run state and the measured frequency. **Next** shows the instruction that the next step executes. |
+
+</div>
+</div>
 
 The CPU increments **CI** before it fetches an instruction, so the next instruction is on line **CI** + 1. After line 31,
 the CPU continues at line 0. In the image, **CI** is 2 and **Next** shows the instruction on line 3.
@@ -84,12 +121,13 @@ Use these symbols in [watches and breakpoint conditions]({{ site.baseurl }}/appl
 
 ## Configuration
 
-The CPU has one setting. Change it in **CPU frequency** in the status panel, where you can also enter `unlimited`, or in
-the `[CPU.settings]` table of the computer configuration file.
+The CPU has two settings in the `[CPU.settings]` table of the computer configuration file. You can also change the
+frequency in **CPU frequency** in the status panel, where you can enter `unlimited`.
 
-| Setting | Default | Description |
-| --- | --- | --- |
-| `frequency_khz` | `2.8` | CPU frequency in kHz. Use a positive number, or `inf` for an unlimited frequency. |
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `frequency_khz` | `float` | `2.8` | CPU frequency in kHz. Use a positive number, or `inf` for an unlimited frequency. |
+| `output_file` | `string` | `"ssem.out"` | Path to a text file with the accumulator, `CI`, and the store after the program ends. Used only in [automation]({{ site.baseurl }}/ssem/automation#read-the-result). An existing file is overwritten, and `""` means no file. |
 
 {: .tip}
 Increase the frequency to finish long calculations sooner. Animations and timers, such as `noodle-timer.ssem`, depend on

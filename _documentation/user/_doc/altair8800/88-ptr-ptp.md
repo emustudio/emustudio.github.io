@@ -43,7 +43,20 @@ program the device, and how to configure it.
 In **Emulator → Peripheral devices**, select **Altair PTR/PTP** and choose **Show device...**. The left side lists the
 tapes in a directory. The right side controls the reader and the punch.
 
-![Paper tape window with a list of tapes, the reader with a loaded tape and the punch with an empty tape]({{ site.baseurl }}/assets/altair8800/88-ptr-ptp-gui.png){: style="max-width: 727px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 700px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-ptr-ptp-gui.png" alt="Paper tape window with a list of tapes, the reader with a loaded tape and the punch with an empty tape">
+  <span class="circle" style="left: 21.74%; top: 13.38%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 17.74%; top: 32.73%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 39.45%; top: 89.55%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 65.17%; top: 14.59%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 64.88%; top: 22.73%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 60.88%; top: 48.18%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 66.1%; top: 56.06%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 96.95%; top: 13.98%;" aria-hidden="true">8</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -56,6 +69,37 @@ tapes in a directory. The right side controls the reader and the punch.
 | <span class="circle">6</span> | **Punch toolbar**. Put a new tape in the punch, or eject it. |
 | <span class="circle">7</span> | **Tape in the punch**. Read the file name and how many bytes the program has punched. |
 | <span class="circle">8</span> | **Always on top**. Keep the window above the other windows. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Altair PTR/PTP** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 723px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-ptr-ptp-terminal.png" alt="Paper tape window in the terminal version with a list of tapes, the reader with a loaded tape, and the punch with an empty tape">
+  <span class="circle" style="left: 31%; top: 19.6%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 18.6%; top: 39%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 37.5%; top: 68.3%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 92.3%; top: 19.6%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 71.2%; top: 27%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 79.9%; top: 57.3%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 82.4%; top: 62.8%;" aria-hidden="true">7</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Tape directory**. Choose **Browse...** to list another directory. emuStudio remembers it. |
+| <span class="circle">2</span> | **Available tapes**. Select a tape with the arrow keys, or press <kbd>Enter</kbd> to put it in the reader. |
+| <span class="circle">3</span> | **Load to reader and Refresh**. Put the selected tape in the reader, or read the directory again. |
+| <span class="circle">4</span> | **Reader buttons**. Load a tape from any directory, rewind the tape, or eject it. |
+| <span class="circle">5</span> | **Tape in the reader**. Read the file name and how many bytes the program has read. |
+| <span class="circle">6</span> | **Punch buttons**. Put a new tape in the punch, or eject it. |
+| <span class="circle">7</span> | **Tape in the punch**. Read the file name and how many bytes the program has punched. |
+
+</div>
+</div>
 
 ### Load a tape
 
@@ -146,7 +190,19 @@ explains how CP/M programs use them to transfer files.
 To change the CPU ports, choose **Emulation → Settings...** and select **Altair PTR/PTP**. The changes take effect when
 you open the computer next time.
 
-![Settings dialog with Altair PTR/PTP selected, showing the tapes, the tape directory and CPU ports]({{ site.baseurl }}/assets/altair8800/88-ptr-ptp-settings.png){: style="max-width: 737px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 680px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-ptr-ptp-settings.png" alt="Settings dialog with Altair PTR/PTP selected, showing the tapes, the tape directory and CPU ports">
+  <span class="circle" style="left: 21.64%; top: 48.32%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 48.19%; top: 19.72%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 47.89%; top: 29.98%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 49.44%; top: 40.24%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 52.45%; top: 54.24%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 51.57%; top: 59.57%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 88.78%; top: 95.86%;" aria-hidden="true">7</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -159,6 +215,37 @@ you open the computer next time.
 | <span class="circle">6</span> | **CPU port of the data**. Enter the port number. |
 | <span class="circle">7</span> | **Save**. Save the settings to the computer configuration file. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **Altair PTR/PTP** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 831px">
+  <img src="{{ site.baseurl }}/assets/altair8800/88-ptr-ptp-settings-terminal.png" alt="Settings dialog in the terminal version with Altair PTR/PTP selected and its settings on the right side">
+  <span class="circle" style="left: 18.43%; top: 50%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.09%; top: 25.4%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 25.09%; top: 36.58%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 25.09%; top: 47.32%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 26.17%; top: 63.42%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 29.42%; top: 74.15%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 80.32%; top: 87.57%;" aria-hidden="true">7</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Altair PTR/PTP** under **Devices**. |
+| <span class="circle">2</span> | **Tape in the reader**. Choose the tape for [automation](#use-tapes-in-automation). |
+| <span class="circle">3</span> | **Tape in the punch**. Choose the file that automation creates. |
+| <span class="circle">4</span> | **Directory with tapes**. Choose the directory that the device window lists. |
+| <span class="circle">5</span> | **CPU port of the status**. Enter the port number, for example `0x12`. |
+| <span class="circle">6</span> | **CPU port of the data**. Enter the port number. |
+| <span class="circle">7</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
+
 Keep the default ports for software that uses the SIMH layout.
 
 ### Configuration file
@@ -166,13 +253,13 @@ Keep the default ports for software that uses the SIMH layout.
 The same settings are in the `settings` table of the device in the computer configuration file.
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`status_port` | `0x12` | 0–255 | CPU port of the status
-|`data_port` | `0x13` | 0–255, other than the status port | CPU port of the data
-|`input_file` | (empty) | Path to a file | Tape in the reader. Automation only.
-|`output_file` | (empty) | Path to a file | Tape in the punch. Automation only. An existing file is overwritten.
-|`tape_directory` | (empty) | Path to a directory | Directory that the device window lists. A relative path starts in the `media` directory of emuStudio.
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`status_port` | `integer` | `0x12` | 0–255 | CPU port of the status
+|`data_port` | `integer` | `0x13` | 0–255, other than the status port | CPU port of the data
+|`input_file` | `string` | (empty) | Path to a file | Tape in the reader. Automation only.
+|`output_file` | `string` | (empty) | Path to a file | Tape in the punch. Automation only. An existing file is overwritten.
+|`tape_directory` | `string` | (empty) | Path to a directory | Directory that the device window lists. A relative path starts in the `media` directory of emuStudio.
 |---
 
 ### Use tapes in automation

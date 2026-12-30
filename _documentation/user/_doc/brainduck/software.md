@@ -34,7 +34,41 @@ run one of them. For programs from other sources, first check the
 
 The bundled greeting prints a line to the VT100 terminal.
 
-![VT100 terminal displaying Hello, World!]({{ site.baseurl }}/assets/brainduck/hello-world.png){: style="max-width: 500px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 1068px">
+  <img src="{{ site.baseurl }}/assets/brainduck/hello-world.png" alt="VT100 terminal displaying Hello, World!">
+  <span class="circle" style="left: 26%; top: 6%;" aria-hidden="true">1</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Output of the program**. The greeting is on the first row of the screen. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **VT100 terminal** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen.
+
+The window needs a terminal of at least 133 × 54 characters, because the bundled computer has a screen of 130 columns
+and 50 rows. For a smaller terminal, [change the size of the screen]({{ site.baseurl
+}}/brainduck/terminal#configuration-file), as in the following image.
+
+<figure class="guide-screenshot" style="--screenshot-width: 759px">
+  <img src="{{ site.baseurl }}/assets/brainduck/hello-world-terminal.png" alt="VT100 window in the terminal version displaying Hello, World!">
+  <span class="circle" style="left: 18.9%; top: 5.9%;" aria-hidden="true">1</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Output of the program**. The greeting is on the first row of the screen. |
+
+</div>
+</div>
 
 Compile the source, then load it into memory. The program writes to the terminal and needs no input.
 

@@ -33,7 +33,17 @@ These references describe the memory maps of the Spectrum models:
 To open the window, click **Show operating memory** in the toolbar of the **Emulator** tab. The screenshot shows a Spectrum
 128K with the system variables of BASIC at `5C00h` in bank 1.
 
-![Memory window with bank 1 of the Spectrum 128K, the toolbar, the Find row, the table, the page and bank, and the selected value]({{ site.baseurl }}/assets/zxspectrum/byte-mem.png){: style="max-width: 798px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 798px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/byte-mem.png" alt="Memory window with bank 1 of the Spectrum 128K, the toolbar, the Find row, the table, the page and bank, and the selected value">
+  <span class="circle" style="left: 41.2%; top: 3.95%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 24.66%; top: 9.01%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 60%; top: 72.3%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 63.57%; top: 77.09%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 88.63%; top: 90.84%;" aria-hidden="true">5</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -43,6 +53,31 @@ To open the window, click **Show operating memory** in the toolbar of the **Emul
 | <span class="circle">3</span> | **Table**. One page of 256 bytes. The row and the column together give the address. |
 | <span class="circle">4</span> | **Memory control**. Choose the page and the bank to show. This does not change the paging of the Spectrum. |
 | <span class="circle">5</span> | **Selected value**. The address, value, and character of the selected cell, and its label from the compiled program. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Byte memory** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 849px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/byte-mem-terminal.png" alt="Memory window in the terminal version with bank 1 of the Spectrum 128K, the buttons, the table, the page and bank, and the selected value">
+  <span class="circle" style="left: 28.8%; top: 10.3%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 53%; top: 16.9%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 73.3%; top: 66.9%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 85%; top: 80%;" aria-hidden="true">4</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Buttons**. Load and save images, go to an address, find data, show characters, erase the memory, and set up ROM. A line at the bottom describes the button and its key. |
+| <span class="circle">2</span> | **Table**. One page of 256 bytes. The first row holds the low digits of the addresses. The rows have no labels: each one starts 16 bytes after the previous one. Scroll with the arrow keys and press <kbd>Enter</kbd> to change a value. |
+| <span class="circle">3</span> | **Memory control**. Choose the page and the bank to show. This does not change the paging of the Spectrum. |
+| <span class="circle">4</span> | **Selected value**. The address, value, and character of the selected cell, and its label from the compiled program. |
+
+</div>
+</div>
 
 The [Altair page]({{ site.baseurl }}/altair8800/byte-mem#byte-memory-window) describes each toolbar button and the colors of the cells. On
 the Spectrum, note two differences:
@@ -127,7 +162,20 @@ at the address of your program.
 To change the settings, choose **Emulation → Settings...** and select **Byte memory**. The changes take effect when you open
 the computer next time. The bundled computers have the right size and banks, so usually you add only images.
 
-![Settings of the byte memory of the Spectrum 128K, with the size, two banks, the common boundary, and lists of images]({{ site.baseurl }}/assets/zxspectrum/byte-mem-settings.png){: style="max-width: 764px; width: 100%; height: auto;" }
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 676px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/byte-mem-settings.png" alt="Settings of the byte memory of the Spectrum 128K, with the size, two banks, the common boundary, and lists of images">
+  <span class="circle" style="left: 20.14%; top: 17.22%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 35.75%; top: 10.74%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 48.69%; top: 22.72%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 49.8%; top: 26.3%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 43.37%; top: 41.6%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 57.79%; top: 56.67%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 48.1%; top: 73.95%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 88.71%; top: 97.41%;" aria-hidden="true">8</span>
+</figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
@@ -140,6 +188,44 @@ the computer next time. The bundled computers have the right size and banks, so 
 | <span class="circle">6</span> | **Addresses of binary images**. The address of each image, in the same order. |
 | <span class="circle">7</span> | **Banks of images**. The memory bank of each image, in the same order. |
 | <span class="circle">8</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **Byte memory** in the list. Two pictures show the settings, because they
+need scrolling.
+
+<figure class="guide-screenshot" style="--screenshot-width: 903px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/byte-mem-settings-terminal.png" alt="Settings dialog in the terminal version with Byte memory selected and its settings on the right side">
+  <span class="circle" style="left: 15.06%; top: 23.14%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 26.08%; top: 12.24%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 26.08%; top: 42.73%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 26.08%; top: 57.27%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 26.08%; top: 76.66%;" aria-hidden="true">5</span>
+</figure>
+
+<figure class="guide-screenshot" style="--screenshot-width: 903px">
+  <img src="{{ site.baseurl }}/assets/zxspectrum/byte-mem-settings-terminal-2.png" alt="Settings dialog in the terminal version with Byte memory selected, scrolled down to the next settings">
+  <span class="circle" style="left: 25.08%; top: 12.24%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 26.08%; top: 33.04%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 81.89%; top: 88.78%;" aria-hidden="true">8</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **Byte memory** under **Memory**. |
+| <span class="circle">2</span> | **Common boundary**. The first address shared by all banks. The value `0x10000` is the end of the memory, so the banks share nothing. |
+| <span class="circle">3</span> | **Image files**. Files loaded when the computer opens. |
+| <span class="circle">4</span> | **Addresses of binary images**. The address of each image, in the same order. |
+| <span class="circle">5</span> | **Banks of images**. The memory bank of each image, in the same order. |
+| <span class="circle">6</span> | **Size**. Keep `64K`. |
+| <span class="circle">7</span> | **Number of banks**. See the table below. |
+| <span class="circle">8</span> | **Save**. Save the settings to the computer configuration file. |
+
+</div>
+</div>
 
 The section **ROM** is below the images. Leave it empty, because the bus provides the ROM.
 
@@ -160,16 +246,16 @@ The size is always 64 KiB, also for the 16K. The bus knows how much RAM the mode
 The same settings are in the `settings` table of the memory in the computer configuration file:
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`size` | `"64K"` | `"1"` to `"16M"` | Size of the memory in bytes, for example `"64K"`
-|`banks` | `1` | 1–256 | Number of banks
-|`common_boundary` | `0` | 0 to the memory size | First address shared by all banks
-|`images` | `[]` | List of file paths | Images loaded at start. Relative paths start in `media/`.
-|`image_addresses` | `[]` | List of addresses | Addresses of binary images, in the order of `images`
-|`image_banks` | `[]` | List of bank numbers | Banks of the images, in the order of `images`
-|`rom_starts` | `[]` | List of addresses | First addresses of ROM. Leave empty on the Spectrum.
-|`rom_ends` | `[]` | List of addresses | Last addresses of ROM. Leave empty on the Spectrum.
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`size` | `string` | `"64K"` | `"1"` to `"16M"` | Size of the memory in bytes, for example `"64K"`
+|`banks` | `integer` | `1` | 1–256 | Number of banks
+|`common_boundary` | `integer` | `0` | 0 to the memory size | First address shared by all banks
+|`images` | list of `string` | `[]` | List of file paths | Images loaded at start. Relative paths start in `media/`.
+|`image_addresses` | list of `integer` | `[]` | List of addresses | Addresses of binary images, in the order of `images`
+|`image_banks` | list of `integer` | `[]` | List of bank numbers | Banks of the images, in the order of `images`
+|`rom_starts` | list of `integer` | `[]` | List of addresses | First addresses of ROM. Leave empty on the Spectrum.
+|`rom_ends` | list of `integer` | `[]` | List of addresses | Last addresses of ROM. Leave empty on the Spectrum.
 |---
 
 For example, the following settings are for a 128K model. They load an image to the RAM bank 7:

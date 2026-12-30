@@ -94,21 +94,32 @@
     | 1 | Attach image |
   contains: ComputerDocs.SettingsCallouts
 
-- name: checks the BrainDuck software page through the project configuration
+- name: requires the software introduction and download sources
+  rule: SoftwareIntro.yml
   input: |
     # Example code
 
     Run a bundled program in BrainDuck.
+  contains: ComputerDocs.SoftwareIntro
 
+- name: requires the software comboboxes
+  rule: SoftwarePickers.yml
+  input: |
+    # Example code
+
+    Run a bundled program in BrainDuck.
+  contains: ComputerDocs.SoftwarePickers
+
+- name: requires a picture and numbered steps in a recipe
+  rule: SoftwareRecipe.yml
+  input: |
     ## How to run Hello World in BrainDuck
 
     Compile the program and run it.
-  contains:
-    - ComputerDocs.SoftwareIntro
-    - ComputerDocs.SoftwarePickers
-    - ComputerDocs.SoftwareRecipe
+  contains: ComputerDocs.SoftwareRecipe
 
-- name: requires a recipe heading on the BrainDuck software page
+- name: requires a recipe heading on a software page
+  rule: SoftwareRecipeHeading.yml
   input: |
     # Example code
 

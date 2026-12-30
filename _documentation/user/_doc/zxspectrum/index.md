@@ -177,7 +177,7 @@ This walkthrough starts the 48K Issue 3 and prints a greeting from BASIC. It tak
 The display shows `HELLO` and the report `0 OK, 0:1`. The computer works, and you can load tapes next.
 
 {: .tip }
-If you do not know where a symbol or a BASIC command is, click **Clickable keys** in the toolbar of the display. It
+If you do not know where a symbol or a BASIC command is, click **Keyboard** in the toolbar of the display. It
 shows the Spectrum keyboard, and you can press its keys with the mouse.
 
 ## Find your way around this guide

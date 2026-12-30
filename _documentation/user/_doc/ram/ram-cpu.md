@@ -42,12 +42,16 @@ not matter.
 The status panel is on the right side of the **Emulator** tab. The following image shows the factorial example, paused
 before the instruction at address 8.
 
-<figure class="guide-screenshot" style="--screenshot-width: 370px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 376px">
   <img src="{{ site.baseurl }}/assets/ram/ram-cpu-status.png" alt="RAM CPU status panel with R0 equal to 7, IP equal to 8, the breakpoint state, and the next instruction sub =1">
-  <span class="circle" style="left: 40%; top: 23%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 89%; top: 23%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 46%; top: 57%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 40%; top: 81%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 16.53%; top: 17.08%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 56.69%; top: 17.08%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 26.64%; top: 32.08%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 41.53%; top: 69.5%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 30.89%; top: 87.75%;" aria-hidden="true">5</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -55,8 +59,36 @@ before the instruction at address 8.
 |:--:|:--|
 | <span class="circle">1</span> | **R0**. The accumulator. The field is empty until the program stores a value there. |
 | <span class="circle">2</span> | **IP**. The instruction pointer: the address of the next instruction in program memory. |
-| <span class="circle">3</span> | **Run state**. **breakpoint** means that the CPU is paused and you can step or run. **stopped** means that the program ended; reset the CPU to run it again. |
-| <span class="circle">4</span> | **Next**. The instruction at the address in **IP**. |
+| <span class="circle">3</span> | **Input / output**. The next symbol on the input tape, and the last one on the output tape. |
+| <span class="circle">4</span> | **Run state**. **breakpoint** means that the CPU is paused and you can step or run. **stopped** means that the program ended; reset the CPU to run it again. |
+| <span class="circle">5</span> | **Next**. The instruction at the address in **IP**. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), the same values are in the
+**CPU** section at the right side of the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 399px">
+  <img src="{{ site.baseurl }}/assets/ram/ram-cpu-status-terminal.png" alt="CPU section of the terminal version with R0 equal to 7, IP equal to 8, the breakpoint state, and the next instruction sub =1">
+  <span class="circle" style="left: 45.5%; top: 27.1%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 48.9%; top: 35%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 33.6%; top: 57.9%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 65.8%; top: 73.8%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 56.8%; top: 85.6%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **R0**. The accumulator. |
+| <span class="circle">2</span> | **IP**. The instruction pointer: the address of the next instruction in program memory. |
+| <span class="circle">3</span> | **Next input** and **Last output**. The symbol that the next `READ` takes, and the symbol that the last `WRITE` printed. |
+| <span class="circle">4</span> | **State**. **breakpoint** means that the CPU is paused and you can step or run. **stopped** means that the program ended. |
+| <span class="circle">5</span> | **Next**. The instruction at the address in **IP**. |
+
+</div>
+</div>
 
 ### Watch other registers
 

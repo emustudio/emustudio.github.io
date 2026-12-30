@@ -8,7 +8,10 @@
 
 {{ recipe.introduction }}
 
-{% if recipe.screenshot %}
+{% if recipe.terminal %}
+{% assign screenshot = '/assets/zxspectrum/' | append: recipe.screenshot -%}
+{% include software-tabs.html assets='/assets/zxspectrum/' src=screenshot alt=recipe.alt width=recipe.window_width marks=recipe.marks terminal=recipe.terminal %}
+{% elsif recipe.screenshot %}
 <img src="{{ site.baseurl }}/assets/zxspectrum/{{ recipe.screenshot }}" alt="{{ recipe.alt | escape }}" width="{{ recipe.window_width | default: 640 }}" loading="lazy" style="max-width: 100%; height: auto;{% unless recipe.window_width %} image-rendering: pixelated;{% endunless %}">
 {% endif %}
 

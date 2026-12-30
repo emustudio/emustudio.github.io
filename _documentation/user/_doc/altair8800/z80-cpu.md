@@ -41,14 +41,17 @@ it the full 16-bit address. Reading a port with no attached device returns `FFh`
 
 The status panel is in the **Emulator** tab, to the right of the debugger. It shows values only when the CPU does not run.
 
-<figure class="guide-screenshot" style="--screenshot-width: 370px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 376px">
   <img src="{{ site.baseurl }}/assets/altair8800/z80-status.png" alt="Z80 status panel with the main registers, special registers, flags, interrupts, and run control">
-  <span class="circle" style="left: 82%; top: 6.3%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 93%; top: 20%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 82%; top: 45%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 93%; top: 56.5%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 50%; top: 63.6%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 82%; top: 78.5%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 62.15%; top: 7.44%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 74.51%; top: 17.64%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 32.49%; top: 32.36%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 15.47%; top: 51.27%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 21.32%; top: 65.01%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 27.7%; top: 74.85%;" aria-hidden="true">6</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -60,6 +63,35 @@ The status panel is in the **Emulator** tab, to the right of the debugger. It sh
 | <span class="circle">4</span> | **Flags**. Sign, zero, half carry, parity or overflow, subtract, and carry. |
 | <span class="circle">5</span> | **Interrupts**. The flip-flops `IFF1` and `IFF2`, and the interrupt mode `IM`. |
 | <span class="circle">6</span> | **Run control**. The state of the CPU, the frequency, and the next instruction. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), the registers are in the
+**CPU** section at the right side. Move there with <kbd>Tab</kbd> and scroll with the arrow keys.
+
+<figure class="guide-screenshot" style="--screenshot-width: 399px">
+  <img src="{{ site.baseurl }}/assets/altair8800/z80-status-terminal.png" alt="CPU section of the terminal version with the main, alternate, and special registers, flags, interrupts, and state of the Z80">
+  <span class="circle" style="left: 26.9%; top: 4.5%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 49.4%; top: 29%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 44.9%; top: 52.8%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 17.8%; top: 69.6%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 29.1%; top: 82.6%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 13.3%; top: 90.1%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Registers**. The 8-bit registers and their pairs in hexadecimal. |
+| <span class="circle">2</span> | **Alternate registers**. They follow the main registers, so there are no tabs. |
+| <span class="circle">3</span> | **Special registers**. `PC`, `SP`, `IX`, `IY`, `I`, and `R`. The rows `(SP)` and `(HL)` show the memory at the addresses in `SP` and `HL`. |
+| <span class="circle">4</span> | **Flags**. Sign, zero, half carry, parity or overflow, subtract, and carry. |
+| <span class="circle">5</span> | **Interrupts**. The flip-flops `IFF1` and `IFF2`, and the interrupt mode `IM`. |
+| <span class="circle">6</span> | **CPU**. The state of the CPU, the measured frequency, and the next instruction. |
+
+</div>
+</div>
 
 ### Change the CPU frequency {#change-the-frequency}
 
@@ -161,9 +193,9 @@ you open the computer next time.
 The CPU has one setting. It is in the `settings` table of the CPU in the computer configuration file:
 
 |---
-|Name | Default value | Valid values | Description
-|-|-|-|-
-|`frequency_khz` | `4000` | > 0 | CPU frequency in kHz
+|Name | Type | Default value | Valid values | Description
+|-|:-----|-|-|-
+|`frequency_khz` | `float` | `4000` | > 0 | CPU frequency in kHz
 |---
 
 For example, the following settings run the CPU at 2.5 MHz:

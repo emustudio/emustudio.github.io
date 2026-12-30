@@ -57,7 +57,45 @@ Select a category and a program to see what it is and how to start it.
 
 Digital Research’s CP/M 2.2 gave 8-bit computers a common set of disk commands and a home for applications such as WordStar and Ladder. A drive letter selects the disk, and numbered user areas divide the files on that disk into groups. At `A>`, enter `DIR` to list files or type a program name to start it.
 
-![CP/M 2.2 listing files in emuStudio]({{ site.baseurl }}/assets/altair8800/software-cpm22.png){: width="512" loading="lazy"}
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 1044px">
+  <img src="{{ site.baseurl }}/assets/altair8800/software-cpm22.png" alt="CP/M 2.2 listing files in emuStudio">
+  <span class="circle" style="left: 41%; top: 28.5%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 41%; top: 41%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 13.06%; top: 97.25%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Command**. `DIR` lists the files of the disk in drive A. |
+| <span class="circle">2</span> | **Prompt**. CP/M waits for the next command. |
+| <span class="circle">3</span> | **Waiting for input**. The lamp is lit when the program waits for a key. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **LSI ADM-3A terminal**
+in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen.
+
+<figure class="guide-screenshot" style="--screenshot-width: 759px">
+  <img src="{{ site.baseurl }}/assets/altair8800/adm3a-terminal.png" alt="CP/M 2.2 listing files in the ADM-3A window of the terminal version">
+  <span class="circle" style="left: 9.4%; top: 15%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 5.8%; top: 29.8%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 26%; top: 85.4%;" aria-hidden="true">3</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Command**. `DIR` lists the files of the disk in drive A. |
+| <span class="circle">2</span> | **Prompt**. CP/M waits for the next command. |
+| <span class="circle">3</span> | **Waiting for input**. The lamp `●` is lit when the program waits for a key. |
+
+</div>
+</div>
 
 emuStudio includes this system. The disk is already mounted in both Altair computers, and the boot ROM is in the memory.
 

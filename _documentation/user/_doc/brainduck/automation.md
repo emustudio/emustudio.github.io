@@ -125,7 +125,7 @@ BrainDuck programs normally use the default values. The target of `--set` is `me
 
 | Setting | Default | Purpose and accepted values |
 | --- | --- | --- |
-| `size_kb` | `64` | Size of the memory in kilobytes, `64` or `1024`. |
+| `size` | `"64K"` | Memory size in bytes: a number from 1 to 16M with an optional suffix `K` or `M`, for example `"48K"`, `"1M"`, or `"0x4000"`. |
 | `banks` | `1` | Number of banks, 1–256. |
 | `common_boundary` | `0` | First address shared by all banks. |
 | `images` | empty | List of files to load at start. Relative paths start in `media/`. |
@@ -145,5 +145,6 @@ The target of `--set` is `device:VT100-terminal`.
 | `columns` | `80` | Number of columns. The bundled computer sets `130`. |
 | `rows` | `24` | Number of rows. The bundled computer sets `50`. |
 | `enter_key` | `"LF"` | Character that the <kbd>Enter</kbd> key sends: `"LF"` or `"CR"`. It does not change bytes from a file or the console. |
+| `window_title` | (empty) | Title of the window. It has no effect without windows. |
 
 The columns and rows do not change the console output, which contains the bytes exactly as the program writes them.

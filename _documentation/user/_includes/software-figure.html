@@ -1,0 +1,13 @@
+<figure class="guide-screenshot" style="--screenshot-width: {{ include.width }}px">
+  <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy">
+{%- for mark in include.marks %}
+  <span class="circle" style="left: {{ mark.left }}%; top: {{ mark.top }}%;" aria-hidden="true">{{ forloop.index }}</span>
+{%- endfor %}
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+{%- for mark in include.marks %}
+| <span class="circle">{{ forloop.index }}</span> | {{ mark.text }} |
+{%- endfor %}

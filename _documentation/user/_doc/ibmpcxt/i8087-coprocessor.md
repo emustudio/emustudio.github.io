@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Intel 8087 coprocessor
-description: "Enable the Intel 8087, check it at boot, run an 8087 program, decode the 8087 status window, and look up supported instructions and manuals."
+description: "Add or remove the Intel 8087, check it at boot, run an 8087 program, decode the 8087 status window, and look up supported instructions and manuals."
 nav_order: 5.5
 parent: IBM PC/XT (5160)
 permalink: /ibmpcxt/i8087-coprocessor
@@ -13,7 +13,7 @@ permalink: /ibmpcxt/i8087-coprocessor
 
 The `i8087-coprocessor` plugin adds the Intel 8087 numeric data processor to the 8088. The 8087 computes with 80-bit
 floating-point values and converts between real numbers, binary integers, and packed decimal integers. The IBM PC/XT
-preset contains the 8087 but leaves it disabled, so [enable it](#enable-the-8087) before you run 8087 software.
+preset contains the 8087, so you can run 8087 software without any setup.
 
 ![Intel C8087 math coprocessor]({{ site.baseurl }}/assets/ibmpcxt/intel-8087.jpg)
 
@@ -29,30 +29,48 @@ The plugin:
   8088 as a non-maskable interrupt (NMI).
 - **Shows its state.** The **Intel 8087** window shows the control, status, and tag words and the register stack.
 
-## Enable the 8087
+## Add or remove the 8087
 
-The 8087 is an optional chip, just as on a physical PC/XT. Install it in the settings:
+The 8087 is an optional chip, just as on a physical PC/XT. It is installed when its plugin is in the computer, and there
+is no setting to turn it off. To get a PC/XT without the 8087, remove the plugin:
 
-1. Open **IBM PC/XT (5160)** and choose **Emulation → Settings...**.
-2. Select **Intel 8087** under **Devices**.
-3. Select **The coprocessor is installed** and click **Save**.
-4. Open the computer again. The 8087 is ready, and its [window](#read-the-8087-status-window) shows the registers. When
-   the 8087 is disabled, the window is grayed out and reads **Not installed (see the settings)**.
+1. Open the [Schema Editor]({{ site.baseurl }}/application/computer-schema#open-the-schema-editor) with
+   **IBM PC/XT (5160)**.
+2. Select the box **i8087-coprocessor** and press <kbd>Delete</kbd>. Its connection disappears too.
+3. Click **Save & Close** and open the computer. **Intel 8087** is no longer under **Peripheral devices**, and the BIOS
+   lists **FPU [ None ]**.
+
+To install the 8087 again, place **i8087-coprocessor** on the canvas, then draw a connection from the motherboard,
+**ibm-xt-board**, to it.
 
 {: .warning }
 > Without the 8087, a program with 8087 instructions runs without an error message. `esc` does nothing and `wait`
 > continues at once, so the results are wrong, usually zero.
 
-See [Configuration](#configuration) for the settings window.
-
 ## Check the 8087 at boot
 
 The bundled BIOS, GLaBIOS, looks for the 8087 during the power-on self-test (POST). Select **PC display** under **Peripheral devices**, and click **Show device...**. Then click **Reset emulation** and
-**Run emulation**. The POST screen lists **FPU [ 8087 ]**. When the 8087 is disabled, it lists **FPU [ None ]**.
+**Run emulation**. The POST screen lists **FPU [ 8087 ]**. Without the 8087, it lists **FPU [ None ]**.
 
-<figure class="guide-screenshot" style="--screenshot-width: 680px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 1239px">
   <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-video-mda-post.png" alt="GLaBIOS POST screen on the MDA display listing CPU 8088, Video Mono, and FPU 8087">
 </figure>
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **PC display** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>F12</kbd> returns to the main screen.
+
+<figure class="guide-screenshot" style="--screenshot-width: 759px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-video-mda-post-terminal.png" alt="GLaBIOS start-up screen on the MDA display in the terminal version with FPU 8087">
+</figure>
+
+</div>
+</div>
 
 The motherboard also reports the 8087 to software through switch 2 of SW1. With 640 KiB of memory and the default CGA
 display, SW1 reads `EFh` with the 8087 and `EDh` without it. With MDA, as in the screenshot, it reads `FFh` or `FDh`. See
@@ -61,7 +79,7 @@ display, SW1 reads `EFh` with the 8087 and `EDh` without it. With MDA, as in the
 ## Run an 8087 program
 
 The demo program from the `as-8086` guide resets the 8087 and pushes three constants. It calls neither the BIOS nor
-DOS. [Enable the 8087](#enable-the-8087) before you run it:
+DOS:
 
 ```asm
 ; Push three 8087 constants onto the stack
@@ -126,17 +144,20 @@ The **Intel 8087** window shows the coprocessor registers and refreshes every 15
 **Intel 8087** under **Peripheral devices** and click **Show device...**. The screenshot shows the result of the demo
 program:
 
-<figure class="guide-screenshot" style="--screenshot-width: 682px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 624px">
   <img src="{{ site.baseurl }}/assets/ibmpcxt/i8087-status.png" alt="Intel 8087 window. The stack holds pi in ST(0), log2 10 in ST(1), and 1 in ST(2), each in decimal and hexadecimal. ST(3) to ST(7) are empty. Below, all six exceptions are masked and their lamps are off. Control 0x03FF: precision 64 bits, rounding to nearest, projective infinity, interrupts masked. Status 0x2800: condition codes 0, Top 5, Tags 0x03FF, Busy and Interrupt lamps off.">
-  <span class="circle" style="left: 22%; top: 5.1%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 63.8%; top: 5.1%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 82.1%; top: 5.1%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 16.1%; top: 66%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 61%; top: 66%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 93%; top: 66%;" aria-hidden="true">6</span>
-  <span class="circle" style="left: 87.2%; top: 76%;" aria-hidden="true">7</span>
-  <span class="circle" style="left: 93%; top: 81%;" aria-hidden="true">8</span>
-  <span class="circle" style="left: 78.8%; top: 86%;" aria-hidden="true">9</span>
+  <span class="circle" style="left: 20.38%; top: 4.59%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 73.99%; top: 9.55%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 82.24%; top: 9.14%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 14.45%; top: 62.94%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 60.6%; top: 62.53%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 93.3%; top: 62.53%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 86.89%; top: 71.64%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 93.3%; top: 76.19%;" aria-hidden="true">8</span>
+  <span class="circle" style="left: 81.2%; top: 85.61%;" aria-hidden="true">9</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -151,6 +172,42 @@ program:
 | <span class="circle">7</span> | **Top**. The physical register that holds `ST(0)`, here 5. |
 | <span class="circle">8</span> | **Tags**. The tag word `03FFh` with two bits per physical register. See [the tag word](#match-the-tag-word-to-the-stack). |
 | <span class="circle">9</span> | **Busy** and **Interrupt**. **Busy** is lit while the 8087 runs an instruction or holds an unmasked exception. **Interrupt** is lit while the 8087 requests an interrupt. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **Intel 8087** in
+**Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window. Select a register to see the number
+of its physical register at the bottom.
+
+<figure class="guide-screenshot" style="--screenshot-width: 777px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/i8087-status-terminal.png" alt="Intel 8087 window in the terminal version with the same registers, exceptions, control word, and status word">
+  <span class="circle" style="left: 19.64%; top: 8.67%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 70.85%; top: 12.49%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 80.12%; top: 12.49%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 15%; top: 52.55%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 58.11%; top: 52.55%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 87.07%; top: 52.55%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 81.27%; top: 65.28%;" aria-hidden="true">7</span>
+  <span class="circle" style="left: 87.07%; top: 67.83%;" aria-hidden="true">8</span>
+  <span class="circle" style="left: 77.8%; top: 78.02%;" aria-hidden="true">9</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Value**. The register in decimal, here π in `ST(0)`. An empty register has no value. |
+| <span class="circle">2</span> | **Hexadecimal**. The same value as the 8087 stores it: four digits of sign and exponent, then 16 digits of mantissa. See [the value](#decode-st0-as-pi). |
+| <span class="circle">3</span> | **Tag**. **Valid**, **Zero**, **Empty**, or **Special** for NaN, infinity, and denormal values. |
+| <span class="circle">4</span> | **Exceptions**. A lamp turns red when the status word holds the flag of that exception. The text beside it tells whether the control word has the exception **Masked** or **Unmasked**. See [exceptions](#handle-8087-exceptions). |
+| <span class="circle">5</span> | **Control** word `03FFh`, and below it the precision, rounding, infinity, and interrupt settings it holds. See [the control word](#decode-control-word-03ffh). |
+| <span class="circle">6</span> | **Status** word `2800h`, and below it the condition codes C3–C0. See [the status word](#decode-status-word-2800h). |
+| <span class="circle">7</span> | **Top**. The physical register that holds `ST(0)`, here 5. |
+| <span class="circle">8</span> | **Tags**. The tag word `03FFh` with two bits per physical register. See [the tag word](#match-the-tag-word-to-the-stack). |
+| <span class="circle">9</span> | **Busy** and **Interrupt**. **Busy** is lit while the 8087 runs an instruction or holds an unmasked exception. **Interrupt** is lit while the 8087 requests an interrupt. |
+
+</div>
+</div>
 
 ### Decode control word 03FFh
 
@@ -277,12 +334,13 @@ byte on the bus, or per aligned word on the 8086:
 
 ## Try more examples
 
-The next two programs store a result in memory and copy it to `AX`. [Enable the 8087](#enable-the-8087), then run them
+The next two programs store a result in memory and copy it to `AX`. Run them
 [like the demo](#run-an-8087-program). Afterwards, read **AX** in the CPU status panel and the stack in the
 **Intel 8087** window.
 
 {: .tip }
-> If **AX** shows `0000`, the 8087 is probably disabled. Its window then reads **Not installed (see the settings)**.
+> If **AX** shows `0000`, check that **Intel 8087** is under **Peripheral devices**. If it is not,
+> [add the 8087](#add-or-remove-the-8087).
 
 <span id="calculate-a-square-root"></span>
 
@@ -362,34 +420,42 @@ DOS software used the 8087 for spreadsheet calculations, CAD, and compiled numer
 
 ## Configuration
 
-To change the settings, choose **Emulation → Settings...** and select **Intel 8087**. The changes take effect when you
-open the computer next time.
+The 8087 has no settings of its own. To choose how its window opens, choose **Emulation → Settings...** and select
+**Intel 8087**.
 
-<figure class="guide-screenshot" style="--screenshot-width: 737px">
-  <img src="{{ site.baseurl }}/assets/ibmpcxt/i8087-settings.png" alt="Settings of Intel 8087 with the checkbox The coprocessor is installed, which is not selected">
-  <span class="circle" style="left: 28.5%; top: 46.9%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 62.4%; top: 16.4%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 76%; top: 95.8%;" aria-hidden="true">3</span>
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 724px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/i8087-settings.png" alt="Settings of Intel 8087 with the options of its window">
+  <span class="circle" style="left: 16.05%; top: 58.18%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 48.37%; top: 21.33%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 49.54%; top: 26.71%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 89.46%; top: 95.65%;" aria-hidden="true">4</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
 | Mark | Explanation |
-| --- | --- |
+|:--:|:--|
 | <span class="circle">1</span> | **Plugin**. Select **Intel 8087** under **Devices**. |
-| <span class="circle">2</span> | **The coprocessor is installed**. Select it to add the 8087. The preset leaves it unselected, as in the screenshot. |
-| <span class="circle">3</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+| <span class="circle">2</span> | **Always on top**. Keep the window above the other windows. |
+| <span class="circle">3</span> | **Show at startup**. Open the window with the computer. |
+| <span class="circle">4</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+The 8087 has nothing to set in the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal).
+The settings above change only the window of the graphical version.
+
+</div>
+</div>
 
 ### Configuration file
 
-The same setting is in the `settings` table of the device `i8087-coprocessor` in `config/IBMPCXT5160.toml`. Close the
-computer before you edit the file.
-
-| Name | Default value | Valid values | Description |
-|:-----|:--------------|:-------------|:------------|
-| `enabled` | `true` | `true`, `false` | Whether the 8087 is installed. The preset sets `false`. |
-
-In [automation]({{ site.baseurl }}/ibmpcxt/automation#choose-a-set-target), enable the 8087 for one run with
-`--set 'device:i8087-coprocessor.enabled=true'`.
+The two window options are `alwaysOnTop` and `showAtStartup` in the table of the device in `config/IBMPCXT5160.toml`. See
+[Window options]({{ site.baseurl }}/application/configuration-file#window-options). The 8087 has no keys in its `settings`
+table, so [automation]({{ site.baseurl }}/ibmpcxt/automation) cannot change it with `--set`.
 
 <span id="reference-manuals"></span>
 

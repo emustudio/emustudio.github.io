@@ -12,7 +12,8 @@ permalink: /ibmpcxt/pc-serial
 
 PC serial port emulates the 8250 UART of the IBM Asynchronous Communications Adapter. The PC/XT preset installs two
 of them: **PC serial port #1** is COM1 at `3F8h` and **PC serial port #2** is COM2 at `2F8h`. Each one is connected to its
-own VT100 terminal, so you can run DOS or your own program over a serial line. The port itself has no window.
+own VT100 terminal, so you can run DOS or your own program over a serial line. The window of the port shows its
+[line settings and registers](#check-the-state-of-the-port).
 
 ![8250 UART soldered to a serial interface card]({{ site.baseurl }}/assets/ibmpcxt/8250-uart.jpg)
 
@@ -46,13 +47,16 @@ COM1 terminal and back.
 6. To return the console to the PC display, type `ctty con` and press <kbd>Enter</kbd>. The `A>` prompt appears
    on the CGA screen again.
 
-<figure class="guide-screenshot" style="--screenshot-width: 748px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 1068px">
   <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-serial-vt100.png" alt="VT100 terminal of COM1 showing the PC DOS 2.00 version and a wide directory listing of drive A, ending with the A> prompt">
-  <span class="circle" style="left: 11.2%; top: 8.2%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 51.5%; top: 15.5%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 14%; top: 22.7%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 50.5%; top: 59%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 9%; top: 66.4%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 8.12%; top: 14.98%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 49.78%; top: 22.25%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 12.37%; top: 29.34%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 48.56%; top: 66.1%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 6.44%; top: 73.94%;" aria-hidden="true">5</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -64,6 +68,38 @@ COM1 terminal and back.
 | <span class="circle">4</span> | **End of the listing**. DOS ends each line with CR LF, which the VT100 interprets. |
 | <span class="circle">5</span> | **Prompt**. DOS waits for the next command over COM1. |
 
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), use the same commands. Only
+the steps to open and leave the windows differ:
+
+1. In **Plugin windows**, select **PC display** and press <kbd>Enter</kbd>. Type `ctty aux` and press <kbd>Enter</kbd>.
+2. Press <kbd>F12</kbd> to leave the display, select **VT100 terminal #1**, and press <kbd>Enter</kbd>. The `A>` prompt
+   appears, and you can type.
+3. Press <kbd>F12</kbd> to return to the main screen.
+
+<figure class="guide-screenshot" style="--screenshot-width: 759px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-serial-vt100-terminal.png" alt="COM1 terminal in the terminal version with the PC DOS 2.00 version and a wide directory listing of drive A, ending with the A> prompt">
+  <span class="circle" style="left: 9.4%; top: 15.51%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 42.29%; top: 21.19%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 12.96%; top: 29.04%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 48.81%; top: 63.97%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 5.85%; top: 70.96%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Typed command**. DOS echoes `ver` back over the serial line. The terminal itself doesn't echo keys. |
+| <span class="circle">2</span> | **Command output**. The version text travels from the 8250 to the terminal byte by byte. |
+| <span class="circle">3</span> | **Second command**. `dir /w` lists drive A: in five columns. |
+| <span class="circle">4</span> | **End of the listing**. DOS ends each line with CR LF, which the VT100 interprets. |
+| <span class="circle">5</span> | **Prompt**. DOS waits for the next command over COM1. |
+
+</div>
+</div>
+
 {: .note }
 > DOS ends a command line only on CR (`0Dh`). The preset therefore sets **Enter key** of both terminals to `CR`; the
 > plugin default is LF (`0Ah`). If DOS ignores <kbd>Enter</kbd> in your own computer, change the setting `enter_key` of
@@ -71,6 +107,62 @@ COM1 terminal and back.
 > nothing.
 
 The terminal window and its controls are described in [VT100 Window]({{ site.baseurl }}/brainduck/terminal#vt100-window).
+
+## Check the state of the port
+
+The window of the port shows how the program set up the line. Use it when a terminal shows wrong characters or nothing at
+all. The screenshot shows COM1 while DOS uses it as the console.
+
+1. On the **Emulator** tab, select **PC serial port #1** in **Peripheral devices**.
+2. Click **Show device...**. The window refreshes while the computer runs.
+
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 625px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-serial-status.png" alt="PC serial port window: port 0x3F8, IRQ 4, connected to VT100 terminal, 2400 Bd, divisor 48, 8 data bits, no parity, 1 stop bit, no pending interrupt, and a table of five registers with their bits">
+  <span class="circle" style="left: 35.95%; top: 8.93%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 40.43%; top: 14.56%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 27.07%; top: 24.71%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 18.58%; top: 36.77%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 97.39%; top: 36.42%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Port** and **Connected to**. The first I/O port, the interrupt line, and the [connection mode](#choose-a-connection-mode). |
+| <span class="circle">2</span> | **Speed** and **Frame**. The baud rate with its divisor, the data bits, the parity, and the stop bits. |
+| <span class="circle">3</span> | **Pending interrupt**. The reason of the interrupt which the port requests, or **None**. |
+| <span class="circle">4</span> | **Registers**. One register per row and one bit per column. A bold name is a bit with the value 1. |
+| <span class="circle">5</span> | **Value**. The whole register. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-terminal), select **PC serial port #1**
+in **Plugin windows** and press <kbd>Enter</kbd>. <kbd>Esc</kbd> closes the window.
+
+<figure class="guide-screenshot" style="--screenshot-width: 741px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-serial-status-terminal.png" alt="PC serial port window in the terminal version with the line settings and the register table">
+  <span class="circle" style="left: 43.93%; top: 17.83%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 51.21%; top: 25.16%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 31.78%; top: 42.66%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 22.97%; top: 57.34%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 98.58%; top: 50%;" aria-hidden="true">5</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Port** and **Connected to**. The first I/O port, the interrupt line, and the [connection mode](#choose-a-connection-mode). |
+| <span class="circle">2</span> | **Speed** and **Frame**. The baud rate with its divisor, the data bits, the parity, and the stop bits. |
+| <span class="circle">3</span> | **Pending interrupt**. The reason of the interrupt which the port requests, or **None**. |
+| <span class="circle">4</span> | **Registers**. One register per row and one bit per column. A bold name is a bit with the value 1. |
+| <span class="circle">5</span> | **Value**. The whole register. |
+
+</div>
+</div>
 
 ## Choose a connection mode
 
@@ -277,14 +369,17 @@ the transmit holding register becomes empty. Without it, `hlt` would stop the co
 Each serial port has its own settings. To change them, choose **Emulation → Settings...** and select
 **PC serial port #1** (COM1) or **PC serial port #2** (COM2). The changes take effect when you open the computer next time.
 
-<figure class="guide-screenshot" style="--screenshot-width: 737px">
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+<figure class="guide-screenshot" style="--screenshot-width: 724px">
   <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-serial-settings.png" alt="Settings dialog with PC serial port #1 selected. The serial port is COM1, TERMINAL is connected to the port, and both file fields are empty.">
-  <span class="circle" style="left: 23.7%; top: 54.3%;" aria-hidden="true">1</span>
-  <span class="circle" style="left: 73.5%; top: 20%;" aria-hidden="true">2</span>
-  <span class="circle" style="left: 77.5%; top: 26.8%;" aria-hidden="true">3</span>
-  <span class="circle" style="left: 73%; top: 33.7%;" aria-hidden="true">4</span>
-  <span class="circle" style="left: 73%; top: 44.3%;" aria-hidden="true">5</span>
-  <span class="circle" style="left: 76%; top: 95.8%;" aria-hidden="true">6</span>
+  <span class="circle" style="left: 21.57%; top: 66.05%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 41.53%; top: 20.7%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 55.89%; top: 27.74%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 52.65%; top: 34.78%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 52.65%; top: 45.55%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 89.46%; top: 95.65%;" aria-hidden="true">6</span>
 </figure>
 
 {: .list .control-list .screenshot-controls}
@@ -296,6 +391,35 @@ Each serial port has its own settings. To change them, choose **Emulation → Se
 | <span class="circle">4</span> | **File with bytes to receive**. Bytes the guest receives in `FILES` mode. An empty field means no input. |
 | <span class="circle">5</span> | **File for transmitted bytes**. Bytes the guest sends in `FILES` mode. The file is overwritten when the computer opens. An empty field discards the bytes. |
 | <span class="circle">6</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+In the [terminal version]({{ site.baseurl }}/application/main-window#change-settings-in-a-terminal), choose
+**Settings** on the main screen and select **PC serial port #1** in the list.
+
+<figure class="guide-screenshot" style="--screenshot-width: 831px">
+  <img src="{{ site.baseurl }}/assets/ibmpcxt/pc-serial-settings-terminal.png" alt="Settings dialog in the terminal version with PC serial port #1 selected and its settings on the right side">
+  <span class="circle" style="left: 21.68%; top: 61.34%;" aria-hidden="true">1</span>
+  <span class="circle" style="left: 25.09%; top: 26.84%;" aria-hidden="true">2</span>
+  <span class="circle" style="left: 25.09%; top: 34.4%;" aria-hidden="true">3</span>
+  <span class="circle" style="left: 44.58%; top: 44.33%;" aria-hidden="true">4</span>
+  <span class="circle" style="left: 47.83%; top: 44.33%;" aria-hidden="true">5</span>
+  <span class="circle" style="left: 80.32%; top: 86.87%;" aria-hidden="true">6</span>
+</figure>
+
+{: .list .control-list .screenshot-controls}
+| Mark | Explanation |
+|:--:|:--|
+| <span class="circle">1</span> | **Plugin**. Select **PC serial port #1** or **PC serial port #2** under **Devices**. |
+| <span class="circle">2</span> | **Serial port**. **COM1** (`3F8h`, IRQ 4) or **COM2** (`2F8h`, IRQ 3). Give the two serial devices different ports. |
+| <span class="circle">3</span> | **What is connected to the port**. **TERMINAL**, **FILES**, or **LOOPBACK**, as described in [Choose a connection mode](#choose-a-connection-mode). |
+| <span class="circle">4</span> | **File with bytes to receive**. Bytes the guest receives in `FILES` mode. An empty field means no input. |
+| <span class="circle">5</span> | **File for transmitted bytes**. Bytes the guest sends in `FILES` mode. The file is overwritten when the computer opens. An empty field discards the bytes. |
+| <span class="circle">6</span> | **Save**. Store the settings of all plugins. **Cancel** discards the changes. |
+
+</div>
+</div>
 
 ### Edit the configuration file
 
@@ -310,12 +434,12 @@ mode = "FILES"
 output_file = "com1.bin"
 ```
 
-| Setting | Default | Valid values | Description |
-|:--------|:--------|:-------------|:------------|
-| `port` | `"COM1"` | `"COM1"`, `"COM2"` | Serial port. The preset sets `"COM2"` for `pc-serial-com2`. |
-| `mode` | `"TERMINAL"` | `"TERMINAL"`, `"FILES"`, `"LOOPBACK"` | What is connected to the port. |
-| `input_file` | None | Path to a file | Bytes to receive in `FILES` mode. |
-| `output_file` | None | Path to a file | File for transmitted bytes in `FILES` mode. |
+| Setting | Type | Default | Valid values | Description |
+|:--------|:-----|:--------|:-------------|:------------|
+| `port` | `string` | `"COM1"` | `"COM1"`, `"COM2"` | Serial port. The preset sets `"COM2"` for `pc-serial-com2`. |
+| `mode` | `string` | `"TERMINAL"` | `"TERMINAL"`, `"FILES"`, `"LOOPBACK"` | What is connected to the port. |
+| `input_file` | `string` | None | Path to a file | Bytes to receive in `FILES` mode. |
+| `output_file` | `string` | None | Path to a file | File for transmitted bytes in `FILES` mode. |
 
 Relative paths start in the current directory. In automation, set the same names with `--set`, for example
 `--set 'device:pc-serial-com1.mode="FILES"'`.

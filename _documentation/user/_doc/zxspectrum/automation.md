@@ -157,7 +157,6 @@ Each bundled computer sets the [clock of its model]({{ site.baseurl }}/zxspectru
 | `screen_file` | — | File for the last screen. Type is string. |
 | `audio_file` | — | WAV file for the sound of the speaker. Type is string. |
 | `border_size` | `32` | Border in pixels: `0`, `16`, `32`, or `48`. Type is integer. |
-| `keyboard_transparency` | `100` | Transparency of the keyboard picture, 0–100. Only with windows. Type is integer. |
 
 ### `zxspectrum-bus`
 

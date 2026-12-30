@@ -1,0 +1,17 @@
+<div class="ui-tabs" markdown="1">
+<div class="ui-tab" data-tab="Graphical" markdown="1">
+
+{% include software-figure.html src=include.src alt=include.alt width=include.width marks=include.marks %}
+
+</div>
+<div class="ui-tab" data-tab="Terminal" markdown="1">
+
+{{ include.terminal.introduction }}
+
+{% if include.terminal.screenshot -%}
+{% assign terminal_src = include.assets | append: include.terminal.screenshot -%}
+{% include software-figure.html src=terminal_src alt=include.terminal.alt width=include.terminal.width marks=include.terminal.marks %}
+{% endif %}
+
+</div>
+</div>

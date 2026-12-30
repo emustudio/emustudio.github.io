@@ -82,7 +82,7 @@ Relative paths start in the directory where you run emuStudio. To keep the files
 
 ## Headless settings by plugin
 
-Only the tapes have settings. To change one for a single run, use
+The memory and the tapes have settings. To change one for a single run, use
 [`--set`]({{ site.baseurl }}/application/automation#override-plugin-settings).
 
 ### `ramc-ram`
@@ -95,7 +95,11 @@ There are no plugin-specific configuration keys for headless operation.
 
 ### `ram-mem`
 
-There are no plugin-specific configuration keys for headless operation.
+The target of `--set` is `memory`.
+
+| Setting | Default | Purpose and accepted values |
+| --- | --- | --- |
+| `image` | — | Path to a compiled `.bram` program, loaded when the computer opens, so it runs without its source. A relative path starts in `media/`. |
 
 ### `abstract-tape`
 

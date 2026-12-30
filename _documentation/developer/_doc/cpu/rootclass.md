@@ -169,7 +169,7 @@ See [Emulating accurate timing]({{ site.baseurl }}/cpu/engine#emulating-accurate
 
 ## CPU context {#cpu-context}
 
-[CPUContext][cpuContext]{:target="_blank"} is what other plugins see of the CPU. Extend `AbstractCPUContext`, where only
+[`CPUContext`][cpuContext]{:target="_blank"} is what other plugins see of the CPU. Extend `AbstractCPUContext`, where only
 one method is missing:
 
 {:.code-example}
