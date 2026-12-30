@@ -62,6 +62,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#itemEnabled(java.util.function.Predicate)" tabindex="0">itemEnabled(Predicate)</a></li>
 <li><a href="#select(T)" tabindex="0">select(T)</a></li>
 <li><a href="#getSelected()" tabindex="0">getSelected()</a></li>
+<li><a href="#icon(java.net.URL)" tabindex="0">icon(URL)</a></li>
 <li><a href="#onChange(java.util.function.Consumer)" tabindex="0">onChange(Consumer)</a></li>
 </ol>
 </li>
@@ -112,28 +113,33 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 <div class="block">Returns the selected item.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Choice.html" title="interface in net.emustudio.emulib.ui">Choice</a><wbr>&lt;<a href="#type-param-T" title="type parameter in Choice">T</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#itemEnabled(java.util.function.Predicate)" class="member-name-link">itemEnabled</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;? super <a href="#type-param-T" title="type parameter in Choice">T</a>&gt;&nbsp;enabled)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#icon(java.net.URL)" class="member-name-link">icon</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Sets an icon of a choice in a <a href="Toolbar.html#choice(java.lang.String,java.util.List)"><code>toolbar</code></a>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Choice.html" title="interface in net.emustudio.emulib.ui">Choice</a><wbr>&lt;<a href="#type-param-T" title="type parameter in Choice">T</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#itemEnabled(java.util.function.Predicate)" class="member-name-link">itemEnabled</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;? super <a href="#type-param-T" title="type parameter in Choice">T</a>&gt;&nbsp;enabled)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Sets which items the user can select.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Choice.html" title="interface in net.emustudio.emulib.ui">Choice</a><wbr>&lt;<a href="#type-param-T" title="type parameter in Choice">T</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#items(java.util.List)" class="member-name-link">items</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-T" title="type parameter in Choice">T</a>&gt;&nbsp;items)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Choice.html" title="interface in net.emustudio.emulib.ui">Choice</a><wbr>&lt;<a href="#type-param-T" title="type parameter in Choice">T</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#items(java.util.List)" class="member-name-link">items</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-T" title="type parameter in Choice">T</a>&gt;&nbsp;items)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Replaces the items.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Choice.html" title="interface in net.emustudio.emulib.ui">Choice</a><wbr>&lt;<a href="#type-param-T" title="type parameter in Choice">T</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#itemTooltip(java.util.function.Function)" class="member-name-link">itemTooltip</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-T" title="type parameter in Choice">T</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;tooltip)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Choice.html" title="interface in net.emustudio.emulib.ui">Choice</a><wbr>&lt;<a href="#type-param-T" title="type parameter in Choice">T</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#itemTooltip(java.util.function.Function)" class="member-name-link">itemTooltip</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-T" title="type parameter in Choice">T</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;tooltip)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Sets explanations of items.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Choice.html" title="interface in net.emustudio.emulib.ui">Choice</a><wbr>&lt;<a href="#type-param-T" title="type parameter in Choice">T</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onChange(java.util.function.Consumer)" class="member-name-link">onChange</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-T" title="type parameter in Choice">T</a>&gt;&nbsp;action)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Choice.html" title="interface in net.emustudio.emulib.ui">Choice</a><wbr>&lt;<a href="#type-param-T" title="type parameter in Choice">T</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onChange(java.util.function.Consumer)" class="member-name-link">onChange</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-T" title="type parameter in Choice">T</a>&gt;&nbsp;action)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Sets a callback for a selection made by the user.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Choice.html" title="interface in net.emustudio.emulib.ui">Choice</a><wbr>&lt;<a href="#type-param-T" title="type parameter in Choice">T</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#select(T)" class="member-name-link">select</a><wbr>(<a href="#type-param-T" title="type parameter in Choice">T</a>&nbsp;item)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Choice.html" title="interface in net.emustudio.emulib.ui">Choice</a><wbr>&lt;<a href="#type-param-T" title="type parameter in Choice">T</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#select(T)" class="member-name-link">select</a><wbr>(<a href="#type-param-T" title="type parameter in Choice">T</a>&nbsp;item)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Selects an item.</div>
 </div>
 </div>
@@ -241,6 +247,22 @@ which can be selected is selected. If there is none, no item is selected.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>selected item; empty only if there is no item which can be selected</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="icon(java.net.URL)">
+<h3>icon</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Choice.html" title="interface in net.emustudio.emulib.ui">Choice</a>&lt;<a href="#type-param-T" title="type parameter in Choice">T</a>&gt;</span>&nbsp;<span class="element-name">icon</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image)</span></div>
+<div class="block">Sets an icon of a choice in a <a href="Toolbar.html#choice(java.lang.String,java.util.List)"><code>toolbar</code></a>. A graphical window shows it in front of
+the selected item, and the label only as a tooltip. Other choices and a terminal ignore it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>image</code> - SVG or PNG image, usually from <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html#getResource(java.lang.String)" title="class or interface in java.lang" class="external-link"><code>Class.getResource(String)</code></a></dd>
+<dt>Returns:</dt>
+<dd>this</dd>
 </dl>
 </div>
 </section>

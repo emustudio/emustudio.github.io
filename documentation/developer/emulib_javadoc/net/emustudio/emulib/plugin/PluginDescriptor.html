@@ -131,6 +131,16 @@ settings:                         # optional
     type: integer
     choices: [300, 1200, 9600]    # optional; the only allowed values
     default: 9600
+    presets:                      # optional; values of other settings filled in with a choice
+      "300": {port: 0x12}
+  - name: port
+    label: Port
+    type: integer
+    min: 0                        # optional; also max
+    max: 0xFF
+    format: hex                   # optional; shown as 0x10 instead of 16
+    section: Connection with CPU  # optional; title of a group of settings
+    default: 0x10
   - name: rom_images
     label: ROM images
     type: list
@@ -140,6 +150,7 @@ settings:                         # optional
     <li><a href="PluginDescriptor.Type.html" title="enum class in net.emustudio.emulib.plugin"><code>PluginDescriptor.Type</code></a>, <a href="PluginDescriptor.Category.html" title="enum class in net.emustudio.emulib.plugin"><code>PluginDescriptor.Category</code></a> and <a href="PluginSetting.Type.html" title="enum class in net.emustudio.emulib.plugin"><code>PluginSetting.Type</code></a> list the values of <code>type</code>,
     <code>category</code> and the type of a setting. They are written in lower case.</li>
     <li>For a list, <code>choices</code> and <code>extensions</code> apply to each item, and <code>default</code> is a list.</li>
+    <li><code>min</code>, <code>max</code> and <code>format</code> are for integers and lists of integers.</li>
     <li>Dates and times have the ISO 8601 format, such as <code>1975-01-31T23:59:59</code>.</li>
     <li>The pair of <code>context</code> and <code>id</code> must be unique in <code>provides</code> and in <code>requires</code>, and
     the names of settings must be unique.</li>

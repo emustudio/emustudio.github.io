@@ -57,6 +57,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#beforeStep(int)" tabindex="0">beforeStep(int)</a></li>
+<li><a href="#read(int,java.lang.Object)" tabindex="0">read(int, Object)</a></li>
 <li><a href="#input(java.lang.String,int,java.lang.Object)" tabindex="0">input(String, int, Object)</a></li>
 <li><a href="#output(java.lang.String,int,java.lang.Object)" tabindex="0">output(String, int, Object)</a></li>
 <li><a href="#interrupt(java.lang.String)" tabindex="0">interrupt(String)</a></li>
@@ -128,6 +129,12 @@ The observer does not learn about writes to memory; a
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">The instruction wrote a value to a device.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#read(int,java.lang.Object)" class="member-name-link">read</a><wbr>(int&nbsp;address,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">The instruction read a memory cell.</div>
+</div>
 </div>
 </div>
 </div>
@@ -151,6 +158,21 @@ The observer does not learn about writes to memory; a
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>address</code> - address of the instruction</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="read(int,java.lang.Object)">
+<h3>read</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">read</span><wbr><span class="parameters">(int&nbsp;address,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
+<div class="block">The instruction read a memory cell. Bytes of the instruction itself are not reported.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>address</code> - address of the cell</dd>
+<dd><code>value</code> - value of the cell</dd>
 </dl>
 </div>
 </section>

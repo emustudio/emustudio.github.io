@@ -19,24 +19,36 @@ to the window of the plugin.
 
 ## Declare a setting
 
-Settings are a list in the [descriptor]({{ site.baseurl }}/plugin_basics/#plugin-descriptor). These three are from the
+Settings are a list in the [descriptor]({{ site.baseurl }}/plugin_basics/#plugin-descriptor). These four are from the
 byte memory:
 
 {:.code-example}
 ```yaml
 settings:
-  - name: size_kb
-    label: Size (kB)
-    type: integer
-    choices: [64, 1024]
-    default: 64
+  - name: size
+    label: Size
+    description: Number of bytes from 1 to 16M, e.g. 48K, 1M or 0x4000. A program which uses addresses above it stops.
+    type: string
+    default: 64K
   - name: banks
     label: Number of banks
-    description: 1 - 256
+    section: Banks
     type: integer
+    min: 1
+    max: 256
     default: 1
+  - name: common_boundary
+    label: Common boundary
+    description: First address shared by all banks. It must not be greater than the size.
+    section: Banks
+    type: integer
+    format: hex
+    min: 0
+    max: 0x1000000
+    default: 0
   - name: images
-    label: Images loaded at start
+    label: Image files
+    section: Images loaded at start
     type: list
     itemType: file
     extensions: [hex, bin, com, out, rom, tap, tzx]
@@ -55,18 +67,31 @@ Each setting has these keys:
 |---
 | `type` | yes | Type of the value, see below
 |---
-| `description` | no | Hint for users, such as the allowed range
+| `description` | no | Explanation for users, shown below the label
 |---
 | `default` | no | Value for a new plugin
 |---
+| `section` | no | Title of a group. Settings with the same section are shown together
+|---
 | `choices` | no | Allowed values. Users choose one from a list
+|---
+| `presets` | no | Values of other settings for each choice, see [below](#fill-in-related-settings)
+|---
+| `min`, `max` | no | The lowest and the highest allowed number, for `integer`
+|---
+| `format` | no | `hex` shows an `integer` in hexadecimal, for example a port or an address
 |---
 | `extensions` | no | File extensions without a dot, for `file`
 |---
 | `itemType` | lists | Type of list items
 |---
-| `itemLabels` | no | Labels of items in a list with a fixed length, such as `[Drive A, Drive B]`
+| `itemLabels` | no | Names of positions in a list, such as `[Drive A, Drive B]`
 |===
+
+For a list, the keys `choices`, `min`, `max`, `format`, and `extensions` apply to each item.
+
+With `itemLabels`, users set or clear each position separately. An empty position before a used one is stored as an empty
+text or path, `0`, or `false`. The plugin must treat it as a missing item.
 
 The type decides how users edit the setting and which method reads it:
 
@@ -87,8 +112,26 @@ The type decides how users edit the setting and which method reads it:
 |---
 | `local_date`, `local_time`, `local_date_time`, `offset_date_time` | `getLocalDate`, `getLocalTime`, `getLocalDateTime`, `getOffsetDateTime` | Classes of `java.time`
 |---
+| `key` | `get(name, Key.Code.class)` | `Key.Code`. Users set it by pressing the key
+|---
 | `list` | `getList(name, itemType)` | `List` of the type of its items
 |===
+
+### Fill in related settings
+
+Some settings belong together, such as the model of a board and its usual port. With `presets`, a choice fills in the other
+settings, and users can still change them. This is from the Altair parallel board:
+
+{:.code-example}
+```yaml
+    type: string
+    choices: [88-4PIO, 88-PIO]
+    presets:
+      88-4PIO: {base_port: 0xA0}
+      88-PIO: {base_port: 0x04}
+```
+
+Presets work only in the **Settings** dialog. The plugin reads `base_port` as any other setting.
 
 ## Read a setting
 
@@ -123,8 +166,8 @@ settings.remove("rows");
 
 Both save the computer config file at once. In automation, changes last only until the end of the run.
 
-`set` checks the value the same way as the **Settings** dialog. A value with a wrong type or out of `choices` causes
-`IllegalArgumentException`.
+`set` checks the value the same way as the **Settings** dialog. A value with a wrong type, out of `choices`, or out of
+the range causes `IllegalArgumentException`.
 
 ## Where the values are
 

@@ -68,7 +68,8 @@ toolbar.button("Erase", memory::clear)
         .tooltip("Set all bits to 0");
 
 MemoryTableModel model = new MemoryTableModel(memory);
-Table table = window.table(model).grow().tooltip("Double click or Enter on a bit inverts it");
+Table table = window.table(model).onEdit(model::edit).grow()
+        .tooltip("Double click or Enter on a bit inverts it");
 table.onOpen(model::toggleBit);
 memory.addMemoryListener((from, to) -> table.update());
 ```
@@ -109,30 +110,38 @@ icons.
 
 ### Show a table
 
-A table asks its [TableModel][tableModel]{:target="_blank"} for the texts of visible cells. The model computes them from
-the current data of the plugin and keeps no copy. The model of the SSEM memory reads the memory with `peekWord`, which
-has no side effects:
+A table asks its [TableModel][tableModel]{:target="_blank"} for visible cells. The model computes them from the current
+data of the plugin and keeps no copy. The model of the SSEM memory reads the memory with `peekWord`, which has no side
+effects:
 
 {:.code-example}
 ```java
 @Override
-public String getText(int row, int column) {
+public List<Column> getColumns() {
+    return COLUMNS; // e.g. Column.of("Dec").length(11).numeric()
+}
+
+@Override
+public Cell getCell(int row, int column) {
     int word = memory.peekWord(row);
     switch (column) {
         case COLUMN_LINE:
-            return String.format("%02d", row);
+            return Cell.of(String.format("%02d", row)).style(Style.MUTED);
         case COLUMN_HEX:
-            return Numbers.formatHex(word, 32);
+            return Cell.of(Numbers.formatHex(word, 32)).style(Style.MONOSPACE).editable();
         case COLUMN_DEC:
-            return Numbers.formatSigned(word, 32);
+            return Cell.of(Numbers.formatSigned(word, 32)).style(Style.MONOSPACE).editable();
         // ...
     }
 }
 ```
 
+A [Column][column]{:target="_blank"} has a name and the usual length of its texts. A [Cell][cell]{:target="_blank"} has a
+text, and optionally a tooltip, styles, and choices for a combo box. Both are immutable.
+
 When data change, call `table.update()`. The table then reads visible cells again, so the size of the memory does not
-matter. If `isEditable` returns `true`, users can edit the cell, and the table passes the new text to `setText`. Throw
-`IllegalArgumentException` if the text is wrong. Users see its message and the cell keeps the old text.
+matter. Users can edit cells marked as `editable()`, and the table passes the new text to the callback set with `onEdit`.
+Throw `IllegalArgumentException` if the text is wrong. Users see its message and the cell keeps the old text.
 
 ## Know your threads
 
@@ -159,7 +168,39 @@ of the emulated display.
 
 Both scale to the size of the window and accept keys with `onKey`. A [KeyListener][keyListener]{:target="_blank"} gets
 presses and releases, so it can emulate a keyboard matrix. Return `true` for keys which the device used; the others keep
-their usual meaning.
+their usual meaning. The callback `onFocus` tells when the screen gets or loses the keyboard. When it loses the keyboard,
+releases of held keys do not come, so release all of them in your keyboard matrix.
+
+### Show the original device
+
+An [Image][image]{:target="_blank"} can be a picture of the real device, with working parts. Its methods `button`,
+`toggle`, `slider`, `lamp`, `textScreen`, and `pixelScreen` put an ordinary widget at an [Area][area]{:target="_blank"}
+of the picture. Areas are in pixels of the picture and scale with it. This is a monitor with a power switch, a lamp, and
+a knob:
+
+{:.code-example}
+```java
+Image monitor = window.image(getClass().getResource("monitor.png")).grow();
+Lamp lamp = monitor.lamp(Area.circle(1306, 498, 10), "Power").on(true);
+monitor.toggle(Area.circle(1310, 579, 24), "Power").on(true).onChange(lamp::on);
+monitor.slider(Area.circle(1310, 686, 24), "Contrast", 0, 100).value(50).onChange(this::setContrast);
+PixelScreen screen = monitor.pixelScreen(Area.rectangle(198, 148, 912, 684), 640, 200);
+```
+
+The picture itself draws the parts, so a slider in a circle turns like a knob. Buttons can have more pictures of the same
+size, for example a keyboard with all keys pressed. emuStudio shows the area of the button from the right one:
+
+{:.code-example}
+```java
+Image keyboard = window.image(getClass().getResource("keyboard.png"))
+        .state(Image.State.HOVERED, getClass().getResource("keyboard-hovered.png"))
+        .state(Image.State.PRESSED, getClass().getResource("keyboard-pressed.png"));
+Button enter = keyboard.button(Area.rectangle(776, 868, 40, 76), "Enter", () -> {})
+        .onPress(pressed -> matrix.set(ENTER, pressed));
+```
+
+`onPress` tells when users press and release the button. Call `enter.pressed(true)` to show the key as pressed while
+users hold it on their real keyboard. Use `toggle` for keys such as Shift, which stay pressed after a click.
 
 ## Ask and inform the user
 
@@ -189,3 +230,7 @@ own dialogs do not open.
 [ui]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/package-summary.html
 [tableModel]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/TableModel.html
 [keyListener]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/KeyListener.html
+[column]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/Column.html
+[cell]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/Cell.html
+[image]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/Image.html
+[area]: {{ site.baseurl }}/emulib_javadoc/net/emustudio/emulib/ui/Area.html

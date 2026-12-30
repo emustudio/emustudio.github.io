@@ -57,18 +57,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#getRowCount()" tabindex="0">getRowCount()</a></li>
-<li><a href="#getColumnCount()" tabindex="0">getColumnCount()</a></li>
-<li><a href="#getColumnName(int)" tabindex="0">getColumnName(int)</a></li>
-<li><a href="#getText(int,int)" tabindex="0">getText(int, int)</a></li>
-<li><a href="#getColumnLength(int)" tabindex="0">getColumnLength(int)</a></li>
-<li><a href="#isNumeric(int)" tabindex="0">isNumeric(int)</a></li>
-<li><a href="#getTooltip(int,int)" tabindex="0">getTooltip(int, int)</a></li>
-<li><a href="#getStyle(int,int)" tabindex="0">getStyle(int, int)</a></li>
-<li><a href="#getMarks(int,int)" tabindex="0">getMarks(int, int)</a></li>
-<li><a href="#isEditable(int,int)" tabindex="0">isEditable(int, int)</a></li>
-<li><a href="#getChoices(int,int)" tabindex="0">getChoices(int, int)</a></li>
-<li><a href="#isToggle(int)" tabindex="0">isToggle(int)</a></li>
-<li><a href="#setText(int,int,java.lang.String)" tabindex="0">setText(int, int, String)</a></li>
+<li><a href="#getColumns()" tabindex="0">getColumns()</a></li>
+<li><a href="#getCell(int,int)" tabindex="0">getCell(int, int)</a></li>
 </ol>
 </li>
 </ol>
@@ -85,8 +75,8 @@ loadScripts(document, 'script');</script>
 <div class="block">Content of a <a href="Table.html" title="interface in net.emustudio.emulib.ui"><code>Table</code></a>. The table asks only for the cells which are visible, so the model can show a whole memory
 without copying it.
 <p>
-It is called on the UI thread. Rows and columns are numbered from 0. When the content changes, call
-<a href="Table.html#update()"><code>Table.update()</code></a>.</div>
+It is called on the UI thread and must be fast. Rows and columns are numbered from 0. When the content changes, call
+<a href="Table.html#update()"><code>Table.update()</code></a>. Edits of the user come to <a href="Table.html#onEdit(net.emustudio.emulib.ui.Table.EditAction)"><code>Table.onEdit(Table.EditAction)</code></a>.</div>
 </div>
 </section>
 <section class="summary">
@@ -96,84 +86,27 @@ It is called on the UI thread. Rows and columns are numbered from 0. When the co
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getChoices(int,int)" class="member-name-link">getChoices</a><wbr>(int&nbsp;row,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Cell.html" title="class in net.emustudio.emulib.ui">Cell</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getCell(int,int)" class="member-name-link">getCell</a><wbr>(int&nbsp;row,
  int&nbsp;column)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Returns texts from which the user chooses the content of an editable cell.</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Returns the content of a cell.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getColumnCount()" class="member-name-link">getColumnCount</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="Column.html" title="class in net.emustudio.emulib.ui">Column</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getColumns()" class="member-name-link">getColumns</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Returns the number of columns.</div>
+<div class="block">Returns the columns.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getColumnLength(int)" class="member-name-link">getColumnLength</a><wbr>(int&nbsp;column)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Returns the usual length of a text in a column, which determines its width.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getColumnName(int)" class="member-name-link">getColumnName</a><wbr>(int&nbsp;column)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Returns the title of a column.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getMarks(int,int)" class="member-name-link">getMarks</a><wbr>(int&nbsp;row,
- int&nbsp;column)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Returns colors which mark a cell, e.g.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getRowCount()" class="member-name-link">getRowCount</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getRowCount()" class="member-name-link">getRowCount</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Returns the number of rows.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="Style.html" title="enum class in net.emustudio.emulib.ui">Style</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getStyle(int,int)" class="member-name-link">getStyle</a><wbr>(int&nbsp;row,
- int&nbsp;column)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Returns the style of a cell.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getText(int,int)" class="member-name-link">getText</a><wbr>(int&nbsp;row,
- int&nbsp;column)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Returns the text of a cell.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#getTooltip(int,int)" class="member-name-link">getTooltip</a><wbr>(int&nbsp;row,
- int&nbsp;column)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Returns an explanation of a cell.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#isEditable(int,int)" class="member-name-link">isEditable</a><wbr>(int&nbsp;row,
- int&nbsp;column)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Tells whether the user can edit a cell.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#isNumeric(int)" class="member-name-link">isNumeric</a><wbr>(int&nbsp;column)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Tells whether a column contains numbers.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#isToggle(int)" class="member-name-link">isToggle</a><wbr>(int&nbsp;column)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Tells whether a column contains check boxes instead of texts.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#setText(int,int,java.lang.String)" class="member-name-link">setText</a><wbr>(int&nbsp;row,
- int&nbsp;column,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Called after the user edited a cell.</div>
 </div>
 </div>
 </div>
@@ -203,202 +136,31 @@ It is called on the UI thread. Rows and columns are numbered from 0. When the co
 </section>
 </li>
 <li>
-<section class="detail" id="getColumnCount()">
-<h3>getColumnCount</h3>
+<section class="detail" id="getColumns()">
+<h3>getColumns</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">getColumnCount</span>()</div>
-<div class="block">Returns the number of columns.</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Column.html" title="class in net.emustudio.emulib.ui">Column</a>&gt;</span>&nbsp;<span class="element-name">getColumns</span>()</div>
+<div class="block">Returns the columns. It is called often, so it should not create them again each time.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>number of columns</dd>
+<dd>columns, in order</dd>
 </dl>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="getColumnName(int)">
-<h3>getColumnName</h3>
+<section class="detail" id="getCell(int,int)">
+<h3>getCell</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getColumnName</span><wbr><span class="parameters">(int&nbsp;column)</span></div>
-<div class="block">Returns the title of a column.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>column</code> - column</dd>
-<dt>Returns:</dt>
-<dd>title; can be empty</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getText(int,int)">
-<h3>getText</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getText</span><wbr><span class="parameters">(int&nbsp;row,
+<div class="member-signature"><span class="return-type"><a href="Cell.html" title="class in net.emustudio.emulib.ui">Cell</a></span>&nbsp;<span class="element-name">getCell</span><wbr><span class="parameters">(int&nbsp;row,
  int&nbsp;column)</span></div>
-<div class="block">Returns the text of a cell. It must be fast.</div>
+<div class="block">Returns the content of a cell.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>row</code> - row</dd>
 <dd><code>column</code> - column</dd>
 <dt>Returns:</dt>
-<dd>text; can be empty</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getColumnLength(int)">
-<h3>getColumnLength</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getColumnLength</span><wbr><span class="parameters">(int&nbsp;column)</span></div>
-<div class="block">Returns the usual length of a text in a column, which determines its width.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>column</code> - column</dd>
-<dt>Returns:</dt>
-<dd>number of characters; 0 if the column should share the space which is left</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="isNumeric(int)">
-<h3>isNumeric</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isNumeric</span><wbr><span class="parameters">(int&nbsp;column)</span></div>
-<div class="block">Tells whether a column contains numbers. They are aligned to the right.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>column</code> - column</dd>
-<dt>Returns:</dt>
-<dd>true if texts should be aligned to the right</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getTooltip(int,int)">
-<h3>getTooltip</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">getTooltip</span><wbr><span class="parameters">(int&nbsp;row,
- int&nbsp;column)</span></div>
-<div class="block">Returns an explanation of a cell. A graphical window shows it when the mouse stops over the cell, a terminal when the
-cell is selected.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>row</code> - row</dd>
-<dd><code>column</code> - column</dd>
-<dt>Returns:</dt>
-<dd>explanation; empty for none</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getStyle(int,int)">
-<h3>getStyle</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="Style.html" title="enum class in net.emustudio.emulib.ui">Style</a>&gt;</span>&nbsp;<span class="element-name">getStyle</span><wbr><span class="parameters">(int&nbsp;row,
- int&nbsp;column)</span></div>
-<div class="block">Returns the style of a cell.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>row</code> - row</dd>
-<dd><code>column</code> - column</dd>
-<dt>Returns:</dt>
-<dd>styles; empty for a plain look</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getMarks(int,int)">
-<h3>getMarks</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">getMarks</span><wbr><span class="parameters">(int&nbsp;row,
- int&nbsp;column)</span></div>
-<div class="block">Returns colors which mark a cell, e.g. those of its annotations. The table mixes them into the background, so the
-text stays readable. A terminal does not show them, so they should not be the only way to get the information.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>row</code> - row</dd>
-<dd><code>column</code> - column</dd>
-<dt>Returns:</dt>
-<dd>colors <code>0xRRGGBB</code>; empty for the usual background</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="isEditable(int,int)">
-<h3>isEditable</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isEditable</span><wbr><span class="parameters">(int&nbsp;row,
- int&nbsp;column)</span></div>
-<div class="block">Tells whether the user can edit a cell.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>row</code> - row</dd>
-<dd><code>column</code> - column</dd>
-<dt>Returns:</dt>
-<dd>true if <a href="#setText(int,int,java.lang.String)"><code>setText(int, int, String)</code></a> can be called for the cell</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getChoices(int,int)">
-<h3>getChoices</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">getChoices</span><wbr><span class="parameters">(int&nbsp;row,
- int&nbsp;column)</span></div>
-<div class="block">Returns texts from which the user chooses the content of an editable cell. The user cannot type another text then.
-The chosen text is passed to <a href="#setText(int,int,java.lang.String)"><code>setText(int, int, String)</code></a>.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>row</code> - row</dd>
-<dd><code>column</code> - column</dd>
-<dt>Returns:</dt>
-<dd>texts to choose from; empty if the user types the text</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="isToggle(int)">
-<h3>isToggle</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isToggle</span><wbr><span class="parameters">(int&nbsp;column)</span></div>
-<div class="block">Tells whether a column contains check boxes instead of texts. The text of its cells is then <code>"true"</code> or
-<code>"false"</code>. If a cell is editable, the user changes it by a click or Space, and the new value is passed to
-<a href="#setText(int,int,java.lang.String)"><code>setText(int, int, String)</code></a>. If the table selects <a href="Table.html#wholeRows()"><code>whole rows</code></a>, Space changes the
-first check box of the selected row.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>column</code> - column</dd>
-<dt>Returns:</dt>
-<dd>true if the column contains check boxes</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setText(int,int,java.lang.String)">
-<h3>setText</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setText</span><wbr><span class="parameters">(int&nbsp;row,
- int&nbsp;column,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
-<div class="block">Called after the user edited a cell.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>row</code> - row</dd>
-<dd><code>column</code> - column</dd>
-<dd><code>text</code> - new text</dd>
-<dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the text is not valid. The message is shown to the user and the cell keeps the
-                                 old text. <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/NumberFormatException.html" title="class or interface in java.lang" class="external-link"><code>NumberFormatException</code></a> is one of these exceptions.</dd>
+<dd>cell</dd>
 </dl>
 </div>
 </section>

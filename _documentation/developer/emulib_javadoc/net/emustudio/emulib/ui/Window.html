@@ -64,6 +64,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#dock(java.lang.String)" tabindex="0">dock(String)</a></li>
 <li><a href="#onClose(java.lang.Runnable)" tabindex="0">onClose(Runnable)</a></li>
 <li><a href="#onKey(net.emustudio.emulib.ui.KeyListener)" tabindex="0">onKey(KeyListener)</a></li>
+<li><a href="#onFocus(java.util.function.Consumer)" tabindex="0">onFocus(Consumer)</a></li>
 </ol>
 </li>
 </ol>
@@ -128,18 +129,23 @@ when the computer is closed.</div>
 <div class="block">Sets a clean-up, e.g.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Window.html" title="interface in net.emustudio.emulib.ui">Window</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onKey(net.emustudio.emulib.ui.KeyListener)" class="member-name-link">onKey</a><wbr>(<a href="KeyListener.html" title="interface in net.emustudio.emulib.ui">KeyListener</a>&nbsp;listener)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onFocus(java.util.function.Consumer)" class="member-name-link">onFocus</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;action)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Sets a callback for the keyboard focus.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Window.html" title="interface in net.emustudio.emulib.ui">Window</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onKey(net.emustudio.emulib.ui.KeyListener)" class="member-name-link">onKey</a><wbr>(<a href="KeyListener.html" title="interface in net.emustudio.emulib.ui">KeyListener</a>&nbsp;listener)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Sets a listener of keys, which are pressed when this window is focused.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#show()" class="member-name-link">show</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#show()" class="member-name-link">show</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Opens the window.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Window.html" title="interface in net.emustudio.emulib.ui">Window</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#title(java.lang.String)" class="member-name-link">title</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Window.html" title="interface in net.emustudio.emulib.ui">Window</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#title(java.lang.String)" class="member-name-link">title</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Changes the title.</div>
 </div>
 </div>
@@ -270,6 +276,22 @@ text field, the listener does not get it.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>listener</code> - listener</dd>
+<dt>Returns:</dt>
+<dd>this</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="onFocus(java.util.function.Consumer)">
+<h3>onFocus</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Window.html" title="interface in net.emustudio.emulib.ui">Window</a></span>&nbsp;<span class="element-name">onFocus</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;action)</span></div>
+<div class="block">Sets a callback for the keyboard focus. When the window loses the focus or closes, releases of the keys held at that
+moment will not come, so a plugin which remembers held keys, e.g. of a keyboard matrix, should release them all.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>action</code> - called with true if the window got the focus, false if it lost it or closed</dd>
 <dt>Returns:</dt>
 <dd>this</dd>
 </dl>

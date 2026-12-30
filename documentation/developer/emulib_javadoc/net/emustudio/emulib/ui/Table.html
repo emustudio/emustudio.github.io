@@ -65,6 +65,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#getSelectedColumn()" tabindex="0">getSelectedColumn()</a></li>
 <li><a href="#onSelect(net.emustudio.emulib.ui.Table.CellAction)" tabindex="0">onSelect(Table.CellAction)</a></li>
 <li><a href="#onOpen(net.emustudio.emulib.ui.Table.CellAction)" tabindex="0">onOpen(Table.CellAction)</a></li>
+<li><a href="#onEdit(net.emustudio.emulib.ui.Table.EditAction)" tabindex="0">onEdit(Table.EditAction)</a></li>
 </ol>
 </li>
 </ol>
@@ -102,6 +103,11 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 <div class="col-last even-row-color">
 <div class="block">Something done with a cell.</div>
 </div>
+<div class="col-first odd-row-color"><code>static interface&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="Table.EditAction.html" class="type-name-link" title="interface in net.emustudio.emulib.ui">Table.EditAction</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">An edit of a cell.</div>
+</div>
 </div>
 </section>
 </li>
@@ -132,29 +138,34 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 <div class="block">Returns the row of the selected cell.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Table.html" title="interface in net.emustudio.emulib.ui">Table</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onOpen(net.emustudio.emulib.ui.Table.CellAction)" class="member-name-link">onOpen</a><wbr>(<a href="Table.CellAction.html" title="interface in net.emustudio.emulib.ui">Table.CellAction</a>&nbsp;action)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onEdit(net.emustudio.emulib.ui.Table.EditAction)" class="member-name-link">onEdit</a><wbr>(<a href="Table.EditAction.html" title="interface in net.emustudio.emulib.ui">Table.EditAction</a>&nbsp;action)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Sets a callback for a double click or Enter on a cell which cannot be edited.</div>
+<div class="block">Sets a callback for an edit of a cell made by the user.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Table.html" title="interface in net.emustudio.emulib.ui">Table</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onSelect(net.emustudio.emulib.ui.Table.CellAction)" class="member-name-link">onSelect</a><wbr>(<a href="Table.CellAction.html" title="interface in net.emustudio.emulib.ui">Table.CellAction</a>&nbsp;action)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onOpen(net.emustudio.emulib.ui.Table.CellAction)" class="member-name-link">onOpen</a><wbr>(<a href="Table.CellAction.html" title="interface in net.emustudio.emulib.ui">Table.CellAction</a>&nbsp;action)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Sets a callback for a double click or Enter on a cell which cannot be edited.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Table.html" title="interface in net.emustudio.emulib.ui">Table</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onSelect(net.emustudio.emulib.ui.Table.CellAction)" class="member-name-link">onSelect</a><wbr>(<a href="Table.CellAction.html" title="interface in net.emustudio.emulib.ui">Table.CellAction</a>&nbsp;action)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Sets a callback for a selection made by the user.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Table.html" title="interface in net.emustudio.emulib.ui">Table</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#select(int,int)" class="member-name-link">select</a><wbr>(int&nbsp;row,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Table.html" title="interface in net.emustudio.emulib.ui">Table</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#select(int,int)" class="member-name-link">select</a><wbr>(int&nbsp;row,
  int&nbsp;column)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Selects a cell and scrolls to it.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#update()" class="member-name-link">update</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#update()" class="member-name-link">update</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Tells that the content of the model changed, including the number of rows and columns.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Table.html" title="interface in net.emustudio.emulib.ui">Table</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#wholeRows()" class="member-name-link">wholeRows</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Table.html" title="interface in net.emustudio.emulib.ui">Table</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#wholeRows()" class="member-name-link">wholeRows</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Lets the user select whole rows instead of cells.</div>
 </div>
 </div>
@@ -279,6 +290,22 @@ the next drawing.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>action</code> - called with the cell</dd>
+<dt>Returns:</dt>
+<dd>this</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="onEdit(net.emustudio.emulib.ui.Table.EditAction)">
+<h3>onEdit</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Table.html" title="interface in net.emustudio.emulib.ui">Table</a></span>&nbsp;<span class="element-name">onEdit</span><wbr><span class="parameters">(<a href="Table.EditAction.html" title="interface in net.emustudio.emulib.ui">Table.EditAction</a>&nbsp;action)</span></div>
+<div class="block">Sets a callback for an edit of a cell made by the user. The user can edit only cells which are
+<a href="Cell.html#editable()"><code>editable</code></a>. The callback should change the content of the model; the table then reads it again.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>action</code> - called with the cell and its new text</dd>
 <dt>Returns:</dt>
 <dd>this</dd>
 </dl>

@@ -33,11 +33,32 @@ provides:
 requires:
   - context: net.emustudio.emulib.plugin.compiler.CompilerContext
     optional: true
+
+settings:
+  - name: image
+    label: Image loaded at start
+    description: A compiled program, so it can run without its source
+    type: file
+    extensions: [bssem]
+  - name: input_file
+    label: File with input data
+    description: Binary 32-bit words, as in the memory. They are written into the memory at each reset, over the program.
+    type: file
+  - name: input_address
+    label: Address of input data
+    description: In bytes, so it is the line multiplied by 4
+    type: integer
+    min: 0
+    max: 124
+    default: 0
 ```
 
 The cell type is the smallest unit with its own address. Most memories have `Byte`. The Random Access Machine stores whole
 instructions, so its cell type is a class with an instruction. Users can connect a CPU only to a memory with the cell
 type which the CPU requires.
+
+The [settings]({{ site.baseurl }}/plugin_basics/settings) are optional too. With these three, users can run a program
+which is already compiled, and give it input data.
 
 ## Write the context
 
@@ -113,16 +134,25 @@ registers the context in its constructor:
 public class MemoryImpl extends AbstractPlugin implements Memory {
     private final MemoryContextImpl context = new MemoryContextImpl();
     private final MemoryImage image = new MemoryImage(context);
+    private final Path inputFile; // null if it is not set
+    private final int inputAddress;
     private MemoryWindow window; // UI thread only
 
     public MemoryImpl(long pluginId, ApplicationApi applicationApi, PluginSettings settings) {
         super(pluginId, applicationApi, settings);
+        this.inputFile = settings.getPath(SETTING_INPUT_FILE).orElse(null);
+        this.inputAddress = settings.getInt(SETTING_INPUT_ADDRESS).orElse(0);
         applicationApi.getContextPool().register(MemoryContext.class, context);
     }
 
     @Override
     public void reset() {
-        // The memory keeps its content
+        // The memory keeps its content, except the input data
+        try {
+            loadInput();
+        } catch (IOException e) {
+            showError(cannotLoad(inputFile, e), e);
+        }
     }
 
     // ...
@@ -130,7 +160,7 @@ public class MemoryImpl extends AbstractPlugin implements Memory {
 ```
 
 `reset()` must not erase the memory. Users load the program first and reset the computer after that, so the program would
-be lost.
+be lost. SSEM writes only the input data again, because the previous run could have changed them.
 
 ## Load compiled programs
 
@@ -144,11 +174,14 @@ A compiler does not know the memory. Instead, it offers `CompilerContext`, and e
 public void initialize() throws PluginInitializationException {
     applicationApi.getContextPool().get(CompilerContext.class)
             .ifPresent(compiler -> compiler.addProgramLoader("memory", new Loader()));
+    loadImage();
+    // ... in automation, check the input file
 }
 ```
 
 `get` returns an `Optional`, so the memory works also in a computer without a compiler. The name of the loader is what
-users see in **Load to memory**.
+users see in **Load to memory**. `loadImage` reads the file from the setting `image` and sets the program start with
+`MachineControl`, so the program runs also without a compiler.
 
 The loader says which programs it can accept, and writes them:
 

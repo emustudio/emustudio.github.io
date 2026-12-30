@@ -405,7 +405,7 @@ read after every instruction, therefore reading of a number does not allocate an
 <div class="block">Reads a number value. It does not allocate anything.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>current value; bits above the width of the type are zero</dd>
+<dd>current value, as <a href="ValueType.html#truncate(long)"><code>ValueType.truncate(long)</code></a> returns it</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if the result is not a number</dd>
 </dl>
@@ -422,7 +422,7 @@ read after every instruction, therefore reading of a number does not allocate an
 <dt>Parameters:</dt>
 <dd><code>arguments</code> - arguments of the function</dd>
 <dt>Returns:</dt>
-<dd>result; bits above the width of the type are zero</dd>
+<dd>result, as <a href="ValueType.html#truncate(long)"><code>ValueType.truncate(long)</code></a> returns it</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if the result is not a number</dd>
 </dl>

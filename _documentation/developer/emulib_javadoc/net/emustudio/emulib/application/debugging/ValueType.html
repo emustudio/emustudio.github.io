@@ -63,7 +63,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#number(int)" tabindex="0">number(int)</a></li>
+<li><a href="#signed(int)" tabindex="0">signed(int)</a></li>
 <li><a href="#isNumber()" tabindex="0">isNumber()</a></li>
+<li><a href="#isSigned()" tabindex="0">isSigned()</a></li>
 <li><a href="#getBits()" tabindex="0">getBits()</a></li>
 <li><a href="#truncate(long)" tabindex="0">truncate(long)</a></li>
 <li><a href="#equals(java.lang.Object)" tabindex="0">equals(Object)</a></li>
@@ -91,7 +93,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations">@Immutable
 </span><span class="modifiers">public final class </span><span class="element-name type-name-label">ValueType&lt;T&gt;</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Type of a value in expressions: an unsigned number with a given number of bits, or a text.</div>
+<div class="block">Type of a value in expressions: an unsigned or signed number with a given number of bits, or a text.</div>
 </div>
 </section>
 <section class="summary">
@@ -140,10 +142,20 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Tells whether this is the type of numbers.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSigned()" class="member-name-link">isSigned</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Tells whether this is the type of signed numbers.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="ValueType.html" title="class in net.emustudio.emulib.application.debugging">ValueType</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#number(int)" class="member-name-link">number</a><wbr>(int&nbsp;bits)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns the type of unsigned numbers.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="ValueType.html" title="class in net.emustudio.emulib.application.debugging">ValueType</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#number(int)" class="member-name-link">number</a><wbr>(int&nbsp;bits)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#signed(int)" class="member-name-link">signed</a><wbr>(int&nbsp;bits)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Returns the type of numbers.</div>
+<div class="block">Returns the type of signed numbers in two's complement.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -192,7 +204,25 @@ loadScripts(document, 'script');</script>
 <h3>number</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ValueType.html" title="class in net.emustudio.emulib.application.debugging">ValueType</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</span>&nbsp;<span class="element-name">number</span><wbr><span class="parameters">(int&nbsp;bits)</span></div>
-<div class="block">Returns the type of numbers.</div>
+<div class="block">Returns the type of unsigned numbers.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>bits</code> - number of bits, from 1 to 64</dd>
+<dt>Returns:</dt>
+<dd>type</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the number of bits is out of range</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="signed(int)">
+<h3>signed</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ValueType.html" title="class in net.emustudio.emulib.application.debugging">ValueType</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</span>&nbsp;<span class="element-name">signed</span><wbr><span class="parameters">(int&nbsp;bits)</span></div>
+<div class="block">Returns the type of signed numbers in two's complement. Use it if the computer works with negative numbers in the
+first place, so <code>acc &lt; 0</code> can be true. Registers of common CPUs are unsigned.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>bits</code> - number of bits, from 1 to 64</dd>
@@ -213,6 +243,19 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>true for numbers, false for texts</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isSigned()">
+<h3>isSigned</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isSigned</span>()</div>
+<div class="block">Tells whether this is the type of signed numbers.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>true for signed numbers, false for unsigned numbers and texts</dd>
 </dl>
 </div>
 </section>
@@ -240,7 +283,7 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>value</code> - value</dd>
 <dt>Returns:</dt>
-<dd>value with zeros in higher bits</dd>
+<dd>value with zeros in higher bits; higher bits of a signed number are copies of its sign</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - if this is not the type of numbers</dd>
 </dl>

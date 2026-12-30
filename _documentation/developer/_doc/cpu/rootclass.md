@@ -39,6 +39,10 @@ settings:
     label: CPU frequency (kHz)
     type: float
     default: 2.8
+  - name: output_file
+    label: Accumulator, CI and memory after the program ends (automation only; an existing file is overwritten)
+    type: file
+    default: ssem.out
 ```
 
 See [Plugin descriptor]({{ site.baseurl }}/plugin_basics/#plugin-descriptor) for all keys.
@@ -63,6 +67,7 @@ public class CpuImpl extends AbstractCPU {
     private volatile int pi;
 
     private MemoryContext<Byte> memory;
+    private MemoryContext<Byte> dataMemory; // the same memory, but it reports reads
     private volatile Decoder decoder;
 
     public CpuImpl(long pluginId, ApplicationApi applicationApi, PluginSettings settings) {
@@ -74,10 +79,14 @@ public class CpuImpl extends AbstractCPU {
     @SuppressWarnings("unchecked")
     public void initialize() throws PluginInitializationException {
         memory = applicationApi.getContextPool().getOrThrow(MemoryContext.class);
+        dataMemory = observeReads(memory);
         decoder = new DecoderImpl(memory);
         // ... symbols for the debugger
     }
 ```
+
+The CPU fetches instructions from `memory` and reads their data from `dataMemory`, so users can see the data in a
+[recording]({{ site.baseurl }}/cpu/debugging#report-memory-reads).
 
 `AbstractCPU` leaves these methods to you:
 

@@ -171,6 +171,10 @@ settings:
     label: CPU frequency (kHz)
     type: float
     default: 2.8
+  - name: output_file
+    label: Accumulator, CI and memory after the program ends (automation only; an existing file is overwritten)
+    type: file
+    default: ssem.out
 ```
 
 The keys fall into three groups: metadata, contexts, and settings. An unknown key is an error, so emuStudio reports

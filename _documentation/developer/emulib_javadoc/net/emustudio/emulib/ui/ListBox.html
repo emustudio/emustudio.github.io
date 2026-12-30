@@ -62,6 +62,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#itemTooltip(java.util.function.Function)" tabindex="0">itemTooltip(Function)</a></li>
 <li><a href="#select(T)" tabindex="0">select(T)</a></li>
 <li><a href="#getSelected()" tabindex="0">getSelected()</a></li>
+<li><a href="#multiSelect()" tabindex="0">multiSelect()</a></li>
+<li><a href="#getAllSelected()" tabindex="0">getAllSelected()</a></li>
 <li><a href="#onSelect(java.util.function.Consumer)" tabindex="0">onSelect(Consumer)</a></li>
 <li><a href="#onOpen(java.util.function.Consumer)" tabindex="0">onOpen(Consumer)</a></li>
 <li><a href="#openOnClick()" tabindex="0">openOnClick()</a></li>
@@ -87,7 +89,8 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name type-name-label">ListBox&lt;T&gt;</span><span class="extends-implements">
 extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widget</a>&lt;<a href="ListBox.html" title="interface in net.emustudio.emulib.ui">ListBox</a>&lt;T&gt;&gt;</span></div>
-<div class="block">A list of items, which scrolls. One item can be selected.</div>
+<div class="block">A list of items, which scrolls. One item can be selected, or more after <a href="#multiSelect()"><code>multiSelect()</code></a>. Items which are wider
+than the list are shortened.</div>
 </div>
 </section>
 <section class="summary">
@@ -108,25 +111,35 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Sets how items are shown.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getSelected()" class="member-name-link">getSelected</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getAllSelected()" class="member-name-link">getAllSelected</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Returns all selected items.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getSelected()" class="member-name-link">getSelected</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Returns the selected item.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="ListBox.html" title="interface in net.emustudio.emulib.ui">ListBox</a><wbr>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#items(java.util.List)" class="member-name-link">items</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;&nbsp;items)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="ListBox.html" title="interface in net.emustudio.emulib.ui">ListBox</a><wbr>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#items(java.util.List)" class="member-name-link">items</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;&nbsp;items)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Replaces the items.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="ListBox.html" title="interface in net.emustudio.emulib.ui">ListBox</a><wbr>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#itemStyle(java.util.function.Function)" class="member-name-link">itemStyle</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-T" title="type parameter in ListBox">T</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="Style.html" title="enum class in net.emustudio.emulib.ui">Style</a>&gt;&gt;&nbsp;style)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="ListBox.html" title="interface in net.emustudio.emulib.ui">ListBox</a><wbr>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#itemStyle(java.util.function.Function)" class="member-name-link">itemStyle</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-T" title="type parameter in ListBox">T</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="Style.html" title="enum class in net.emustudio.emulib.ui">Style</a>&gt;&gt;&nbsp;style)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Sets the look of items.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="ListBox.html" title="interface in net.emustudio.emulib.ui">ListBox</a><wbr>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#itemTooltip(java.util.function.Function)" class="member-name-link">itemTooltip</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-T" title="type parameter in ListBox">T</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;tooltip)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="ListBox.html" title="interface in net.emustudio.emulib.ui">ListBox</a><wbr>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#itemTooltip(java.util.function.Function)" class="member-name-link">itemTooltip</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="#type-param-T" title="type parameter in ListBox">T</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;tooltip)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Sets explanations of items.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="ListBox.html" title="interface in net.emustudio.emulib.ui">ListBox</a><wbr>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#multiSelect()" class="member-name-link">multiSelect</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Allows the user to select more items: by Ctrl or Shift and a click in a graphical window, by Space in a terminal.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="ListBox.html" title="interface in net.emustudio.emulib.ui">ListBox</a><wbr>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onOpen(java.util.function.Consumer)" class="member-name-link">onOpen</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;? super <a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;&nbsp;action)</code></div>
@@ -146,7 +159,7 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="ListBox.html" title="interface in net.emustudio.emulib.ui">ListBox</a><wbr>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#select(T)" class="member-name-link">select</a><wbr>(<a href="#type-param-T" title="type parameter in ListBox">T</a>&nbsp;item)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Selects an item and scrolls to it.</div>
+<div class="block">Selects only this item and scrolls to it.</div>
 </div>
 </div>
 </div>
@@ -170,7 +183,7 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 <h3>items</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="ListBox.html" title="interface in net.emustudio.emulib.ui">ListBox</a>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</span>&nbsp;<span class="element-name">items</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;&nbsp;items)</span></div>
-<div class="block">Replaces the items. The selection stays if the selected item is among the new ones.</div>
+<div class="block">Replaces the items. Selected items which are among the new ones stay selected.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>items</code> - new items; can be empty</dd>
@@ -231,7 +244,7 @@ is selected.</div>
 <h3 id="select(java.lang.Object)">select</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="ListBox.html" title="interface in net.emustudio.emulib.ui">ListBox</a>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</span>&nbsp;<span class="element-name">select</span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in ListBox">T</a>&nbsp;item)</span></div>
-<div class="block">Selects an item and scrolls to it.</div>
+<div class="block">Selects only this item and scrolls to it.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>item</code> - one of the items</dd>
@@ -248,10 +261,36 @@ is selected.</div>
 <h3>getSelected</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</span>&nbsp;<span class="element-name">getSelected</span>()</div>
-<div class="block">Returns the selected item.</div>
+<div class="block">Returns the selected item. If there are more, it is the first of them.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>selected item; empty if nothing is selected</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="multiSelect()">
+<h3>multiSelect</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="ListBox.html" title="interface in net.emustudio.emulib.ui">ListBox</a>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</span>&nbsp;<span class="element-name">multiSelect</span>()</div>
+<div class="block">Allows the user to select more items: by Ctrl or Shift and a click in a graphical window, by Space in a terminal.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>this</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getAllSelected()">
+<h3>getAllSelected</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="#type-param-T" title="type parameter in ListBox">T</a>&gt;</span>&nbsp;<span class="element-name">getAllSelected</span>()</div>
+<div class="block">Returns all selected items.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>items in the order of the list; empty if nothing is selected</dd>
 </dl>
 </div>
 </section>
@@ -264,7 +303,7 @@ is selected.</div>
 <div class="block">Sets a callback for a selection made by the user.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>action</code> - called with the selected item</dd>
+<dd><code>action</code> - called with the item returned by <a href="#getSelected()"><code>getSelected()</code></a></dd>
 <dt>Returns:</dt>
 <dd>this</dd>
 </dl>

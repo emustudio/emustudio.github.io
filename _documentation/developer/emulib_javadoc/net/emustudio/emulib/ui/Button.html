@@ -60,6 +60,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#icon(java.net.URL)" tabindex="0">icon(URL)</a></li>
 <li><a href="#shortcut(net.emustudio.emulib.ui.Key)" tabindex="0">shortcut(Key)</a></li>
 <li><a href="#primary()" tabindex="0">primary()</a></li>
+<li><a href="#pressed(boolean)" tabindex="0">pressed(boolean)</a></li>
+<li><a href="#onPress(java.util.function.Consumer)" tabindex="0">onPress(Consumer)</a></li>
 </ol>
 </li>
 </ol>
@@ -98,6 +100,16 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#icon(java.net.URL)" class="member-name-link">icon</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/URL.html" title="class or interface in java.net" class="external-link">URL</a>&nbsp;image)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Sets an icon.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Button.html" title="interface in net.emustudio.emulib.ui">Button</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#onPress(java.util.function.Consumer)" class="member-name-link">onPress</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;action)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Sets a callback for the time when the user holds the button.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Button.html" title="interface in net.emustudio.emulib.ui">Button</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#pressed(boolean)" class="member-name-link">pressed</a><wbr>(boolean&nbsp;pressed)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Makes the button look pressed, e.g.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="Button.html" title="interface in net.emustudio.emulib.ui">Button</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#primary()" class="member-name-link">primary</a>()</code></div>
@@ -186,6 +198,38 @@ extends <a href="Widget.html" title="interface in net.emustudio.emulib.ui">Widge
 <div class="block">Makes this the main button of the window: Enter presses it, unless the focused widget uses Enter itself. A window
 should have at most one.</div>
 <dl class="notes">
+<dt>Returns:</dt>
+<dd>this</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="pressed(boolean)">
+<h3>pressed</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Button.html" title="interface in net.emustudio.emulib.ui">Button</a></span>&nbsp;<span class="element-name">pressed</span><wbr><span class="parameters">(boolean&nbsp;pressed)</span></div>
+<div class="block">Makes the button look pressed, e.g. because the user pressed the same key of the keyboard. It does not call
+callbacks. A terminal ignores it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pressed</code> - true if it should look pressed; false if it should look so only when the user presses it</dd>
+<dt>Returns:</dt>
+<dd>this</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="onPress(java.util.function.Consumer)">
+<h3>onPress</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="Button.html" title="interface in net.emustudio.emulib.ui">Button</a></span>&nbsp;<span class="element-name">onPress</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;action)</span></div>
+<div class="block">Sets a callback for the time when the user holds the button. Use it for buttons which work as long as they are held,
+e.g. keys of a keyboard. A terminal releases the button at once.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>action</code> - called with true if the button was pressed, false if released</dd>
 <dt>Returns:</dt>
 <dd>this</dd>
 </dl>
