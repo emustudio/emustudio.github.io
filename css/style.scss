@@ -63,7 +63,26 @@ h1, h2, h3, h4, h5, h6 { @extend %oswald; }
     font-size: 2.5rem;
 }
 
-.download-launcher { color: $scotch-secondary; }
+code {
+    padding: 0.15em 0.35em;
+    border-radius: 0.25rem;
+    background: #e9ecef;
+    color: #212529;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+pre, pre.highlight {
+    margin: 0.5rem 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    background: #e9ecef;
+    line-height: 1.5;
+
+    code { padding: 0; }
+}
+
+li > p { margin-bottom: 0.5rem; }
 
 .container.reading-page { max-width: 100ch; }
 
