@@ -37,7 +37,7 @@ does not, emuStudio refuses the run before the CPU starts, and names the plugin 
 
 Interactive mode also shows this message in a dialog. The [exit status](#exit-status-and-log) is `1`. To run the
 automation, remove the plugin from the virtual computer in the
-[schema editor]({{ site.baseurl }}/application/schema-editor), or replace it.
+[schema editor]({{ site.baseurl }}/application/computer-schema), or replace it.
 
 {: .note}
 Breakpoints which you set in the main window are not saved, so they do not affect an automatic run.
