@@ -30,6 +30,15 @@ In **non-interactive mode** (`--no-gui`), emuStudio shows no windows and needs n
 console or files and write output there, as described in [Device input](#device-input) and
 [Device output](#device-output). emuStudio ends when the CPU stops.
 
+Both modes need every plugin of the virtual computer to support automation. All bundled plugins do. If another plugin
+does not, emuStudio refuses the run before the CPU starts, and names the plugin in the log:
+
+    Automation is not supported by: My device
+
+Interactive mode also shows this message in a dialog. The [exit status](#exit-status-and-log) is `1`. To run the
+automation, remove the plugin from the virtual computer in the
+[schema editor]({{ site.baseurl }}/application/schema-editor), or replace it.
+
 {: .note}
 Breakpoints which you set in the main window are not saved, so they do not affect an automatic run.
 
