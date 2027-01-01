@@ -90,7 +90,7 @@ The source file must be the last argument.
 |-|-
 | `--output file`, `-o file` | Name of the output file. Its extension selects the [format](#output-files).
 | `-I directory`, `--inc=directory` | Search this directory for files of `INCLUDE` and `INCBIN`. The option can be repeated.
-| `--inc` | Forget the search directories given so far, including the working directory.
+| `--inc` | Forget the search directories given so far, including the working directory. The standard library stays.
 | `--version`, `-v` | Print the version.
 | `--help`, `-h` | Print the help.
 |---
@@ -115,10 +115,15 @@ A relative file name in `INCLUDE` or `INCBIN` is searched in this order:
 
 1. the directory of the source file that contains the directive;
 2. the `-I` directories, from the last one to the first;
-3. the working directory, unless `--inc` removed it.
+3. the working directory, unless `--inc` removed it;
+4. the [standard library]({{ site.baseurl }}/application/projects#standard-library), `stdlib` in the emuStudio
+   installation.
 
-For example, `bin/as-z80 -I lib -I drivers main.asm` searches beside `main.asm`, then in `drivers`, then in `lib`, and
-finally in the working directory.
+For example, `bin/as-z80 -I lib -I drivers main.asm` searches beside `main.asm`, then in `drivers`, then in `lib`,
+then in the working directory, and finally in the standard library.
+
+In emuStudio, the [project folder]({{ site.baseurl }}/application/projects#include-search-order) takes the place of
+steps 2 and 3.
 
 ## Output files
 

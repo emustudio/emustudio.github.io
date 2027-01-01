@@ -71,6 +71,7 @@ The [terminal version]({{ site.baseurl }}/application/main-window#work-in-a-term
 3. Click **Save & Compile source file**. emuStudio first saves every changed file which already has a name, so include
    files are up to date. The heading below the source then reads **Compiled to** with the name of the output file. The
    list shows its path and the program start address.
+   In a [project]({{ site.baseurl }}/application/projects), the button compiles the main file of the project.
 4. Click **Load to memory**. emuStudio pauses the CPU if it is running and copies the program into memory. The list
    reports **Loaded to memory** and the address where the program starts after the next reset.
 5. Switch to **Emulator**, click **Reset**, and choose **Run** or **Step forward**.
