@@ -94,6 +94,7 @@ Each file starts with a comment that lists the registers it uses. Put the includ
 the routines are not executed at the start:
 
 ```asm
+    lxi sp, 0FF00h ; stack in writable memory
     lxi h, text
     call putstr
     hlt
